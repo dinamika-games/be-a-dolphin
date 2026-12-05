@@ -1,0 +1,42 @@
+{
+  "world": "pula_brijuni",
+  "title": "Around Brijuni",
+  "briefing": [
+    "Nona: Now follow me around the island.",
+    "Lift one elbow higher, and you lean into the turn: the left elbow turns you right, the right elbow turns you left.",
+    "Stay in the bright stream. Mind the jellyfish!"
+  ],
+  "arrival": [
+    "Nona: You turned like a real dolphin!",
+    "Tomorrow I show you the giant footprints on the shore."
+  ],
+  "pull": 0.0,
+  "stretches": [
+    {"length": 80, "stream": 1.0, "depth": 5, "ground": "sand"},
+    {"length": 140, "stream": 0.8, "depth": 6, "ground": "seagrass", "curve": 1.0},
+    {"length": 100, "stream": 1.0, "depth": 6, "ground": "seagrass"},
+    {"length": 160, "stream": 0.6, "depth": 8, "ground": "rock", "curve": -1.2, "swell": 0.6},
+    {"length": 120, "stream": 1.0, "depth": 6, "ground": "sand", "curve": 0.8},
+    {"length": 160, "stream": 0.7, "depth": 7, "ground": "seagrass", "curve": -0.8, "swell": 0.8},
+    {"length": 100, "stream": 1.0, "depth": 4, "ground": "sand"}
+  ],
+  "items": [
+    {"kind": "island", "at": 200, "x": -30, "width": 50},
+    {"kind": "sardines", "at": 120, "count": 8, "x": 1.5},
+    {"kind": "buoy", "at": 180, "x": -2},
+    {"kind": "buoy", "at": 186, "x": 2.5},
+    {"kind": "jellyfish", "at": 260, "x": 1},
+    {"kind": "streamlet", "at": 320},
+    {"kind": "sardines", "at": 380, "count": 10, "x": -2, "swing": 1.5},
+    {"kind": "jellyfish", "at": 470, "x": -1.5},
+    {"kind": "jellyfish", "at": 500, "x": 2},
+    {"kind": "island", "at": 560, "x": 34, "width": 45},
+    {"kind": "sardines", "at": 600, "count": 8, "x": 2.5},
+    {"kind": "streamlet", "at": 700},
+    {"kind": "lighthouse", "at": 840, "x": -24}
+  ],
+  "moments": [
+    {"at": 100, "who": "Nona", "text": "The stream bends: lean into the turn!"},
+    {"at": 240, "who": "Nona", "text": "A jellyfish! Swim around it."}
+  ]
+}

@@ -1,8 +1,8 @@
 # Contributing
 
 Thank you for helping with Be a Dolphin!
-The game is designed in [DESIGN.md](DESIGN.md); nothing of the game itself is built yet.
-This guide explains how to set up the development tools and how to test the movements.
+The game is designed in [DESIGN.md](DESIGN.md); a first prototype of the first three levels is built (DESIGN.md, section 17).
+This guide explains how to set up the development tools, run the game, check the code and test the movements.
 
 ## Setting up
 
@@ -20,6 +20,41 @@ The models live in `scenes/vision/<model>/model/`, each with a JSON of its sourc
 * YOLOX Body-Head-Hand nano (`scenes/vision/yolox/`) finds the heads and the hands.
 
 If a model is a text file of about 130 bytes, Git LFS did not pull it: run `git lfs pull`.
+
+You also need Godot 4.6.2 .NET and the .NET 8 SDK; point `GODOT` to the Godot binary:
+
+```
+export GODOT=<path to>/Godot_v4.6.2-stable_mono_linux.x86_64
+dotnet build BeADolphin.sln
+$GODOT --headless --path . --import
+```
+
+## Running the game
+
+```
+$GODOT --path .                          # with the camera
+$GODOT --path . -- --no-camera           # with the keyboard only
+$GODOT --path . -- --level=3             # start at the third level
+$GODOT --path . -- --autopilot           # the level plays itself
+```
+
+The keyboard always works: Space (or Up) is a superman, held down it holds the superman up; Left and Right bank; Esc quits.
+The options of the vision (`--players=`, `--log-pose`, `--record=<file>`, `--frames`) are those of `scenes/vision/vision.gd`.
+
+The levels are JSON in `data/levels/` (DESIGN.md, sections 4 and 17): the stretches of the stream (length, curve, swell, the strength of the stream, the depth and the ground) and the things on the way, each at a distance in metres.
+
+To look at the game without a window popping up, `dev/pictures/screenshot.gd` takes screenshots on a virtual display (see the comment at its top).
+
+## Checks
+
+`dev/continuous_integration/precommit.py` runs every check; CI runs the same.
+While we prototype, run only the formatting, lint and typing:
+
+```
+venv/bin/python dev/continuous_integration/precommit.py --prototype              # check
+venv/bin/python dev/continuous_integration/precommit.py --prototype --overwrite  # fix the formatting first
+venv/bin/python dev/continuous_integration/precommit.py                          # also LFS, the import and every level on the autopilot
+```
 
 ## The movement test
 
@@ -48,12 +83,6 @@ At the bottom, the lifts and the banks over the last 10 s, each over its own thr
 * `--replay recordings/<name>.jsonl` replays a log (with its video, if there is one); `--fast` replays without a window and prints a summary.
   Every threshold of `dev/movement/meters.py` is an option, for the pose as it is and for the head and the hands with `hh-` in front (e.g., `--stroke-up 0.12 --hh-stroke-up 0.3`), so a recording can be replayed with other thresholds.
 * Keys: q or Esc quits, r resets the meters, space pauses a replay.
-
-## Formatting
-
-```
-venv/bin/python -m black --line-length 100 dev/
-```
 
 ## The map of the worlds
 

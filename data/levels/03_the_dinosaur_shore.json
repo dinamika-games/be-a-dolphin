@@ -1,0 +1,39 @@
+{
+  "world": "pula_brijuni",
+  "title": "The dinosaur shore",
+  "briefing": [
+    "Nona: Long, long ago, giant dinosaurs walked on the shore of Brijuni. Their footprints are still in the rocks!",
+    "To see them, you must leap high. Swim fast, then lift your chest: you fly out of the water.",
+    "Where you see the white arc, a lift makes you leap even when you are slow."
+  ],
+  "arrival": [
+    "Nona: Did you see the footprints? Bigger than me!",
+    "You can leap now. Soon you are ready for the long journey."
+  ],
+  "pull": 0.3,
+  "stretches": [
+    {"length": 100, "stream": 1.0, "depth": 4, "ground": "sand"},
+    {"length": 140, "stream": 0.7, "depth": 5, "ground": "rock", "curve": 0.6},
+    {"length": 120, "stream": 1.0, "depth": 6, "ground": "rock", "swell": 1.0},
+    {"length": 140, "stream": 0.6, "depth": 4, "ground": "sand", "curve": -0.7},
+    {"length": 140, "stream": 1.0, "depth": 6, "ground": "rock", "swell": 0.8},
+    {"length": 100, "stream": 0.8, "depth": 4, "ground": "sand"}
+  ],
+  "items": [
+    {"kind": "sardines", "at": 90, "count": 8},
+    {"kind": "island", "at": 180, "x": 26, "width": 40},
+    {"kind": "net", "at": 220, "width": 9},
+    {"kind": "streamlet", "at": 280},
+    {"kind": "sardines", "at": 320, "count": 8, "x": -1.5},
+    {"kind": "net", "at": 400, "width": 9},
+    {"kind": "jellyfish", "at": 460, "x": 1.5},
+    {"kind": "island", "at": 520, "x": -30, "width": 50},
+    {"kind": "net", "at": 560, "width": 10},
+    {"kind": "sardines", "at": 600, "count": 10, "swing": 1.0},
+    {"kind": "lighthouse", "at": 720, "x": 24}
+  ],
+  "moments": [
+    {"at": 150, "who": "Nona", "text": "A net ahead! Leap at the white arc."},
+    {"at": 500, "who": "Nona", "text": "Look at the shore: the footprints of the dinosaurs!"}
+  ]
+}

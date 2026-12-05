@@ -1,0 +1,37 @@
+{
+  "world": "pula_brijuni",
+  "title": "The first stroke",
+  "briefing": [
+    "Nona: Good morning, Mira! Today you learn to follow the streams.",
+    "Lift your chest, and your tail pushes you forward. Two in a row, and you fly!",
+    "Swim to me at the lighthouse. The stream will carry you."
+  ],
+  "arrival": [
+    "Nona: You swam the whole way. Your tail is strong!",
+    "Tomorrow we swim around Brijuni, and you learn to turn."
+  ],
+  "pull": 1.0,
+  "stretches": [
+    {"length": 80, "stream": 1.0, "depth": 4, "ground": "sand"},
+    {"length": 120, "stream": 0.6, "depth": 5, "ground": "seagrass", "curve": 0.4},
+    {"length": 120, "stream": 1.0, "depth": 6, "ground": "seagrass", "swell": 0.6},
+    {"length": 120, "stream": 0.5, "depth": 5, "ground": "sand", "curve": -0.5},
+    {"length": 160, "stream": 1.0, "depth": 7, "ground": "rock", "swell": 0.8},
+    {"length": 100, "stream": 0.8, "depth": 4, "ground": "sand"}
+  ],
+  "items": [
+    {"kind": "island", "at": 140, "x": -28, "width": 30},
+    {"kind": "sardines", "at": 110, "count": 8},
+    {"kind": "streamlet", "at": 230},
+    {"kind": "sardines", "at": 300, "count": 10, "swing": 1.0},
+    {"kind": "island", "at": 420, "x": 32, "width": 40},
+    {"kind": "sardines", "at": 480, "count": 8},
+    {"kind": "streamlet", "at": 560},
+    {"kind": "lighthouse", "at": 690, "x": 22}
+  ],
+  "moments": [
+    {"at": 60, "who": "Nona", "text": "Lift your chest: one push, and you glide a long way."},
+    {"at": 200, "who": "Nona", "text": "Sardines! Swim through them for your supper."},
+    {"at": 420, "who": "Nona", "text": "Look down: the octopus and the starfish are watching you."}
+  ]
+}

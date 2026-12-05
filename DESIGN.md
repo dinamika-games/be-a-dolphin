@@ -6,7 +6,7 @@ You follow the streams of the sea from Pula past Šibenik, down the Adriatic, ar
 
 Fifty levels in ten worlds, each level about three to four minutes. Every superman of the player is a strong beat of Mira's tail, and she glides far on it; steering, with one elbow, is what the player does most of the time.
 
-**Status:** design only. Nothing is built yet. The world map is drawn from Natural Earth (`dev/map/`, see section 11).
+**Status:** a first playable prototype: the first three levels of world 1 (Pula and Brijuni), swum with the camera or the keyboard, drawn in code as placeholders (section 17, "The first version"). The world map is drawn from Natural Earth (`dev/map/`, see section 11).
 
 **The guidelines** are those of `../distilled-experience` (Godot 4.6 .NET, GL Compatibility, the Godot-free vision core, the 1€ filter, dwell buttons, PO translations, the end-to-end bot, painted pictures from SVG sketches, MIDI music). Where this game departs from them, the reason is written here and collected in section 16.
 
@@ -444,12 +444,13 @@ As in the guidelines (sections 2–4): Godot 4.6.2 .NET, GL Compatibility, 1920 
 * **The vision** (to be confirmed by the movement test, section 17):
   * RTMO-t finds the player in the whole picture when they are lost and every few frames (to check that we follow the right person and to stop drift), RTMPose-t tracks the shoulders and the elbows in the box of the last pose on every frame; YOLOX Body-Head-Hand finds the head and the hands (the menus, and the lift when the pose is lost).
   * **New, Godot-free:**
-    * `LiftMeter`: from the height of the shoulders (or the head) over time, the resting height, the strokes (with hysteresis), the hold at the top, and the speed: a kick per stroke, then a slow glide (section 5). Prototyped in `dev/movement/meters.py`.
-    * `Bank`: from the elbows (or the shoulders) of the body's left and right, the bank in [-1, 1], with a dead zone and hysteresis.
+    * `SwimMeter` (`scenes/vision/core/SwimMeter.cs`, built): from the height of the lower shoulder over time, the resting height (re-baselined after a long hold or a jump of the unit), the strokes (with hysteresis), the hold at the top; and from the roll of the elbows (or the shoulders) the bank in [-1, 1], with a dead zone and hysteresis. Prototyped in `dev/movement/meters.py`.
+    * The speed is not measured: the game's `Swimmer` turns each stroke into a kick and a glide (section 5).
+    * The head from YOLOX as the fallback of the lift is not ported yet.
   * The unit is the shoulder width seen from the front (the guidelines 6.7), the fallback the head height.
 * **The stream** (GDScript, Godot-free rules where they matter):
   * `Track`: the level as segments (length, curve, swell, the strength and direction of the stream, the forks), projected segment by segment from the horizon to Mira, as the pseudo-3D racing games do; sprites scaled by depth. Drawn with `draw_polygon` on a `Node2D`; the backgrounds rendered once (the guidelines 21).
-  * `Swimmer`: Mira's speed, lateral position, bank, leap and dive from the meters, the stream, the boosters and her growths.
+  * `Swimmer` (built, without the dives and the growths): Mira's speed, lateral position, bank, leap and dive from the meters, the stream, the boosters and her growths.
   * `Companion`, `Guide`, `Racer`: the friends who follow, lead or race (the racers adapt).
 * **The data:**
   * `data/worlds.json`: the ten worlds on the map (written; section 11),
@@ -479,7 +480,7 @@ Before any level, a test scene: the camera on the floor, the pose, the lift over
 
 **First findings** (two short recordings of one adult, 2026-12-05, camera on the floor close to the head, on a busy laptop):
 
-* **The pose works lying down.** RTMO and RTMPose-t followed the player in every frame once she lay down; the shoulders were confident (0.6), the elbows less (0.3–0.5), and the elbow on the floor was often out of the picture.
+* **The pose works lying down.** RTMO and RTMPose-t followed the player in every frame once they lay down; the shoulders were confident (0.6), the elbows less (0.3–0.5), and the elbow on the floor was often out of the picture.
 * **The shoulders lift 0.18–0.25 shoulder widths** in a superman: the stroke threshold is now 0.15 (from 0.3).
 * **Steering lifts the middle of the shoulders as much as a superman**, so the lift is taken from the **lower** shoulder: then no bank was counted as a stroke, and every superman was.
 * **The roll of the shoulders and the elbows** reached ±0.5 in a bank and stayed within ±0.1 in a superman: a clear signal.
@@ -488,6 +489,21 @@ Before any level, a test scene: the camera on the floor, the pose, the lift over
 * All three models together took 40–110 ms a frame (6–13 fps) on a laptop under load; the game must run the pose and YOLOX on background threads.
 
 Then the second thing: level 1 with the stream, Mira from above and behind, a placeholder sea and sea bed, and the keyboard.
+
+### The first version
+
+**Built:** `scenes/level/` plays the first three levels of world 1 from `data/levels/` (run it as in CONTRIBUTING.md), everything drawn in code until the paintings exist:
+
+* **The briefing, the swim and the arrival**, each card going on with a superman after a settle of 1.5 s; Nona's lines at fixed places of the level; one to three stars for the sardines (no time, pillar 2); after the arrival, the next level.
+* **The view** (`SeaView`): the stream seen from high above and behind, curving and rolling over the swell to a horizon high on the screen, with the far coast in parallax; the bright ribbon of the stream with bubbles along its edges; foam crests drifting with the wind; the sea bed through the clear water (sand, seagrass and rock, with starfish, urchins, shells, seagrass, seahorses, pen shells, stingrays, amphorae, crabs, rocks, gorgonians, sponges, an octopus, morays, groupers, cuttlefish and shoals that part around Mira); the islands and the lighthouse; Nona at the goal.
+* **Mira** (`Swimmer`, `Mira`): a kick of half the full speed per superman (half of that within 1.5 s), a glide with a half-life of 8 s, no fading while held up (up to 3 s), the drift of the stream as the floor; the bank turns her and rolls her body; a superman when fast (or at the white arc before a net) is a leap, longer when held; a bump slows her and she wobbles.
+* **On the way:** shoals of sardines (a whole shoal is a small feast of speed), warm streamlets (speed), jellyfish and buoys (a bump), fishing nets (leap over them; after the second try the fisherman lifts the net: never stuck).
+* **Level 1** pulls Mira towards the middle of the stream (learning to stroke before steering); level 2 teaches the bank; level 3 the leap.
+* **The controls** (`SwimControls`): the strokes, the hold and the bank from `Vision`, and the keyboard always: Space or Up a superman (held: the hold), Left and Right the bank.
+* **The HUD:** the speed bar with its three dolphins and the gold line of the speed Mira heads to, the way to Nona, the sardines, and the camera panel with the skeleton, the resting line and the line to lift above, and a fin on each elbow.
+* `-- --autopilot` plays a level by itself (a superman every few seconds, steering along the stream): the smoke test of `precommit.py` and the screenshots of `dev/pictures/screenshot.gd`.
+
+**Not yet:** the map and the other worlds, the growths, the journal, the friends who follow, the dives, the two players, sound, translations, saving, the tests, and the paintings.
 
 ## 18. Open questions
 

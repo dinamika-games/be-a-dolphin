@@ -1,0 +1,228 @@
+#!/usr/bin/env python3
+"""Run the checks before a commit; CI runs the same. Steps: see STEPS.
+
+While prototyping, run only the formatting, lint and typing:
+
+    venv/bin/python dev/continuous_integration/precommit.py --prototype [--overwrite]
+
+The steps of the tests and the translations come with the tests and the
+translations, once the game works (the guidelines, section 1).
+"""
+
+import argparse
+import concurrent.futures
+import os
+import pathlib
+import re
+import subprocess
+import sys
+from typing import Callable, Dict, List, Tuple
+
+REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
+SOLUTION = "BeADolphin.sln"
+
+# The GDScript lives here; venv/ and addons/ are not ours.
+GDSCRIPT_DIRECTORIES = ["scenes", "dev"]
+
+# Godot reports some errors only on the output, but still exits with zero.
+GODOT_ERROR_RE = re.compile(r"^(SCRIPT ERROR|ERROR|Parse Error)", re.MULTILINE)
+
+BINARY_SUFFIXES = {
+    ".onnx",
+    ".png",
+    ".jpg",
+    ".jpeg",
+    ".webp",
+    ".gif",
+    ".ogg",
+    ".wav",
+    ".mp3",
+    ".glb",
+    ".blend",
+    ".ttf",
+    ".otf",
+    ".dll",
+    ".so",
+    ".dylib",
+}
+
+
+def run(cmd: List[str], timeout: float = 1800.0) -> Tuple[int, str]:
+    completed = subprocess.run(
+        cmd,
+        cwd=REPO_ROOT,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+        timeout=timeout,
+    )
+    return completed.returncode, completed.stdout
+
+
+def run_and_show(cmd: List[str]) -> bool:
+    code, output = run(cmd)
+    if code != 0:
+        print(output)
+    return code == 0
+
+
+def godot_failed(code: int, output: str) -> bool:
+    return code != 0 or GODOT_ERROR_RE.search(output) is not None
+
+
+def format_code(args: argparse.Namespace) -> bool:
+    check = [] if args.overwrite else ["--check"]
+    ok = run_and_show([sys.executable, "-m", "gdtoolkit.formatter", *check, *GDSCRIPT_DIRECTORIES])
+    ok &= run_and_show(
+        ["dotnet", "format", SOLUTION, *([] if args.overwrite else ["--verify-no-changes"])]
+    )
+    ok &= run_and_show([sys.executable, "-m", "black", "--line-length", "100", *check, "dev"])
+    return ok
+
+
+def lint(args: argparse.Namespace) -> bool:
+    return run_and_show([sys.executable, "-m", "gdtoolkit.linter", *GDSCRIPT_DIRECTORIES])
+
+
+def lfs(args: argparse.Namespace) -> bool:
+    # Fails if a file matching an LFS pattern was committed as a plain blob.
+    return run_and_show(["git", "lfs", "fsck", "--pointers"])
+
+
+def assets(args: argparse.Namespace) -> bool:
+    """Every binary goes through LFS."""
+    ok = True
+    attributes = (REPO_ROOT / ".gitattributes").read_text(encoding="utf-8")
+    tracked = set(run(["git", "ls-files"])[1].splitlines())
+    for name in sorted(tracked):
+        suffix = pathlib.Path(name).suffix.lower()
+        if (
+            suffix in BINARY_SUFFIXES
+            and f"*{suffix} " not in attributes
+            and f"*{suffix}\t" not in attributes
+        ):
+            print(f"{name}: add *{suffix} to the LFS patterns in .gitattributes", file=sys.stderr)
+            ok = False
+    return ok
+
+
+def build(args: argparse.Namespace) -> bool:
+    return run_and_show(["dotnet", "build", SOLUTION, "--nologo"])
+
+
+def godot_import(args: argparse.Namespace) -> bool:
+    code, output = run([args.godot, "--headless", "--path", ".", "--import"])
+    if godot_failed(code, output):
+        print(output)
+        return False
+    return True
+
+
+def check_scripts(args: argparse.Namespace) -> bool:
+    scripts = sorted(
+        p
+        for directory in GDSCRIPT_DIRECTORIES
+        for p in (REPO_ROOT / directory).rglob("*.gd")
+        if not {"venv", "addons", ".godot"} & set(p.parts)
+    )
+
+    def one(script: pathlib.Path) -> Tuple[pathlib.Path, bool, str]:
+        code, output = run(
+            [args.godot, "--headless", "--path", ".", "--check-only", "--script", str(script)],
+            120,
+        )
+        return script.relative_to(REPO_ROOT), not godot_failed(code, output), output
+
+    return _parallel(one, scripts, args.jobs)
+
+
+def smoke_scenes(args: argparse.Namespace) -> bool:
+    # Every level starts and plays itself for a while without an error.
+    levels = sorted((REPO_ROOT / "data" / "levels").glob("*.json"))
+
+    def one(level: int) -> Tuple[str, bool, str]:
+        code, output = run(
+            [
+                args.godot,
+                "--headless",
+                "--fixed-fps",
+                "60",
+                "--path",
+                ".",
+                "--quit-after",
+                "1800",
+                "res://scenes/level/level.tscn",
+                "--",
+                "--no-camera",
+                "--autopilot",
+                f"--level={level}",
+            ],
+            300,
+        )
+        return f"level {level}", not godot_failed(code, output), output
+
+    return _parallel(one, list(range(1, len(levels) + 1)), args.jobs)
+
+
+def _parallel(one: Callable, items: List, jobs: int) -> bool:
+    ok = True
+    with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as executor:
+        for item, passed, output in executor.map(one, items):
+            print(f"{'PASS' if passed else 'FAIL'} {item}", flush=True)
+            if not passed:
+                print(output)
+                ok = False
+    return ok
+
+
+# In the order they run: the fast ones first, so a typo fails in seconds.
+STEPS: Dict[str, Callable[[argparse.Namespace], bool]] = {
+    "format": format_code,
+    "lint": lint,
+    "lfs": lfs,
+    "assets": assets,
+    "build": build,
+    "import": godot_import,
+    "check_scripts": check_scripts,
+    "smoke_scenes": smoke_scenes,
+}
+
+# While prototyping: only the formatting, lint and typing, to iterate fast (section 1).
+PROTOTYPE_STEPS = ["format", "lint", "build", "check_scripts"]
+
+# The steps which --overwrite fixes; every other step only checks.
+OVERWRITABLE = {"format"}
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--overwrite",
+        action="store_true",
+        help="Apply the auto-fixes (formatting) instead of only checking.",
+    )
+    parser.add_argument(
+        "--prototype", action="store_true", help="Run only the formatting, lint and typing."
+    )
+    parser.add_argument(
+        "--select", nargs="+", choices=list(STEPS), default=None, help="Run only these steps."
+    )
+    parser.add_argument(
+        "--skip", nargs="+", choices=list(STEPS), default=[], help="Skip these steps."
+    )
+    parser.add_argument("--godot", default=os.environ.get("GODOT", "godot"))
+    parser.add_argument("--jobs", type=int, default=os.cpu_count() or 2)
+    args = parser.parse_args()
+    selected = args.select or (PROTOTYPE_STEPS if args.prototype else list(STEPS))
+    # Always in the order of STEPS, whatever the order on the command line.
+    for name in [s for s in STEPS if s in selected and s not in args.skip]:
+        print(f"=== {name}", flush=True)
+        if not STEPS[name](args):
+            fix = " Run again with --overwrite to fix it." if name in OVERWRITABLE else ""
+            print(f"The step {name} failed.{fix}", file=sys.stderr)
+            return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
