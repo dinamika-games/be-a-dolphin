@@ -1,0 +1,12 @@
+[
+  {"id": "pula_brijuni", "name": "Pula and Brijuni", "lon": 13.70, "lat": 44.90, "route_from_previous": []},
+  {"id": "cres_losinj", "name": "Cres and Lošinj", "lon": 14.40, "lat": 44.50, "route_from_previous": [[13.90, 44.72], [14.15, 44.62]]},
+  {"id": "kornati", "name": "Kornati", "lon": 15.25, "lat": 43.80, "route_from_previous": [[14.60, 44.25], [15.00, 43.95]]},
+  {"id": "sibenik_krka", "name": "Šibenik and the Krka", "lon": 15.83, "lat": 43.70, "route_from_previous": [[15.55, 43.68]]},
+  {"id": "vis_bisevo", "name": "Vis and Biševo", "lon": 16.05, "lat": 43.03, "route_from_previous": [[15.90, 43.45], [16.00, 43.20]]},
+  {"id": "mljet_dubrovnik", "name": "Mljet and Dubrovnik", "lon": 17.60, "lat": 42.68, "route_from_previous": [[16.70, 42.85], [17.20, 42.70]]},
+  {"id": "otranto_corfu", "name": "Otranto and Corfu", "lon": 19.98, "lat": 39.55, "route_from_previous": [[18.40, 42.10], [18.90, 41.20], [19.30, 40.40], [19.75, 39.85]]},
+  {"id": "kythira_laconia", "name": "Kythira and the Laconian Gulf", "lon": 22.95, "lat": 36.40, "route_from_previous": [[20.30, 38.80], [20.90, 37.60], [21.55, 36.60], [22.30, 36.25]]},
+  {"id": "sporades", "name": "The Northern Sporades", "lon": 23.95, "lat": 39.10, "route_from_previous": [[23.35, 36.35], [24.10, 37.40], [24.55, 38.30], [24.40, 38.95]]},
+  {"id": "pagasetic_kala_nera", "name": "Kala Nera in the Pagasetic Gulf", "lon": 23.08, "lat": 39.27, "route_from_previous": [[23.45, 39.08], [23.15, 39.10]]}
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "name": "ne_10m_land",
+    "title": "Natural Earth 1:10m Land",
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_land.geojson",
+    "license": "Public domain",
+    "terms": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "sha256": "1ac90796408bc6ad6911d69448485d3c4dbf2190370080368a09976e1c9f7416"
+  },
+  {
+    "name": "ne_10m_minor_islands",
+    "title": "Natural Earth 1:10m Minor Islands",
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_minor_islands.geojson",
+    "license": "Public domain",
+    "terms": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "sha256": "8c933ca7a4760256bdc46408355706e39764b0fa01c160c28888b90b4faec29f"
+  }
+]

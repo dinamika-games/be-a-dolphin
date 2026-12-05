@@ -23,3 +23,15 @@ mono_crash.*.json
 *.exe
 # Uncomment if your project does not version PCK files as runtime dependencies.
 # *.pck
+
+# Downloads of the development scripts
+.cache/
+
+# Dinamika games (see ../distilled-experience, section 3)
+venv/
+build/
+dist/
+bin/
+obj/
+/recordings/
+__pycache__/
