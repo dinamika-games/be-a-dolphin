@@ -273,8 +273,3 @@ static func ellipse(centre: Vector2, radii: Vector2, points: int = 16) -> Packed
         var a := k * TAU / points
         result.append(centre + Vector2(cos(a) * radii.x, sin(a) * radii.y))
     return result
-
-
-## Draw Nona or another dolphin friend seen from above, a little smaller than Mira.
-static func draw_friend(canvas: CanvasItem, at: Vector2, scale: float, time: float) -> void:
-    Mira.draw_body(canvas, at, scale * 0.9, 0.0, sin(time * 3.0), Color(0.55, 0.6, 0.66), 1.0)

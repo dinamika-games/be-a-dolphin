@@ -45,6 +45,23 @@ The levels are JSON in `data/levels/` (DESIGN.md, sections 4 and 17): the stretc
 
 To look at the game without a window popping up, `dev/pictures/screenshot.gd` takes screenshots on a virtual display (see the comment at its top).
 
+## The dolphin models
+
+The dolphins are two models of one rig: `scenes/level/dolphin/dolphin.glb` (detailed, for Mira and anyone near) and `dolphin_far.glb` (light, for the distance).
+Their unrigged sources are in `dev/rig/source/`; `dev/rig/rig_dolphin.py` adds the bones and the skin weights:
+
+```
+python3 dev/rig/rig_dolphin.py dev/rig/source/dolphin.glb scenes/level/dolphin/dolphin.glb
+python3 dev/rig/rig_dolphin.py dev/rig/source/dolphin_far.glb scenes/level/dolphin/dolphin_far.glb
+```
+
+The gait (`scenes/level/dolphin/dolphin_body.gd`) follows the studies of swimming dolphins cited at its top.
+To look at the dolphin close up, from the angle of the game and from the side, over one bout of strokes:
+
+```
+$GODOT --path . --resolution 1920x1080 --script dev/pictures/dolphin_preview.gd -- preview.png [far] [turn]
+```
+
 ## Checks
 
 `dev/continuous_integration/precommit.py` runs every check; CI runs the same.

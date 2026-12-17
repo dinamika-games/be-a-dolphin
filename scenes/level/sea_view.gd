@@ -23,15 +23,121 @@ const SIDE := 70.0
 ## The width of the screen.
 const WIDTH := 1920.0
 
+## Mira and the other dolphins are rigged models, each in its own picture (DolphinPicture).
+const MIRA_LENGTH := 2.5
+## Her centre lies this far under the surface, so that her back and dorsal fin break it.
+const AWASH := 0.18
+## Gliding at the speed of the stream, she gives a gentle stroke this often (seconds).
+const IDLE_STROKE := 2.5
+## She banks this far into a full turn (radians).
+const ROLL := deg_to_rad(40.0)
+## She leaves the water this steeply, and enters it as steeply nose down (radians).
+const LEAP_PITCH := deg_to_rad(35.0)
+## Her wake lasts this long (seconds), a point every WAKE_EVERY, spreading this fast (m/s).
+const WAKE_TIME := 1.8
+const WAKE_EVERY := 0.07
+const WAKE_SPREAD := 1.1
+## A blow rises as a puff of mist for this long (seconds).
+const BLOW_TIME := 1.1
+
 var level: Level = null
 var time := 0.0
 
 var _camera := Vector3.ZERO  # x across, y up, z forward
+var _mira_picture := DolphinPicture.new(512, true)
+var _mira_body := DolphinBody.new()
+var _supermans := 0
+var _glide := 0.0
+var _nona_picture := DolphinPicture.new(384, true)
+var _nona_body := DolphinBody.new()
+## Mira's wake: where she was (x, z), how long ago, and her speed then.
+var _wake: Array[Vector4] = []
+var _wake_clock := 0.0
+## The blows of the dolphins: where (x, y, z) and how long ago (w).
+var _blows: Array[Vector4] = []
+
+
+func _ready() -> void:
+    add_child(_mira_picture)
+    add_child(_nona_picture)
 
 
 func _process(delta: float) -> void:
     time += delta
+    if level != null and level.swimmer != null:
+        _move_mira(delta)
+        _move_nona(delta)
     queue_redraw()
+
+
+## Mira's gait from her rules: a bout of strokes for each superman, the
+## downstroke with the lift of the player's chest; gliding between, with a
+## gentle stroke now and then when only the stream carries her.
+func _move_mira(delta: float) -> void:
+    var swimmer := level.swimmer
+    var body := _mira_body
+    if swimmer.supermans != _supermans:
+        _supermans = swimmer.supermans
+        body.stroke(2.0, 1.25)
+        _glide = 0.0
+    elif not body.is_beating():
+        _glide += delta
+        if swimmer.speed < Swimmer.DRIFT * 1.5 and _glide > IDLE_STROKE:
+            body.stroke(1.0, 0.6)
+            _glide = 0.0
+    # Her speed in the game is a child's dream; her beat follows a real dolphin's, 1 to 6 m/s.
+    body.lengths_per_second = (1.0 + 5.0 * swimmer.speed) / MIRA_LENGTH
+    body.turn = swimmer.bank
+    body.in_air = swimmer.is_leaping()
+    body.arch = sin(PI * _leap_progress()) * 0.8 if swimmer.is_leaping() else 0.0
+    # She breathes more often the harder she swims.
+    body.breath_every = lerpf(9.0, 4.5, swimmer.speed)
+    body.step(delta)
+    if body.blew:
+        _blow(swimmer.x, level.track.height_at(swimmer.z), swimmer.z + MIRA_LENGTH * 0.3)
+
+    _wake_clock += delta
+    for k in _wake.size():
+        _wake[k].z += delta
+    _wake = _wake.filter(func(w: Vector4) -> bool: return w.z < WAKE_TIME)
+    if _wake_clock >= WAKE_EVERY and not swimmer.is_leaping():
+        _wake_clock = 0.0
+        _wake.append(Vector4(swimmer.x, swimmer.z - MIRA_LENGTH * 0.2, 0.0, swimmer.speed))
+    for k in _blows.size():
+        _blows[k].w += delta
+    _blows = _blows.filter(func(b: Vector4) -> bool: return b.w < BLOW_TIME)
+
+
+func _blow(x: float, y: float, z: float) -> void:
+    _blows.append(Vector4(x, y, z, 0.0))
+
+
+## Nona waits for Mira at the lighthouse, facing her, hovering with slow strokes.
+func _move_nona(delta: float) -> void:
+    var body := _nona_body
+    if not body.is_beating():
+        body.stroke(1.0, 0.5)
+    body.lengths_per_second = 0.3
+    body.turn = 0.4 * sin(time * 0.4)
+    body.breath_every = 10.0
+    body.step(delta)
+    var nona := _nona()
+    if body.blew and nona != null:
+        var y := level.track.height_at(nona.z)
+        _blow(nona.x, y, nona.z - MIRA_LENGTH * 0.35)
+
+
+func _nona() -> Level.Item:
+    for item in level.items:
+        if item.kind == "nona":
+            return item
+    return null
+
+
+## How far through her leap Mira is, in [0, 1].
+func _leap_progress() -> float:
+    var swimmer := level.swimmer
+    return clampf(swimmer.leap_time / swimmer.leap_length, 0.0, 1.0)
 
 
 ## The screen position of the world point and its scale (pixels per metre);
@@ -268,22 +374,132 @@ func _draw_waves(i: int) -> void:
 func _draw_mira() -> void:
     var swimmer := level.swimmer
     var surface := level.track.height_at(swimmer.z)
-    var at := project(swimmer.x, surface + swimmer.height, swimmer.z)
-    if at.z == 0.0:
-        return
     # Her shadow on the water while she leaps.
     if swimmer.height > 0.05:
         var shadow := project(swimmer.x, surface, swimmer.z)
-        draw_set_transform(Vector2(shadow.x, shadow.y), 0.0, Vector2(1.0, 0.5))
-        draw_circle(Vector2.ZERO, 0.9 * shadow.z, Color(0.0, 0.1, 0.2, 0.3))
-        draw_set_transform(Vector2.ZERO)
+        if shadow.z != 0.0:
+            draw_set_transform(Vector2(shadow.x, shadow.y), 0.0, Vector2(1.0, 0.5))
+            draw_circle(Vector2.ZERO, 0.9 * shadow.z, Color(0.0, 0.1, 0.2, 0.3))
+            draw_set_transform(Vector2.ZERO)
+    _draw_wake()
     var wobble := sin(time * 25.0) * 0.12 * swimmer.wobble
-    var angle := atan(swimmer.heading) * 0.8 + wobble
-    # Leaping, she comes nearer to the camera: bigger.
-    var grow := 1.0 + swimmer.height * 0.08
-    draw_set_transform(Vector2(at.x, at.y), angle, Vector2(grow, grow))
-    Mira.draw_body(self, Vector2.ZERO, at.z, swimmer.bank, swimmer.beat, Mira.GREY, 1.0)
-    draw_set_transform(Vector2.ZERO)
+    var pitch := LEAP_PITCH * (1.0 - 2.0 * _leap_progress()) if swimmer.is_leaping() else 0.0
+    var breath := _mira_body.surfacing()
+    pitch += breath.y
+    var shown := _mira_picture.show_dolphin(
+        _camera,
+        Vector3(swimmer.x, surface + swimmer.height - AWASH + breath.x * MIRA_LENGTH, swimmer.z),
+        MIRA_LENGTH,
+        atan(swimmer.heading) + wobble,
+        pitch,
+        swimmer.bank * ROLL,
+        _mira_body,
+        surface,
+        level.palette["water"] as Color
+    )
+    if shown:
+        draw_texture_rect(_mira_picture.get_texture(), _mira_picture.screen_rect, false)
+    if not swimmer.is_leaping():
+        _draw_fluke_foam(swimmer, surface)
+    _draw_blows()
+
+
+## The V of foam behind her: two thin lines of foam spreading from her
+## flanks, and the smooth churned water of her flukes between them; wider,
+## whiter and longer the faster she swims.
+func _draw_wake() -> void:
+    if _wake.size() < 2:
+        return
+    for side: float in [-1.0, 1.0]:
+        var points := PackedVector2Array()
+        var colours := PackedColorArray()
+        for w in _wake:
+            var u := w.z / WAKE_TIME
+            var spread := 0.3 + WAKE_SPREAD * w.z * (0.3 + w.w)
+            var at := project(w.x + side * spread, level.track.height_at(w.y), w.y)
+            if at.z == 0.0:
+                continue
+            points.append(Vector2(at.x, at.y))
+            colours.append(Color(1, 1, 1, 0.5 * clampf(w.w * 1.8, 0.2, 1.0) * (1.0 - u)))
+        if points.size() >= 2:
+            draw_polyline_colors(points, colours, 2.5, true)
+    for w in _wake:
+        var u := w.z / WAKE_TIME
+        var middle := project(w.x, level.track.height_at(w.y), w.y)
+        if middle.z == 0.0:
+            continue
+        draw_set_transform(Vector2(middle.x, middle.y), 0.0, Vector2(1.0, 0.45))
+        draw_circle(
+            Vector2.ZERO,
+            (0.2 + 0.35 * u) * middle.z,
+            Color(0.85, 0.95, 1.0, 0.07 * clampf(w.w * 1.8, 0.2, 1.0) * (1.0 - u))
+        )
+        draw_set_transform(Vector2.ZERO)
+
+
+## Where the flukes come up to the surface on the upstroke, they break it.
+func _draw_fluke_foam(swimmer: Swimmer, surface: float) -> void:
+    var lift := _mira_body.fluke_lift() * MIRA_LENGTH
+    if lift <= 0.05:
+        return
+    var tail := project(
+        swimmer.x - atan(swimmer.heading) * MIRA_LENGTH * 0.55,
+        surface,
+        swimmer.z - MIRA_LENGTH * 0.55
+    )
+    if tail.z == 0.0:
+        return
+    var white := Color(1, 1, 1, clampf(lift * 2.0, 0.0, 0.55))
+    for k in 9:
+        var a := k * TAU / 9.0 + time * 2.0
+        var r := (0.3 + 0.15 * sin(k * 2.3)) * tail.z
+        draw_circle(
+            Vector2(tail.x, tail.y) + Vector2(cos(a), sin(a) * 0.4) * r,
+            maxf(1.0, 0.045 * tail.z),
+            white
+        )
+
+
+## A blow: a puff of mist rising and spreading from the blowhole, drifting with the wind.
+func _draw_blows() -> void:
+    for b in _blows:
+        var u := b.w / BLOW_TIME
+        for k in 9:
+            var a := k * TAU / 9.0
+            var rise := 0.4 + 1.3 * sqrt(u)
+            var spread := 0.1 + 0.45 * u
+            var at := project(
+                b.x + cos(a) * spread + u * 0.4,
+                b.y + rise * (0.7 + 0.3 * sin(a * 2.0)),
+                b.z + sin(a) * spread
+            )
+            if at.z == 0.0:
+                continue
+            draw_circle(
+                Vector2(at.x, at.y),
+                maxf(1.5, (0.12 + 0.25 * u) * at.z),
+                Color(1, 1, 1, 0.55 * (1.0 - u) * (1.0 - u))
+            )
+
+
+func _draw_nona(item: Level.Item, surface: float) -> void:
+    var breath := _nona_body.surfacing()
+    var shown := _nona_picture.show_dolphin(
+        _camera,
+        Vector3(item.x, surface - AWASH + breath.x * MIRA_LENGTH * 1.1, item.z),
+        MIRA_LENGTH * 1.1,
+        PI + 0.25 * sin(time * 0.4),
+        breath.y,
+        0.0,
+        _nona_body,
+        surface,
+        level.palette["water"] as Color
+    )
+    if shown:
+        var fog := _fog(item.z - _camera.z)
+        draw_texture_rect(
+            _nona_picture.get_texture(), _nona_picture.screen_rect, false, Color(1, 1, 1, 1.0 - fog)
+        )
 
 
 func _draw_splash(splash: Level.Splash) -> void:
@@ -412,4 +628,4 @@ func _draw_item(item: Level.Item) -> void:
                 Color(1.0, 0.85, 0.3, 0.6 + 0.4 * sin(time * 2.0))
             )
         "nona":
-            SeaBed.draw_friend(self, p, s, time)
+            _draw_nona(item, surface)
