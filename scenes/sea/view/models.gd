@@ -27,7 +27,7 @@ const FILES := {
 }
 
 ## The fish which have a model of their own: assets/models/<kind>.glb, one mesh.
-const FISH_FILES := ["mullet", "sea_bream", "sardine", "garfish", "flatfish"]
+const FISH_FILES := ["mullet", "sea_bream", "sardine", "garfish", "flatfish", "hake"]
 
 
 ## The mesh of a kind of fish from its model, or null until it exists.
