@@ -66,7 +66,34 @@ python3 dev/map/make_region.py --region losinj
 
 ## The models of the animals and the boats
 
-The animals, the boats and the things other than the dolphins are simple shapes built in `scenes/sea/view/models.gd` until their models exist. A model goes into `assets/models/<name>.glb` (in metres, +Y up, the front to +Z, its parts as separate objects named as in the prompts), with the names in `Models.FILES`; the game picks it up instead of the shape and scales it to the creature's length. Made so far: `kora_turtle`, `jegi_conger`, `blue_shark`, `gull`, `griffon_vulture`; still shapes: `research_boat`, `fishing_boat`, `sailing_boat`, `castaway`. `Models.swim` moves their parts (Kora's flippers, the shark's tail, the wings) about pivots where the parts meet the body; Godot makes the lower-poly levels of detail of every model on import.
+The animals, the boats and the things other than the dolphins are simple shapes built in `scenes/sea/view/models.gd` until their models exist. A model goes into `assets/models/<name>.glb` (in metres, +Y up, the front to +Z, its parts as separate objects named as in the prompts), with the names in `Models.FILES`; the game picks it up instead of the shape and scales it to the creature's length. Made so far: `kora_turtle`, `jegi_conger`, `blue_shark`, `gull`, `griffon_vulture`, `research_boat` (the yellow boat); still shapes: `octopus` (Oki), `fishing_boat`, `sailing_boat`, `castaway`. `Models.swim` moves their parts (Kora's flippers, the shark's tail, the wings) about pivots where the parts meet the body; Godot makes the lower-poly levels of detail of every model on import.
+
+The fish (`Models.FISH_FILES`: one mesh each) are drawn many at once (a `MultiMesh` per kind) with `scenes/sea/view/fish.gdshader`, which bends the body in a wave toward the tail (up and down for the flatfish) and gives every fish its own shade, brightness and mottling, a darker back, a paler belly and a silver glint in the sun, so that no two fish of a shoal look alike. To look at every kind:
+
+```
+$GODOT --path . --resolution 1920x1080 --script dev/pictures/fish_preview.gd -- fish.png
+```
+
+## The small life of the sea
+
+`Drifters` (`scenes/rules/drifters.gd`) holds the rules of the small life: jellyfish in their blooms (they sting Mira when she swims into them, never while she leaps), seahorses and pen shells in the meadows, lobsters on the rocky floor (they face Mira and flee backward with a flip of the tail when she comes too fast), and the sea fans on the cliffs. Where they live is in the region's data (`blooms`, `seahorses`, `pen_shells`, `lobsters`, `gorgonians`: a place and how many). `SmallLife` (`scenes/sea/view/small_life.gd`) draws them, each kind as one `MultiMesh` with a shader of its own; they live under the water, so they are drawn over it, veiled toward the colour of the sea by hand.
+
+* **The jellyfish** (`JellyRig`, `jellyfish.gdshader`) are rigged at their tentacles: the rig finds the eight long tentacles and the four oral arms of the model and cuts each into ten segments. For the nearest six jellies, the tentacles are chains of points in the water (Verlet, with drag toward the flow, keeping their length and bending only a little): the water flows down from the beating bell, rolls in a ring vortex below it, swirls in slow eddies, and is pushed aside by Mira's wake. The offsets go to the shader in a float texture; the other jellies wave procedurally. Tentacles thinner than a pixel and a half are drawn that wide, fainter in proportion, so that they stay unbroken lines instead of dots (the width of a pixel at each jelly is computed on the CPU).
+* **The lobsters** (`LobsterRig`, `lobster.gdshader`) are rigged at their ten legs: the rig splits the model into its pieces (the legs reach the floor, the feelers are in front, the tail behind) and the shader walks the legs in a wave from back to front, each pair half a step after the other side, folds the knees, sways the feelers and flips the tail.
+* **The sea fans** (`gorgonian.gdshader`) are the one model, made different by the shader: every fan is cut to its own wavy outline around its foot, bowed and twisted, swaying, in one of four colours (red, purple, red with yellow tips, yellow); 3 to 5 fans grow from one foot into a colony.
+
+To look at the jellyfish (still, or in Mira's wake) and at a lobster walking and fleeing:
+
+```
+$GODOT --path . --resolution 1920x1080 --script dev/pictures/jelly_preview.gd -- jelly.png [wake]
+$GODOT --path . --resolution 1920x1080 --script dev/pictures/lobster_preview.gd -- lobster.png
+```
+
+To start the game right in front of something, give `--at=<place, character, jelly, seahorse, pen_shell, lobster or gorgonian>`, e.g. `$GODOT --path . -- --no-camera --new --at=jelly` (also with `screenshot.gd`).
+
+## The shoals
+
+The fish of a shoal school as boids (`Shoal.school`): each keeps apart from its nearest neighbours, swims along with them and toward them, and the shoal follows a leader which roams its home. When Mira comes near, the fish that see her take fright; the fright spreads to their neighbours as by diffusion and fades over a few seconds, so that a wave of panic runs through the shoal, it bursts apart to the sides of her path (the "fountain") and closes again behind her.
 
 ## The coasts and the crowd
 
@@ -74,6 +101,12 @@ Mira never swims onto the land: every step is checked on the land itself (4 metr
 
 ```
 $GODOT --headless --path . --script dev/rules/test_coast.gd
+```
+
+Oki the octopus is shy: when Mira comes near fast, Oki turns pale and hides, and does not talk until calm again. `dev/rules/test_oki.gd` lets the bot do Oki's errand and checks that a rushing Mira makes Oki hide (the step `shy` of the checks):
+
+```
+$GODOT --headless --path . --script dev/rules/test_oki.gd
 ```
 
 ## The frame rate
@@ -103,6 +136,23 @@ To look at the dolphin close up, from the angle of the game and from the side, o
 
 ```
 $GODOT --path . --resolution 1920x1080 --script dev/pictures/dolphin_preview.gd -- preview.png [far] [turn]
+```
+
+## The icon and the packages
+
+The icon of the game is rendered from its own models: Mira leaping from the sea of Lošinj (`dev/icon/render_icon.gd`). `dev/icon/make_icon.py` renders it, cuts it to a rounded square and writes `icon.png` (the window and Linux), `icon.ico` (the Windows executable), `icon.icns` (the macOS app) and `dev/packaging/web/favicon.ico` (for a web page of the game: Godot cannot export a C# game to the web):
+
+```
+GODOT=$GODOT venv/bin/python -I dev/icon/make_icon.py
+```
+
+`export_presets.cfg` exports the game for Linux, Windows and macOS into `build/` (ignored by Git), with the icons; it needs the export templates of Godot 4.6.2 .NET (Editor → Manage Export Templates). The coasts (`data/regions/*/coast.json`) are not resources, so the presets include them explicitly. On Windows the camera needs the extension next to the executable (`addons/CameraServerExtension/`), as in Baugenossen's `dev/package.py`.
+
+On Linux, install an export for yourself with its launcher in the applications menu (`dev/packaging/linux/be-a-dolphin.desktop`, with the paths filled in) and the icon in the icon theme:
+
+```
+dev/packaging/linux/install.sh [<folder of the export>]   # default: build/linux; into ~/.local/share
+dev/packaging/linux/install.sh --uninstall
 ```
 
 ## Checks

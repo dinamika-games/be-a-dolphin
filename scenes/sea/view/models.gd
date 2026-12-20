@@ -24,6 +24,7 @@ const FILES := {
     "sailing_2": "sailing_boat",
     "person": "castaway",
     "vulture": "griffon_vulture",
+    "octopus": "octopus",
 }
 
 ## The fish which have a model of their own: assets/models/<kind>.glb, one mesh.
@@ -32,8 +33,20 @@ const FISH_FILES := ["mullet", "sea_bream", "sardine", "garfish", "flatfish", "h
 
 ## The mesh of a kind of fish from its model, or null until it exists.
 static func fish_mesh(kind: String) -> Mesh:
-    var path := "%s/%s.glb" % [DIRECTORY, kind]
-    if not kind in FISH_FILES or not ResourceLoader.exists(path):
+    return made_mesh(kind) if kind in FISH_FILES else null
+
+
+## The texture of a made mesh (its colour atlas).
+static func made_texture(mesh: Mesh) -> Texture2D:
+    var material := mesh.surface_get_material(0) as BaseMaterial3D
+    return material.albedo_texture if material != null else null
+
+
+## The mesh of a made model of one piece (a fish, a jellyfish), or null if it
+## is not made yet.
+static func made_mesh(file: String) -> Mesh:
+    var path := "%s/%s.glb" % [DIRECTORY, file]
+    if not ResourceLoader.exists(path):
         return null
     var scene: Node = (load(path) as PackedScene).instantiate()
     var found := scene.find_children("*", "MeshInstance3D", true, false)
@@ -78,6 +91,9 @@ static func make(kind: String, id: String, length: float, colour: Color) -> Node
                 var made := _length_of(model)
                 if made > 0.01:
                     model.scale = Vector3.ONE * (length / made)
+                # A boat sits in the water, not on it.
+                if kind == "boat":
+                    model.position.y = -0.25
                 holder.add_child(model)
                 return holder
     match kind:
@@ -95,7 +111,64 @@ static func make(kind: String, id: String, length: float, colour: Color) -> Node
             return person()
         "net":
             return net(length)
+        "octopus":
+            return octopus(length, colour)
     return _blob(length, colour)
+
+
+## Oki: a soft mantle with two golden eyes, and eight arms spread on the rock,
+## each on a pivot where it meets the body (named as in the prompt, so that
+## `swim` curls them alike in the made model).
+static func octopus(length: float, colour: Color) -> Node3D:
+    var root := Node3D.new()
+    var size := length / 0.6
+    var body := Node3D.new()
+    body.scale = Vector3.ONE * size
+    root.add_child(body)
+    var mantle := _part(_sphere(), colour, Vector3(0, 0.1, -0.05), Vector3(0.18, 0.16, 0.24), body)
+    mantle.name = "mantle"
+    for side: float in [-1.0, 1.0]:
+        var eye := _part(
+            _sphere(),
+            Color(0.95, 0.8, 0.3),
+            Vector3(side * 0.06, 0.1, 0.07),
+            Vector3(0.035, 0.035, 0.035),
+            body
+        )
+        eye.name = "eye"
+    for k in 8:
+        var angle := TAU * (float(k) + 0.5) / 8.0
+        var pivot := Node3D.new()
+        pivot.name = "arm_%d_Pivot" % (k + 1)
+        pivot.position = Vector3(sin(angle) * 0.05, 0.02, cos(angle) * 0.05)
+        pivot.rotation.y = angle
+        body.add_child(pivot)
+        var arm := _part(_sphere(), colour, Vector3(0, 0, 0.14), Vector3(0.04, 0.03, 0.28), pivot)
+        arm.name = "arm_%d" % (k + 1)
+    return root
+
+
+## Fades every part of a model by `amount` to `colour` (a shy octopus to the
+## grey of the rock), but the eyes.
+static func tint(model: Node3D, colour: Color, amount: float) -> void:
+    for node in model.find_children("*", "MeshInstance3D", true, false):
+        var mesh := node as MeshInstance3D
+        if mesh.name == "eye":
+            continue
+        var material := mesh.material_override as StandardMaterial3D
+        if material == null:
+            var source := mesh.mesh.surface_get_material(0) if mesh.mesh != null else null
+            if not source is StandardMaterial3D:
+                continue
+            material = (source as StandardMaterial3D).duplicate()
+            mesh.material_override = material
+            mesh.set_meta("base", material.albedo_color)
+        if not mesh.has_meta("base"):
+            mesh.set_meta("base", material.albedo_color)
+        var base: Color = mesh.get_meta("base")
+        var faded := base.lerp(colour, amount)
+        faded.a = base.a
+        material.albedo_color = faded
 
 
 static func material(colour: Color, roughness: float = 0.7) -> StandardMaterial3D:
@@ -321,6 +394,17 @@ static func net(length: float) -> Node3D:
 ## A thing in the sea: a plastic bag, or a treasure glinting on the bottom.
 static func thing(kind: String) -> Node3D:
     var root := Node3D.new()
+    if kind == "shiny":
+        # A lost spoon or ring on the sand, glinting.
+        var glint := _part(
+            _sphere(), Color(0.9, 0.92, 0.95), Vector3(0, -0.6, 0), Vector3(0.35, 0.06, 0.12), root
+        )
+        var shine := glint.material_override as StandardMaterial3D
+        shine.metallic = 1.0
+        shine.roughness = 0.15
+        shine.emission_enabled = true
+        shine.emission = Color(1.0, 1.0, 0.9) * 0.6
+        return root
     if kind == "litter":
         _part(
             _sphere(),
@@ -380,6 +464,11 @@ static func swim(holder: Node3D, kind: String, time: float, speed: float) -> voi
             _turn(model, "Head_and_Neck", Vector3(sin(phase * 0.5) * 0.05, 0.0, 0.0))
         "eel":
             model.rotation.y = PI + sin(time * (1.5 + speed)) * 0.12
+        "octopus":
+            # The arms curl slowly, each a little after the other, about the
+            # axis across each arm (made model or stand-in alike).
+            for k in 8:
+                _curl(model, "arm_%d" % (k + 1), sin(time * 0.9 + k * 0.8) * 0.25)
         "gull":
             # It glides on still wings, held a little up, and flaps for a
             # moment every few seconds; wings up is +Z for the right one.
@@ -403,6 +492,28 @@ static func swim(holder: Node3D, kind: String, time: float, speed: float) -> voi
             var sweep := time * (2.0 + speed * 0.35)
             _turn(model, "Caudal_Fin", Vector3(0.0, sin(sweep) * 0.45, 0.0))
             model.rotation.y = PI + sin(sweep - 0.6) * 0.06
+
+
+## Curls an arm (on its pivot) by `angle` about the axis across it, keeping
+## the direction it points to.
+static func _curl(model: Node3D, part: String, angle: float) -> void:
+    var pivot := model.find_child(part + "_Pivot", true, false) as Node3D
+    if pivot == null:
+        pivot = _pivot(model, part)
+        if pivot == null:
+            return
+    if not pivot.has_meta("rest"):
+        var arm := pivot.get_child(0) as MeshInstance3D
+        var along := pivot.transform.basis * (arm.transform * arm.get_aabb().get_center())
+        along.y = 0.0
+        pivot.set_meta("rest", pivot.transform.basis)
+        pivot.set_meta(
+            "across",
+            Vector3.UP.cross(along).normalized() if along.length() > 0.001 else Vector3.RIGHT
+        )
+    var rest: Basis = pivot.get_meta("rest")
+    var across: Vector3 = pivot.get_meta("across")
+    pivot.transform.basis = Basis(across, angle) * rest
 
 
 static func _turn(model: Node3D, part: String, rotation: Vector3) -> void:

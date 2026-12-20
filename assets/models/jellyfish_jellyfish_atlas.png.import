@@ -2,16 +2,19 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://kmex85vdav4c"
-path="res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex"
+uid="uid://qkd72grrcfsb"
+path="res://.godot/imported/jellyfish_jellyfish_atlas.png-946378153d62e006ee88d4b5da38b23e.ctex"
 metadata={
 "vram_texture": false
+}
+generator_parameters={
+"md5": "af3970c7e6b252ea303f9db63fb601e2"
 }
 
 [deps]
 
-source_file="res://icon.svg"
-dest_files=["res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex"]
+source_file="res://assets/models/jellyfish_jellyfish_atlas.png"
+dest_files=["res://.godot/imported/jellyfish_jellyfish_atlas.png-946378153d62e006ee88d4b5da38b23e.ctex"]
 
 [params]
 
@@ -23,7 +26,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
@@ -38,6 +41,3 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=1.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false

@@ -170,6 +170,14 @@ def coast(args: argparse.Namespace) -> bool:
     )
 
 
+def shy(args: argparse.Namespace) -> bool:
+    # Oki the octopus hides from a dolphin rushing in and gives its errand to
+    # one gliding in, and the bot finishes it.
+    return run_and_show(
+        [args.godot, "--headless", "--path", ".", "--script", "dev/rules/test_oki.gd"]
+    )
+
+
 def missions(args: argparse.Namespace) -> bool:
     # A bot plays every story mission, with the errands between, for each pace
     # of supermans (DESIGN.md, section 16).
@@ -214,6 +222,7 @@ STEPS: Dict[str, Callable[[argparse.Namespace], bool]] = {
     "check_scripts": check_scripts,
     "smoke_scenes": smoke_scenes,
     "coast": coast,
+    "shy": shy,
     "missions": missions,
 }
 

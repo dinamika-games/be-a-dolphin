@@ -9,7 +9,10 @@ extends MissionStep
 
 
 func update(world: World, run: MissionRun, _dt: float) -> bool:
-    return world.swimmer.position.distance_to(target(world, run)) < radius
+    if world.swimmer.position.distance_to(target(world, run)) >= radius:
+        return false
+    # Somebody shy (Oki) takes nothing while hiding in the rocks.
+    return character == "" or world.character(character).hiding <= 0.0
 
 
 func target(world: World, _run: MissionRun) -> Vector2:

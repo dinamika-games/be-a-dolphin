@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Version=1.4
+Name=Be a Dolphin
+GenericName=Swimming game
+Comment=Swim as a young dolphin around Lošinj, with supermans in front of the camera
+Exec=@EXEC@
+Path=@PATH@
+Icon=be-a-dolphin
+Terminal=false
+Categories=Game;Education;
+Keywords=dolphin;sea;swimming;exercise;Lošinj;
+StartupWMClass=Be a Dolphin
+StartupNotify=true

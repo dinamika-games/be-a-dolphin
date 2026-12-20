@@ -30,6 +30,10 @@ var alive := true
 var back := 0.0
 ## Each fish swims its own little circle around the shoal.
 var phase := 0.0
+## Near Mira the shoal steers it (Shoal.school): the speed it wants (metres a
+## second, INF when it swims its circle), and how frightened it is.
+var flock := Vector2.INF
+var fright := 0.0
 
 
 func step(dt: float, region: Region, mira: Vector2, rng: RandomNumberGenerator) -> void:
@@ -46,7 +50,10 @@ func step(dt: float, region: Region, mira: Vector2, rng: RandomNumberGenerator) 
     var aim := anchor + Vector2(cos(phase), sin(phase * 1.3)) * radius
     var wanted := fast * 0.3
     var to_mira := position - mira
-    if to_mira.length() < NOTICE:
+    if flock != Vector2.INF:
+        aim = position + flock.normalized() * 10.0
+        wanted = clampf(flock.length(), fast * 0.2, fast)
+    elif to_mira.length() < NOTICE:
         aim = position + to_mira.normalized() * 10.0
         wanted = fast
     elif position.distance_to(anchor) > radius * 2.5:

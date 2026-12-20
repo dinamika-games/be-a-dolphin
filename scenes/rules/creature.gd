@@ -35,7 +35,7 @@ const LINE_CHECK := 0.5
 
 var id := ""
 var name := ""
-## dolphin, turtle, eel, shark, boat, person, gull
+## dolphin, turtle, eel, octopus, shark, boat, person, gull
 var kind := "dolphin"
 var position := Vector2.ZERO
 var heading := 0.0
@@ -74,6 +74,9 @@ var bank := 0.0
 var strokes := 0
 ## Spawned for a while (a shark, a person in the water, calves of a mission).
 var temporary := false
+## A shy one (the octopus) hides this many seconds more: it is pale as the
+## rock, and does not talk.
+var hiding := 0.0
 ## Set by `Crowd` every step: where to turn to keep clear of the others (its
 ## length is how urgent it is), and the share of its speed to keep.
 var avoid := Vector2.ZERO

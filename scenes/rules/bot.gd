@@ -67,8 +67,18 @@ func decide(world: World, dt: float) -> void:
         swimmer.speed < float(SLOWER_THAN[pace])
         and since > float(NOT_SOONER[pace])
         and not (_wants_to_talk(world) and near_goal)
+        and not _near_shy(world)
     ):
         supermans = 1
+
+
+## Near somebody shy (Oki), a player glides in without kicking.
+func _near_shy(world: World) -> bool:
+    for creature in world.creatures:
+        if creature.kind == "octopus" and creature.present:
+            if creature.position.distance_to(world.swimmer.position) < World.SHY_NEAR + 25.0:
+                return true
+    return false
 
 
 func _talk(world: World, dt: float) -> void:

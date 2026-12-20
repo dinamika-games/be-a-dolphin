@@ -17,5 +17,15 @@ extends Resource
 @export var pod_size := 8
 @export var grounds: Array[Ground] = []
 @export var treasures: Array[Treasure] = []
+## Blooms of mauve stingers: place -> how many jellyfish drift there.
+@export var blooms: Dictionary[String, int] = {}
+## Seahorses in the seagrass: place -> how many hold on to the grass there.
+@export var seahorses: Dictionary[String, int] = {}
+## Noble pen shells standing in the sand of the meadows: place -> how many.
+@export var pen_shells: Dictionary[String, int] = {}
+## Spiny lobsters walking on the shallow rocky bottom: place -> how many.
+@export var lobsters: Dictionary[String, int] = {}
+## Red sea fans on the rocky bottom near the cliffs: place -> how many.
+@export var gorgonians: Dictionary[String, int] = {}
 ## The sailing boats of the summer, which make bow waves and lose people overboard.
 @export var sailing_routes: Array[String] = []

@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_oki01"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_oki02"]
+[ext_resource type="Script" path="res://scenes/missions/steps/collect_step.gd" id="3_oki03"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="4_oki04"]
+
+[sub_resource type="Resource" id="Resource_oki11"]
+script = ExtResource("3_oki03")
+thing = "shiny"
+place = "cikat"
+count = 2
+spread = 40.0
+objective = "Find shiny things in the bay of Čikat: {picked} of {count}."
+
+[sub_resource type="Resource" id="Resource_oki12"]
+script = ExtResource("4_oki04")
+character = "oki"
+radius = 10.0
+objective = "Bring them to Oki. Come slowly, or Oki hides!"
+speaker = "oki"
+done_lines = Array[String](["A spoon! And a ring! Look how they shine in my den.", "Thank you, {mira}. Come back when you find more."])
+
+[resource]
+script = ExtResource("1_oki01")
+id = "something_shiny_for_oki"
+title = "Something shiny for Oki"
+story = false
+giver = "oki"
+reputation = 7
+offer = Array[String](["My den is so dull. Grey rock, grey sand, grey rock.", "The people at the beach of Čikat drop shiny things in the sea. Would you bring me some?"])
+accept = "I will!"
+decline = "Not now."
+steps = Array[ExtResource("2_oki02")]([SubResource("Resource_oki11"), SubResource("Resource_oki12")])
+xp = 20
+reputation_points = 6
+again_after = 300.0

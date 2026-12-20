@@ -63,6 +63,7 @@ REGIONS: Dict[str, dict] = {
             "mali_losinj": (14.4685, 44.5330),
             "cikat": (14.4470, 44.5300),
             "outer_coast": (14.4480, 44.5050),
+            "octopus_rocks": (14.4462, 44.5095),
             "krivica": (14.4870, 44.5010),
             "nerezine": (14.4000, 44.6590),
             "osor": (14.3925, 44.6935),

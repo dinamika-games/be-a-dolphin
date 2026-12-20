@@ -48,6 +48,9 @@ const SUN_ROTATION := Vector3(-0.8378, 2.618, 0.0)
 ## The griffon vultures of Cres circle high over their cliffs (DESIGN.md,
 ## sections 1 and 2): a landmark seen from afar, with no part in the rules.
 const VULTURES := 3
+## Oki sits on the rocks this far below the surface, and fades to this grey.
+const OCTOPUS_DEPTH := -0.8
+const ROCK_GREY := Color(0.52, 0.5, 0.46)
 
 var world: World = null
 var controls: SwimControls = null
@@ -79,12 +82,14 @@ var _vulture_centre := Vector3.ZERO
 ## (assets/models/<kind>.glb, see Models.fish_mesh) or, until it exists, as a
 ## tinted shape.
 var _fish_views := {}
+var _small_life: SmallLife
 
 
 func _ready() -> void:
     _set_up_resolution()
     var fresh := false
     var pace := "typical"
+    var at := ""
     for arg in OS.get_cmdline_user_args():
         if arg == "--autopilot":
             _autopilot = true
@@ -92,6 +97,8 @@ func _ready() -> void:
             fresh = true
         elif arg.begins_with("--pace="):
             pace = arg.trim_prefix("--pace=")
+        elif arg.begins_with("--at="):
+            at = arg.trim_prefix("--at=")
     var data: RegionData = load(REGION)
     world = World.new(data, MissionRunner.load_catalog(), int(Time.get_unix_time_from_system()))
     if not _autopilot and not fresh and FileAccess.file_exists(SAVE):
@@ -99,6 +106,8 @@ func _ready() -> void:
         if saved is Dictionary:
             world.from_dict(saved)
     world.begin()
+    if at != "":
+        _start_at(at)
     if _autopilot:
         bot = Bot.new(pace)
     controls = SwimControls.new(get_node_or_null("/root/Vision/Service"))
@@ -119,12 +128,47 @@ func _ready() -> void:
     add_child(camera)
     camera.make_current()
     _build_fish()
+    _small_life = SmallLife.new()
+    add_child(_small_life)
+    _small_life.build(world)
 
     var layer := CanvasLayer.new()
     add_child(layer)
     _hud = Hud.new()
     _hud.sea = self
     layer.add_child(_hud)
+
+
+## For screenshots: Mira starts a few metres from a place, a character, the
+## first jellyfish ("jelly"), seahorse ("seahorse"), pen shell ("pen_shell")
+## lobster ("lobster") or sea fan ("gorgonian"), facing it.
+func _start_at(what: String) -> void:
+    var target := Vector2.INF
+    if what == "jelly" and not world.drifters.jellies.is_empty():
+        target = world.drifters.jellies[0]
+    elif what == "seahorse" and not world.drifters.seahorses.is_empty():
+        target = world.drifters.seahorses[0]
+    elif what == "pen_shell" and not world.drifters.pen_shells.is_empty():
+        target = world.drifters.pen_shells[0]
+    elif what == "lobster" and not world.drifters.lobsters.is_empty():
+        target = world.drifters.lobsters[0]
+    elif what == "gorgonian" and not world.drifters.gorgonians.is_empty():
+        target = world.drifters.gorgonians[0]
+    elif world.characters.has(what):
+        target = world.character(what).position
+    elif world.region.has_place(what):
+        target = world.region.place(what)
+    if target == Vector2.INF:
+        push_error("No place, character, jelly or seahorse called %s" % what)
+        return
+    for angle in range(0, 360, 30):
+        var from := target - Vector2.from_angle(deg_to_rad(angle)) * 6.0
+        if not world.region.is_land(from):
+            world.swimmer.position = from
+            var to := target - from
+            world.swimmer.heading = atan2(to.x, to.y)
+            world.swimmer.speed = 0.0
+            return
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -186,6 +230,7 @@ func _process(delta: float) -> void:
     _draw_mira(dt)
     _draw_creatures(dt)
     _draw_fish()
+    _small_life.draw(dt)
     _draw_things()
     _draw_splashes(dt)
     _follow(dt)
@@ -386,6 +431,7 @@ func _build_fish() -> void:
         var multimesh := MultiMesh.new()
         multimesh.transform_format = MultiMesh.TRANSFORM_3D
         multimesh.use_colors = made == null
+        multimesh.use_custom_data = made != null
         multimesh.mesh = made if made != null else _fish_shape()
         multimesh.instance_count = 200
         multimesh.visible_instance_count = 0
@@ -395,6 +441,15 @@ func _build_fish() -> void:
         view.set_meta("made", made != null)
         if made != null:
             view.set_meta("length", Models.length_of_mesh(made))
+            # Each swims with its body and has its own look (fish.gdshader).
+            var material := ShaderMaterial.new()
+            material.shader = load("res://scenes/sea/view/fish.gdshader")
+            material.set_shader_parameter("atlas", Models.made_texture(made))
+            material.set_shader_parameter("head", made.get_aabb().end.z)
+            material.set_shader_parameter("tail", made.get_aabb().position.z)
+            material.set_shader_parameter("flatfish", kind == "flatfish")
+            material.set_shader_parameter("to_sun", _to_sun)
+            view.material_override = material
         add_child(view)
         _fish_views[kind] = view
 
@@ -539,10 +594,14 @@ func _pose_view(creature: Creature, view: Node3D, dt: float) -> void:
         y = -0.35
     elif creature.kind == "boat":
         y = sin(world.time * 1.3 + creature.length) * 0.08
+    elif creature.kind == "octopus":
+        y = OCTOPUS_DEPTH
     view.position = Vector3(creature.position.x, y, -creature.position.y)
     view.rotation.y = -creature.heading
-    if creature.kind in ["turtle", "eel", "shark", "gull"]:
+    if creature.kind in ["turtle", "eel", "shark", "gull", "octopus"]:
         Models.swim(model, creature.kind, Time.get_ticks_msec() / 1000.0, creature.speed)
+    if creature.kind == "octopus":
+        _pale(creature, model, dt)
     if creature.kind == "boat":
         view.rotation.z = -creature.bank * 0.05
     var shell := view.get_node("Shell") as Node3D
@@ -561,6 +620,20 @@ func _pose_view(creature: Creature, view: Node3D, dt: float) -> void:
         (view.get_node("FlankLeft") as Node3D).visible = near and aside and not right
 
 
+## A hiding octopus fades to the grey of the rock and draws its arms in; it
+## takes its colour back slowly when Mira waits.
+func _pale(creature: Creature, model: Node3D, dt: float) -> void:
+    var was := float(model.get_meta("pale", 0.0))
+    var pale := move_toward(
+        was, 1.0 if creature.hiding > 0.0 else 0.0, dt * (4.0 if creature.hiding > 0.0 else 0.7)
+    )
+    if is_equal_approx(pale, was) and model.has_meta("pale"):
+        return
+    model.set_meta("pale", pale)
+    Models.tint(model, ROCK_GREY, pale)
+    model.scale = Vector3.ONE * lerpf(1.0, 0.75, pale)
+
+
 func _draw_fish() -> void:
     var at := world.swimmer.position
     var counts := {}
@@ -577,11 +650,13 @@ func _draw_fish() -> void:
         var depth := -1.6 if flat else -0.5 - 0.3 * sin(one.phase * 3.0)
         var basis: Basis
         if bool(view.get_meta("made")):
-            # A made model faces +Z, ours -Z; scaled to the length of its kind.
-            var scale := size / maxf(float(view.get_meta("length")), 0.01)
+            # A made model faces +Z, ours -Z; scaled to the length of its kind,
+            # give or take, and swimming with its body (fish.gdshader).
+            var own := fposmod(one.get_instance_id() * 0.6180339, 1.0)
+            var scale := size / maxf(float(view.get_meta("length")), 0.01) * (0.85 + 0.3 * own)
             basis = Basis(Vector3.UP, PI - one.heading).scaled_local(Vector3.ONE * scale)
-            # It sways as it swims.
-            basis = basis * Basis(Vector3.UP, sin(one.phase * 8.0) * 0.15)
+            var top: float = Fish.KINDS[one.kind]["speed"]
+            multimesh.set_instance_custom_data(count, Color(own, one.speed / top, 0, 0))
         else:
             basis = Basis(Vector3.UP, -one.heading).scaled_local(
                 Vector3(size * (0.6 if flat else 0.25), size * (0.1 if flat else 0.3), size) * 1.6

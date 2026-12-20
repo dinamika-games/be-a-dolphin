@@ -1,0 +1,34 @@
+shader_type spatial;
+// The seahorse: it hangs upright in the seagrass, its tail curling and
+// uncurling slowly, and its little dorsal fin beats so fast that it shimmers.
+// Drawn over the water (which would hide it), veiled by the sea in here.
+render_mode blend_mix, depth_draw_always, cull_disabled, unshaded, shadows_disabled;
+
+uniform sampler2D atlas : source_color, filter_linear_mipmap;
+// Below this height is the tail; behind this depth (to -Z) the dorsal fin.
+uniform float tail_y = -0.02;
+uniform float fin_z = -0.014;
+uniform vec3 sea : source_color = vec3(0.1, 0.55, 0.6);
+uniform float veil = 0.3;
+
+void vertex() {
+    float phase = INSTANCE_CUSTOM.x;
+    vec3 v = VERTEX;
+    if (v.y < tail_y) {
+        // The tail curls forward, more towards its tip.
+        float d = (tail_y - v.y) / 0.04;
+        float curl = (0.6 + 0.4 * sin(TIME * 0.6 + phase * 6.283)) * d * d * 0.02;
+        v.z += curl;
+        v.y += curl * 0.4;
+    }
+    if (v.z < fin_z && abs(v.y) < 0.025) {
+        v.x += sin(TIME * 40.0 + v.y * 400.0) * 0.0025 * ((fin_z - v.z) / 0.012);
+    }
+    VERTEX = v;
+}
+
+void fragment() {
+    vec4 colour = texture(atlas, UV);
+    ALBEDO = mix(colour.rgb * 1.05, sea, veil);
+    ALPHA = 1.0;
+}

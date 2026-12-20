@@ -138,8 +138,21 @@ length = 1.8
 colour = Color(0.3, 0.28, 0.25, 1)
 cruise = 0.0
 top = 0.0
-greetings = Array[String](["Who knocks at my cave? Ah, the young dolphin."])
-greeting_steps = Array[int]([1])
+greetings = Array[String](["Who knocks at my cave? Ah, the young dolphin.", "My neighbour Oki lives in the rocks to the north. Come slowly, or you will see only a rock!"])
+greeting_steps = Array[int]([1, 7])
+
+[sub_resource type="Resource" id="Resource_oki01"]
+script = ExtResource("1_hal8y")
+id = "oki"
+name = "Oki"
+kind = "octopus"
+home = "octopus_rocks"
+length = 0.6
+colour = Color(0.62, 0.3, 0.2, 1)
+cruise = 0.0
+top = 0.0
+greetings = Array[String](["Oh! You came gently. Nobody comes gently.", "Have you seen anything shiny? Spoons, rings, the lids of jars?"])
+greeting_steps = Array[int]([1, 7])
 
 [sub_resource type="Resource" id="Resource_ss5gg"]
 script = ExtResource("1_hal8y")
@@ -317,6 +330,28 @@ title = "Lošinj and Cres"
 home = "veli_losinj"
 coves = Array[String](["krivica", "rovenska", "ilovik"])
 open_sea = "open_sea"
-characters = Array[ExtResource("1_hal8y")]([SubResource("Resource_qoa4e"), SubResource("Resource_vmoku"), SubResource("Resource_p6swm"), SubResource("Resource_5b7bo"), SubResource("Resource_gqmmc"), SubResource("Resource_juxn1"), SubResource("Resource_bc1p2"), SubResource("Resource_pn28q"), SubResource("Resource_k26bm"), SubResource("Resource_eyl6s"), SubResource("Resource_lpi5v"), SubResource("Resource_ss5gg"), SubResource("Resource_78ix7"), SubResource("Resource_oltij"), SubResource("Resource_t3tsq"), SubResource("Resource_og5vi"), SubResource("Resource_ljpgf"), SubResource("Resource_1re7x")])
+blooms = Dictionary[String, int]({
+"east_sea": 14,
+"open_sea": 24
+})
+seahorses = Dictionary[String, int]({
+"cikat": 4,
+"ilovik_meadow": 6
+})
+gorgonians = Dictionary[String, int]({
+"cres_cliffs": 10,
+"outer_coast": 9,
+"south_cape": 6,
+"srakane": 7
+})
+lobsters = Dictionary[String, int]({
+"krivica": 3,
+"outer_coast": 4
+})
+pen_shells = Dictionary[String, int]({
+"cikat": 3,
+"ilovik_meadow": 5
+})
+characters = Array[ExtResource("1_hal8y")]([SubResource("Resource_qoa4e"), SubResource("Resource_vmoku"), SubResource("Resource_p6swm"), SubResource("Resource_5b7bo"), SubResource("Resource_gqmmc"), SubResource("Resource_juxn1"), SubResource("Resource_bc1p2"), SubResource("Resource_pn28q"), SubResource("Resource_k26bm"), SubResource("Resource_eyl6s"), SubResource("Resource_lpi5v"), SubResource("Resource_oki01"), SubResource("Resource_ss5gg"), SubResource("Resource_78ix7"), SubResource("Resource_oltij"), SubResource("Resource_t3tsq"), SubResource("Resource_og5vi"), SubResource("Resource_ljpgf"), SubResource("Resource_1re7x")])
 grounds = Array[ExtResource("2_o8oro")]([SubResource("Resource_ebxmo"), SubResource("Resource_ey28q"), SubResource("Resource_itn6n"), SubResource("Resource_6rxbt"), SubResource("Resource_21jit"), SubResource("Resource_w7q3x"), SubResource("Resource_1622q"), SubResource("Resource_3xypc")])
 treasures = Array[ExtResource("4_ojvsi")]([SubResource("Resource_40mri"), SubResource("Resource_7dydg"), SubResource("Resource_3k5wy")])

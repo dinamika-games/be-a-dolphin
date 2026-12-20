@@ -25,6 +25,11 @@ enum Phase {
 const LUNGE_REACH := 6.0
 ## Talking starts this near somebody with a shell, after this long without a superman.
 const TALK_NEAR := 11.0
+## A shy one hides when Mira rushes this near, faster than this share of her
+## top speed, for this many seconds: she must come gently (DESIGN.md, section 4).
+const SHY_NEAR := 18.0
+const SHY_SPEED := 0.6
+const HIDE_TIME := 4.0
 const TALK_AFTER := 2.0
 ## After a bite she rests this long.
 const REST := 30.0
@@ -72,6 +77,8 @@ var shoals: Array[Shoal] = []
 var fish: Array[Fish] = []
 ## Things in the sea: {"kind", "id", "position"}; "litter" or a treasure's id.
 var things: Array[Dictionary] = []
+## The jellyfish and the seahorses.
+var drifters: Drifters
 ## The treasure Mira carries in her beak ("" none).
 var carrying := ""
 
@@ -114,6 +121,7 @@ func _init(region_data: RegionData, missions: Array[Mission], seed_value: int = 
         things.append(
             {"kind": "treasure", "id": treasure.id, "position": region.place(treasure.place)}
         )
+    drifters = Drifters.new(region, data, rng)
     _next_rescue = rng.randf_range(RESCUE_EVERY.x, RESCUE_EVERY.y)
     _next_shark = rng.randf_range(SHARK_EVERY.x, SHARK_EVERY.y)
     _apply_body()
@@ -180,6 +188,7 @@ func step(dt: float, supermans: int, player_bank: float, holding: bool) -> void:
     _swum_xp()
     _step_creatures(dt)
     _step_fish(dt)
+    _step_drifters(dt)
     if tag.step(dt, swimmer):
         _tag_over()
     _step_sharks(dt)
@@ -190,6 +199,19 @@ func step(dt: float, supermans: int, player_bank: float, holding: bool) -> void:
     runner.step(self, dt)
     _update_shells()
     _maybe_talk()
+
+
+## A mauve stinger makes Mira wobble and slow down; a seahorse is a sight.
+func _step_drifters(dt: float) -> void:
+    if drifters.step(dt, time, swimmer, region) and swimmer.wobble <= 0.0:
+        swimmer.bump()
+        _event("stung", {"at": swimmer.position})
+        if not _talked_to.has("stung"):
+            _talked_to["stung"] = time
+            remark("", tr("Ouch! A mauve stinger. Swim around the jellyfish, or leap over them."))
+    drifters.step_lobsters(dt, swimmer, region, rng)
+    if drifters.sees_seahorse(swimmer):
+        remark("", tr("A seahorse! It holds on to the seagrass with its tail."))
 
 
 func take_events() -> Array[Dictionary]:
@@ -323,6 +345,7 @@ func spawn_shoal(
     shoal.anchor = at
     shoal.radius = radius
     shoal.herded = herded
+    shoal.leader_phase = rng.randf() * TAU
     for k in count:
         var one := Fish.new()
         one.kind = kind
@@ -483,7 +506,7 @@ func _add_character(spec: CharacterData) -> void:
     if not spec.route.is_empty():
         creature.route = places_of(spec.route)
         creature.mode = Creature.Mode.ROUTE
-    elif spec.kind in ["eel", "net", "boat"]:
+    elif spec.kind in ["eel", "octopus", "net", "boat"]:
         creature.mode = Creature.Mode.IDLE
         creature.position = creature.home
         creature.cruise = 0.0
@@ -622,11 +645,36 @@ func _step_creatures(dt: float) -> void:
         if creature.present:
             creature.step(dt, region, rng)
     Crowd.separate(creatures, swimmer, region)
+    _step_shy(dt)
+
+
+## The octopus hides in the rocks when Mira rushes at it, and comes out when
+## she waits or comes slowly.
+func _step_shy(dt: float) -> void:
+    for creature in creatures:
+        if creature.kind != "octopus":
+            continue
+        var rushing := swimmer.speed > SHY_SPEED and not swimmer.is_leaping()
+        if rushing and creature.position.distance_to(swimmer.position) < SHY_NEAR:
+            if creature.hiding <= 0.0:
+                _event("hid", {"at": creature.position})
+                if time - float(_talked_to.get("hid_" + creature.id, -1000.0)) > 60.0:
+                    _talked_to["hid_" + creature.id] = time
+                    remark(
+                        "",
+                        tr("{name} hid in the rocks. Come slowly, and wait.").format(
+                            {"name": creature.name}
+                        )
+                    )
+            creature.hiding = HIDE_TIME
+        else:
+            creature.hiding = maxf(0.0, creature.hiding - dt)
 
 
 func _step_fish(dt: float) -> void:
     for shoal in shoals:
         shoal.step(dt, region, swimmer.position)
+        shoal.school(dt, swimmer.position, swimmer.forward(), rng)
     for one in fish:
         one.step(dt, region, swimmer.position, rng)
     # The shoals the pod herded to a hungry Mira do not come back.
@@ -806,6 +854,8 @@ func _maybe_talk() -> void:
     for id: String in characters:
         var creature: Creature = characters[id]
         if not creature.present or creature.position.distance_to(swimmer.position) > TALK_NEAR:
+            continue
+        if creature.hiding > 0.0:
             continue
         var offer := runner.offer_from(id, reputation.step())
         if offer != null:
