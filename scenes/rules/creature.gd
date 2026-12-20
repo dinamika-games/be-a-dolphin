@@ -158,7 +158,8 @@ func _next_on_way(region: Region, to: Vector2) -> Vector2:
     # Whether the line is clear is asked again only now and then: it samples
     # the whole line, and a target may be kilometres away.
     if _line_wait <= 0.0 or _line_to.distance_to(to) > 20.0:
-        _line_clear = region.clear_line(position, to, 4.0)
+        # A big ship keeps more water on either side of its line.
+        _line_clear = region.clear_line(position, to, maxf(4.0, length * 0.25))
         _line_to = to
         _line_wait = LINE_CHECK
     if _line_clear:
@@ -185,10 +186,11 @@ func _steer(dt: float, region: Region, aim: Vector2, wanted_speed: float) -> voi
     var turn := 0.0
     if to.length_squared() > 0.25:
         turn = wrapf(atan2(to.x, to.y) - heading, -PI, PI)
-    # Turn away from the coast ahead.
-    var ahead := position + forward() * COAST_TURN
+    # Turn away from the coast ahead (a big ship looks a length ahead).
+    var look := maxf(COAST_TURN, length)
+    var ahead := position + forward() * look
     var room := region.distance(ahead)
-    if room < COAST_TURN * 0.5:
+    if room < look * 0.5:
         var away := region.away_from_coast(ahead)
         var side := -signf(forward().cross(away))
         turn += (side if side != 0.0 else 1.0) * 1.5

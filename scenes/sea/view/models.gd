@@ -22,10 +22,24 @@ const FILES := {
     "fishing_boat": "fishing_boat",
     "sailing_1": "sailing_boat",
     "sailing_2": "sailing_boat",
+    "ferry": "ferry",
     "person": "castaway",
     "vulture": "griffon_vulture",
     "octopus": "octopus",
+    "ghost_net": "ghost_net",
 }
+
+## The height of the waterline above the origin of a made model (in the
+## metres of its file), for those whose origin is not at the waterline: the
+## sailing boat stands on the bottom of its keel, the ferry on its hull, the
+## castaway on her feet (her shoulders are out of the water). The other boats
+## sit 0.25 m deep.
+const WATERLINES := {
+    "sailing_boat": 1.75, "ferry": 1.8, "castaway": 0.98, "ghost_net": 0.75, "net": 4.2
+}
+## The nets move with the water (net.gdshader): a fishing net hangs from its
+## floats, a ghost net is a heap.
+const NETS := {"net": true, "ghost_net": false}
 
 ## The fish which have a model of their own: assets/models/<kind>.glb, one mesh.
 const FISH_FILES := ["mullet", "sea_bream", "sardine", "garfish", "flatfish", "hake"]
@@ -62,6 +76,15 @@ static func length_of_mesh(mesh: Mesh) -> float:
 
 ## The length (along Z) of all the meshes of a model.
 static func _length_of(model: Node3D) -> float:
+    return _extent_of(model, 2)
+
+
+## The height (along Y) of all the meshes of a model.
+static func _height_of(model: Node3D) -> float:
+    return _extent_of(model, 1)
+
+
+static func _extent_of(model: Node3D, axis: int) -> float:
     var low := INF
     var high := -INF
     var stack: Array[Node] = [model]
@@ -71,8 +94,8 @@ static func _length_of(model: Node3D) -> float:
         if node is MeshInstance3D:
             var mesh := node as MeshInstance3D
             var box := mesh.transform * mesh.get_aabb()
-            low = minf(low, box.position.z)
-            high = maxf(high, box.end.z)
+            low = minf(low, box.position[axis])
+            high = maxf(high, box.end[axis])
     return high - low if high > low else 0.0
 
 
@@ -88,11 +111,17 @@ static func make(kind: String, id: String, length: float, colour: Color) -> Node
                 # the creature has in the game.
                 var holder := Node3D.new()
                 model.rotation.y = PI
-                var made := _length_of(model)
+                # A person's length is her height, a net's its longest side.
+                var made := _height_of(model) if kind == "person" else _length_of(model)
+                if NETS.has(FILES[key]):
+                    made = _extent_of(model, Vector3.AXIS_X)
+                    moving_net(model, NETS[FILES[key]])
                 if made > 0.01:
                     model.scale = Vector3.ONE * (length / made)
                 # A boat sits in the water, not on it.
-                if kind == "boat":
+                if WATERLINES.has(FILES[key]):
+                    model.position.y = -WATERLINES[FILES[key]] * model.scale.y
+                elif kind == "boat":
                     model.position.y = -0.25
                 holder.add_child(model)
                 return holder
@@ -391,6 +420,42 @@ static func net(length: float) -> Node3D:
     return root
 
 
+## A fishing net, as made (20 m long, its floats at the top), hanging in the
+## water from its floats and moving with it.
+static func fishing_net() -> Node3D:
+    var path := "%s/net.glb" % DIRECTORY
+    if not ResourceLoader.exists(path):
+        return null
+    var model: Node3D = (load(path) as PackedScene).instantiate()
+    moving_net(model, true)
+    model.position.y = -WATERLINES["net"]
+    var holder := Node3D.new()
+    holder.add_child(model)
+    return holder
+
+
+## The parts of a made net drawn with net.gdshader, which moves them with the
+## water: `hanging` from its floats (a fishing net) or a heap (a ghost net).
+static func moving_net(model: Node, hanging: bool) -> void:
+    for found in model.find_children("*", "MeshInstance3D", true, false):
+        var part := found as MeshInstance3D
+        var box := part.mesh.get_aabb()
+        for surface in part.mesh.get_surface_count():
+            var made := part.mesh.surface_get_material(surface) as BaseMaterial3D
+            var material := ShaderMaterial.new()
+            material.shader = preload("res://scenes/sea/view/net.gdshader")
+            material.set_shader_parameter("atlas", made.albedo_texture)
+            if made.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR:
+                material.set_shader_parameter("alpha_cut", made.alpha_scissor_threshold)
+            if made.emission_enabled:
+                material.set_shader_parameter("glow", made.emission.r)
+            material.set_shader_parameter("hanging", hanging)
+            material.set_shader_parameter("top", box.end.y)
+            material.set_shader_parameter("half_length", box.size.x * 0.5)
+            material.set_shader_parameter("height", box.end.y)
+            part.set_surface_override_material(surface, material)
+
+
 ## A thing in the sea: a plastic bag, or a treasure glinting on the bottom.
 static func thing(kind: String) -> Node3D:
     var root := Node3D.new()
@@ -492,6 +557,21 @@ static func swim(holder: Node3D, kind: String, time: float, speed: float) -> voi
             var sweep := time * (2.0 + speed * 0.35)
             _turn(model, "Caudal_Fin", Vector3(0.0, sin(sweep) * 0.45, 0.0))
             model.rotation.y = PI + sin(sweep - 0.6) * 0.06
+        "person":
+            # The castaway treads water and waves (or holds on to Mira).
+            CastawayMotion.pose(model, time, speed)
+        "boat":
+            # The sails of a sailing boat flutter in the wind: they turn a
+            # little about their luffs (where their origins lie, on the mast
+            # and the forestay), the jib quicker than the mainsail.
+            var gust := float(holder.get_instance_id() % 83) * 0.17
+            for sail: Array in [["mainsail", 1.3, 0.04], ["jib", 2.1, 0.07]]:
+                var part := model.find_child(sail[0], true, false) as Node3D
+                if part != null:
+                    var flutter: float = (
+                        sin(time * sail[1] + gust) + 0.4 * sin(time * sail[1] * 3.7 + gust)
+                    )
+                    part.rotation.y = flutter * sail[2]
 
 
 ## Curls an arm (on its pivot) by `angle` about the axis across it, keeping

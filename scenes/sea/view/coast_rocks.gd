@@ -33,6 +33,11 @@ const REACH := 4.0
 ## The rocks are drawn in tiles this big (metres), this far.
 const TILE := 60.0
 const DRAWN_TO := 650.0
+## The noise volume of the shader: voxels across, and cells of the noise.
+const NOISE_SIZE := 64
+const NOISE_CELLS := 8
+
+static var _noise_volume: ImageTexture3D = null
 
 var _shapes: Array[ArrayMesh] = []
 
@@ -48,7 +53,28 @@ static func stone_material() -> ShaderMaterial:
     material.set_shader_parameter(
         "stone_normal", load("res://assets/textures/marble_cliff_05_nor_1k.jpg")
     )
+    material.set_shader_parameter("noise_volume", noise_volume())
     return material
+
+
+## A seamless volume of smooth noise (four octaves), NOISE_CELLS cells of the
+## noise across, for the shader to look up instead of computing it: the
+## hashes of a procedural noise, many times a pixel, cost the GPU dearly.
+static func noise_volume() -> ImageTexture3D:
+    if _noise_volume == null:
+        var noise := FastNoiseLite.new()
+        noise.seed = 23
+        noise.noise_type = FastNoiseLite.TYPE_VALUE_CUBIC
+        noise.fractal_type = FastNoiseLite.FRACTAL_FBM
+        noise.fractal_octaves = 4
+        noise.fractal_lacunarity = 2.0
+        noise.frequency = float(NOISE_CELLS) / NOISE_SIZE
+        var images := noise.get_seamless_image_3d(NOISE_SIZE, NOISE_SIZE, NOISE_SIZE)
+        _noise_volume = ImageTexture3D.new()
+        _noise_volume.create(
+            images[0].get_format(), NOISE_SIZE, NOISE_SIZE, NOISE_SIZE, false, images
+        )
+    return _noise_volume
 
 
 func build(region: Region, islands: Islands) -> void:

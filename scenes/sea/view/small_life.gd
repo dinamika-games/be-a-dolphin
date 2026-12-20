@@ -37,6 +37,8 @@ const GORGONIAN_FORMS := {0.1: 0.4, 0.65: 0.35, 0.35: 0.15, 0.9: 0.1}
 const GORGONIANS_DRAWN_TO := 140.0
 
 var world: World
+## The camera of the 3D view (sea.gd), to size the tentacles on the screen.
+var camera: Camera3D
 var _jelly_view: MultiMeshInstance3D
 var _seahorse_view: MultiMeshInstance3D
 var _pen_shell_view: MultiMeshInstance3D
@@ -270,9 +272,8 @@ func _draw_jellies(dt: float) -> void:
     var drifters := world.drifters
     var wake := Vector2.ZERO if _mira_was == Vector2.INF else (at - _mira_was) / maxf(dt, 0.001)
     _mira_was = at
-    var camera := get_viewport().get_camera_3d()
     # The height of the 3D picture in pixels (it may be drawn smaller).
-    var screen := float(get_viewport().get_visible_rect().size.y) * get_viewport().scaling_3d_scale
+    var screen := float(camera.get_viewport().get_visible_rect().size.y)
     var near: Array[int] = []
     for k in drifters.jellies.size():
         if drifters.jellies[k].distance_to(at) < JellyRig.SIMULATED_WITHIN:

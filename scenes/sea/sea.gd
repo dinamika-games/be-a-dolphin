@@ -37,6 +37,9 @@ const FISH_COLOURS := {
 ## would cost four times as much to fill. When the frame rate drops anyway, the
 ## 3D is drawn with fewer lines still, down to this share.
 const LEAST_SHARE := 0.6
+## The set nets of the fishermen: off these places, this far out (metres).
+const NETS := ["south_cape", "krivica"]
+const NETS_OUT := 45.0
 ## The haze begins this far from the camera and hides everything at the end.
 const FOG_BEGIN := 220.0
 const FOG_END := 800.0
@@ -61,8 +64,9 @@ const ROCK_GREY := Color(0.52, 0.5, 0.46)
 @export var autopilot := false
 @export_enum("few", "typical", "many") var pace := "typical"
 ## Start right in front of something to look at: a place, a character, one
-## of the small life (jelly, seahorse, pen_shell, lobster, gorgonian), or
-## coast:<place> for the coast nearest to the place.
+## of the small life (jelly, seahorse, pen_shell, lobster, gorgonian),
+## castaway for a child just fallen off a sailing boat, or coast:<place> for
+## the coast nearest to the place.
 @export var start_at := ""
 ## Show the HUD (the test scenes of the views hide it, to see the sea).
 @export var shows_hud := true
@@ -71,6 +75,10 @@ var world: World = null
 var controls: SwimControls = null
 var bot: Bot = null
 var camera := Camera3D.new()
+## The 3D is drawn here (with the camera), smaller than the screen when the
+## frames come too slowly, and shown on the screen with its edges smoothed
+## (_build_smoothing).
+var view := SubViewport.new()
 var mira: DolphinModel = null
 
 var _views: Dictionary = {}  # Creature -> Node3D
@@ -82,8 +90,7 @@ var _splashes: Array[Node3D] = []
 var _hud: Hud = null
 var _frame := 0
 
-## Whether the edges are smoothed (MSAA), while the frames come fast enough.
-var _smooth_edges := true
+## The share of the screen's lines that the 3D is drawn with (see LEAST_SHARE).
 var _quality := 1.0
 var _slow := 0.0
 var _fast := 0.0
@@ -120,11 +127,13 @@ func _ready() -> void:
     var islands := Islands.new()
     add_child(islands)
     islands.build(world.region)
+    islands.trees.camera = camera
     var rocks := CoastRocks.new()
     add_child(rocks)
     rocks.build(world.region, islands)
     _build_sea()
     _build_vultures()
+    _build_nets()
     mira = DolphinModel.new(Swimmer.LENGTH, true, Color(0.44, 0.52, 0.6))
     add_child(mira)
     _camera_heading = world.swimmer.heading
@@ -132,13 +141,19 @@ func _ready() -> void:
     # Nothing past the fog is drawn.
     camera.far = FOG_END + 150.0
     camera.near = 0.3
-    add_child(camera)
+    _build_view()
+    view.add_child(camera)
     camera.make_current()
     _build_fish()
+    var seagrass := Seagrass.new()
+    add_child(seagrass)
+    seagrass.build(world, _noise(false))
     _small_life = SmallLife.new()
+    _small_life.camera = camera
     add_child(_small_life)
     _small_life.build(world)
 
+    _build_smoothing()
     var layer := CanvasLayer.new()
     add_child(layer)
     _hud = Hud.new()
@@ -149,7 +164,8 @@ func _ready() -> void:
 
 ## For screenshots: Mira starts a few metres from a place, a character, the
 ## first jellyfish ("jelly"), seahorse ("seahorse"), pen shell ("pen_shell")
-## lobster ("lobster") or sea fan ("gorgonian"), facing it.
+## lobster ("lobster") or sea fan ("gorgonian"), or a child just fallen off a
+## sailing boat ("castaway"), facing it.
 func _start_at(what: String) -> void:
     # coast:<place>: off the coast nearest to the place, facing it.
     if what.begins_with("coast:") and world.region.has_place(what.substr(6)):
@@ -164,6 +180,8 @@ func _start_at(what: String) -> void:
         world.swimmer.speed = 0.0
         return
     var target := Vector2.INF
+    # Far enough to see the whole of somebody big (the ferry).
+    var away := 6.0
     if what == "jelly" and not world.drifters.jellies.is_empty():
         target = world.drifters.jellies[0]
     elif what == "seahorse" and not world.drifters.seahorses.is_empty():
@@ -174,15 +192,20 @@ func _start_at(what: String) -> void:
         target = world.drifters.lobsters[0]
     elif what == "gorgonian" and not world.drifters.gorgonians.is_empty():
         target = world.drifters.gorgonians[0]
+    elif what == "castaway":
+        target = world.fall_overboard(world.character("sailing_1")).position
+        # Not so near that she takes hold of Mira at once.
+        away = 8.0
     elif world.characters.has(what):
         target = world.character(what).position
+        away = maxf(away, world.character(what).length * 0.8)
     elif world.region.has_place(what):
         target = world.region.place(what)
     if target == Vector2.INF:
         push_error("No place, character, jelly or seahorse called %s" % what)
         return
     for angle in range(0, 360, 30):
-        var from := target - Vector2.from_angle(deg_to_rad(angle)) * 6.0
+        var from := target - Vector2.from_angle(deg_to_rad(angle)) * away
         if not world.region.is_land(from):
             world.swimmer.position = from
             var to := target - from
@@ -204,16 +227,51 @@ func _set_up_resolution() -> void:
 
 
 func _apply_resolution() -> void:
-    var viewport := get_viewport()
-    # The edges smoothed (anti-aliased), the first thing given up when the
-    # frames come too slowly.
-    viewport.msaa_3d = Viewport.MSAA_2X if _smooth_edges else Viewport.MSAA_DISABLED
-    # The scaling of the 3D has a cost of its own: only when it is needed.
-    if _quality < 1.0:
-        viewport.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
-        viewport.scaling_3d_scale = _quality
-    else:
-        viewport.scaling_3d_scale = 1.0
+    var screen := get_viewport().get_visible_rect().size
+    view.size = Vector2i(roundi(screen.x * _quality), roundi(screen.y * _quality))
+
+
+## The 3D view: the same world as the screen's, drawn by the camera into a
+## picture of its own, which _build_smoothing puts on the screen. The edges
+## are smoothed by FXAA there, not by multisampling: on the weak graphics card
+## the game is made for, MSAA costs a fifth to a third of a frame.
+func _build_view() -> void:
+    view.world_3d = get_viewport().find_world_3d()
+    view.msaa_3d = Viewport.MSAA_DISABLED
+    view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+    view.audio_listener_enable_3d = true
+    add_child(view)
+    _apply_resolution()
+    # The screen itself draws no 3D: only the picture and the HUD.
+    get_viewport().disable_3d = true
+
+
+## The picture of the 3D on the screen, under the HUD, its jagged edges
+## smoothed (FXAA, fxaa.gdshader) as it is stretched over the screen: one
+## pass that draws it anyway, and it smooths the edges the shaders draw too
+## (the foam, the coast), which multisampling would not.
+func _build_smoothing() -> void:
+    var layer := CanvasLayer.new()
+    layer.layer = 0
+    add_child(layer)
+    var picture := TextureRect.new()
+    picture.texture = view.get_texture()
+    picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+    picture.stretch_mode = TextureRect.STRETCH_SCALE
+    picture.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+    picture.set_anchors_preset(Control.PRESET_FULL_RECT)
+    picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    var material := ShaderMaterial.new()
+    material.shader = preload("res://scenes/sea/view/fxaa.gdshader")
+    picture.material = material
+    layer.add_child(picture)
+
+
+## Where a point of the world shows on the screen (the 3D view may be drawn
+## smaller than the screen).
+func to_screen(point: Vector3) -> Vector2:
+    var screen := get_viewport().get_visible_rect().size
+    return camera.unproject_position(point) * screen / Vector2(view.size)
 
 
 ## When the frames come too slowly for a few seconds (under 30 a second, the
@@ -226,18 +284,12 @@ func _keep_frame_rate(delta: float) -> void:
     else:
         _fast += delta
         _slow = maxf(0.0, _slow - delta * 0.5)
-    if _slow > 2.0 and (_smooth_edges or _quality > LEAST_SHARE):
-        if _smooth_edges:
-            _smooth_edges = false
-        else:
-            _quality = maxf(LEAST_SHARE, _quality - 0.1)
+    if _slow > 2.0 and _quality > LEAST_SHARE:
+        _quality = maxf(LEAST_SHARE, _quality - 0.1)
         _slow = 0.0
         _apply_resolution()
-    elif _fast > 20.0 and (_quality < 1.0 or not _smooth_edges) and delta < 1.0 / 45.0:
-        if _quality < 1.0:
-            _quality = minf(1.0, _quality + 0.1)
-        else:
-            _smooth_edges = true
+    elif _fast > 20.0 and _quality < 1.0 and delta < 1.0 / 45.0:
+        _quality = minf(1.0, _quality + 0.1)
         _fast = 0.0
         _apply_resolution()
 
@@ -376,6 +428,10 @@ func _build_sea() -> void:
     bed_material.set_shader_parameter("coast_depth", Region.COAST_DEPTH)
     bed_material.set_shader_parameter("open_depth", Region.OPEN_DEPTH)
     bed_material.set_shader_parameter("shelf", Region.SHELF)
+    bed_material.set_shader_parameter(
+        "ripples", load("res://assets/models/sand_ripples_sand_ripples_normal.png")
+    )
+    bed_material.set_shader_parameter("to_sun", _to_sun)
     bed_mesh.material = bed_material
     _sea_bed.mesh = bed_mesh
     _sea_bed.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -416,6 +472,28 @@ func _noise(as_normal_map: bool) -> NoiseTexture2D:
         texture.bump_strength = 6.0
         _noises[as_normal_map] = texture
     return _noises[as_normal_map]
+
+
+## The set nets of the fishermen, off the places where the fishing boat goes
+## (NETS): along the coast, this far out at sea, moving with the water.
+func _build_nets() -> void:
+    for place: String in NETS:
+        if not world.region.has_place(place):
+            continue
+        var at := world.region.place(place)
+        # Out to sea, until the water is deep enough.
+        for step in 40:
+            if world.region.distance(at) >= NETS_OUT:
+                break
+            at += world.region.away_from_coast(at) * 5.0
+        var out := world.region.away_from_coast(at)
+        var net := Models.fishing_net()
+        if net == null:
+            return
+        net.position = Vector3(at.x, 0.0, -at.y)
+        # Its length along the coast: across the way out to sea.
+        net.rotation.y = atan2(out.x, -out.y)
+        add_child(net)
 
 
 ## The griffon vultures circle over the cliffs of Cres (see VULTURES).
@@ -627,12 +705,14 @@ func _pose_view(creature: Creature, view: Node3D, dt: float) -> void:
         y = OCTOPUS_DEPTH
     view.position = Vector3(creature.position.x, y, -creature.position.y)
     view.rotation.y = -creature.heading
-    if creature.kind in ["turtle", "eel", "shark", "gull", "octopus"]:
+    if creature.kind in ["turtle", "eel", "shark", "gull", "octopus", "person"]:
         Models.swim(model, creature.kind, Time.get_ticks_msec() / 1000.0, creature.speed)
     if creature.kind == "octopus":
         _pale(creature, model, dt)
     if creature.kind == "boat":
         view.rotation.z = -creature.bank * 0.05
+        if creature.id.begins_with("sailing"):
+            Models.swim(model, "boat", Time.get_ticks_msec() / 1000.0, creature.speed)
     var shell := view.get_node("Shell") as Node3D
     var errand := view.get_node("Errand") as Node3D
     for marker: Node3D in [shell, errand]:

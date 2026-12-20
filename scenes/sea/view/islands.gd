@@ -4,7 +4,7 @@ extends Node3D
 ## The islands of a region in 3D (DESIGN.md, section 15), built from their
 ## coasts when the sea opens: the land rising from the coast (a triangulation
 ## of the coast and of points inland, lifted by the distance from the sea),
-## a skirt of stone down into the water, the pines and the maquis, and the
+## a skirt of stone down into the water, the trees and the maquis (Trees), and the
 ## stone houses of the towns with their orange roofs.
 ##
 ## The 3D world: x to the east, y up, z to the south (z = -y of the rules).
@@ -27,9 +27,8 @@ const CLIFF_PIECE := 2.0
 const CLIFF_ROWS := 5
 ## ... pushed in and out by up to this much (metres).
 const CLIFF_ROUGH := 1.1
-## Trees: one per this many square metres of land, and in chunks this big.
+## Trees: one per this many square metres of land (drawn by Trees).
 const TREE_AREA := 260.0
-const CHUNK := 400.0
 ## The land is drawn in tiles this big (metres) ...
 const TILE := 300.0
 ## ... and only this far, where the fog has hidden it (see Sea.FOG_END).
@@ -45,9 +44,14 @@ const TOWNS := [
     ["unije", 18, 90.0],
 ]
 
+## The reed fences: on the shore of this place, how many, and how far around.
+const REED_FENCES := ["susak", 14, 260.0]
+
 const _ROCK: Array[Color] = [Color(1, 0, 0), Color(1, 0, 0), Color(1, 0, 0)]
 
 var region: Region = null
+## The trees and the shrubs of the islands (_plant_trees).
+var trees := Trees.new()
 
 var _noise := FastNoiseLite.new()
 var _cliff_noise := FastNoiseLite.new()
@@ -112,6 +116,7 @@ func build(of: Region) -> void:
             add_child(instance)
     _plant_trees()
     _build_towns()
+    _build_reed_fences()
 
 
 ## A seamless texture of smooth noise, for the shaders to look up instead of
@@ -444,22 +449,20 @@ func coast_height(point: Vector2) -> float:
     return 1.0 + 4.0 * maxf(0.0, _noise.get_noise_2d(point.x * 3.0, point.y * 3.0))
 
 
-## The pines and the maquis, as cones, in chunks that hide in the distance.
+## The trees and the shrubs (Trees): the maquis on the stony slopes by the
+## sea, the Aleppo pines everywhere, the holm oaks thick in the green valleys,
+## the cypresses and the olive groves by the towns.
 func _plant_trees() -> void:
-    var cone := CylinderMesh.new()
-    cone.top_radius = 0.0
-    cone.bottom_radius = 1.0
-    cone.height = 1.0
-    cone.radial_segments = 6
-    cone.rings = 1
-    cone.cap_bottom = false
-    var material := StandardMaterial3D.new()
-    material.vertex_color_use_as_albedo = true
-    material.roughness = 1.0
-    cone.material = material
     var rng := RandomNumberGenerator.new()
     rng.seed = 11
-    var chunks: Dictionary = {}
+    var places := PackedVector3Array()
+    var kinds := PackedInt32Array()
+    var sizes := PackedFloat32Array()
+    var turns := PackedFloat32Array()
+    var towns: Array[Vector2] = []
+    for town: Array in TOWNS:
+        if region.has_place(str(town[0])):
+            towns.append(region.place(str(town[0])))
     for ring in region.islands:
         var box := Rect2(ring[0], Vector2.ZERO)
         for point in ring:
@@ -472,35 +475,61 @@ func _plant_trees() -> void:
             )
             var inland := -region.distance(p)
             # Thicker in the valleys and on the green side, none on the bare stone by the sea.
-            if inland < 6.0 or _noise.get_noise_2d(p.x * 2.0, p.y * 2.0) < -0.15:
+            var green := _noise.get_noise_2d(p.x * 2.0, p.y * 2.0)
+            if inland < 6.0 or green < -0.15:
                 continue
-            var key := Vector2i(floori(p.x / CHUNK), floori(p.y / CHUNK))
-            if not chunks.has(key):
-                chunks[key] = []
-            (chunks[key] as Array).append(p)
-    for key: Vector2i in chunks:
-        var spots: Array = chunks[key]
-        var multimesh := MultiMesh.new()
-        multimesh.transform_format = MultiMesh.TRANSFORM_3D
-        multimesh.use_colors = true
-        multimesh.mesh = cone
-        multimesh.instance_count = spots.size()
-        for k in spots.size():
-            var p: Vector2 = spots[k]
-            var size := rng.randf_range(2.5, 6.0)
-            var tall := size * rng.randf_range(1.3, 2.4)
-            var basis := Basis.from_scale(Vector3(size, tall, size))
-            multimesh.set_instance_transform(
-                k, Transform3D(basis, Vector3(p.x, height_at(p) + tall * 0.45, -p.y))
-            )
-            var shade := rng.randf_range(-0.05, 0.05)
-            multimesh.set_instance_color(k, Color(0.16 + shade, 0.3 + shade * 2.0, 0.14 + shade))
-        var instance := MultiMeshInstance3D.new()
-        instance.multimesh = multimesh
-        instance.visibility_range_end = 700.0
-        instance.visibility_range_end_margin = 200.0
-        instance.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
-        add_child(instance)
+            var kind := Trees.PINE
+            var pick := rng.randf()
+            var by_town := false
+            for town in towns:
+                by_town = by_town or town.distance_to(p) < 260.0
+            if by_town and pick < 0.12:
+                kind = Trees.CYPRESS
+            elif by_town and pick < 0.4:
+                kind = Trees.OLIVE
+            elif pick < (0.55 if inland < 40.0 else 0.3):
+                kind = Trees.MAQUIS
+            elif green > 0.2 and pick < 0.75:
+                kind = Trees.OAK
+            places.append(Vector3(p.x, height_at(p) - 0.2, -p.y))
+            kinds.append(kind)
+            var size := rng.randf_range(0.7, 1.15)
+            if kind == Trees.MAQUIS:
+                size = rng.randf_range(0.9, 1.8)
+            sizes.append(size)
+            turns.append(rng.randf() * TAU)
+    add_child(trees)
+    trees.plant(places, kinds, sizes, turns)
+
+
+## The reed fences of Susak (assets/models/reed_fence.glb), on the sand above
+## its beaches, along the coast, where the island grows its reeds.
+func _build_reed_fences() -> void:
+    var path := "%s/reed_fence.glb" % Models.DIRECTORY
+    if not region.has_place(REED_FENCES[0]) or not ResourceLoader.exists(path):
+        return
+    var mesh := Models.made_mesh("reed_fence")
+    var around := region.place(REED_FENCES[0])
+    var rng := RandomNumberGenerator.new()
+    rng.seed = 23
+    var fences: Array[Transform3D] = []
+    for tries in int(REED_FENCES[1]) * 20:
+        if fences.size() >= int(REED_FENCES[1]):
+            break
+        var p := (
+            around + Vector2.from_angle(rng.randf() * TAU) * rng.randf() * float(REED_FENCES[2])
+        )
+        var inland := -region.distance(p)
+        if inland < 5.0 or inland > 14.0:
+            continue
+        var out := region.away_from_coast(p)
+        # Its length along the coast (it faces the sea), a little askew.
+        var turn := atan2(out.x, -out.y) + rng.randf_range(-0.15, 0.15)
+        var basis := Basis(Vector3.UP, turn).scaled(Vector3.ONE * rng.randf_range(0.85, 1.1))
+        fences.append(Transform3D(basis, Vector3(p.x, height_at(p) - 0.3, -p.y)))
+    var view := _multimesh(mesh, fences, [])
+    view.visibility_range_end = 500.0
+    add_child(view)
 
 
 ## The stone houses of the towns, pastel walls and orange roofs.

@@ -156,15 +156,26 @@ static func separate(creatures: Array[Creature], swimmer: Swimmer, region: Regio
                 )
 
 
-## How much of the push `a` takes: a net none, a boat little, the smaller more.
+## How much of the push `a` takes: a net or a boat at anchor none, a boat
+## little, the smaller more.
 static func _share(a: Creature, b: Creature) -> float:
-    if a.kind == "net":
+    if _anchored(a):
         return 0.0
-    if b.kind == "net":
+    if _anchored(b):
         return 1.0
     var weight_a := radius(a) * (4.0 if a.kind == "boat" else 1.0)
     var weight_b := radius(b) * (4.0 if b.kind == "boat" else 1.0)
     return weight_b / (weight_a + weight_b)
+
+
+## A net, or a boat that stays where it is: one that never leaves its place
+## (the divers), or one stopped to wait (for a child fallen overboard).
+static func _anchored(creature: Creature) -> bool:
+    if creature.kind == "net":
+        return true
+    return (
+        creature.kind == "boat" and (creature.cruise <= 0.0 or creature.mode == Creature.Mode.IDLE)
+    )
 
 
 static func _move(creature: Creature, by: Vector2, region: Region) -> void:

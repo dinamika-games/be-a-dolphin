@@ -312,7 +312,7 @@ func _draw_arrow(world: World) -> void:
         return
     var camera := sea.camera
     var mira := world.swimmer.position
-    var mira_screen := camera.unproject_position(Vector3(mira.x, 0.0, -mira.y))
+    var mira_screen := sea.to_screen(Vector3(mira.x, 0.0, -mira.y))
     var to := target - mira
     var distance := to.length()
     if world.is_target_vague():
@@ -335,7 +335,7 @@ func _draw_arrow(world: World) -> void:
         return
     var world_point := Vector3(target.x, 0.5, -target.y)
     var on_screen := not camera.is_position_behind(world_point)
-    var screen := camera.unproject_position(world_point)
+    var screen := sea.to_screen(world_point)
     if on_screen and Rect2(80, 80, 1760, 920).has_point(screen):
         # A ring over it and a little arrow pointing down at it.
         var bob := sin(world.time * 4.0) * 6.0

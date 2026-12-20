@@ -497,12 +497,14 @@ func _add_character(spec: CharacterData) -> void:
     creature.cruise = spec.cruise
     creature.top = spec.top
     creature.home = region.place(spec.home) if spec.home != "" else region.place(data.home)
+    # A big ship (the ferry) starts well clear of the coast, all of its hull.
     creature.position = region.to_sea(
-        creature.home + Vector2.from_angle(rng.randf() * TAU) * 15.0, 5.0
+        creature.home + Vector2.from_angle(rng.randf() * TAU) * 15.0, maxf(5.0, spec.length * 0.6)
     )
     creature.heading = rng.randf() * TAU
     if spec.kind == "boat":
-        creature.turn_rate = deg_to_rad(25.0)
+        # A big ship (the ferry) turns slowly, in a wide arc.
+        creature.turn_rate = deg_to_rad(25.0 if spec.length < 20.0 else 10.0)
     if not spec.route.is_empty():
         creature.route = places_of(spec.route)
         creature.mode = Creature.Mode.ROUTE
@@ -804,22 +806,28 @@ func _step_rescue(dt: float) -> void:
             and d > 80.0
             and d < 700.0
         ):
-            _castaway_boat = creature
-            creature.mode = Creature.Mode.IDLE
-            creature.home = creature.position
-            _castaway = Creature.new()
-            _castaway.kind = "person"
-            _castaway.name = tr("A child in the water")
-            _castaway.length = 1.2
-            _castaway.position = region.to_sea(creature.position - creature.forward() * 12.0, 3.0)
-            _castaway.home = _castaway.position
-            _castaway.mode = Creature.Mode.IDLE
-            _castaway.cruise = 0.0
-            _castaway.temporary = true
-            creatures.append(_castaway)
-            _event("cry", {"at": _castaway.position})
-            remark("", tr("A cry and a splash! Somebody fell off a boat."))
+            fall_overboard(creature)
             return
+
+
+## A child falls off `boat` (a sailing boat), which stops and waits for them.
+func fall_overboard(boat: Creature) -> Creature:
+    _castaway_boat = boat
+    boat.mode = Creature.Mode.IDLE
+    boat.home = boat.position
+    _castaway = Creature.new()
+    _castaway.kind = "person"
+    _castaway.name = tr("A child in the water")
+    _castaway.length = 1.2
+    _castaway.position = region.to_sea(boat.position - boat.forward() * 12.0, 3.0)
+    _castaway.home = _castaway.position
+    _castaway.mode = Creature.Mode.IDLE
+    _castaway.cruise = 0.0
+    _castaway.temporary = true
+    creatures.append(_castaway)
+    _event("cry", {"at": _castaway.position})
+    remark("", tr("A cry and a splash! Somebody fell off a boat."))
+    return _castaway
 
 
 func _end_rescue() -> void:

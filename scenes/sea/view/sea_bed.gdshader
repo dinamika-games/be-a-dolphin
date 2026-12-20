@@ -4,8 +4,9 @@ shader_type spatial;
 render_mode unshaded;
 
 // The sea bed (DESIGN.md, sections 2 and 15): sand in the shallows, patches
-// of Posidonia seagrass and rock, darker with depth, with the light patterns of
-// the waves (caustics) on it. Its height comes from the distance to the coast.
+// of Posidonia seagrass and rock, darker with depth, the sand rippled, with
+// the light patterns of the waves (caustics) on it. Its height comes from the
+// distance to the coast.
 
 uniform sampler2D distances : filter_linear, repeat_disable;
 uniform vec2 half_size = vec2(2324.0, 3618.0);
@@ -18,6 +19,11 @@ uniform vec4 rock : source_color = vec4(0.55, 0.53, 0.48, 1.0);
 uniform vec4 abyss : source_color = vec4(0.04, 0.16, 0.3, 1.0);
 uniform sampler2D noise_map : filter_linear_mipmap, repeat_enable;
 uniform float light = 0.9;
+// The ripples of the sand (the normal map of assets/models/sand_ripples.glb),
+// lit by the sun: a tile of them this many metres wide.
+uniform sampler2D ripples : filter_linear_mipmap, repeat_enable;
+uniform float ripple_tile = 8.0;
+uniform vec3 to_sun = vec3(0.4, 0.8, 0.45);
 
 varying vec3 world_position;
 varying float depth;
@@ -53,7 +59,15 @@ void fragment() {
 	ground = mix(ground, grass.rgb * (0.8 + 0.4 * texture(noise_map, p * 0.05).r), meadow);
 	float rocky = (1.0 - smoothstep(2.0, 4.0, depth)) * smoothstep(0.4, 0.6, texture(noise_map, p * 0.006).r);
 	ground = mix(ground, rock.rgb, rocky);
-	ground *= 0.85 + 0.3 * texture(noise_map, p * 0.07).r;
+	float speckle = texture(noise_map, p * 0.07).r;
+	ground *= 0.85 + 0.3 * speckle;
+	// The ripples on the sand, plain in the deep, where the light is dim.
+	vec2 slope = texture(ripples, p / ripple_tile).rg * 2.0 - 1.0;
+	float sun = dot(vec3(slope.x, 0.0, slope.y), normalize(to_sun));
+	float sandy = (1.0 - meadow) * (1.0 - rocky) * (1.0 - smoothstep(4.0, 20.0, depth));
+	// (Stronger here, weaker there, so that the tiles do not show.)
+	sandy *= smoothstep(0.2, 0.7, texture(noise_map, p * 0.011).r);
+	ground *= 1.0 + clamp(sun * 1.1, -0.25, 0.25) * sandy;
 
 	// The caustics: a net of light that moves with the waves.
 	float t = TIME;
