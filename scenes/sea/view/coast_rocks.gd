@@ -99,6 +99,11 @@ func build(region: Region, islands: Islands) -> void:
             var at := STEP - along
             while at < edge:
                 var base := p.lerp(q, at / edge)
+                # Under the high cliffs (Cliffs), the blocks of the cliff are
+                # the rock; the boulders would hang in the air.
+                if islands.cliffs.lift(base, 0.0) > 1.0:
+                    at += STEP
+                    continue
                 var high := clampf((islands.coast_height(base) - 1.0) / 4.0, 0.0, 1.0)
                 var along_coast := (q - p) / edge
                 var blocks := rng.randi_range(BLOCKS.x, BLOCKS.y)

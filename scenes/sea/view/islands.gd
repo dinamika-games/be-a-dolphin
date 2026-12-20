@@ -46,12 +46,34 @@ const TOWNS := [
 
 ## The reed fences: on the shore of this place, how many, and how far around.
 const REED_FENCES := ["susak", 14, 260.0]
+## The models of the houses of the towns: on the slopes, and along the quay
+## of the harbour (side by side, facing the sea; house_row is five in one).
+const HOUSES := ["stone_house", "stone_house_2", "stone_house_3", "stone_house_4"]
+const HARBOUR := [
+    "harbour_house_1",
+    "harbour_house_2",
+    "harbour_house_3",
+    "harbour_house_4",
+    "harbour_house_5",
+    "house_row",
+]
+## The quay: the houses along it stand this far in from the coast, along this
+## share of the town's reach, this far apart.
+const QUAY_IN := 9.0
+const QUAY_SHARE := 0.6
+const QUAY_GAP := 0.3
+## The bell tower of every town (bell_tower.glb, 30 m), this far in from the
+## coast behind the middle of its harbour.
+const BELL_TOWER := "res://assets/models/bell_tower.glb"
+const TOWER_IN := 32.0
 
 const _ROCK: Array[Color] = [Color(1, 0, 0), Color(1, 0, 0), Color(1, 0, 0)]
 
 var region: Region = null
 ## The trees and the shrubs of the islands (_plant_trees).
 var trees := Trees.new()
+## The high cliffs, and the land raised behind them.
+var cliffs := Cliffs.new()
 
 var _noise := FastNoiseLite.new()
 var _cliff_noise := FastNoiseLite.new()
@@ -60,6 +82,7 @@ var _edge_noise := FastNoiseLite.new()
 
 func build(of: Region) -> void:
     region = of
+    cliffs.find(region)
     _noise.seed = 7
     _noise.frequency = 0.004
     _cliff_noise.seed = 3
@@ -114,6 +137,8 @@ func build(of: Region) -> void:
             # Past the fog, nothing of it is seen.
             instance.visibility_range_end = DRAWN_TO
             add_child(instance)
+    add_child(cliffs)
+    cliffs.build()
     _plant_trees()
     _build_towns()
     _build_reed_fences()
@@ -138,7 +163,7 @@ func height_at(point: Vector2) -> float:
     var hills := 0.5 + 0.5 * _noise.get_noise_2d(point.x, point.y)
     var rise := clampf(inland, 0.0, 600.0) * (0.06 + 0.12 * hills)
     var cliff := 1.2 + 5.0 * maxf(0.0, _noise.get_noise_2d(point.x * 3.0, point.y * 3.0))
-    return cliff + rise
+    return cliff + maxf(rise, cliffs.lift(point, inland))
 
 
 ## Splits a mesh of an island into tiles of TILE metres, by where the middle
@@ -379,6 +404,9 @@ func _shore_mesh(ring: PackedVector2Array, shrink: float) -> ArrayMesh:
         var wander := _edge_noise.get_noise_1d(along[k]) * 2.2
         wander += _cliff_noise.get_noise_2d(along[k] * 1.7, 40.0) * 1.2
         edges[k] = shrink + clampf(wander * 1.4, -minf(RAGGED_IN, shrink - 0.5), RAGGED_OUT)
+        # Pulled back at the mouth of a cave of the cliffs, so as not to close it.
+        if cliffs.at_cave(Vector2(tops[k].x, -tops[k].z)):
+            edges[k] = minf(edges[k], 0.5)
         rims[k] = tops[k].y * (0.55 + 0.3 * _cliff_noise.get_noise_2d(along[k], 70.0)) + 0.4
     var rows: Array[PackedVector3Array] = []
     # The shore: from the edge of the land out to the ragged edge, rough.
@@ -446,7 +474,8 @@ func _add(tool: SurfaceTool, corners: Array[Vector3], tints: Array[Color], facin
 
 ## The height of the land right at the coast (metres above the sea).
 func coast_height(point: Vector2) -> float:
-    return 1.0 + 4.0 * maxf(0.0, _noise.get_noise_2d(point.x * 3.0, point.y * 3.0))
+    var low := 1.0 + 4.0 * maxf(0.0, _noise.get_noise_2d(point.x * 3.0, point.y * 3.0))
+    return maxf(low, cliffs.lift(point, 0.0))
 
 
 ## The trees and the shrubs (Trees): the maquis on the stony slopes by the
@@ -534,16 +563,20 @@ func _build_reed_fences() -> void:
 
 ## The stone houses of the towns, pastel walls and orange roofs.
 func _build_towns() -> void:
-    var wall := BoxMesh.new()
-    var wall_material := StandardMaterial3D.new()
-    wall_material.vertex_color_use_as_albedo = true
-    wall_material.roughness = 0.9
-    wall.material = wall_material
-    var roof := PrismMesh.new()
-    var roof_material := StandardMaterial3D.new()
-    roof_material.albedo_color = Color(0.78, 0.36, 0.2)
-    roof_material.roughness = 0.8
-    roof.material = roof_material
+    # The houses: the stone houses (limestone and clay tiles, HOUSES), each
+    # house one of them, or simple shapes until they exist.
+    var kinds: Array[Mesh] = []
+    var hillside: Array[int] = []
+    var quayside: Array[int] = []
+    for file: String in HOUSES + HARBOUR:
+        var made := Models.made_mesh(file)
+        if made != null:
+            (hillside if HOUSES.has(file) else quayside).append(kinds.size())
+            kinds.append(made)
+    var house: Mesh = kinds[0] if not kinds.is_empty() else null
+    var by_kind: Array[Array] = []
+    for kind in kinds:
+        by_kind.append([[] as Array[Transform3D], [] as Array[Color]])
     var walls := [
         Color(0.95, 0.9, 0.78),
         Color(0.93, 0.8, 0.6),
@@ -551,6 +584,15 @@ func _build_towns() -> void:
         Color(0.9, 0.88, 0.85),
         Color(0.97, 0.86, 0.55),
     ]
+    if house != null:
+        # Tinted a little each, so that a street is not one house repeated.
+        walls = [
+            Color(1.0, 1.0, 1.0),
+            Color(1.0, 0.95, 0.88),
+            Color(0.95, 0.95, 0.97),
+            Color(1.0, 0.92, 0.85),
+            Color(0.92, 0.9, 0.86),
+        ]
     var rng := RandomNumberGenerator.new()
     rng.seed = 5
     var houses: Array[Transform3D] = []
@@ -561,6 +603,9 @@ func _build_towns() -> void:
         if not region.has_place(place):
             continue
         var around := region.place(place)
+        var tower := _build_bell_tower(around)
+        if not quayside.is_empty():
+            _build_quay(around, float(town[2]) * QUAY_SHARE, kinds, quayside, by_kind, rng)
         var placed := 0
         for tries in int(town[1]) * 12:
             if placed >= int(town[1]):
@@ -570,27 +615,141 @@ func _build_towns() -> void:
             # Houses stand along the harbour, then climb the slope behind it.
             if inland < 5.0 or inland > 70.0 + float(town[2]) * 0.2:
                 continue
+            # Behind the houses of the quay, and clear of the bell tower.
+            if not quayside.is_empty() and inland < QUAY_IN + 12.0:
+                continue
+            if p.distance_to(tower) < 9.0:
+                continue
             var size := Vector3(
                 rng.randf_range(4, 7), rng.randf_range(4, 6.5), rng.randf_range(4, 6)
             )
             var ground := height_at(p)
             var yaw := rng.randf() * TAU
+            colours.append(walls[rng.randi_range(0, walls.size() - 1)])
+            placed += 1
+            if house != null:
+                # Facing the sea, more or less, as the houses of a harbour do.
+                var out := region.away_from_coast(p)
+                yaw = atan2(out.x, -out.y) + rng.randf_range(-0.35, 0.35)
+                var scale := Vector3.ONE * rng.randf_range(0.9, 1.1)
+                var kind := hillside[rng.randi_range(0, hillside.size() - 1)]
+                (by_kind[kind][0] as Array[Transform3D]).append(
+                    Transform3D(
+                        Basis(Vector3.UP, yaw).scaled_local(scale), Vector3(p.x, ground - 1.0, -p.y)
+                    )
+                )
+                (by_kind[kind][1] as Array[Color]).append(colours.pop_back())
+                continue
             var basis := Basis(Vector3.UP, yaw)
             houses.append(
                 Transform3D(
                     basis.scaled_local(size), Vector3(p.x, ground + size.y * 0.5 - 1.0, -p.y)
                 )
             )
-            colours.append(walls[rng.randi_range(0, walls.size() - 1)])
             roofs.append(
                 Transform3D(
                     basis.scaled_local(Vector3(size.x * 1.08, size.y * 0.35, size.z * 1.08)),
                     Vector3(p.x, ground + size.y - 1.0 + size.y * 0.17, -p.y)
                 )
             )
-            placed += 1
+    if house != null:
+        for k in kinds.size():
+            var made := kinds[k].surface_get_material(0) as BaseMaterial3D
+            var stone := (
+                made.duplicate() as BaseMaterial3D if made != null else StandardMaterial3D.new()
+            )
+            stone.vertex_color_use_as_albedo = true
+            var view := _multimesh(kinds[k], by_kind[k][0], by_kind[k][1])
+            view.material_override = stone
+            add_child(view)
+        return
+    var wall := BoxMesh.new()
+    var wall_material := StandardMaterial3D.new()
+    wall_material.vertex_color_use_as_albedo = true
+    wall_material.roughness = 0.9
+    wall.material = wall_material
+    var roof := PrismMesh.new()
+    var roof_material := StandardMaterial3D.new()
+    roof_material.albedo_color = Color(0.78, 0.36, 0.2)
+    roof_material.roughness = 0.8
+    roof.material = roof_material
     add_child(_multimesh(wall, houses, colours))
     add_child(_multimesh(roof, roofs, []))
+
+
+## The bell tower of the town at `around`, behind its harbour; where it
+## stands (or far away when there is no model).
+func _build_bell_tower(around: Vector2) -> Vector2:
+    if not ResourceLoader.exists(BELL_TOWER):
+        return Vector2.INF
+    var at := around
+    # Onto the coast, then in.
+    for step in 30:
+        var off := region.distance(at)
+        if absf(off) < 0.5:
+            break
+        at -= region.away_from_coast(at) * off
+    var out := region.away_from_coast(at)
+    at -= out * TOWER_IN
+    var tower: Node3D = (load(BELL_TOWER) as PackedScene).instantiate()
+    tower.position = Vector3(at.x, height_at(at) - 1.0, -at.y)
+    tower.rotation.y = atan2(out.x, -out.y)
+    add_child(tower)
+    return at
+
+
+## The houses of the harbour of a town at `around`, side by side along its
+## coast within `reach`, facing the sea: each of `quayside` (of `kinds`), at
+## random, as wide as it is made. They go into `by_kind`.
+func _build_quay(
+    around: Vector2,
+    reach: float,
+    kinds: Array[Mesh],
+    quayside: Array[int],
+    by_kind: Array[Array],
+    rng: RandomNumberGenerator
+) -> void:
+    # The coast within reach every half metre, in runs along it.
+    var runs: Array[PackedVector2Array] = []
+    for ring in region.islands:
+        var run := PackedVector2Array()
+        for i in ring.size():
+            var p := ring[i]
+            var q := ring[(i + 1) % ring.size()]
+            var pieces := maxi(1, ceili(p.distance_to(q) / 0.5))
+            for k in pieces:
+                var at := p.lerp(q, float(k) / pieces)
+                if at.distance_to(around) <= reach:
+                    run.append(at)
+                elif run.size() > 0:
+                    runs.append(run)
+                    run = PackedVector2Array()
+        if run.size() > 0:
+            runs.append(run)
+    for run in runs:
+        var i := 0
+        while true:
+            var kind := quayside[rng.randi_range(0, quayside.size() - 1)]
+            var wide := kinds[kind].get_aabb().size.x
+            var j := i + ceili((wide + QUAY_GAP) / 0.5)
+            if j >= run.size():
+                break
+            var middle := run[(i + j) / 2]
+            # Square to the line of the quay, not to each bend of the coast.
+            var along := (run[j] - run[i]).normalized()
+            var out := Vector2(along.y, -along.x)
+            if out.dot(region.away_from_coast(middle)) < 0.0:
+                out = -out
+            var p := middle - out * QUAY_IN
+            i = j
+            if region.distance(p) > -QUAY_IN * 0.5:
+                continue
+            (by_kind[kind][0] as Array[Transform3D]).append(
+                Transform3D(
+                    Basis(Vector3.UP, atan2(out.x, -out.y)), Vector3(p.x, height_at(p) - 0.8, -p.y)
+                )
+            )
+            (by_kind[kind][1] as Array[Color]).append(Color(1, 1, 1))
 
 
 func _multimesh(

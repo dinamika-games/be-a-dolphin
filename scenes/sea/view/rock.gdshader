@@ -124,6 +124,9 @@ void fragment() {
 	vec3 bumped = normalize(mix(far_relief, near_relief, 0.5 + 0.3 * fine));
 	NORMAL = normalize((VIEW_MATRIX * vec4(bumped, 0.0)).xyz);
 	ALBEDO = colour;
+	// The light of the open sky on the faces turned from the sun, so that a
+	// high cliff in its own shade stays pale limestone, not a dark wall.
+	EMISSION = colour * 0.45 * (1.0 - under) * (1.0 - max(n.y, 0.0));
 	// Wet stone shines; dry stone is rough.
 	ROUGHNESS = mix(0.9, 0.28, wet * (1.0 - under)) * (1.0 - foamy * 0.3);
 	SPECULAR = mix(0.2, 0.5, wet);

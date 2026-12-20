@@ -35,11 +35,32 @@ const FILES := {
 ## castaway on her feet (her shoulders are out of the water). The other boats
 ## sit 0.25 m deep.
 const WATERLINES := {
-    "sailing_boat": 1.75, "ferry": 1.8, "castaway": 0.98, "ghost_net": 0.75, "net": 4.2
+    "sailing_boat": 1.75,
+    "ferry": 1.8,
+    "castaway": 0.98,
+    "ghost_net": 0.75,
+    "net": 4.2,
+    "marker_buoy": 0.4
 }
 ## The nets move with the water (net.gdshader): a fishing net hangs from its
 ## floats, a ghost net is a heap.
 const NETS := {"net": true, "ghost_net": false}
+
+const BUOY_SHADER := preload("res://scenes/sea/view/buoy.gdshader")
+const SUNKEN_SHADER := preload("res://scenes/sea/view/sunken.gdshader")
+const BAG_SHADER := preload("res://scenes/sea/view/bag.gdshader")
+## How much larger than made (36 cm) the bags are drawn, to be seen from afar.
+const LITTER_SIZE := 2.5
+
+## The treasures which have a model of their own: the file, its scale (a bell
+## of 30 cm is made larger, so that it can be seen from afar) and whether it
+## lies on its side.
+const TREASURES := {
+    "amphora": ["amphora", 1.0, true],
+    "bell": ["ship_bell", 2.0, false],
+    "anchor": ["anchor", 1.0, true],
+    "box": ["sailor_box", 2.0, false],
+}
 
 ## The fish which have a model of their own: assets/models/<kind>.glb, one mesh.
 const FISH_FILES := ["mullet", "sea_bream", "sardine", "garfish", "flatfish", "hake"]
@@ -420,6 +441,41 @@ static func net(length: float) -> Node3D:
     return root
 
 
+## A yellow marker buoy with a flag (marker_buoy.glb), floating at its
+## waterline and rocking on the waves (buoy.gdshader); null until it exists.
+static func marker_buoy() -> Node3D:
+    var model := _with_shader("marker_buoy", BUOY_SHADER)
+    if model != null:
+        model.position.y = -WATERLINES["marker_buoy"]
+    return model
+
+
+## A wreck (roman_wreck.glb, steamship_wreck.glb: its keel at 0), drawn as
+## the sea bed is, through the water (sunken.gdshader); null until it exists.
+static func sunken(file: String) -> Node3D:
+    return _with_shader(file, SUNKEN_SHADER)
+
+
+## A model of assets/models/ with `shader` on every surface, given the colour
+## texture of the surface's material as `atlas`.
+static func _with_shader(file: String, shader: Shader) -> Node3D:
+    var path := "%s/%s.glb" % [DIRECTORY, file]
+    if not ResourceLoader.exists(path):
+        return null
+    var model: Node3D = (load(path) as PackedScene).instantiate()
+    for found in model.find_children("*", "MeshInstance3D", true, false):
+        var part := found as MeshInstance3D
+        for surface in part.mesh.get_surface_count():
+            var made := part.mesh.surface_get_material(surface) as BaseMaterial3D
+            var material := ShaderMaterial.new()
+            material.shader = shader
+            if made != null:
+                material.set_shader_parameter("atlas", made.albedo_texture)
+            part.set_surface_override_material(surface, material)
+        part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    return model
+
+
 ## A fishing net, as made (20 m long, its floats at the top), hanging in the
 ## water from its floats and moving with it.
 static func fishing_net() -> Node3D:
@@ -456,9 +512,31 @@ static func moving_net(model: Node, hanging: bool) -> void:
             part.set_surface_override_material(surface, material)
 
 
-## A thing in the sea: a plastic bag, or a treasure glinting on the bottom.
-static func thing(kind: String) -> Node3D:
+## A thing in the sea: a plastic bag, or a treasure (`id`) glinting on the
+## water: its model if it has one (TREASURES), else a terracotta jar.
+static func thing(kind: String, id := "") -> Node3D:
     var root := Node3D.new()
+    if kind == "treasure" and TREASURES.has(id):
+        var path := "%s/%s.glb" % [DIRECTORY, TREASURES[id][0]]
+        if ResourceLoader.exists(path):
+            var model: Node3D = (load(path) as PackedScene).instantiate()
+            var size: float = TREASURES[id][1]
+            model.scale = Vector3.ONE * size
+            if TREASURES[id][2]:
+                # Lying in the water on its side, half above it.
+                model.rotation = Vector3(0.0, 0.6, 1.35)
+                model.position = Vector3(0.45 * size, -0.25 * size, 0.0)
+            else:
+                # Upright and tilted, its top above the water.
+                model.rotation = Vector3(0.3, 0.6, 0.2)
+                model.position = Vector3(0.0, -0.08 * size, 0.0)
+            root.add_child(model)
+            var glint := _part(
+                _sphere(), Color(1, 0.95, 0.6), Vector3(0, 0.12, 0), Vector3(0.1, 0.1, 0.1), root
+            )
+            (glint.material_override as StandardMaterial3D).emission_enabled = true
+            (glint.material_override as StandardMaterial3D).emission = Color(1, 0.9, 0.4)
+            return root
     if kind == "shiny":
         # A lost spoon or ring on the sand, glinting.
         var glint := _part(
@@ -471,6 +549,11 @@ static func thing(kind: String) -> Node3D:
         shine.emission = Color(1.0, 1.0, 0.9) * 0.6
         return root
     if kind == "litter":
+        # Every third piece of litter a bottle, the others bags.
+        var model := _litter(id)
+        if model != null:
+            root.add_child(model)
+            return root
         _part(
             _sphere(),
             Color(0.92, 0.95, 1.0, 0.8),
@@ -486,6 +569,38 @@ static func thing(kind: String) -> Node3D:
         (glint.material_override as StandardMaterial3D).emission_enabled = true
         (glint.material_override as StandardMaterial3D).emission = Color(1, 0.9, 0.4)
     return root
+
+
+## A plastic bag (plastic_bag.glb, moving in bag.gdshader) or a bottle
+## (bottle.glb), lying on the water, made larger so that it is seen from afar;
+## null until they exist. `id` picks which (any text: the same, the same one).
+static func _litter(id: String) -> Node3D:
+    var bottle := hash(id) % 3 == 0
+    var path := "%s/%s.glb" % [DIRECTORY, "bottle" if bottle else "plastic_bag"]
+    if not ResourceLoader.exists(path):
+        return null
+    var model: Node3D = (load(path) as PackedScene).instantiate()
+    if bottle:
+        # On its side, half under the water.
+        model.scale = Vector3.ONE * 2.5
+        model.rotation = Vector3(0.0, float(hash(id) % 7), PI * 0.5)
+        model.position = Vector3(0.3, -0.05, 0.0)
+        return model
+    model.scale = Vector3.ONE * LITTER_SIZE
+    # Flat on the water, its handles to one side, just under the surface.
+    model.rotation = Vector3(-PI * 0.45, float(hash(id) % 7), 0.0)
+    model.position = Vector3(0.0, -0.12, 0.0)
+    for found in model.find_children("*", "MeshInstance3D", true, false):
+        var part := found as MeshInstance3D
+        for surface in part.mesh.get_surface_count():
+            var made := part.mesh.surface_get_material(surface) as BaseMaterial3D
+            var material := ShaderMaterial.new()
+            material.shader = BAG_SHADER
+            if made != null:
+                material.set_shader_parameter("atlas", made.albedo_texture)
+            part.set_surface_override_material(surface, material)
+        part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    return model
 
 
 ## The shell above somebody with a mission: gold for the story, white for an errand.

@@ -40,6 +40,22 @@ const LEAST_SHARE := 0.6
 ## The set nets of the fishermen: off these places, this far out (metres).
 const NETS := ["south_cape", "krivica"]
 const NETS_OUT := 45.0
+## The length of a set net (net.glb), with a marker buoy at each end.
+const NET_LENGTH := 20.0
+## The wrecks: the model, off which place, how far from the coast (so deep
+## that the wreck stays under the water), and turned how much from along it.
+const WRECKS := [
+    ["roman_wreck", "outer_coast", 75.0, 0.5],
+    ["steamship_wreck", "srakane", 110.0, -0.4],
+]
+## What lies beside a wreck on the bed: the model, where (in the wreck's own
+## metres), its size and how it lies (its turn about x, y and z).
+const BESIDE_WRECKS := {
+    "roman_wreck": [["anchor", Vector3(4.2, 0.3, -5.0), 1.0, Vector3(0.0, 0.8, 1.45)]],
+    "steamship_wreck": [["sailor_box", Vector3(-5.5, 0.6, 8.0), 2.5, Vector3(0.1, 0.5, 0.15)]],
+}
+## How deep the wrecks are sunk into the sand.
+const WRECK_SUNK := 0.8
 ## The haze begins this far from the camera and hides everything at the end.
 const FOG_BEGIN := 220.0
 const FOG_END := 800.0
@@ -134,6 +150,7 @@ func _ready() -> void:
     _build_sea()
     _build_vultures()
     _build_nets()
+    _build_wrecks()
     mira = DolphinModel.new(Swimmer.LENGTH, true, Color(0.44, 0.52, 0.6))
     add_child(mira)
     _camera_heading = world.swimmer.heading
@@ -494,6 +511,54 @@ func _build_nets() -> void:
         # Its length along the coast: across the way out to sea.
         net.rotation.y = atan2(out.x, -out.y)
         add_child(net)
+        # A marker buoy at each end, as the fishermen mark their nets.
+        var along := Vector2(-out.y, out.x) * (NET_LENGTH * 0.5 + 1.0)
+        for end: Vector2 in [at + along, at - along]:
+            var buoy := Models.marker_buoy()
+            if buoy != null:
+                buoy.position += Vector3(end.x, 0.0, -end.y)
+                add_child(buoy)
+
+
+## The wrecks lie on the sea bed off their places (WRECKS), each where the
+## water is deep enough for it, under a marker buoy for divers.
+func _build_wrecks() -> void:
+    for wreck_of: Array in WRECKS:
+        var place: String = wreck_of[1]
+        var wreck := Models.sunken(wreck_of[0])
+        if wreck == null or not world.region.has_place(place):
+            continue
+        var at := world.region.place(place)
+        var off_coast: float = wreck_of[2]
+        # In from the open sea or out from the shore, to its distance.
+        for step in 20:
+            var off := world.region.distance(at) - off_coast
+            if absf(off) < 2.0:
+                break
+            at -= world.region.away_from_coast(at) * off
+        var out := world.region.away_from_coast(at)
+        # The depth of the bed there, as sea_bed.gdshader has it (without its
+        # small noise, which the sand that half buries the wreck covers).
+        var depth := lerpf(
+            Region.COAST_DEPTH,
+            Region.OPEN_DEPTH,
+            smoothstep(0.0, Region.SHELF, world.region.distance(at))
+        )
+        wreck.position = Vector3(at.x, -depth - WRECK_SUNK, -at.y)
+        # Along the coast, askew, as it came to rest.
+        wreck.rotation.y = atan2(out.x, -out.y) + float(wreck_of[3])
+        add_child(wreck)
+        for beside: Array in BESIDE_WRECKS.get(wreck_of[0], []):
+            var thing := Models.sunken(beside[0])
+            if thing != null:
+                thing.position = beside[1]
+                thing.scale = Vector3.ONE * float(beside[2])
+                thing.rotation = beside[3]
+                wreck.add_child(thing)
+        var buoy := Models.marker_buoy()
+        if buoy != null:
+            buoy.position += Vector3(at.x + 4.0, 0.0, -at.y)
+            add_child(buoy)
 
 
 ## The griffon vultures circle over the cliffs of Cres (see VULTURES).
@@ -787,9 +852,13 @@ func _draw_things() -> void:
         _thing_views.pop_back().queue_free()
     for k in things.size():
         var kind := str(things[k]["kind"])
-        if k >= _thing_views.size() or str(_thing_views[k].get_meta("kind", "")) != kind:
-            var view := Models.thing(kind)
-            view.set_meta("kind", kind)
+        var id := str(things[k].get("id", ""))
+        if kind == "litter" and id == "":
+            # Litter has no name: which piece it is, by its place in the list.
+            id = str(k)
+        if k >= _thing_views.size() or str(_thing_views[k].get_meta("kind", "")) != kind + id:
+            var view := Models.thing(kind, id)
+            view.set_meta("kind", kind + id)
             add_child(view)
             if k < _thing_views.size():
                 _thing_views[k].queue_free()
