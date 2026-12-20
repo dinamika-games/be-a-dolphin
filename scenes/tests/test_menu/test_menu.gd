@@ -1,0 +1,70 @@
+extends Control
+
+## List all the test scenes, which show the parts of the game on their own,
+## and start the chosen one in a window of its own (with the same command-line
+## options, e.g., --no-camera), so that Esc there comes back here.
+##
+## Start with:
+##
+##   $GODOT --path . scenes/tests/test_menu/test_menu.tscn
+
+## The test scenes: the title, what they show, and the scene (in scenes/).
+const TESTS := [
+    ["Voyage", "Go on with the saved voyage", "sea/sea.tscn"],
+    ["New voyage", "From the first stroke (not saved)", "tests/sea_test/new_voyage_test.tscn"],
+    ["Autopilot", "The bot plays", "tests/sea_test/autopilot_test.tscn"],
+    ["Jellyfish", "A bloom of mauve stingers", "tests/sea_test/jellyfish_test.tscn"],
+    ["Seahorse", "In the seagrass of Čikat", "tests/sea_test/seahorse_test.tscn"],
+    ["Pen shell", "In the meadow", "tests/sea_test/pen_shell_test.tscn"],
+    ["Lobster", "On the rocky floor", "tests/sea_test/lobster_test.tscn"],
+    ["Sea fans", "On the cliffs", "tests/sea_test/sea_fans_test.tscn"],
+    ["Oki", "The shy octopus", "tests/sea_test/oki_test.tscn"],
+    ["Fishing boat", "Off the south cape", "tests/sea_test/fishing_boat_test.tscn"],
+    ["Cliffs", "The cliffs of Cres", "tests/sea_test/cliffs_test.tscn"],
+    ["Rocky shore", "North of Veli Lošinj", "tests/sea_test/rocky_shore_test.tscn"],
+    ["Harbour", "Veli Lošinj", "tests/sea_test/harbour_test.tscn"],
+    ["Boulders", "The rocks close up", "tests/rocks_test/rocks_test.tscn"],
+]
+
+const _COLUMNS := 4
+const _BUTTON := Vector2(400, 110)
+const _GAP := 16
+
+
+func _ready() -> void:
+    var title := Label.new()
+    title.text = "Be a Dolphin: test scenes   (Esc: quit)"
+    title.add_theme_font_size_override("font_size", 48)
+    title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    title.position = Vector2(0, 60)
+    title.size = Vector2(1920, 80)
+    add_child(title)
+    var grid := GridContainer.new()
+    grid.columns = _COLUMNS
+    grid.add_theme_constant_override("h_separation", _GAP)
+    grid.add_theme_constant_override("v_separation", _GAP)
+    var width := _COLUMNS * _BUTTON.x + (_COLUMNS - 1) * _GAP
+    grid.position = Vector2((1920 - width) * 0.5, 180)
+    add_child(grid)
+    for test: Array in TESTS:
+        var button := Button.new()
+        button.custom_minimum_size = _BUTTON
+        button.text = "%s\n%s" % [test[0], test[1]]
+        button.add_theme_font_size_override("font_size", 26)
+        button.pressed.connect(_start.bind("res://scenes/" + test[2]))
+        grid.add_child(button)
+    (grid.get_child(0) as Button).grab_focus()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+    if event.is_action_pressed("ui_cancel"):
+        get_tree().quit()
+
+
+func _start(scene: String) -> void:
+    var arguments := PackedStringArray(
+        ["--path", ProjectSettings.globalize_path("res://"), scene, "--"]
+    )
+    arguments.append_array(OS.get_cmdline_user_args())
+    var pid := OS.create_process(OS.get_executable_path(), arguments)
+    print("Started %s (process %d)" % [scene, pid])

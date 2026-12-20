@@ -12,8 +12,21 @@ extends Node3D
 const LAND_SHADER := preload("res://scenes/sea/view/land.gdshader")
 ## Inland points of the triangulation, this far apart (metres).
 const SPACING := 26.0
-## The skirt of the coast reaches this deep into the sea.
+## The coast is not drawn where the rules have it (a line straight for tens of
+## metres) but as a rocky shore with a ragged edge: the land is drawn inside a
+## coast moved this far inland, and the shore of stone from there out to an
+## edge which wanders this far in and out of the coast of the rules (Mira
+## never comes nearer than 4 m: she never swims into it).
+const SHRINK := 3.0
+const RAGGED_IN := 2.5
+const RAGGED_OUT := 3.0
+## The cliff of the coast reaches this deep into the sea ...
 const SKIRT := 3.0
+## ... in pieces this long along the coast, and this many rows down ...
+const CLIFF_PIECE := 2.0
+const CLIFF_ROWS := 5
+## ... pushed in and out by up to this much (metres).
+const CLIFF_ROUGH := 1.1
 ## Trees: one per this many square metres of land, and in chunks this big.
 const TREE_AREA := 260.0
 const CHUNK := 400.0
@@ -32,26 +45,65 @@ const TOWNS := [
     ["unije", 18, 90.0],
 ]
 
+const _ROCK: Array[Color] = [Color(1, 0, 0), Color(1, 0, 0), Color(1, 0, 0)]
+
 var region: Region = null
 
 var _noise := FastNoiseLite.new()
+var _cliff_noise := FastNoiseLite.new()
+var _edge_noise := FastNoiseLite.new()
 
 
 func build(of: Region) -> void:
     region = of
     _noise.seed = 7
     _noise.frequency = 0.004
+    _cliff_noise.seed = 3
+    _cliff_noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+    _cliff_noise.fractal_octaves = 4
+    _cliff_noise.frequency = 0.12
+    _edge_noise.seed = 5
+    _edge_noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+    _edge_noise.fractal_octaves = 5
+    _edge_noise.fractal_gain = 0.6
+    _edge_noise.frequency = 0.035
     var material := ShaderMaterial.new()
     material.shader = LAND_SHADER
+    var scans := {
+        "ground": "aerial_ground_rock",
+        "green": "aerial_grass_rock",
+        "stone": "marble_cliff_05",
+    }
+    for kind: String in scans:
+        var scan: String = scans[kind]
+        material.set_shader_parameter(
+            kind + "_colour", load("res://assets/textures/%s_diff_1k.jpg" % scan)
+        )
+        material.set_shader_parameter(
+            kind + "_normal", load("res://assets/textures/%s_nor_1k.jpg" % scan)
+        )
+    material.set_shader_parameter("noise_map", noise_map())
+    var stone := CoastRocks.stone_material()
     for ring in region.islands:
-        var mesh := _island_mesh(ring)
-        if mesh == null:
-            continue
-        # In tiles, so that only the tiles in view and in reach are drawn.
-        for tile in _tiles(mesh):
+        # In tiles, so that only the tiles in view and in reach are drawn. (A
+        # small rock in the sea has a cliff but no land on top.)
+        var tiles: Array[Array] = []
+        var inner := _shrunk(ring)
+        var shrink := SHRINK if inner.size() >= 3 else 0.0
+        if shrink == 0.0:
+            inner = ring
+        var mesh := _island_mesh(inner, shrink)
+        if mesh != null and mesh.get_surface_count() > 0:
+            for tile in _tiles(mesh):
+                tiles.append([tile, material])
+        var cliff := _shore_mesh(inner, shrink)
+        if cliff != null and cliff.get_surface_count() > 0:
+            for tile in _tiles(cliff):
+                tiles.append([tile, stone])
+        for pair in tiles:
             var instance := MeshInstance3D.new()
-            instance.mesh = tile
-            instance.material_override = material
+            instance.mesh = pair[0]
+            instance.material_override = pair[1]
             # The land would be drawn again into the shadows every frame; its
             # trees and houses cast them instead.
             instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -60,6 +112,19 @@ func build(of: Region) -> void:
             add_child(instance)
     _plant_trees()
     _build_towns()
+
+
+## A seamless texture of smooth noise, for the shaders to look up instead of
+## computing it.
+static func noise_map() -> ImageTexture:
+    var noise := FastNoiseLite.new()
+    noise.seed = 17
+    noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+    noise.fractal_octaves = 4
+    noise.frequency = 5.0 / 256.0
+    var image := noise.get_seamless_image(256, 256)
+    image.generate_mipmaps()
+    return ImageTexture.create_from_image(image)
 
 
 ## The height of the land at a point (metres above the sea).
@@ -124,9 +189,44 @@ func _tiles(mesh: ArrayMesh) -> Array[ArrayMesh]:
     return tiles
 
 
-func _island_mesh(ring: PackedVector2Array) -> ArrayMesh:
-    var points := PackedVector2Array(ring)
-    var coast_count := ring.size()
+## The coast moved SHRINK inland, turning the same way as the coast; empty
+## for a rock too small for it.
+func _shrunk(ring: PackedVector2Array) -> PackedVector2Array:
+    var shapes := Geometry2D.offset_polygon(ring, -SHRINK, Geometry2D.JOIN_ROUND)
+    var best := PackedVector2Array()
+    for shape: PackedVector2Array in shapes:
+        if shape.size() > best.size():
+            best = shape
+    if (
+        best.size() >= 3
+        and Geometry2D.is_polygon_clockwise(best) != Geometry2D.is_polygon_clockwise(ring)
+    ):
+        best.reverse()
+    return best
+
+
+## The land inside `ring` (the coast moved `shrink` inland).
+func _island_mesh(ring: PackedVector2Array, shrink: float) -> ArrayMesh:
+    # The coast every CLIFF_PIECE metres, as the shore has it (so that the two
+    # meet point for point), with its height between the points of the coast.
+    # So dense, the triangulation follows the coast even into narrow coves
+    # (with the points of the coast far apart, its triangles would cut across
+    # them and leave holes where they are left out).
+    var points := PackedVector2Array()
+    var coast_heights := PackedFloat32Array()
+    for i in ring.size():
+        var p := ring[i]
+        var q := ring[(i + 1) % ring.size()]
+        if p.distance_to(q) < 0.01:
+            continue
+        var pieces := maxi(1, ceili(p.distance_to(q) / CLIFF_PIECE))
+        var height_p := coast_height(p)
+        var height_q := coast_height(q)
+        for k in pieces:
+            var f := float(k) / pieces
+            points.append(p.lerp(q, f))
+            coast_heights.append(lerpf(height_p, height_q, f))
+    var coast_count := points.size()
     var box := Rect2(ring[0], Vector2.ZERO)
     for point in ring:
         box = box.expand(point)
@@ -147,8 +247,8 @@ func _island_mesh(ring: PackedVector2Array) -> ArrayMesh:
         x += SPACING
     var triangles := Geometry2D.triangulate_delaunay(points)
     if triangles.is_empty():
-        triangles = Geometry2D.triangulate_polygon(ring)
-        points = ring
+        points = points.slice(0, coast_count)
+        triangles = Geometry2D.triangulate_polygon(points)
     if triangles.is_empty():
         return null
 
@@ -157,20 +257,12 @@ func _island_mesh(ring: PackedVector2Array) -> ArrayMesh:
     var heights := PackedFloat32Array()
     heights.resize(points.size())
     for k in points.size():
-        heights[k] = height_at(points[k]) if k >= coast_count else _coast_height(points[k])
+        heights[k] = height_at(points[k]) if k >= coast_count else coast_heights[k]
     for t in range(0, triangles.size(), 3):
         var a := triangles[t]
         var b := triangles[t + 1]
         var c := triangles[t + 2]
         var middle := (points[a] + points[b] + points[c]) / 3.0
-        # Keep the triangles on land: the middle and the middles of the edges.
-        if not (
-            region.is_land(middle)
-            and region.is_land((points[a] + points[b]) * 0.5)
-            and region.is_land((points[b] + points[c]) * 0.5)
-            and region.is_land((points[c] + points[a]) * 0.5)
-        ):
-            continue
         var corners: Array[Vector3] = []
         var tints: Array[Color] = []
         for k: int in [a, b, c]:
@@ -178,23 +270,162 @@ func _island_mesh(ring: PackedVector2Array) -> ArrayMesh:
             var green := clampf(-region.distance(p) / 60.0, 0.0, 1.0)
             tints.append(Color(1.0 if k < coast_count else 0.0, green, 0.0))
             corners.append(Vector3(p.x, heights[k], -p.y))
-        _add(tool, corners, tints, Vector3.UP)
-    # The skirt of stone from the coast down into the sea.
-    for i in coast_count:
-        var p := ring[i]
-        var q := ring[(i + 1) % coast_count]
-        var top_p := Vector3(p.x, heights[i], -p.y)
-        var top_q := Vector3(q.x, heights[(i + 1) % coast_count], -q.y)
-        # The skirt slopes out under the water, like the rocks of a real coast.
-        var out := Vector2(q.y - p.y, p.x - q.x).normalized() * SKIRT * 0.5
-        var low_p := Vector3(p.x + out.x, -SKIRT, -(p.y + out.y))
-        var low_q := Vector3(q.x + out.x, -SKIRT, -(q.y + out.y))
-        # Outwards is to the right of the coast (the land is on its left).
-        var outwards := Vector3(q.y - p.y, 0.0, q.x - p.x).normalized()
-        var rock: Array[Color] = [Color(1, 0, 0), Color(1, 0, 0), Color(1, 0, 0)]
-        _add(tool, [top_p, low_p, low_q] as Array[Vector3], rock, outwards)
-        _add(tool, [top_p, low_q, top_q] as Array[Vector3], rock, outwards)
+        # Keep the triangles on the land inside the ring (the middle and the
+        # middles of the edges); cut those partly on it to the ring.
+        var tests := [
+            _inside(middle, ring, shrink),
+            _inside((points[a] + points[b]) * 0.5, ring, shrink),
+            _inside((points[b] + points[c]) * 0.5, ring, shrink),
+            _inside((points[c] + points[a]) * 0.5, ring, shrink),
+        ]
+        if not tests.has(false):
+            _add(tool, corners, tints, Vector3.UP)
+        elif tests.has(true):
+            _add_cut(tool, corners, tints, ring)
     tool.generate_normals()
+    return tool.commit()
+
+
+## Adds the part of a triangle of the land inside `ring`, its heights and
+## tints between those of the corners.
+func _add_cut(
+    tool: SurfaceTool, corners: Array[Vector3], tints: Array[Color], ring: PackedVector2Array
+) -> void:
+    var a := Vector2(corners[0].x, -corners[0].z)
+    var b := Vector2(corners[1].x, -corners[1].z)
+    var c := Vector2(corners[2].x, -corners[2].z)
+    var area := (b - a).cross(c - a)
+    if absf(area) < 0.001:
+        return
+    for piece in Geometry2D.intersect_polygons(PackedVector2Array([a, b, c]), ring):
+        var triangles := Geometry2D.triangulate_polygon(piece)
+        for t in range(0, triangles.size(), 3):
+            var cut_corners: Array[Vector3] = []
+            var cut_tints: Array[Color] = []
+            for k in 3:
+                var p := piece[triangles[t + k]]
+                var u := (c - b).cross(p - b) / area
+                var v := (a - c).cross(p - c) / area
+                var w := 1.0 - u - v
+                var y := corners[0].y * u + corners[1].y * v + corners[2].y * w
+                cut_corners.append(Vector3(p.x, y, -p.y))
+                cut_tints.append(tints[0] * u + tints[1] * v + tints[2] * w)
+            _add(tool, cut_corners, cut_tints, Vector3.UP)
+
+
+## Whether a point is inside `ring` (the coast moved `shrink` inland): far
+## inland by the distance to the coast, near it exactly.
+func _inside(point: Vector2, ring: PackedVector2Array, shrink: float) -> bool:
+    var distance := region.distance(point)
+    if distance < -shrink - 12.0:
+        return true
+    if distance > 4.0:
+        return false
+    return Geometry2D.is_point_in_polygon(point, ring)
+
+
+## The rocky shore from the edge of the land (`ring`, the coast moved `shrink`
+## inland) out to a ragged edge, and the cliff from there down into the sea:
+## rows of points pushed out and in by noise (a cove here, a point of rock
+## there, an overhang, a ledge), sloping out under the water, with smooth
+## normals. Its first row is the edge of the land itself, so that it meets
+## the land without a gap.
+func _shore_mesh(ring: PackedVector2Array, shrink: float) -> ArrayMesh:
+    var count := ring.size()
+    # The points of the coast every CLIFF_PIECE metres, with their height (the
+    # land between two points of the coast is straight, so is its top) and
+    # the direction out to sea.
+    var tops := PackedVector3Array()
+    var outs := PackedVector2Array()
+    var along := PackedFloat32Array()
+    var walked := 0.0
+    for i in count:
+        var p := ring[i]
+        var q := ring[(i + 1) % count]
+        var edge := p.distance_to(q)
+        if edge < 0.01:
+            continue
+        # Outwards is to the right of the coast (the land is on its left).
+        var out := Vector2(q.y - p.y, p.x - q.x) / edge
+        var pieces := maxi(1, ceili(edge / CLIFF_PIECE))
+        var height_p := coast_height(p)
+        var height_q := coast_height(q)
+        for k in pieces:
+            var f := float(k) / pieces
+            var point := p.lerp(q, f)
+            tops.append(Vector3(point.x, lerpf(height_p, height_q, f), -point.y))
+            outs.append(out)
+            along.append(walked + edge * f)
+        walked += edge
+    var n := tops.size()
+    if n < 3:
+        return null
+    # Smooth the directions out to sea over the corners of the coast.
+    var smooth := PackedVector2Array()
+    smooth.resize(n)
+    for k in n:
+        smooth[k] = (outs[(k - 1 + n) % n] + outs[k] * 2.0 + outs[(k + 1) % n]).normalized()
+    # The ragged edge: how far out from the edge of the land, and how high.
+    var edges := PackedFloat32Array()
+    var rims := PackedFloat32Array()
+    edges.resize(n)
+    rims.resize(n)
+    for k in n:
+        var wander := _edge_noise.get_noise_1d(along[k]) * 2.2
+        wander += _cliff_noise.get_noise_2d(along[k] * 1.7, 40.0) * 1.2
+        edges[k] = shrink + clampf(wander * 1.4, -minf(RAGGED_IN, shrink - 0.5), RAGGED_OUT)
+        rims[k] = tops[k].y * (0.55 + 0.3 * _cliff_noise.get_noise_2d(along[k], 70.0)) + 0.4
+    var rows: Array[PackedVector3Array] = []
+    # The shore: from the edge of the land out to the ragged edge, rough.
+    for step in 3:
+        var g := (step + 1) / 3.0
+        var points := PackedVector3Array()
+        for k in n:
+            var top := tops[k]
+            if step == 0:
+                points.append(top)
+                continue
+            var out_by := edges[k] * g
+            var bump := _cliff_noise.get_noise_2d(along[k] * 2.0, g * 13.0) * 0.45
+            var y := lerpf(top.y, rims[k], g * g) + bump * (1.0 - g)
+            points.append(Vector3(top.x + smooth[k].x * out_by, y, top.z - smooth[k].y * out_by))
+        rows.append(points)
+    # The cliff, from the ragged edge down.
+    for row in range(1, CLIFF_ROWS + 1):
+        var f := float(row) / CLIFF_ROWS
+        var points := PackedVector3Array()
+        for k in n:
+            var top := Vector3(
+                tops[k].x + smooth[k].x * edges[k], rims[k], tops[k].z - smooth[k].y * edges[k]
+            )
+            var depth := lerpf(top.y, -SKIRT, f)
+            # The face: in and out by noise, more in the middle rows; the
+            # foot slopes out under the water.
+            var rough := _cliff_noise.get_noise_2d(along[k], f * 9.0) * CLIFF_ROUGH
+            var push := rough * sin(f * PI) + f * f * SKIRT * 0.4
+            var lift := (
+                _cliff_noise.get_noise_2d(along[k] * 0.7 + 100.0, f * 5.0) * 0.5 * sin(f * PI)
+            )
+            points.append(
+                Vector3(top.x + smooth[k].x * push, depth + lift, top.z - smooth[k].y * push)
+            )
+        rows.append(points)
+    var tool := SurfaceTool.new()
+    tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+    tool.set_color(Color(1, 0, 0))
+    for row in rows.size() - 1:
+        var upper := rows[row]
+        var lower := rows[row + 1]
+        for k in n:
+            var next := (k + 1) % n
+            # Out to sea and up: the shore faces up, the cliff out.
+            var facing := Vector3(smooth[k].x, 1.0, -smooth[k].y)
+            _add(tool, [upper[k], lower[k], lower[next]] as Array[Vector3], _ROCK, facing)
+            _add(tool, [upper[k], lower[next], upper[next]] as Array[Vector3], _ROCK, facing)
+    # Shared corners, for smooth normals; then apart again for the tiles.
+    tool.index()
+    tool.generate_normals()
+    tool.deindex()
     return tool.commit()
 
 
@@ -208,7 +439,8 @@ func _add(tool: SurfaceTool, corners: Array[Vector3], tints: Array[Color], facin
         tool.add_vertex(corners[k])
 
 
-func _coast_height(point: Vector2) -> float:
+## The height of the land right at the coast (metres above the sea).
+func coast_height(point: Vector2) -> float:
     return 1.0 + 4.0 * maxf(0.0, _noise.get_noise_2d(point.x * 3.0, point.y * 3.0))
 
 

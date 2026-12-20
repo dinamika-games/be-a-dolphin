@@ -137,28 +137,35 @@ def check_scripts(args: argparse.Namespace) -> bool:
 
 
 def smoke_scenes(args: argparse.Namespace) -> bool:
-    # The sea starts and the autopilot plays in it for a while without an error.
-    code, output = run(
-        [
-            args.godot,
-            "--headless",
-            "--fixed-fps",
-            "30",
-            "--path",
-            ".",
-            "--quit-after",
-            "1800",
-            "res://scenes/sea/sea.tscn",
-            "--",
-            "--no-camera",
-            "--autopilot",
-        ],
-        600,
+    # Every test scene starts and runs for a while without an error; the
+    # autopilot plays for a minute.
+    scenes = sorted(
+        path.relative_to(REPO_ROOT) for path in (REPO_ROOT / "scenes" / "tests").glob("**/*.tscn")
     )
-    passed = not godot_failed(code, output)
-    print(f"{'PASS' if passed else 'FAIL'} the sea", flush=True)
-    if not passed:
-        print(output)
+    passed = True
+    for scene in scenes:
+        frames = "1800" if scene.stem == "autopilot_test" else "150"
+        code, output = run(
+            [
+                args.godot,
+                "--headless",
+                "--fixed-fps",
+                "30",
+                "--path",
+                ".",
+                "--quit-after",
+                frames,
+                f"res://{scene.as_posix()}",
+                "--",
+                "--no-camera",
+            ],
+            600,
+        )
+        ok = not godot_failed(code, output)
+        print(f"{'PASS' if ok else 'FAIL'} {scene.as_posix()}", flush=True)
+        if not ok:
+            print(output)
+            passed = False
     return passed
 
 

@@ -6,9 +6,9 @@ extends Node3D
 ## The rules are the World (scenes/rules/); this scene only feeds it what the
 ## player does and draws what it holds.
 ##
-## Run with `-- --no-camera` to swim with the keyboard, `-- --autopilot` to let
-## the bot play (it never saves), `-- --new` to start a new voyage instead of
-## going on with the saved one, `-- --pace=few|typical|many` for the bot.
+## Run with `-- --no-camera` to swim with the keyboard. The test scenes
+## (scenes/tests/) instance this scene with the settings below: a new voyage,
+## the bot at the fins, or Mira right in front of something to look at.
 
 const REGION := "res://data/regions/losinj/region.tres"
 const SAVE := "user://voyage.json"
@@ -52,13 +52,27 @@ const VULTURES := 3
 const OCTOPUS_DEPTH := -0.8
 const ROCK_GREY := Color(0.52, 0.5, 0.46)
 
+## Start a new voyage instead of going on with the saved one.
+@export var new_voyage := false
+## Keep the voyage in user://voyage.json (the test scenes leave it alone).
+@export var saves := true
+## The bot plays by itself (and never saves), at this pace: few, typical or
+## many supermans.
+@export var autopilot := false
+@export_enum("few", "typical", "many") var pace := "typical"
+## Start right in front of something to look at: a place, a character, one
+## of the small life (jelly, seahorse, pen_shell, lobster, gorgonian), or
+## coast:<place> for the coast nearest to the place.
+@export var start_at := ""
+## Show the HUD (the test scenes of the views hide it, to see the sea).
+@export var shows_hud := true
+
 var world: World = null
 var controls: SwimControls = null
 var bot: Bot = null
 var camera := Camera3D.new()
 var mira: DolphinModel = null
 
-var _autopilot := false
 var _views: Dictionary = {}  # Creature -> Node3D
 var _thing_views: Array[Node3D] = []
 var _water := MeshInstance3D.new()
@@ -68,6 +82,8 @@ var _splashes: Array[Node3D] = []
 var _hud: Hud = null
 var _frame := 0
 
+## Whether the edges are smoothed (MSAA), while the frames come fast enough.
+var _smooth_edges := true
 var _quality := 1.0
 var _slow := 0.0
 var _fast := 0.0
@@ -87,28 +103,16 @@ var _small_life: SmallLife
 
 func _ready() -> void:
     _set_up_resolution()
-    var fresh := false
-    var pace := "typical"
-    var at := ""
-    for arg in OS.get_cmdline_user_args():
-        if arg == "--autopilot":
-            _autopilot = true
-        elif arg == "--new":
-            fresh = true
-        elif arg.begins_with("--pace="):
-            pace = arg.trim_prefix("--pace=")
-        elif arg.begins_with("--at="):
-            at = arg.trim_prefix("--at=")
     var data: RegionData = load(REGION)
     world = World.new(data, MissionRunner.load_catalog(), int(Time.get_unix_time_from_system()))
-    if not _autopilot and not fresh and FileAccess.file_exists(SAVE):
+    if saves and not new_voyage and FileAccess.file_exists(SAVE):
         var saved: Variant = JSON.parse_string(FileAccess.get_file_as_string(SAVE))
         if saved is Dictionary:
             world.from_dict(saved)
     world.begin()
-    if at != "":
-        _start_at(at)
-    if _autopilot:
+    if start_at != "":
+        _start_at(start_at)
+    if autopilot:
         bot = Bot.new(pace)
     controls = SwimControls.new(get_node_or_null("/root/Vision/Service"))
 
@@ -116,6 +120,9 @@ func _ready() -> void:
     var islands := Islands.new()
     add_child(islands)
     islands.build(world.region)
+    var rocks := CoastRocks.new()
+    add_child(rocks)
+    rocks.build(world.region, islands)
     _build_sea()
     _build_vultures()
     mira = DolphinModel.new(Swimmer.LENGTH, true, Color(0.44, 0.52, 0.6))
@@ -137,12 +144,25 @@ func _ready() -> void:
     _hud = Hud.new()
     _hud.sea = self
     layer.add_child(_hud)
+    _hud.visible = shows_hud
 
 
 ## For screenshots: Mira starts a few metres from a place, a character, the
 ## first jellyfish ("jelly"), seahorse ("seahorse"), pen shell ("pen_shell")
 ## lobster ("lobster") or sea fan ("gorgonian"), facing it.
 func _start_at(what: String) -> void:
+    # coast:<place>: off the coast nearest to the place, facing it.
+    if what.begins_with("coast:") and world.region.has_place(what.substr(6)):
+        var at := world.region.place(what.substr(6))
+        for k in 400:
+            if world.region.distance(at) < 18.0:
+                break
+            at -= world.region.away_from_coast(at) * 2.0
+        world.swimmer.position = at
+        var toward := -world.region.away_from_coast(at)
+        world.swimmer.heading = atan2(toward.x, toward.y)
+        world.swimmer.speed = 0.0
+        return
     var target := Vector2.INF
     if what == "jelly" and not world.drifters.jellies.is_empty():
         target = world.drifters.jellies[0]
@@ -185,6 +205,9 @@ func _set_up_resolution() -> void:
 
 func _apply_resolution() -> void:
     var viewport := get_viewport()
+    # The edges smoothed (anti-aliased), the first thing given up when the
+    # frames come too slowly.
+    viewport.msaa_3d = Viewport.MSAA_2X if _smooth_edges else Viewport.MSAA_DISABLED
     # The scaling of the 3D has a cost of its own: only when it is needed.
     if _quality < 1.0:
         viewport.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
@@ -203,12 +226,18 @@ func _keep_frame_rate(delta: float) -> void:
     else:
         _fast += delta
         _slow = maxf(0.0, _slow - delta * 0.5)
-    if _slow > 2.0 and _quality > LEAST_SHARE:
-        _quality = maxf(LEAST_SHARE, _quality - 0.1)
+    if _slow > 2.0 and (_smooth_edges or _quality > LEAST_SHARE):
+        if _smooth_edges:
+            _smooth_edges = false
+        else:
+            _quality = maxf(LEAST_SHARE, _quality - 0.1)
         _slow = 0.0
         _apply_resolution()
-    elif _fast > 20.0 and _quality < 1.0 and delta < 1.0 / 45.0:
-        _quality = minf(1.0, _quality + 0.1)
+    elif _fast > 20.0 and (_quality < 1.0 or not _smooth_edges) and delta < 1.0 / 45.0:
+        if _quality < 1.0:
+            _quality = minf(1.0, _quality + 0.1)
+        else:
+            _smooth_edges = true
         _fast = 0.0
         _apply_resolution()
 
@@ -251,7 +280,7 @@ func _on_event(event: Dictionary) -> void:
 
 
 func _save() -> void:
-    if _autopilot:
+    if not saves or autopilot:
         return
     # Written whole to a new file first, then moved over the old one.
     var temporary := SAVE + ".new"

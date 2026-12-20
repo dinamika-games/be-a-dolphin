@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/sea/sea.tscn" id="1_sea"]
+
+[node name="NewVoyageTest" instance=ExtResource("1_sea")]
+new_voyage = true
+saves = false

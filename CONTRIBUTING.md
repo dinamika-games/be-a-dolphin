@@ -34,9 +34,10 @@ $GODOT --headless --path . --import
 ```
 $GODOT --path .                          # with the camera; goes on with the saved voyage
 $GODOT --path . -- --no-camera           # with the keyboard only
-$GODOT --path . -- --new                 # a new voyage (the old save is overwritten at the next quiet moment)
-$GODOT --path . -- --autopilot           # the bot plays by itself (and never saves)
+$GODOT --path . scenes/tests/test_menu/test_menu.tscn   # the test scenes
 ```
+
+The test scenes (`scenes/tests/`, as in *Bird Dog*) are the sea set up for one thing, through the settings exported by `scenes/sea/sea.gd` (`new_voyage`, `saves`, `autopilot`, `pace`, `start_at`, `shows_hud`) rather than through options on the command line: a new voyage, the bot playing by itself, and the sea started right in front of the jellyfish, a seahorse, a pen shell, a lobster, the sea fans, Oki, the fishing boat, the cliffs of Cres, the rocky shore and the harbour of Veli Lošinj (`start_at`: a place, a character, `jelly`, `seahorse`, `pen_shell`, `lobster`, `gorgonian`, or `coast:<place>` for the coast nearest to a place); none of them saves. `scenes/tests/rocks_test/` turns the boulders of the coast around up close. The test menu starts each in its own process (with the same options, e.g. `-- --no-camera`), and the checks start every one of them (the step `smoke`).
 
 The keyboard always works: Space (or Up) is a superman, held down it holds the superman up; Left and Right bank (and pick an answer in a conversation); Esc saves and quits.
 The options of the vision (`--players=`, `--log-pose`, `--record=<file>`, `--frames`) are those of `scenes/vision/vision.gd`.
@@ -46,7 +47,7 @@ To look at the game without playing it, `dev/pictures/screenshot.gd` takes scree
 
 ```
 $GODOT --path . --windowed --resolution 1920x1080 --script dev/pictures/screenshot.gd -- \
-  res://scenes/sea/sea.tscn shot 5,30 --no-camera --autopilot
+  res://scenes/tests/sea_test/autopilot_test.tscn shot 5,30 --no-camera
 ```
 
 ## How the game is built
@@ -66,7 +67,7 @@ python3 dev/map/make_region.py --region losinj
 
 ## The models of the animals and the boats
 
-The animals, the boats and the things other than the dolphins are simple shapes built in `scenes/sea/view/models.gd` until their models exist. A model goes into `assets/models/<name>.glb` (in metres, +Y up, the front to +Z, its parts as separate objects named as in the prompts), with the names in `Models.FILES`; the game picks it up instead of the shape and scales it to the creature's length. Made so far: `kora_turtle`, `jegi_conger`, `blue_shark`, `gull`, `griffon_vulture`, `research_boat` (the yellow boat); still shapes: `octopus` (Oki), `fishing_boat`, `sailing_boat`, `castaway`. `Models.swim` moves their parts (Kora's flippers, the shark's tail, the wings) about pivots where the parts meet the body; Godot makes the lower-poly levels of detail of every model on import.
+The animals, the boats and the things other than the dolphins are simple shapes built in `scenes/sea/view/models.gd` until their models exist. A model goes into `assets/models/<name>.glb` (in metres, +Y up, the front to +Z, its parts as separate objects named as in the prompts), with the names in `Models.FILES`; the game picks it up instead of the shape and scales it to the creature's length. Made so far: `kora_turtle`, `jegi_conger`, `blue_shark`, `gull`, `griffon_vulture`, `research_boat` (the yellow boat), `fishing_boat`; still shapes: `octopus` (Oki), `sailing_boat`, `castaway`. `Models.swim` moves their parts (Kora's flippers, the shark's tail, the wings) about pivots where the parts meet the body; Godot makes the lower-poly levels of detail of every model on import.
 
 The fish (`Models.FISH_FILES`: one mesh each) are drawn many at once (a `MultiMesh` per kind) with `scenes/sea/view/fish.gdshader`, which bends the body in a wave toward the tail (up and down for the flatfish) and gives every fish its own shade, brightness and mottling, a darker back, a paler belly and a silver glint in the sun, so that no two fish of a shoal look alike. To look at every kind:
 
@@ -89,7 +90,7 @@ $GODOT --path . --resolution 1920x1080 --script dev/pictures/jelly_preview.gd --
 $GODOT --path . --resolution 1920x1080 --script dev/pictures/lobster_preview.gd -- lobster.png
 ```
 
-To start the game right in front of something, give `--at=<place, character, jelly, seahorse, pen_shell, lobster or gorgonian>`, e.g. `$GODOT --path . -- --no-camera --new --at=jelly` (also with `screenshot.gd`).
+To start the game right in front of one of them, open its test scene (see above).
 
 ## The shoals
 
@@ -109,9 +110,20 @@ Oki the octopus is shy: when Mira comes near fast, Oki turns pale and hides, and
 $GODOT --headless --path . --script dev/rules/test_oki.gd
 ```
 
+## The coast and the land
+
+The coast of the rules is a line straight for tens of metres; it is not drawn as such (`Islands`):
+
+* The land is drawn inside the coast moved 3 m inland, triangulated with the coast every 2 m (so that the triangles follow it into the narrow coves; those still partly off the land are cut to it).
+* From the edge of the land a rocky shore runs out to a ragged edge, which wanders up to 2.5 m in and 3 m out with noise (coves and points), and a cliff with overhangs and ledges drops from it into the sea. Mira never comes nearer than 4 m, so she never swims into it, and the rules and the missions don't change.
+* `CoastRocks` lays some 14,000 boulders along every coast: big blocks on the edge of the land, smaller ones at the foot of the cliff. They are six shapes made when the sea opens (a divided sphere pushed by noise, broken by cut planes into fracture faces and layered ledges), each drawn many times by a `MultiMesh` per shape and 60 m tile (small, so that Godot picks the level of detail of the far tiles).
+* `rock.gdshader` (the cliffs and the boulders) maps a scanned limestone from the three sides at two scales, and adds the warm and grey patches, the lichen on the tops, the dark band of the spray, the wet shine, the algae and the light of the waves under the water, and the foam at the water line. `land.gdshader` blends scanned dry stony ground, grass with maquis and the limestone by the slope, the height and the distance to the coast. The fine relief fades out with the distance, where it would only flicker, and the smooth noise comes from one seamless texture (`Islands.noise_map`), which is much cheaper than computing it.
+
+The scanned textures are CC0 from [Poly Haven](https://polyhaven.com) (see `assets/textures/LICENSE.md`), at 1k: the colour (`_diff_`) and the normals (`_nor_`, OpenGL).
+
 ## The frame rate
 
-The game must keep 30 frames a second on a weak integrated card (an Intel UHD 630) at 4K. It is drawn at 1920 x 1080 and scaled up as a whole (`window/stretch/mode="viewport"`); when frames still come too slowly, the 3D is drawn with fewer lines (`Sea._keep_frame_rate`). The sea covers the screen, so its shaders are cheap on purpose (unshaded, noise from a texture, no shadows), the haze hides everything past 800 m and nothing is drawn beyond it, the land is drawn in tiles, and the animals only within 320 m. Measure before and after a change to the look, with the GPU time of the viewport (`RenderingServer.viewport_get_measured_render_time_gpu`); other programs using the graphics card make the numbers noisy.
+The game must keep 30 frames a second on a weak integrated card (an Intel UHD 630) at 4K. It is drawn at 1920 x 1080 and scaled up as a whole (`window/stretch/mode="viewport"`); the 3D edges are smoothed with 2x MSAA; when frames still come too slowly, the smoothing is given up first, then the 3D is drawn with fewer lines (`Sea._keep_frame_rate`). The sea covers the screen, so its shaders are cheap on purpose (unshaded, noise from a texture, no shadows), the haze hides everything past 800 m and nothing is drawn beyond it, the land is drawn in tiles, and the animals only within 320 m. Measure before and after a change to the look, with the GPU time of the viewport (`RenderingServer.viewport_get_measured_render_time_gpu`); other programs using the graphics card make the numbers noisy.
 
 ## Playing every mission
 
