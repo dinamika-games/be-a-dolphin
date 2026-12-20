@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_h830v"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_hcuyv"]
+[ext_resource type="Script" path="res://scenes/missions/steps/hunt_step.gd" id="3_snf4f"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="4_8vys7"]
+
+[sub_resource type="Resource" id="Resource_81ay0"]
+script = ExtResource("3_snf4f")
+fish = "sardine"
+place = "srakane"
+objective = "Catch sardines near the Srakane: {caught} of {count}."
+
+[sub_resource type="Resource" id="Resource_puoxo"]
+script = ExtResource("4_8vys7")
+character = "gull"
+objective = "Bring the sardines to the gull of Susak."
+speaker = "gull"
+done_lines = Array[String](["Mmm! Next time look where the gulls dive."])
+
+[resource]
+script = ExtResource("1_h830v")
+id = "sardines_for_the_gull"
+title = "Sardines for the gull"
+story = false
+giver = "gull"
+reputation = 3
+offer = Array[String](["I saw a shoal of sardines by the Srakane! Bring me three, and I'll tell you where the next one is."])
+steps = Array[ExtResource("2_hcuyv")]([SubResource("Resource_81ay0"), SubResource("Resource_puoxo")])
+xp = 25
+reputation_points = 7
+again_after = 300.0

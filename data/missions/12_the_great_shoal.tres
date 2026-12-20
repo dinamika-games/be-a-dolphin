@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_rm4u3"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_tocr1"]
+[ext_resource type="Script" path="res://scenes/missions/steps/herd_step.gd" id="3_xup4r"]
+
+[sub_resource type="Resource" id="Resource_xq0vi"]
+script = ExtResource("3_xup4r")
+count = 16
+from = "east_sea"
+to = "veli_losinj"
+helper = "brko"
+objective = "Herd the sardines to the pod in Veli Lošinj."
+speaker = "brko"
+done_lines = Array[String](["A feast for the whole pod! You lead a hunt like a grown dolphin."])
+
+[resource]
+script = ExtResource("1_rm4u3")
+id = "the_great_shoal"
+number = 12
+title = "The great shoal"
+giver = "brko"
+reputation = 9
+offer = Array[String](["A great shoal of sardines came into the channel.", "We herd it to the pod together: swim around behind it, and push it home!"])
+steps = Array[ExtResource("2_tocr1")]([SubResource("Resource_xq0vi")])
+xp = 90
+reputation_points = 30

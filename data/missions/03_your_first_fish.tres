@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_1tlnf"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_rbfqp"]
+[ext_resource type="Script" path="res://scenes/missions/steps/hunt_step.gd" id="3_sycip"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="4_aeck3"]
+
+[sub_resource type="Resource" id="Resource_4g2ia"]
+script = ExtResource("3_sycip")
+fish = "mullet"
+place = "rovenska"
+objective = "Catch mullets in Rovenska: {caught} of {count}."
+speaker = "luna"
+done_lines = Array[String](["Three mullets! You will never go hungry, {mira}."])
+
+[sub_resource type="Resource" id="Resource_dwpwl"]
+script = ExtResource("4_aeck3")
+character = "luna"
+objective = "Bring the news to Luna."
+
+[resource]
+script = ExtResource("1_1tlnf")
+id = "your_first_fish"
+number = 3
+title = "Your first fish"
+giver = "luna"
+reputation = 2
+offer = Array[String](["You are getting hungry, I can see it.", "The mullets graze in the bay of Rovenska. Swim behind one and lunge: lift your chest when you are close!"])
+steps = Array[ExtResource("2_rbfqp")]([SubResource("Resource_4g2ia"), SubResource("Resource_dwpwl")])

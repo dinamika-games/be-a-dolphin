@@ -137,31 +137,59 @@ def check_scripts(args: argparse.Namespace) -> bool:
 
 
 def smoke_scenes(args: argparse.Namespace) -> bool:
-    # Every level starts and plays itself for a while without an error.
-    levels = sorted((REPO_ROOT / "data" / "levels").glob("*.json"))
+    # The sea starts and the autopilot plays in it for a while without an error.
+    code, output = run(
+        [
+            args.godot,
+            "--headless",
+            "--fixed-fps",
+            "30",
+            "--path",
+            ".",
+            "--quit-after",
+            "1800",
+            "res://scenes/sea/sea.tscn",
+            "--",
+            "--no-camera",
+            "--autopilot",
+        ],
+        600,
+    )
+    passed = not godot_failed(code, output)
+    print(f"{'PASS' if passed else 'FAIL'} the sea", flush=True)
+    if not passed:
+        print(output)
+    return passed
 
-    def one(level: int) -> Tuple[str, bool, str]:
+
+def coast(args: argparse.Namespace) -> bool:
+    # Mira swims at the coasts in many ways and never goes onto the land nor
+    # gets stuck: she slides along them.
+    return run_and_show(
+        [args.godot, "--headless", "--path", ".", "--script", "dev/rules/test_coast.gd"]
+    )
+
+
+def missions(args: argparse.Namespace) -> bool:
+    # A bot plays every story mission, with the errands between, for each pace
+    # of supermans (DESIGN.md, section 16).
+    def one(pace: str) -> Tuple[str, bool, str]:
         code, output = run(
             [
                 args.godot,
                 "--headless",
-                "--fixed-fps",
-                "60",
                 "--path",
                 ".",
-                "--quit-after",
-                "1800",
-                "res://scenes/level/level.tscn",
+                "--script",
+                "dev/missions/play_missions.gd",
                 "--",
-                "--no-camera",
-                "--autopilot",
-                f"--level={level}",
+                f"--pace={pace}",
             ],
-            300,
+            1800,
         )
-        return f"level {level}", not godot_failed(code, output), output
+        return f"missions, pace {pace}", not godot_failed(code, output), output
 
-    return _parallel(one, list(range(1, len(levels) + 1)), args.jobs)
+    return _parallel(one, ["few", "typical", "many"], args.jobs)
 
 
 def _parallel(one: Callable, items: List, jobs: int) -> bool:
@@ -185,6 +213,8 @@ STEPS: Dict[str, Callable[[argparse.Namespace], bool]] = {
     "import": godot_import,
     "check_scripts": check_scripts,
     "smoke_scenes": smoke_scenes,
+    "coast": coast,
+    "missions": missions,
 }
 
 # While prototyping: only the formatting, lint and typing, to iterate fast (section 1).

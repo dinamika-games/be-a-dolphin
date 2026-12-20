@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_c88na"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_k81nk"]
+[ext_resource type="Script" path="res://scenes/missions/steps/hunt_step.gd" id="3_4c1a3"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="4_10xmv"]
+
+[sub_resource type="Resource" id="Resource_bku7i"]
+script = ExtResource("3_4c1a3")
+count = 1
+objective = "Catch a fish: {caught} of {count}."
+
+[sub_resource type="Resource" id="Resource_sfunr"]
+script = ExtResource("4_10xmv")
+character = "nona"
+objective = "Bring the fish to Nona."
+speaker = "nona"
+done_lines = Array[String](["Delicious. Thank you, {mira}."])
+
+[resource]
+script = ExtResource("1_c88na")
+id = "a_fish_for_nona"
+title = "A fish for Nona"
+story = false
+giver = "nona"
+offer = Array[String](["My teeth are old, little one. Would you bring me a fish?"])
+steps = Array[ExtResource("2_k81nk")]([SubResource("Resource_bku7i"), SubResource("Resource_sfunr")])
+xp = 12
+reputation_points = 5
+again_after = 150.0

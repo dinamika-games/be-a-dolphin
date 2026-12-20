@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_abm26"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_bdkpn"]
+[ext_resource type="Script" path="res://scenes/missions/steps/guide_step.gd" id="3_y8n0o"]
+
+[sub_resource type="Resource" id="Resource_qooht"]
+script = ExtResource("3_y8n0o")
+companions = Array[String](["pipo", "lina", "dino"])
+place = "krivica"
+speed = 7.5
+objective = "Lead the calves to the shelter of Krivica."
+speaker = "nona"
+done_lines = Array[String](["Well done. Here, under the hills, the bura cannot reach us."])
+
+[resource]
+script = ExtResource("1_abm26")
+id = "bura"
+number = 8
+title = "Bura"
+giver = "nona"
+reputation = 5
+offer = Array[String](["Feel how cold the air is? The bura is coming from the mountains.", "Lead the calves to the bay of Krivica, where the wind cannot reach. Quickly, but keep them together!"])
+steps = Array[ExtResource("2_bdkpn")]([SubResource("Resource_qooht")])
+xp = 60
+reputation_points = 20

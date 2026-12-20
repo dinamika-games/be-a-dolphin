@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_76p4k"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_14ytg"]
+[ext_resource type="Script" path="res://scenes/missions/steps/hunt_step.gd" id="3_wh8pa"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="4_k4ng5"]
+
+[sub_resource type="Resource" id="Resource_jgf4q"]
+script = ExtResource("3_wh8pa")
+fish = "garfish"
+count = 1
+place = "veli_losinj_out"
+objective = "Catch a garfish near the surface: {caught} of {count}."
+
+[sub_resource type="Resource" id="Resource_onbl4"]
+script = ExtResource("4_k4ng5")
+character = "toni"
+objective = "Show Toni your garfish."
+speaker = "toni"
+done_lines = Array[String](["No way! Okay... you win."])
+
+[resource]
+script = ExtResource("1_76p4k")
+id = "a_garfish_for_toni"
+title = "A garfish for Toni"
+story = false
+giver = "toni"
+reputation = 2
+offer = Array[String](["Bet you can't catch a garfish! They're the fastest fish there is."])
+steps = Array[ExtResource("2_14ytg")]([SubResource("Resource_jgf4q"), SubResource("Resource_onbl4")])
+xp = 15
+reputation_points = 5
+again_after = 180.0

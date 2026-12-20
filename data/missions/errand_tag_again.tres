@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_c5t5q"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_unhpd"]
+[ext_resource type="Script" path="res://scenes/missions/steps/tag_step.gd" id="3_gd8gs"]
+
+[sub_resource type="Resource" id="Resource_eppk8"]
+script = ExtResource("3_gd8gs")
+rivals = Array[String](["iva", "toni"])
+place = "veli_losinj_out"
+seconds = 60.0
+objective = "Meet Iva and Toni for a game of tag."
+
+[resource]
+script = ExtResource("1_c5t5q")
+id = "tag_again"
+title = "Tag again"
+story = false
+giver = "toni"
+reputation = 3
+offer = Array[String](["One more game of tag? You're it!"])
+steps = Array[ExtResource("2_unhpd")]([SubResource("Resource_eppk8")])
+xp = 10
+reputation_points = 3
+again_after = 120.0

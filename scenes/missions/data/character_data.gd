@@ -1,0 +1,36 @@
+class_name CharacterData
+extends Resource
+
+## Somebody of the sea who talks to Mira (DESIGN.md, section 3): a dolphin of
+## the pod, an animal, a boat. The id is stable forever: the saves and the
+## missions refer to it.
+
+@export var id := ""
+@export var name := ""
+## dolphin, turtle, eel, boat, gull
+@export var kind := "dolphin"
+## Where it lives (a place of the region).
+@export var home := ""
+## A boat sails along these places, around and around.
+@export var route: Array[String] = []
+@export var length := 2.6
+@export var colour := Color(0.42, 0.5, 0.58)
+## The nick in its dorsal fin (0 to 4), for the dolphins.
+@export var nick := 0
+@export var calf := false
+## Its speed when cruising and at the most, in metres per second.
+@export var cruise := 5.0
+@export var top := 10.0
+## What it says when it has no mission for Mira, by her reputation step: the
+## first line whose step she has reached, from the end.
+@export var greetings: Array[String] = []
+@export var greeting_steps: Array[int] = []
+
+
+func greeting(reputation_step: int) -> String:
+    var result := ""
+    for k in greetings.size():
+        var needed := greeting_steps[k] if k < greeting_steps.size() else 1
+        if reputation_step >= needed:
+            result = greetings[k]
+    return result

@@ -26,35 +26,50 @@ func _initialize() -> void:
 
 
 func _render(path: String, far: bool, turning: bool) -> void:
-    var picture := DolphinPicture.new(CELL * 2, not far)
-    root.add_child(picture)
-    var body := DolphinBody.new()
-    body.lengths_per_second = 1.4
-    body.turn = 1.0 if turning else 0.0
-    body.stroke(4.0, 1.25)
+    var viewport := SubViewport.new()
+    viewport.size = Vector2i(CELL * 2, CELL * 2)
+    viewport.own_world_3d = true
+    viewport.msaa_3d = Viewport.MSAA_4X
+    viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+    root.add_child(viewport)
+    var environment := Environment.new()
+    environment.background_mode = Environment.BG_COLOR
+    environment.background_color = WATER
+    environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+    environment.ambient_light_color = Color(0.62, 0.78, 0.9)
+    environment.ambient_light_energy = 0.55
+    var world := WorldEnvironment.new()
+    world.environment = environment
+    viewport.add_child(world)
+    var sun := DirectionalLight3D.new()
+    sun.rotation = Vector3(deg_to_rad(-48.0), deg_to_rad(150.0), 0.0)
+    sun.light_energy = 1.2
+    viewport.add_child(sun)
+    var camera := Camera3D.new()
+    camera.fov = 40.0
+    viewport.add_child(camera)
+
+    var dolphin := DolphinModel.new(2.5, not far)
+    viewport.add_child(dolphin)
+    dolphin.body.stroke(4.0, 1.25)
     var sheet := Image.create(CELL * COLUMNS, CELL * ROWS, false, Image.FORMAT_RGBA8)
-    sheet.fill(WATER)
-    # Far: as small as in the distance; close: as Mira, but nearer, to see her well.
-    var back := 40.0 if far else 4.0
+    var back := 40.0 if far else 5.0
     for column in COLUMNS:
         for row in ROWS:
-            var at := Vector3(0.0, -SeaView.AWASH, 0.0)
-            var yaw := 0.0 if row == 0 else PI * 0.5
-            var camera := at + Vector3(0.0, back * 0.88, -back)
-            if row == 1:
-                camera = at + Vector3(0.0, 0.3, -back * 1.3)
-            picture.show_dolphin(camera, at, 2.5, yaw, 0.0, 0.0, body, 0.0, WATER)
+            # Heading north (-Z): from behind and above, or from the side.
+            dolphin.pose(Vector2.ZERO, 0.0, 1.0 if turning else 0.0, 0.0, 3.5, 0.0)
+            if row == 0:
+                camera.position = Vector3(0.0, back * 0.7, back)
+            else:
+                camera.position = Vector3(back * 1.2, 0.3, 0.0)
+            camera.look_at(dolphin.position, Vector3.UP)
             await process_frame
             await RenderingServer.frame_post_draw
-            var image := picture.get_texture().get_image()
+            var image := viewport.get_texture().get_image()
             image.convert(Image.FORMAT_RGBA8)
             image.resize(CELL, CELL)
-            var cell := Image.create(CELL, CELL, false, Image.FORMAT_RGBA8)
-            cell.fill(WATER)
-            cell.blend_rect(image, Rect2i(0, 0, CELL, CELL), Vector2i.ZERO)
-            sheet.blit_rect(cell, Rect2i(0, 0, CELL, CELL), Vector2i(column * CELL, row * CELL))
-        for k in 3:
-            body.step(STEP / 3.0)
+            sheet.blit_rect(image, Rect2i(0, 0, CELL, CELL), Vector2i(column * CELL, row * CELL))
+        dolphin.pose(Vector2.ZERO, 0.0, 1.0 if turning else 0.0, 0.0, 3.5, STEP)
     sheet.save_png(path)
     print("Wrote ", path)
     quit()

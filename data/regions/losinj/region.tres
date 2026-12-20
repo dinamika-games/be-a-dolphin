@@ -1,0 +1,322 @@
+[gd_resource type="Resource" script_class="RegionData" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/character_data.gd" id="1_hal8y"]
+[ext_resource type="Script" path="res://scenes/missions/data/ground.gd" id="2_o8oro"]
+[ext_resource type="Script" path="res://scenes/missions/data/region_data.gd" id="3_31vny"]
+[ext_resource type="Script" path="res://scenes/missions/data/treasure.gd" id="4_ojvsi"]
+
+[sub_resource type="Resource" id="Resource_qoa4e"]
+script = ExtResource("1_hal8y")
+id = "luna"
+name = "Luna"
+home = "veli_losinj"
+length = 2.7
+colour = Color(0.4, 0.48, 0.56, 1)
+nick = 1
+top = 11.0
+greetings = Array[String](["Swim well, my little one.", "I am proud of you, {mira}."])
+greeting_steps = Array[int]([1, 5])
+
+[sub_resource type="Resource" id="Resource_vmoku"]
+script = ExtResource("1_hal8y")
+id = "nona"
+name = "Nona"
+home = "east_sea"
+length = 3.0
+colour = Color(0.34, 0.4, 0.47, 1)
+nick = 3
+cruise = 4.5
+greetings = Array[String](["The sea is wide, little one. Learn it bay by bay.", "The pod speaks well of you, {mira}."])
+greeting_steps = Array[int]([1, 6])
+
+[sub_resource type="Resource" id="Resource_p6swm"]
+script = ExtResource("1_hal8y")
+id = "brko"
+name = "Brko"
+home = "veli_losinj_out"
+length = 3.4
+colour = Color(0.36, 0.43, 0.5, 1)
+nick = 2
+cruise = 5.5
+top = 13.0
+greetings = Array[String](["Hm. A calf. Come back when you can catch a fish.", "Not bad, young one. Not bad at all."])
+greeting_steps = Array[int]([1, 6])
+
+[sub_resource type="Resource" id="Resource_5b7bo"]
+script = ExtResource("1_hal8y")
+id = "iva"
+name = "Iva"
+home = "veli_losinj_out"
+length = 2.3
+colour = Color(0.46, 0.54, 0.62, 1)
+nick = 4
+cruise = 5.5
+top = 12.0
+greetings = Array[String](["Catch me if you can!"])
+greeting_steps = Array[int]([1])
+
+[sub_resource type="Resource" id="Resource_gqmmc"]
+script = ExtResource("1_hal8y")
+id = "toni"
+name = "Toni"
+home = "veli_losinj_out"
+length = 2.4
+colour = Color(0.44, 0.52, 0.6, 1)
+cruise = 5.5
+top = 12.0
+greetings = Array[String](["I'm the fastest in the bay!", "Okay, okay, you're fast too."])
+greeting_steps = Array[int]([1, 5])
+
+[sub_resource type="Resource" id="Resource_juxn1"]
+script = ExtResource("1_hal8y")
+id = "mara"
+name = "Mara"
+home = "veli_losinj"
+length = 2.7
+nick = 2
+cruise = 4.5
+greetings = Array[String](["Have you seen my Pipo? He never stays where I leave him."])
+greeting_steps = Array[int]([1])
+
+[sub_resource type="Resource" id="Resource_bc1p2"]
+script = ExtResource("1_hal8y")
+id = "pipo"
+name = "Pipo"
+home = "veli_losinj"
+length = 1.4
+colour = Color(0.5, 0.58, 0.66, 1)
+calf = true
+cruise = 4.0
+top = 8.0
+greetings = Array[String](["Look, a fish! Where did it go?"])
+greeting_steps = Array[int]([1])
+
+[sub_resource type="Resource" id="Resource_pn28q"]
+script = ExtResource("1_hal8y")
+id = "lina"
+name = "Lina"
+home = "veli_losinj"
+length = 1.5
+colour = Color(0.48, 0.56, 0.64, 1)
+nick = 1
+calf = true
+cruise = 4.0
+top = 8.0
+
+[sub_resource type="Resource" id="Resource_k26bm"]
+script = ExtResource("1_hal8y")
+id = "dino"
+name = "Dino"
+home = "veli_losinj"
+length = 1.5
+colour = Color(0.46, 0.55, 0.63, 1)
+nick = 3
+calf = true
+cruise = 4.0
+top = 8.0
+
+[sub_resource type="Resource" id="Resource_eyl6s"]
+script = ExtResource("1_hal8y")
+id = "kora"
+name = "Kora"
+kind = "turtle"
+home = "south_cape"
+length = 1.0
+colour = Color(0.55, 0.38, 0.22, 1)
+cruise = 1.5
+top = 4.0
+greetings = Array[String](["Slowly, slowly, young one. The sea is not in a hurry.", "I came here from Greece when I was as small as a shell."])
+greeting_steps = Array[int]([1, 3])
+
+[sub_resource type="Resource" id="Resource_lpi5v"]
+script = ExtResource("1_hal8y")
+id = "jegi"
+name = "Jegi"
+kind = "eel"
+home = "outer_coast"
+length = 1.8
+colour = Color(0.3, 0.28, 0.25, 1)
+cruise = 0.0
+top = 0.0
+greetings = Array[String](["Who knocks at my cave? Ah, the young dolphin."])
+greeting_steps = Array[int]([1])
+
+[sub_resource type="Resource" id="Resource_ss5gg"]
+script = ExtResource("1_hal8y")
+id = "gull"
+name = "The gull of Susak"
+kind = "gull"
+home = "susak"
+length = 0.6
+colour = Color(0.95, 0.95, 0.95, 1)
+cruise = 3.0
+top = 8.0
+greetings = Array[String](["Fish? Have you got a fish for me?"])
+greeting_steps = Array[int]([1])
+
+[sub_resource type="Resource" id="Resource_78ix7"]
+script = ExtResource("1_hal8y")
+id = "yellow_boat"
+name = "The yellow boat"
+kind = "boat"
+home = "veli_losinj_out"
+route = Array[String](["veli_losinj_out", "east_sea", "ilovik_meadow", "south_cape", "ilovik", "east_sea"])
+length = 7.0
+colour = Color(0.98, 0.82, 0.1, 1)
+cruise = 4.5
+top = 7.0
+greetings = Array[String](["Hello, dolphin! We count all of you, every summer."])
+greeting_steps = Array[int]([1])
+
+[sub_resource type="Resource" id="Resource_oltij"]
+script = ExtResource("1_hal8y")
+id = "fishing_boat"
+name = "A fishing boat"
+kind = "boat"
+home = "south_cape"
+route = Array[String](["south_cape", "krivica", "outer_coast", "krivica"])
+length = 8.0
+colour = Color(0.95, 0.95, 0.92, 1)
+cruise = 4.0
+top = 6.0
+
+[sub_resource type="Resource" id="Resource_t3tsq"]
+script = ExtResource("1_hal8y")
+id = "sailing_1"
+name = "A sailing boat"
+kind = "boat"
+home = "east_sea"
+route = Array[String](["east_sea", "ilovik_meadow", "ilovik", "south_cape", "ilovik_meadow"])
+length = 10.0
+colour = Color(1, 1, 1, 1)
+cruise = 5.5
+top = 7.0
+
+[sub_resource type="Resource" id="Resource_og5vi"]
+script = ExtResource("1_hal8y")
+id = "sailing_2"
+name = "A sailing boat"
+kind = "boat"
+home = "cikat"
+route = Array[String](["cikat", "outer_coast", "susak_shelf", "srakane"])
+length = 10.0
+colour = Color(1, 1, 1, 1)
+cruise = 5.5
+top = 7.0
+
+[sub_resource type="Resource" id="Resource_ljpgf"]
+script = ExtResource("1_hal8y")
+id = "divers"
+name = "The divers of the museum"
+kind = "boat"
+home = "cikat"
+length = 6.0
+colour = Color(0.85, 0.3, 0.2, 1)
+cruise = 0.0
+top = 0.0
+greetings = Array[String](["We keep what the sea gives back, for everybody to see."])
+greeting_steps = Array[int]([1])
+
+[sub_resource type="Resource" id="Resource_1re7x"]
+script = ExtResource("1_hal8y")
+id = "ghost_net"
+name = "A ghost net"
+kind = "net"
+home = "south_cape"
+length = 8.0
+colour = Color(0.5, 0.55, 0.45, 1)
+cruise = 0.0
+top = 0.0
+
+[sub_resource type="Resource" id="Resource_ebxmo"]
+script = ExtResource("2_o8oro")
+place = "rovenska"
+radius = 16.0
+
+[sub_resource type="Resource" id="Resource_ey28q"]
+script = ExtResource("2_o8oro")
+place = "cikat"
+
+[sub_resource type="Resource" id="Resource_itn6n"]
+script = ExtResource("2_o8oro")
+fish = "sea_bream"
+place = "ilovik_meadow"
+
+[sub_resource type="Resource" id="Resource_6rxbt"]
+script = ExtResource("2_o8oro")
+fish = "sardine"
+place = "east_sea"
+count = 14
+radius = 22.0
+
+[sub_resource type="Resource" id="Resource_21jit"]
+script = ExtResource("2_o8oro")
+fish = "sardine"
+place = "srakane"
+count = 14
+radius = 22.0
+
+[sub_resource type="Resource" id="Resource_w7q3x"]
+script = ExtResource("2_o8oro")
+fish = "garfish"
+place = "veli_losinj_out"
+count = 4
+radius = 25.0
+
+[sub_resource type="Resource" id="Resource_1622q"]
+script = ExtResource("2_o8oro")
+fish = "flatfish"
+place = "susak_shelf"
+count = 5
+radius = 20.0
+
+[sub_resource type="Resource" id="Resource_3xypc"]
+script = ExtResource("2_o8oro")
+fish = "hake"
+place = "outer_coast"
+count = 4
+radius = 20.0
+
+[sub_resource type="Resource" id="Resource_40mri"]
+script = ExtResource("4_ojvsi")
+id = "camera"
+name = "the lost camera of the yellow boat"
+place = "south_cape"
+recipient = "yellow_boat"
+reputation = 4
+xp = 20
+reputation_points = 6
+fact = "Researchers tell dolphins apart by the nicks in their dorsal fins, which they photograph."
+
+[sub_resource type="Resource" id="Resource_7dydg"]
+script = ExtResource("4_ojvsi")
+id = "amphora"
+name = "a Roman amphora"
+place = "outer_coast"
+recipient = "divers"
+reputation = 7
+xp = 20
+reputation_points = 6
+fact = "The Romans carried wine and olive oil across the Adriatic in amphorae, and many still lie on the sea bed."
+
+[sub_resource type="Resource" id="Resource_3k5wy"]
+script = ExtResource("4_ojvsi")
+id = "bell"
+name = "a ship's bell"
+place = "srakane"
+recipient = "divers"
+reputation = 7
+xp = 20
+reputation_points = 6
+fact = "Ships rang their bell in the fog, so that other ships could hear them coming."
+
+[resource]
+script = ExtResource("3_31vny")
+id = "losinj"
+title = "Lošinj and Cres"
+home = "veli_losinj"
+coves = Array[String](["krivica", "rovenska", "ilovik"])
+open_sea = "open_sea"
+characters = Array[ExtResource("1_hal8y")]([SubResource("Resource_qoa4e"), SubResource("Resource_vmoku"), SubResource("Resource_p6swm"), SubResource("Resource_5b7bo"), SubResource("Resource_gqmmc"), SubResource("Resource_juxn1"), SubResource("Resource_bc1p2"), SubResource("Resource_pn28q"), SubResource("Resource_k26bm"), SubResource("Resource_eyl6s"), SubResource("Resource_lpi5v"), SubResource("Resource_ss5gg"), SubResource("Resource_78ix7"), SubResource("Resource_oltij"), SubResource("Resource_t3tsq"), SubResource("Resource_og5vi"), SubResource("Resource_ljpgf"), SubResource("Resource_1re7x")])
+grounds = Array[ExtResource("2_o8oro")]([SubResource("Resource_ebxmo"), SubResource("Resource_ey28q"), SubResource("Resource_itn6n"), SubResource("Resource_6rxbt"), SubResource("Resource_21jit"), SubResource("Resource_w7q3x"), SubResource("Resource_1622q"), SubResource("Resource_3xypc")])
+treasures = Array[ExtResource("4_ojvsi")]([SubResource("Resource_40mri"), SubResource("Resource_7dydg"), SubResource("Resource_3k5wy")])

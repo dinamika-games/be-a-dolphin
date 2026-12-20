@@ -1,0 +1,83 @@
+shader_type spatial;
+// Cheap on purpose: it covers most of the screen. The waves are two scrolling
+// samples of a noise normal map; it is unshaded, with the glitter of the sun
+// and the light of the sky worked out here.
+render_mode blend_mix, depth_draw_never, cull_disabled, unshaded;
+
+// The surface of the sea seen from above (DESIGN.md, section 15): clear
+// turquoise over the sand of the bays, deep blue in the open, foam along the
+// coasts, small waves, the glitter of the sun; more see-through straight below
+// and more of a mirror towards the horizon.
+
+// The signed distance to the coast (metres, positive at sea) over the region.
+uniform sampler2D distances : filter_linear, repeat_disable;
+uniform vec2 half_size = vec2(2324.0, 3618.0);
+uniform vec4 shallow : source_color = vec4(0.1, 0.6, 0.64, 1.0);
+uniform vec4 middle : source_color = vec4(0.03, 0.38, 0.56, 1.0);
+uniform vec4 deep : source_color = vec4(0.01, 0.16, 0.34, 1.0);
+uniform vec4 foam_colour : source_color = vec4(0.95, 0.98, 1.0, 1.0);
+uniform float time_scale = 1.0;
+// Seamless noise, and the same as a normal map (made in sea.gd).
+uniform sampler2D noise_map : filter_linear_mipmap, repeat_enable;
+uniform sampler2D wave_map : hint_normal, filter_linear_mipmap, repeat_enable;
+uniform float wave_strength = 0.12;
+// Towards the sun, in the world, and the colours of the sun and of the sky.
+uniform vec3 to_sun = vec3(0.0, 0.7, 0.7);
+uniform vec3 sun_colour = vec3(1.0, 0.97, 0.9);
+uniform vec3 sky_colour = vec3(0.72, 0.84, 0.95);
+
+varying vec3 world_position;
+
+float dist_at(vec2 xz) {
+	vec2 uv = vec2((xz.x + half_size.x) / (2.0 * half_size.x), (xz.y + half_size.y) / (2.0 * half_size.y));
+	if (uv.x < 0.0 || uv.y < 0.0 || uv.x > 1.0 || uv.y > 1.0) {
+		return 2000.0;
+	}
+	return texture(distances, uv).r;
+}
+
+void vertex() {
+	world_position = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	float t = TIME * time_scale;
+	VERTEX.y += (sin(world_position.x * 0.08 + t * 0.9) + sin(world_position.z * 0.06 + t * 0.7)) * 0.08;
+}
+
+void fragment() {
+	float t = TIME * time_scale;
+	vec2 p = world_position.xz;
+	float d = dist_at(p);
+
+	// The normal of the small waves: two layers drifting across each other.
+	vec2 n1 = texture(wave_map, p * 0.06 + vec2(t * 0.02, t * 0.011)).xy * 2.0 - 1.0;
+	vec2 n2 = texture(wave_map, p * 0.17 - vec2(t * 0.03, -t * 0.024)).xy * 2.0 - 1.0;
+	vec2 slope = (n1 + n2 * 0.6) * wave_strength;
+	vec3 n = normalize(vec3(slope.x, 1.0, slope.y));
+	vec3 view = normalize(CAMERA_POSITION_WORLD - world_position);
+
+	// The colour by the depth below.
+	float shelf = smoothstep(0.0, 70.0, d);
+	float open = smoothstep(60.0, 320.0, d);
+	vec3 colour = mix(mix(shallow.rgb, middle.rgb, shelf), deep.rgb, open);
+
+	// Foam along the coast, broken by the waves.
+	// Only a narrow line of surf at the coast, not over the low land behind it.
+	float surf = (1.0 - smoothstep(-0.5, 2.0, d)) * smoothstep(-4.0, -1.5, d);
+	float foam = surf * smoothstep(0.45, 0.75, texture(noise_map, p * 0.05 + vec2(t * 0.02, 0.0)).r + 0.2);
+	foam = clamp(foam, 0.0, 0.85);
+
+	// See-through straight below in the shallows, a mirror at a glancing view.
+	float facing = clamp(dot(n, view), 0.0, 1.0);
+	float fresnel = pow(1.0 - facing, 4.0);
+	float clear = mix(0.55, 0.8, shelf);
+	// Far off, the water is opaque, so nothing has to be drawn below it there.
+	float far = smoothstep(250.0, 350.0, length(CAMERA_POSITION_WORLD.xz - world_position.xz));
+	ALPHA = clamp(mix(clear, 1.0, max(fresnel, far)) + foam, 0.0, 1.0);
+	// The sky in the water towards the horizon, and the glitter of the sun.
+	vec3 lit = mix(colour * (0.55 + 0.45 * max(dot(n, to_sun), 0.0)), sky_colour * 0.9, fresnel * 0.6);
+	// Fine sparkles of the sun, not patches.
+	float glitter = pow(max(dot(reflect(-to_sun, n), view), 0.0), 300.0);
+	// Broken into grains by a fine noise drifting with the waves.
+	float grains = smoothstep(0.62, 0.72, texture(noise_map, p * 0.9 + vec2(t * 0.15, -t * 0.1)).r);
+	glitter = min(glitter * grains * 2.0, 1.2);
+	ALBEDO = mix(lit, foam_colour.rgb * 0.95, foam) + sun_colour * glitter * (1.0 - foam);
+}

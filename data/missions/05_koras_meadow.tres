@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_6a5lj"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_sbldi"]
+[ext_resource type="Script" path="res://scenes/missions/steps/guide_step.gd" id="3_kxmbf"]
+
+[sub_resource type="Resource" id="Resource_mfdyf"]
+script = ExtResource("3_kxmbf")
+companions = Array[String](["kora"])
+place = "ilovik_meadow"
+speed = 3.5
+stay = true
+objective = "Lead Kora to the seagrass near Ilovik. Wait for her!"
+speaker = "kora"
+done_lines = Array[String](["My meadow! The seagrass is as green as when I was young.", "Thank you, young one. Come and visit me here."])
+
+[resource]
+script = ExtResource("1_6a5lj")
+id = "koras_meadow"
+number = 5
+title = "Kora's meadow"
+giver = "kora"
+reputation = 3
+offer = Array[String](["Young dolphin, my eyes are old.", "Every summer I graze in a meadow of seagrass near Ilovik, but this year I cannot find it.", "Will you lead me there? Slowly, please."])
+steps = Array[ExtResource("2_sbldi")]([SubResource("Resource_mfdyf")])
+xp = 50
+reputation_points = 20

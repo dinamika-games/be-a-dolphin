@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_mnw2k"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_md02r"]
+[ext_resource type="Script" path="res://scenes/missions/steps/tag_step.gd" id="3_7kk0i"]
+
+[sub_resource type="Resource" id="Resource_hq2il"]
+script = ExtResource("3_7kk0i")
+rivals = Array[String](["iva", "toni"])
+place = "veli_losinj_out"
+objective = "Meet Iva and Toni in front of the harbour."
+speaker = "toni"
+done_lines = Array[String](["Again tomorrow!"])
+
+[resource]
+script = ExtResource("1_mnw2k")
+id = "youre_it"
+number = 4
+title = "You're it!"
+giver = "iva"
+reputation = 2
+offer = Array[String](["Hey, {mira}! We're playing tag in front of the harbour.", "Whoever is it chases the others. Lunge close to someone to tag them!"])
+steps = Array[ExtResource("2_md02r")]([SubResource("Resource_hq2il")])
+reputation_points = 12

@@ -1,7 +1,7 @@
 # Contributing
 
 Thank you for helping with Be a Dolphin!
-The game is designed in [DESIGN.md](DESIGN.md); a first prototype of the first three levels is built (DESIGN.md, section 17).
+The game is designed in [DESIGN.md](DESIGN.md); the prototype of the open sea around Lošinj, with the missions of chapter 1, is built (DESIGN.md, section 18).
 This guide explains how to set up the development tools, run the game, check the code and test the movements.
 
 ## Setting up
@@ -32,30 +32,73 @@ $GODOT --headless --path . --import
 ## Running the game
 
 ```
-$GODOT --path .                          # with the camera
+$GODOT --path .                          # with the camera; goes on with the saved voyage
 $GODOT --path . -- --no-camera           # with the keyboard only
-$GODOT --path . -- --level=3             # start at the third level
-$GODOT --path . -- --autopilot           # the level plays itself
+$GODOT --path . -- --new                 # a new voyage (the old save is overwritten at the next quiet moment)
+$GODOT --path . -- --autopilot           # the bot plays by itself (and never saves)
 ```
 
-The keyboard always works: Space (or Up) is a superman, held down it holds the superman up; Left and Right bank; Esc quits.
+The keyboard always works: Space (or Up) is a superman, held down it holds the superman up; Left and Right bank (and pick an answer in a conversation); Esc saves and quits.
 The options of the vision (`--players=`, `--log-pose`, `--record=<file>`, `--frames`) are those of `scenes/vision/vision.gd`.
+The voyage is saved in `user://voyage.json` (on Linux `~/.local/share/godot/app_userdata/Be a Dolphin/`) after each mission, each rest and each level.
 
-The levels are JSON in `data/levels/` (DESIGN.md, sections 4 and 17): the stretches of the stream (length, curve, swell, the strength of the stream, the depth and the ground) and the things on the way, each at a distance in metres.
+To look at the game without playing it, `dev/pictures/screenshot.gd` takes screenshots (see the comment at its top; on a virtual display if you have `xvfb-run`, otherwise a window opens for a moment):
 
-To look at the game without a window popping up, `dev/pictures/screenshot.gd` takes screenshots on a virtual display (see the comment at its top).
+```
+$GODOT --path . --windowed --resolution 1920x1080 --script dev/pictures/screenshot.gd -- \
+  res://scenes/sea/sea.tscn shot 5,30 --no-camera --autopilot
+```
+
+## How the game is built
+
+* `scenes/rules/` are the rules, with no drawing: `World` holds the whole game at sea and advances it with `step(dt, supermans, bank, holding)`; `Swimmer` (Mira's strokes, glide, bank and leap), `Hunger`, `Experience`, `Reputation`, `Creature` (everyone else, with a simple brain), `Fish` and `Shoal`, `TagGame`, `Conversation`, `Region` (the land, the distances to the coast, the depth and the way by water) and `Bot` (a player for the autopilot and the checks).
+* `scenes/missions/` runs the missions as data, as in *Bird Dog*: `MissionRunner` knows no mission; the steps (`scenes/missions/steps/`) are typed resources with `begin`, `update` and `target`; the data classes are in `scenes/missions/data/`.
+* `scenes/sea/` draws it: `sea.tscn` (the camera, the water, the sea bed, the islands, the dolphins and everyone else) and the HUD.
+* `data/regions/<region>/region.tres` is what lives in a region (the characters, the shoals, the treasures, the coves); `data/missions/*.tres` are the story missions (by number) and the errands. Edit them in the Godot inspector or as text; the ids are stable forever, since the saves refer to them.
+
+## The coasts of a region
+
+`dev/map/make_region.py` makes `data/regions/<region>/coast.json` from the coastline of OpenStreetMap (© OpenStreetMap contributors, ODbL; see `data/regions/LICENSE`): it downloads the coastline of the region's box from the Overpass API once into `.cache/map/`, joins it into islands, scales it down eight times, simplifies it, and places the places of the missions (by their longitude and latitude in the script) in the sea in front of their coast.
+
+```
+python3 dev/map/make_region.py --region losinj
+```
+
+## The models of the animals and the boats
+
+The animals, the boats and the things other than the dolphins are simple shapes built in `scenes/sea/view/models.gd` until their models exist. A model goes into `assets/models/<name>.glb` (in metres, +Y up, the front to +Z, its parts as separate objects named as in the prompts), with the names in `Models.FILES`; the game picks it up instead of the shape and scales it to the creature's length. Made so far: `kora_turtle`, `jegi_conger`, `blue_shark`, `gull`, `griffon_vulture`; still shapes: `research_boat`, `fishing_boat`, `sailing_boat`, `castaway`. `Models.swim` moves their parts (Kora's flippers, the shark's tail, the wings) about pivots where the parts meet the body; Godot makes the lower-poly levels of detail of every model on import.
+
+## The coasts and the crowd
+
+Mira never swims onto the land: every step is checked on the land itself (4 metres), and she slides along the coast as the boats of *Bird Dog* do (`Swimmer._slide`); the others move by `Region.move_by_water` and keep clear of each other and of Mira (`Crowd`). `dev/rules/test_coast.gd` swims her at the coasts from sixty places, steered in six ways, and fails if she ever touches the land or gets stuck:
+
+```
+$GODOT --headless --path . --script dev/rules/test_coast.gd
+```
+
+## The frame rate
+
+The game must keep 30 frames a second on a weak integrated card (an Intel UHD 630) at 4K. It is drawn at 1920 x 1080 and scaled up as a whole (`window/stretch/mode="viewport"`); when frames still come too slowly, the 3D is drawn with fewer lines (`Sea._keep_frame_rate`). The sea covers the screen, so its shaders are cheap on purpose (unshaded, noise from a texture, no shadows), the haze hides everything past 800 m and nothing is drawn beyond it, the land is drawn in tiles, and the animals only within 320 m. Measure before and after a change to the look, with the GPU time of the viewport (`RenderingServer.viewport_get_measured_render_time_gpu`); other programs using the graphics card make the numbers noisy.
+
+## Playing every mission
+
+`dev/missions/play_missions.gd` lets the bot play the whole of chapter 1 headless, much faster than real time, with the errands between the story missions, and prints how long each mission took and how many supermans it needed; it fails when a mission cannot be finished or takes far too long (DESIGN.md, section 16):
+
+```
+$GODOT --headless --path . --script dev/missions/play_missions.gd -- --pace=typical   # or few, many; --seed=N
+```
 
 ## The dolphin models
 
-The dolphins are two models of one rig: `scenes/level/dolphin/dolphin.glb` (detailed, for Mira and anyone near) and `dolphin_far.glb` (light, for the distance).
+The dolphins are two models of one rig: `scenes/sea/dolphin/dolphin.glb` (detailed, for Mira and anyone near) and `dolphin_far.glb` (light, for the distance).
 Their unrigged sources are in `dev/rig/source/`; `dev/rig/rig_dolphin.py` adds the bones and the skin weights:
 
 ```
-python3 dev/rig/rig_dolphin.py dev/rig/source/dolphin.glb scenes/level/dolphin/dolphin.glb
-python3 dev/rig/rig_dolphin.py dev/rig/source/dolphin_far.glb scenes/level/dolphin/dolphin_far.glb
+python3 dev/rig/rig_dolphin.py dev/rig/source/dolphin.glb scenes/sea/dolphin/dolphin.glb
+python3 dev/rig/rig_dolphin.py dev/rig/source/dolphin_far.glb scenes/sea/dolphin/dolphin_far.glb
 ```
 
-The gait (`scenes/level/dolphin/dolphin_body.gd`) follows the studies of swimming dolphins cited at its top.
+The gait (`scenes/sea/dolphin/dolphin_body.gd`) follows the studies of swimming dolphins cited at its top.
 To look at the dolphin close up, from the angle of the game and from the side, over one bout of strokes:
 
 ```
@@ -70,7 +113,7 @@ While we prototype, run only the formatting, lint and typing:
 ```
 venv/bin/python dev/continuous_integration/precommit.py --prototype              # check
 venv/bin/python dev/continuous_integration/precommit.py --prototype --overwrite  # fix the formatting first
-venv/bin/python dev/continuous_integration/precommit.py                          # also LFS, the import and every level on the autopilot
+venv/bin/python dev/continuous_integration/precommit.py                          # also LFS, the import, the sea on the autopilot and every mission
 ```
 
 ## The movement test

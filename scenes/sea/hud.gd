@@ -1,0 +1,583 @@
+class_name Hud
+extends Control
+
+## What the player sees over the sea (DESIGN.md, section 13): Mira's portrait
+## with the ring of her hunger, her experience and her reputation in the upper
+## left with the map of the sea around her below them; the camera panel with
+## a fin on each elbow in the upper right; the missions at the top; the
+## conversations, the cards of a new level, the arrow to the target, and the
+## rest. The HUD never covers Mira (the lower middle), and the lower corners
+## stay free (the guidelines 10).
+
+const PANEL := Rect2(1920.0 - 512.0 - 24.0, 24.0, 512.0, 384.0)
+const PORTRAIT := Vector2(96.0, 96.0)
+const MAP := Rect2(24.0, 200.0, 280.0, 280.0)
+## The map shows this many metres across.
+const MAP_SPAN := 1400.0
+const TALK := Rect2(520.0, 150.0, 880.0, 150.0)
+const INK := Color(0.05, 0.12, 0.2)
+const PAPER := Color(0.97, 0.95, 0.88, 0.95)
+const GOLD := Color(0.98, 0.76, 0.18)
+const SKY := Color(0.55, 0.85, 1.0)
+const LEFT_ELBOW := 7
+const RIGHT_ELBOW := 8
+const BONES := [[5, 6], [5, 7], [6, 8], [7, 9], [8, 10], [0, 1], [0, 2], [1, 3], [2, 4]]
+const STEP_LINES := {
+    "glide": "Glide: you go farther on each superman. Luna teaches it.",
+    "leap": "Leap: higher, longer leaps. Iva teaches it.",
+    "breath": "Breath: longer dives. Jegi teaches it.",
+    "lunge": "Lunge: you reach farther for fish, tags and rams. Brko teaches it.",
+}
+
+var sea: Sea = null
+
+var _font: Font = ThemeDB.fallback_font
+var _picture := TextureRect.new()
+var _map := ImageTexture.new()
+## The toasts: {"text", "colour", "age"}.
+var _toasts: Array[Dictionary] = []
+
+
+func _ready() -> void:
+    set_anchors_preset(Control.PRESET_FULL_RECT)
+    mouse_filter = Control.MOUSE_FILTER_IGNORE
+    _picture.position = PANEL.position
+    _picture.size = PANEL.size
+    _picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+    _picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+    _picture.flip_h = true
+    _picture.modulate = Color(1, 1, 1, 0.85)
+    _picture.clip_contents = true
+    add_child(_picture)
+    # The map: the land of the region, sand on blue.
+    var land := sea.world.region.land.duplicate() as Image
+    land.convert(Image.FORMAT_RGBA8)
+    var tinted := Image.create_empty(land.get_width(), land.get_height(), false, Image.FORMAT_RGBA8)
+    tinted.fill(Color(0.12, 0.42, 0.62, 0.85))
+    var sand := Image.create_empty(land.get_width(), land.get_height(), false, Image.FORMAT_RGBA8)
+    sand.fill(Color(0.88, 0.82, 0.62, 1.0))
+    var mask := sea.world.region.land.duplicate() as Image
+    mask.convert(Image.FORMAT_LA8)
+    for y in mask.get_height():
+        for x in mask.get_width():
+            var v := mask.get_pixel(x, y).r
+            mask.set_pixel(x, y, Color(1, 1, 1, v))
+    tinted.blend_rect_mask(sand, mask, Rect2i(Vector2i.ZERO, land.get_size()), Vector2i.ZERO)
+    _map = ImageTexture.create_from_image(tinted)
+
+
+func on_event(event: Dictionary) -> void:
+    var world := sea.world
+    match str(event["kind"]):
+        "xp":
+            _toast(tr("+{xp} experience").format({"xp": event["amount"]}), SKY)
+        "reputation":
+            _toast(tr("+{points} reputation").format({"points": event["amount"]}), GOLD)
+        "reputation_step":
+            _toast(
+                tr("The pod calls you {name}!").format({"name": tr(str(event["name"]))}), GOLD, 2.0
+            )
+        "level":
+            _toast(tr("Level {level}!").format({"level": event["level"]}), SKY, 2.0)
+        "mission_done":
+            _toast(tr("Done: {title}").format({"title": tr(str(event["title"]))}), GOLD, 2.0)
+        "fed_by_pod":
+            _toast(tr("The pod fed you. Reputation sinks."), Color(1.0, 0.6, 0.5))
+        "found":
+            _toast(tr("A new place!"), SKY)
+        "chased":
+            _toast(tr("The shark turns back to the open sea!"), GOLD)
+    if world == null:
+        return
+
+
+func _toast(text: String, colour: Color, size: float = 1.0) -> void:
+    _toasts.append({"text": text, "colour": colour, "age": 0.0, "size": size})
+    if _toasts.size() > 6:
+        _toasts.pop_front()
+
+
+func _process(delta: float) -> void:
+    var controls := sea.controls
+    if controls != null and controls.vision_running():
+        _picture.texture = get_node("/root/Vision/Service").call("GetCameraTexture")
+        _picture.visible = true
+    else:
+        _picture.visible = false
+    for toast in _toasts:
+        toast["age"] = float(toast["age"]) + delta
+    _toasts = _toasts.filter(func(t: Dictionary) -> bool: return float(t["age"]) < 4.0)
+    queue_redraw()
+
+
+func _draw() -> void:
+    if sea == null or sea.world == null:
+        return
+    var world := sea.world
+    _draw_arrow(world)
+    _draw_portrait(world)
+    _draw_map(world)
+    _draw_missions(world)
+    _draw_panel()
+    _draw_toasts()
+    if world.phase == World.Phase.REST:
+        _draw_rest(world)
+    if world.conversation != null:
+        _draw_conversation(world.conversation)
+    elif world.remark_left > 0.0:
+        _draw_remark(world)
+
+
+# --- Text ------------------------------------------------------------------------
+
+
+func _text(
+    at: Vector2,
+    text: String,
+    size: int,
+    colour: Color,
+    width: float = -1.0,
+    align: HorizontalAlignment = HORIZONTAL_ALIGNMENT_LEFT
+) -> void:
+    draw_string_outline(_font, at, text, align, width, size, 6, Color(0, 0, 0, 0.55))
+    draw_string(_font, at, text, align, width, size, colour)
+
+
+func _paragraph(rect: Rect2, text: String, size: int, colour: Color) -> void:
+    draw_multiline_string(
+        _font,
+        rect.position + Vector2(0.0, size),
+        text,
+        HORIZONTAL_ALIGNMENT_LEFT,
+        rect.size.x,
+        size,
+        4,
+        colour
+    )
+
+
+# --- Mira: hunger, experience, reputation -------------------------------------------
+
+
+func _draw_portrait(world: World) -> void:
+    var at := PORTRAIT
+    draw_circle(at, 62.0, Color(0, 0, 0, 0.35))
+    draw_circle(at, 52.0, Color(0.12, 0.42, 0.62))
+    # Mira from the side, simply.
+    var body := PackedVector2Array()
+    for k in 24:
+        var u := k / 23.0
+        body.append(at + Vector2(lerpf(-40, 40, u), -sin(PI * u) * 12.0 * (1.0 - 0.4 * u)))
+    for k in range(23, -1, -1):
+        var u := k / 23.0
+        body.append(at + Vector2(lerpf(-40, 40, u), sin(PI * u) * 9.0 * (1.0 - 0.4 * u)))
+    draw_colored_polygon(body, Color(0.5, 0.58, 0.66))
+    draw_colored_polygon(
+        PackedVector2Array([at + Vector2(-2, -11), at + Vector2(10, -26), at + Vector2(12, -9)]),
+        Color(0.4, 0.47, 0.55)
+    )
+    draw_circle(at + Vector2(-30, -2), 2.5, INK)
+    # The ring of her hunger: fish around her, the eaten ones faint.
+    var full := world.hunger.full
+    var blink := world.hunger.is_hungry() and fmod(world.time, 0.8) < 0.4
+    var ring := Color(1.0, 0.55, 0.4) if world.hunger.is_hungry() else Color(0.95, 0.92, 0.8)
+    for k in 12:
+        var a := -PI * 0.5 + k * TAU / 12.0
+        var p := at + Vector2(cos(a), sin(a)) * 74.0
+        var lit := float(k) / 12.0 < full
+        var colour := ring if lit and not blink else Color(1, 1, 1, 0.2)
+        var along := Vector2(-sin(a), cos(a)) * 9.0
+        draw_line(p - along, p + along, colour, 7.0)
+        draw_colored_polygon(
+            PackedVector2Array(
+                [
+                    p + along,
+                    p + along * 1.6 + Vector2(cos(a), sin(a)) * 5,
+                    p + along * 1.6 - Vector2(cos(a), sin(a)) * 5
+                ]
+            ),
+            colour
+        )
+    # The experience and the reputation, as bars.
+    var left := 190.0
+    _text(
+        Vector2(left, 58.0),
+        tr("{name}, level {level}").format({"name": tr("Mira"), "level": world.experience.level}),
+        30,
+        Color.WHITE
+    )
+    _bar(Rect2(left, 68.0, 300.0, 16.0), world.experience.bar(), SKY)
+    _text(Vector2(left, 122.0), tr(world.reputation.step_name()), 30, GOLD)
+    _bar(Rect2(left, 132.0, 300.0, 16.0), world.reputation.bar(), GOLD)
+    _text(
+        Vector2(left + 310.0, 147.0),
+        tr("{step} of 15").format({"step": world.reputation.step()}),
+        20,
+        Color(1, 1, 1, 0.8)
+    )
+    if world.carrying != "":
+        _text(Vector2(left, 180.0), tr("Carrying a treasure"), 22, GOLD)
+
+
+func _bar(rect: Rect2, share: float, colour: Color) -> void:
+    draw_rect(rect.grow(3.0), Color(0, 0, 0, 0.4))
+    draw_rect(rect, Color(1, 1, 1, 0.18))
+    draw_rect(Rect2(rect.position, Vector2(rect.size.x * clampf(share, 0, 1), rect.size.y)), colour)
+
+
+# --- The map --------------------------------------------------------------------------
+
+
+func _draw_map(world: World) -> void:
+    var region := world.region
+    var mira := world.swimmer.position
+    var cells := MAP_SPAN / Region.CELL
+    var source := Rect2(
+        (mira.x + region.half_size.x) / Region.CELL - cells * 0.5,
+        (region.half_size.y - mira.y) / Region.CELL - cells * 0.5,
+        cells,
+        cells
+    )
+    draw_rect(MAP.grow(4.0), Color(0, 0, 0, 0.45))
+    draw_rect(MAP, Color(0.12, 0.42, 0.62, 0.85))
+    draw_texture_rect_region(_map, MAP, source)
+    var scale := MAP.size.x / MAP_SPAN
+    var middle := MAP.get_center()
+    # The characters with a shell, and the target.
+    for id: String in world.characters:
+        var creature: Creature = world.characters[id]
+        if creature.shell == "" or not creature.present:
+            continue
+        var p := _on_map(creature.position, mira, middle, scale)
+        if MAP.has_point(p):
+            draw_circle(p, 7.0, GOLD if creature.shell == "story" else Color.WHITE)
+            draw_arc(p, 7.0, 0, TAU, 12, INK, 2.0)
+    var target := world.target()
+    if target != Vector2.INF and not world.is_target_vague():
+        var p := _on_map(target, mira, middle, scale).clamp(
+            MAP.position + Vector2(6, 6), MAP.end - Vector2(6, 6)
+        )
+        draw_arc(p, 9.0, 0, TAU, 16, Color(1.0, 0.35, 0.3), 3.0)
+    # Mira, pointing where she swims (north is up).
+    var f := Vector2(sin(world.swimmer.heading), -cos(world.swimmer.heading))
+    var side := Vector2(-f.y, f.x)
+    draw_colored_polygon(
+        PackedVector2Array(
+            [middle + f * 12.0, middle - f * 8.0 + side * 7.0, middle - f * 8.0 - side * 7.0]
+        ),
+        Color.WHITE
+    )
+    _text(MAP.position + Vector2(8, MAP.size.y - 10), tr("N ↑"), 18, Color(1, 1, 1, 0.8))
+
+
+func _on_map(point: Vector2, mira: Vector2, middle: Vector2, scale: float) -> Vector2:
+    return middle + Vector2(point.x - mira.x, mira.y - point.y) * scale
+
+
+# --- The missions and the arrow -------------------------------------------------------
+
+
+func _draw_missions(world: World) -> void:
+    var y := 50.0
+    var tag := world.tag
+    if tag.running:
+        var line := (
+            tr("You're it! Lunge at someone!")
+            if tag.mira_is_it
+            else tr("Run! {who} is it!").format({"who": tr(tag.it.name)})
+        )
+        _text(Vector2(560, y), line, 34, GOLD, 800, HORIZONTAL_ALIGNMENT_CENTER)
+        _text(
+            Vector2(560, y + 38),
+            tr("{seconds} s, your tags: {tags}").format(
+                {"seconds": ceili(tag.time_left), "tags": tag.tags_by_mira}
+            ),
+            24,
+            Color.WHITE,
+            800,
+            HORIZONTAL_ALIGNMENT_CENTER
+        )
+        return
+    for lines in world.runner.objectives(world):
+        _text(Vector2(560, y), lines[0], 28, GOLD, 800, HORIZONTAL_ALIGNMENT_CENTER)
+        _text(Vector2(560, y + 32), lines[1], 24, Color.WHITE, 800, HORIZONTAL_ALIGNMENT_CENTER)
+        y += 74.0
+        if y > 200.0:
+            break
+
+
+func _draw_arrow(world: World) -> void:
+    var target := world.target()
+    if target == Vector2.INF or world.conversation != null:
+        return
+    var camera := sea.camera
+    var mira := world.swimmer.position
+    var mira_screen := camera.unproject_position(Vector3(mira.x, 0.0, -mira.y))
+    var to := target - mira
+    var distance := to.length()
+    if world.is_target_vague():
+        # Only a whistle from that side, louder (bigger) the nearer.
+        var loud := clampf(1.0 - distance / 400.0, 0.2, 1.0)
+        var a := atan2(to.x, to.y) - _camera_heading()
+        var dir := Vector2(sin(a), -cos(a))
+        var at := mira_screen + dir * 170.0
+        for k in 3:
+            var r := (10.0 + 14.0 * k + fmod(world.time * 30.0, 14.0)) * (0.6 + loud)
+            draw_arc(
+                at,
+                r,
+                atan2(dir.y, dir.x) - 0.7,
+                atan2(dir.y, dir.x) + 0.7,
+                12,
+                Color(1, 1, 1, 0.9 - 0.25 * k),
+                4.0
+            )
+        return
+    var world_point := Vector3(target.x, 0.5, -target.y)
+    var on_screen := not camera.is_position_behind(world_point)
+    var screen := camera.unproject_position(world_point)
+    if on_screen and Rect2(80, 80, 1760, 920).has_point(screen):
+        # A ring over it and a little arrow pointing down at it.
+        var bob := sin(world.time * 4.0) * 6.0
+        draw_arc(screen, 26.0, 0, TAU, 24, Color(1.0, 0.35, 0.3), 4.0)
+        draw_colored_polygon(
+            PackedVector2Array(
+                [
+                    screen + Vector2(-14, -60 + bob),
+                    screen + Vector2(14, -60 + bob),
+                    screen + Vector2(0, -36 + bob)
+                ]
+            ),
+            Color(1.0, 0.35, 0.3)
+        )
+        return
+    var a := atan2(to.x, to.y) - _camera_heading()
+    var dir := Vector2(sin(a), -cos(a))
+    var at := mira_screen + dir * 190.0
+    var side := Vector2(-dir.y, dir.x)
+    draw_colored_polygon(
+        PackedVector2Array(
+            [at + dir * 34.0, at - dir * 12.0 + side * 22.0, at - dir * 12.0 - side * 22.0]
+        ),
+        Color(1.0, 0.35, 0.3)
+    )
+    draw_polyline(
+        PackedVector2Array(
+            [
+                at + dir * 34.0,
+                at - dir * 12.0 + side * 22.0,
+                at - dir * 12.0 - side * 22.0,
+                at + dir * 34.0
+            ]
+        ),
+        Color.WHITE,
+        3.0
+    )
+    _text(
+        at - dir * 40.0 + Vector2(-60, 10),
+        tr("{metres} m").format({"metres": snappedi(int(distance), 10)}),
+        24,
+        Color.WHITE,
+        120,
+        HORIZONTAL_ALIGNMENT_CENTER
+    )
+
+
+func _camera_heading() -> float:
+    var forward := -sea.camera.global_transform.basis.z
+    return atan2(forward.x, -forward.z)
+
+
+# --- Conversations, remarks, toasts, the rest ---------------------------------------------
+
+
+func _draw_conversation(talk: Conversation) -> void:
+    var rect := TALK
+    if talk.index < talk.lines.size() or talk.answers.is_empty():
+        draw_rect(rect, PAPER)
+        draw_rect(rect, INK, false, 4.0)
+        if talk.speaker_name != "":
+            _text(rect.position + Vector2(24, 40), talk.speaker_name, 28, Color(0.15, 0.35, 0.6))
+        _paragraph(
+            Rect2(rect.position + Vector2(24, 50), rect.size - Vector2(48, 60)),
+            talk.line(),
+            30,
+            INK
+        )
+        return
+    # The answers: bank to pick, a superman to confirm.
+    if talk.purpose == "pick":
+        _paragraph(
+            Rect2(rect.position + Vector2(24, 0), rect.size - Vector2(48, 20)),
+            talk.lines[talk.lines.size() - 1],
+            32,
+            Color.WHITE
+        )
+    elif talk.mission != null:
+        _text(
+            rect.position + Vector2(0, 60),
+            tr(talk.mission.title),
+            40,
+            GOLD,
+            rect.size.x,
+            HORIZONTAL_ALIGNMENT_CENTER
+        )
+    for k in 2:
+        var card := Rect2(rect.position.x + k * 460.0, rect.position.y + 100.0, 420.0, 170.0)
+        var chosen := talk.selected == k
+        draw_rect(card, PAPER if chosen else Color(0.85, 0.85, 0.82, 0.8))
+        draw_rect(card, GOLD if chosen else INK, false, 8.0 if chosen else 3.0)
+        var answer := talk.answers[k]
+        var text := tr(STEP_LINES.get(answer, answer))
+        _paragraph(
+            Rect2(card.position + Vector2(20, 18), card.size - Vector2(40, 30)), text, 30, INK
+        )
+        _text(
+            card.position + Vector2(0, card.size.y + 36),
+            tr("← lift your right elbow") if k == 0 else tr("lift your left elbow →"),
+            22,
+            Color.WHITE,
+            card.size.x,
+            HORIZONTAL_ALIGNMENT_CENTER
+        )
+    _text(
+        rect.position + Vector2(0, 360),
+        tr("A superman says yes."),
+        28,
+        GOLD,
+        rect.size.x,
+        HORIZONTAL_ALIGNMENT_CENTER
+    )
+
+
+func _draw_remark(world: World) -> void:
+    var rect := Rect2(TALK.position + Vector2(80, 60), Vector2(TALK.size.x - 160, 90))
+    draw_rect(rect, Color(PAPER, 0.88))
+    draw_rect(rect, INK, false, 3.0)
+    var top := 0.0
+    if world.remark_who != "":
+        _text(rect.position + Vector2(18, 30), world.remark_who, 22, Color(0.15, 0.35, 0.6))
+        top = 22.0
+    _paragraph(
+        Rect2(rect.position + Vector2(18, 8 + top), rect.size - Vector2(36, 16)),
+        world.remark_text,
+        26,
+        INK
+    )
+
+
+func _draw_toasts() -> void:
+    var y := PANEL.end.y + 60.0
+    for toast in _toasts:
+        var age := float(toast["age"])
+        var colour: Color = toast["colour"]
+        colour.a = clampf(4.0 - age, 0.0, 1.0)
+        _text(
+            Vector2(PANEL.position.x, y - age * 10.0),
+            str(toast["text"]),
+            int(26 * float(toast["size"]) ** 0.5),
+            colour,
+            PANEL.size.x,
+            HORIZONTAL_ALIGNMENT_RIGHT
+        )
+        y += 40.0
+
+
+func _draw_rest(world: World) -> void:
+    # Breathe with the dolphin: in for four seconds, out for six.
+    var cycle := fmod(world.time, 10.0)
+    var breath := cycle / 4.0 if cycle < 4.0 else 1.0 - (cycle - 4.0) / 6.0
+    var at := Vector2(960, 330)
+    draw_circle(at, 50.0 + 60.0 * breath, Color(0.6, 0.85, 1.0, 0.35))
+    draw_arc(at, 50.0 + 60.0 * breath, 0, TAU, 48, Color.WHITE, 3.0)
+    _text(
+        at + Vector2(-300, 10),
+        tr("Breathe in") if cycle < 4.0 else tr("Breathe out"),
+        34,
+        Color.WHITE,
+        600,
+        HORIZONTAL_ALIGNMENT_CENTER
+    )
+    _text(
+        at + Vector2(-300, 170),
+        tr("{seconds} s").format({"seconds": ceili(world.rest_left)}),
+        26,
+        Color.WHITE,
+        600,
+        HORIZONTAL_ALIGNMENT_CENTER
+    )
+
+
+# --- The camera panel -------------------------------------------------------------------
+
+
+## Map a normalized, mirrored camera position onto the panel, as the cover-cropped picture shows it.
+func _to_panel(position: Vector2, frame: Vector2) -> Vector2:
+    var pixel := position * frame
+    var scale := maxf(PANEL.size.x / frame.x, PANEL.size.y / frame.y)
+    var visible_size := PANEL.size / scale
+    var crop := (frame - visible_size) * 0.5
+    return (PANEL.position + (pixel - crop) * scale).clamp(PANEL.position, PANEL.end)
+
+
+func _draw_panel() -> void:
+    draw_rect(PANEL.grow(4.0), Color(0, 0, 0, 0.5), false, 8.0)
+    var controls := sea.controls
+    if not controls.vision_running():
+        draw_rect(PANEL, Color(0.05, 0.1, 0.15, 0.7))
+        var service := get_node_or_null("/root/Vision/Service")
+        var status := tr("No camera.") if service == null else str(service.call("GetStatusMessage"))
+        _text(PANEL.position + Vector2(20.0, 50.0), status, 22, Color.WHITE, PANEL.size.x - 40.0)
+        _text(PANEL.position + Vector2(20.0, 110.0), tr("Space: a superman"), 26, Color.WHITE)
+        _text(PANEL.position + Vector2(20.0, 150.0), tr("Left and Right: bank"), 26, Color.WHITE)
+        return
+    var service := get_node("/root/Vision/Service")
+    var frame: Vector2 = service.call("GetPictureSize")
+    if not controls.sees_player():
+        _text(
+            PANEL.position + Vector2(20.0, PANEL.size.y - 24.0),
+            tr("Lie down in front of the camera."),
+            26,
+            GOLD
+        )
+        return
+    # The lines: where the shoulder rests, and where to lift it for a superman.
+    var lines: Vector2 = service.call("GetLiftLines", 0)
+    if not is_nan(lines.x):
+        var rest := _to_panel(Vector2(0.5, lines.x), frame).y
+        var line := _to_panel(Vector2(0.5, lines.y), frame).y
+        draw_line(
+            Vector2(PANEL.position.x, rest), Vector2(PANEL.end.x, rest), Color(1, 1, 1, 0.4), 2.0
+        )
+        var up := bool(service.call("IsUp", 0))
+        draw_line(
+            Vector2(PANEL.position.x, line),
+            Vector2(PANEL.end.x, line),
+            Color(0.4, 1.0, 0.5) if up else GOLD,
+            4.0
+        )
+    var points: PackedVector2Array = service.call("GetKeypoints", 0)
+    if points.size() < 17:
+        return
+    var scores: PackedFloat32Array = service.call("GetKeypointScores", 0)
+    for bone: Array in BONES:
+        var a := int(bone[0])
+        var b := int(bone[1])
+        if scores[a] >= 0.3 and scores[b] >= 0.3:
+            draw_line(
+                _to_panel(points[a], frame), _to_panel(points[b], frame), Color(1, 1, 1, 0.8), 3.0
+            )
+    # A fin on each elbow, so the player sees which elbow is up.
+    var bank := float(service.call("GetBank", 0))
+    for index: int in [LEFT_ELBOW, RIGHT_ELBOW]:
+        if scores[index] < 0.3:
+            continue
+        var p := _to_panel(points[index], frame)
+        var high: bool = (
+            (bank > 0.0 and index == LEFT_ELBOW) or (bank < 0.0 and index == RIGHT_ELBOW)
+        )
+        var fin := PackedVector2Array(
+            [p + Vector2(-14, 0), p + Vector2(14, 0), p + Vector2(0, -30)]
+        )
+        draw_colored_polygon(fin, GOLD if high else Color(0.55, 0.62, 0.7))
+        draw_polyline(fin, Color.WHITE, 2.0)

@@ -4,16 +4,16 @@ The models come from Blender without bones: one mesh, the snout towards -X,
 the back towards +Y, the flukes towards +X, about 5.8 units long. This script
 adds a chain of bones along the body and a bone in each pectoral flipper, and
 binds every vertex to them by its place along the body, so that the game can
-bend the body as a swimming dolphin does (scenes/level/dolphin/dolphin_body.gd).
+bend the body as a swimming dolphin does (scenes/sea/dolphin/dolphin_body.gd).
 
 The chain follows the anatomy of a bottlenose dolphin: the head and the chest
 are nearly rigid, the bending starts behind the dorsal fin, and most of it is
 in the tail stock (the peduncle) and at the root of the flukes.
 
 Run:
-    python3 dev/rig/rig_dolphin.py dev/rig/source/dolphin.glb scenes/level/dolphin/dolphin.glb
+    python3 dev/rig/rig_dolphin.py dev/rig/source/dolphin.glb scenes/sea/dolphin/dolphin.glb
     python3 dev/rig/rig_dolphin.py dev/rig/source/dolphin_far.glb \
-        scenes/level/dolphin/dolphin_far.glb
+        scenes/sea/dolphin/dolphin_far.glb
 """
 
 import argparse

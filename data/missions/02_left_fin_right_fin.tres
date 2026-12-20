@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_li4sh"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_ykeuy"]
+[ext_resource type="Script" path="res://scenes/missions/steps/follow_step.gd" id="3_4731n"]
+
+[sub_resource type="Resource" id="Resource_x1ujs"]
+script = ExtResource("3_4731n")
+leader = "nona"
+route = Array[String](["veli_losinj_out", "veli_losinj", "rovenska", "east_sea"])
+objective = "Follow Nona around the harbour."
+speaker = "nona"
+done_lines = Array[String](["You turn like a real dolphin now. Left fin, right fin!"])
+
+[resource]
+script = ExtResource("1_li4sh")
+id = "left_fin_right_fin"
+number = 2
+title = "Left fin, right fin"
+giver = "nona"
+offer = Array[String](["A dolphin must turn as well as she swims.", "Follow me around the harbour, and keep close!"])
+steps = Array[ExtResource("2_ykeuy")]([SubResource("Resource_x1ujs")])
+xp = 35
+reputation_points = 12

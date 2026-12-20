@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_thebf"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_radjw"]
+[ext_resource type="Script" path="res://scenes/missions/steps/find_step.gd" id="3_phmr7"]
+[ext_resource type="Script" path="res://scenes/missions/steps/guide_step.gd" id="4_deftd"]
+
+[sub_resource type="Resource" id="Resource_0lyjw"]
+script = ExtResource("3_phmr7")
+character = "ghost_net"
+place = "south_cape"
+spread = 150.0
+found_within = 16.0
+objective = "Find the lost net drifting off the south cape."
+done_lines = Array[String](["There it is: a lost net, drifting. A turtle could swim into it!"])
+
+[sub_resource type="Resource" id="Resource_k8lo4"]
+script = ExtResource("4_deftd")
+companions = Array[String](["yellow_boat"])
+to_character = "ghost_net"
+speed = 6.5
+radius = 22.0
+objective = "Lead the yellow boat to the net."
+speaker = "yellow_boat"
+done_lines = Array[String](["We've got it! This net will never catch anybody again. Thank you, {mira}!"])
+
+[resource]
+script = ExtResource("1_thebf")
+id = "the_ghost_net"
+number = 11
+title = "The ghost net"
+giver = "yellow_boat"
+reputation = 8
+offer = Array[String](["A fisherman lost a net in the last storm. Now it drifts, and catches whatever swims in.", "Find it, and lead us to it, so we can pull it out!"])
+steps = Array[ExtResource("2_radjw")]([SubResource("Resource_0lyjw"), SubResource("Resource_k8lo4")])
+xp = 80
+reputation_points = 25

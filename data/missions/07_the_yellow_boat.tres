@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_kdve6"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_073ry"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="3_0vxij"]
+[ext_resource type="Script" path="res://scenes/missions/steps/stay_near_step.gd" id="4_5wm3k"]
+
+[sub_resource type="Resource" id="Resource_bwn3s"]
+script = ExtResource("3_0vxij")
+character = "yellow_boat"
+objective = "Swim to the yellow boat."
+
+[sub_resource type="Resource" id="Resource_331bo"]
+script = ExtResource("4_5wm3k")
+character = "yellow_boat"
+route = Array[String](["east_sea", "ilovik_meadow", "south_cape"])
+objective = "Swim beside the yellow boat: {seconds} s more."
+speaker = "yellow_boat"
+done_lines = Array[String](["Got it! A new fin for our catalogue. We'll call you... {mira}!"])
+
+[resource]
+script = ExtResource("1_kdve6")
+id = "the_yellow_boat"
+number = 7
+title = "The yellow boat"
+giver = "yellow_boat"
+reputation = 4
+offer = Array[String](["Hello, young dolphin! We count the dolphins of Lošinj and photograph their fins.", "Every fin has its own nicks. Swim beside us for a while, so we can photograph yours!"])
+steps = Array[ExtResource("2_073ry")]([SubResource("Resource_bwn3s"), SubResource("Resource_331bo")])
+xp = 45

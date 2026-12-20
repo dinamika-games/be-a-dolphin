@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_wp4cg"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_ca0ai"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="3_ofbr6"]
+
+[sub_resource type="Resource" id="Resource_d8mw3"]
+script = ExtResource("3_ofbr6")
+place = "ilovik"
+objective = "Swim to Ilovik and see who is in the channel."
+
+[sub_resource type="Resource" id="Resource_f3ff5"]
+script = ExtResource("3_ofbr6")
+character = "kora"
+objective = "Tell Kora the news."
+speaker = "kora"
+done_lines = Array[String](["Boats and more boats! Summer is here, then."])
+
+[resource]
+script = ExtResource("1_wp4cg")
+id = "news_from_ilovik"
+title = "News from Ilovik"
+story = false
+giver = "kora"
+reputation = 3
+offer = Array[String](["What is new in the channel of Ilovik? My old flippers won't take me there."])
+steps = Array[ExtResource("2_ca0ai")]([SubResource("Resource_d8mw3"), SubResource("Resource_f3ff5")])
+xp = 15
+reputation_points = 5
+again_after = 240.0

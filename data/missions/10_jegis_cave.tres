@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_6lbd3"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_hsrv6"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="3_cwwor"]
+
+[sub_resource type="Resource" id="Resource_lkjnq"]
+script = ExtResource("3_cwwor")
+character = "jegi"
+objective = "Find Jegi in the caves of the outer coast."
+speaker = "jegi"
+done_lines = Array[String](["Kora worries about me? Tell her I am well, only lazy.", "And tell her the hake are back in the deep water. She will understand."])
+
+[sub_resource type="Resource" id="Resource_iuouo"]
+script = ExtResource("3_cwwor")
+character = "kora"
+objective = "Bring Jegi's news to Kora."
+speaker = "kora"
+done_lines = Array[String](["The hake are back! Then the sea is healthy again. Thank you, {mira}."])
+
+[resource]
+script = ExtResource("1_6lbd3")
+id = "jegis_cave"
+number = 10
+title = "Jegi's cave"
+giver = "kora"
+reputation = 7
+offer = Array[String](["My old friend Jegi the conger lives in a cave of the outer coast.", "She has not sent me a word all spring. Will you find her and bring me her news?"])
+steps = Array[ExtResource("2_hsrv6")]([SubResource("Resource_lkjnq"), SubResource("Resource_iuouo")])
+xp = 70
+reputation_points = 25

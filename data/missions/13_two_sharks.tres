@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_vw1l0"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_tfyl6"]
+[ext_resource type="Script" path="res://scenes/missions/steps/guard_step.gd" id="3_c8duo"]
+
+[sub_resource type="Resource" id="Resource_beg4c"]
+script = ExtResource("3_c8duo")
+place = "veli_losinj_out"
+sharks = 2
+between = 10.0
+objective = "Guard the calves: {chased} of {sharks} sharks chased off."
+speaker = "nona"
+done_lines = Array[String](["Two sharks, and not a calf touched. The pod saw it, {mira}."])
+
+[resource]
+script = ExtResource("1_vw1l0")
+id = "two_sharks"
+number = 13
+title = "Two sharks"
+giver = "nona"
+reputation = 10
+offer = Array[String](["Two sharks this time. They come from the open sea, one after the other.", "Guard the calves in front of the harbour!"])
+steps = Array[ExtResource("2_tfyl6")]([SubResource("Resource_beg4c")])
+xp = 100
+reputation_points = 30

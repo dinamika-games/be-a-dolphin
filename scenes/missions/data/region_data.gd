@@ -1,0 +1,21 @@
+class_name RegionData
+extends Resource
+
+## A region of the sea as the game knows it (DESIGN.md, section 2): the coasts
+## (from data/regions/<id>/coast.json), and here what lives in it.
+
+@export var id := ""
+@export var title := ""
+## Where the pod lives and Mira starts.
+@export var home := ""
+## The quiet coves where Mira rests after a bite.
+@export var coves: Array[String] = []
+## Where the sharks come from.
+@export var open_sea := ""
+@export var characters: Array[CharacterData] = []
+## The other dolphins of the pod, who have no lines (DESIGN.md, section 3).
+@export var pod_size := 8
+@export var grounds: Array[Ground] = []
+@export var treasures: Array[Treasure] = []
+## The sailing boats of the summer, which make bow waves and lose people overboard.
+@export var sailing_routes: Array[String] = []
