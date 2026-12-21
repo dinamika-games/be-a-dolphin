@@ -19,6 +19,7 @@ const INK := Color(0.05, 0.12, 0.2)
 const PAPER := Color(0.97, 0.95, 0.88, 0.95)
 const GOLD := Color(0.98, 0.76, 0.18)
 const SKY := Color(0.55, 0.85, 1.0)
+const HEALTHY := Color(0.45, 0.9, 0.55)
 const LEFT_ELBOW := 7
 const RIGHT_ELBOW := 8
 const BONES := [[5, 6], [5, 7], [6, 8], [7, 9], [8, 10], [0, 1], [0, 2], [1, 3], [2, 4]]
@@ -114,6 +115,8 @@ func _draw() -> void:
     if sea == null or sea.world == null:
         return
     var world := sea.world
+    # (Under the rest of the HUD: the dark covers the sea, not what is said.)
+    _draw_faint(world)
     _draw_arrow(world)
     _draw_portrait(world)
     _draw_map(world)
@@ -215,8 +218,22 @@ func _draw_portrait(world: World) -> void:
         20,
         Color(1, 1, 1, 0.8)
     )
+    # Her health: red when low.
+    var share := world.care.health / Care.HEALTH
+    _bar(Rect2(left, 160.0, 300.0, 10.0), share, Color(1.0, 0.35, 0.3) if share < 0.35 else HEALTHY)
     if world.carrying != "":
-        _text(Vector2(left, 180.0), tr("Carrying a treasure"), 22, GOLD)
+        _text(Vector2(left, 194.0), tr("Carrying a treasure"), 22, GOLD)
+
+
+## The screen goes dark as Mira faints, and light again by the veterinarian.
+func _draw_faint(world: World) -> void:
+    var dark := 0.0
+    if world.phase == World.Phase.FAINT:
+        dark = 1.0 - world.rest_left / Care.FAINT_TIME
+    elif world.phase == World.Phase.TREAT:
+        dark = 1.0 - (Care.TREAT_TIME - world.rest_left) / 1.4
+    if dark > 0.0:
+        draw_rect(get_viewport_rect(), Color(0.0, 0.03, 0.06, clampf(dark, 0.0, 1.0)))
 
 
 func _bar(rect: Rect2, share: float, colour: Color) -> void:

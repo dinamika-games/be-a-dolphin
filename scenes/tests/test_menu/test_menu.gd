@@ -23,6 +23,7 @@ const TESTS := [
     ["Litter", "A piece adrift", "tests/sea_test/litter_test.tscn"],
     ["Oki", "The shy octopus", "tests/sea_test/oki_test.tscn"],
     ["Jegi", "The conger in its cave", "tests/sea_test/jegi_test.tscn"],
+    ["Veterinarian", "Mira hurt, held and treated", "tests/sea_test/vet_test.tscn"],
     ["Fishing boat", "Off the south cape", "tests/sea_test/fishing_boat_test.tscn"],
     ["Sailing boat", "A summer cruiser", "tests/sea_test/sailing_boat_test.tscn"],
     ["Ferry", "Between the islands", "tests/sea_test/ferry_test.tscn"],

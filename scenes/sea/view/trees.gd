@@ -101,13 +101,21 @@ static func model(variant: int) -> Mesh:
     if mesh == null or mesh.has_meta("tree"):
         return mesh
     var tall := mesh.get_aabb().end.y
+    var crown := _crown(mesh)
     for surface in mesh.get_surface_count():
         var made := mesh.surface_get_material(surface) as BaseMaterial3D
         var material := ShaderMaterial.new()
         material.shader = preload("res://scenes/sea/view/tree.gdshader")
         material.set_shader_parameter("atlas", made.albedo_texture)
+        # The foliage is the see-through part, cut out or not as made.
+        var foliage := made.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED
         var cut := made.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
-        material.set_shader_parameter("alpha_cut", made.alpha_scissor_threshold if cut else 0.0)
+        material.set_shader_parameter(
+            "alpha_cut", made.alpha_scissor_threshold if cut else (0.5 if foliage else 0.0)
+        )
+        material.set_shader_parameter("leaves", 1.0 if foliage else 0.0)
+        material.set_shader_parameter("crown_middle", crown.get_center())
+        material.set_shader_parameter("crown_radii", crown.size * 0.5)
         var glow := made.emission.r if made.emission_enabled else 0.0
         material.set_shader_parameter("glow", glow)
         material.set_shader_parameter("sway", float(KINDS[kind][1]))
@@ -116,6 +124,30 @@ static func model(variant: int) -> Mesh:
         mesh.surface_set_material(surface, material)
     mesh.set_meta("tree", true)
     return mesh
+
+
+## The box of the crown of a model: of the vertices of its foliage (its
+## see-through surfaces), or the top two thirds of it if it has none.
+static func _crown(mesh: Mesh) -> AABB:
+    var crown := AABB()
+    var found := false
+    for surface in mesh.get_surface_count():
+        var made := mesh.surface_get_material(surface) as BaseMaterial3D
+        if made == null or made.transparency == BaseMaterial3D.TRANSPARENCY_DISABLED:
+            continue
+        for vertex: Vector3 in mesh.surface_get_arrays(surface)[Mesh.ARRAY_VERTEX]:
+            if not found:
+                crown = AABB(vertex, Vector3.ZERO)
+                found = true
+            crown = crown.expand(vertex)
+    if not found:
+        var box := mesh.get_aabb()
+        crown = AABB(
+            box.position + Vector3(0, box.size.y / 3.0, 0), box.size * Vector3(1, 2.0 / 3.0, 1)
+        )
+    # (A flat crown would bend the normals too much.)
+    crown.size = crown.size.max(Vector3.ONE * 0.5)
+    return crown
 
 
 ## Plants the trees: each a place on the ground (3D), a kind, a size (1 the

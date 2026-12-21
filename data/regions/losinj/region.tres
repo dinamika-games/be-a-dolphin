@@ -342,6 +342,7 @@ title = "Lošinj and Cres"
 home = "veli_losinj"
 coves = Array[String](["krivica", "rovenska", "ilovik"])
 open_sea = "open_sea"
+vets = Array[String](["veli_losinj", "mali_losinj", "nerezine", "osor", "susak", "ilovik", "unije", "cikat", "krivica", "rovenska", "srakane"])
 blooms = Dictionary[String, int]({
 "east_sea": 14,
 "open_sea": 24

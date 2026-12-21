@@ -12,6 +12,8 @@ extends Resource
 @export var coves: Array[String] = []
 ## Where the sharks come from.
 @export var open_sea := ""
+## The places by whose coasts the veterinarians wait, one each (World.vets).
+@export var vets: Array[String] = []
 @export var characters: Array[CharacterData] = []
 ## The other dolphins of the pod, who have no lines (DESIGN.md, section 3).
 @export var pod_size := 8

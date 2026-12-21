@@ -19,6 +19,10 @@ enum Phase {
     FLEE,
     ## Resting in the cove; the player rests too.
     REST,
+    ## Out of health: she faints, the screen goes dark.
+    FAINT,
+    ## By the nearest veterinarian, who holds her and treats her.
+    TREAT,
 }
 
 ## A superman tags, catches and rams this near (plus Mira's lunge step).
@@ -65,6 +69,8 @@ var rng := RandomNumberGenerator.new()
 
 var phase := Phase.SWIM
 var rest_left := 0.0
+## Her health, and the veterinarians.
+var care: Care
 var conversation: Conversation = null
 ## A short remark that does not stop Mira: who, the line, and how long it still shows.
 var remark_who := ""
@@ -122,6 +128,7 @@ func _init(region_data: RegionData, missions: Array[Mission], seed_value: int = 
             {"kind": "treasure", "id": treasure.id, "position": region.place(treasure.place)}
         )
     drifters = Drifters.new(region, data, rng)
+    care = Care.new(region, data.vets)
     _next_rescue = rng.randf_range(RESCUE_EVERY.x, RESCUE_EVERY.y)
     _next_shark = rng.randf_range(SHARK_EVERY.x, SHARK_EVERY.y)
     _apply_body()
@@ -169,6 +176,13 @@ func step(dt: float, supermans: int, player_bank: float, holding: bool) -> void:
                 phase = Phase.SWIM
                 remark("luna", tr("You are well again. Off you go!"))
                 _event("rested")
+        Phase.FAINT, Phase.TREAT:
+            supermans = 0
+            player_bank = 0.0
+            holding = false
+            care.step(self, dt)
+    if phase == Phase.SWIM or phase == Phase.FLEE or phase == Phase.REST:
+        care.heal(dt, phase == Phase.REST)
 
     _apply_body()
     for k in supermans:
@@ -177,6 +191,9 @@ func step(dt: float, supermans: int, player_bank: float, holding: bool) -> void:
         _lunge()
     var was_leaping := swimmer.is_leaping()
     swimmer.step(dt, region, player_bank, holding)
+    if phase == Phase.TREAT:
+        # Held by the veterinarian.
+        swimmer.position = care.held_at()
     if swimmer.is_leaping() and not was_leaping:
         _count("leaps")
         _event("leap", {"at": swimmer.position})
@@ -206,6 +223,7 @@ func _step_drifters(dt: float) -> void:
     if drifters.step(dt, time, swimmer, region) and swimmer.wobble <= 0.0:
         swimmer.bump()
         _event("stung", {"at": swimmer.position})
+        care.hurt(self, Care.STING_HURTS)
         if not _talked_to.has("stung"):
             _talked_to["stung"] = time
             remark("", tr("Ouch! A mauve stinger. Swim around the jellyfish, or leap over them."))
@@ -447,6 +465,7 @@ func to_dict() -> Dictionary:
         "pages": pages.keys(),
         "homes": _character_homes(),
         "swum": swimmer.swum,
+        "health": care.health,
     }
 
 
@@ -455,6 +474,7 @@ func from_dict(saved: Dictionary) -> void:
     swimmer.position = region.to_sea(Vector2(float(at[0]), float(at[1])), 4.0)
     swimmer.heading = float(saved.get("heading", swimmer.heading))
     swimmer.swum = float(saved.get("swum", 0.0))
+    care.health = maxf(1.0, float(saved.get("health", Care.HEALTH)))
     hunger.full = float(saved.get("full", 1.0))
     hunger.fed_by_pod = int(saved.get("fed_by_pod", 0))
     experience.points = int(saved.get("xp", 0))
@@ -585,6 +605,12 @@ func _ram(shark: Creature) -> void:
 func _bite(shark: Creature) -> void:
     if phase != Phase.SWIM:
         return
+    shark.heading += PI * 0.5
+    care.hurt(self, Care.BITE_HURTS)
+    if phase == Phase.FAINT:
+        _count("bites")
+        _event("bite", {"at": swimmer.position})
+        return
     phase = Phase.FLEE
     swimmer.bump()
     var nearest := region.place(data.coves[0])
@@ -593,7 +619,6 @@ func _bite(shark: Creature) -> void:
         if region.way_length(swimmer.position, at) < region.way_length(swimmer.position, nearest):
             nearest = at
     swimmer.autopilot_to = nearest
-    shark.heading += PI * 0.5
     _count("bites")
     _event("bite", {"at": swimmer.position})
     remark("", tr("Ouch! Mira flees to a quiet cove."), 6.0)

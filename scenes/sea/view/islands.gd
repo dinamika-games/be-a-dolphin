@@ -109,6 +109,8 @@ var region: Region = null
 var trees := Trees.new()
 ## The high cliffs, and the land raised behind them.
 var cliffs := Cliffs.new()
+## The chapels, the ruins, the bunkers, the beaches, the stairs and the moored boats.
+var sights := Sights.new()
 ## Where each lighthouse stands (LIGHTHOUSES).
 var lighthouses: Array[Vector2] = []
 
@@ -176,12 +178,14 @@ func build(of: Region) -> void:
             add_child(instance)
     add_child(cliffs)
     cliffs.build()
-    _plant_trees()
     _build_towns()
     _build_reed_fences()
     _build_piers()
     _build_lighthouses()
     _build_swing_bridge()
+    add_child(sights)
+    sights.build(self)
+    _plant_trees()
 
 
 ## A seamless texture of smooth noise, for the shaders to look up instead of
@@ -532,6 +536,14 @@ func _plant_trees() -> void:
     for town: Array in TOWNS:
         if region.has_place(str(town[0])):
             towns.append(region.place(str(town[0])))
+    # Where the sights stand, by squares of 50 m, to keep the trees off them.
+    var cleared := {}
+    for spot: Array in sights.clear:
+        var at: Vector2 = spot[0]
+        var square := Vector2i(floori(at.x / 50.0), floori(at.y / 50.0))
+        if not cleared.has(square):
+            cleared[square] = []
+        cleared[square].append(spot)
     for ring in region.islands:
         var box := Rect2(ring[0], Vector2.ZERO)
         for point in ring:
@@ -546,6 +558,8 @@ func _plant_trees() -> void:
             # Thicker in the valleys and on the green side, none on the bare stone by the sea.
             var green := _noise.get_noise_2d(p.x * 2.0, p.y * 2.0)
             if inland < 6.0 or green < -0.15:
+                continue
+            if _on_sight(p, cleared):
                 continue
             var kind := Trees.PINE
             var pick := rng.randf()
@@ -569,6 +583,17 @@ func _plant_trees() -> void:
             turns.append(rng.randf() * TAU)
     add_child(trees)
     trees.plant(places, kinds, sizes, turns)
+
+
+## Whether `p` is on one of the sights (`cleared`: by squares of 50 m).
+static func _on_sight(p: Vector2, cleared: Dictionary) -> bool:
+    var square := Vector2i(floori(p.x / 50.0), floori(p.y / 50.0))
+    for dx in range(-1, 2):
+        for dy in range(-1, 2):
+            for spot: Array in cleared.get(square + Vector2i(dx, dy), []):
+                if p.distance_to(spot[0]) < float(spot[1]):
+                    return true
+    return false
 
 
 ## The reed fences of Susak (assets/models/reed_fence.glb), on the sand above

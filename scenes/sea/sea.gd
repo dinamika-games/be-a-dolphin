@@ -174,6 +174,9 @@ func _ready() -> void:
     _small_life.build(world)
     for id: String in _small_life.homes:
         seagrass.clear.append(_small_life.homes[id]["at"])
+    var vets := Vets.new()
+    add_child(vets)
+    vets.build(world, islands, camera)
     # The crevices are only known once the small life is built.
     if start_at in ["crevice", "octopus", "jegi", "oki"]:
         _start_at(start_at)
@@ -190,8 +193,11 @@ func _ready() -> void:
 ## For screenshots: Mira starts a few metres from a place, a character, the
 ## first jellyfish ("jelly"), seahorse ("seahorse"), pen shell ("pen_shell")
 ## lobster ("lobster") or sea fan ("gorgonian"), or a child just fallen off a
-## sailing boat ("castaway"), facing it.
+## sailing boat ("castaway"), facing it; or fainted ("vet").
 func _start_at(what: String) -> void:
+    if what == "vet":  # Hurt too badly at once: the nearest veterinarian treats her.
+        world.care.hurt(world, Care.HEALTH)
+        return
     # coast:<place>: off the coast nearest to the place, facing it.
     if what.begins_with("coast:") and world.region.has_place(what.substr(6)):
         var at := world.region.place(what.substr(6))
@@ -856,7 +862,7 @@ func _pose_view(creature: Creature, view: Node3D, dt: float) -> void:
     elif creature.kind in ["turtle", "eel", "shark", "gull", "octopus", "person"]:
         Models.swim(model, creature.kind, Time.get_ticks_msec() / 1000.0, creature.speed)
     if creature.kind == "boat":
-        view.rotation.z = -creature.bank * 0.05
+        Models.rock(view, creature, world.time)
         if creature.id.begins_with("sailing"):
             Models.swim(model, "boat", Time.get_ticks_msec() / 1000.0, creature.speed)
     var shell := view.get_node("Shell") as Node3D

@@ -1,0 +1,113 @@
+class_name Care
+extends RefCounted
+
+## Mira's health and the veterinarians who look after her: a shark's bite and
+## a mauve stinger's sting hurt her, and her health comes back slowly (faster
+## while she rests). Out of it she faints (World.Phase.FAINT), and wakes in the
+## water before the nearest veterinarian, who holds her and treats her
+## (World.Phase.TREAT), then lets her swim off out to sea.
+
+const HEALTH := 100.0
+## A bite and a sting hurt this much; the health comes back this fast (a
+## second) swimming, and resting.
+const BITE_HURTS := 40.0
+const STING_HURTS := 12.0
+const HEALS := 0.4
+const HEALS_RESTING := 3.0
+## The screen goes dark this long as she faints; the veterinarian treats her this long.
+const FAINT_TIME := 1.6
+const TREAT_TIME := 9.0
+## She floats this far out from the veterinarian's coast.
+const VET_OUT := 2.6
+
+var health := HEALTH
+## The veterinarians, one at each of the places given: {"place", "coast" (where
+## they stand), "out" (the way out to sea), "sea" (where Mira floats to be
+## treated)}; and the one treating her (-1 none).
+var vets: Array[Dictionary] = []
+var vet := -1
+
+
+## The veterinarians on the coasts nearest `places` of `region`.
+func _init(region: Region, places: Array[String]) -> void:
+    for place in places:
+        if not region.has_place(place):
+            continue
+        var at := region.place(place)
+        # Onto the coast as drawn.
+        for k in 40:
+            var off := region.coast_distance(at)
+            if absf(off) < 0.2:
+                break
+            at -= region.away_from_coast(at) * clampf(off, -3.0, 3.0)
+        var out := region.away_from_coast(at)
+        # Out on the water, off the land of the rules too (on its grid).
+        var sea := at + out * VET_OUT
+        for k in 12:
+            if not region.is_land(sea) and region.coast_distance(sea) >= VET_OUT - 0.5:
+                break
+            sea += out * 0.5
+        vets.append({"place": place, "coast": at, "out": out, "sea": sea})
+
+
+## A bite or a sting hurts her (in `world`): she loses `amount` of her
+## health, and faints without it (never where there is no veterinarian).
+func hurt(world: World, amount: float) -> void:
+    if world.phase == World.Phase.FAINT or world.phase == World.Phase.TREAT:
+        return
+    health = maxf(0.0, health - amount)
+    world.events.append({"kind": "hurt", "at": world.swimmer.position, "health": health})
+    if health > 0.0 or vets.is_empty():
+        health = maxf(health, 1.0)
+        return
+    world.phase = World.Phase.FAINT
+    world.rest_left = FAINT_TIME
+    world.swimmer.autopilot_to = Vector2.INF
+    world.counters["faints"] = int(world.counters.get("faints", 0)) + 1
+    world.events.append({"kind": "faint", "at": world.swimmer.position})
+
+
+func heal(dt: float, resting: bool) -> void:
+    health = minf(HEALTH, health + (HEALS_RESTING if resting else HEALS) * dt)
+
+
+## While she faints, and is treated (World.step): she wakes in the water before
+## the nearest veterinarian, who holds her and heals her, and then lets her
+## swim off, turned out to sea.
+func step(world: World, dt: float) -> void:
+    var swimmer := world.swimmer
+    swimmer.boost = 0.0
+    world.rest_left -= dt
+    if world.phase == World.Phase.TREAT:
+        health = minf(HEALTH, health + HEALTH / TREAT_TIME * dt)
+    if world.rest_left > 0.0:
+        return
+    if world.phase == World.Phase.FAINT:
+        vet = 0
+        for k in vets.size():
+            var to: Vector2 = vets[k]["sea"]
+            if swimmer.position.distance_to(to) < swimmer.position.distance_to(vets[vet]["sea"]):
+                vet = k
+        var out: Vector2 = vets[vet]["out"]
+        swimmer.position = vets[vet]["sea"]
+        # Along the coast, the veterinarian at her side.
+        swimmer.heading = atan2(-out.y, out.x)
+        swimmer.speed = 0.0
+        world.phase = World.Phase.TREAT
+        world.rest_left = TREAT_TIME
+        world.events.append({"kind": "treat", "vet": vet, "at": swimmer.position})
+        world.remark(
+            "", tr("Mira was hurt too badly. The veterinarian looks after her."), TREAT_TIME
+        )
+        return
+    health = HEALTH
+    var away: Vector2 = vets[vet]["out"]
+    swimmer.heading = atan2(away.x, away.y)
+    world.phase = World.Phase.SWIM
+    world.events.append({"kind": "treated", "vet": vet, "at": swimmer.position})
+    world.remark("", tr("All better! Swim around the sharks and the jellyfish, Mira."))
+
+
+## Where she floats while treated.
+func held_at() -> Vector2:
+    return vets[vet]["sea"]

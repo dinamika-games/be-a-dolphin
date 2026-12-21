@@ -748,6 +748,16 @@ static func swim(holder: Node3D, kind: String, time: float, speed: float) -> voi
                     part.rotation.y = flutter * sail[2]
 
 
+## A boat rocks on the swell, a short boat more than a long one, and less under
+## way, each in its own rhythm; and leans into its turns.
+static func rock(view: Node3D, creature: Creature, time: float) -> void:
+    var steady := clampf(6.0 / maxf(creature.length, 1.0), 0.25, 1.2)
+    steady *= lerpf(1.0, 0.5, clampf(creature.speed / 5.0, 0.0, 1.0))
+    var swell := time * 1.1 + float(absi(hash(creature.id)) % 100) * 0.37
+    view.rotation.z = -creature.bank * 0.05 + sin(swell) * 0.07 * steady
+    view.rotation.x = sin(swell * 0.71 + 1.9) * 0.025 * steady
+
+
 ## Curls an arm (on its pivot) by `angle` about the axis across it, keeping
 ## the direction it points to.
 static func _curl(model: Node3D, part: String, angle: float) -> void:
