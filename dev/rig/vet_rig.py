@@ -11,12 +11,27 @@ that see it (a depth buffer for each), the side one serving both sides
 (mirrored). The side photograph's place in the atlas is found for each
 figure: where the colours it gives agree with the front's, on what both see.
 
+The photographs carry the light they were taken in: the flanks and armpits
+dark where the arms hung by them, the outlines darkened. Once the arms move,
+that shade goes with the cloth, so the clothes are de-lit, as photogrammetric
+textures are (Agisoft De-Lighter, Unity's De-Lighting Tool): the scrubs are of
+one dye, so each pixel of them is brought to their usual brightness by its
+neighbourhood's, keeping only the finer detail (wrinkles, stitching); the
+game lights them anew. What no photograph sees squarely (the flanks behind
+the hanging arms, faces seen at a slant, where the photographs give the
+smear past the outline) is coloured as the nearest cloth seen squarely, of
+its usual colour (as Waechter, Moehrle and Goesele, "Let there be color!",
+2014, leave the views seen badly out).
+
 As generated, they are skinned so that the hips are bound partly to the
 hands hanging by them, the flanks to the arms, the shirt to the thighs:
 standing, nothing shows, but a raised hand drags a sheet of the hip up with
 it, and a raised knee tears the hem. This script rebinds whatever is bound to
 a part of the body it is not of (another part's bones, as capsules, are
-nearer than its own) to the nearest bone of the part it is of.
+nearer than its own) to the nearest bone of the part it is of. Where the
+parts meet (the armpits, the hips) the weights are then smoothed, so that the
+skin there bends rather than creases (as the smooth weights of skinning tools
+do), and again about any triangle that folds over in a test pose.
 
 They come rigged with 17 bones down to the hands, and their hands are made
 as mittens: the four fingers are one shape, the thumb a nub at the radial
@@ -45,7 +60,7 @@ import struct
 import sys
 from typing import Any, Dict, List, Sequence, Tuple
 
-from PIL import Image
+from PIL import Image, ImageFilter
 
 from rig_dolphin import append_view, read_glb, smoothstep, write_glb
 
@@ -88,7 +103,7 @@ SEEN_BEHIND = 0.07
 SLANT = 0.25
 
 SIZES = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4, "MAT4": 16}
-FORMATS = {5126: "f", 5121: "B", 5123: "H"}
+FORMATS = {5126: "f", 5121: "B", 5123: "H", 5125: "I"}
 
 
 def read(document: Dict[str, Any], binary: bytearray, accessor: int) -> List[Tuple]:
@@ -332,8 +347,85 @@ def depths(
     return buffer, seen
 
 
+# A triangle is seen well by a photograph scored so (how square it faces it).
+SEEN_WELL = 0.3
+# The cells in which to look for the nearest triangles seen well (metres), and
+# how many of them to take the most usual colour of.
+FILL_CELL = 0.03
+FILL_FROM = 12
+# Seen squarely: scored so; the colours are weighed against the scores so
+# (the sum of the channels' differences per point of score), and a colour
+# off the usual of its part by so much at a slant is filled.
+SQUARE = 0.6
+# The clothes seen at a slant short of this are filled (a seam stretched
+# along the photograph is worse than plain cloth).
+CLOTHES_SEEN_WELL = 0.7
+OFF_WEIGHT = 150.0
+TOO_UNUSUAL = 90
+# The shoes reach so high above the ankle joints (metres).
+ANKLE_ABOVE = 0.02
+# The triangles of the clothes to fill from are off their usual colour by
+# less than this.
+SOURCE_OFF = 70
+
+
+def skin_like(c: Sequence[int]) -> bool:
+    """Whether a colour is of skin (warm, red over blue), not of the clothes."""
+    r, g, b = c[0], c[1], c[2]
+    return r > b + 25 and r > g + 5
+
+
+# De-lighting the clothes: the light over them varies slowly, so each pixel is
+# brought to the clothes' usual brightness by its neighbourhood's (a blur this
+# wide, in pixels), keeping the finer detail (wrinkles, stitching) within
+# these bounds.
+DELIGHT_BLUR = 16
+DETAIL_LOW = 0.82
+DETAIL_HIGH = 1.18
+
+
+def cloth(c: Sequence[int]) -> bool:
+    """Whether a colour is of the scrubs (teal: green and blue over red)."""
+    return c[1] > c[0] * 1.25 + 5 and c[2] > c[0] * 1.15 + 3
+
+
+def delight(atlas: Image.Image) -> Image.Image:
+    """Takes the light the photographs were taken in off the clothes (as the
+    photogrammetric de-lighters do), so that the shade under the arms and
+    along the outlines does not go with them as they move: the game lights
+    them anew."""
+    pixels = list(atlas.getdata())
+    brightness = [(r * 299 + g * 587 + b * 114) // 1000 for r, g, b in pixels]
+    mask = [cloth(c) for c in pixels]
+    masked = Image.new("L", atlas.size)
+    masked.putdata([l if m else 0 for l, m in zip(brightness, mask)])
+    weight = Image.new("L", atlas.size)
+    weight.putdata([255 if m else 0 for m in mask])
+    blur = ImageFilter.GaussianBlur(DELIGHT_BLUR)
+    near = list(masked.filter(blur).getdata())
+    share = list(weight.filter(blur).getdata())
+    of_cloth = sorted(l for l, m in zip(brightness, mask) if m)
+    usual = of_cloth[len(of_cloth) // 2] if of_cloth else 128
+    out = []
+    for c, l, m, n, w in zip(pixels, brightness, mask, near, share):
+        if not m or w < 8 or l < 1:
+            out.append(c)
+            continue
+        around = n * 255.0 / w
+        detail = min(DETAIL_HIGH, max(DETAIL_LOW, l / max(around, 1.0)))
+        scale = usual * detail / l
+        out.append(tuple(min(255, int(ch * scale + 0.5)) for ch in c))
+    result = Image.new("RGB", atlas.size)
+    result.putdata(out)
+    return result
+
+
 def retexture(
-    document: Dict[str, Any], binary: bytearray, mesh: Dict[str, list], names: List[str]
+    document: Dict[str, Any],
+    binary: bytearray,
+    mesh: Dict[str, list],
+    names: List[str],
+    binds: List[Matrix],
 ) -> Dict[str, list]:
     """Maps every triangle into the photograph that faces it best among those
     that see it; the vertices are split where the photographs meet."""
@@ -377,9 +469,15 @@ def retexture(
     image_index = document["textures"][material]["source"]
     view_spec = document["bufferViews"][document["images"][image_index]["bufferView"]]
     start = view_spec.get("byteOffset", 0)
-    atlas = Image.open(io.BytesIO(bytes(binary[start : start + view_spec["byteLength"]]))).convert(
-        "RGB"
+    atlas = delight(
+        Image.open(io.BytesIO(bytes(binary[start : start + view_spec["byteLength"]]))).convert(
+            "RGB"
+        )
     )
+    stored = io.BytesIO()
+    atlas.save(stored, "JPEG", quality=92)
+    document["images"][image_index]["bufferView"] = append_view(document, binary, stored.getvalue())
+    document["images"][image_index]["mimeType"] = "image/jpeg"
     width, height = atlas.size
 
     def colour(u: float, v: float) -> Tuple[int, int, int]:
@@ -444,8 +542,44 @@ def retexture(
         )[1]
         for view in VIEWS
     }
-    chosen = []
-    for t, n, arm in zip(triangles, normals, arm_of):
+
+    # The part of the body of each triangle, and the colour the front (or the
+    # back) photograph gives the clothes (the trunk below the chest, the legs).
+    def part_of_triangle(t: List[int]) -> str:
+        bound: Dict[int, float] = {}
+        for i in t:
+            for j, w in zip(mesh["JOINTS_0"][i], mesh["WEIGHTS_0"][i]):
+                bound[j] = bound.get(j, 0.0) + w
+        return names[max(bound, key=lambda j: bound[j])]
+
+    bones_of = [part_of_triangle(t) for t in triangles]
+    # The shoes: below the ankles, whichever bone they move with.
+    ankle = (
+        min(rigid_inverse(binds[names.index(f"Foot.{side}")])[13] for side in "LR") + ANKLE_ABOVE
+    )
+    for k, t in enumerate(triangles):
+        if (
+            bones_of[k].split(".")[0] in ("Shin", "Foot")
+            and max(positions[i][1] for i in t) < ankle
+        ):
+            bones_of[k] = "Foot." + (bones_of[k].split(".") + ["L"])[1]
+        elif bones_of[k].startswith("Foot"):
+            bones_of[k] = "Shin." + bones_of[k].split(".")[1]
+    chest_y = rigid_inverse(binds[names.index("Chest")])[13] if binds else 1e9
+
+    def middle_of(t: List[int]) -> Vector:
+        return tuple(sum(positions[i][k] for i in t) / 3.0 for k in range(3))  # type: ignore[return-value]
+
+    def clothes(t: List[int], bone: str) -> bool:
+        kind = bone.split(".")[0]
+        return kind in ("Thigh", "Shin") or (
+            kind in ("Hips", "Spine") and middle_of(t)[1] < chest_y
+        )
+
+    chosen: List[str] = []
+    quality: List[float] = []
+    all_scores: List[List[Tuple[float, str]]] = []
+    for t, n, arm, bone in zip(triangles, normals, arm_of, bones_of):
         middle = tuple(sum(positions[i][k] for i in t) / 3.0 for k in range(3))
         scores = []
         for view, (_, toward) in VIEWS.items():
@@ -456,29 +590,140 @@ def retexture(
                 score -= 3.0
             if view in ("left", "right"):
                 score -= SLANT * 0.2  # (the front and the back are sharper)
+                # Clothes take no skin from the side photograph (a hand by the
+                # hip in it) where the front or the back gives cloth.
+                if clothes(t, bone):
+                    side = colour(*project(view, middle, across))
+                    other = colour(*project("front" if n[2] >= 0.0 else "back", middle, across))
+                    if skin_like(side) and not skin_like(other):
+                        score -= 3.0
             scores.append((score, view))
-        chosen.append(max(scores)[1])
+        best = max(scores)
+        chosen.append(best[1])
+        quality.append(best[0])
+        all_scores.append(scores)
+
+    # The usual colour of each part of the body, from the triangles seen
+    # squarely; a triangle seen at a slant takes the photograph agreeing
+    # with it (not the smear past the outline, nor an arm in front).
+    def worst(t: List[int], view: str, expected: Sequence[int]) -> int:
+        """How far the colour of the farthest corner (or the middle) is off."""
+        points = [positions[i] for i in t] + [middle_of(t)]
+        return max(
+            sum(abs(a - b) for a, b in zip(colour(*project(view, p, across)), expected))
+            for p in points
+        )
+
+    def sample(t: List[int], view: str) -> Tuple[int, int, int]:
+        points = [positions[i] for i in t] + [middle_of(t)]
+        got = [colour(*project(view, p, across)) for p in points]
+        return tuple(sorted(c[ch] for c in got)[2] for ch in range(3))  # type: ignore[return-value]
+
+    def dressed(bone: str) -> str:
+        """What a bone wears: the clothes, the shoes or nothing (bare)."""
+        kind = bone.split(".")[0]
+        if kind == "Foot":
+            return "shoes"
+        return "clothes" if kind in ("Hips", "Spine", "Chest", "Thigh", "Shin") else ""
+
+    usual_of: Dict[str, List[Tuple[int, int, int]]] = {}
+    for k, t in enumerate(triangles):
+        if quality[k] >= SQUARE:
+            usual_of.setdefault(dressed(bones_of[k]), []).append(sample(t, chosen[k]))
+    usual = {
+        part: tuple(sorted(c[ch] for c in got)[len(got) // 2] for ch in range(3))
+        for part, got in usual_of.items()
+    }
+    unusual: set = set()
+    for k, t in enumerate(triangles):
+        if quality[k] >= SQUARE or not dressed(bones_of[k]):
+            continue
+        expected = usual[dressed(bones_of[k])]
+        options = []
+        for score, view in all_scores[k]:
+            if score < -1.0:
+                continue
+            off = sum(abs(a - b) for a, b in zip(sample(t, view), expected))
+            options.append((score - off / OFF_WEIGHT, off, view))
+        if not options:
+            continue
+        _, off, view = max(options)
+        chosen[k] = view
+        if off > TOO_UNUSUAL:
+            unusual.add(k)
+            quality[k] = -1.0
+
+    # Seen badly by every photograph (edge-on, or hidden): coloured as the
+    # nearest triangle of its part seen squarely (flat), of the clothes' usual
+    # colour on the clothes, not with the streaks past the person.
+    def source(k: int) -> bool:
+        if quality[k] < (CLOTHES_SEEN_WELL if dressed(bones_of[k]) == "clothes" else SQUARE):
+            return False
+        if not dressed(bones_of[k]):
+            return True
+        return worst(triangles[k], chosen[k], usual[dressed(bones_of[k])]) < SOURCE_OFF
+
+    def alike(a: str, b: str) -> bool:
+        """Of the same part of the body and clothed alike (not a shoe for a trouser)."""
+        return part_of(a) == part_of(b) and (a.startswith("Foot") == b.startswith("Foot"))
+
+    grid: Dict[Tuple[int, int, int], List[int]] = {}
+    for k, t in enumerate(triangles):
+        if source(k):
+            m = middle_of(t)
+            grid.setdefault(tuple(int(math.floor(c / FILL_CELL)) for c in m), []).append(k)  # type: ignore[arg-type]
+    fill: Dict[int, int] = {}
+    for k, t in enumerate(triangles):
+        if quality[k] >= (CLOTHES_SEEN_WELL if dressed(bones_of[k]) == "clothes" else SEEN_WELL):
+            continue
+        m = middle_of(t)
+        cell = tuple(int(math.floor(c / FILL_CELL)) for c in m)
+        found: List[Tuple[float, int]] = []
+        for reach in range(1, 4):
+            found = []
+            for dx in range(-reach, reach + 1):
+                for dy in range(-reach, reach + 1):
+                    for dz in range(-reach, reach + 1):
+                        for g in grid.get((cell[0] + dx, cell[1] + dy, cell[2] + dz), ()):
+                            if alike(bones_of[g], bones_of[k]):
+                                found.append((math.dist(m, middle_of(triangles[g])), g))
+            if len(found) >= FILL_FROM:
+                break
+        if not found:
+            continue
+        # The one of the nearest whose colour is the most usual among them (not
+        # a crease, a seam or the background by the edge of a photograph).
+        nearest = [g for _, g in sorted(found)[:FILL_FROM]]
+        colours = {g: colour(*project(chosen[g], middle_of(triangles[g]), across)) for g in nearest}
+        here = [sorted(c[ch] for c in colours.values())[len(colours) // 2] for ch in range(3)]
+        fill[k] = min(nearest, key=lambda g: sum(abs(colours[g][ch] - here[ch]) for ch in range(3)))
 
     out: Dict[str, list] = {key: [] for key in mesh if key != "triangles"}
     out["triangles"] = []
-    made: Dict[Tuple[int, str], int] = {}
-    for t, view in zip(triangles, chosen):
+    made: Dict[Tuple[int, str, int], int] = {}
+    for k, (t, view) in enumerate(zip(triangles, chosen)):
         corners = []
+        source = fill.get(k, -1)
         for i in t:
-            key = (i, view)
+            key = (i, view, source)
             if key not in made:
                 made[key] = len(out["POSITION"])
                 for name in out:
                     if name == "triangles":
                         continue
                     out[name].append(mesh[name][i])
-                out["TEXCOORD_0"][-1] = project(view, positions[i], across)
+                if source >= 0:
+                    out["TEXCOORD_0"][-1] = project(
+                        chosen[source], middle_of(triangles[source]), across
+                    )
+                else:
+                    out["TEXCOORD_0"][-1] = project(view, positions[i], across)
             corners.append(made[key])
         out["triangles"].append(corners)
     print(
         f"  the side photograph at {across:.3f}; triangles by photograph: "
         + ", ".join(f"{v} {chosen.count(v)}" for v in VIEWS)
-        + f"; vertices {len(positions)} -> {len(out['POSITION'])}"
+        + f"; {len(fill)} filled ({len(unusual)} unusual); vertices {len(positions)} -> {len(out['POSITION'])}"
     )
     return out
 
@@ -594,11 +839,11 @@ TEST_POSES = [
     ("Thigh.L", (1.0, 0.0, 0.0), -1.6),
     ("Thigh.R", (1.0, 0.0, 0.0), -1.6),
 ]
-WEB_STRETCH = 4.0
+WEB_STRETCH = 2.5
 # A vertex moves apart from its neighbours when its share in a part's turn
 # differs from theirs (the middle one) by this much.
 MOVES_APART = 0.5
-WEB_LONG = 0.12
+WEB_LONG = 0.06
 
 
 def turn(p: Sequence[float], about: Sequence[float], axis: Sequence[float], angle: float) -> Vector:
@@ -651,6 +896,17 @@ def unweb(
                     rebound += 1
     print(f"  rebound {rebound} vertices moving apart from their neighbours in the test poses")
 
+    # A web joins a forearm or a hand to the trunk or a leg (the skin of the
+    # armpits, the shoulders and the hips joins neighbouring bones, and
+    # stretches as skin does).
+    def kind(i: int) -> str:
+        k = max(range(4), key=lambda k: weights[i][k])
+        return names[joints[i][k]].split(".")[0]
+
+    def joins(t: List[int]) -> bool:
+        kinds = {kind(i) for i in t}
+        return bool(kinds & {"Forearm", "Hand"}) and bool(kinds - {"Forearm", "Hand", "UpperArm"})
+
     webs: set = set()
     for root, axis, angle in TEST_POSES:
         moved_k = moving(root)
@@ -661,6 +917,8 @@ def unweb(
             q = turn(p, about, axis, angle)
             posed.append(tuple(p[k] * (1 - share) + q[k] * share for k in range(3)))
         for n, t in enumerate(mesh["triangles"]):
+            if not joins(t):
+                continue
             for k in range(3):
                 a, b = t[k], t[(k + 1) % 3]
                 rest = math.dist(positions[a], positions[b])
@@ -669,6 +927,144 @@ def unweb(
                     webs.add(n)
     mesh["triangles"] = [t for n, t in enumerate(mesh["triangles"]) if n not in webs]
     return len(webs)
+
+
+# The weights are smoothed this many times, half each time towards the
+# neighbours', this many rings of vertices about where the parts of the body
+# meet.
+SMOOTHINGS = 4
+SMOOTH_RINGS = 3
+
+
+def smooth(mesh: Dict[str, list], names: List[str]) -> int:
+    """Smooths the weights where the parts of the body meet (the armpits, the
+    hips), so that the skin bends there instead of folding; how many vertices."""
+    near, _ = neighbours(mesh, mesh["triangles"])
+    joints, weights = mesh["JOINTS_0"], mesh["WEIGHTS_0"]
+
+    def part(i: int) -> str:
+        k = max(range(4), key=lambda k: weights[i][k])
+        return part_of(names[joints[i][k]])
+
+    band = {i for i, around in near.items() if any(part(j) != part(i) for j in around)}
+    for _ in range(SMOOTH_RINGS):
+        band |= {j for i in band for j in near.get(i, ())}
+    band = {i for i in band if near.get(i)}
+    for _ in range(SMOOTHINGS):
+        new = {}
+        for i in band:
+            total: Dict[int, float] = {}
+            for j, w in zip(joints[i], weights[i]):
+                total[j] = total.get(j, 0.0) + w * 0.5
+            around = near[i]
+            for n in around:
+                for j, w in zip(joints[n], weights[n]):
+                    total[j] = total.get(j, 0.0) + w * 0.5 / len(around)
+            pairs = sorted(
+                ((j, w) for j, w in total.items() if w > 0.0), key=lambda item: -item[1]
+            )[:4]
+            whole = sum(w for _, w in pairs) or 1.0
+            pairs += [(0, 0.0)] * (4 - len(pairs))
+            new[i] = ([j for j, _ in pairs], [w / whole for _, w in pairs])
+        for i, (j, w) in new.items():
+            joints[i], weights[i] = j, w
+    return len(band)
+
+
+def posed_in(
+    mesh: Dict[str, list], moved: set, about: Sequence[float], axis: Sequence[float], angle: float
+) -> Tuple[List[Vector], List[float]]:
+    """The places of the vertices with a part turned (linear blend skinning),
+    and each vertex's share in the turn."""
+    posed, shares = [], []
+    for i, p in enumerate(mesh["POSITION"]):
+        share = sum(w for j, w in zip(mesh["JOINTS_0"][i], mesh["WEIGHTS_0"][i]) if j in moved)
+        q = turn(p, about, axis, angle)
+        posed.append(tuple(p[k] * (1 - share) + q[k] * share for k in range(3)))
+        shares.append(share)
+    return posed, shares  # type: ignore[return-value]
+
+
+def folded(
+    mesh: Dict[str, list], names: List[str], binds: List[Matrix], skin: Dict[str, Any], nodes: list
+) -> set:
+    """The vertices of the triangles that fold over in a test pose (turned
+    against how their part turns)."""
+    children: Dict[str, List[str]] = {}
+    for j in skin["joints"]:
+        for c in nodes[j].get("children", []):
+            children.setdefault(nodes[j]["name"], []).append(nodes[c]["name"])
+    found: set = set()
+    positions = mesh["POSITION"]
+    for root, axis, angle in TEST_POSES:
+        moved = {root}
+        todo = [root]
+        while todo:
+            for c in children.get(todo.pop(), []):
+                moved.add(c)
+                todo.append(c)
+        moved_k = {names.index(n) for n in moved if n in names}
+        about = tuple(rigid_inverse(binds[names.index(root)])[12:15])
+        posed, shares = posed_in(mesh, moved_k, about, axis, angle)
+        for t in mesh["triangles"]:
+            a, b, c = (positions[i] for i in t)
+            rest = cross(tuple(b[k] - a[k] for k in range(3)), tuple(c[k] - a[k] for k in range(3)))  # type: ignore[arg-type]
+            if dot(rest, rest) < 1e-12:
+                continue
+            a, b, c = (posed[i] for i in t)
+            now = cross(tuple(b[k] - a[k] for k in range(3)), tuple(c[k] - a[k] for k in range(3)))  # type: ignore[arg-type]
+            expected = turn(rest, (0.0, 0.0, 0.0), axis, angle * sum(shares[i] for i in t) / 3.0)
+            if dot(expected, now) < 0.0:
+                found.update(t)
+    return found
+
+
+# The folds are smoothed out so many times at most, this many rings about them.
+UNFOLDINGS = 6
+UNFOLD_RINGS = 2
+
+
+def unfold(
+    mesh: Dict[str, list], names: List[str], binds: List[Matrix], skin: Dict[str, Any], nodes: list
+) -> str:
+    """Smooths the weights about where the skin folds over in the test poses,
+    again while that helps; how many folded vertices, before and after."""
+    near, _ = neighbours(mesh, mesh["triangles"])
+    joints, weights = mesh["JOINTS_0"], mesh["WEIGHTS_0"]
+    first = last = len(folded(mesh, names, binds, skin, nodes))
+    for _ in range(UNFOLDINGS):
+        around = folded(mesh, names, binds, skin, nodes)
+        if not around:
+            break
+        for _ in range(UNFOLD_RINGS):
+            around |= {j for i in around for j in near.get(i, ())}
+        saved = ([list(j) for j in joints], [list(w) for w in weights])
+        for _ in range(2):
+            new = {}
+            for i in around:
+                if not near.get(i):
+                    continue
+                total: Dict[int, float] = {}
+                for j, w in zip(joints[i], weights[i]):
+                    total[j] = total.get(j, 0.0) + w * 0.5
+                for n in near[i]:
+                    for j, w in zip(joints[n], weights[n]):
+                        total[j] = total.get(j, 0.0) + w * 0.5 / len(near[i])
+                pairs = sorted(
+                    ((j, w) for j, w in total.items() if w > 0.0), key=lambda item: -item[1]
+                )[:4]
+                whole = sum(w for _, w in pairs) or 1.0
+                pairs += [(0, 0.0)] * (4 - len(pairs))
+                new[i] = ([j for j, _ in pairs], [w / whole for _, w in pairs])
+            for i, (j, w) in new.items():
+                joints[i], weights[i] = j, w
+        now = len(folded(mesh, names, binds, skin, nodes))
+        if now >= last:
+            for i in range(len(joints)):
+                joints[i], weights[i] = saved[0][i], saved[1][i]
+            break
+        last = now
+    return f"{first} -> {last}"
 
 
 def unbind(
@@ -722,8 +1118,11 @@ def unbind(
     mesh["WEIGHTS_0"] = weights
     stray = sum(strays(mesh, names, mesh["triangles"]) for _ in range(3))
     webs = unweb(mesh, names, binds, skin, nodes)
+    smoothed = smooth(mesh, names)
+    folds = unfold(mesh, names, binds, skin, nodes)
     print(
-        f"  rebound {moved} weights of vertices bound to a part they are not of; {stray} strays; {webs} webs"
+        f"  rebound {moved} weights of vertices bound to a part they are not of; {stray} strays;"
+        f" {webs} webs; {smoothed} smoothed; folds in the test poses {folds}"
     )
 
 
@@ -742,7 +1141,7 @@ def rig(document: Dict[str, Any], binary: bytearray) -> None:
     flat = [i[0] for i in read(document, binary, primitive["indices"])]
     mesh["triangles"] = [flat[k : k + 3] for k in range(0, len(flat), 3)]
     unbind(mesh, names, binds, skin, nodes)
-    mesh = retexture(document, binary, mesh, names)
+    mesh = retexture(document, binary, mesh, names, binds)
     positions = mesh["POSITION"]
     joints = [list(j) for j in mesh["JOINTS_0"]]
     weights = [list(w) for w in mesh["WEIGHTS_0"]]
