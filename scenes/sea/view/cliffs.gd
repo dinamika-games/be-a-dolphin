@@ -8,8 +8,10 @@ extends Node3D
 ## overlapping the next (STEP, narrower than a block), every one turned a
 ## little, wider or narrower and higher or lower than its neighbours, so that
 ## the wall wanders as a real cliff does instead of lining up like bricks.
-## Their faces stand 3.5 m out from the coast, in front of its rocky shore
-## but short of where Mira can swim (4 m), so the rules do not change. The
+## Their faces stand up to 3.5 m out from the coast, in front of its rocky
+## shore; each is set back until all of it stands on the land of the rules
+## (`_on_land`), for Mira swims wherever that land is not, and the camera keeps
+## out of them by their ground plans (`clearance`, ChaseCamera). The
 ## land behind them and the shore inside them are raised to their tops
 ## (`lift`, used by Islands.height_at and Islands.coast_height) and fall off
 ## inland, so that the cliff is the edge of a high plateau, not a wall
@@ -31,7 +33,8 @@ const HEIGHT := 31.0
 const SIZE := 20.0
 ## A block every STEP metres along the coast.
 const STEP := 13.0
-## How far its face stands out from the coast, and how deep it is sunk.
+## How far its face stands out from the coast at most (it is set back onto
+## the land of the rules), and how deep it is sunk.
 const OUT := 3.5
 const SUNK := 1.5
 ## The raised land: as high as the blocks (less a little) to this far inland,
@@ -47,6 +50,23 @@ const END := 70.0
 ## back behind the blocks (the cave's and the two set back beside it).
 const CAVE_DARK := 6.0
 const CAVE_MOUTH := 22.0
+
+## The ground plans of the blocks, for the camera to keep out of them
+## (`clearance`): each a rectangle, its middle, its unit axes and its half
+## sizes, on the plane of the rules; filed by the squares of a grid
+## (PLAN_SQUARE metres) they touch.
+const PLAN_SQUARE := 32.0
+## Points along each edge of a ground plan tested for the land; how far
+## from Mira's middle her body reaches; a block is set back in steps this
+## long, at most this many.
+const EDGE_SAMPLES := 10
+const MIRA_ROOM := 1.0
+const SET_BACK := 0.5
+const SET_BACK_STEPS := 40
+## The blocks as placed: [their transform, the box of their mesh as made].
+var placed: Array[Array] = []
+var _plans: Array[PackedVector2Array] = []
+var _filed := {}
 
 ## [middle of the stretch on the coast, its reach, the height of its blocks].
 var _stretches: Array[Array] = []
@@ -158,9 +178,20 @@ func build() -> void:
             # Its face (at +z, SIZE/2 from its middle) OUT metres out at sea.
             var centre := at + out * (face - SIZE * 0.5 * deep)
             var place := Transform3D(basis, Vector3(centre.x, -sunk, -centre.y))
+            # Turned and widened, its front corners stand farther out than its
+            # face, and Mira swims wherever the rules' land (on a grid of
+            # Region.CELL) is not: back, until all of it stands on that land,
+            # MIRA_ROOM in, so that she never swims into it.
+            var kind_box := (meshes["cliff_cave" if k == cave else "cliff_high"] as Mesh).get_aabb()
+            for attempt in SET_BACK_STEPS:
+                if _on_land(place, kind_box):
+                    break
+                place.origin -= Vector3(out.x, 0.0, -out.y) * SET_BACK
             if k == cave:
                 _darken(place)
-            blocks["cliff_cave" if k == cave else "cliff_high"].append(place)
+            var kind := "cliff_cave" if k == cave else "cliff_high"
+            blocks[kind].append(place)
+            _file_plan(place, (meshes[kind] as Mesh).get_aabb())
         for kind: String in blocks:
             var places: Array = blocks[kind]
             if places.is_empty():
@@ -177,6 +208,77 @@ func build() -> void:
             view.material_override = stone
             view.visibility_range_end = Islands.DRAWN_TO + reach
             add_child(view)
+
+
+## How far `point` (the plane of the rules) is from the nearest block, in
+## metres (less than 0 inside one); INF if none is near.
+func clearance(point: Vector2) -> float:
+    var square := Vector2i(floori(point.x / PLAN_SQUARE), floori(point.y / PLAN_SQUARE))
+    var nearest := INF
+    for k: int in _filed.get(square, []):
+        var plan := _plans[k]
+        # The distance to a rectangle: by its axes, then outside or in.
+        var off := point - plan[0]
+        var q := Vector2(absf(off.dot(plan[1])), absf(off.dot(plan[2]))) - plan[3]
+        var outside := Vector2(maxf(q.x, 0.0), maxf(q.y, 0.0)).length()
+        nearest = minf(nearest, outside + minf(maxf(q.x, q.y), 0.0))
+    return nearest
+
+
+## Whether the ground plan of a block (its mesh `box` as made, at `place`)
+## stands on the land of the rules, MIRA_ROOM in from its edge, all along its
+## edges.
+func _on_land(place: Transform3D, box: AABB) -> bool:
+    var corners: Array[Vector3] = [
+        Vector3(box.position.x, 0.0, box.position.z),
+        Vector3(box.end.x, 0.0, box.position.z),
+        Vector3(box.end.x, 0.0, box.end.z),
+        Vector3(box.position.x, 0.0, box.end.z),
+    ]
+    for k in 4:
+        for step in EDGE_SAMPLES:
+            var local := corners[k].lerp(corners[(k + 1) % 4], float(step) / EDGE_SAMPLES)
+            var at3 := place * local
+            var at := Vector2(at3.x, -at3.z)
+            for around: Vector2 in [
+                Vector2.ZERO, Vector2.RIGHT, Vector2.LEFT, Vector2.UP, Vector2.DOWN
+            ]:
+                if not _region.is_land(at + around * MIRA_ROOM):
+                    return false
+    return true
+
+
+## Files the ground plan of a block, its mesh `box` as made, at `place`.
+func _file_plan(place: Transform3D, box: AABB) -> void:
+    placed.append([place, box])
+    var middle := place * box.get_center()
+    var across := place.basis.x * box.size.x * 0.5
+    var deep := place.basis.z * box.size.z * 0.5
+    var a := Vector2(across.x, -across.z)
+    var b := Vector2(deep.x, -deep.z)
+    var plan := PackedVector2Array(
+        [
+            Vector2(middle.x, -middle.z),
+            a.normalized(),
+            b.normalized(),
+            Vector2(a.length(), b.length())
+        ]
+    )
+    _plans.append(plan)
+    # Into every square within its reach (and the camera's search beyond it).
+    var reach := plan[3].length() + PLAN_SQUARE
+    var low := Vector2i(
+        floori((plan[0].x - reach) / PLAN_SQUARE), floori((plan[0].y - reach) / PLAN_SQUARE)
+    )
+    var high := Vector2i(
+        floori((plan[0].x + reach) / PLAN_SQUARE), floori((plan[0].y + reach) / PLAN_SQUARE)
+    )
+    for x in range(low.x, high.x + 1):
+        for y in range(low.y, high.y + 1):
+            var square := Vector2i(x, y)
+            if not _filed.has(square):
+                _filed[square] = []
+            (_filed[square] as Array).append(_plans.size() - 1)
 
 
 ## The dark inside the cave of the block at `place`: a wall that takes no

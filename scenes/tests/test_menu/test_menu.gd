@@ -18,7 +18,11 @@ const TESTS := [
     ["Pen shell", "In the meadow", "tests/sea_test/pen_shell_test.tscn"],
     ["Lobster", "On the rocky floor", "tests/sea_test/lobster_test.tscn"],
     ["Sea fans", "On the cliffs", "tests/sea_test/sea_fans_test.tscn"],
+    ["Crevice", "Where a conger could live", "tests/sea_test/crevice_test.tscn"],
+    ["Octopus", "At its den, foraging", "tests/sea_test/octopus_test.tscn"],
+    ["Litter", "A piece adrift", "tests/sea_test/litter_test.tscn"],
     ["Oki", "The shy octopus", "tests/sea_test/oki_test.tscn"],
+    ["Jegi", "The conger in its cave", "tests/sea_test/jegi_test.tscn"],
     ["Fishing boat", "Off the south cape", "tests/sea_test/fishing_boat_test.tscn"],
     ["Sailing boat", "A summer cruiser", "tests/sea_test/sailing_boat_test.tscn"],
     ["Ferry", "Between the islands", "tests/sea_test/ferry_test.tscn"],
@@ -27,6 +31,9 @@ const TESTS := [
     ["Cliffs", "The cliffs of Cres", "tests/sea_test/cliffs_test.tscn"],
     ["Rocky shore", "North of Veli Lošinj", "tests/sea_test/rocky_shore_test.tscn"],
     ["Harbour", "Veli Lošinj", "tests/sea_test/harbour_test.tscn"],
+    ["Pier", "A stone pier of a harbour", "tests/sea_test/piers_test.tscn"],
+    ["Lighthouse", "On the south cape", "tests/sea_test/lighthouse_test.tscn"],
+    ["Swing bridge", "Over the canal of Osor", "tests/sea_test/swing_bridge_test.tscn"],
     ["Boulders", "The rocks close up", "tests/rocks_test/rocks_test.tscn"],
 ]
 

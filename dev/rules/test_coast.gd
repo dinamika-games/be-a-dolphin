@@ -1,9 +1,10 @@
 extends SceneTree
 
-## Mira swims at the coasts of the region from many places, steered in many ways
-## (no bank, a constant bank, a random one), and must never touch the land with
-## her body or her nose, nor get stuck: she slides along the coast (see
-## Swimmer._slide). Fails with a non-zero exit code.
+## Mira swims at the coasts of the region from many places, and at every pier
+## from both sides and at its end, steered in many ways (no bank, a constant
+## bank, a random one), and must never touch the land with her body or her
+## nose, nor get stuck: she slides along the coast (see Swimmer._slide).
+## Fails with a non-zero exit code.
 ##
 ## Run: $GODOT --headless --path . --script dev/rules/test_coast.gd
 
@@ -21,13 +22,26 @@ func _initialize() -> void:
     var failures := 0
     var slid := 0
     var banks: Array[float] = [0.0, 1.0, -1.0, 0.3, -0.3, 2.0]
+    # Where she starts, and straight at what.
+    var runs: Array[Array] = []
     for k in STARTS:
         var start := _near_coast(region, rng)
+        runs.append([start, start - region.away_from_coast(start)])
+    for pier in region.piers:
+        var out: Vector2 = pier["out"]
+        var length := float(Region.PIER_KINDS[pier["kind"]][0])
+        var middle: Vector2 = pier["root"] + out * length * 0.6
+        var side := Vector2(-out.y, out.x)
+        for from: Vector2 in [middle + side * 20.0, middle - side * 20.0, middle + out * 25.0]:
+            # (In a narrow harbour, a side may be the shore.)
+            if not region.is_land(from):
+                runs.append([from, middle])
+    for k in runs.size():
+        var start: Vector2 = runs[k][0]
         var bank_kind: float = banks[k % banks.size()]
         var swimmer := Swimmer.new()
         swimmer.position = start
-        # Straight at the coast.
-        var to_coast := -region.away_from_coast(start)
+        var to_coast: Vector2 = runs[k][1] - start
         swimmer.heading = atan2(to_coast.x, to_coast.y)
         var t := 0.0
         var kick_wait := 0.0
@@ -80,7 +94,12 @@ func _initialize() -> void:
                 )
             )
             failures += 1
-    print("%d runs at the coast, %d steps slid along it, %d failures" % [STARTS, slid, failures])
+    print(
+        (
+            "%d runs at the coast and the piers, %d steps slid along them, %d failures"
+            % [runs.size(), slid, failures]
+        )
+    )
     quit(1 if failures > 0 else 0)
 
 

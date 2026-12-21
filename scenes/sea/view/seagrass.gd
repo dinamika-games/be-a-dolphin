@@ -16,6 +16,8 @@ const MODEL := "posidonia_patch"
 ## Bigger than in life, as the small life of the sea (SmallLife): the camera
 ## is high above.
 const SIZE := 1.3
+## No patch grows this near a spot of `clear` (the homes of Jegi and Oki).
+const CLEAR := 6.0
 ## A patch in each square this big, if the bed is a meadow there ...
 const SQUARE := 4.0
 ## ... this far round Mira, with all its leaves this near.
@@ -41,6 +43,8 @@ const PEBBLES_DEEPEST := 3.5
 const HIDDEN_AT := 9.0
 
 var world: World
+## Where no seagrass grows (the rules' plane), within CLEAR.
+var clear: Array[Vector2] = []
 var _noise: Image
 var _views: Array[MultiMeshInstance3D] = []
 var _pebbles := MultiMeshInstance3D.new()
@@ -132,7 +136,10 @@ func _gather(at: Vector2) -> void:
                     Vector3(p.x, -depth - 0.04, -p.y)
                 )
                 stones.append_array(_rows_of(stone))
-            if meadow < 0.5:
+            if (
+                meadow < 0.5
+                or clear.any(func(spot: Vector2) -> bool: return spot.distance_to(p) < CLEAR)
+            ):
                 continue
             var size := SIZE * (0.8 + 0.4 * float(seed / 1000000 % 1000) / 1000.0)
             var turn := float(seed % 6283) / 1000.0

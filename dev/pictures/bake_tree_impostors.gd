@@ -1,7 +1,7 @@
 extends SceneTree
 
 ## Bakes the pictures of the trees and the shrubs which the islands show far
-## from the camera (Trees, tree_impostor.gdshader): each kind's model from the
+## from the camera (Trees, tree_impostor.gdshader): each model (Trees.variants) from the
 ## side, a little from above as the camera sees them, lit by the summer sun
 ## and the sky as in the sea, on a see-through ground, side by side in
 ## assets/models/tree_impostors.png. Bake again when a model of a tree changes.
@@ -47,9 +47,9 @@ func _run() -> void:
     viewport.add_child(camera)
 
     var sheet := Image.create(
-        Trees.CELL.x * Trees.KINDS.size(), Trees.CELL.y, false, Image.FORMAT_RGBA8
+        Trees.CELL.x * Trees.variants().size(), Trees.CELL.y, false, Image.FORMAT_RGBA8
     )
-    for kind in Trees.KINDS.size():
+    for kind in Trees.variants().size():
         var mesh := Trees.model(kind)
         var frame := Trees.frame(mesh)
         var tree := MeshInstance3D.new()

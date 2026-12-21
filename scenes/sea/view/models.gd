@@ -51,6 +51,26 @@ const SUNKEN_SHADER := preload("res://scenes/sea/view/sunken.gdshader")
 const BAG_SHADER := preload("res://scenes/sea/view/bag.gdshader")
 ## How much larger than made (36 cm) the bags are drawn, to be seen from afar.
 const LITTER_SIZE := 2.5
+## The litter adrift: the file, how it moves (a "bag" in bag.gdshader, "film"
+## lying flat on the water in film.gdshader, "side" a bottle or cup on its
+## side rolling in floater.gdshader, "flat" a rigid flat piece rocking in it)
+## and how long it is drawn (metres: larger than made, to be seen from afar).
+const LITTERS := [
+    ["plastic_bag", "bag", 0.9],
+    ["bottle", "side", 0.8],
+    ["garbage_01_water_bottle", "side", 0.8],
+    ["garbage_02_green_bottle", "side", 0.85],
+    ["garbage_03_detergent_bottle", "side", 0.8],
+    ["garbage_04_shampoo_bottle", "side", 0.7],
+    ["garbage_05_red_cup", "side", 0.5],
+    ["garbage_06_snack_wrapper", "film", 0.7],
+    ["garbage_07_torn_bag", "film", 1.1],
+    ["garbage_08_crate_fragment", "flat", 0.6],
+    ["garbage_09_bottle_cap", "flat", 0.22],
+    ["garbage_10_six_pack_rings", "film", 0.9],
+]
+const FILM_SHADER := preload("res://scenes/sea/view/film.gdshader")
+const FLOATER_SHADER := preload("res://scenes/sea/view/floater.gdshader")
 
 ## The treasures which have a model of their own: the file, its scale (a bell
 ## of 30 cm is made larger, so that it can be seen from afar) and whether it
@@ -196,29 +216,6 @@ static func octopus(length: float, colour: Color) -> Node3D:
         var arm := _part(_sphere(), colour, Vector3(0, 0, 0.14), Vector3(0.04, 0.03, 0.28), pivot)
         arm.name = "arm_%d" % (k + 1)
     return root
-
-
-## Fades every part of a model by `amount` to `colour` (a shy octopus to the
-## grey of the rock), but the eyes.
-static func tint(model: Node3D, colour: Color, amount: float) -> void:
-    for node in model.find_children("*", "MeshInstance3D", true, false):
-        var mesh := node as MeshInstance3D
-        if mesh.name == "eye":
-            continue
-        var material := mesh.material_override as StandardMaterial3D
-        if material == null:
-            var source := mesh.mesh.surface_get_material(0) if mesh.mesh != null else null
-            if not source is StandardMaterial3D:
-                continue
-            material = (source as StandardMaterial3D).duplicate()
-            mesh.material_override = material
-            mesh.set_meta("base", material.albedo_color)
-        if not mesh.has_meta("base"):
-            mesh.set_meta("base", material.albedo_color)
-        var base: Color = mesh.get_meta("base")
-        var faded := base.lerp(colour, amount)
-        faded.a = base.a
-        material.albedo_color = faded
 
 
 static func material(colour: Color, roughness: float = 0.7) -> StandardMaterial3D:
@@ -476,6 +473,24 @@ static func _with_shader(file: String, shader: Shader) -> Node3D:
     return model
 
 
+## Gives every part of `model` (a made model, under the water) `shader`,
+## drawn over the water (render priority 1), its colours from the atlas of the
+## part as made: the water would hide it otherwise.
+static func over_water(model: Node3D, shader: Shader) -> void:
+    for found in model.find_children("*", "MeshInstance3D", true, false):
+        var part := found as MeshInstance3D
+        for surface in part.mesh.get_surface_count():
+            var made := part.get_active_material(surface) as BaseMaterial3D
+            var material := ShaderMaterial.new()
+            material.shader = shader
+            material.render_priority = 1
+            if made != null:
+                material.set_shader_parameter("atlas", made.albedo_texture)
+            part.set_surface_override_material(surface, material)
+        # (An override of the whole part would win over the surfaces'.)
+        part.material_override = null
+
+
 ## A fishing net, as made (20 m long, its floats at the top), hanging in the
 ## water from its floats and moving with it.
 static func fishing_net() -> Node3D:
@@ -549,7 +564,6 @@ static func thing(kind: String, id := "") -> Node3D:
         shine.emission = Color(1.0, 1.0, 0.9) * 0.6
         return root
     if kind == "litter":
-        # Every third piece of litter a bottle, the others bags.
         var model := _litter(id)
         if model != null:
             root.add_child(model)
@@ -571,36 +585,81 @@ static func thing(kind: String, id := "") -> Node3D:
     return root
 
 
-## A plastic bag (plastic_bag.glb, moving in bag.gdshader) or a bottle
-## (bottle.glb), lying on the water, made larger so that it is seen from afar;
-## null until they exist. `id` picks which (any text: the same, the same one).
+## A piece of litter (one of LITTERS: `id` picks which, any text: the same,
+## the same one) adrift on the water, moving with it; null until its model
+## exists.
 static func _litter(id: String) -> Node3D:
-    var bottle := hash(id) % 3 == 0
-    var path := "%s/%s.glb" % [DIRECTORY, "bottle" if bottle else "plastic_bag"]
+    var which: Array = LITTERS[hash(id) % LITTERS.size()]
+    var path := "%s/%s.glb" % [DIRECTORY, which[0]]
     if not ResourceLoader.exists(path):
         return null
+    var how: String = which[1]
     var model: Node3D = (load(path) as PackedScene).instantiate()
-    if bottle:
-        # On its side, half under the water.
-        model.scale = Vector3.ONE * 2.5
-        model.rotation = Vector3(0.0, float(hash(id) % 7), PI * 0.5)
-        model.position = Vector3(0.3, -0.05, 0.0)
+    var turn := float(hash(id) % 628) * 0.01
+    if how == "bag":
+        model.scale = Vector3.ONE * LITTER_SIZE
+        # Flat on the water, its handles to one side, just under the surface.
+        model.rotation = Vector3(-PI * 0.45, turn, 0.0)
+        model.position = Vector3(0.0, -0.12, 0.0)
+        _shade_litter(model, BAG_SHADER, {})
         return model
-    model.scale = Vector3.ONE * LITTER_SIZE
-    # Flat on the water, its handles to one side, just under the surface.
-    model.rotation = Vector3(-PI * 0.45, float(hash(id) % 7), 0.0)
-    model.position = Vector3(0.0, -0.12, 0.0)
+    var box := AABB()
+    var meshes := model.find_children("*", "MeshInstance3D", true, false)
+    for k in meshes.size():
+        var part := meshes[k] as MeshInstance3D
+        var its := part.transform * part.mesh.get_aabb()
+        box = its if k == 0 else box.merge(its)
+    var scale: float = which[2] / maxf(box.size[box.get_longest_axis_index()], 0.001)
+    var middle := box.get_center()
+    model.scale = Vector3.ONE * scale
+    var turned := Basis(Vector3.UP, turn)
+    var shader: Shader = FILM_SHADER if how == "film" else FLOATER_SHADER
+    var settings := {}
+    if how == "film":
+        # Flat on the water, just under the surface.
+        var radius := maxf(box.size.x, box.size.z) * 0.5
+        settings = {
+            "radius": radius,
+            "lengthwise": 1.0 if box.size.z > box.size.x else 0.0,
+            "billow_length": radius * 1.3,
+        }
+        model.basis = turned.scaled(model.scale)
+        model.position = Vector3(0.0, -0.02, 0.0)
+    elif how == "side":
+        # On its side (its length, made upright, along the water), half under.
+        settings = {"middle": middle, "roll_axis": Vector3.UP, "pitch_axis": Vector3.RIGHT}
+        model.basis = (turned * Basis(Vector3.BACK, PI * 0.5)).scaled(model.scale)
+        model.position = -(model.basis * middle) + Vector3(0.0, -0.02, 0.0)
+    else:
+        # Lying flat, its top at the surface.
+        settings = {
+            "middle": middle,
+            "roll_axis": Vector3.RIGHT,
+            "pitch_axis": Vector3.BACK,
+            "roll": 0.15,
+            "pitch": 0.1,
+        }
+        model.basis = turned.scaled(model.scale)
+        model.position = Vector3(0.0, -box.end.y * scale * 0.4, 0.0)
+    _shade_litter(model, shader, settings)
+    return model
+
+
+## Gives every part of a piece of litter `shader` (its colours from the
+## atlas as made) with `settings`, and no shadow.
+static func _shade_litter(model: Node3D, shader: Shader, settings: Dictionary) -> void:
     for found in model.find_children("*", "MeshInstance3D", true, false):
         var part := found as MeshInstance3D
         for surface in part.mesh.get_surface_count():
             var made := part.mesh.surface_get_material(surface) as BaseMaterial3D
             var material := ShaderMaterial.new()
-            material.shader = BAG_SHADER
+            material.shader = shader
             if made != null:
                 material.set_shader_parameter("atlas", made.albedo_texture)
+            for key: String in settings:
+                material.set_shader_parameter(key, settings[key])
             part.set_surface_override_material(surface, material)
         part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-    return model
 
 
 ## The shell above somebody with a mission: gold for the story, white for an errand.

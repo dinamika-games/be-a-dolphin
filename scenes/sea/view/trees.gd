@@ -3,7 +3,8 @@ extends Node3D
 
 ## The trees and the shrubs of the islands (Islands decides where they grow):
 ## the Aleppo pines, the holm oaks, the cypresses, the olives and the maquis
-## of Lošinj, from their models (assets/models/<kind>.glb, prompt 15).
+## of Lošinj, from their models (assets/models/<kind>.glb, prompt 15, and the
+## variants <kind>_2 to _6: each tree one of its kind's, by where it grows).
 ##
 ## Each tree is drawn once: near the camera as its model (tree.gdshader, the
 ## near ones gathered as the camera moves), farther as a picture of
@@ -20,6 +21,8 @@ const KINDS := [
     ["cypress", 0.2],
     ["olive", 0.1],
 ]
+## The models of a kind: <kind>.glb and <kind>_2 to _<VARIANTS> (those made).
+const VARIANTS := 6
 const MAQUIS := 0
 const PINE := 1
 const OAK := 2
@@ -41,19 +44,21 @@ const CELL_SIZE := 50.0
 ## The pictures are in chunks this big, drawn this far.
 const PICTURE_CHUNK := 400.0
 const PICTURES_TO := 700.0
-## The pictures of the kinds, side by side, each CELL big.
+## The pictures of the models (`variants`), side by side, each CELL big.
 const PICTURES := "res://assets/models/tree_impostors.png"
 const CELL := Vector2i(256, 512)
+
+static var _variants: Array[Array] = []
 
 ## The camera the models gather around (the viewport's, if not given).
 var camera: Camera3D
 
 ## Each tree's transform as the multimeshes keep it (12 numbers each), its
-## kind, and the trees in each square.
+## model (its place in `variants`), and the trees in each square.
 var _rows := PackedFloat32Array()
 var _kinds := PackedInt32Array()
 var _cells := {}
-## A multimesh of the models of each kind, near the camera.
+## A multimesh of each model, near the camera.
 var _near: Array[MultiMeshInstance3D] = []
 var _gathered_at := Vector3.INF
 var _gathered_facing := Vector3.ZERO
@@ -73,9 +78,26 @@ static func frame(mesh: Mesh) -> Rect2:
     return Rect2(Vector2(middle - wide * 0.5, 0.0), Vector2(wide, tall))
 
 
-## The model of a kind, its parts drawn with tree.gdshader (made once).
-static func model(kind: int) -> Mesh:
-    var mesh := Models.made_mesh(str(KINDS[kind][0]))
+## The models of all the kinds, each [its file, its kind], the kinds in
+## order and the variants of each (those made): a model's place in this list
+## is its column in the pictures.
+static func variants() -> Array[Array]:
+    if _variants.is_empty():
+        for kind in KINDS.size():
+            var base: String = KINDS[kind][0]
+            for variant in VARIANTS:
+                var file := base if variant == 0 else "%s_%d" % [base, variant + 1]
+                if ResourceLoader.exists("%s/%s.glb" % [Models.DIRECTORY, file]):
+                    _variants.append([file, kind])
+    return _variants
+
+
+## The model of `variant` (its place in `variants`), its parts drawn with
+## tree.gdshader (made once).
+static func model(variant: int) -> Mesh:
+    var file: String = variants()[variant][0]
+    var kind: int = variants()[variant][1]
+    var mesh := Models.made_mesh(file)
     if mesh == null or mesh.has_meta("tree"):
         return mesh
     var tall := mesh.get_aabb().end.y
@@ -106,18 +128,26 @@ func plant(
 ) -> void:
     var meshes: Array[Mesh] = []
     var frames: Array[Rect2] = []
-    for kind in KINDS.size():
-        meshes.append(model(kind))
-        frames.append(frame(meshes[kind]) if meshes[kind] != null else Rect2())
-    if meshes.has(null) or not ResourceLoader.exists(PICTURES):
+    # The models of each kind.
+    var of_kind: Array[PackedInt32Array] = []
+    of_kind.resize(KINDS.size())
+    for variant in variants().size():
+        meshes.append(model(variant))
+        frames.append(frame(meshes[variant]) if meshes[variant] != null else Rect2())
+        of_kind[variants()[variant][1]].append(variant)
+    if meshes.is_empty() or meshes.has(null) or not ResourceLoader.exists(PICTURES):
         push_error("The models of the trees or their pictures are missing")
         return
-    _kinds = kinds
+    _kinds.resize(places.size())
     _rows.resize(places.size() * 12)
     var pictures := {}  # chunk -> PackedFloat32Array, 16 numbers a tree
     for k in places.size():
         var at := places[k]
-        var kind := kinds[k]
+        # One of its kind's models, by where it grows.
+        var models := of_kind[kinds[k]]
+        var spot := Vector2i(roundi(at.x * 10.0), roundi(at.z * 10.0))
+        var variant := models[absi(hash(spot)) % models.size()]
+        _kinds[k] = variant
         var basis := Basis(Vector3.UP, turns[k]).scaled(Vector3.ONE * sizes[k])
         _put(_rows, k * 12, Transform3D(basis, at))
         var cell := Vector2i(floori(at.x / CELL_SIZE), floori(at.z / CELL_SIZE))
@@ -128,23 +158,25 @@ func plant(
         var big := Vector2i(floori(at.x / PICTURE_CHUNK), floori(at.z / PICTURE_CHUNK))
         if not pictures.has(big):
             pictures[big] = PackedFloat32Array()
-        var size := frames[kind].size * sizes[k]
+        var size := frames[variant].size * sizes[k]
         var quad := Transform3D(
             Basis.from_scale(Vector3(size.x, size.y, 1.0)), at - _middle(big, PICTURE_CHUNK)
         )
-        var off := (frames[kind].position.x + frames[kind].size.x * 0.5) / frames[kind].size.x
+        var off := (
+            (frames[variant].position.x + frames[variant].size.x * 0.5) / frames[variant].size.x
+        )
         var buffer: PackedFloat32Array = pictures[big]
         var start := buffer.size()
         buffer.resize(start + 16)
         _put(buffer, start, quad)
-        buffer[start + 12] = kind
+        buffer[start + 12] = variant
         buffer[start + 13] = off
         pictures[big] = buffer
 
-    for kind in KINDS.size():
+    for variant in variants().size():
         var multimesh := MultiMesh.new()
         multimesh.transform_format = MultiMesh.TRANSFORM_3D
-        multimesh.mesh = meshes[kind]
+        multimesh.mesh = meshes[variant]
         var instance := MultiMeshInstance3D.new()
         instance.multimesh = multimesh
         add_child(instance)
@@ -155,7 +187,7 @@ func plant(
     var material := ShaderMaterial.new()
     material.shader = preload("res://scenes/sea/view/tree_impostor.gdshader")
     material.set_shader_parameter("pictures", load(PICTURES))
-    material.set_shader_parameter("columns", float(KINDS.size()))
+    material.set_shader_parameter("columns", float(variants().size()))
     material.set_shader_parameter("near", NEAR)
     for big: Vector2i in pictures:
         var buffer: PackedFloat32Array = pictures[big]
@@ -198,14 +230,14 @@ func _process(_delta: float) -> void:
 
 
 ## The models of the trees near `at` and in front of it (`facing`) into the
-## multimeshes, each kind its own.
+## multimeshes, each model its own.
 func _gather(at: Vector3, facing: Vector3) -> void:
     _gathered_at = at
     _gathered_facing = facing
     var reach := NEAR + GATHER_EVERY * 1.5
     var wide := cos(FRONT + TURN_EVERY)
     var buffers: Array[PackedFloat32Array] = []
-    for kind in KINDS.size():
+    for variant in _near.size():
         buffers.append(PackedFloat32Array())
     var low := Vector2i(floori((at.x - reach) / CELL_SIZE), floori((at.z - reach) / CELL_SIZE))
     var high := Vector2i(floori((at.x + reach) / CELL_SIZE), floori((at.z + reach) / CELL_SIZE))
@@ -225,12 +257,12 @@ func _gather(at: Vector3, facing: Vector3) -> void:
                 if away > AROUND * AROUND and ahead < wide * sqrt(away):
                     continue
                 buffers[_kinds[k]].append_array(_rows.slice(k * 12, k * 12 + 12))
-    for kind in KINDS.size():
-        var multimesh := _near[kind].multimesh
-        multimesh.instance_count = buffers[kind].size() / 12
+    for variant in _near.size():
+        var multimesh := _near[variant].multimesh
+        multimesh.instance_count = buffers[variant].size() / 12
         if multimesh.instance_count > 0:
-            multimesh.buffer = buffers[kind]
-        _near[kind].custom_aabb = AABB(
+            multimesh.buffer = buffers[variant]
+        _near[variant].custom_aabb = AABB(
             Vector3(at.x - reach, -50.0, at.z - reach), Vector3(reach * 2.0, 300.0, reach * 2.0)
         )
 

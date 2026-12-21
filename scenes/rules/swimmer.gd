@@ -42,6 +42,10 @@ const WOBBLE_TIME := 1.0
 ## How far ahead of her middle her nose is: it, too, must stay off the land.
 const NOSE := 1.4
 ## She turns away from the coast within this distance.
+## She keeps her middle and her nose this far out from the coast as drawn
+## (Region.coast_distance, exact), besides off the land of the rules (on its
+## coarser grid): so that she does not swim into the rocky shore.
+const SHORE_ROOM := 1.0
 const COAST_TURN := 18.0
 ## Past this share of the half size of the region, the pod calls her back.
 const EDGE := 0.94
@@ -82,6 +86,9 @@ var autopilot_to := Vector2.INF
 var _slide_side := 1.0
 
 var _holding := false
+## How far out from the coast she must keep in this step: SHORE_ROOM, or less
+## where she already is nearer (she may then only swim farther out).
+var _room := SHORE_ROOM
 
 
 ## The direction she swims in.
@@ -133,6 +140,10 @@ func bump() -> void:
 func step(dt: float, region: Region, player_bank: float, holding: bool) -> void:
     since_kick += dt
     _holding = holding
+    _room = minf(
+        SHORE_ROOM,
+        minf(region.coast_distance(position), region.coast_distance(position + forward() * NOSE))
+    )
 
     # The glide: the speed of the kicks fades, but not while she holds at the top.
     if not (holding and since_kick <= MAX_HOLD):
@@ -197,7 +208,13 @@ func _avoidance(region: Region) -> float:
 ## Whether Mira's body at `at`, swimming along `direction`, and her nose are at
 ## sea: on the land itself (4 metres), not on the coarser distances.
 func _is_free(region: Region, at: Vector2, direction: Vector2) -> bool:
-    return not region.is_land(at) and not region.is_land(at + direction * NOSE)
+    return not _ashore(region, at) and not _ashore(region, at + direction * NOSE)
+
+
+## Whether `point` is on the land of the rules or nearer the coast as drawn
+## than she must keep in this step.
+func _ashore(region: Region, point: Vector2) -> bool:
+    return region.is_land(point) or region.coast_distance(point) < _room - 0.01
 
 
 ## Mira swims onto the coast: she slides along it instead of
@@ -222,7 +239,7 @@ func _slide(region: Region, step_length: float, player_bank: float, dt: float) -
             # would put her nose ashore, she turns as far as she slides.
             var gentle := heading + angle * minf(1.0, dt * 1.5)
             var turned := gentle
-            if region.is_land(candidate + Vector2(sin(gentle), cos(gentle)) * NOSE):
+            if _ashore(region, candidate + Vector2(sin(gentle), cos(gentle)) * NOSE):
                 turned = heading + angle
             _slide_side = side
             speed *= lerpf(1.0, keep, minf(1.0, dt * 4.0))
@@ -240,7 +257,7 @@ func _slide(region: Region, step_length: float, player_bank: float, dt: float) -
         _slide_side = -_slide_side
         _turn_to(region, heading + _slide_side * turn)
     var back := position - forward() * clampf(step_length, 0.05, 0.3)
-    if not region.is_land(back):
+    if _is_free(region, back, forward()):
         return back
     return position
 
@@ -250,7 +267,7 @@ func _slide(region: Region, step_length: float, player_bank: float, dt: float) -
 func _turn_to(region: Region, to: float, at: Vector2 = Vector2.INF) -> bool:
     var middle := position if at == Vector2.INF else at
     var nose := middle + Vector2(sin(to), cos(to)) * NOSE
-    if region.is_land(nose) and not region.is_land(middle + forward() * NOSE):
+    if _ashore(region, nose) and not _ashore(region, middle + forward() * NOSE):
         return false
     heading = wrapf(to, -PI, PI)
     return true

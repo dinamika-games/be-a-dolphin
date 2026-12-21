@@ -15,7 +15,7 @@ script = ExtResource("4_qsxkh")
 character = "yellow_boat"
 objective = "Bring the litter to the yellow boat."
 speaker = "yellow_boat"
-done_lines = Array[String](["The sea is cleaner by three bags. Thank you!"])
+done_lines = Array[String](["The sea is cleaner by three pieces of plastic. Thank you!"])
 
 [resource]
 script = ExtResource("1_xirfc")
@@ -24,7 +24,7 @@ title = "Litter for the yellow boat"
 story = false
 giver = "yellow_boat"
 reputation = 4
-offer = Array[String](["Plastic bags drift in the channel. A turtle could take one for a jellyfish!", "Bring us what you find, and we'll take it ashore."])
+offer = Array[String](["Plastic drifts in the channel: bags, bottles, wrappers. A turtle could take one for a jellyfish!", "Bring us what you find, and we'll take it ashore."])
 steps = Array[ExtResource("2_wp61j")]([SubResource("Resource_cg6ky"), SubResource("Resource_4ux8u")])
 xp = 18
 reputation_points = 6

@@ -14,6 +14,9 @@ const DIRECTORY := "res://data/regions"
 const CELL := 4.0
 ## The distances to the coast and the way by water are kept at this many metres per cell.
 const GRID := 16.0
+## `coast_distance` is exact this near the coast (metres).
+const NEAR_COAST := 8.0
+const EDGE_KEY := 1 << 20
 ## The way by water keeps this far from the coast.
 const NAV_CLEARANCE := 14.0
 ## The sea is this deep at the coast and far out, in metres.
@@ -25,6 +28,33 @@ const SHELF := 260.0
 const COAST_HEIGHT := 2.5
 const SLOPE := 0.14
 const TOP := 55.0
+## The stone piers of the harbours: this many at a town, along its coast
+## within this reach (metres) ...
+const PIER_TOWNS := {
+    "mali_losinj": [3, 160.0],
+    "veli_losinj": [2, 110.0],
+    "nerezine": [2, 90.0],
+    "osor": [1, 70.0],
+    "susak": [1, 70.0],
+    "ilovik": [1, 70.0],
+    "unije": [1, 70.0],
+}
+## ... each of one of these kinds (the models pier, pier_2 to pier_6 of the
+## view, in this order): how long, half as wide, and the head at the end
+## (how long, half as wide; a T for pier_6).
+const PIER_KINDS: Array[Array] = [
+    [20.0, 2.6, 0.0, 0.0],
+    [20.0, 3.0, 0.0, 0.0],
+    [20.0, 3.4, 0.0, 0.0],
+    [16.0, 3.35, 0.0, 0.0],
+    [24.0, 3.35, 0.0, 0.0],
+    [20.0, 2.05, 6.0, 6.05],
+]
+## A pier starts this far inland of the coast, and keeps this far from the
+## places (where the characters wait) and from the other piers.
+const PIER_IN := 4.0
+const PIER_CLEAR := 30.0
+const PIER_APART := 45.0
 
 var id := ""
 var half_size := Vector2.ZERO
@@ -34,6 +64,10 @@ var islands: Array[PackedVector2Array] = []
 var island_names := PackedStringArray()
 ## The places of the missions: id -> Vector2.
 var places: Dictionary = {}
+## The piers: where each starts (PIER_IN inland), the direction out to sea,
+## and its kind (of PIER_KINDS). They are land to the swimmers (is_land) but
+## not to the distances and the way by water, which go round the coasts only.
+var piers: Array[Dictionary] = []
 
 ## The land, one byte per CELL (255 on land), north up.
 var land := Image.new()
@@ -42,6 +76,11 @@ var distances := PackedFloat32Array()
 var grid_size := Vector2i.ZERO
 
 var _nav := AStarGrid2D.new()
+## The edges of the coast near each square of GRID metres (within NEAR_COAST),
+## for `coast_distance`: ring index * EDGE_KEY + the index of its first point.
+var _edges := {}
+## Each ring's way round: 1 if its land is on the left of its edges, -1 if right.
+var _windings := PackedFloat32Array()
 
 
 static func load_region(region_id: String) -> Region:
@@ -70,6 +109,8 @@ static func load_region(region_id: String) -> Region:
     # A place deep in a narrow bay moves out to where the way by water reaches it.
     for place: String in region.places:
         region.places[place] = region.to_sea(region.places[place], NAV_CLEARANCE + GRID * 0.5)
+    region._file_edges()
+    region._lay_piers()
     return region
 
 
@@ -86,7 +127,110 @@ func is_land(point: Vector2) -> bool:
     var pixel := _land_pixel(point)
     if pixel.x < 0 or pixel.y < 0 or pixel.x >= land.get_width() or pixel.y >= land.get_height():
         return false
-    return land.get_pixel(pixel.x, pixel.y).r > 0.5
+    return land.get_pixel(pixel.x, pixel.y).r > 0.5 or on_pier(point)
+
+
+## The exact distance to the coast as drawn (the rings of the islands):
+## positive at sea, negative on land, in metres; within NEAR_COAST of the
+## coast, and NEAR_COAST (or -NEAR_COAST) farther. Finer than `distance`
+## (kept on the grid), for what must keep a few metres from the coast.
+func coast_distance(point: Vector2) -> float:
+    var square := Vector2i(floori(point.x / GRID), floori(point.y / GRID))
+    var nearest := INF
+    var signed := 0.0
+    for key: int in _edges.get(square, PackedInt32Array()):
+        @warning_ignore("integer_division")
+        var r := key / EDGE_KEY
+        var i := key % EDGE_KEY
+        var ring := islands[r]
+        var a := ring[i]
+        var b := ring[(i + 1) % ring.size()]
+        var ab := b - a
+        var t := clampf((point - a).dot(ab) / maxf(ab.length_squared(), 1e-9), 0.0, 1.0)
+        var gap := point.distance_to(a + ab * t)
+        if gap < nearest - 1e-6:
+            nearest = gap
+            signed = _side(r, i, t, point) * gap
+    if nearest == INF or nearest > NEAR_COAST:
+        # (The land of the islands only: not the piers, which `is_land` adds.)
+        var pixel := _land_pixel(point)
+        var inside := Rect2i(Vector2i.ZERO, land.get_size()).has_point(pixel)
+        return -NEAR_COAST if inside and land.get_pixel(pixel.x, pixel.y).r > 0.5 else NEAR_COAST
+    return signed
+
+
+## Which side of the coast a point is, by the edge `i` of ring `r` nearest to
+## it (at `t` along it): +1 at sea, -1 on land. At a corner, the edge whose
+## line it is farther from decides.
+func _side(r: int, i: int, t: float, point: Vector2) -> float:
+    var ring := islands[r]
+    var n := ring.size()
+    var edge := i
+    if t <= 0.0 or t >= 1.0:
+        var other := (i - 1 + n) % n if t <= 0.0 else (i + 1) % n
+        if absf(_across(ring, other, point)) > absf(_across(ring, i, point)):
+            edge = other
+    # Land on the left (winding 1): a point on the right is at sea.
+    return (
+        -signf(_across(ring, edge, point)) * _windings[r]
+        if _across(ring, edge, point) != 0.0
+        else 1.0
+    )
+
+
+## How far `point` is to the left of the line of edge `i` of `ring` (metres).
+static func _across(ring: PackedVector2Array, i: int, point: Vector2) -> float:
+    var a := ring[i]
+    var b := ring[(i + 1) % ring.size()]
+    var ab := (b - a).normalized()
+    return ab.cross(point - a)
+
+
+## Files every edge of the coast in the squares of GRID within NEAR_COAST of it.
+func _file_edges() -> void:
+    for r in islands.size():
+        var ring := islands[r]
+        var area := 0.0
+        for i in ring.size():
+            area += ring[i].cross(ring[(i + 1) % ring.size()])
+        # Counter-clockwise (area > 0): the inside, the land, on the left.
+        _windings.append(1.0 if area > 0.0 else -1.0)
+        for i in ring.size():
+            var a := ring[i]
+            var b := ring[(i + 1) % ring.size()]
+            var low := Vector2i(
+                floori((minf(a.x, b.x) - NEAR_COAST) / GRID),
+                floori((minf(a.y, b.y) - NEAR_COAST) / GRID)
+            )
+            var high := Vector2i(
+                floori((maxf(a.x, b.x) + NEAR_COAST) / GRID),
+                floori((maxf(a.y, b.y) + NEAR_COAST) / GRID)
+            )
+            for x in range(low.x, high.x + 1):
+                for y in range(low.y, high.y + 1):
+                    var square := Vector2i(x, y)
+                    if not _edges.has(square):
+                        _edges[square] = PackedInt32Array()
+                    var keys: PackedInt32Array = _edges[square]
+                    keys.append(r * EDGE_KEY + i)
+                    _edges[square] = keys
+
+
+## Whether the point is on a pier, or within `margin` of one.
+func on_pier(point: Vector2, margin: float = 0.0) -> bool:
+    for pier in piers:
+        var kind: Array = PIER_KINDS[pier["kind"]]
+        var off: Vector2 = point - pier["root"]
+        var out: Vector2 = pier["out"]
+        var along := off.dot(out)
+        if along < -margin or along > float(kind[0]) + margin:
+            continue
+        var across := absf(off.cross(out))
+        if across <= float(kind[1]) + margin:
+            return true
+        if along >= float(kind[0]) - float(kind[2]) - margin and across <= float(kind[3]) + margin:
+            return true
+    return false
 
 
 ## Where a body at `from` that would move to `to` really goes, never onto the
@@ -215,6 +359,81 @@ func to_sea(point: Vector2, clearance: float = NAV_CLEARANCE) -> Vector2:
         if distance(at) >= clearance:
             return at
     return _middle_of(_nearest_open(_cell_of(point)))
+
+
+## The piers of the towns (PIER_TOWNS): square out from the coast near the
+## town, where the water is open ahead and beside the whole pier, clear of the
+## places and of each other, the nearest to the town first.
+func _lay_piers() -> void:
+    for town: String in PIER_TOWNS:
+        if not places.has(town):
+            continue
+        var count := int(PIER_TOWNS[town][0])
+        var reach := float(PIER_TOWNS[town][1])
+        var around: Vector2 = places[town]
+        # The coast within reach every 4 metres: the point and out to sea.
+        var spots: Array[Array] = []
+        for ring in islands:
+            var n := ring.size()
+            for i in n:
+                var p := ring[i]
+                var q := ring[(i + 1) % n]
+                var edge := p.distance_to(q)
+                if edge < 0.01:
+                    continue
+                for k in ceili(edge / 4.0):
+                    var at := p.lerp(q, minf(1.0, k * 4.0 / edge))
+                    if at.distance_to(around) > reach:
+                        continue
+                    # Square to the coast over some 20 metres, not to its
+                    # every bend (the land is on the left).
+                    var a := ring[(i - 3 + n) % n]
+                    var b := ring[(i + 4) % n]
+                    var along := (b - a).normalized()
+                    spots.append([at, Vector2(along.y, -along.x), at.distance_to(around)])
+        spots.sort_custom(func(x: Array, y: Array) -> bool: return x[2] < y[2])
+        var laid := 0
+        for spot in spots:
+            if laid >= count:
+                break
+            var kind := (absi(hash(town)) + laid) % PIER_KINDS.size()
+            var root: Vector2 = spot[0] - spot[1] * PIER_IN
+            if _fits_pier(root, spot[1], kind):
+                piers.append({"root": root, "out": spot[1], "kind": kind})
+                laid += 1
+
+
+## Whether a pier of `kind` from `root` out along `out` stands in open water
+## (none of the land within some metres beside it and beyond its end), clear
+## of the places and of the other piers.
+func _fits_pier(root: Vector2, out: Vector2, kind: int) -> bool:
+    var length := float(PIER_KINDS[kind][0])
+    var wide := maxf(float(PIER_KINDS[kind][1]), float(PIER_KINDS[kind][3])) + 8.0
+    var side := Vector2(-out.y, out.x)
+    for pier in piers:
+        if (pier["root"] as Vector2).distance_to(root) < PIER_APART:
+            return false
+    for place: String in places:
+        var p: Vector2 = places[place]
+        var along := clampf((p - root).dot(out), 0.0, length)
+        if p.distance_to(root + out * along) < PIER_CLEAR:
+            return false
+    var s := PIER_IN + 4.0
+    while s <= length + 16.0:
+        for across: float in [-wide, 0.0, wide]:
+            var p := root + out * s + side * across
+            var pixel := _land_pixel(p)
+            if (
+                pixel.x < 0
+                or pixel.y < 0
+                or pixel.x >= land.get_width()
+                or pixel.y >= land.get_height()
+            ):
+                return false
+            if land.get_pixel(pixel.x, pixel.y).r > 0.5:
+                return false
+        s += 2.0
+    return true
 
 
 func _land_pixel(point: Vector2) -> Vector2i:

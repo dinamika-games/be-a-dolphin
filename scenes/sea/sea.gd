@@ -12,12 +12,6 @@ extends Node3D
 
 const REGION := "res://data/regions/losinj/region.tres"
 const SAVE := "user://voyage.json"
-## The camera: behind Mira, above her, and where it looks, in metres.
-const CAMERA_BACK := 7.0
-const CAMERA_UP := 5.8
-const CAMERA_AHEAD := 4.0
-## How fast the camera turns after her (per second).
-const CAMERA_TURN := 1.8
 ## Things farther than this are not drawn.
 const DRAW_REACH := 450.0
 ## The detailed dolphin model is used this near; farther, the light one, posed less often.
@@ -67,9 +61,13 @@ const SUN_ROTATION := Vector3(-0.8378, 2.618, 0.0)
 ## The griffon vultures of Cres circle high over their cliffs (DESIGN.md,
 ## sections 1 and 2): a landmark seen from afar, with no part in the rules.
 const VULTURES := 3
-## Oki sits on the rocks this far below the surface, and fades to this grey.
+## Oki sits on the rocks this far below the surface, drawn this many times
+## its size (as the small life is).
 const OCTOPUS_DEPTH := -0.8
-const ROCK_GREY := Color(0.52, 0.5, 0.46)
+const OCTOPUS_SIZE := 2.0
+## Jegi is drawn this many times its size (as the octopuses are).
+const EEL_SIZE := 2.0
+const OCTOPUS_SHADER := preload("res://scenes/sea/view/octopus.gdshader")
 
 ## Start a new voyage instead of going on with the saved one.
 @export var new_voyage := false
@@ -80,9 +78,11 @@ const ROCK_GREY := Color(0.52, 0.5, 0.46)
 @export var autopilot := false
 @export_enum("few", "typical", "many") var pace := "typical"
 ## Start right in front of something to look at: a place, a character, one
-## of the small life (jelly, seahorse, pen_shell, lobster, gorgonian),
-## castaway for a child just fallen off a sailing boat, or coast:<place> for
-## the coast nearest to the place.
+## of the small life (jelly, seahorse, pen_shell, lobster, gorgonian,
+## crevice, octopus), litter, castaway for a child just fallen off a sailing boat,
+## coast:<place> for the coast nearest to the place, pier:<n> for the side of
+## the n-th pier, or lighthouse:<n> for the n-th lighthouse
+## (Islands.LIGHTHOUSES).
 @export var start_at := ""
 ## Show the HUD (the test scenes of the views hide it, to see the sea).
 @export var shows_hud := true
@@ -101,7 +101,8 @@ var _views: Dictionary = {}  # Creature -> Node3D
 var _thing_views: Array[Node3D] = []
 var _water := MeshInstance3D.new()
 var _sea_bed := MeshInstance3D.new()
-var _camera_heading := PI
+## Where the camera is (ChaseCamera: kept out of the land and the cliffs).
+var _chase: ChaseCamera = null
 var _splashes: Array[Node3D] = []
 var _hud: Hud = null
 var _frame := 0
@@ -122,6 +123,8 @@ var _vulture_centre := Vector3.ZERO
 ## tinted shape.
 var _fish_views := {}
 var _small_life: SmallLife
+## The rigged octopuses among the characters (Oki), by creature.
+var _octopuses: Dictionary = {}
 
 
 func _ready() -> void:
@@ -153,7 +156,7 @@ func _ready() -> void:
     _build_wrecks()
     mira = DolphinModel.new(Swimmer.LENGTH, true, Color(0.44, 0.52, 0.6))
     add_child(mira)
-    _camera_heading = world.swimmer.heading
+    _chase = ChaseCamera.new(world.region, islands.cliffs, world.swimmer.heading)
     camera.fov = 58.0
     # Nothing past the fog is drawn.
     camera.far = FOG_END + 150.0
@@ -169,6 +172,11 @@ func _ready() -> void:
     _small_life.camera = camera
     add_child(_small_life)
     _small_life.build(world)
+    for id: String in _small_life.homes:
+        seagrass.clear.append(_small_life.homes[id]["at"])
+    # The crevices are only known once the small life is built.
+    if start_at in ["crevice", "octopus", "jegi", "oki"]:
+        _start_at(start_at)
 
     _build_smoothing()
     var layer := CanvasLayer.new()
@@ -199,6 +207,25 @@ func _start_at(what: String) -> void:
     var target := Vector2.INF
     # Far enough to see the whole of somebody big (the ferry).
     var away := 6.0
+    # pier:<n>: off its side, looking at it and at the harbour behind.
+    if what.begins_with("pier:") and int(what.substr(5)) < world.region.piers.size():
+        var pier: Dictionary = world.region.piers[int(what.substr(5))]
+        var out: Vector2 = pier["out"]
+        var middle: Vector2 = pier["root"] + out * 14.0
+        var from := middle + Vector2(-out.y, out.x) * 24.0 + out * 10.0
+        if world.region.is_land(from):
+            from = middle - Vector2(-out.y, out.x) * 24.0 + out * 10.0
+        world.swimmer.position = from
+        var to := middle - from
+        world.swimmer.heading = atan2(to.x, to.y)
+        world.swimmer.speed = 0.0
+        return
+    if what.begins_with("lighthouse:") and int(what.substr(11)) < Islands.LIGHTHOUSES.size():
+        target = (
+            Islands
+            . lighthouse_spot(world.region, Islands.LIGHTHOUSES[int(what.substr(11))][1], 4.0)[0]
+        )
+        away = 40.0
     if what == "jelly" and not world.drifters.jellies.is_empty():
         target = world.drifters.jellies[0]
     elif what == "seahorse" and not world.drifters.seahorses.is_empty():
@@ -207,6 +234,32 @@ func _start_at(what: String) -> void:
         target = world.drifters.pen_shells[0]
     elif what == "lobster" and not world.drifters.lobsters.is_empty():
         target = world.drifters.lobsters[0]
+    elif what == "crevice" and _small_life != null and not _small_life.crevices.is_empty():
+        # The one farthest out, clear of the cliffs.
+        target = _small_life.crevices[0]
+        for crevice in _small_life.crevices:
+            if world.region.distance(crevice) > world.region.distance(target):
+                target = crevice
+        away = 5.0
+    elif what == "octopus" and _small_life != null and not _small_life.octopuses.is_empty():
+        target = _small_life.octopuses[0].position
+        away = 4.0
+    elif what == "litter":
+        # The nearest piece of litter (strewn ahead of Mira when there is none).
+        if not world.things.any(func(thing: Dictionary) -> bool: return thing["kind"] == "litter"):
+            world.scatter(
+                "litter", world.swimmer.position + world.swimmer.forward() * 14.0, 14, 9.0
+            )
+        for thing in world.things:
+            var at: Vector2 = thing["position"]
+            var nearer := (
+                at.distance_to(world.swimmer.position) < target.distance_to(world.swimmer.position)
+            )
+            if thing["kind"] == "litter" and (target == Vector2.INF or nearer):
+                target = at
+        away = 5.0
+    elif what in ["crevice", "octopus"]:
+        return
     elif what == "gorgonian" and not world.drifters.gorgonians.is_empty():
         target = world.drifters.gorgonians[0]
     elif what == "castaway":
@@ -216,6 +269,8 @@ func _start_at(what: String) -> void:
     elif world.characters.has(what):
         target = world.character(what).position
         away = maxf(away, world.character(what).length * 0.8)
+        if _small_life != null and _small_life.homes.has(what):
+            target = _small_life.homes[what]["at"]
     elif world.region.has_place(what):
         target = world.region.place(what)
     if target == Vector2.INF:
@@ -662,11 +717,13 @@ func _draw_creatures(dt: float) -> void:
         elif not near and _views.has(creature):
             (_views[creature] as Node3D).queue_free()
             _views.erase(creature)
+            _octopuses.erase(creature)
     for creature: Creature in _views.keys():
         var view: Node3D = _views[creature]
         if not world.creatures.has(creature):
             view.queue_free()
             _views.erase(creature)
+            _octopuses.erase(creature)
             continue
         # A dolphin swaps between the detailed and the light model as it comes near or goes.
         if creature.kind == "dolphin" and _needs_swap(creature, view):
@@ -683,8 +740,24 @@ func _make_view(creature: Creature) -> Node3D:
     if creature.kind == "dolphin":
         # The characters near Mira get the detailed model.
         model = DolphinModel.new(creature.length, _is_close(creature), creature.colour)
+    elif (
+        creature.kind == "octopus"
+        and ResourceLoader.exists("%s/%s.glb" % [Models.DIRECTORY, Models.FILES["octopus"]])
+    ):
+        # The rigged octopus, moved arm by arm (OctopusMotion).
+        var motion := OctopusMotion.new(
+            Models.FILES["octopus"], creature.length * OCTOPUS_SIZE, creature.id.hash()
+        )
+        motion.use_shader(OCTOPUS_SHADER)
+        _octopuses[creature] = motion
+        model = motion.node
     else:
         model = Models.make(creature.kind, creature.id, creature.length, creature.colour)
+        if creature.kind == "eel":
+            # On the bottom: drawn over the water, veiled by it, as the crevices
+            # are, and larger, as the small life is.
+            Models.over_water(model, SmallLife.CREVICE_SHADER)
+            model.scale *= EEL_SIZE
     view.set_meta("close", creature.kind != "dolphin" or _is_close(creature))
     model.name = "Model"
     view.add_child(model)
@@ -768,12 +841,20 @@ func _pose_view(creature: Creature, view: Node3D, dt: float) -> void:
         y = sin(world.time * 1.3 + creature.length) * 0.08
     elif creature.kind == "octopus":
         y = OCTOPUS_DEPTH
-    view.position = Vector3(creature.position.x, y, -creature.position.y)
+    var at := creature.position
     view.rotation.y = -creature.heading
-    if creature.kind in ["turtle", "eel", "shark", "gull", "octopus", "person"]:
+    if _small_life != null and _small_life.homes.has(creature.id):
+        # At home on the bottom: in its cave, on its rock.
+        var home: Dictionary = _small_life.homes[creature.id]
+        at = home["at"]
+        y = home["y"]
+        view.rotation.y = home["yaw"]
+    view.position = Vector3(at.x, y, -at.y)
+    if _octopuses.has(creature):
+        var near := creature.position.distance_to(world.swimmer.position) < 40.0
+        (_octopuses[creature] as OctopusMotion).follow(creature.hiding > 0.0, near, _frame, dt)
+    elif creature.kind in ["turtle", "eel", "shark", "gull", "octopus", "person"]:
         Models.swim(model, creature.kind, Time.get_ticks_msec() / 1000.0, creature.speed)
-    if creature.kind == "octopus":
-        _pale(creature, model, dt)
     if creature.kind == "boat":
         view.rotation.z = -creature.bank * 0.05
         if creature.id.begins_with("sailing"):
@@ -792,20 +873,6 @@ func _pose_view(creature: Creature, view: Node3D, dt: float) -> void:
         var right := creature.forward().cross(to_mira) < 0.0
         (view.get_node("FlankRight") as Node3D).visible = near and aside and right
         (view.get_node("FlankLeft") as Node3D).visible = near and aside and not right
-
-
-## A hiding octopus fades to the grey of the rock and draws its arms in; it
-## takes its colour back slowly when Mira waits.
-func _pale(creature: Creature, model: Node3D, dt: float) -> void:
-    var was := float(model.get_meta("pale", 0.0))
-    var pale := move_toward(
-        was, 1.0 if creature.hiding > 0.0 else 0.0, dt * (4.0 if creature.hiding > 0.0 else 0.7)
-    )
-    if is_equal_approx(pale, was) and model.has_meta("pale"):
-        return
-    model.set_meta("pale", pale)
-    Models.tint(model, ROCK_GREY, pale)
-    model.scale = Vector3.ONE * lerpf(1.0, 0.75, pale)
 
 
 func _draw_fish() -> void:
@@ -853,8 +920,8 @@ func _draw_things() -> void:
     for k in things.size():
         var kind := str(things[k]["kind"])
         var id := str(things[k].get("id", ""))
-        if kind == "litter" and id == "":
-            # Litter has no name: which piece it is, by its place in the list.
+        if kind == "litter":
+            # Litter has no name of its own: which piece it is, by its place in the list.
             id = str(k)
         if k >= _thing_views.size() or str(_thing_views[k].get_meta("kind", "")) != kind + id:
             var view := Models.thing(kind, id)
@@ -911,16 +978,16 @@ func _draw_splashes(dt: float) -> void:
             ring.queue_free()
 
 
-## The camera follows Mira from high above and behind, turning after her.
+## The camera follows Mira from high above and behind, turning after her,
+## out of the land and the cliffs (ChaseCamera).
 func _follow(dt: float) -> void:
     var swimmer := world.swimmer
-    _camera_heading = lerp_angle(
-        _camera_heading, swimmer.heading, clampf(dt * CAMERA_TURN, 0.0, 1.0)
+    _chase.follow(
+        swimmer.position, swimmer.heading, swimmer.forward() * swimmer.metres_per_second(), dt
     )
-    var forward := Vector3(sin(_camera_heading), 0.0, -cos(_camera_heading))
+    camera.position = _chase.position
+    camera.look_at(_chase.looks_at, Vector3.UP)
     var at := Vector3(swimmer.position.x, 0.0, -swimmer.position.y)
-    camera.position = at - forward * CAMERA_BACK + Vector3.UP * CAMERA_UP
-    camera.look_at(at + forward * CAMERA_AHEAD, Vector3.UP)
     # The water and the sea bed move with the camera, in steps of their grid.
     var step := 20.0
     _water.position = Vector3(snappedf(at.x, step), 0.0, snappedf(at.z, step))

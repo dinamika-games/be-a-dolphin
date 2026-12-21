@@ -126,6 +126,9 @@ func build(region: Region, islands: Islands) -> void:
                     )
                     if region.distance(spot) + size * 0.45 > REACH:
                         continue
+                    # Not in the stone of a pier.
+                    if region.on_pier(spot, size * 0.5 + 0.5):
+                        continue
                     var turn := Basis(Vector3.UP, rng.randf() * TAU)
                     var tilt := Basis(Vector3(1, 0, 0), rng.randf_range(-0.3, 0.3))
                     var stretch := Basis.from_scale(

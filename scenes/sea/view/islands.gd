@@ -15,8 +15,9 @@ const SPACING := 26.0
 ## The coast is not drawn where the rules have it (a line straight for tens of
 ## metres) but as a rocky shore with a ragged edge: the land is drawn inside a
 ## coast moved this far inland, and the shore of stone from there out to an
-## edge which wanders this far in and out of the coast of the rules (Mira
-## never comes nearer than 4 m: she never swims into it).
+## edge which wanders this far in and out of the coast of the rules. (The
+## rules keep Mira a metre out from that coast, Swimmer.SHORE_ROOM: only the
+## farthest of the ragged edge reaches her.)
 const SHRINK := 3.0
 const RAGGED_IN := 2.5
 const RAGGED_OUT := 3.0
@@ -62,10 +63,44 @@ const HARBOUR := [
 const QUAY_IN := 9.0
 const QUAY_SHARE := 0.6
 const QUAY_GAP := 0.3
-## The bell tower of every town (bell_tower.glb, 30 m), this far in from the
-## coast behind the middle of its harbour.
-const BELL_TOWER := "res://assets/models/bell_tower.glb"
+## The bell towers (19 to 30 m), one to every town, by its name; this far in
+## from the coast behind the middle of its harbour.
+const BELL_TOWERS := ["bell_tower", "bell_tower_2", "bell_tower_3", "bell_tower_4"]
 const TOWER_IN := 32.0
+## The piers of the harbours, where the rules lay them (Region.piers), in the
+## order of Region.PIER_KINDS: the model and the height of its deck. The deck
+## stands this high above the water, and the pier reaches this deep under it
+## (to the sea bed; a low pier is stretched up to this much).
+const PIERS := [
+    ["pier", 3.3],
+    ["pier_2", 4.0],
+    ["pier_3", 3.55],
+    ["pier_4", 2.9],
+    ["pier_5", 2.2],
+    ["pier_6", 3.1],
+]
+const DECK_UP := 1.0
+const PIER_DOWN := 2.6
+const PIER_STRETCH := 1.3
+## The lighthouses: the model, and near where (metres of the rules). On a
+## small rock (an islet) it stands in its middle; on an island, on the coast
+## nearest the point, its foot of rock just inside it.
+const LIGHTHOUSES := [
+    ["lighthouse_3", Vector2(1191, -2837)],  # The south cape of Lošinj.
+    ["lighthouse_5", Vector2(343, -1378)],  # A rock off the west of Lošinj.
+    ["lighthouse_6", Vector2(-1000, -2480)],  # The west point of Susak.
+    ["lighthouse_4", Vector2(-1600, -540)],  # The west point of Unije.
+    ["lighthouse_2", Vector2(382, -1937)],  # A rock off Mali Lošinj.
+    ["lighthouse_2", Vector2(1564, -2956)],  # A rock off Ilovik.
+    ["lighthouse_6", Vector2(-356, 1199)],  # A rock off Cres.
+]
+## A rock this small (square metres) is an islet.
+const ISLET := 4000.0
+## The swing bridge of Osor (closed), over the narrowest water between two
+## islands within this reach of the town; its abutments stand in the water,
+## sunk this much.
+const SWING_BRIDGE := ["swing_bridge", "osor", 300.0]
+const BRIDGE_SINK := 0.6
 
 const _ROCK: Array[Color] = [Color(1, 0, 0), Color(1, 0, 0), Color(1, 0, 0)]
 
@@ -74,6 +109,8 @@ var region: Region = null
 var trees := Trees.new()
 ## The high cliffs, and the land raised behind them.
 var cliffs := Cliffs.new()
+## Where each lighthouse stands (LIGHTHOUSES).
+var lighthouses: Array[Vector2] = []
 
 var _noise := FastNoiseLite.new()
 var _cliff_noise := FastNoiseLite.new()
@@ -142,6 +179,9 @@ func build(of: Region) -> void:
     _plant_trees()
     _build_towns()
     _build_reed_fences()
+    _build_piers()
+    _build_lighthouses()
+    _build_swing_bridge()
 
 
 ## A seamless texture of smooth noise, for the shaders to look up instead of
@@ -603,7 +643,7 @@ func _build_towns() -> void:
         if not region.has_place(place):
             continue
         var around := region.place(place)
-        var tower := _build_bell_tower(around)
+        var tower := _build_bell_tower(place, around)
         if not quayside.is_empty():
             _build_quay(around, float(town[2]) * QUAY_SHARE, kinds, quayside, by_kind, rng)
         var placed := 0
@@ -677,10 +717,131 @@ func _build_towns() -> void:
     add_child(_multimesh(roof, roofs, []))
 
 
-## The bell tower of the town at `around`, behind its harbour; where it
-## stands (or far away when there is no model).
-func _build_bell_tower(around: Vector2) -> Vector2:
-    if not ResourceLoader.exists(BELL_TOWER):
+## The piers, where the rules lay them: the model's land end (-X) at the root,
+## its length out to sea, the deck DECK_UP above the water.
+func _build_piers() -> void:
+    for pier in region.piers:
+        var made: Array = PIERS[pier["kind"]]
+        var path := "%s/%s.glb" % [Models.DIRECTORY, made[0]]
+        if not ResourceLoader.exists(path):
+            continue
+        var model: Node3D = (load(path) as PackedScene).instantiate()
+        var deck := float(made[1])
+        var stretch := clampf((DECK_UP + PIER_DOWN) / deck, 1.0, PIER_STRETCH)
+        var length := float(Region.PIER_KINDS[pier["kind"]][0])
+        var out: Vector2 = pier["out"]
+        var middle: Vector2 = pier["root"] + out * length * 0.5
+        model.basis = Basis(Vector3.UP, atan2(out.y, out.x)).scaled_local(
+            Vector3(1.0, stretch, 1.0)
+        )
+        model.position = Vector3(middle.x, DECK_UP - deck * stretch, -middle.y)
+        add_child(model)
+
+
+## The lighthouses (LIGHTHOUSES): in the middle of an islet, or on the coast
+## of an island, facing the sea.
+func _build_lighthouses() -> void:
+    for entry: Array in LIGHTHOUSES:
+        var path := "%s/%s.glb" % [Models.DIRECTORY, entry[0]]
+        if not ResourceLoader.exists(path):
+            continue
+        var near: Vector2 = entry[1]
+        var model: Node3D = (load(path) as PackedScene).instantiate()
+        var foot := 0.0
+        for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D"):
+            var box := mesh.get_aabb()
+            foot = maxf(foot, maxf(box.size.x, box.size.z) * 0.5)
+        var spot := lighthouse_spot(region, near, foot)
+        var at: Vector2 = spot[0]
+        var out: Vector2 = spot[1]
+        var ground := coast_height(at) - 0.6 if spot[2] else height_at(at) - 0.8
+        model.position = Vector3(at.x, ground, -at.y)
+        model.rotation.y = atan2(out.x, -out.y)
+        add_child(model)
+        lighthouses.append(at)
+
+
+## The swing bridge (SWING_BRIDGE) across the canal: the narrowest water
+## between the coasts of two islands near the town, the span across it.
+func _build_swing_bridge() -> void:
+    var path := "%s/%s.glb" % [Models.DIRECTORY, SWING_BRIDGE[0]]
+    if not region.has_place(SWING_BRIDGE[1]) or not ResourceLoader.exists(path):
+        return
+    var around := region.place(SWING_BRIDGE[1])
+    var reach := float(SWING_BRIDGE[2])
+    var near: Array[PackedVector2Array] = []
+    for ring in region.islands:
+        var points := PackedVector2Array()
+        for p in ring:
+            if p.distance_to(around) <= reach:
+                points.append(p)
+        near.append(points)
+    var best := INF
+    var a := Vector2.ZERO
+    var b := Vector2.ZERO
+    for i in near.size():
+        for j in range(i + 1, near.size()):
+            for p in near[i]:
+                for q in near[j]:
+                    if p.distance_to(q) < best:
+                        best = p.distance_to(q)
+                        a = p
+                        b = q
+    if best == INF:
+        return
+    var bridge: Node3D = (load(path) as PackedScene).instantiate()
+    # The middle of the span (between the abutments) over the middle of the canal.
+    var box := AABB()
+    for mesh: MeshInstance3D in bridge.find_children("*", "MeshInstance3D"):
+        box = box.merge(mesh.transform * mesh.get_aabb())
+    var across := (b - a).normalized()
+    var turn := atan2(across.y, across.x)
+    var middle := (a + b) * 0.5 - across * box.get_center().x
+    bridge.rotation.y = turn
+    bridge.position = Vector3(middle.x, -BRIDGE_SINK, -middle.y)
+    add_child(bridge)
+
+
+## Where a lighthouse with a foot this wide (its radius) stands near a point,
+## which way it faces, and whether on an islet: [where, out, on an islet].
+static func lighthouse_spot(of: Region, near: Vector2, foot: float) -> Array:
+    # The nearest coast, and its island.
+    var best := INF
+    var at := near
+    var out := Vector2.UP
+    var islet := PackedVector2Array()
+    for ring in of.islands:
+        for i in ring.size():
+            var p := ring[i]
+            var q := ring[(i + 1) % ring.size()]
+            var t := clampf((near - p).dot(q - p) / maxf(p.distance_squared_to(q), 0.0001), 0, 1)
+            var c := p.lerp(q, t)
+            if c.distance_to(near) < best:
+                best = c.distance_to(near)
+                at = c
+                var along := (q - p).normalized()
+                out = Vector2(along.y, -along.x)
+                islet = ring
+    if absf(_area(islet)) < ISLET:
+        var middle := Vector2.ZERO
+        for p in islet:
+            middle += p
+        return [middle / islet.size(), out, true]
+    return [at - out * (foot + 1.0), out, false]
+
+
+static func _area(ring: PackedVector2Array) -> float:
+    var twice := 0.0
+    for i in ring.size():
+        twice += ring[i].cross(ring[(i + 1) % ring.size()])
+    return twice * 0.5
+
+
+## The bell tower of the town `place` at `around`, behind its harbour; where
+## it stands (or far away when there is no model).
+func _build_bell_tower(place: String, around: Vector2) -> Vector2:
+    var file := "res://assets/models/%s.glb" % BELL_TOWERS[absi(hash(place)) % BELL_TOWERS.size()]
+    if not ResourceLoader.exists(file):
         return Vector2.INF
     var at := around
     # Onto the coast, then in.
@@ -691,7 +852,7 @@ func _build_bell_tower(around: Vector2) -> Vector2:
         at -= region.away_from_coast(at) * off
     var out := region.away_from_coast(at)
     at -= out * TOWER_IN
-    var tower: Node3D = (load(BELL_TOWER) as PackedScene).instantiate()
+    var tower: Node3D = (load(file) as PackedScene).instantiate()
     tower.position = Vector3(at.x, height_at(at) - 1.0, -at.y)
     tower.rotation.y = atan2(out.x, -out.y)
     add_child(tower)
