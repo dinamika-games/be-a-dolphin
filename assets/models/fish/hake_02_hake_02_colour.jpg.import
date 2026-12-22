@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cb0w1t2g8ui5v"
-path="res://.godot/imported/hake_02_hake_02_colour.jpg-5cf23cdbdc23f7237cfba1f8dc5c7dce.ctex"
+path.s3tc="res://.godot/imported/hake_02_hake_02_colour.jpg-5cf23cdbdc23f7237cfba1f8dc5c7dce.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "cad3e2bcd02c9da3c478d58acb02b874"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/fish/hake_02_hake_02_colour.jpg"
-dest_files=["res://.godot/imported/hake_02_hake_02_colour.jpg-5cf23cdbdc23f7237cfba1f8dc5c7dce.ctex"]
+dest_files=["res://.godot/imported/hake_02_hake_02_colour.jpg-5cf23cdbdc23f7237cfba1f8dc5c7dce.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

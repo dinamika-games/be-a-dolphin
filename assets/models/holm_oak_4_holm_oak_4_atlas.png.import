@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b0ot3a62xyec4"
-path="res://.godot/imported/holm_oak_4_holm_oak_4_atlas.png-99b17103e9d298c52e5d3d63f98871a8.ctex"
+path.s3tc="res://.godot/imported/holm_oak_4_holm_oak_4_atlas.png-99b17103e9d298c52e5d3d63f98871a8.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "2a2b35365d8750d94cd24a018fbeea27"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/holm_oak_4_holm_oak_4_atlas.png"
-dest_files=["res://.godot/imported/holm_oak_4_holm_oak_4_atlas.png-99b17103e9d298c52e5d3d63f98871a8.ctex"]
+dest_files=["res://.godot/imported/holm_oak_4_holm_oak_4_atlas.png-99b17103e9d298c52e5d3d63f98871a8.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

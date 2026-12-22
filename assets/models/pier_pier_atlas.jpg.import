@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://1qbkarb2fm6d"
-path="res://.godot/imported/pier_pier_atlas.jpg-62f58788a0fb828b7e72d0e6ddc21940.ctex"
+path.s3tc="res://.godot/imported/pier_pier_atlas.jpg-62f58788a0fb828b7e72d0e6ddc21940.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "76a9742f1e7695b628f429f1f84f52d6"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/pier_pier_atlas.jpg"
-dest_files=["res://.godot/imported/pier_pier_atlas.jpg-62f58788a0fb828b7e72d0e6ddc21940.ctex"]
+dest_files=["res://.godot/imported/pier_pier_atlas.jpg-62f58788a0fb828b7e72d0e6ddc21940.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

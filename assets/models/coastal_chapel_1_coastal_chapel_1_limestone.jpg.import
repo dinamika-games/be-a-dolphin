@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c2m5o1367okfh"
-path="res://.godot/imported/coastal_chapel_1_coastal_chapel_1_limestone.jpg-750fcd7646c1e86582dce70ce8848f4c.ctex"
+path.s3tc="res://.godot/imported/coastal_chapel_1_coastal_chapel_1_limestone.jpg-750fcd7646c1e86582dce70ce8848f4c.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "d33e18f14650708d3e45b57a03fb7f65"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/coastal_chapel_1_coastal_chapel_1_limestone.jpg"
-dest_files=["res://.godot/imported/coastal_chapel_1_coastal_chapel_1_limestone.jpg-750fcd7646c1e86582dce70ce8848f4c.ctex"]
+dest_files=["res://.godot/imported/coastal_chapel_1_coastal_chapel_1_limestone.jpg-750fcd7646c1e86582dce70ce8848f4c.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

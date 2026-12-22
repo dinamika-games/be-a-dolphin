@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bnq7p3773h2yk"
-path="res://.godot/imported/plastic_bag_plastic_bag_atlas.png-d93a21dce12ac3df294948d424b1e8a9.ctex"
+path.s3tc="res://.godot/imported/plastic_bag_plastic_bag_atlas.png-d93a21dce12ac3df294948d424b1e8a9.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "8a905dc1557fdb737a273bae339fe435"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/plastic_bag_plastic_bag_atlas.png"
-dest_files=["res://.godot/imported/plastic_bag_plastic_bag_atlas.png-d93a21dce12ac3df294948d424b1e8a9.ctex"]
+dest_files=["res://.godot/imported/plastic_bag_plastic_bag_atlas.png-d93a21dce12ac3df294948d424b1e8a9.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

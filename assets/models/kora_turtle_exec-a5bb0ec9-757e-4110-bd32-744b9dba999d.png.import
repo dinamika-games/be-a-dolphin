@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dus5y3gqw25b7"
-path="res://.godot/imported/kora_turtle_exec-a5bb0ec9-757e-4110-bd32-744b9dba999d.png-27917ff08b3bfbaae47af8d469f1dfa3.ctex"
+path.s3tc="res://.godot/imported/kora_turtle_exec-a5bb0ec9-757e-4110-bd32-744b9dba999d.png-27917ff08b3bfbaae47af8d469f1dfa3.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "28dbca504201bae92bd8411cefc0db5c"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/kora_turtle_exec-a5bb0ec9-757e-4110-bd32-744b9dba999d.png"
-dest_files=["res://.godot/imported/kora_turtle_exec-a5bb0ec9-757e-4110-bd32-744b9dba999d.png-27917ff08b3bfbaae47af8d469f1dfa3.ctex"]
+dest_files=["res://.godot/imported/kora_turtle_exec-a5bb0ec9-757e-4110-bd32-744b9dba999d.png-27917ff08b3bfbaae47af8d469f1dfa3.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

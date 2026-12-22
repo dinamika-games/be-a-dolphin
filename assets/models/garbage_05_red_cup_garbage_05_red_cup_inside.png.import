@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dm51ao1m31dyw"
-path="res://.godot/imported/garbage_05_red_cup_garbage_05_red_cup_inside.png-c332bd20970311b25dd43ed0ff8672ab.ctex"
+path.s3tc="res://.godot/imported/garbage_05_red_cup_garbage_05_red_cup_inside.png-c332bd20970311b25dd43ed0ff8672ab.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "e58cc0ebc151adfc16ddc088db0f61a2"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/garbage_05_red_cup_garbage_05_red_cup_inside.png"
-dest_files=["res://.godot/imported/garbage_05_red_cup_garbage_05_red_cup_inside.png-c332bd20970311b25dd43ed0ff8672ab.ctex"]
+dest_files=["res://.godot/imported/garbage_05_red_cup_garbage_05_red_cup_inside.png-c332bd20970311b25dd43ed0ff8672ab.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

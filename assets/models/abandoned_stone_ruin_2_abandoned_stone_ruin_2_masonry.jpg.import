@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d25f0juiep11r"
-path="res://.godot/imported/abandoned_stone_ruin_2_abandoned_stone_ruin_2_masonry.jpg-87982260a87b331ef2a2e8b58f0c1088.ctex"
+path.s3tc="res://.godot/imported/abandoned_stone_ruin_2_abandoned_stone_ruin_2_masonry.jpg-87982260a87b331ef2a2e8b58f0c1088.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "06bb7cb2aa3d9221890e9bd028d53db1"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/abandoned_stone_ruin_2_abandoned_stone_ruin_2_masonry.jpg"
-dest_files=["res://.godot/imported/abandoned_stone_ruin_2_abandoned_stone_ruin_2_masonry.jpg-87982260a87b331ef2a2e8b58f0c1088.ctex"]
+dest_files=["res://.godot/imported/abandoned_stone_ruin_2_abandoned_stone_ruin_2_masonry.jpg-87982260a87b331ef2a2e8b58f0c1088.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

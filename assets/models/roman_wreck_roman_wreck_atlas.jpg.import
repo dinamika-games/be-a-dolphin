@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bih5d4l6f5x4k"
-path="res://.godot/imported/roman_wreck_roman_wreck_atlas.jpg-b95644b7090d43f0d8d0b458fd7a2131.ctex"
+path.s3tc="res://.godot/imported/roman_wreck_roman_wreck_atlas.jpg-b95644b7090d43f0d8d0b458fd7a2131.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "956fcf6914f7e9f361177b06af9f7da0"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/roman_wreck_roman_wreck_atlas.jpg"
-dest_files=["res://.godot/imported/roman_wreck_roman_wreck_atlas.jpg-b95644b7090d43f0d8d0b458fd7a2131.ctex"]
+dest_files=["res://.godot/imported/roman_wreck_roman_wreck_atlas.jpg-b95644b7090d43f0d8d0b458fd7a2131.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

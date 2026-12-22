@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dr4gk0b3nvlkk"
-path="res://.godot/imported/garbage_08_crate_fragment_garbage_08_crate_fragment_atlas.png-daffd98c73b44b35a79f4a3a593d37a0.ctex"
+path.s3tc="res://.godot/imported/garbage_08_crate_fragment_garbage_08_crate_fragment_atlas.png-daffd98c73b44b35a79f4a3a593d37a0.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "060c640dbf4113f8e3f223ec318150ca"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/garbage_08_crate_fragment_garbage_08_crate_fragment_atlas.png"
-dest_files=["res://.godot/imported/garbage_08_crate_fragment_garbage_08_crate_fragment_atlas.png-daffd98c73b44b35a79f4a3a593d37a0.ctex"]
+dest_files=["res://.godot/imported/garbage_08_crate_fragment_garbage_08_crate_fragment_atlas.png-daffd98c73b44b35a79f4a3a593d37a0.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

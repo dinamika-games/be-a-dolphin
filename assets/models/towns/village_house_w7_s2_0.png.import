@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ruh2w6usyp55"
-path="res://.godot/imported/village_house_w7_s2_0.png-d0ef02854b300098d37ce247382a9754.ctex"
+path.s3tc="res://.godot/imported/village_house_w7_s2_0.png-d0ef02854b300098d37ce247382a9754.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "c3c0efc7a96003960b9dc56b43979912"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/towns/village_house_w7_s2_0.png"
-dest_files=["res://.godot/imported/village_house_w7_s2_0.png-d0ef02854b300098d37ce247382a9754.ctex"]
+dest_files=["res://.godot/imported/village_house_w7_s2_0.png-d0ef02854b300098d37ce247382a9754.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

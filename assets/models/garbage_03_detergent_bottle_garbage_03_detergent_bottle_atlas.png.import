@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dhw8yuuigde2x"
-path="res://.godot/imported/garbage_03_detergent_bottle_garbage_03_detergent_bottle_atlas.png-4dba271bd0a5bf2b8e48b2accbe2d6c5.ctex"
+path.s3tc="res://.godot/imported/garbage_03_detergent_bottle_garbage_03_detergent_bottle_atlas.png-4dba271bd0a5bf2b8e48b2accbe2d6c5.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "201521c3f81b2c674bfd27e2871aad45"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/garbage_03_detergent_bottle_garbage_03_detergent_bottle_atlas.png"
-dest_files=["res://.godot/imported/garbage_03_detergent_bottle_garbage_03_detergent_bottle_atlas.png-4dba271bd0a5bf2b8e48b2accbe2d6c5.ctex"]
+dest_files=["res://.godot/imported/garbage_03_detergent_bottle_garbage_03_detergent_bottle_atlas.png-4dba271bd0a5bf2b8e48b2accbe2d6c5.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

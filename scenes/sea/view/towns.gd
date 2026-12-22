@@ -20,6 +20,8 @@ const SINK := 0.35
 const COAST_ROOM := 2.0
 ## The towns are drawn this far (see Islands.DRAWN_TO).
 const DRAWN_TO := 950.0
+## The houses are drawn in cells this wide (metres; _draw).
+const CELL := 100.0
 ## The textures of the detail (assets/textures/towns/): for each, the parameter
 ## of house.gdshader, the texture made for it (seamless, photographic: see
 ## CONTRIBUTING.md) if there is one, the one cut from the older models
@@ -66,6 +68,8 @@ var _meshes := {}
 var _footprints := {}
 ## The map of the towns (ground_map), once made.
 var _map := {}
+## The material of each model of the houses, shared by its cells.
+var _house_materials := {}
 ## The materials of the houses and the landmarks, which get the map.
 var _materials: Array[ShaderMaterial] = []
 
@@ -367,7 +371,23 @@ func _ground(mesh: Mesh, basis: Basis, at: Vector2) -> float:
     return low - SINK
 
 
+## The houses of a model, one multimesh to each CELL of the town: the
+## renderer picks one level of detail for a whole multimesh, by its nearest
+## point, so one multimesh to a town would draw every house in full.
 func _draw(model: String, transforms: Array[Transform3D], colours: Array[Color]) -> void:
+    var cells := {}
+    for k in transforms.size():
+        var at := transforms[k].origin
+        var cell := Vector2i(floori(at.x / CELL), floori(at.z / CELL))
+        if not cells.has(cell):
+            cells[cell] = [[] as Array[Transform3D], [] as Array[Color]]
+        (cells[cell][0] as Array[Transform3D]).append(transforms[k])
+        (cells[cell][1] as Array[Color]).append(colours[k])
+    for cell: Vector2i in cells:
+        _draw_cell(model, cells[cell][0], cells[cell][1])
+
+
+func _draw_cell(model: String, transforms: Array[Transform3D], colours: Array[Color]) -> void:
     if transforms.is_empty():
         return
     var mesh := _mesh(HOUSES, model)
@@ -383,10 +403,12 @@ func _draw(model: String, transforms: Array[Transform3D], colours: Array[Color])
     view.multimesh = multimesh
     view.visibility_range_end = DRAWN_TO
     # The houses stand back from the water, mostly beyond the reach of the
-    # shadows (Sea: 45 m around Mira); their shadows cost the weak card 1.6 ms.
+    # shadows (Sea: 35 m around Mira); their shadows cost the weak card 1.6 ms.
     view.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-    view.material_override = _material(model, mesh)
-    _materials.append(view.material_override)
+    if not _house_materials.has(model):
+        _house_materials[model] = _material(model, mesh)
+        _materials.append(_house_materials[model])
+    view.material_override = _house_materials[model]
     add_child(view)
 
 

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://s6mpyuvthxwk"
-path="res://.godot/imported/castaway_castaway_atlas.png-02f08ec4b952e84d5fbb547ce9676d20.ctex"
+path.s3tc="res://.godot/imported/castaway_castaway_atlas.png-02f08ec4b952e84d5fbb547ce9676d20.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "bc45033524c25d1f8ea6d4dd0dddcfe6"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/castaway_castaway_atlas.png"
-dest_files=["res://.godot/imported/castaway_castaway_atlas.png-02f08ec4b952e84d5fbb547ce9676d20.ctex"]
+dest_files=["res://.godot/imported/castaway_castaway_atlas.png-02f08ec4b952e84d5fbb547ce9676d20.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

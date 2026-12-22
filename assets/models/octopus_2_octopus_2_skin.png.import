@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dhyicqicfxr7m"
-path="res://.godot/imported/octopus_2_octopus_2_skin.png-2524451e2cd5072e75ed63b6f07bf8ed.ctex"
+path.s3tc="res://.godot/imported/octopus_2_octopus_2_skin.png-2524451e2cd5072e75ed63b6f07bf8ed.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "5dbcd5ea0633503fc373aedcd0a4f170"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/octopus_2_octopus_2_skin.png"
-dest_files=["res://.godot/imported/octopus_2_octopus_2_skin.png-2524451e2cd5072e75ed63b6f07bf8ed.ctex"]
+dest_files=["res://.godot/imported/octopus_2_octopus_2_skin.png-2524451e2cd5072e75ed63b6f07bf8ed.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

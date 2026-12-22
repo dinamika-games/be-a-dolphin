@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cx5b7imc42x7c"
-path="res://.godot/imported/sardine_06_sardine_06_colour.jpg-599c7c5d9446706c88b541b7dc21e0a9.ctex"
+path.s3tc="res://.godot/imported/sardine_06_sardine_06_colour.jpg-599c7c5d9446706c88b541b7dc21e0a9.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "89b39c6018e0b7e344aac5d132bd67c9"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/fish/sardine_06_sardine_06_colour.jpg"
-dest_files=["res://.godot/imported/sardine_06_sardine_06_colour.jpg-599c7c5d9446706c88b541b7dc21e0a9.ctex"]
+dest_files=["res://.godot/imported/sardine_06_sardine_06_colour.jpg-599c7c5d9446706c88b541b7dc21e0a9.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

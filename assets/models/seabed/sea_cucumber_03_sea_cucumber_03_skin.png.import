@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cyss4we1l5pql"
-path="res://.godot/imported/sea_cucumber_03_sea_cucumber_03_skin.png-fb6153c01ae0ffab144da3d97e6c667d.ctex"
+path.s3tc="res://.godot/imported/sea_cucumber_03_sea_cucumber_03_skin.png-fb6153c01ae0ffab144da3d97e6c667d.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "a317037c0265910f57adb7b333f285dd"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/seabed/sea_cucumber_03_sea_cucumber_03_skin.png"
-dest_files=["res://.godot/imported/sea_cucumber_03_sea_cucumber_03_skin.png-fb6153c01ae0ffab144da3d97e6c667d.ctex"]
+dest_files=["res://.godot/imported/sea_cucumber_03_sea_cucumber_03_skin.png-fb6153c01ae0ffab144da3d97e6c667d.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

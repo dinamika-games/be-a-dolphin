@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dubwtse0wonxi"
-path="res://.godot/imported/losinj_house_w8_s3_0.png-db149d620b6395097ccdf81349ccce2a.ctex"
+path.s3tc="res://.godot/imported/losinj_house_w8_s3_0.png-db149d620b6395097ccdf81349ccce2a.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "214c389dfade8f14a96c547c8dd19451"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/towns/losinj_house_w8_s3_0.png"
-dest_files=["res://.godot/imported/losinj_house_w8_s3_0.png-db149d620b6395097ccdf81349ccce2a.ctex"]
+dest_files=["res://.godot/imported/losinj_house_w8_s3_0.png-db149d620b6395097ccdf81349ccce2a.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

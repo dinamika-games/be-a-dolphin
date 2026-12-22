@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bbge1lfyw7yd"
-path="res://.godot/imported/lighthouse_2_lighthouse_2_atlas.jpg-58acd5160a140cb8104ff29c34f48b07.ctex"
+path.s3tc="res://.godot/imported/lighthouse_2_lighthouse_2_atlas.jpg-58acd5160a140cb8104ff29c34f48b07.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "b984d8d473c10ff058924b93a809b5fa"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/lighthouse_2_lighthouse_2_atlas.jpg"
-dest_files=["res://.godot/imported/lighthouse_2_lighthouse_2_atlas.jpg-58acd5160a140cb8104ff29c34f48b07.ctex"]
+dest_files=["res://.godot/imported/lighthouse_2_lighthouse_2_atlas.jpg-58acd5160a140cb8104ff29c34f48b07.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

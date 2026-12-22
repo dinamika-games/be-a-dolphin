@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://rtelenu0mkbs"
-path="res://.godot/imported/maquis_shrub_3_maquis_shrub_3_atlas.png-3d02d8ba5b19a02fbdd1683b6af5bae4.ctex"
+path.s3tc="res://.godot/imported/maquis_shrub_3_maquis_shrub_3_atlas.png-3d02d8ba5b19a02fbdd1683b6af5bae4.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "8e22607c42a1ebbdd1158df7f1b940ed"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/maquis_shrub_3_maquis_shrub_3_atlas.png"
-dest_files=["res://.godot/imported/maquis_shrub_3_maquis_shrub_3_atlas.png-3d02d8ba5b19a02fbdd1683b6af5bae4.ctex"]
+dest_files=["res://.godot/imported/maquis_shrub_3_maquis_shrub_3_atlas.png-3d02d8ba5b19a02fbdd1683b6af5bae4.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

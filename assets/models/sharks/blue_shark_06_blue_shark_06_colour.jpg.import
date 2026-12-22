@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://brc3yf36xxlm"
-path="res://.godot/imported/blue_shark_06_blue_shark_06_colour.jpg-bf9a284e5c8817c98625a137329c9f59.ctex"
+path.s3tc="res://.godot/imported/blue_shark_06_blue_shark_06_colour.jpg-bf9a284e5c8817c98625a137329c9f59.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "16fa143956bcc1c10eda152df813bee2"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/sharks/blue_shark_06_blue_shark_06_colour.jpg"
-dest_files=["res://.godot/imported/blue_shark_06_blue_shark_06_colour.jpg-bf9a284e5c8817c98625a137329c9f59.ctex"]
+dest_files=["res://.godot/imported/blue_shark_06_blue_shark_06_colour.jpg-bf9a284e5c8817c98625a137329c9f59.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

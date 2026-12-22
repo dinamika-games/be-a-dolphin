@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cc7iwny3gxbj6"
-path="res://.godot/imported/mediterranean_beach_3_mediterranean_beach_3_terrain.jpg-715ab8edb5bd16cc0312baa64f1359fa.ctex"
+path.s3tc="res://.godot/imported/mediterranean_beach_3_mediterranean_beach_3_terrain.jpg-715ab8edb5bd16cc0312baa64f1359fa.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "9280bf95ba1b190f77d6d934fa92e0df"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/mediterranean_beach_3_mediterranean_beach_3_terrain.jpg"
-dest_files=["res://.godot/imported/mediterranean_beach_3_mediterranean_beach_3_terrain.jpg-715ab8edb5bd16cc0312baa64f1359fa.ctex"]
+dest_files=["res://.godot/imported/mediterranean_beach_3_mediterranean_beach_3_terrain.jpg-715ab8edb5bd16cc0312baa64f1359fa.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

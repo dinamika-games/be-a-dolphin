@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cv182iq5h2xbp"
-path="res://.godot/imported/fishing_boat_fishing_boat_atlas.png-61615775d9647839ec8a02a13a40ea51.ctex"
+path.s3tc="res://.godot/imported/fishing_boat_fishing_boat_atlas.png-61615775d9647839ec8a02a13a40ea51.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "48db202c44526bf2866e218c2cda1deb"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/fishing_boat_fishing_boat_atlas.png"
-dest_files=["res://.godot/imported/fishing_boat_fishing_boat_atlas.png-61615775d9647839ec8a02a13a40ea51.ctex"]
+dest_files=["res://.godot/imported/fishing_boat_fishing_boat_atlas.png-61615775d9647839ec8a02a13a40ea51.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

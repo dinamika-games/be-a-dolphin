@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bmysdkntvawcp"
-path="res://.godot/imported/aleppo_pine_5_aleppo_pine_5_atlas.png-394f387aaaaf25714ad76e57006bce61.ctex"
+path.s3tc="res://.godot/imported/aleppo_pine_5_aleppo_pine_5_atlas.png-394f387aaaaf25714ad76e57006bce61.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "7452e7b009211abd7da8a5b0d9fd2ee3"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/aleppo_pine_5_aleppo_pine_5_atlas.png"
-dest_files=["res://.godot/imported/aleppo_pine_5_aleppo_pine_5_atlas.png-394f387aaaaf25714ad76e57006bce61.ctex"]
+dest_files=["res://.godot/imported/aleppo_pine_5_aleppo_pine_5_atlas.png-394f387aaaaf25714ad76e57006bce61.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

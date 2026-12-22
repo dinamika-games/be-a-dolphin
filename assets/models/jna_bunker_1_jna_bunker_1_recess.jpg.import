@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bmutbyxxhxyb5"
-path="res://.godot/imported/jna_bunker_1_jna_bunker_1_recess.jpg-894233e8a7c0e230521c0d39970d5f01.ctex"
+path.s3tc="res://.godot/imported/jna_bunker_1_jna_bunker_1_recess.jpg-894233e8a7c0e230521c0d39970d5f01.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "ba1b738df7e1a01696152575bbebd9bc"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/jna_bunker_1_jna_bunker_1_recess.jpg"
-dest_files=["res://.godot/imported/jna_bunker_1_jna_bunker_1_recess.jpg-894233e8a7c0e230521c0d39970d5f01.ctex"]
+dest_files=["res://.godot/imported/jna_bunker_1_jna_bunker_1_recess.jpg-894233e8a7c0e230521c0d39970d5f01.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

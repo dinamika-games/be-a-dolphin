@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://rq5iely075e4"
-path="res://.godot/imported/house_row_house_row_atlas.jpg-264fcdb0aa138a27beec88d37dd631a3.ctex"
+path.s3tc="res://.godot/imported/house_row_house_row_atlas.jpg-264fcdb0aa138a27beec88d37dd631a3.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "884ab89ec4d7757f51dce78e132192c1"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/house_row_house_row_atlas.jpg"
-dest_files=["res://.godot/imported/house_row_house_row_atlas.jpg-264fcdb0aa138a27beec88d37dd631a3.ctex"]
+dest_files=["res://.godot/imported/house_row_house_row_atlas.jpg-264fcdb0aa138a27beec88d37dd631a3.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

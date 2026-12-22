@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://tw54f4tvxcyx"
-path="res://.godot/imported/sailboat_01_cruising_sloop_0.png-ca4f8b43a499f08603fe073787db7e0c.ctex"
+path.s3tc="res://.godot/imported/sailboat_01_cruising_sloop_0.png-ca4f8b43a499f08603fe073787db7e0c.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "7c9fe6bd3872d38e84eef272c27d8ea9"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/boats/sailboat_01_cruising_sloop_0.png"
-dest_files=["res://.godot/imported/sailboat_01_cruising_sloop_0.png-ca4f8b43a499f08603fe073787db7e0c.ctex"]
+dest_files=["res://.godot/imported/sailboat_01_cruising_sloop_0.png-ca4f8b43a499f08603fe073787db7e0c.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

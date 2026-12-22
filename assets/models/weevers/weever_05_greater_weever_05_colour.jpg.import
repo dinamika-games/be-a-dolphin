@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bnqlac22iw4n0"
-path="res://.godot/imported/weever_05_greater_weever_05_colour.jpg-78de9ef744e8a15716abd491f5978ed4.ctex"
+path.s3tc="res://.godot/imported/weever_05_greater_weever_05_colour.jpg-78de9ef744e8a15716abd491f5978ed4.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "e8ffbf46f7aee9b65159f27437135341"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/weevers/weever_05_greater_weever_05_colour.jpg"
-dest_files=["res://.godot/imported/weever_05_greater_weever_05_colour.jpg-78de9ef744e8a15716abd491f5978ed4.ctex"]
+dest_files=["res://.godot/imported/weever_05_greater_weever_05_colour.jpg-78de9ef744e8a15716abd491f5978ed4.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

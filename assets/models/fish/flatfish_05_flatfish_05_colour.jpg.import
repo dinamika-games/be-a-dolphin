@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bs5hllt08kclk"
-path="res://.godot/imported/flatfish_05_flatfish_05_colour.jpg-0ee91e2045dee72b6e8af7eabba66e8c.ctex"
+path.s3tc="res://.godot/imported/flatfish_05_flatfish_05_colour.jpg-0ee91e2045dee72b6e8af7eabba66e8c.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "52c351c18f4c9dc240c3c87da31ba9b5"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/fish/flatfish_05_flatfish_05_colour.jpg"
-dest_files=["res://.godot/imported/flatfish_05_flatfish_05_colour.jpg-0ee91e2045dee72b6e8af7eabba66e8c.ctex"]
+dest_files=["res://.godot/imported/flatfish_05_flatfish_05_colour.jpg-0ee91e2045dee72b6e8af7eabba66e8c.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

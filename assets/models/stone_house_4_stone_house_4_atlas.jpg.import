@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cfqmwqj3fp6yr"
-path="res://.godot/imported/stone_house_4_stone_house_4_atlas.jpg-3d15b9d38ea6aa1d9464673af1c79f74.ctex"
+path.s3tc="res://.godot/imported/stone_house_4_stone_house_4_atlas.jpg-3d15b9d38ea6aa1d9464673af1c79f74.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "a133823dd1bec5fa3c993d7deba29bca"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/stone_house_4_stone_house_4_atlas.jpg"
-dest_files=["res://.godot/imported/stone_house_4_stone_house_4_atlas.jpg-3d15b9d38ea6aa1d9464673af1c79f74.ctex"]
+dest_files=["res://.godot/imported/stone_house_4_stone_house_4_atlas.jpg-3d15b9d38ea6aa1d9464673af1c79f74.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

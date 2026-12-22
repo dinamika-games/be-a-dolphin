@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bgy4oi4ym7rrv"
-path="res://.godot/imported/harbour_house_3_harbour_house_3_atlas.jpg-f34dc1ab4e1af75ad779339203efd125.ctex"
+path.s3tc="res://.godot/imported/harbour_house_3_harbour_house_3_atlas.jpg-f34dc1ab4e1af75ad779339203efd125.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "b6d2d1eee05dc4082b24bb5e7605eac1"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/harbour_house_3_harbour_house_3_atlas.jpg"
-dest_files=["res://.godot/imported/harbour_house_3_harbour_house_3_atlas.jpg-f34dc1ab4e1af75ad779339203efd125.ctex"]
+dest_files=["res://.godot/imported/harbour_house_3_harbour_house_3_atlas.jpg-f34dc1ab4e1af75ad779339203efd125.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dce585brv04mn"
-path="res://.godot/imported/eel_crevice_4_eel_crevice_4_atlas.jpg-389f46acfef71f4d016d8d8422cd5b3a.ctex"
+path.s3tc="res://.godot/imported/eel_crevice_4_eel_crevice_4_atlas.jpg-389f46acfef71f4d016d8d8422cd5b3a.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "1a915fef15b9dd7a08a5bf074ff6c317"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/eel_crevice_4_eel_crevice_4_atlas.jpg"
-dest_files=["res://.godot/imported/eel_crevice_4_eel_crevice_4_atlas.jpg-389f46acfef71f4d016d8d8422cd5b3a.ctex"]
+dest_files=["res://.godot/imported/eel_crevice_4_eel_crevice_4_atlas.jpg-389f46acfef71f4d016d8d8422cd5b3a.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

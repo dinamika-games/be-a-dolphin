@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b44gb4tbu2rfe"
-path="res://.godot/imported/sea_urchin_04_sea_urchin_04_skin.png-f9257220b799a0d6ce86f370dc6c9be8.ctex"
+path.s3tc="res://.godot/imported/sea_urchin_04_sea_urchin_04_skin.png-f9257220b799a0d6ce86f370dc6c9be8.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "f4ed8435d19bb46a190ea3a5087deea0"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/seabed/sea_urchin_04_sea_urchin_04_skin.png"
-dest_files=["res://.godot/imported/sea_urchin_04_sea_urchin_04_skin.png-f9257220b799a0d6ce86f370dc6c9be8.ctex"]
+dest_files=["res://.godot/imported/sea_urchin_04_sea_urchin_04_skin.png-f9257220b799a0d6ce86f370dc6c9be8.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

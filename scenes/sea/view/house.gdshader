@@ -33,6 +33,8 @@ uniform vec2 roof_size = vec2(5.2, 2.3);
 uniform vec3 low = vec3(-4.0, -0.5, -4.0);
 uniform vec3 high = vec3(4.0, 10.0, 4.0);
 uniform float eave = 100.0;
+// Beyond this far (metres), a house is drawn with its colours alone.
+uniform float far_from = 150.0;
 // The share of the houses with stone quoins on their corners.
 uniform float quoined = 0.45;
 uniform vec3 quoin_colour = vec3(0.84, 0.74, 0.58);
@@ -77,6 +79,27 @@ void fragment() {
 	float cell = floor(float(textureSize(atlas, 0).x) / 5.0);
 	vec2 at = min(floor(UV * float(textureSize(atlas, 0).x) / cell), vec2(4.0));
 	int kind = int(at.x + at.y * 5.0);
+
+	// Far off, where its detail would be a pixel or less, a house keeps only
+	// its colours (a weak card pays for every lookup of every pixel).
+	if (length(world_at - CAMERA_POSITION_WORLD) > far_from) {
+		vec3 seen = made;
+		if (kind <= 7) {
+			float mask = texture(plaster, UV).r * paint.a;
+			vec3 painted = paint.rgb * clamp(dot(made, LUMA) / plaster_light, 0.7, 1.1);
+			seen = mix(made, painted, mask);
+			seen = mix(vec3(dot(seen, LUMA)), seen, saturation) * vec3(1.0, 0.98, 0.94) * 0.95;
+		} else if (kind == 10) {
+			seen = roof_mean * mix(0.85, 1.08, seed);
+		} else if (kind == 13) {
+			seen = vec3(0.08, 0.1, 0.11);
+		}
+		seen *= mix(0.93, 1.04, fract(seed * 13.7));
+		ALBEDO = seen / (1.0 + highlight * dot(seen, LUMA));
+		EMISSION = ALBEDO * vec3(0.16, 0.11, 0.06) * 0.5;
+		ROUGHNESS = 0.9;
+		SPECULAR = 0.3;
+	} else {
 
 	// Where on its wall or its roof, in metres.
 	vec3 n = normalize(local_normal);
@@ -216,4 +239,5 @@ void fragment() {
 	}
 	ROUGHNESS = rough;
 	SPECULAR = specular;
+	}
 }

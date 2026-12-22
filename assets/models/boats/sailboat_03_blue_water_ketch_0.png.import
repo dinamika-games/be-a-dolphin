@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://6sty2mm56c0f"
-path="res://.godot/imported/sailboat_03_blue_water_ketch_0.png-a61978d51adb2d0bb6df2c5b250e5451.ctex"
+path.s3tc="res://.godot/imported/sailboat_03_blue_water_ketch_0.png-a61978d51adb2d0bb6df2c5b250e5451.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "ac87deda7b85c60b3ecc61a488861a00"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/boats/sailboat_03_blue_water_ketch_0.png"
-dest_files=["res://.godot/imported/sailboat_03_blue_water_ketch_0.png-a61978d51adb2d0bb6df2c5b250e5451.ctex"]
+dest_files=["res://.godot/imported/sailboat_03_blue_water_ketch_0.png-a61978d51adb2d0bb6df2c5b250e5451.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

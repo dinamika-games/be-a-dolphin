@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://eo858kivjuhh"
-path="res://.godot/imported/veterinarian_05_veterinarian_05_atlas.jpg-c28e7f583fb0b711b1368b18fa77e103.ctex"
+path.s3tc="res://.godot/imported/veterinarian_05_veterinarian_05_atlas.jpg-c28e7f583fb0b711b1368b18fa77e103.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "8e730a5702c059d63b719d2507e0024a"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/veterinarian_05_veterinarian_05_atlas.jpg"
-dest_files=["res://.godot/imported/veterinarian_05_veterinarian_05_atlas.jpg-c28e7f583fb0b711b1368b18fa77e103.ctex"]
+dest_files=["res://.godot/imported/veterinarian_05_veterinarian_05_atlas.jpg-c28e7f583fb0b711b1368b18fa77e103.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

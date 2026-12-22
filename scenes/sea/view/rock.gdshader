@@ -82,48 +82,70 @@ void fragment() {
 	// greyer patches over it.
 	vec3 w = sides(n);
 	float patches = fbm(p * 0.35);
-	vec3 scanned = triplanar_colour(stone_colour, p / stone_size, w);
+	// (Each lookup only where it shows: a weak card pays for every lookup of
+	// every pixel. Far off, the near scale is gone.)
 	vec3 large = triplanar_colour(stone_colour, p / stone_large + 0.37, w);
-	scanned = mix(scanned, large, 0.35 + 0.3 * smoothstep(0.3, 0.7, fbm(p * 0.13 + 3.0)));
+	vec3 scanned = large;
+	if (fine > 0.0) {
+		vec3 near = triplanar_colour(stone_colour, p / stone_size, w);
+		scanned = mix(near, large, 0.35 + 0.3 * smoothstep(0.3, 0.7, fbm(p * 0.13 + 3.0)));
+		scanned = mix(large, scanned, fine);
+	}
 	vec3 stone = scanned * mix(vec3(1.0), warm.rgb / limestone.rgb, smoothstep(0.5, 0.75, patches) * 0.5);
 	stone = mix(stone, stone * grey.rgb / limestone.rgb, smoothstep(0.5, 0.75, fbm(p * 0.9 + 7.0)) * 0.35);
 	float layers = sin(p.y * 9.0 + fbm(p * 1.3) * 6.0);
 	stone *= 0.92 + 0.08 * layers * fine;
-	float pits = mix(0.5, fbm(p * 6.0), finer);
+	float pits = finer > 0.0 ? mix(0.5, fbm(p * 6.0), finer) : 0.5;
 	stone *= 0.92 + 0.1 * smoothstep(0.25, 0.65, pits);
 	// Darker in the hollows and on the sides turned down.
 	stone *= 0.75 + 0.25 * smoothstep(-0.6, 0.6, n.y);
 	// Orange lichen in spots on the tops, well above the spray.
-	float spots = smoothstep(0.62, 0.7, fbm(p * 2.3 + 11.0)) * smoothstep(0.3, 0.8, n.y);
-	spots *= smoothstep(1.2, 2.2, p.y);
-	stone = mix(stone, lichen.rgb * (0.8 + 0.3 * pits), spots * 0.8);
+	if (p.y > 1.2 && n.y > 0.3) {
+		float spots = smoothstep(0.62, 0.7, fbm(p * 2.3 + 11.0)) * smoothstep(0.3, 0.8, n.y);
+		spots *= smoothstep(1.2, 2.2, p.y);
+		stone = mix(stone, lichen.rgb * (0.8 + 0.3 * pits), spots * 0.8);
+	}
 
 	// The dark band of the spray, wavy, just above the water; wet below it.
-	float wave = (fbm(vec3(p.x, 0.0, p.z) * 0.4) - 0.5) * 0.35;
+	float wave = 0.0;
+	if (abs(p.y) < 1.0) {
+		wave = (fbm(vec3(p.x, 0.0, p.z) * 0.4) - 0.5) * 0.35;
+	}
 	float above = p.y - wave;
 	float band = smoothstep(-0.05, 0.1, above) * (1.0 - smoothstep(0.25, 0.6, above));
-	vec3 colour = mix(stone, spray_band.rgb * (0.8 + 0.4 * pits), band * 0.55 * smoothstep(0.3, 0.6, fbm(p * 1.7)));
+	vec3 colour = stone;
+	if (band > 0.0) {
+		colour = mix(stone, spray_band.rgb * (0.8 + 0.4 * pits), band * 0.55 * smoothstep(0.3, 0.6, fbm(p * 1.7)));
+	}
 	float wet = 1.0 - smoothstep(-0.25, 0.35, above);
 	colour = mix(colour, colour * 0.62, wet);
 
 	// Under the water, the algae, and the light of the waves on them.
 	float under = smoothstep(-0.2, -1.2, p.y);
 	colour = mix(colour, algae.rgb * (0.7 + 0.6 * patches), under);
-	vec2 c = p.xz * 0.9 + vec2(TIME * 0.25, TIME * 0.18);
-	float caustic = pow(1.0 - abs(noise(vec3(c, TIME * 0.3)) * 2.0 - 1.0), 6.0);
-	colour += vec3(0.5, 0.65, 0.6) * caustic * under * (1.0 - smoothstep(-1.0, -4.0, p.y)) * 0.5;
+	if (under > 0.0 && p.y > -4.0) {
+		vec2 c = p.xz * 0.9 + vec2(TIME * 0.25, TIME * 0.18);
+		float caustic = pow(1.0 - abs(noise(vec3(c, TIME * 0.3)) * 2.0 - 1.0), 6.0);
+		colour += vec3(0.5, 0.65, 0.6) * caustic * under * (1.0 - smoothstep(-1.0, -4.0, p.y)) * 0.5;
+	}
 
 	// Foam washing up and down around the rock at the water line.
 	float swell = sin(TIME * 1.3 + p.x * 0.35 + p.z * 0.27) * 0.12;
 	float line = abs(p.y - swell);
-	float froth = smoothstep(0.42, 0.62, noise(vec3(p.xz * 2.5, TIME * 0.6)) + noise(vec3(p.xz * 7.0, TIME)) * 0.25);
-	float foamy = (1.0 - smoothstep(0.0, 0.22, line)) * froth;
-	colour = mix(colour, foam.rgb, foamy * mix(0.35, 0.85, fine));
+	float foamy = 0.0;
+	if (line < 0.22) {
+		float froth = smoothstep(0.42, 0.62, noise(vec3(p.xz * 2.5, TIME * 0.6)) + noise(vec3(p.xz * 7.0, TIME)) * 0.25);
+		foamy = (1.0 - smoothstep(0.0, 0.22, line)) * froth;
+		colour = mix(colour, foam.rgb, foamy * mix(0.35, 0.85, fine));
+	}
 
 	// The relief of the scan, both scales.
-	vec3 near_relief = triplanar_normal(stone_normal, p / stone_size, n, w);
 	vec3 far_relief = triplanar_normal(stone_normal, p / stone_large + 0.37, n, w);
-	vec3 bumped = normalize(mix(far_relief, near_relief, 0.5 + 0.3 * fine));
+	vec3 bumped = far_relief;
+	if (fine > 0.0) {
+		vec3 near_relief = triplanar_normal(stone_normal, p / stone_size, n, w);
+		bumped = normalize(mix(far_relief, near_relief, (0.5 + 0.3 * fine) * fine));
+	}
 	NORMAL = normalize((VIEW_MATRIX * vec4(bumped, 0.0)).xyz);
 	ALBEDO = under_water(colour, (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz, CAMERA_POSITION_WORLD);
 	// The light of the open sky on the faces turned from the sun, so that a

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dske5wokikaw0"
-path="res://.godot/imported/cliff_set_cliff_normal.png-d58a77edf367b21205f45062c8f05f64.ctex"
+path.s3tc="res://.godot/imported/cliff_set_cliff_normal.png-d58a77edf367b21205f45062c8f05f64.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "8cf156bef77ffc20c546fe9575c7693d"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/cliff_set_cliff_normal.png"
-dest_files=["res://.godot/imported/cliff_set_cliff_normal.png-d58a77edf367b21205f45062c8f05f64.ctex"]
+dest_files=["res://.godot/imported/cliff_set_cliff_normal.png-d58a77edf367b21205f45062c8f05f64.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

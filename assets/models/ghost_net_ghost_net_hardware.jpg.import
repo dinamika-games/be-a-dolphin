@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dl7lj5ajisy3h"
-path="res://.godot/imported/ghost_net_ghost_net_hardware.jpg-81b080b4d51f1d47136b223a23792428.ctex"
+path.s3tc="res://.godot/imported/ghost_net_ghost_net_hardware.jpg-81b080b4d51f1d47136b223a23792428.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "3f78dcaa12b697a8e73e7e90c048cb11"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/ghost_net_ghost_net_hardware.jpg"
-dest_files=["res://.godot/imported/ghost_net_ghost_net_hardware.jpg-81b080b4d51f1d47136b223a23792428.ctex"]
+dest_files=["res://.godot/imported/ghost_net_ghost_net_hardware.jpg-81b080b4d51f1d47136b223a23792428.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

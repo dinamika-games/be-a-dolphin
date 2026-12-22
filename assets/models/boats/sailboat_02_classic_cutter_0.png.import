@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cpb1mg7x10wbl"
-path="res://.godot/imported/sailboat_02_classic_cutter_0.png-1cf187fb77ed938644c68a5fb668bef1.ctex"
+path.s3tc="res://.godot/imported/sailboat_02_classic_cutter_0.png-1cf187fb77ed938644c68a5fb668bef1.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "c366476ee107233c85d7e68102a2a4a0"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/boats/sailboat_02_classic_cutter_0.png"
-dest_files=["res://.godot/imported/sailboat_02_classic_cutter_0.png-1cf187fb77ed938644c68a5fb668bef1.ctex"]
+dest_files=["res://.godot/imported/sailboat_02_classic_cutter_0.png-1cf187fb77ed938644c68a5fb668bef1.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://blnd5gqv8jqn7"
-path="res://.godot/imported/garbage_06_snack_wrapper_garbage_06_snack_wrapper_atlas.png-146f6b7274dc5fdd5d6ae46988b424c5.ctex"
+path.s3tc="res://.godot/imported/garbage_06_snack_wrapper_garbage_06_snack_wrapper_atlas.png-146f6b7274dc5fdd5d6ae46988b424c5.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "33803802881d8b77969b718244e8c352"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/garbage_06_snack_wrapper_garbage_06_snack_wrapper_atlas.png"
-dest_files=["res://.godot/imported/garbage_06_snack_wrapper_garbage_06_snack_wrapper_atlas.png-146f6b7274dc5fdd5d6ae46988b424c5.ctex"]
+dest_files=["res://.godot/imported/garbage_06_snack_wrapper_garbage_06_snack_wrapper_atlas.png-146f6b7274dc5fdd5d6ae46988b424c5.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

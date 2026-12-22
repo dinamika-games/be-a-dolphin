@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://igm0qyti2eju"
-path="res://.godot/imported/ferry_05_small_open_vehicle_ferry_0.png-4c15da5cbf9be6ddc3beb14c9703f088.ctex"
+path.s3tc="res://.godot/imported/ferry_05_small_open_vehicle_ferry_0.png-4c15da5cbf9be6ddc3beb14c9703f088.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "5ffe48994e4c5d772fd035d23861d25e"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/boats/ferry_05_small_open_vehicle_ferry_0.png"
-dest_files=["res://.godot/imported/ferry_05_small_open_vehicle_ferry_0.png-4c15da5cbf9be6ddc3beb14c9703f088.ctex"]
+dest_files=["res://.godot/imported/ferry_05_small_open_vehicle_ferry_0.png-4c15da5cbf9be6ddc3beb14c9703f088.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

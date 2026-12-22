@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cw1j1jl41d0hw"
-path="res://.godot/imported/seahorse_seahorse_atlas.png-dae6a3073a184300539f4c422b307133.ctex"
+path.s3tc="res://.godot/imported/seahorse_seahorse_atlas.png-dae6a3073a184300539f4c422b307133.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "893ffc48e85f9043766a2a82ea29f002"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/seahorse_seahorse_atlas.png"
-dest_files=["res://.godot/imported/seahorse_seahorse_atlas.png-dae6a3073a184300539f4c422b307133.ctex"]
+dest_files=["res://.godot/imported/seahorse_seahorse_atlas.png-dae6a3073a184300539f4c422b307133.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

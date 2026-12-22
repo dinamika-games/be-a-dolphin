@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b0kfpytnh2hnq"
-path="res://.godot/imported/olive_3_olive_3_atlas.png-5c18a7b41755233df462c1a8e087c3cc.ctex"
+path.s3tc="res://.godot/imported/olive_3_olive_3_atlas.png-5c18a7b41755233df462c1a8e087c3cc.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "495f2b4bc41c25bb0be6828bff307f6d"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/olive_3_olive_3_atlas.png"
-dest_files=["res://.godot/imported/olive_3_olive_3_atlas.png-5c18a7b41755233df462c1a8e087c3cc.ctex"]
+dest_files=["res://.godot/imported/olive_3_olive_3_atlas.png-5c18a7b41755233df462c1a8e087c3cc.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

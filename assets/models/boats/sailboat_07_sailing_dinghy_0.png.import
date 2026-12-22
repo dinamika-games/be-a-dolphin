@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bub8sbb0ctl3s"
-path="res://.godot/imported/sailboat_07_sailing_dinghy_0.png-623b354ec32900613fd83afb984a862f.ctex"
+path.s3tc="res://.godot/imported/sailboat_07_sailing_dinghy_0.png-623b354ec32900613fd83afb984a862f.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "7913145d8316b38e4e4fb128daa6f154"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/boats/sailboat_07_sailing_dinghy_0.png"
-dest_files=["res://.godot/imported/sailboat_07_sailing_dinghy_0.png-623b354ec32900613fd83afb984a862f.ctex"]
+dest_files=["res://.godot/imported/sailboat_07_sailing_dinghy_0.png-623b354ec32900613fd83afb984a862f.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

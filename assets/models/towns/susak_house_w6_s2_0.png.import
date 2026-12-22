@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://crp7u3ndkx1ir"
-path="res://.godot/imported/susak_house_w6_s2_0.png-c53811c77c62f4df16254a98ac7e077e.ctex"
+path.s3tc="res://.godot/imported/susak_house_w6_s2_0.png-c53811c77c62f4df16254a98ac7e077e.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "f8ad892b0b48fcf483accf5866e7ad11"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/towns/susak_house_w6_s2_0.png"
-dest_files=["res://.godot/imported/susak_house_w6_s2_0.png-c53811c77c62f4df16254a98ac7e077e.ctex"]
+dest_files=["res://.godot/imported/susak_house_w6_s2_0.png-c53811c77c62f4df16254a98ac7e077e.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

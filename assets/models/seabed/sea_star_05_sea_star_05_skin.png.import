@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ducsgxrp0pkss"
-path="res://.godot/imported/sea_star_05_sea_star_05_skin.png-13ad21d24a6661d28be262c7f9fcb820.ctex"
+path.s3tc="res://.godot/imported/sea_star_05_sea_star_05_skin.png-13ad21d24a6661d28be262c7f9fcb820.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "7f59f12cd2cff3381c354f3df04d853a"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/seabed/sea_star_05_sea_star_05_skin.png"
-dest_files=["res://.godot/imported/sea_star_05_sea_star_05_skin.png-13ad21d24a6661d28be262c7f9fcb820.ctex"]
+dest_files=["res://.godot/imported/sea_star_05_sea_star_05_skin.png-13ad21d24a6661d28be262c7f9fcb820.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

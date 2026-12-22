@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bissk3sgiakq6"
-path="res://.godot/imported/pebbles_pebbles_atlas.jpg-8f82d018224af3a596cd2f4951418a6c.ctex"
+path.s3tc="res://.godot/imported/pebbles_pebbles_atlas.jpg-8f82d018224af3a596cd2f4951418a6c.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "3a39e32d08caaca808507ae8e685a10d"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/pebbles_pebbles_atlas.jpg"
-dest_files=["res://.godot/imported/pebbles_pebbles_atlas.jpg-8f82d018224af3a596cd2f4951418a6c.ctex"]
+dest_files=["res://.godot/imported/pebbles_pebbles_atlas.jpg-8f82d018224af3a596cd2f4951418a6c.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

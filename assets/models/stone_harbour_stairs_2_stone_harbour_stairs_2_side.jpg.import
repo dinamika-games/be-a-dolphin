@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bdljnhp5km1q1"
-path="res://.godot/imported/stone_harbour_stairs_2_stone_harbour_stairs_2_side.jpg-d221e0151afa4a011654e6d3c3d2298b.ctex"
+path.s3tc="res://.godot/imported/stone_harbour_stairs_2_stone_harbour_stairs_2_side.jpg-d221e0151afa4a011654e6d3c3d2298b.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "be029c2b54bf60812974a008805a3d80"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/stone_harbour_stairs_2_stone_harbour_stairs_2_side.jpg"
-dest_files=["res://.godot/imported/stone_harbour_stairs_2_stone_harbour_stairs_2_side.jpg-d221e0151afa4a011654e6d3c3d2298b.ctex"]
+dest_files=["res://.godot/imported/stone_harbour_stairs_2_stone_harbour_stairs_2_side.jpg-d221e0151afa4a011654e6d3c3d2298b.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

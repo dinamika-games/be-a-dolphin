@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b8mr5pusq8qrs"
-path="res://.godot/imported/jegi_conger_02_jegi_conger_02_colour.jpg-3d370c7f99eedff46ad277674bb0eed5.ctex"
+path.s3tc="res://.godot/imported/jegi_conger_02_jegi_conger_02_colour.jpg-3d370c7f99eedff46ad277674bb0eed5.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "5d52dbc8a72788848fb62c2a39d13309"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/congers/jegi_conger_02_jegi_conger_02_colour.jpg"
-dest_files=["res://.godot/imported/jegi_conger_02_jegi_conger_02_colour.jpg-3d370c7f99eedff46ad277674bb0eed5.ctex"]
+dest_files=["res://.godot/imported/jegi_conger_02_jegi_conger_02_colour.jpg-3d370c7f99eedff46ad277674bb0eed5.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dk7jrycdiu05j"
-path="res://.godot/imported/nerezine_franciscan_monastery_0.png-1260d937a85c4d8ca61c18a8b818483d.ctex"
+path.s3tc="res://.godot/imported/nerezine_franciscan_monastery_0.png-1260d937a85c4d8ca61c18a8b818483d.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "adbc0f3a4690ecb8800499fc2b52f0fa"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/landmarks/nerezine_franciscan_monastery_0.png"
-dest_files=["res://.godot/imported/nerezine_franciscan_monastery_0.png-1260d937a85c4d8ca61c18a8b818483d.ctex"]
+dest_files=["res://.godot/imported/nerezine_franciscan_monastery_0.png-1260d937a85c4d8ca61c18a8b818483d.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

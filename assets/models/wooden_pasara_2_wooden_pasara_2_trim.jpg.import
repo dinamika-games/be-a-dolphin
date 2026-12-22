@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://84vufnr0vk5j"
-path="res://.godot/imported/wooden_pasara_2_wooden_pasara_2_trim.jpg-9292c8b6837965774b385300d40a7b90.ctex"
+path.s3tc="res://.godot/imported/wooden_pasara_2_wooden_pasara_2_trim.jpg-9292c8b6837965774b385300d40a7b90.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "74f640f167a1d483a7ceba8dda3bd20f"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/wooden_pasara_2_wooden_pasara_2_trim.jpg"
-dest_files=["res://.godot/imported/wooden_pasara_2_wooden_pasara_2_trim.jpg-9292c8b6837965774b385300d40a7b90.ctex"]
+dest_files=["res://.godot/imported/wooden_pasara_2_wooden_pasara_2_trim.jpg-9292c8b6837965774b385300d40a7b90.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

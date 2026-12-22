@@ -22,10 +22,10 @@ const CLEAR := 6.0
 ## A patch in each square this big, if the bed is a meadow there ...
 const SQUARE := 4.0
 ## ... this far round Mira, with all its leaves this near.
-const REACH := 30.0
+const REACH := 24.0
 const FULL := 9.0
 ## Of the leaves of the far patches, this share is kept ...
-const SPARSE := 0.15
+const SPARSE := 0.1
 ## ... and of the near ones, this share.
 const NEAR_SHARE := 0.5
 ## The patches are gathered again when Mira has gone this far.

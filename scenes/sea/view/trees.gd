@@ -30,7 +30,7 @@ const CYPRESS := 3
 const OLIVE := 4
 
 ## Nearer than this (metres from the camera) a tree is its model, farther its picture.
-const NEAR := 70.0
+const NEAR := 55.0
 ## The models near the camera are gathered again when it has moved this far
 ## (they are gathered this much farther than NEAR, so that none is missing) ...
 const GATHER_EVERY := 8.0

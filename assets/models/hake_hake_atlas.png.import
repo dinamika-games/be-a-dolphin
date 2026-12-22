@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://l5q1remf8n4i"
-path="res://.godot/imported/hake_hake_atlas.png-562c80d3616f298c4b6423e80ba24f21.ctex"
+path.s3tc="res://.godot/imported/hake_hake_atlas.png-562c80d3616f298c4b6423e80ba24f21.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "82a96f2d653ed327f1522a150cecd762"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/hake_hake_atlas.png"
-dest_files=["res://.godot/imported/hake_hake_atlas.png-562c80d3616f298c4b6423e80ba24f21.ctex"]
+dest_files=["res://.godot/imported/hake_hake_atlas.png-562c80d3616f298c4b6423e80ba24f21.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://qkd72grrcfsb"
-path="res://.godot/imported/jellyfish_jellyfish_atlas.png-946378153d62e006ee88d4b5da38b23e.ctex"
+path.s3tc="res://.godot/imported/jellyfish_jellyfish_atlas.png-946378153d62e006ee88d4b5da38b23e.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "af3970c7e6b252ea303f9db63fb601e2"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/jellyfish_jellyfish_atlas.png"
-dest_files=["res://.godot/imported/jellyfish_jellyfish_atlas.png-946378153d62e006ee88d4b5da38b23e.ctex"]
+dest_files=["res://.godot/imported/jellyfish_jellyfish_atlas.png-946378153d62e006ee88d4b5da38b23e.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

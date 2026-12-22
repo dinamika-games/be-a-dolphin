@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ngya1rm4i0fp"
-path="res://.godot/imported/lobster_lobster_atlas.png-34defe2845eddaf7534ebbe8a8f80d8e.ctex"
+path.s3tc="res://.godot/imported/lobster_lobster_atlas.png-34defe2845eddaf7534ebbe8a8f80d8e.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "ae5db8abe73cde2a1b8846d8d8cbf6b8"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/lobster_lobster_atlas.png"
-dest_files=["res://.godot/imported/lobster_lobster_atlas.png-34defe2845eddaf7534ebbe8a8f80d8e.ctex"]
+dest_files=["res://.godot/imported/lobster_lobster_atlas.png-34defe2845eddaf7534ebbe8a8f80d8e.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dwxtn2jufep5c"
-path="res://.godot/imported/ship_bell_ship_bell_atlas.jpg-45ba3da550f416f17da315cf77e46e0d.ctex"
+path.s3tc="res://.godot/imported/ship_bell_ship_bell_atlas.jpg-45ba3da550f416f17da315cf77e46e0d.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "0b1bdf49a72b73c6a0842c2970e7c3d0"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/ship_bell_ship_bell_atlas.jpg"
-dest_files=["res://.godot/imported/ship_bell_ship_bell_atlas.jpg-45ba3da550f416f17da315cf77e46e0d.ctex"]
+dest_files=["res://.godot/imported/ship_bell_ship_bell_atlas.jpg-45ba3da550f416f17da315cf77e46e0d.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

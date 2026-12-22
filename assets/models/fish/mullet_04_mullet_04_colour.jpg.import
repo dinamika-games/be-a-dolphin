@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cyrmm7sfq638u"
-path="res://.godot/imported/mullet_04_mullet_04_colour.jpg-06abb52504189bc8ae27b6431d4932db.ctex"
+path.s3tc="res://.godot/imported/mullet_04_mullet_04_colour.jpg-06abb52504189bc8ae27b6431d4932db.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "13bfd5d96355d2397097debc0305b68b"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/fish/mullet_04_mullet_04_colour.jpg"
-dest_files=["res://.godot/imported/mullet_04_mullet_04_colour.jpg-06abb52504189bc8ae27b6431d4932db.ctex"]
+dest_files=["res://.godot/imported/mullet_04_mullet_04_colour.jpg-06abb52504189bc8ae27b6431d4932db.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

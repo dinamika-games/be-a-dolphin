@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b5rxp8t02xkp0"
-path="res://.godot/imported/cypress_6_cypress_6_atlas.png-aef0b16f44d3e6f7038f00551df944e9.ctex"
+path.s3tc="res://.godot/imported/cypress_6_cypress_6_atlas.png-aef0b16f44d3e6f7038f00551df944e9.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "52454501b3f20686e634d329c9f48041"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/cypress_6_cypress_6_atlas.png"
-dest_files=["res://.godot/imported/cypress_6_cypress_6_atlas.png-aef0b16f44d3e6f7038f00551df944e9.ctex"]
+dest_files=["res://.godot/imported/cypress_6_cypress_6_atlas.png-aef0b16f44d3e6f7038f00551df944e9.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cg6sejiuha4y"
-path="res://.godot/imported/bell_tower_3_bell_tower_3_atlas.jpg-44f208d5425e266c6559784d72529a73.ctex"
+path.s3tc="res://.godot/imported/bell_tower_3_bell_tower_3_atlas.jpg-44f208d5425e266c6559784d72529a73.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "19439271dc92a56e02870a68c6733088"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/bell_tower_3_bell_tower_3_atlas.jpg"
-dest_files=["res://.godot/imported/bell_tower_3_bell_tower_3_atlas.jpg-44f208d5425e266c6559784d72529a73.ctex"]
+dest_files=["res://.godot/imported/bell_tower_3_bell_tower_3_atlas.jpg-44f208d5425e266c6559784d72529a73.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

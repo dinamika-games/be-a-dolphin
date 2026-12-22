@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://qqd3sp3fitto"
-path="res://.godot/imported/sardine_sardine_atlas.png-bca55dd9e0d9f52614424584cd42cdbe.ctex"
+path.s3tc="res://.godot/imported/sardine_sardine_atlas.png-bca55dd9e0d9f52614424584cd42cdbe.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "ac1ef6a4aa66ec16419d011c88c58c91"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/sardine_sardine_atlas.png"
-dest_files=["res://.godot/imported/sardine_sardine_atlas.png-bca55dd9e0d9f52614424584cd42cdbe.ctex"]
+dest_files=["res://.godot/imported/sardine_sardine_atlas.png-bca55dd9e0d9f52614424584cd42cdbe.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

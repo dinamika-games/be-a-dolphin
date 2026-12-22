@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://biw4yl223n7jb"
-path="res://.godot/imported/mullet_mullet_atlas.png-2bb6a62da09b6a61342f8c161e74b2b8.ctex"
+path.s3tc="res://.godot/imported/mullet_mullet_atlas.png-2bb6a62da09b6a61342f8c161e74b2b8.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "0ff18891068c1f39fa7b0a47b67f35b3"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/mullet_mullet_atlas.png"
-dest_files=["res://.godot/imported/mullet_mullet_atlas.png-2bb6a62da09b6a61342f8c161e74b2b8.ctex"]
+dest_files=["res://.godot/imported/mullet_mullet_atlas.png-2bb6a62da09b6a61342f8c161e74b2b8.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

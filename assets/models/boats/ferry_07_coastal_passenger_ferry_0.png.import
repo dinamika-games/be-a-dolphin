@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dtrawi7sy2bws"
-path="res://.godot/imported/ferry_07_coastal_passenger_ferry_0.png-8664493523070ef0189dd3f198fd5b68.ctex"
+path.s3tc="res://.godot/imported/ferry_07_coastal_passenger_ferry_0.png-8664493523070ef0189dd3f198fd5b68.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "8d68d02eec52be7a5737a1d355c46440"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/boats/ferry_07_coastal_passenger_ferry_0.png"
-dest_files=["res://.godot/imported/ferry_07_coastal_passenger_ferry_0.png-8664493523070ef0189dd3f198fd5b68.ctex"]
+dest_files=["res://.godot/imported/ferry_07_coastal_passenger_ferry_0.png-8664493523070ef0189dd3f198fd5b68.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

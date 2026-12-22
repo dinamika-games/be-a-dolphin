@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c2l7ranod5dwa"
-path="res://.godot/imported/steamship_wreck_steamship_wreck_atlas.jpg-9798f69542b5e9eaa1dd7082643ebd5f.ctex"
+path.s3tc="res://.godot/imported/steamship_wreck_steamship_wreck_atlas.jpg-9798f69542b5e9eaa1dd7082643ebd5f.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "2828a7a943aba93304a1fef95072f2ed"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/steamship_wreck_steamship_wreck_atlas.jpg"
-dest_files=["res://.godot/imported/steamship_wreck_steamship_wreck_atlas.jpg-9798f69542b5e9eaa1dd7082643ebd5f.ctex"]
+dest_files=["res://.godot/imported/steamship_wreck_steamship_wreck_atlas.jpg-9798f69542b5e9eaa1dd7082643ebd5f.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

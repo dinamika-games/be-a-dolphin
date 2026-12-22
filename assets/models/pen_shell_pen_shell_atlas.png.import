@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://mehgl6l18g6t"
-path="res://.godot/imported/pen_shell_pen_shell_atlas.png-6f232bff94162215c1b36acb7892efd5.ctex"
+path.s3tc="res://.godot/imported/pen_shell_pen_shell_atlas.png-6f232bff94162215c1b36acb7892efd5.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "aad2e2bd97ada25046e14d2dff91bc08"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/pen_shell_pen_shell_atlas.png"
-dest_files=["res://.godot/imported/pen_shell_pen_shell_atlas.png-6f232bff94162215c1b36acb7892efd5.ctex"]
+dest_files=["res://.godot/imported/pen_shell_pen_shell_atlas.png-6f232bff94162215c1b36acb7892efd5.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

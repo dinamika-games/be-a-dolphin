@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://caowckk3qi0ni"
-path="res://.godot/imported/sea_bream_05_sea_bream_05_colour.jpg-721132bc3844825068fe3e661255f316.ctex"
+path.s3tc="res://.godot/imported/sea_bream_05_sea_bream_05_colour.jpg-721132bc3844825068fe3e661255f316.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "1b75db15a05b79a3b1cc45fe69ec527a"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/fish/sea_bream_05_sea_bream_05_colour.jpg"
-dest_files=["res://.godot/imported/sea_bream_05_sea_bream_05_colour.jpg-721132bc3844825068fe3e661255f316.ctex"]
+dest_files=["res://.godot/imported/sea_bream_05_sea_bream_05_colour.jpg-721132bc3844825068fe3e661255f316.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

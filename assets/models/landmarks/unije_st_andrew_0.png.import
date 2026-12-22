@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cwh37e1tml0sx"
-path="res://.godot/imported/unije_st_andrew_0.png-2fe2763495cba33368ab9302170e4a1c.ctex"
+path.s3tc="res://.godot/imported/unije_st_andrew_0.png-2fe2763495cba33368ab9302170e4a1c.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "95da6ba556a216fd28a0103dfbb67e1b"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/landmarks/unije_st_andrew_0.png"
-dest_files=["res://.godot/imported/unije_st_andrew_0.png-2fe2763495cba33368ab9302170e4a1c.ctex"]
+dest_files=["res://.godot/imported/unije_st_andrew_0.png-2fe2763495cba33368ab9302170e4a1c.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

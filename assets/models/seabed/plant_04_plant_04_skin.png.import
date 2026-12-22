@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://2rg4l6q3wxye"
-path="res://.godot/imported/plant_04_plant_04_skin.png-6c0dd4a33bc6c0967f125567798d1146.ctex"
+path.s3tc="res://.godot/imported/plant_04_plant_04_skin.png-6c0dd4a33bc6c0967f125567798d1146.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "29921e65020a7c8f763413f677379d6f"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/seabed/plant_04_plant_04_skin.png"
-dest_files=["res://.godot/imported/plant_04_plant_04_skin.png-6c0dd4a33bc6c0967f125567798d1146.ctex"]
+dest_files=["res://.godot/imported/plant_04_plant_04_skin.png-6c0dd4a33bc6c0967f125567798d1146.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

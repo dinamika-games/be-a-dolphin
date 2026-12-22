@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dpcsvt0l1ekaa"
-path="res://.godot/imported/coastal_chapel_2_coastal_chapel_2_terracotta.jpg-62d28c4249919ec84b4159e8c1d11996.ctex"
+path.s3tc="res://.godot/imported/coastal_chapel_2_coastal_chapel_2_terracotta.jpg-62d28c4249919ec84b4159e8c1d11996.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "8bd3313d81f0dafa5845f31e6665d295"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/coastal_chapel_2_coastal_chapel_2_terracotta.jpg"
-dest_files=["res://.godot/imported/coastal_chapel_2_coastal_chapel_2_terracotta.jpg-62d28c4249919ec84b4159e8c1d11996.ctex"]
+dest_files=["res://.godot/imported/coastal_chapel_2_coastal_chapel_2_terracotta.jpg-62d28c4249919ec84b4159e8c1d11996.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

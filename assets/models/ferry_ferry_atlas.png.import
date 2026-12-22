@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bnonq5c7r17rq"
-path="res://.godot/imported/ferry_ferry_atlas.png-eb52f2fd77877dbc5f097b8fc605ef0f.ctex"
+path.s3tc="res://.godot/imported/ferry_ferry_atlas.png-eb52f2fd77877dbc5f097b8fc605ef0f.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "673576f3604a510d2da3bef685190555"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/ferry_ferry_atlas.png"
-dest_files=["res://.godot/imported/ferry_ferry_atlas.png-eb52f2fd77877dbc5f097b8fc605ef0f.ctex"]
+dest_files=["res://.godot/imported/ferry_ferry_atlas.png-eb52f2fd77877dbc5f097b8fc605ef0f.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

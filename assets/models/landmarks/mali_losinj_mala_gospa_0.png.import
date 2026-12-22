@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ciufw133ykm06"
-path="res://.godot/imported/mali_losinj_mala_gospa_0.png-04ed39bf64f215aae3ea42a52aba6801.ctex"
+path.s3tc="res://.godot/imported/mali_losinj_mala_gospa_0.png-04ed39bf64f215aae3ea42a52aba6801.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "4ecde2e7512f894ccdbc94f2ccc87f36"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/landmarks/mali_losinj_mala_gospa_0.png"
-dest_files=["res://.godot/imported/mali_losinj_mala_gospa_0.png-04ed39bf64f215aae3ea42a52aba6801.ctex"]
+dest_files=["res://.godot/imported/mali_losinj_mala_gospa_0.png-04ed39bf64f215aae3ea42a52aba6801.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

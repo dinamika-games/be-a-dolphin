@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bp12ja0l0rw34"
-path="res://.godot/imported/island_01_pod_03_dolphin_01_skin.png-e99fd34d854d0a3e8c90551e9685e2f3.ctex"
+path.s3tc="res://.godot/imported/island_01_pod_03_dolphin_01_skin.png-e99fd34d854d0a3e8c90551e9685e2f3.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "5c53f39df208ff982a3cc7934ffd0e41"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/dolphins/island_01_pod_03_dolphin_01_skin.png"
-dest_files=["res://.godot/imported/island_01_pod_03_dolphin_01_skin.png-e99fd34d854d0a3e8c90551e9685e2f3.ctex"]
+dest_files=["res://.godot/imported/island_01_pod_03_dolphin_01_skin.png-e99fd34d854d0a3e8c90551e9685e2f3.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

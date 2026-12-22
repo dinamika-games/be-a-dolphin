@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dgg0rjpcqyjem"
-path="res://.godot/imported/ferry_04_large_ro_ro_island_0.png-6a9e2af5a1f530e1d4d1f8d0a1c8ca3d.ctex"
+path.s3tc="res://.godot/imported/ferry_04_large_ro_ro_island_0.png-6a9e2af5a1f530e1d4d1f8d0a1c8ca3d.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "9bd34cca68b18af6bb766a16fecc8648"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/boats/ferry_04_large_ro_ro_island_0.png"
-dest_files=["res://.godot/imported/ferry_04_large_ro_ro_island_0.png-6a9e2af5a1f530e1d4d1f8d0a1c8ca3d.ctex"]
+dest_files=["res://.godot/imported/ferry_04_large_ro_ro_island_0.png-6a9e2af5a1f530e1d4d1f8d0a1c8ca3d.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

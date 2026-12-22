@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b16ncj6fo2agd"
-path="res://.godot/imported/ferry_08_modern_ro_ro_0.png-3811d47a872a04db12e64651761b226b.ctex"
+path.s3tc="res://.godot/imported/ferry_08_modern_ro_ro_0.png-3811d47a872a04db12e64651761b226b.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "6319933d23ae3b71d4a558c541b78b8d"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/boats/ferry_08_modern_ro_ro_0.png"
-dest_files=["res://.godot/imported/ferry_08_modern_ro_ro_0.png-3811d47a872a04db12e64651761b226b.ctex"]
+dest_files=["res://.godot/imported/ferry_08_modern_ro_ro_0.png-3811d47a872a04db12e64651761b226b.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

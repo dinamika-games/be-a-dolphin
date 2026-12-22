@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d1g2c2vv14yj8"
-path="res://.godot/imported/reed_fence_reed_fence_atlas.jpg-e7e387457b6d8de27b9220cec53a3af2.ctex"
+path.s3tc="res://.godot/imported/reed_fence_reed_fence_atlas.jpg-e7e387457b6d8de27b9220cec53a3af2.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "ce94c7d28c5defcde4ae8b961079be1e"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/reed_fence_reed_fence_atlas.jpg"
-dest_files=["res://.godot/imported/reed_fence_reed_fence_atlas.jpg-e7e387457b6d8de27b9220cec53a3af2.ctex"]
+dest_files=["res://.godot/imported/reed_fence_reed_fence_atlas.jpg-e7e387457b6d8de27b9220cec53a3af2.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

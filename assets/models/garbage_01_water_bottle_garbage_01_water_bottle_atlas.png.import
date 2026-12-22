@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dcpqfrwddb7t1"
-path="res://.godot/imported/garbage_01_water_bottle_garbage_01_water_bottle_atlas.png-cabc593f218d0b934b8c1b25a38c4433.ctex"
+path.s3tc="res://.godot/imported/garbage_01_water_bottle_garbage_01_water_bottle_atlas.png-cabc593f218d0b934b8c1b25a38c4433.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "c3f7609baeeee94752951b784e8c0da0"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/garbage_01_water_bottle_garbage_01_water_bottle_atlas.png"
-dest_files=["res://.godot/imported/garbage_01_water_bottle_garbage_01_water_bottle_atlas.png-cabc593f218d0b934b8c1b25a38c4433.ctex"]
+dest_files=["res://.godot/imported/garbage_01_water_bottle_garbage_01_water_bottle_atlas.png-cabc593f218d0b934b8c1b25a38c4433.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

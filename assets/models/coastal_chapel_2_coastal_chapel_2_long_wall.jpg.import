@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://chwff5nhu8o8q"
-path="res://.godot/imported/coastal_chapel_2_coastal_chapel_2_long_wall.jpg-1d4126d4dc2554c8d7be1b4bfadfcee2.ctex"
+path.s3tc="res://.godot/imported/coastal_chapel_2_coastal_chapel_2_long_wall.jpg-1d4126d4dc2554c8d7be1b4bfadfcee2.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "03751da3d90d661f486e137d73a4d458"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/coastal_chapel_2_coastal_chapel_2_long_wall.jpg"
-dest_files=["res://.godot/imported/coastal_chapel_2_coastal_chapel_2_long_wall.jpg-1d4126d4dc2554c8d7be1b4bfadfcee2.ctex"]
+dest_files=["res://.godot/imported/coastal_chapel_2_coastal_chapel_2_long_wall.jpg-1d4126d4dc2554c8d7be1b4bfadfcee2.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

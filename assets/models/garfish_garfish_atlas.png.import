@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dhdnbrotyyknp"
-path="res://.godot/imported/garfish_garfish_atlas.png-7127133e930d2c0a77aaa7b0eef5e6af.ctex"
+path.s3tc="res://.godot/imported/garfish_garfish_atlas.png-7127133e930d2c0a77aaa7b0eef5e6af.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "d275a1aa2d656d5850d5e21f8e6d0935"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/garfish_garfish_atlas.png"
-dest_files=["res://.godot/imported/garfish_garfish_atlas.png-7127133e930d2c0a77aaa7b0eef5e6af.ctex"]
+dest_files=["res://.godot/imported/garfish_garfish_atlas.png-7127133e930d2c0a77aaa7b0eef5e6af.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

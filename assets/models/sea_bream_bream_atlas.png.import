@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bchsxqpq471rn"
-path="res://.godot/imported/sea_bream_bream_atlas.png-f82703905f3165a42808e4374ce6072c.ctex"
+path.s3tc="res://.godot/imported/sea_bream_bream_atlas.png-f82703905f3165a42808e4374ce6072c.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "a6db17873c0473c3afda0f7fcd3d7343"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/sea_bream_bream_atlas.png"
-dest_files=["res://.godot/imported/sea_bream_bream_atlas.png-f82703905f3165a42808e4374ce6072c.ctex"]
+dest_files=["res://.godot/imported/sea_bream_bream_atlas.png-f82703905f3165a42808e4374ce6072c.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
