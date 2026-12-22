@@ -12,6 +12,8 @@ shader_type spatial;
 // models face +Z: `head` and `tail` are their ends.
 render_mode cull_back, unshaded, shadows_disabled;
 
+#include "res://scenes/sea/view/under_water.gdshaderinc"
+
 uniform sampler2D atlas : source_color, filter_linear_mipmap;
 uniform float head = 0.15;
 uniform float tail = -0.15;
@@ -38,6 +40,7 @@ float mottle(vec3 p) {
 }
 
 void vertex() {
+    VERTEX = under_water_shift(MODEL_MATRIX, VERTEX, TIME);
     own = INSTANCE_CUSTOM.x;
     float swim = clamp(INSTANCE_CUSTOM.y, 0.0, 1.2);
     float span = head - tail;
@@ -57,7 +60,9 @@ void vertex() {
 }
 
 void fragment() {
-    vec3 colour = texture(atlas, UV).rgb;
+    vec3 under_at = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
+    float under_blur = under_water_blur(under_at, CAMERA_POSITION_WORLD);
+    vec3 colour = texture(atlas, UV, under_blur).rgb;
     // Its own shade and brightness.
     float shade = (fract(own * 7.31) - 0.5) * 0.16;
     colour = mix(colour, colour.gbr, max(shade, 0.0)) * (0.86 + 0.28 * fract(own * 3.17));
@@ -73,4 +78,5 @@ void fragment() {
     colour *= 0.62 + 0.5 * sun;
     float glint = pow(max(dot(reflect(-view, normal), to_sun), 0.0), 18.0);
     ALBEDO = colour + vec3(0.85, 0.92, 1.0) * glint * flash;
+    ALBEDO = under_water(ALBEDO, under_at, CAMERA_POSITION_WORLD);
 }

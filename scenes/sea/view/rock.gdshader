@@ -1,6 +1,8 @@
 shader_type spatial;
 render_mode cull_back;
 
+#include "res://scenes/sea/view/under_water.gdshaderinc"
+
 // The rock of the coasts (CoastRocks and the cliffs of Islands): pale karst
 // limestone (a scanned texture, mapped from the three sides so that it never
 // stretches, at two scales so that it never repeats, its relief from the
@@ -123,7 +125,7 @@ void fragment() {
 	vec3 far_relief = triplanar_normal(stone_normal, p / stone_large + 0.37, n, w);
 	vec3 bumped = normalize(mix(far_relief, near_relief, 0.5 + 0.3 * fine));
 	NORMAL = normalize((VIEW_MATRIX * vec4(bumped, 0.0)).xyz);
-	ALBEDO = colour;
+	ALBEDO = under_water(colour, (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz, CAMERA_POSITION_WORLD);
 	// The light of the open sky on the faces turned from the sun, so that a
 	// high cliff in its own shade stays pale limestone, not a dark wall.
 	EMISSION = colour * 0.45 * (1.0 - under) * (1.0 - max(n.y, 0.0));

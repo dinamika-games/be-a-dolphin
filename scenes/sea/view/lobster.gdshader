@@ -15,6 +15,8 @@ shader_type spatial;
 // Drawn over the water (which would hide it), veiled by the sea above it.
 render_mode blend_mix, depth_draw_always, cull_disabled, unshaded, shadows_disabled;
 
+#include "res://scenes/sea/view/under_water.gdshaderinc"
+
 const int LEGS = 10;
 
 uniform sampler2D atlas : source_color, filter_linear_mipmap;
@@ -40,6 +42,7 @@ mat3 turn(vec3 axis, float angle) {
 }
 
 void vertex() {
+    VERTEX = under_water_shift(MODEL_MATRIX, VERTEX, TIME);
     vec3 v = VERTEX;
     int part = int(floor(UV2.x + 0.5));
     float along = UV2.y;
@@ -95,7 +98,10 @@ void vertex() {
 }
 
 void fragment() {
-    vec4 colour = texture(atlas, UV);
+    vec3 under_at = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
+    float under_blur = under_water_blur(under_at, CAMERA_POSITION_WORLD);
+    vec4 colour = texture(atlas, UV, under_blur);
     ALBEDO = mix(colour.rgb, sea, veil);
-    ALPHA = 1.0;
+    ALBEDO = under_water(ALBEDO, under_at, CAMERA_POSITION_WORLD);
+    ALPHA = under_water_edge(NORMAL, VIEW, under_at);
 }

@@ -13,6 +13,8 @@ shader_type spatial;
 // depth (metres), the deeper, the less the waves move it.
 render_mode blend_mix, depth_draw_always, cull_disabled, unshaded, shadows_disabled;
 
+#include "res://scenes/sea/view/under_water.gdshaderinc"
+
 #include "res://scenes/sea/view/sea_flow.gdshaderinc"
 
 uniform sampler2D atlas : source_color, filter_linear_mipmap;
@@ -27,6 +29,7 @@ varying float veil;
 varying float along;
 
 void vertex() {
+	VERTEX = under_water_shift(MODEL_MATRIX, VERTEX, TIME);
 	veil = INSTANCE_CUSTOM.x;
 	float depth = INSTANCE_CUSTOM.y;
 	along = UV2.x;
@@ -48,12 +51,15 @@ void vertex() {
 }
 
 void fragment() {
-	vec4 colour = texture(atlas, UV);
+	vec3 under_at = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	float under_blur = under_water_blur(under_at, CAMERA_POSITION_WORLD);
+	vec4 colour = texture(atlas, UV, under_blur);
 	if (colour.a < alpha_cut) {
 		discard;
 	}
 	// Darker down in the meadow, where the light hardly comes.
 	vec3 lit = colour.rgb * mix(0.5, 1.1, along);
 	ALBEDO = mix(lit, sea, veil);
-	ALPHA = 1.0;
+	ALBEDO = under_water(ALBEDO, under_at, CAMERA_POSITION_WORLD);
+	ALPHA = under_water_edge(NORMAL, VIEW, under_at);
 }

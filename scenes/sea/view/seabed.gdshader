@@ -13,6 +13,8 @@ shader_type spatial;
 // number of its own (0..1), so that no two plants sway alike.
 render_mode blend_mix, depth_draw_always, cull_disabled, unshaded, shadows_disabled;
 
+#include "res://scenes/sea/view/under_water.gdshaderinc"
+
 #include "res://scenes/sea/view/sea_flow.gdshaderinc"
 
 uniform sampler2D albedo_texture : source_color, filter_linear_mipmap;
@@ -32,6 +34,7 @@ varying float along;
 varying vec3 normal_in_world;
 
 void vertex() {
+	VERTEX = under_water_shift(MODEL_MATRIX, VERTEX, TIME);
 	veil = INSTANCE_CUSTOM.x;
 	along = clamp(VERTEX.y / height, 0.0, 1.0);
 	normal_in_world = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
@@ -52,7 +55,9 @@ void vertex() {
 }
 
 void fragment() {
-	vec4 colour = texture(albedo_texture, UV);
+	vec3 under_at = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	float under_blur = under_water_blur(under_at, CAMERA_POSITION_WORLD);
+	vec4 colour = texture(albedo_texture, UV, under_blur);
 	if (colour.a < alpha_cut) {
 		discard;
 	}
@@ -62,5 +67,6 @@ void fragment() {
 	// Darker low down, where the light hardly comes.
 	lit *= mix(0.8, 1.05, along);
 	ALBEDO = mix(colour.rgb * tint * lit, sea, veil);
-	ALPHA = 1.0;
+	ALBEDO = under_water(ALBEDO, under_at, CAMERA_POSITION_WORLD);
+	ALPHA = under_water_edge(NORMAL, VIEW, under_at);
 }

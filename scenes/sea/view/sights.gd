@@ -70,10 +70,7 @@ func build(islands: Islands) -> void:
     _region = islands.region
     _rng.seed = 23
     _walk_coast()
-    var towns: Array[Array] = []
-    for town: Array in Islands.TOWNS:
-        if _region.has_place(str(town[0])):
-            towns.append([_region.place(str(town[0])), float(town[2])])
+    var towns := islands.town_reaches()
     _build_land(CHAPELS, CHAPEL_PLAN, towns, -1.0)
     _build_land(BUNKERS, BUNKER_PLAN, towns, HEADLAND)
     _build_land(RUINS, RUIN_PLAN, towns, -1.0)

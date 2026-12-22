@@ -88,6 +88,13 @@ func build(of: World, noise: NoiseTexture2D) -> void:
         multimesh.transform_format = MultiMesh.TRANSFORM_3D
         multimesh.mesh = stones
         _pebbles.multimesh = multimesh
+        # Seen through the water as the rest of the life of the bed is
+        # (seabed.gdshader, under_water.gdshaderinc), not pale on the sand.
+        var stone_material := ShaderMaterial.new()
+        stone_material.shader = preload("res://scenes/sea/view/seabed.gdshader")
+        stone_material.set_shader_parameter("albedo_texture", Models.made_texture(stones))
+        stone_material.render_priority = 1
+        _pebbles.material_override = stone_material
         _pebbles.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
         add_child(_pebbles)
     # The algae, the sea stars, the urchins and the sea cucumbers.

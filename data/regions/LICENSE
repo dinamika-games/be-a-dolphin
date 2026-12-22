@@ -6,3 +6,9 @@ https://www.openstreetmap.org/copyright
 They were made by dev/map/make_region.py: the coastline of each region's box,
 cut to the box, scaled down and simplified. The derived coasts are made
 available under the same license (ODbL 1.0).
+
+The towns in data/regions/*/towns.json are derived from the buildings of
+OpenStreetMap (© OpenStreetMap contributors, ODbL 1.0) by dev/map/make_towns.py:
+where the landmarks and the houses of each town stand, which house of the kit
+stands for which building and in what colour. They are made available under the
+same license (ODbL 1.0).

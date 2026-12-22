@@ -12,6 +12,8 @@ shader_type spatial;
 // lies above it (to veil it): drawn over the water, which would hide it.
 render_mode blend_mix, depth_draw_always, cull_disabled, unshaded, shadows_disabled;
 
+#include "res://scenes/sea/view/under_water.gdshaderinc"
+
 uniform sampler2D atlas : source_color, filter_linear_mipmap;
 uniform vec3 sea : source_color = vec3(0.08, 0.45, 0.56);
 uniform float height = 0.6;
@@ -27,6 +29,7 @@ float wave(float a, float s) {
 }
 
 void vertex() {
+    VERTEX = under_water_shift(MODEL_MATRIX, VERTEX, TIME);
     seed = INSTANCE_CUSTOM.x;
     form = INSTANCE_CUSTOM.y;
     veil = INSTANCE_CUSTOM.z;
@@ -44,6 +47,8 @@ void vertex() {
 }
 
 void fragment() {
+    vec3 under_at = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
+    float under_blur = under_water_blur(under_at, CAMERA_POSITION_WORLD);
     // The outline of this one, round its foot.
     float angle = atan(fan.x, fan.y);
     float reach = mix(0.3, 0.64, wave(angle, seed)) * height / 0.6;
@@ -51,7 +56,7 @@ void fragment() {
     if (r > reach) {
         discard;
     }
-    vec4 colour = texture(atlas, UV);
+    vec4 colour = texture(atlas, UV, under_blur);
     float luma = dot(colour.rgb, vec3(0.3, 0.55, 0.15));
     vec3 red = colour.rgb;
     vec3 purple = vec3(luma) * vec3(1.35, 0.45, 1.05);
@@ -63,5 +68,6 @@ void fragment() {
         tinted = mix(tinted, yellow, clamp(tip, 0.0, 1.0));
     }
     ALBEDO = mix(tinted, sea, veil);
-    ALPHA = 1.0;
+    ALBEDO = under_water(ALBEDO, under_at, CAMERA_POSITION_WORLD);
+    ALPHA = under_water_edge(NORMAL, VIEW, under_at);
 }

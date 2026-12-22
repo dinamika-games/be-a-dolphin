@@ -1,0 +1,74 @@
+// What the water does to whatever lies under it, seen from above: the
+// shaders of the sea bed, its plants and animals, and the fish include it.
+// Games do this per object rather than by blurring the picture behind the
+// water (the Compatibility renderer gives no blurred copy of it): the light
+// loses its red first, then its green, the longer its way through the water
+// (after Beer and Lambert, as the absorption of Unreal's single-layer water
+// and the depth fog of Crest); colour and contrast fade; the textures soften
+// with the depth (a mip bias); the edges thin out; and the shapes waver a
+// little, as if seen through the waves.
+
+// How much of each colour the water takes per metre of the way (clear water
+// of the Adriatic: red goes first).
+uniform vec3 water_takes = vec3(0.2, 0.055, 0.04);
+// The colour the water itself gives back towards the eye.
+uniform vec3 water_glow : source_color = vec3(0.1, 0.55, 0.6);
+// How fast that colour fills the way (per metre).
+uniform float water_glows = 0.13;
+
+// How deep a point lies (metres; 0 above the water).
+float under_water_depth(vec3 world) {
+	return max(-world.y, 0.0);
+}
+
+// The way of the light from the point up to the surface and on to the eye,
+// through the water (metres; capped at a grazing look).
+float under_water_way(vec3 world, vec3 camera) {
+	float depth = under_water_depth(world);
+	vec3 to_eye = normalize(camera - world);
+	return depth / max(to_eye.y, 0.2) + depth * 0.5;
+}
+
+// A vertex moved a little, as if seen through the waves: more the deeper it
+// lies. In the model's own frame, which may be turned and scaled alike.
+vec3 under_water_shift(mat4 model, vec3 vertex, float time) {
+	vec3 world = (model * vec4(vertex, 1.0)).xyz;
+	float depth = min(under_water_depth(world), 6.0);
+	vec2 waver = vec2(
+		sin(world.z * 0.9 + time * 1.6) + 0.5 * sin(world.x * 2.1 - time * 2.3),
+		sin(world.x * 0.8 - time * 1.3) + 0.5 * sin(world.z * 1.9 + time * 2.0)
+	) * 0.022 * depth;
+	float size = max(length(model[0].xyz), 0.0001);
+	return vertex + transpose(mat3(model)) * vec3(waver.x, 0.0, waver.y) / (size * size);
+}
+
+// How much softer its textures are (a mip bias), the more water lies between.
+float under_water_blur(vec3 world, vec3 camera) {
+	return clamp(under_water_way(world, camera) * 0.22, 0.0, 2.5);
+}
+
+// Its colour as seen through the water.
+vec3 under_water(vec3 seen, vec3 world, vec3 camera) {
+	float way = under_water_way(world, camera);
+	if (way <= 0.0) {
+		return seen;
+	}
+	vec3 kept = exp(-water_takes * way);
+	// Colour and contrast fade with the way.
+	float grey = dot(seen, vec3(0.3, 0.59, 0.11));
+	float fade = clamp(way / 16.0, 0.0, 0.6);
+	seen = mix(seen, vec3(grey), fade * 0.6);
+	seen = mix(seen, vec3(grey * 0.6 + 0.12), fade * 0.35);
+	// The water lights up the way in front of it: dark things turn sea-green,
+	// not black.
+	float glow = 1.0 - exp(-way * water_glows);
+	return mix(seen * kept, water_glow, glow);
+}
+
+// Its edges thin out in the water: the less it faces the eye, the more of the
+// water shows through (for the shaders that blend).
+float under_water_edge(vec3 normal, vec3 view, vec3 world) {
+	float deep = clamp(under_water_depth(world) / 2.5, 0.0, 1.0);
+	float facing = abs(dot(normalize(normal), normalize(view)));
+	return mix(1.0, smoothstep(0.0, 0.45, facing), deep * 0.85);
+}
