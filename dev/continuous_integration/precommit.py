@@ -204,8 +204,19 @@ def boats(args: argparse.Namespace) -> bool:
 
 def missions(args: argparse.Namespace) -> bool:
     # A bot plays every story mission, with the errands between, for each pace
-    # of supermans (DESIGN.md, section 16).
-    def one(pace: str) -> Tuple[str, bool, str]:
+    # of supermans (DESIGN.md, section 16); and both ways through the choices
+    # (MISSIONS.md: it answers always the first, or always the second).
+    # The runs with every errand (--every) are not here yet: the bot does not
+    # finish all the errands in time (see dev/missions/play_missions.gd).
+    runs = [
+        ("few", "first", False),
+        ("typical", "first", False),
+        ("many", "first", False),
+        ("typical", "second", False),
+    ]
+
+    def one(run_args: Tuple[str, str, bool]) -> Tuple[str, bool, str]:
+        pace, choices, every = run_args
         code, output = run(
             [
                 args.godot,
@@ -216,12 +227,15 @@ def missions(args: argparse.Namespace) -> bool:
                 "dev/missions/play_missions.gd",
                 "--",
                 f"--pace={pace}",
+                f"--choices={choices}",
+                *(["--every"] if every else []),
             ],
-            1800,
+            3600,
         )
-        return f"missions, pace {pace}", not godot_failed(code, output), output
+        name = f"missions, pace {pace}, choices {choices}{', every mission' if every else ''}"
+        return name, not godot_failed(code, output), output
 
-    return _parallel(one, ["few", "typical", "many"], args.jobs)
+    return _parallel(one, runs, args.jobs)
 
 
 def _parallel(one: Callable, items: List, jobs: int) -> bool:

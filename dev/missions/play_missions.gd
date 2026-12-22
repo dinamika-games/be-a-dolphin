@@ -6,43 +6,69 @@ extends SceneTree
 ## mission, how long it took and how many supermans it needed, and fails when
 ## a mission cannot be finished or takes far too long.
 ##
+## `--choices` is how the bot answers the choices of the missions (ChoiceStep):
+## always the first answer, always the second, or by chance from the seed; CI
+## plays first and second, so that every mission lies on one of the two paths.
+## With `--every`, it plays on after the story until every mission open on its
+## path (by the flags of its choices) is done once, and fails if one is not.
+##
 ## Run:
 ##   $GODOT --headless --path . --script dev/missions/play_missions.gd -- \\
-##     [--pace=few|typical|many] [--seed=N]
+##     [--pace=few|typical|many] [--seed=N] [--choices=first|second|seeded] [--every]
 
 const REGION := "res://data/regions/losinj/region.tres"
 const DT := 1.0 / 15.0
 ## A story mission, from its offer to its end, may take this long at most (seconds of the game).
 const LONGEST_MISSION := 900.0
-## The whole chapter may take this long at most.
+## The whole chapter may take this long at most, and with every errand.
 const LONGEST_CHAPTER := 3.0 * 3600.0
+const LONGEST_EVERY := 8.0 * 3600.0
 
 
 func _initialize() -> void:
     var pace := "typical"
     var seed_value := 1
+    var choices := "seeded"
+    var every := false
     for arg in OS.get_cmdline_user_args():
         if arg.begins_with("--pace="):
             pace = arg.trim_prefix("--pace=")
         elif arg.begins_with("--seed="):
             seed_value = int(arg.trim_prefix("--seed="))
-    quit(0 if _play(pace, seed_value) else 1)
+        elif arg.begins_with("--choices="):
+            choices = arg.trim_prefix("--choices=")
+        elif arg == "--every":
+            every = true
+    if not choices in ["first", "second", "seeded"]:
+        print("--choices must be first, second or seeded, not %s" % choices)
+        quit(2)
+        return
+    quit(0 if _play(pace, seed_value, choices, every) else 1)
 
 
-func _play(pace: String, seed_value: int) -> bool:
+# gdlint: disable=max-returns
+func _play(pace: String, seed_value: int, choices: String, every: bool) -> bool:
     var data: RegionData = load(REGION)
     var missions := MissionRunner.load_catalog()
     var world := World.new(data, missions, seed_value)
-    var bot := Bot.new(pace)
+    var bot := Bot.new(pace, choices, seed_value)
+    bot.prefers_new = every
     world.begin()
     var stories: Array[Mission] = missions.filter(func(m: Mission) -> bool: return m.story)
-    print("Playing %d story missions, pace %s, seed %d" % [stories.size(), pace, seed_value])
+    print(
+        (
+            "Playing %d story missions%s, pace %s, seed %d, choices %s"
+            % [stories.size(), " and every errand" if every else "", pace, seed_value, choices]
+        )
+    )
+    var longest := LONGEST_EVERY if every else LONGEST_CHAPTER
+    var report_at := 1800.0
     var started := 0.0
     var supermans_at_start := 0
     var current := ""
     var ok := true
     var started_wall := Time.get_ticks_msec()
-    while world.time < LONGEST_CHAPTER:
+    while world.time < longest:
         bot.decide(world, DT)
         world.step(DT, bot.supermans, bot.bank, bot.holding)
         var story := world.runner.story
@@ -86,8 +112,24 @@ func _play(pace: String, seed_value: int) -> bool:
                     print("    fed by the pod at %.0f s" % world.time)
                 "rescued":
                     print("    rescued somebody at %.0f s" % world.time)
-        if world.runner.next_story() == null:
+                "chose":
+                    print("    chose %s (%s)" % [event["answer"], event["flag"]])
+        if world.runner.next_story() == null and (not every or _left(world).is_empty()):
             break
+        if every and world.time >= report_at:
+            report_at += 1800.0
+            print(
+                (
+                    "  at %.0f min, still to do: %s; under way: %s"
+                    % [world.time / 60.0, ", ".join(_left(world)), world.runner.objectives(world)]
+                )
+            )
+        # Playing every errand, an errand may take as long as a story mission,
+        # and half again.
+        for run in world.runner.errands if every else []:
+            if run.time > LONGEST_MISSION * 1.5:
+                print("  FAIL: stuck in %s: %s" % [run.mission.id, world.runner.objectives(world)])
+                return false
         if current != "" and world.time - started > LONGEST_MISSION * 1.5:
             print("  FAIL: stuck in %s: %s" % [current, world.runner.objectives(world)])
             return false
@@ -99,6 +141,9 @@ func _play(pace: String, seed_value: int) -> bool:
                 % [left.title, left.reputation, world.reputation.step()]
             )
         )
+        return false
+    if every and not _left(world).is_empty():
+        print("FAIL: never done on this path: %s" % ", ".join(_left(world)))
         return false
     print(
         (
@@ -117,4 +162,18 @@ func _play(pace: String, seed_value: int) -> bool:
             ]
         )
     )
+    print("  the flags: %s" % ", ".join(world.runner.flags))
     return ok
+
+
+# gdlint: enable=max-returns
+
+
+## The missions open on this path (by the flags of the choices made) that are
+## not done yet.
+func _left(world: World) -> PackedStringArray:
+    var result := PackedStringArray()
+    for mission in world.runner.catalog:
+        if not world.runner.is_done(mission.id) and world.runner.is_allowed(mission):
+            result.append(mission.id)
+    return result

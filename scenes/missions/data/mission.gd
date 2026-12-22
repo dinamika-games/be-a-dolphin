@@ -19,8 +19,20 @@ extends Resource
 ## other pod). The missions of a pod come in the order of their numbers.
 @export var pod := ""
 @export var standing := 1
-## A mission (by its id) that must be done before this one is offered.
+## A mission (by its id) that must be done before this one is offered; for a
+## story mission too (it waits for it).
 @export var after := ""
+## The flags of the choices (ChoiceStep) that must all be set for the mission
+## to be offered, and those of which none may be. A mission whose gate is
+## false is not offered; a story mission whose gate is false is passed over.
+@export var requires_flags: Array[String] = []
+@export var excludes_flags: Array[String] = []
+## The region (an id of data/regions/) that is open from when the mission is
+## accepted (DESIGN.md, section 2). Not used yet: one region is loaded.
+@export var opens_region := ""
+## The weather the sea turns to while the mission runs ("bura", "jugo",
+## "night" or ""). Not used until the weather is built (DESIGN.md, section 18).
+@export var weather := ""
 ## The lines of the offer, and the answers.
 @export var offer: Array[String] = []
 @export var accept := "I'll do it!"

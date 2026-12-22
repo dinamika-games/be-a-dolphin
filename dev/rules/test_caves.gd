@@ -229,6 +229,11 @@ func _check_walls(world: World, cave: Cave, what: String) -> void:
 ## at a leg, she slides round it.
 func _check_arches(data: RegionData) -> void:
     var world := World.new(data, [], 11)
+    # The boats keep to their ways; one that happens to pass the arch would
+    # run into her (the boats are tested in test_boats).
+    for creature in world.creatures:
+        if creature.kind == "boat":
+            creature.present = false
     var arches := world.caves.arches
     for k in arches.centres.size():
         var centre := arches.centres[k]

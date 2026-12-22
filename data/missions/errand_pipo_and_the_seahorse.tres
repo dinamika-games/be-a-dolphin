@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_missi"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_step"]
+[ext_resource type="Script" path="res://scenes/missions/steps/guide_step.gd" id="3_guide"]
+
+[sub_resource type="Resource" id="Resource_s01"]
+script = ExtResource("3_guide")
+companions = Array[String](["pipo"])
+place = "ilovik_meadow"
+speed = 7.0
+objective = "Take Pipo to the meadow by Ilovik."
+speaker = "pipo"
+done_lines = Array[String](["There it is! It's holding on with its tail, like I hold on to Mama."])
+
+[sub_resource type="Resource" id="Resource_s02"]
+script = ExtResource("3_guide")
+companions = Array[String](["pipo"])
+to_character = "mara"
+speed = 7.0
+objective = "Bring Pipo back to Mara."
+speaker = "mara"
+done_lines = Array[String](["Home, and on time! You are good to him, {mira}."])
+
+[resource]
+script = ExtResource("1_missi")
+id = "pipo_and_the_seahorse"
+title = "Pipo and the seahorse"
+story = false
+giver = "pipo"
+reputation = 4
+after = "where_is_pipo"
+offer = Array[String](["{mira}, Mama says I may visit the seahorse I found the day I got lost. But only with you!", "It lives in the meadow by Ilovik. Will you take me?"])
+xp = 20
+reputation_points = 6
+steps = Array[ExtResource("2_step")]([SubResource("Resource_s01"), SubResource("Resource_s02")])

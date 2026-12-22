@@ -6,6 +6,8 @@ extends RefCounted
 ## way, their steps, and what they earn. Mira carries one story mission and
 ## two errands at a time. The missions of the other pods (Pods) are taken as
 ## errands, but come one after the other, and open by her standing with them.
+## The choices Mira made (ChoiceStep) are flags, which open some missions and
+## close others (Mission.requires_flags, Mission.excludes_flags).
 
 const DIRECTORY := "res://data/missions"
 const MOST_ERRANDS := 2
@@ -18,6 +20,8 @@ var errands: Array[MissionRun] = []
 var done: Dictionary = {}
 ## The time until an errand can be offered again: id -> seconds.
 var resting: Dictionary = {}
+## The flags of the choices made (ChoiceStep): the answers picked.
+var flags := PackedStringArray()
 ## Her standing with the pods (set by the world).
 var pods: Pods = null
 ## The missions that are not stories, by giver: the missions of the pods in
@@ -63,11 +67,47 @@ func is_done(id: String) -> bool:
     return int(done.get(id, 0)) > 0
 
 
-## The next story mission, done or not open yet included.
+## The next story mission, open or not yet (its reputation, its `after`); a
+## story mission closed by the flags is passed over: it is not done, and earns
+## nothing.
 func next_story() -> Mission:
     for mission in catalog:
-        if mission.story and not is_done(mission.id):
+        if mission.story and not is_done(mission.id) and is_allowed(mission):
             return mission
+    return null
+
+
+## Whether the flags of the choices let the mission be offered.
+func is_allowed(mission: Mission) -> bool:
+    for flag in mission.requires_flags:
+        if not flags.has(flag):
+            return false
+    for flag in mission.excludes_flags:
+        if flags.has(flag):
+            return false
+    return true
+
+
+func has_flag(flag: String) -> bool:
+    return flags.has(flag)
+
+
+## Set a flag of a choice, and clear the others of that choice (the answers
+## not picked), so that a choice asked again never leaves two answers set.
+func set_flag(flag: String, others: Array[String] = []) -> void:
+    for other in others:
+        var at := flags.find(other)
+        if at >= 0:
+            flags.remove_at(at)
+    if flag != "" and not flags.has(flag):
+        flags.append(flag)
+
+
+## The choice Mira is asked now (a step of a mission under way), or null.
+func choice_asked() -> ChoiceStep:
+    for run in runs():
+        if run.current() is ChoiceStep:
+            return run.current() as ChoiceStep
     return null
 
 
@@ -75,7 +115,12 @@ func next_story() -> Mission:
 func offer_from(character: String, reputation_step: int) -> Mission:
     if story == null:
         var next := next_story()
-        if next != null and next.giver == character and reputation_step >= next.reputation:
+        if (
+            next != null
+            and next.giver == character
+            and reputation_step >= next.reputation
+            and (next.after == "" or is_done(next.after))
+        ):
             return next
     if errands.size() >= MOST_ERRANDS:
         return null
@@ -100,6 +145,9 @@ func shell_of(character: String, reputation_step: int) -> String:
 
 
 func accept(mission: Mission, world: World) -> void:
+    # An offer made twice (two conversations waiting) is taken once.
+    if _is_running(mission):
+        return
     var run := MissionRun.new(mission)
     if mission.story:
         story = run
@@ -166,6 +214,8 @@ func objectives(world: World) -> Array[PackedStringArray]:
 func _is_open(mission: Mission, reputation_step: int) -> bool:
     if mission.after != "" and not is_done(mission.after):
         return false
+    if not is_allowed(mission):
+        return false
     if mission.pod == "" or pods == null:
         return true
     var standing_ok := (
@@ -183,6 +233,8 @@ func _is_open(mission: Mission, reputation_step: int) -> bool:
                 and 0 < other.number
                 and other.number < mission.number
                 and not is_done(other.id)
+                # One closed by the flags does not hold back the next.
+                and is_allowed(other)
             ):
                 return false
     return true
@@ -222,12 +274,16 @@ func to_dict() -> Dictionary:
     var running: Array[String] = []
     for run in runs():
         running.append(run.mission.id)
-    return {"done": done.duplicate(), "running": running}
+    return {"done": done.duplicate(), "running": running, "flags": Array(flags)}
 
 
-## Restore what was saved; the missions under way start again from their first step.
+## Restore what was saved; the missions under way start again from their first
+## step (a choice made already is not asked again: ChoiceStep).
 func from_dict(data: Dictionary, world: World) -> void:
     done = (data.get("done", {}) as Dictionary).duplicate()
+    flags = PackedStringArray()
+    for flag: Variant in data.get("flags", []):
+        flags.append(str(flag))
     for id: Variant in data.get("running", []):
         var mission := by_id(str(id))
         if mission != null:

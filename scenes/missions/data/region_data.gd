@@ -18,8 +18,9 @@ extends Resource
 ## The other dolphins of the pod, who have no lines (DESIGN.md, section 3).
 @export var pod_size := 8
 ## The other pods (Pods): pod -> the place it lives at, and how many it has
-## besides its characters.
+## besides its characters; pod -> what it is called (else Pods.TITLES).
 @export var pod_homes: Dictionary[String, String] = {}
+@export var pod_titles: Dictionary[String, String] = {}
 @export var pod_members := 8
 @export var grounds: Array[Ground] = []
 @export var treasures: Array[Treasure] = []

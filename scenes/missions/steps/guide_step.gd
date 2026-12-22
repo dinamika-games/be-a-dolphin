@@ -23,6 +23,13 @@ func begin(world: World, _run: MissionRun) -> void:
 
 
 func update(world: World, _run: MissionRun, _dt: float) -> bool:
+    # Another mission that ended meanwhile may have sent a companion home
+    # (two errands with Pipo at once); then it follows her again.
+    if not world.tag.running:
+        for id in companions:
+            var who := world.character(id)
+            if not who.has_meta("follows_mira"):
+                world.follow_mira(who, 6.0, speed)
     var at := _destination(world)
     for id in companions:
         if world.character(id).position.distance_to(at) > radius:

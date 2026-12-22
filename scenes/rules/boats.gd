@@ -17,6 +17,12 @@ const UNDER_WAY := 1.0
 const WARN_AHEAD := 4.0
 const WARN_EVERY := 45.0
 
+## The bow wave reaches this far ahead of the bow, and this far to each side
+## of the keel's line; a boat makes one from this speed on (metres per second).
+const BOW_WAVE := 8.0
+const BOW_WAVE_WIDE := 4.0
+const BOW_WAVE_FROM := 2.0
+
 ## A person falls off a sailing boat every so often, from this reputation step
 ## on, and waits this long before another boat picks them up.
 const RESCUE_FROM_STEP := 5
@@ -62,15 +68,18 @@ static func in_hull(boat: Creature, point: Vector2, margin: float = 0.0) -> floa
 ## for the child she brings back. Such a boat does not hurt her: she must
 ## come close to it.
 static func is_sought(world: World, boat: Creature) -> bool:
-    if boat.shell != "" or boat == world.boats.castaway_boat:
+    if boat.shell != "" or boat == world.boats.castaway_boat or boat.has_meta("bow_ridden"):
         return true
     var target := world.target()
     if target != Vector2.INF and target.distance_to(boat.position) < boat.length + 10.0:
         return true
     for run in world.runner.runs():
         var step := run.current()
-        if step != null and "character" in step and step.get("character") == boat.id:
-            return true
+        if step == null:
+            continue
+        for field: String in ["character", "to_character"]:
+            if field in step and step.get(field) == boat.id:
+                return true
     return false
 
 
@@ -158,16 +167,24 @@ func fall_overboard(world: World, boat: Creature) -> Creature:
     return castaway
 
 
+## Whether `point` is in the bow wave of a boat under way: just in front of
+## its bow.
+static func in_bow_wave(boat: Creature, point: Vector2) -> bool:
+    if boat.kind != "boat" or boat.speed < BOW_WAVE_FROM:
+        return false
+    var to := point - boat.position
+    var ahead := boat.forward().dot(to)
+    var aside := absf(boat.forward().cross(to))
+    return (
+        ahead > boat.length * 0.5 and ahead < boat.length * 0.5 + BOW_WAVE and aside < BOW_WAVE_WIDE
+    )
+
+
 ## The bow wave of a moving boat carries Mira at its speed, without strokes.
 func _ride(world: World) -> void:
     var swimmer := world.swimmer
     for creature in world.creatures:
-        if creature.kind != "boat" or creature.speed < 2.0:
-            continue
-        var to := swimmer.position - creature.position
-        var ahead := creature.forward().dot(to)
-        var aside := absf(creature.forward().cross(to))
-        if ahead > creature.length * 0.5 and ahead < creature.length * 0.5 + 8.0 and aside < 4.0:
+        if in_bow_wave(creature, swimmer.position):
             var share := creature.speed / (Swimmer.TOP_SPEED * swimmer.speed_scale)
             if swimmer.boost < share:
                 swimmer.boost = minf(1.0, share + 0.1)

@@ -17,28 +17,43 @@ extends RefCounted
 const NAMES := ["Stranger", "Known", "Welcome", "Trusted", "Friend"]
 ## The points at which each step starts.
 const STARTS := [0, 10, 30, 60, 100]
-## The pods Mira stands with (her own is her reputation), and all of them.
+## Mira's own pod (her standing with it is her reputation).
+const OWN := "island"
+## The pods of Lošinj and what each is called, for the view, which does not
+## know the region (scenes/sea/hud.gd). The rules take the pods of the region's
+## data instead (`others`, `title`: RegionData.pod_homes and pod_titles).
 const OTHERS := ["cliff", "far"]
 const ALL := ["island", "cliff", "far"]
-## What each pod is called.
 const TITLES := {"island": "Nona's pod", "cliff": "The cliff pod", "far": "The far pod"}
 ## After the peace, this share of each pod comes to swim by the others.
 const VISITING := 0.5
 
-## Her standing with each of the other pods, in points.
-var points := {"cliff": 0, "far": 0}
+## The other pods of the region (RegionData.pod_homes), in their order.
+var others: Array[String] = []
+## Her standing with each of the other pods, in points (also with the pods of
+## other regions, as saved).
+var points := {}
 var at_peace := false
 ## The members of each pod (without the characters), as spawned.
 var members := {}
+## What each pod is called (RegionData.pod_titles, else TITLES).
+var _titles: Dictionary = {}
 
 
-## Put the members of the other pods in the sea, around their homes (Mira's
-## own pod is in it already).
+## Take the other pods from the region's data, and put their members in the
+## sea, around their homes (Mira's own pod is in it already).
 func populate(world: World) -> void:
-    members["island"] = []
+    others.clear()
+    for pod: String in world.data.pod_homes:
+        others.append(pod)
+        if not points.has(pod):
+            points[pod] = 0
+    _titles = TITLES.duplicate()
+    _titles.merge(world.data.pod_titles, true)
+    members[OWN] = []
     for creature in world.creatures:
         if creature.kind == "dolphin" and creature.id == "" and not creature.temporary:
-            members["island"].append(creature)
+            members[OWN].append(creature)
     for pod: String in world.data.pod_homes:
         var home := world.region.place(world.data.pod_homes[pod])
         members[pod] = []
@@ -54,6 +69,18 @@ func populate(world: World) -> void:
                 dolphin.length = world.rng.randf_range(1.2, 1.6)
                 dolphin.calf = true
             members[pod].append(dolphin)
+
+
+## Mira's own pod and the other pods of the region.
+func all_pods() -> Array[String]:
+    var result: Array[String] = [OWN]
+    result.append_array(others)
+    return result
+
+
+## What a pod is called.
+func title(pod: String) -> String:
+    return str(_titles.get(pod, pod))
 
 
 ## Her step with a pod (1 to 5); with her own pod, her reputation step.
@@ -82,7 +109,7 @@ func bar(pod: String) -> float:
 
 ## Whether her standing with every other pod is at least `needed`.
 func all_at_least(needed: int) -> bool:
-    for pod: String in OTHERS:
+    for pod: String in others:
         if step(pod) < needed:
             return false
     return true
@@ -92,31 +119,37 @@ func all_at_least(needed: int) -> bool:
 ## "all", and the pods make peace), the experience to Mira, and half the points
 ## to her reputation (her own pod is proud of the peacemaker).
 func reward(world: World, mission: Mission) -> void:
-    var pods: Array = ALL if mission.pod == "all" else [mission.pod]
-    var own := mission.reputation_points if pods.has("island") else mission.reputation_points / 2
+    var pods: Array[String] = [mission.pod]
+    if mission.pod == "all":
+        pods = all_pods()
+    var own := mission.reputation_points if pods.has(OWN) else mission.reputation_points / 2
     world.reward(mission.xp, own, mission.title)
-    for pod: String in pods:
-        if not points.has(pod):
-            continue
-        var before := step(pod)
-        points[pod] = int(points[pod]) + mission.reputation_points
-        world.event("standing", {"pod": pod, "amount": mission.reputation_points})
-        if step(pod) > before:
-            world.event("standing_step", {"pod": pod, "name": step_name(pod)})
+    for pod in pods:
+        give(world, pod, mission.reputation_points)
     if mission.pod == "all" and not at_peace:
         at_peace = true
         _visit(world)
         world.event("peace")
 
 
+## Points of standing with a pod (not her own: that is her reputation).
+func give(world: World, pod: String, amount: int) -> void:
+    if pod == OWN or amount <= 0:
+        return
+    var before := step(pod) if points.has(pod) else 1
+    points[pod] = int(points.get(pod, 0)) + amount
+    world.event("standing", {"pod": pod, "amount": amount})
+    if step(pod) > before:
+        world.event("standing_step", {"pod": pod, "name": step_name(pod)})
+
+
 ## After the peace: some of each pod make their home in the waters of the next.
 func _visit(world: World) -> void:
-    for k in ALL.size():
-        var pod: String = ALL[k]
-        var next: String = ALL[(k + 1) % ALL.size()]
-        var next_home := world.region.place(
-            world.data.pod_homes.get(next, world.data.home) if next != "island" else world.data.home
-        )
+    var pods := all_pods()
+    for k in pods.size():
+        var pod: String = pods[k]
+        var next: String = pods[(k + 1) % pods.size()]
+        var next_home := world.region.place(world.data.pod_homes.get(next, world.data.home))
         var group: Array = members.get(pod, [])
         for n in int(group.size() * VISITING):
             var dolphin: Creature = group[n]
@@ -129,8 +162,8 @@ func to_dict() -> Dictionary:
 
 func from_dict(saved: Dictionary, world: World) -> void:
     var got: Dictionary = saved.get("points", {})
-    for pod: String in OTHERS:
-        points[pod] = int(got.get(pod, 0))
+    for pod: Variant in got:
+        points[str(pod)] = int(got[pod])
     at_peace = bool(saved.get("peace", false))
     if at_peace:
         _visit(world)

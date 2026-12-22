@@ -64,6 +64,24 @@ func offer(world: World, mission: Mission) -> void:
     world.event("offer", {"title": mission.title})
 
 
+## A choice of a mission under way (ChoiceStep): the speaker asks, and Mira
+## picks one of the two answers.
+func ask(world: World, choice: ChoiceStep, run: MissionRun) -> void:
+    var talk := Conversation.new()
+    talk.purpose = "choice"
+    talk.choice = choice
+    talk.run = run
+    talk.speaker = choice.speaker
+    talk.speaker_name = name_of(world, choice.speaker)
+    for line in choice.lines:
+        talk.lines.append(tr(line).format(names()))
+    talk.answers = choice.answers()
+    if choice.speaker != "":
+        talked_to[choice.speaker] = world.time
+    queue.append(talk)
+    world.event("asked", {"title": run.mission.title})
+
+
 ## The shells above the characters, by what they offer now.
 func update_shells(world: World) -> void:
     var step := world.reputation.step()
@@ -74,7 +92,14 @@ func update_shells(world: World) -> void:
 
 ## Stopping near somebody with a shell, or somebody who greets, starts a conversation.
 func maybe_talk(world: World) -> void:
-    if world.conversation != null or world.phase != World.Phase.SWIM or world.tag.running:
+    # Not while somebody is talking, nor with a conversation waiting its turn
+    # (an offer waiting would be made twice).
+    if (
+        world.conversation != null
+        or not queue.is_empty()
+        or world.phase != World.Phase.SWIM
+        or world.tag.running
+    ):
         return
     if world.swimmer.since_kick < TALK_AFTER:
         return
@@ -155,6 +180,8 @@ func _close(world: World) -> void:
             if talk.answers.is_empty() or talk.chosen == 1:
                 world.runner.accept(talk.mission, world)
                 world.event("accepted", {"title": talk.mission.title})
+        "choice":
+            talk.choice.picked(talk.run, talk.chosen)
         "pick":
             world.experience.pick(talk.answers[talk.chosen])
             world.apply_body()

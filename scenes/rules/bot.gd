@@ -9,7 +9,9 @@ extends RefCounted
 ## way of a boat coming at it, and does a superman only when Mira slows down,
 ## as a child would.
 ##
-## `pace` is how eagerly it strokes: "few", "typical" or "many".
+## `pace` is how eagerly it strokes: "few", "typical" or "many". `choices` is
+## how it answers the choices of the missions (ChoiceStep): always the "first"
+## answer, always the "second", or "seeded" (by chance, from its seed).
 
 ## It strokes again when slower than this, for each pace, and not sooner than this after the last.
 const SLOWER_THAN := {"few": 0.3, "typical": 0.45, "many": 0.65}
@@ -22,6 +24,10 @@ const HUNT_BELOW := 0.4
 const STARVING := 0.15
 
 var pace := "typical"
+var choices := "seeded"
+## Whether it goes first to whoever offers a mission it has not done yet (to
+## play every mission once) rather than to the nearest shell.
+var prefers_new := false
 var supermans := 0
 var bank := 0.0
 var holding := false
@@ -34,10 +40,13 @@ var _stuck_at := Vector2.INF
 var _stuck_time := 0.0
 var _escape := 0.0
 var _hunting := false
+var _rng := RandomNumberGenerator.new()
 
 
-func _init(how: String = "typical") -> void:
+func _init(how: String = "typical", choosing: String = "seeded", seed_value: int = 1) -> void:
     pace = how
+    choices = choosing
+    _rng.seed = seed_value
 
 
 ## Decide what to do in this step: sets `supermans`, `bank` and `holding`.
@@ -87,13 +96,37 @@ func decide(world: World, dt: float) -> void:
     elif (
         swimmer.speed < float(SLOWER_THAN[pace])
         and since > float(NOT_SOONER[pace])
-        and not (_wants_to_talk(world) and near_goal)
+        and not ((_wants_to_talk(world) or world.runner.choice_asked() != null) and near_goal)
         and not _near_shy(world)
     ):
         supermans = 1
     # Before the mouth of the cave a mission sends it into: in with a stroke.
     if world.caves.calling_mouth(world, 12.0) != Vector2.INF and since > 1.0:
         supermans = 1
+    _show_off(world)
+
+
+## The steps that ask for more than going somewhere: near the place of a leap
+## (LeapStep), two supermans in a row make a leap; in front of the bow of the
+## boat to ride (BowRideStep), it holds the boat's heading and glides.
+func _show_off(world: World) -> void:
+    var swimmer := world.swimmer
+    if world.phase != World.Phase.SWIM or Boats.boat_coming(world, 3.5) != null:
+        return
+    for run in world.runner.runs():
+        var step := run.current()
+        if step is LeapStep and (step as LeapStep).is_near(world, run):
+            supermans = 1 if swimmer.since_kick > 1.6 and not swimmer.is_leaping() else 0
+            return
+        if step is BowRideStep:
+            var boat := world.character((step as BowRideStep).boat)
+            var bow := step.target(world, run)
+            if swimmer.position.distance_to(bow) < 14.0:
+                # Along with the boat, a little ahead of the bow.
+                bank = swimmer.steer_towards(bow + boat.forward() * 25.0)
+                var share := boat.speed / (Swimmer.TOP_SPEED * swimmer.speed_scale)
+                supermans = 1 if swimmer.speed < share * 0.8 and swimmer.since_kick > 1.6 else 0
+            return
 
 
 ## Near somebody shy (Oki), a player glides in without kicking.
@@ -111,8 +144,16 @@ func _talk(world: World, dt: float) -> void:
     if not talk.is_at_answers():
         return
     _answer_wait += dt
-    # Accept every offer (the right answer); pick the steps in turn.
+    # Accept every offer (the right answer); pick the steps in turn; answer a
+    # choice as told.
     var wanted := 1 if talk.purpose == "offer" else world.experience.level % 2
+    if talk.purpose == "choice":
+        if not talk.has_meta("bot_answer"):
+            var answer := 0 if choices == "first" else 1
+            if choices == "seeded":
+                answer = _rng.randi_range(0, 1)
+            talk.set_meta("bot_answer", answer)
+        wanted = int(talk.get_meta("bot_answer"))
     bank = 1.0 if wanted == 1 else -1.0
     if talk.selected == wanted and _answer_wait > 1.5:
         supermans = 1
@@ -188,11 +229,16 @@ func _story_shell(world: World) -> Vector2:
 func _nearest_shell(world: World) -> Vector2:
     var best := Vector2.INF
     var best_story := false
+    var step := world.reputation.step()
     for id: String in world.characters:
         var creature: Creature = world.characters[id]
         if creature.shell == "" or not creature.present:
             continue
+        # A mission not done yet counts as a story's shell, when it prefers new ones.
         var story := creature.shell == "story"
+        if prefers_new and not story:
+            var offer := world.runner.offer_from(id, step)
+            story = offer != null and not world.runner.is_done(offer.id)
         var d := creature.position.distance_to(world.swimmer.position)
         if d > SHELL_REACH:
             continue

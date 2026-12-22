@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_missi"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_step"]
+[ext_resource type="Script" path="res://scenes/missions/steps/guide_step.gd" id="3_guide"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="4_swim_"]
+
+[sub_resource type="Resource" id="Resource_s01"]
+script = ExtResource("3_guide")
+companions = Array[String](["lina"])
+place = "veli_losinj"
+speed = 6.0
+radius = 20.0
+objective = "Lead Lina home round the jellyfish."
+speaker = "lina"
+done_lines = Array[String](["We didn't touch a single one! You go round, not through. I'll remember."])
+
+[sub_resource type="Resource" id="Resource_s02"]
+script = ExtResource("4_swim_")
+character = "iva"
+objective = "Tell Iva Lina is home."
+speaker = "iva"
+done_lines = Array[String](["Oki is fine too: the crate was light. She waved an arm at me!"])
+
+[resource]
+script = ExtResource("1_missi")
+id = "lina_through_the_jellies"
+title = "Through the jellyfish"
+story = false
+giver = "lina"
+reputation = 5
+after = "two_calls"
+requires_flags = Array[String](["first_lina"])
+offer = Array[String](["They're everywhere! Pink ones, with long threads. I'm not swimming through that.", "Will you show me the way round them? I'll stay right behind you."])
+xp = 30
+reputation_points = 8
+steps = Array[ExtResource("2_step")]([SubResource("Resource_s01"), SubResource("Resource_s02")])

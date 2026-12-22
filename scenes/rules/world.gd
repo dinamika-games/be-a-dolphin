@@ -79,7 +79,8 @@ var characters: Dictionary = {}  # id -> Creature
 var creatures: Array[Creature] = []
 var shoals: Array[Shoal] = []
 var fish: Array[Fish] = []
-## Things in the sea: {"kind", "id", "position"}; "litter" or a treasure's id.
+## Things in the sea: {"kind", "id", "position"}; "litter" or a treasure's id;
+## with "stays", only to be counted, not taken (CollectStep.take).
 var things: Array[Dictionary] = []
 ## The jellyfish and the seahorses.
 var drifters: Drifters
@@ -285,6 +286,11 @@ func take_events() -> Array[Dictionary]:
 func character(id: String) -> Creature:
     assert(characters.has(id), "no character %s in the region %s" % [id, data.id])
     return characters[id]
+
+
+## Whether Mira picked this answer of a choice (ChoiceStep, MissionRunner.flags).
+func has_flag(flag: String) -> bool:
+    return runner.has_flag(flag)
 
 
 func has_creature(creature: Creature) -> bool:
@@ -652,6 +658,9 @@ func _step_things() -> void:
     for thing: Dictionary in things.duplicate():
         var at: Vector2 = thing["position"]
         if at.distance_to(swimmer.position) > PICK_NEAR or swimmer.is_leaping():
+            continue
+        # Only to be counted (CollectStep.take), not taken.
+        if thing.get("stays", false):
             continue
         if thing["kind"] == "treasure":
             var treasure := _treasure(str(thing["id"]))

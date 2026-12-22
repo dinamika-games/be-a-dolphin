@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_missi"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_step"]
+[ext_resource type="Script" path="res://scenes/missions/steps/tag_step.gd" id="3_tag"]
+
+[sub_resource type="Resource" id="Resource_s01"]
+script = ExtResource("3_tag")
+rivals = Array[String](["ruza", "kisa", "iva"])
+place = "osor"
+seconds = 75.0
+objective = "Play tag with Ruža, Kiša and Iva by Osor."
+speaker = "kisa"
+done_lines = Array[String](["Next time I'm it! Grom says I may come to the channel whenever I like now."])
+
+[resource]
+script = ExtResource("1_missi")
+id = "tag_of_three_pods"
+title = "Tag of the three pods"
+story = false
+giver = "ruza"
+reputation = 11
+pod = "all"
+standing = 4
+after = "the_great_gathering"
+offer = Array[String](["Kiša and I made up a new game: tag of the three pods! One from each pod. You're it, {mira}!"])
+xp = 15
+reputation_points = 6
+again_after = 200.0
+steps = Array[ExtResource("2_step")]([SubResource("Resource_s01")])

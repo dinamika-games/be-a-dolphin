@@ -136,6 +136,16 @@ func change_players(dolphins: Array[Dictionary]) -> void:
         players[k]["name"] = str(players[k]["name"]).strip_edges().left(MAX_NAME)
 
 
+## The flags of the choices made in this voyage (ChoiceStep): they are kept
+## with the missions in the sea as it was left (WorldSave, MissionRunner).
+func flags() -> PackedStringArray:
+    var missions: Dictionary = world.get("missions", {})
+    var result := PackedStringArray()
+    for flag: Variant in missions.get("flags", []):
+        result.append(str(flag))
+    return result
+
+
 func player_count() -> int:
     return players.size()
 

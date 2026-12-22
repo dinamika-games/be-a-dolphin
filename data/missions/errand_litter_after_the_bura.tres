@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_missi"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_step"]
+[ext_resource type="Script" path="res://scenes/missions/steps/collect_step.gd" id="3_colle"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="4_swim_"]
+
+[sub_resource type="Resource" id="Resource_s01"]
+script = ExtResource("3_colle")
+thing = "litter"
+place = "krivica"
+count = 4
+spread = 60.0
+objective = "Pick up the litter in Krivica: {picked} of {count}."
+
+[sub_resource type="Resource" id="Resource_s02"]
+script = ExtResource("4_swim_")
+character = "yellow_boat"
+objective = "Bring it to the yellow boat."
+speaker = "yellow_boat"
+done_lines = Array[String](["Four more pieces that no turtle will swallow. Thank you!"])
+
+[resource]
+script = ExtResource("1_missi")
+id = "litter_after_the_bura"
+title = "After the bura"
+story = false
+giver = "yellow_boat"
+reputation = 6
+after = "bura"
+offer = Array[String](["The bura blew a lot of plastic into the bay of Krivica. Will you help us clean it?"])
+xp = 20
+reputation_points = 6
+again_after = 300.0
+steps = Array[ExtResource("2_step")]([SubResource("Resource_s01"), SubResource("Resource_s02")])

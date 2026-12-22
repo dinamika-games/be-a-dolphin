@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_missi"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_step"]
+[ext_resource type="Script" path="res://scenes/missions/steps/guide_step.gd" id="3_guide"]
+[ext_resource type="Script" path="res://scenes/missions/steps/hunt_step.gd" id="4_hunt"]
+
+[sub_resource type="Resource" id="Resource_s01"]
+script = ExtResource("3_guide")
+companions = Array[String](["vela", "ruza"])
+place = "cres_cliffs"
+speed = 5.0
+objective = "Lead Vela and Ruža to the cliffs of Cres."
+
+[sub_resource type="Resource" id="Resource_s02"]
+script = ExtResource("4_hunt")
+fish = "hake"
+count = 3
+place = "cres_cliffs"
+objective = "Hunt hake under the cliffs with the cliff pod: {caught} of {count}."
+speaker = "vela"
+done_lines = Array[String](["The vultures still circle above, as when I was a calf. Thank you for bringing an old dolphin home."])
+
+[resource]
+script = ExtResource("1_missi")
+id = "where_the_cliff_pod_hunted"
+number = 4
+title = "Where the cliff pod hunted"
+story = false
+giver = "vela"
+reputation = 11
+pod = "cliff"
+standing = 3
+after = "ruza_among_the_far_ones"
+offer = Array[String](["Before the quarrel, the cliff pod hunted under the white cliffs of Cres. We have not been there since.", "Ruža wants to see it. I... want to see it too. Lead us there, {mira}, and hunt beside us."])
+xp = 70
+reputation_points = 25
+steps = Array[ExtResource("2_step")]([SubResource("Resource_s01"), SubResource("Resource_s02")])

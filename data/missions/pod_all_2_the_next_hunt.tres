@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_missi"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_step"]
+[ext_resource type="Script" path="res://scenes/missions/steps/choice_step.gd" id="3_choic"]
+[ext_resource type="Script" path="res://scenes/missions/data/choice_option.gd" id="4_optio"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="5_swim_"]
+
+[sub_resource type="Resource" id="Resource_s01"]
+script = ExtResource("4_optio")
+answer = "At the Srakane!"
+flag = "hunt_srakane"
+pod_points = Dictionary[String, int]({
+"far": 10
+})
+lines = Array[String](["The far pod's sea. Grom will be proud, and Vela will want to show you her games."])
+
+[sub_resource type="Resource" id="Resource_s02"]
+script = ExtResource("4_optio")
+answer = "In the channel of Osor!"
+flag = "hunt_osor"
+pod_points = Dictionary[String, int]({
+"cliff": 10
+})
+lines = Array[String](["The cliff pod's channel. Vela will be proud, and Grom will want to show you his games."])
+
+[sub_resource type="Resource" id="Resource_s03"]
+script = ExtResource("3_choic")
+options = Array[ExtResource("4_optio")]([SubResource("Resource_s01"), SubResource("Resource_s02")])
+speaker = "nona"
+lines = Array[String](["Where do the three pods hunt next?"])
+objective = "Tell Nona where the three pods hunt next."
+
+[sub_resource type="Resource" id="Resource_s04"]
+script = ExtResource("5_swim_")
+character = "vela"
+objective = "Tell Vela."
+speaker = "vela"
+done_lines = Array[String](["So be it. The channel and the open sea are one sea now."])
+
+[resource]
+script = ExtResource("1_missi")
+id = "the_next_hunt"
+number = 2
+title = "The next hunt"
+story = false
+giver = "nona"
+reputation = 11
+pod = "all"
+standing = 4
+after = "the_great_gathering"
+offer = Array[String](["The three pods want to hunt together again next moon. But where? Grom says the Srakane. Vela says the channel of Osor.", "They both said: let {mira} decide. You choose, little one. Whichever you choose, the other pod will be glad too."])
+xp = 60
+reputation_points = 15
+steps = Array[ExtResource("2_step")]([SubResource("Resource_s03"), SubResource("Resource_s04")])

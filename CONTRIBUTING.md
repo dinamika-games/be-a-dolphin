@@ -245,6 +245,8 @@ The game must keep 30 frames a second on a weak integrated card (an Intel UHD 63
 $GODOT --headless --path . --script dev/missions/play_missions.gd -- --pace=typical   # or few, many; --seed=N
 ```
 
+`--choices=first|second|seeded` is how the bot answers the choices of the missions, and `--every` lets it play on after the story until every mission open on its path is done once (it goes first to whoever offers a mission it has not done, `Bot.prefers_new`); the continuous integration plays first and second, so that every mission lies on one of the two paths. A `ChoiceStep` asks Mira to choose between `ChoiceOption`s: each sets a flag (`Session.flags`), may give pod points, and splices its own steps into the mission; a mission opens or stays shut by the flags (`requires_flags`, `excludes_flags`), and `after` holds for story missions too. Besides, a mission may rescue (`RescueStep`), leap (`LeapStep`), ride a bow wave (`BowRideStep`), and count without taking (`CollectStep.take = false`). The missions are planned in `MISSIONS.md` (200 of them, over the regions to come); those of Lošinj that need no new region or model are authored in `data/missions/`. `dev/rules/test_choices.gd` and `dev/rules/test_steps.gd` test the choices and the new steps.
+
 ## The dolphin models
 
 The dolphins are two models of one rig: `scenes/sea/dolphin/dolphin.glb` (detailed, for Mira and anyone near) and `dolphin_far.glb` (light, for the distance).

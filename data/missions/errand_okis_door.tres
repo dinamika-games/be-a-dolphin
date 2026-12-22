@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_missi"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_step"]
+[ext_resource type="Script" path="res://scenes/missions/steps/collect_step.gd" id="3_colle"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="4_swim_"]
+
+[sub_resource type="Resource" id="Resource_s01"]
+script = ExtResource("3_colle")
+thing = "crate"
+place = "octopus_rocks"
+count = 1
+spread = 8.0
+objective = "Push the crate off Oki's den."
+
+[sub_resource type="Resource" id="Resource_s02"]
+script = ExtResource("4_swim_")
+character = "yellow_boat"
+objective = "Bring the crate to the yellow boat."
+speaker = "yellow_boat"
+done_lines = Array[String](["A fish crate! We'll take it ashore. Iva brought Lina home, by the way."])
+
+[sub_resource type="Resource" id="Resource_s03"]
+script = ExtResource("4_swim_")
+character = "oki"
+radius = 10.0
+objective = "Tell Oki the door is open. Slowly!"
+speaker = "oki"
+done_lines = Array[String](["My door! Come back sometime. I will show you something."])
+
+[resource]
+script = ExtResource("1_missi")
+id = "okis_door"
+title = "Oki's door"
+story = false
+giver = "oki"
+reputation = 5
+after = "two_calls"
+requires_flags = Array[String](["first_oki"])
+offer = Array[String](["You came first. Nobody ever comes first to an octopus.", "The crate is on my door. Push it off, and take it to the yellow boat, so it does not fall again."])
+xp = 30
+reputation_points = 8
+steps = Array[ExtResource("2_step")]([SubResource("Resource_s01"), SubResource("Resource_s02"), SubResource("Resource_s03")])

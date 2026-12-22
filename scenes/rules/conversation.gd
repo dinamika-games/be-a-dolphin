@@ -20,9 +20,13 @@ var answers := PackedStringArray()
 ## The answer chosen now (0 left, 1 right), and the one confirmed (-1 none yet).
 var selected := 1
 var chosen := -1
-## What the game does when it is over: "offer" (a mission), "lines", "pick" (a step of experience).
+## What the game does when it is over: "offer" (a mission), "lines", "pick" (a
+## step of experience), "choice" (a choice of a mission under way: ChoiceStep).
 var purpose := "lines"
 var mission: Mission = null
+## The choice asked, and the run of its mission.
+var choice: ChoiceStep = null
+var run: MissionRun = null
 var time := 0.0
 
 

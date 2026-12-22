@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_missi"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_step"]
+[ext_resource type="Script" path="res://scenes/missions/steps/herd_step.gd" id="3_herd"]
+
+[sub_resource type="Resource" id="Resource_s01"]
+script = ExtResource("3_herd")
+fish = "sardine"
+count = 16
+from = "east_sea"
+to = "osor"
+helper = "vela"
+objective = "Herd the sardines to the three pods at Osor."
+speaker = "vela"
+done_lines = Array[String](["The far pod in our channel, hunting beside us. My old ones cried, {mira}. The good kind of crying."])
+
+[resource]
+script = ExtResource("1_missi")
+id = "hunt_in_the_channel"
+number = 5
+title = "The hunt in the channel"
+story = false
+giver = "vela"
+reputation = 11
+pod = "cliff"
+standing = 4
+after = "the_next_hunt"
+requires_flags = Array[String](["hunt_osor"])
+offer = Array[String](["You chose our channel. Then lead the hunt. Bring the sardines up to Osor, and the three pods will be waiting."])
+xp = 90
+reputation_points = 30
+steps = Array[ExtResource("2_step")]([SubResource("Resource_s01")])

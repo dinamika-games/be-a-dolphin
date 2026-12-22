@@ -2,8 +2,11 @@ class_name MissionRun
 extends RefCounted
 
 ## A mission being played: which step, and what the steps keep while they run.
+## The run has its own list of steps, the mission's at first: a choice
+## (ChoiceStep) puts the steps of the answer picked in after itself.
 
 var mission: Mission = null
+var steps: Array[MissionStep] = []
 var index := 0
 var state: Dictionary = {}
 var time := 0.0
@@ -11,11 +14,12 @@ var time := 0.0
 
 func _init(of: Mission) -> void:
     mission = of
+    steps = of.steps.duplicate()
 
 
 func current() -> MissionStep:
-    return mission.steps[index] if index < mission.steps.size() else null
+    return steps[index] if index < steps.size() else null
 
 
 func is_done() -> bool:
-    return index >= mission.steps.size()
+    return index >= steps.size()

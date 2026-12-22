@@ -44,9 +44,15 @@ static func takes_part(creature: Creature) -> bool:
 ## sent to it: Boats.is_sought.)
 ## Whether `creature` steers clear of Mira: not a boat that stays where it is
 ## (one waiting for a child fallen overboard would steer away from Mira
-## bringing it back).
+## bringing it back), nor a boat whose bow wave a mission has her ride
+## (BowRideStep: she is just in front of it).
 static func avoids_mira(creature: Creature) -> bool:
-    return not (creature.kind == "shark" or creature.it or _anchored(creature))
+    return not (
+        creature.kind == "shark"
+        or creature.it
+        or _anchored(creature)
+        or creature.has_meta("bow_ridden")
+    )
 
 
 ## Sets `avoid` (a direction to add to the aim, with its weight as its length)

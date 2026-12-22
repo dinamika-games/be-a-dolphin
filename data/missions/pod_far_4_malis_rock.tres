@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_missi"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_step"]
+[ext_resource type="Script" path="res://scenes/missions/steps/follow_step.gd" id="3_follo"]
+[ext_resource type="Script" path="res://scenes/missions/steps/stay_near_step.gd" id="4_stay_"]
+
+[sub_resource type="Resource" id="Resource_s01"]
+script = ExtResource("3_follo")
+leader = "grom"
+route = Array[String](["susak_shelf", "srakane"])
+keep_within = 30.0
+objective = "Swim with Grom to Mali's rock."
+
+[sub_resource type="Resource" id="Resource_s02"]
+script = ExtResource("4_stay_")
+character = "grom"
+route = Array[String](["srakane"])
+seconds = 20.0
+within = 20.0
+objective = "Stay with Grom a while: {seconds} s more."
+speaker = "grom"
+done_lines = Array[String](["He blew bubble rings here, round and round. ...It is good to remember him with someone, {mira}."])
+
+[resource]
+script = ExtResource("1_missi")
+id = "malis_rock"
+number = 4
+title = "Mali's rock"
+story = false
+giver = "grom"
+reputation = 11
+pod = "far"
+standing = 3
+after = "the_net_that_took_mali"
+offer = Array[String](["There is a rock off the Srakane where Mali liked to play. I never go there.", "Will you swim there with me? You don't have to say anything."])
+xp = 70
+reputation_points = 25
+steps = Array[ExtResource("2_step")]([SubResource("Resource_s01"), SubResource("Resource_s02")])

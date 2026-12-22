@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_missi"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_step"]
+[ext_resource type="Script" path="res://scenes/missions/steps/follow_step.gd" id="3_follo"]
+
+[sub_resource type="Resource" id="Resource_s01"]
+script = ExtResource("3_follo")
+leader = "brko"
+route = Array[String](["veli_losinj_out", "east_sea", "south_cape", "veli_losinj_out"])
+keep_within = 25.0
+objective = "Keep up with Brko round the south cape."
+speaker = "brko"
+done_lines = Array[String](["Hm. You kept up. Don't tell the others I was out of breath."])
+
+[resource]
+script = ExtResource("1_missi")
+id = "keep_up_with_brko"
+title = "Keep up with Brko"
+story = false
+giver = "brko"
+reputation = 9
+after = "the_great_shoal"
+offer = Array[String](["A hunt leader must be fast. Let's see if you can keep up with me. Round the south cape and back!"])
+xp = 25
+reputation_points = 7
+again_after = 300.0
+steps = Array[ExtResource("2_step")]([SubResource("Resource_s01")])
