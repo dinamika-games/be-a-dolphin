@@ -14,8 +14,9 @@ extends Node3D
 ##
 ## The 3D world: x to the east, y up, z to the south (z = -y of the rules).
 
-## The legs stand this deep (metres below the water) ...
-const FOOT := -4.5
+## The legs reach this deep (metres below the water: into the sea bed, so
+## that they do not end in the open water) ...
+const FOOT := -12.0
 ## ... and the opening is this high over the water, for a span of 9 m (it
 ## grows with the span).
 const HEIGHT := 5.5

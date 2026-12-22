@@ -61,5 +61,6 @@ void fragment() {
 	float veil = mix(0.0, 0.55, smoothstep(0.5, 5.0, depth));
 	ALBEDO = mix(colour, sea, veil);
 	// It comes out of the surface softly, and its edges thin out in the water.
-	ALPHA = smoothstep(0.0, 0.15, depth) * under_water_edge(NORMAL, VIEW, p);
+	// Its foot fades into the water rather than ending on a line.
+	ALPHA = smoothstep(0.0, 0.15, depth) * (1.0 - smoothstep(2.0, 6.0, depth)) * under_water_edge(NORMAL, VIEW, p);
 }

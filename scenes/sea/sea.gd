@@ -51,6 +51,10 @@ const FOG_BEGIN := 220.0
 const FOG_END := 800.0
 ## The animals and the boats are drawn only this near; the haze hides them past it.
 const CREATURES_DRAWN_TO := 320.0
+## The wakes of this many boats at most are drawn (the nearest).
+const WAKES := 6
+## The legs of this many rock arches at most foam the water (water.gdshader).
+const ARCH_LEGS := 8
 
 ## The summer sun of the morning, from the south-east.
 const SUN_ROTATION := Vector3(-0.8378, 2.618, 0.0)
@@ -347,6 +351,7 @@ func _process(delta: float) -> void:
     _small_life.draw(dt)
     _draw_things()
     _draw_splashes(dt)
+    _draw_wakes()
     _follow(dt)
     _circle_vultures(dt)
 
@@ -439,6 +444,17 @@ func _build_sea() -> void:
     water_material.set_shader_parameter("noise_map", _noise(false))
     water_material.set_shader_parameter("wave_map", _noise(true))
     water_material.set_shader_parameter("to_sun", _to_sun)
+    # The legs of the rock arches, which stand in the open water, for its
+    # foam where it meets rock (water.gdshader: ARCH_LEGS of them at most).
+    var legs: Array[Vector4] = []
+    var arches := world.caves.arches
+    for k in ARCH_LEGS:
+        if arches != null and k < arches.legs.size():
+            var leg := arches.legs[k]
+            legs.append(Vector4(leg.x, -leg.y, RockArches.LEG, 0.0))
+        else:
+            legs.append(Vector4(0.0, 0.0, -1.0, 0.0))
+    water_material.set_shader_parameter("arch_legs", legs)
     water_mesh.material = water_material
     _water.mesh = water_mesh
     _water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -786,6 +802,48 @@ func _pose_view(creature: Creature, view: Node3D, dt: float) -> void:
         var right := creature.forward().cross(to_mira) < 0.0
         (view.get_node("FlankRight") as Node3D).visible = near and aside and right
         (view.get_node("FlankLeft") as Node3D).visible = near and aside and not right
+
+
+## The wakes of the boats under way nearest the camera, for water.gdshader
+## (WAKES of them at most): where each is, which way it heads, how long it is
+## and how fast it goes (of its cruise); and where the players swim.
+func _draw_wakes() -> void:
+    var near: Array[Creature] = []
+    var from := Vector2(camera.global_position.x, -camera.global_position.z)
+    for creature in world.creatures:
+        if (
+            creature.kind == "boat"
+            and creature.speed > 0.3
+            and creature.position.distance_to(from) < CREATURES_DRAWN_TO
+        ):
+            near.append(creature)
+    near.sort_custom(
+        func(a: Creature, b: Creature) -> bool:
+            return a.position.distance_squared_to(from) < b.position.distance_squared_to(from)
+    )
+    var places: Array[Vector4] = []
+    var shapes: Array[Vector4] = []
+    for k in WAKES:
+        if k < near.size():
+            var boat := near[k]
+            var ahead := boat.forward()
+            places.append(Vector4(boat.position.x, -boat.position.y, ahead.x, -ahead.y))
+            shapes.append(
+                Vector4(boat.length, clampf(boat.speed / maxf(boat.cruise, 0.1), 0.0, 1.0), 0, 0)
+            )
+        else:
+            places.append(Vector4.ZERO)
+            shapes.append(Vector4.ZERO)
+    var material := _water.mesh.surface_get_material(0) as ShaderMaterial
+    material.set_shader_parameter("wake_count", mini(near.size(), WAKES))
+    material.set_shader_parameter("wake_places", places)
+    material.set_shader_parameter("wake_shapes", shapes)
+    # Where the players swim: no foam of rock on them.
+    var mira := world.swimmer.position
+    var second := mira
+    if split != null and split.partner != null:
+        second = split.partner.swimmer.position
+    material.set_shader_parameter("players", Vector4(mira.x, -mira.y, second.x, -second.y))
 
 
 func _draw_things() -> void:
