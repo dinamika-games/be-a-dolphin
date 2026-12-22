@@ -18,6 +18,8 @@ const TALK := Rect2(520.0, 150.0, 880.0, 150.0)
 const INK := Color(0.05, 0.12, 0.2)
 const PAPER := Color(0.97, 0.95, 0.88, 0.95)
 const GOLD := Color(0.98, 0.76, 0.18)
+## The colours of the cliff pod and the far pod.
+const POD_COLOURS := {"cliff": Color(0.96, 0.84, 0.62), "far": Color(0.55, 0.8, 1.0)}
 const SKY := Color(0.55, 0.85, 1.0)
 const HEALTHY := Color(0.45, 0.9, 0.55)
 const LEFT_ELBOW := 7
@@ -88,6 +90,23 @@ func on_event(event: Dictionary) -> void:
             _toast(tr("A new place!"), SKY)
         "chased":
             _toast(tr("The shark turns back to the open sea!"), GOLD)
+        "standing":
+            _toast(
+                tr("+{points} with {pod}").format(
+                    {"points": event["amount"], "pod": tr(Pods.TITLES[event["pod"]]).to_lower()}
+                ),
+                POD_COLOURS[event["pod"]]
+            )
+        "standing_step":
+            _toast(
+                tr("{pod}: {name}!").format(
+                    {"pod": tr(Pods.TITLES[event["pod"]]), "name": tr(str(event["name"]))}
+                ),
+                POD_COLOURS[event["pod"]],
+                2.0
+            )
+        "peace":
+            _toast(tr("The three pods are one again!"), GOLD, 2.5)
     if world == null:
         return
 
@@ -205,7 +224,9 @@ func _draw_portrait(world: World) -> void:
     var left := 190.0
     _text(
         Vector2(left, 58.0),
-        tr("{name}, level {level}").format({"name": tr("Mira"), "level": world.experience.level}),
+        tr("{name}, level {level}").format(
+            {"name": Talk.names()["mira"], "level": world.experience.level}
+        ),
         30,
         Color.WHITE
     )
@@ -221,8 +242,24 @@ func _draw_portrait(world: World) -> void:
     # Her health: red when low.
     var share := world.care.health / Care.HEALTH
     _bar(Rect2(left, 160.0, 300.0, 10.0), share, Color(1.0, 0.35, 0.3) if share < 0.35 else HEALTHY)
+    # Her standing with the other pods, once she has met them.
+    var y := 196.0
+    for pod: String in Pods.OTHERS:
+        if int(world.pods.points[pod]) <= 0:
+            continue
+        var colour: Color = POD_COLOURS[pod]
+        _text(
+            Vector2(left, y),
+            tr("{pod}: {name}").format(
+                {"pod": tr(Pods.TITLES[pod]), "name": tr(world.pods.step_name(pod))}
+            ),
+            20,
+            colour
+        )
+        _bar(Rect2(left, y + 6.0, 300.0, 8.0), world.pods.bar(pod), colour)
+        y += 36.0
     if world.carrying != "":
-        _text(Vector2(left, 194.0), tr("Carrying a treasure"), 22, GOLD)
+        _text(Vector2(left, y + 4.0), tr("Carrying a treasure"), 22, GOLD)
 
 
 ## The screen goes dark as Mira faints, and light again by the veterinarian.

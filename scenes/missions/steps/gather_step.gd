@@ -7,6 +7,8 @@ extends MissionStep
 @export var places: Array[String] = []
 @export var group := 3
 @export var home := ""
+## The pod of each place's group (Pods), when not Mira's own.
+@export var pods: Array[String] = []
 
 
 func begin(world: World, run: MissionRun) -> void:
@@ -19,6 +21,8 @@ func begin(world: World, run: MissionRun) -> void:
             )
             var dolphin := world.spawn_dolphin(at)
             dolphin.home = at
+            if pods.size() > groups.size():
+                dolphin.pod = pods[groups.size()]
             dolphin.mode = Creature.Mode.IDLE
             members.append(dolphin)
         groups.append(members)

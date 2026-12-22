@@ -82,6 +82,12 @@ const TREASURES := {
     "box": ["sailor_box", 2.0, false],
 }
 
+## The kinds whose model has variants (assets/models/<folder>/<file>_02..06.glb,
+## their parts named as the model's, after the file's name): a creature of the
+## kind (not a character, who has its own) gets one of them, or the model.
+const VARIANTS := {"blue_shark": "sharks", "jegi_conger": "congers"}
+const VARIANT_COUNT := 5
+
 ## The fish which have a model of their own: assets/models/<kind>.glb, one mesh.
 const FISH_FILES := ["mullet", "sea_bream", "sardine", "garfish", "flatfish", "hake"]
 
@@ -144,10 +150,19 @@ static func _extent_of(model: Node3D, axis: int) -> float:
 static func make(kind: String, id: String, length: float, colour: Color) -> Node3D:
     for key: String in [id, kind]:
         if FILES.has(key):
-            var path := "%s/%s.glb" % [DIRECTORY, FILES[key]]
+            var file: String = FILES[key]
+            if key == kind and VARIANTS.has(file):
+                var n := randi() % (VARIANT_COUNT + 1)
+                var variant := "%s/%s_%02d" % [VARIANTS[file], file, n + 1]
+                if n > 0 and ResourceLoader.exists("%s/%s.glb" % [DIRECTORY, variant]):
+                    file = variant
+            var path := "%s/%s.glb" % [DIRECTORY, file]
             if ResourceLoader.exists(path):
                 var scene: PackedScene = load(path)
                 var model: Node3D = scene.instantiate()
+                # A variant's parts are named after its file: as the model's.
+                for part: Node in model.get_children():
+                    part.name = part.name.trim_prefix(file.get_file() + "_")
                 # The made models face +Z; ours face -Z. Scaled to the length
                 # the creature has in the game.
                 var holder := Node3D.new()

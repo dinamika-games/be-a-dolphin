@@ -12,6 +12,7 @@ const MODEL_LENGTH := 5.81
 const CLOSE_SCENE := preload("res://scenes/sea/dolphin/dolphin.glb")
 const FAR_SCENE := preload("res://scenes/sea/dolphin/dolphin_far.glb")
 const SKIN_SHADER := preload("res://scenes/sea/dolphin/dolphin.gdshader")
+const POD_SHADER := preload("res://scenes/sea/dolphin/pod_dolphin.gdshader")
 ## How deep the middle of the body swims at the surface, in body lengths.
 const AWASH := 0.06
 
@@ -23,9 +24,19 @@ var _skeleton: Skeleton3D = null
 var _materials: Array[ShaderMaterial] = []
 
 
-## A dolphin `length` metres long, the close model or the far one, with its grey.
-func _init(metres: float = 2.5, close: bool = true, grey: Color = Color(0.42, 0.5, 0.58)) -> void:
+## A dolphin `length` metres long, the close model or the far one, with its grey;
+## or, near, the body of a dolphin of the pods (`body_name`, PodLooks) with its traits.
+func _init(
+    metres: float = 2.5,
+    close: bool = true,
+    grey: Color = Color(0.42, 0.5, 0.58),
+    body_name: String = "",
+    traits: Dictionary = {}
+) -> void:
     length = metres
+    if close and body_name != "":
+        _wear(body_name, traits)
+        return
     _model = (CLOSE_SCENE if close else FAR_SCENE).instantiate()
     # The snout from -X to -Z, the forward of this node.
     _model.rotation = Vector3(0.0, -PI * 0.5, 0.0)
@@ -46,6 +57,42 @@ func _init(metres: float = 2.5, close: bool = true, grey: Color = Color(0.42, 0.
     var found := _model.find_children("*", "Skeleton3D", true, false)
     assert(found.size() == 1, "the dolphin model must have one skeleton")
     _skeleton = found[0]
+
+
+func _wear(body_name: String, traits: Dictionary) -> void:
+    var scene: PackedScene = load("%s/%s.glb" % [PodLooks.DIRECTORY, body_name])
+    _model = scene.instantiate()
+    _model.rotation = Vector3(0.0, -PI * 0.5, 0.0)
+    _model.scale = Vector3.ONE * (length / MODEL_LENGTH)
+    add_child(_model)
+    for mesh_instance: MeshInstance3D in _model.find_children("*", "MeshInstance3D", true, false):
+        for surface in mesh_instance.mesh.get_surface_count():
+            var imported := mesh_instance.mesh.surface_get_material(surface) as BaseMaterial3D
+            # The eyes keep their own dark, wet look.
+            if imported == null or imported.albedo_texture == null:
+                continue
+            var material := ShaderMaterial.new()
+            material.shader = POD_SHADER
+            material.set_shader_parameter("albedo_texture", imported.albedo_texture)
+            for trait_name: String in traits:
+                material.set_shader_parameter(trait_name, traits[trait_name])
+            mesh_instance.set_surface_override_material(surface, material)
+            _materials.append(material)
+    _skeleton = _model.find_children("*", "Skeleton3D", true, false)[0]
+
+
+## Set a uniform of its skin (the traits of pod_dolphin.gdshader, the nicks).
+func set_skin(parameter: String, value: Variant) -> void:
+    for material in _materials:
+        material.set_shader_parameter(parameter, value)
+
+
+## The meshes of its skin (to measure the body, e.g. where its fin is).
+func skin_meshes() -> Array[Mesh]:
+    var result: Array[Mesh] = []
+    for mesh_instance: MeshInstance3D in _model.find_children("*", "MeshInstance3D", true, false):
+        result.append(mesh_instance.mesh)
+    return result
 
 
 ## Place it: `at` on the sea (x east, y north of the rules), its heading (from

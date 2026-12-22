@@ -6,26 +6,22 @@ extends Node3D
 ## The rules are the World (scenes/rules/); this scene only feeds it what the
 ## player does and draws what it holds.
 ##
+## It plays the session chosen on the start screen (Session.current, scenes/
+## start/): its dolphins, their names and looks, one player or two (then the
+## screen is split, SplitScreen), and it saves into it. Run on its own, it
+## goes on with the session played last.
+##
 ## Run with `-- --no-camera` to swim with the keyboard. The test scenes
 ## (scenes/tests/) instance this scene with the settings below: a new voyage,
 ## the bot at the fins, or Mira right in front of something to look at.
 
 const REGION := "res://data/regions/losinj/region.tres"
-const SAVE := "user://voyage.json"
+const START := "res://scenes/start/start.tscn"
 ## Things farther than this are not drawn.
 const DRAW_REACH := 450.0
 ## The detailed dolphin model is used this near; farther, the light one, posed less often.
 const CLOSE_REACH := 90.0
 ## Fish are drawn this near only.
-const FISH_REACH := 160.0
-const FISH_COLOURS := {
-    "mullet": Color(0.62, 0.66, 0.7),
-    "sea_bream": Color(0.78, 0.8, 0.78),
-    "sardine": Color(0.45, 0.62, 0.75),
-    "garfish": Color(0.4, 0.65, 0.55),
-    "flatfish": Color(0.72, 0.65, 0.5),
-    "hake": Color(0.55, 0.56, 0.6),
-}
 ## The game is drawn at 1920 x 1080 and scaled up to the screen as a whole
 ## (project.godot, window/stretch/mode="viewport"), in one copy: a 4K screen
 ## would cost four times as much to fill. When the frame rate drops anyway, the
@@ -71,14 +67,16 @@ const OCTOPUS_SHADER := preload("res://scenes/sea/view/octopus.gdshader")
 
 ## Start a new voyage instead of going on with the saved one.
 @export var new_voyage := false
-## Keep the voyage in user://voyage.json (the test scenes leave it alone).
+## Save into the session (the test scenes leave the sessions alone).
 @export var saves := true
+## How many play: 1 or 2, or 0 for as many as the session has.
+@export_range(0, 2) var players := 0
 ## The bot plays by itself (and never saves), at this pace: few, typical or
 ## many supermans.
 @export var autopilot := false
 @export_enum("few", "typical", "many") var pace := "typical"
 ## Start right in front of something to look at: a place, a character, one
-## of the small life (jelly, seahorse, pen_shell, lobster, gorgonian,
+## of the small life (jelly, seahorse, pen_shell, lobster, weever, gorgonian,
 ## crevice, octopus), litter, castaway for a child just fallen off a sailing boat,
 ## coast:<place> for the coast nearest to the place, pier:<n> for the side of
 ## the n-th pier, or lighthouse:<n> for the n-th lighthouse
@@ -96,6 +94,9 @@ var camera := Camera3D.new()
 ## (_build_smoothing).
 var view := SubViewport.new()
 var mira: DolphinModel = null
+## The session played (Session.current), and the second player's half (or null).
+var session: Session = null
+var split: SplitScreen = null
 
 var _views: Dictionary = {}  # Creature -> Node3D
 var _thing_views: Array[Node3D] = []
@@ -118,29 +119,29 @@ var _noises := {}
 
 var _vultures: Array[Node3D] = []
 var _vulture_centre := Vector3.ZERO
-## The fish of each kind are drawn together, as one multimesh: by their model
-## (assets/models/<kind>.glb, see Models.fish_mesh) or, until it exists, as a
-## tinted shape.
-var _fish_views := {}
+## The fish (FishViews).
+var _fish := FishViews.new()
 var _small_life: SmallLife
 ## The rigged octopuses among the characters (Oki), by creature.
 var _octopuses: Dictionary = {}
 
 
 func _ready() -> void:
+    _take_session()
     _set_up_resolution()
     var data: RegionData = load(REGION)
     world = World.new(data, MissionRunner.load_catalog(), int(Time.get_unix_time_from_system()))
-    if saves and not new_voyage and FileAccess.file_exists(SAVE):
-        var saved: Variant = JSON.parse_string(FileAccess.get_file_as_string(SAVE))
-        if saved is Dictionary:
-            world.from_dict(saved)
+    if not new_voyage and not session.world.is_empty():
+        world.from_dict(session.world)
     world.begin()
     if start_at != "":
-        _start_at(start_at)
+        StartAt.place(world, start_at, _small_life)
     if autopilot:
         bot = Bot.new(pace)
-    controls = SwimControls.new(get_node_or_null("/root/Vision/Service"))
+    var vision := get_node_or_null("/root/Vision/Service")
+    if vision != null:
+        vision.call("SetPlayerCount", session.player_count())
+    controls = SwimControls.new(vision, 0, session.player_count())
 
     _build_environment()
     var islands := Islands.new()
@@ -154,17 +155,18 @@ func _ready() -> void:
     _build_vultures()
     _build_nets()
     _build_wrecks()
-    mira = DolphinModel.new(Swimmer.LENGTH, true, Color(0.44, 0.52, 0.6))
+    mira = DolphinLook.model(session.players[0], Swimmer.LENGTH)
     add_child(mira)
     _chase = ChaseCamera.new(world.region, islands.cliffs, world.swimmer.heading)
-    camera.fov = 58.0
+    camera.fov = 58.0 if split == null else SplitScreen.FOV
     # Nothing past the fog is drawn.
     camera.far = FOG_END + 150.0
     camera.near = 0.3
     _build_view()
     view.add_child(camera)
     camera.make_current()
-    _build_fish()
+    add_child(_fish)
+    _fish.build(_to_sun)
     var seagrass := Seagrass.new()
     add_child(seagrass)
     seagrass.build(world, _noise(false))
@@ -177,9 +179,16 @@ func _ready() -> void:
     var vets := Vets.new()
     add_child(vets)
     vets.build(world, islands, camera)
+    add_child(CaveView.new(self))
     # The crevices are only known once the small life is built.
     if start_at in ["crevice", "octopus", "jegi", "oki"]:
-        _start_at(start_at)
+        StartAt.place(world, start_at, _small_life)
+    if split != null:
+        add_child(split)
+        split.build(self, session.players[1], islands.cliffs, vision)
+        if not new_voyage:
+            split.partner.from_dict(world, session.partner)
+        _apply_resolution()
 
     _build_smoothing()
     var layer := CanvasLayer.new()
@@ -188,115 +197,47 @@ func _ready() -> void:
     _hud.sea = self
     layer.add_child(_hud)
     _hud.visible = shows_hud
+    if split != null and shows_hud:
+        split.show_overlay(layer)
 
 
-## For screenshots: Mira starts a few metres from a place, a character, the
-## first jellyfish ("jelly"), seahorse ("seahorse"), pen shell ("pen_shell")
-## lobster ("lobster") or sea fan ("gorgonian"), or a child just fallen off a
-## sailing boat ("castaway"), facing it; or fainted ("vet").
-func _start_at(what: String) -> void:
-    if what == "vet":  # Hurt too badly at once: the nearest veterinarian treats her.
-        world.care.hurt(world, Care.HEALTH)
-        return
-    # coast:<place>: off the coast nearest to the place, facing it.
-    if what.begins_with("coast:") and world.region.has_place(what.substr(6)):
-        var at := world.region.place(what.substr(6))
-        for k in 400:
-            if world.region.distance(at) < 18.0:
-                break
-            at -= world.region.away_from_coast(at) * 2.0
-        world.swimmer.position = at
-        var toward := -world.region.away_from_coast(at)
-        world.swimmer.heading = atan2(toward.x, toward.y)
-        world.swimmer.speed = 0.0
-        return
-    var target := Vector2.INF
-    # Far enough to see the whole of somebody big (the ferry).
-    var away := 6.0
-    # pier:<n>: off its side, looking at it and at the harbour behind.
-    if what.begins_with("pier:") and int(what.substr(5)) < world.region.piers.size():
-        var pier: Dictionary = world.region.piers[int(what.substr(5))]
-        var out: Vector2 = pier["out"]
-        var middle: Vector2 = pier["root"] + out * 14.0
-        var from := middle + Vector2(-out.y, out.x) * 24.0 + out * 10.0
-        if world.region.is_land(from):
-            from = middle - Vector2(-out.y, out.x) * 24.0 + out * 10.0
-        world.swimmer.position = from
-        var to := middle - from
-        world.swimmer.heading = atan2(to.x, to.y)
-        world.swimmer.speed = 0.0
-        return
-    if what.begins_with("lighthouse:") and int(what.substr(11)) < Islands.LIGHTHOUSES.size():
-        target = (
-            Islands
-            . lighthouse_spot(world.region, Islands.LIGHTHOUSES[int(what.substr(11))][1], 4.0)[0]
-        )
-        away = 40.0
-    if what == "jelly" and not world.drifters.jellies.is_empty():
-        target = world.drifters.jellies[0]
-    elif what == "seahorse" and not world.drifters.seahorses.is_empty():
-        target = world.drifters.seahorses[0]
-    elif what == "pen_shell" and not world.drifters.pen_shells.is_empty():
-        target = world.drifters.pen_shells[0]
-    elif what == "lobster" and not world.drifters.lobsters.is_empty():
-        target = world.drifters.lobsters[0]
-    elif what == "crevice" and _small_life != null and not _small_life.crevices.is_empty():
-        # The one farthest out, clear of the cliffs.
-        target = _small_life.crevices[0]
-        for crevice in _small_life.crevices:
-            if world.region.distance(crevice) > world.region.distance(target):
-                target = crevice
-        away = 5.0
-    elif what == "octopus" and _small_life != null and not _small_life.octopuses.is_empty():
-        target = _small_life.octopuses[0].position
-        away = 4.0
-    elif what == "litter":
-        # The nearest piece of litter (strewn ahead of Mira when there is none).
-        if not world.things.any(func(thing: Dictionary) -> bool: return thing["kind"] == "litter"):
-            world.scatter(
-                "litter", world.swimmer.position + world.swimmer.forward() * 14.0, 14, 9.0
-            )
-        for thing in world.things:
-            var at: Vector2 = thing["position"]
-            var nearer := (
-                at.distance_to(world.swimmer.position) < target.distance_to(world.swimmer.position)
-            )
-            if thing["kind"] == "litter" and (target == Vector2.INF or nearer):
-                target = at
-        away = 5.0
-    elif what in ["crevice", "octopus"]:
-        return
-    elif what == "gorgonian" and not world.drifters.gorgonians.is_empty():
-        target = world.drifters.gorgonians[0]
-    elif what == "castaway":
-        target = world.fall_overboard(world.character("sailing_1")).position
-        # Not so near that she takes hold of Mira at once.
-        away = 8.0
-    elif world.characters.has(what):
-        target = world.character(what).position
-        away = maxf(away, world.character(what).length * 0.8)
-        if _small_life != null and _small_life.homes.has(what):
-            target = _small_life.homes[what]["at"]
-    elif world.region.has_place(what):
-        target = world.region.place(what)
-    if target == Vector2.INF:
-        push_error("No place, character, jelly or seahorse called %s" % what)
-        return
-    for angle in range(0, 360, 30):
-        var from := target - Vector2.from_angle(deg_to_rad(angle)) * away
-        if not world.region.is_land(from):
-            world.swimmer.position = from
-            var to := target - from
-            world.swimmer.heading = atan2(to.x, to.y)
-            world.swimmer.speed = 0.0
-            return
+## The session to play: the one chosen on the start screen, or else the one
+## played last (or a new one of Mira, kept only if it saves), with as many
+## players as asked.
+func _take_session() -> void:
+    session = Session.current
+    if session == null:
+        var sessions: Array[Session] = []
+        if saves:
+            sessions = Session.all()
+        if not sessions.is_empty():
+            session = sessions[0]
+        else:
+            var mira_alone: Array[Dictionary] = [Session.new_player(0)]
+            session = Session.make(mira_alone)
+        Session.current = session
+    while players > session.player_count():
+        session.players.append(Session.new_player(session.player_count()))
+    if players == 1:
+        session.players.resize(1)
+    for k in session.player_count():
+        if (session.players[k]["look"] as Dictionary).is_empty():
+            session.players[k]["look"] = DolphinLook.starting(k)
+    if session.player_count() > 1:
+        split = SplitScreen.new()
 
 
 func _unhandled_input(event: InputEvent) -> void:
     controls.on_input(event)
+    if split != null:
+        split.on_input(event)
     if event.is_action_pressed("ui_cancel"):
         _save()
-        get_tree().quit()
+        # Back to the sessions, if the game started there; a test scene ends.
+        if StartScreen.opened:
+            get_tree().change_scene_to_file(START)
+        else:
+            get_tree().quit()
 
 
 ## The game is drawn at 1920 x 1080 (see LEAST_SHARE).
@@ -306,7 +247,11 @@ func _set_up_resolution() -> void:
 
 func _apply_resolution() -> void:
     var screen := get_viewport().get_visible_rect().size
-    view.size = Vector2i(roundi(screen.x * _quality), roundi(screen.y * _quality))
+    # Two players: each half the height of the screen.
+    var high := screen.y * (0.5 if split != null else 1.0)
+    view.size = Vector2i(roundi(screen.x * _quality), roundi(high * _quality))
+    if split != null:
+        split.view.size = view.size
 
 
 ## The 3D view: the same world as the screen's, drawn by the camera into a
@@ -338,17 +283,23 @@ func _build_smoothing() -> void:
     picture.stretch_mode = TextureRect.STRETCH_SCALE
     picture.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
     picture.set_anchors_preset(Control.PRESET_FULL_RECT)
+    if split != null:
+        picture.anchor_bottom = 0.5
     picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
     var material := ShaderMaterial.new()
     material.shader = preload("res://scenes/sea/view/fxaa.gdshader")
     picture.material = material
     layer.add_child(picture)
+    if split != null:
+        split.show_picture(layer, material)
 
 
 ## Where a point of the world shows on the screen (the 3D view may be drawn
 ## smaller than the screen).
 func to_screen(point: Vector3) -> Vector2:
     var screen := get_viewport().get_visible_rect().size
+    if split != null:
+        screen.y *= 0.5
     return camera.unproject_position(point) * screen / Vector2(view.size)
 
 
@@ -384,11 +335,15 @@ func _process(delta: float) -> void:
         bank = bot.bank
         holding = bot.holding
     world.step(dt, supermans, bank, holding)
+    if split != null:
+        split.step(dt)
     for event in world.take_events():
         _on_event(event)
     _draw_mira(dt)
+    if split != null:
+        split.draw(dt)
     _draw_creatures(dt)
-    _draw_fish()
+    _fish.draw(world.fish, world.swimmer.position)
     _small_life.draw(dt)
     _draw_things()
     _draw_splashes(dt)
@@ -401,6 +356,8 @@ func _on_event(event: Dictionary) -> void:
     match str(event["kind"]):
         "stroke":
             mira.stroke()
+        "partner_stroke":
+            split.stroke()
         "leap", "splash", "caught", "ram", "tagged":
             _splash(
                 event.get("at", world.swimmer.position), 1.0 if event["kind"] != "splash" else 1.6
@@ -412,17 +369,10 @@ func _on_event(event: Dictionary) -> void:
 func _save() -> void:
     if not saves or autopilot:
         return
-    # Written whole to a new file first, then moved over the old one.
-    var temporary := SAVE + ".new"
-    var file := FileAccess.open(temporary, FileAccess.WRITE)
-    if file == null:
-        push_warning("Cannot write the voyage to %s" % temporary)
-        return
-    file.store_string(JSON.stringify(world.to_dict(), "  "))
-    file.close()
-    DirAccess.rename_absolute(
-        ProjectSettings.globalize_path(temporary), ProjectSettings.globalize_path(SAVE)
-    )
+    session.world = world.to_dict()
+    if split != null:
+        session.partner = split.partner.to_dict()
+    session.save()
 
 
 func _build_environment() -> void:
@@ -658,49 +608,6 @@ func _circle_vultures(dt: float) -> void:
         Models.swim(vulture, "vulture", time, 0.0)
 
 
-func _build_fish() -> void:
-    for kind: String in Fish.KINDS:
-        var made := Models.fish_mesh(kind)
-        var multimesh := MultiMesh.new()
-        multimesh.transform_format = MultiMesh.TRANSFORM_3D
-        multimesh.use_colors = made == null
-        multimesh.use_custom_data = made != null
-        multimesh.mesh = made if made != null else _fish_shape()
-        multimesh.instance_count = 200
-        multimesh.visible_instance_count = 0
-        var view := MultiMeshInstance3D.new()
-        view.multimesh = multimesh
-        view.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-        view.set_meta("made", made != null)
-        if made != null:
-            view.set_meta("length", Models.length_of_mesh(made))
-            # Each swims with its body and has its own look (fish.gdshader).
-            var material := ShaderMaterial.new()
-            material.shader = load("res://scenes/sea/view/fish.gdshader")
-            material.set_shader_parameter("atlas", Models.made_texture(made))
-            material.set_shader_parameter("head", made.get_aabb().end.z)
-            material.set_shader_parameter("tail", made.get_aabb().position.z)
-            material.set_shader_parameter("flatfish", kind == "flatfish")
-            material.set_shader_parameter("to_sun", _to_sun)
-            view.material_override = material
-        add_child(view)
-        _fish_views[kind] = view
-
-
-func _fish_shape() -> Mesh:
-    var body := SphereMesh.new()
-    body.radius = 0.5
-    body.height = 1.0
-    body.radial_segments = 8
-    body.rings = 4
-    var material := StandardMaterial3D.new()
-    material.vertex_color_use_as_albedo = true
-    material.roughness = 0.3
-    material.metallic_specular = 0.8
-    body.material = material
-    return body
-
-
 func _draw_mira(dt: float) -> void:
     var swimmer := world.swimmer
     mira.scale = Vector3.ONE * world.experience.growth()
@@ -745,7 +652,7 @@ func _make_view(creature: Creature) -> Node3D:
     var model: Node3D = null
     if creature.kind == "dolphin":
         # The characters near Mira get the detailed model.
-        model = DolphinModel.new(creature.length, _is_close(creature), creature.colour)
+        model = PodLooks.dolphin(creature, _is_close(creature))
     elif (
         creature.kind == "octopus"
         and ResourceLoader.exists("%s/%s.glb" % [Models.DIRECTORY, Models.FILES["octopus"]])
@@ -879,44 +786,6 @@ func _pose_view(creature: Creature, view: Node3D, dt: float) -> void:
         var right := creature.forward().cross(to_mira) < 0.0
         (view.get_node("FlankRight") as Node3D).visible = near and aside and right
         (view.get_node("FlankLeft") as Node3D).visible = near and aside and not right
-
-
-func _draw_fish() -> void:
-    var at := world.swimmer.position
-    var counts := {}
-    for one in world.fish:
-        if not one.alive or one.position.distance_to(at) > FISH_REACH:
-            continue
-        var view: MultiMeshInstance3D = _fish_views[one.kind]
-        var multimesh := view.multimesh
-        var count: int = counts.get(one.kind, 0)
-        if count >= multimesh.instance_count:
-            continue
-        var size: float = Fish.KINDS[one.kind]["length"]
-        var flat := one.kind == "flatfish"
-        var depth := -1.6 if flat else -0.5 - 0.3 * sin(one.phase * 3.0)
-        var basis: Basis
-        if bool(view.get_meta("made")):
-            # A made model faces +Z, ours -Z; scaled to the length of its kind,
-            # give or take, and swimming with its body (fish.gdshader).
-            var own := fposmod(one.get_instance_id() * 0.6180339, 1.0)
-            var scale := size / maxf(float(view.get_meta("length")), 0.01) * (0.85 + 0.3 * own)
-            basis = Basis(Vector3.UP, PI - one.heading).scaled_local(Vector3.ONE * scale)
-            var top: float = Fish.KINDS[one.kind]["speed"]
-            multimesh.set_instance_custom_data(count, Color(own, one.speed / top, 0, 0))
-        else:
-            basis = Basis(Vector3.UP, -one.heading).scaled_local(
-                Vector3(size * (0.6 if flat else 0.25), size * (0.1 if flat else 0.3), size) * 1.6
-            )
-            multimesh.set_instance_color(count, FISH_COLOURS.get(one.kind, Color.SILVER))
-        multimesh.set_instance_transform(
-            count, Transform3D(basis, Vector3(one.position.x, depth, -one.position.y))
-        )
-        counts[one.kind] = count + 1
-    for kind: String in _fish_views:
-        (_fish_views[kind] as MultiMeshInstance3D).multimesh.visible_instance_count = counts.get(
-            kind, 0
-        )
 
 
 func _draw_things() -> void:

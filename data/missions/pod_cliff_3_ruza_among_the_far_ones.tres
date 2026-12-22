@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_missi"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_missi"]
+[ext_resource type="Script" path="res://scenes/missions/steps/find_step.gd" id="3_find_"]
+[ext_resource type="Script" path="res://scenes/missions/steps/guide_step.gd" id="4_guide"]
+
+[sub_resource type="Resource" id="Resource_step0"]
+script = ExtResource("3_find_")
+character = "ruza"
+place = "srakane"
+spread = 140.0
+objective = "Find Ruža near the Srakane: listen for her whistle."
+speaker = "ruza"
+done_lines = Array[String](["I only wanted to see the far ones! They're not monsters. One of them showed me where the flatfish hide."])
+
+[sub_resource type="Resource" id="Resource_step1"]
+script = ExtResource("4_guide")
+companions = Array[String](["ruza"])
+place = "osor"
+speed = 5.0
+stay = true
+objective = "Lead Ruža home to Osor."
+speaker = "vela"
+done_lines = Array[String](["She is home. And she says the far ones were kind to her...", "Maybe the old stories are not the whole sea, {mira}."])
+
+[resource]
+script = ExtResource("1_missi")
+id = "ruza_among_the_far_ones"
+number = 3
+title = "Ruža among the far ones"
+story = false
+giver = "vela"
+pod = "cliff"
+standing = 3
+offer = Array[String](["Ruža has swum off again, towards the Srakane, where the far pod hunts.", "If Grom finds her there... Find her, and bring her home!"])
+xp = 80
+reputation_points = 30
+steps = Array[ExtResource("2_missi")]([SubResource("Resource_step0"), SubResource("Resource_step1")])

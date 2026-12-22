@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_missi"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_missi"]
+[ext_resource type="Script" path="res://scenes/missions/steps/hunt_step.gd" id="3_hunt_"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="4_swim_"]
+
+[sub_resource type="Resource" id="Resource_step0"]
+script = ExtResource("3_hunt_")
+count = 4
+objective = "Catch fish for the old ones of the cliff pod: {caught} of {count}."
+
+[sub_resource type="Resource" id="Resource_step1"]
+script = ExtResource("4_swim_")
+character = "vela"
+objective = "Bring the fish to Vela, by Osor."
+speaker = "vela"
+done_lines = Array[String](["The old ones ate well tonight. They asked your name, {mira}."])
+
+[resource]
+script = ExtResource("1_missi")
+id = "fish_for_the_old_ones"
+number = 2
+title = "Fish for the old ones"
+story = false
+giver = "vela"
+pod = "cliff"
+standing = 2
+offer = Array[String](["Our old ones can no longer chase the fast fish, and the far pod hunts the channel empty.", "Bring four fish for the old ones of the cliff pod!"])
+xp = 50
+reputation_points = 20
+steps = Array[ExtResource("2_missi")]([SubResource("Resource_step0"), SubResource("Resource_step1")])

@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_missi"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_missi"]
+[ext_resource type="Script" path="res://scenes/missions/steps/collect_step.gd" id="3_colle"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="4_swim_"]
+
+[sub_resource type="Resource" id="Resource_step0"]
+script = ExtResource("3_colle")
+thing = "litter"
+place = "unije"
+count = 5
+spread = 70.0
+objective = "Bring up the pieces of the old net off Unije: {picked} of {count}."
+
+[sub_resource type="Resource" id="Resource_step1"]
+script = ExtResource("4_swim_")
+character = "grom"
+objective = "Tell Grom the net is gone."
+speaker = "grom"
+done_lines = Array[String](["...Thank you, little one. Nobody ever did that. Not the cliff pod, not Nona's pod. Nobody."])
+
+[resource]
+script = ExtResource("1_missi")
+id = "the_net_that_took_mali"
+number = 3
+title = "The net that took Mali"
+story = false
+giver = "grom"
+pod = "far"
+standing = 3
+offer = Array[String](["Off Unije lie the pieces of the net that took Mali. Every year it takes another fish, another turtle.", "Bring up its pieces, so that it takes nobody again."])
+xp = 80
+reputation_points = 30
+steps = Array[ExtResource("2_missi")]([SubResource("Resource_step0"), SubResource("Resource_step1")])

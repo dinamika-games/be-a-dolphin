@@ -17,6 +17,10 @@ extends Resource
 @export var characters: Array[CharacterData] = []
 ## The other dolphins of the pod, who have no lines (DESIGN.md, section 3).
 @export var pod_size := 8
+## The other pods (Pods): pod -> the place it lives at, and how many it has
+## besides its characters.
+@export var pod_homes: Dictionary[String, String] = {}
+@export var pod_members := 8
 @export var grounds: Array[Ground] = []
 @export var treasures: Array[Treasure] = []
 ## Blooms of mauve stingers: place -> how many jellyfish drift there.
@@ -27,6 +31,8 @@ extends Resource
 @export var pen_shells: Dictionary[String, int] = {}
 ## Spiny lobsters walking on the shallow rocky bottom: place -> how many.
 @export var lobsters: Dictionary[String, int] = {}
+## Greater weevers buried in the sand of the shallows: place -> how many.
+@export var weevers: Dictionary[String, int] = {}
 ## Red sea fans on the rocky bottom near the cliffs: place -> how many.
 @export var gorgonians: Dictionary[String, int] = {}
 ## The sailing boats of the summer, which make bow waves and lose people overboard.

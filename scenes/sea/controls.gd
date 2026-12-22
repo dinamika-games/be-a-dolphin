@@ -1,20 +1,35 @@
 class_name SwimControls
 extends RefCounted
 
-## What the player does, from the camera (the Vision autoload) and the
+## What a player does, from the camera (the Vision autoload) and the
 ## keyboard together: the keyboard always works (the guidelines 20).
 ##
 ## Keyboard: Space (or Up) is a superman, held down it holds the superman at
-## the top; Left and Right bank.
+## the top; Left and Right bank. With two players (DESIGN.md, section 10) the
+## player on the left (player 0: the left half of the mirrored camera picture,
+## the upper half of the screen) swims with W, A and D, the player on the
+## right (player 1) with the arrows and Space.
+
+## The keys of one player alone, and of each of two players: the prefixes of
+## the actions (project.godot: superman, bank_left, bank_right, and the same
+## with "left_" for W, A and D).
+const ALONE := ["", "left_"]
+const OF_TWO := [["left_"], [""]]
 
 ## The supermans since the last call of `take_supermans`.
 var _vision_strokes := -1
 var _key_supermans := 0
 var _vision: Node = null
+## Which player of the camera (0 or 1), and the prefixes of their keys.
+var _player := 0
+var _keys: Array = ALONE
 
 
-func _init(vision: Node) -> void:
+## The controls of one player alone, or of `player` (0 or 1) of `players`.
+func _init(vision: Node, player: int = 0, players: int = 1) -> void:
     _vision = vision
+    _player = player
+    _keys = ALONE if players < 2 else OF_TWO[clampi(player, 0, 1)]
 
 
 func vision_running() -> bool:
@@ -22,13 +37,14 @@ func vision_running() -> bool:
 
 
 func sees_player() -> bool:
-    return vision_running() and bool(_vision.call("HasPlayer", 0))
+    return vision_running() and bool(_vision.call("HasPlayer", _player))
 
 
 ## Call from _unhandled_input.
 func on_input(event: InputEvent) -> void:
-    if event.is_action_pressed("superman") and not event.is_echo():
-        _key_supermans += 1
+    for prefix: String in _keys:
+        if event.is_action_pressed(prefix + "superman") and not event.is_echo():
+            _key_supermans += 1
 
 
 ## How many supermans came since the last call.
@@ -36,7 +52,7 @@ func take_supermans() -> int:
     var count := _key_supermans
     _key_supermans = 0
     if vision_running():
-        var strokes := int(_vision.call("GetStrokes", 0))
+        var strokes := int(_vision.call("GetStrokes", _player))
         if _vision_strokes >= 0:
             count += maxi(0, strokes - _vision_strokes)
         _vision_strokes = strokes
@@ -45,16 +61,22 @@ func take_supermans() -> int:
 
 ## Whether the player holds a superman up now.
 func holding() -> bool:
-    if Input.is_action_pressed("superman"):
-        return true
-    return vision_running() and bool(_vision.call("IsUp", 0))
+    for prefix: String in _keys:
+        if Input.is_action_pressed(prefix + "superman"):
+            return true
+    return vision_running() and bool(_vision.call("IsUp", _player))
 
 
 ## The bank in [-1, 1], positive turns right.
 func bank() -> float:
-    var keys := Input.get_action_strength("bank_right") - Input.get_action_strength("bank_left")
+    var keys := 0.0
+    for prefix: String in _keys:
+        keys += (
+            Input.get_action_strength(prefix + "bank_right")
+            - Input.get_action_strength(prefix + "bank_left")
+        )
     if absf(keys) > 0.0:
-        return keys
+        return clampf(keys, -1.0, 1.0)
     if sees_player():
-        return float(_vision.call("GetBank", 0))
+        return float(_vision.call("GetBank", _player))
     return 0.0

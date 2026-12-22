@@ -2,8 +2,9 @@ class_name Seagrass
 extends Node3D
 
 ## The Posidonia of the meadows (assets/models/posidonia_patch.glb), swaying
-## with the sea (seagrass.gdshader), and the pebbles of the sandy shallows
-## (assets/models/pebbles.glb).
+## with the sea (seagrass.gdshader), the pebbles of the sandy shallows
+## (assets/models/pebbles.glb), and the rest of the life of the bed
+## (SeabedLife).
 ##
 ## The meadows are where the sea bed is painted green (sea_bed.gdshader, the
 ## same noise and depths): the patches grow there on a grid round Mira, a
@@ -89,6 +90,10 @@ func build(of: World, noise: NoiseTexture2D) -> void:
         _pebbles.multimesh = multimesh
         _pebbles.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
         add_child(_pebbles)
+    # The algae, the sea stars, the urchins and the sea cucumbers.
+    var life := SeabedLife.new()
+    add_child(life)
+    life.build(world, self, noise)
 
 
 func _process(delta: float) -> void:
@@ -127,8 +132,8 @@ func _gather(at: Vector2) -> void:
             var away := p.distance_to(at)
             if away > REACH:
                 continue
-            var depth := _bed_depth(p)
-            var meadow := _meadow(p, depth)
+            var depth := bed_depth(p)
+            var meadow := meadow_at(p, depth)
             if meadow < 0.2 and seed % 100 < PEBBLES_SHARE and depth < PEBBLES_DEEPEST:
                 var turned := Basis(Vector3.UP, float(seed % 6283) / 1000.0)
                 var stone := Transform3D(
@@ -199,7 +204,7 @@ static func _rows_of(where: Transform3D) -> PackedFloat32Array:
 
 
 ## How deep the sea bed is at `p`, as sea_bed.gdshader makes it.
-func _bed_depth(p: Vector2) -> float:
+func bed_depth(p: Vector2) -> float:
     var region := world.region
     var d := maxf(region.distance(p), 0.0)
     var depth := lerpf(Region.COAST_DEPTH, Region.OPEN_DEPTH, smoothstep(0.0, Region.SHELF, d))
@@ -209,7 +214,7 @@ func _bed_depth(p: Vector2) -> float:
 
 
 ## How much of a meadow the sea bed is at `p` (0..1), as sea_bed.gdshader.
-func _meadow(p: Vector2, depth: float) -> float:
+func meadow_at(p: Vector2, depth: float) -> float:
     var xz := Vector2(p.x, -p.y)
     var patches := _sample(xz * 0.0009) * 0.6 + _sample(xz * 0.0033) * 0.4
     return (
@@ -217,6 +222,17 @@ func _meadow(p: Vector2, depth: float) -> float:
         * smoothstep(MEADOW_FROM - 0.5, MEADOW_FROM + 1.0, depth)
         * (1.0 - smoothstep(MEADOW_TO - 4.0, MEADOW_TO + 3.0, depth))
     )
+
+
+## How rocky the sea bed is at `p` (0..1), as sea_bed.gdshader.
+func rocky_at(p: Vector2, depth: float) -> float:
+    var xz := Vector2(p.x, -p.y)
+    return (1.0 - smoothstep(2.0, 4.0, depth)) * smoothstep(0.4, 0.6, _sample(xz * 0.006))
+
+
+## Whether the noise of the sea bed is there (bed_depth and the others need it).
+func is_ready() -> bool:
+    return _noise != null
 
 
 ## The noise of the sea bed at `uv` (repeating, smooth between its pixels).

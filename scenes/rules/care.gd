@@ -12,6 +12,8 @@ const HEALTH := 100.0
 ## second) swimming, and resting.
 const BITE_HURTS := 40.0
 const STING_HURTS := 12.0
+## The spines of a weever: all of it, straight to the veterinarian.
+const WEEVER_HURTS := HEALTH
 const HEALS := 0.4
 const HEALS_RESTING := 3.0
 ## The screen goes dark this long as she faints; the veterinarian treats her this long.
@@ -97,7 +99,7 @@ func step(world: World, dt: float) -> void:
         world.rest_left = TREAT_TIME
         world.events.append({"kind": "treat", "vet": vet, "at": swimmer.position})
         world.remark(
-            "", tr("Mira was hurt too badly. The veterinarian looks after her."), TREAT_TIME
+            "", tr("{mira} was hurt too badly. The veterinarian looks after {her}."), TREAT_TIME
         )
         return
     health = HEALTH
@@ -105,7 +107,7 @@ func step(world: World, dt: float) -> void:
     swimmer.heading = atan2(away.x, away.y)
     world.phase = World.Phase.SWIM
     world.events.append({"kind": "treated", "vet": vet, "at": swimmer.position})
-    world.remark("", tr("All better! Swim around the sharks and the jellyfish, Mira."))
+    world.remark("", tr("All better! Swim around the sharks and the jellyfish, {mira}."))
 
 
 ## Where she floats while treated.

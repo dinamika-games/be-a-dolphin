@@ -1,0 +1,31 @@
+id,pod,age_category,role,body_length_m,distinguishing_visual_characteristics
+pod_01_dolphin_01,Coastal,Older adult,Leader,3.10,"Light silvery grey, mottled skin, slender tailstock, swept dorsal fin"
+pod_01_dolphin_02,Coastal,Adult,Member,2.71,"Cool grey mottling; narrower body; shorter pectoral fins; no deliberate scars"
+pod_01_dolphin_03,Coastal,Adult,Member,2.98,"Blue-grey back and silver flank; broad melon; lower dorsal fin; broad flukes"
+pod_01_dolphin_04,Coastal,Adult,Member,2.6,Warm pale grey; long rostrum; shallow dorsal curve
+pod_01_dolphin_05,Coastal,Adult,Member,2.84,Silver with dark saddle; small fin notch
+pod_01_dolphin_06,Coastal,Adult,Member,2.88,Light charcoal back; fuller body; unscarred
+pod_01_dolphin_07,Coastal,Young,Member,2.15,Light uniform slate; narrow body; short fins
+pod_01_dolphin_08,Coastal,Young,Member,2.02,Pale flank gradient; slender head
+pod_01_dolphin_09,Coastal,Calf,Member,1.34,Soft silvery grey; subtle fetal folds
+pod_01_dolphin_10,Coastal,Calf,Member,1.17,Medium light grey; rounded melon; short rostrum
+pod_02_dolphin_01,Open-sea,Older adult,Leader,3.27,Dark slate; robust body; old dorsal notch
+pod_02_dolphin_02,Open-sea,Adult,Member,3.05,Dark charcoal grey; stout; smooth skin
+pod_02_dolphin_03,Open-sea,Adult,Member,2.93,Cool deep grey; elongated rostrum; narrow flukes
+pod_02_dolphin_04,Open-sea,Adult,Member,2.78,Deep grey above; sharply tapered fins
+pod_02_dolphin_05,Open-sea,Adult,Member,3.13,Dark back; broad shoulders; healed fine scrape
+pod_02_dolphin_06,Open-sea,Adult,Member,2.87,Even graphite grey; high falcate fin; smooth
+pod_02_dolphin_07,Open-sea,Young,Member,2.22,Dark slate; comparatively slender peduncle
+pod_02_dolphin_08,Open-sea,Young,Member,2.09,Deep grey; pale lower jaw; unscarred
+pod_02_dolphin_09,Open-sea,Calf,Member,1.4,Solid grey; compact proportions; subtle fetal folds
+pod_02_dolphin_10,Open-sea,Calf,Member,1.23,Cool dark grey; short nose; smooth skin
+pod_03_dolphin_01,Island,Older adult,Leader,3.15,Midgrey mottled; healed scars; curved dorsal fin
+pod_03_dolphin_02,Island,Adult,Member,2.75,Medium grey; slender; broad light-grey flank
+pod_03_dolphin_03,Island,Adult,Member,3.04,Robust; dark saddle; smooth skin
+pod_03_dolphin_04,Island,Adult,Member,2.68,Warm medium grey; longer rostrum; small fin notch
+pod_03_dolphin_05,Island,Adult,Member,2.93,Midgrey; broad flukes; pale scratch on flank
+pod_03_dolphin_06,Island,Adult,Member,2.84,Cool-grey gradient; slim profile; no scars
+pod_03_dolphin_07,Island,Young,Member,2.21,Medium grey; high dorsal; streamlined body
+pod_03_dolphin_08,Island,Young,Member,2.05,Mottled medium grey; narrow rostrum; smooth skin
+pod_03_dolphin_09,Island,Calf,Member,1.36,Medium grey; rounded head; faint fetal folds
+pod_03_dolphin_10,Island,Calf,Member,1.2,Silvery medium grey; pale underside; shorter flippers

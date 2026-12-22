@@ -51,10 +51,21 @@ func decide(world: World, dt: float) -> void:
     if world.phase != World.Phase.SWIM:
         bank = 0.0
         return
+    if world.caves.inside != null:  # In a cave: to what it holds, then out.
+        bank = swimmer.steer_towards(world.caves.aim(world))
+        supermans = 1 if swimmer.speed < 0.45 and swimmer.since_kick > 1.6 else 0
+        return
 
     var goal := _goal(world)
     var near_goal := swimmer.position.distance_to(goal) < 30.0
     var aim := _next_on_way(world, goal)
+    # Round a weever in the sand ahead.
+    var ahead := swimmer.position + swimmer.forward() * 3.0
+    var weever := world.drifters.weever_near(ahead, Drifters.WEEVER_REACH + 3.5)
+    if weever >= 0:
+        var to := world.drifters.weevers[weever] - swimmer.position
+        var left := swimmer.forward().cross(to) > 0.0
+        aim = swimmer.position + swimmer.forward().rotated(-1.2 if left else 1.2) * 10.0
     bank = swimmer.steer_towards(aim)
     _unstick(world, dt)
     if _escape > 0.0:
@@ -69,6 +80,9 @@ func decide(world: World, dt: float) -> void:
         and not (_wants_to_talk(world) and near_goal)
         and not _near_shy(world)
     ):
+        supermans = 1
+    # Before the mouth of the cave a mission sends it into: in with a stroke.
+    if world.caves.calling_mouth(world, 12.0) != Vector2.INF and since > 1.0:
         supermans = 1
 
 

@@ -69,6 +69,12 @@ const OCTOPUS_SHADER := preload("res://scenes/sea/view/octopus.gdshader")
 ## far out of it, this high over the bed) and an octopus's rock (a flat
 ## crevice made this much bigger, the octopus on top of it, this far down
 ## into its top).
+## The weevers (assets/models/weevers/): drawn this many times their size
+## (they are 0.3 m: a danger must be seen from the surface), lying in the sand
+## with this share of their height above it, the black spines up.
+const WEEVERS := "weevers/weever_%02d"
+const WEEVER_SIZE := 4.5
+const WEEVER_SHOWS := 0.85
 const CAVE := "eel_crevice"
 const CAVE_SIZE := 1.8
 const CAVE_MOUTH := 0.8
@@ -110,6 +116,7 @@ func build(of: World) -> void:
     _build_lobsters()
     _build_gorgonians()
     _build_crevices()
+    _build_weevers()
     _build_octopuses()
     _build_homes()
     if _jelly_view != null:
@@ -259,6 +266,32 @@ func _pick_form(rng: RandomNumberGenerator) -> float:
 ## The crevices (CREVICES) on the rocky bottom of the places of the sea fans
 ## and the lobsters, the shallowest of a few tries, their mouths to the open
 ## sea, drawn over the water and veiled by it (crevice.gdshader).
+## The weevers in the sand, each one of the made variants, where the rules
+## put them (Drifters).
+func _build_weevers() -> void:
+    var drifters := world.drifters
+    for k in drifters.weevers.size():
+        var file := WEEVERS % (2 + k % 5)
+        var path := "%s/%s.glb" % [Models.DIRECTORY, file]
+        if not ResourceLoader.exists(path):
+            return
+        var model: Node3D = (load(path) as PackedScene).instantiate()
+        Models.over_water(model, CREVICE_SHADER)
+        var at := drifters.weevers[k]
+        var low := 0.0
+        var high := 0.0
+        for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D"):
+            var box := mesh.transform * mesh.get_aabb()
+            low = minf(low, box.position.y)
+            high = maxf(high, box.end.y)
+        model.scale = Vector3.ONE * WEEVER_SIZE
+        var up := bed_y(at) - (low + (high - low) * (1.0 - WEEVER_SHOWS)) * WEEVER_SIZE
+        model.position = Vector3(at.x, up, -at.y)
+        # The model faces +Z; heading 0 is north (-Z).
+        model.rotation.y = PI - drifters.weever_headings[k]
+        add_child(model)
+
+
 func _build_crevices() -> void:
     var rng := RandomNumberGenerator.new()
     rng.seed = 31

@@ -50,6 +50,11 @@ var length := 2.6
 var colour := Color(0.42, 0.5, 0.58)
 var nick := 0
 var calf := false
+## The pod of a dolphin ("island": Mira's, "cliff", "far"), and what draws it
+## as its own (a number; the same number, the same dolphin).
+var pod := "island"
+var looks := 0
+var leads := false
 
 var mode := Mode.WANDER
 var home := Vector2.ZERO
@@ -209,3 +214,40 @@ func _steer(dt: float, region: Region, aim: Vector2, wanted_speed: float) -> voi
         # Never onto the land: along the coast, or it stays.
         next = region.move_by_water(position, next, length * 0.5)
     position = next
+
+
+## Somebody of the region's data (a character), at home.
+static func from_data(
+    spec: CharacterData, region: Region, home_place: String, rng: RandomNumberGenerator
+) -> Creature:
+    var creature := Creature.new()
+    creature.id = spec.id
+    creature.name = spec.name
+    creature.kind = spec.kind
+    creature.length = spec.length
+    creature.colour = spec.colour
+    creature.nick = spec.nick
+    creature.calf = spec.calf
+    creature.pod = spec.pod
+    creature.leads = spec.leads
+    creature.looks = spec.looks if spec.looks >= 0 else absi(hash(spec.id))
+    creature.cruise = spec.cruise
+    creature.top = spec.top
+    creature.home = region.place(spec.home) if spec.home != "" else region.place(home_place)
+    # A big ship (the ferry) starts well clear of the coast, all of its hull.
+    creature.position = region.to_sea(
+        creature.home + Vector2.from_angle(rng.randf() * TAU) * 15.0, maxf(5.0, spec.length * 0.6)
+    )
+    creature.heading = rng.randf() * TAU
+    if spec.kind == "boat":
+        # A big ship (the ferry) turns slowly, in a wide arc.
+        creature.turn_rate = deg_to_rad(25.0 if spec.length < 20.0 else 10.0)
+    if not spec.route.is_empty():
+        for place in spec.route:
+            creature.route.append(region.place(place))
+        creature.mode = Creature.Mode.ROUTE
+    elif spec.kind in ["eel", "octopus", "net", "boat"]:
+        creature.mode = Creature.Mode.IDLE
+        creature.position = creature.home
+        creature.cruise = 0.0
+    return creature

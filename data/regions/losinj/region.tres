@@ -21,6 +21,7 @@ greeting_steps = Array[int]([1, 5])
 script = ExtResource("1_hal8y")
 id = "nona"
 name = "Nona"
+leads = true
 home = "east_sea"
 length = 3.0
 colour = Color(0.34, 0.4, 0.47, 1)
@@ -295,6 +296,16 @@ place = "susak_shelf"
 count = 5
 radius = 20.0
 
+[sub_resource type="Resource" id="Resource_nerez"]
+script = ExtResource("2_o8oro")
+place = "nerezine"
+count = 8
+
+[sub_resource type="Resource" id="Resource_osorf"]
+script = ExtResource("2_o8oro")
+place = "osor"
+count = 8
+
 [sub_resource type="Resource" id="Resource_3xypc"]
 script = ExtResource("2_o8oro")
 fish = "hake"
@@ -335,6 +346,68 @@ xp = 20
 reputation_points = 6
 fact = "Ships rang their bell in the fog, so that other ships could hear them coming."
 
+[sub_resource type="Resource" id="Resource_lantern"]
+script = ExtResource("4_ojvsi")
+id = "lantern"
+name = "an old ship's lantern"
+place = "outer_coast"
+recipient = "divers"
+reputation = 1
+xp = 25
+reputation_points = 6
+fact = "Before electric light, ships carried oil lanterns: red on the left side, green on the right, so others could see which way they sailed."
+
+[sub_resource type="Resource" id="Resource_vela"]
+script = ExtResource("1_hal8y")
+id = "vela"
+name = "Vela"
+home = "osor"
+length = 3.1
+cruise = 4.5
+top = 11.0
+pod = "cliff"
+leads = true
+greetings = Array[String](["Island calf. The channel is ours: go back to your bays.", "You again. You swim politely, at least.", "Welcome to the channel, {mira}.", "The cliff pod trusts you, {mira}.", "Since the gathering, the channel belongs to all of us."])
+greeting_steps = Array[int]([1, 2, 3, 4, 5])
+
+[sub_resource type="Resource" id="Resource_ruza"]
+script = ExtResource("1_hal8y")
+id = "ruza"
+name = "Ruža"
+home = "osor"
+length = 2.2
+cruise = 5.5
+top = 12.0
+pod = "cliff"
+greetings = Array[String](["Vela says I mustn't talk to island dolphins.", "Race you to the cliffs, {mira}!"])
+greeting_steps = Array[int]([1, 3])
+
+[sub_resource type="Resource" id="Resource_grom"]
+script = ExtResource("1_hal8y")
+id = "grom"
+name = "Grom"
+home = "susak_shelf"
+length = 3.3
+cruise = 5.5
+top = 13.0
+pod = "far"
+leads = true
+nick = 4
+greetings = Array[String](["Nona's little ones swim slowly. Out of my sea.", "You kept up. Few of the bay dolphins do.", "The far pod knows your whistle now, {mira}.", "I trust you, little one. Do not make me sorry.", "Mali would have liked you, {mira}."])
+greeting_steps = Array[int]([1, 2, 3, 4, 5])
+
+[sub_resource type="Resource" id="Resource_kisa"]
+script = ExtResource("1_hal8y")
+id = "kisa"
+name = "Kiša"
+home = "susak_shelf"
+length = 2.1
+cruise = 5.5
+top = 12.0
+pod = "far"
+greetings = Array[String](["Are the bays warm? We never go there.", "Grom laughs again since you came, {mira}."])
+greeting_steps = Array[int]([1, 4])
+
 [resource]
 script = ExtResource("3_31vny")
 id = "losinj"
@@ -342,6 +415,10 @@ title = "Lošinj and Cres"
 home = "veli_losinj"
 coves = Array[String](["krivica", "rovenska", "ilovik"])
 open_sea = "open_sea"
+pod_homes = Dictionary[String, String]({
+"cliff": "osor",
+"far": "susak_shelf"
+})
 vets = Array[String](["veli_losinj", "mali_losinj", "nerezine", "osor", "susak", "ilovik", "unije", "cikat", "krivica", "rovenska", "srakane"])
 blooms = Dictionary[String, int]({
 "east_sea": 14,
@@ -361,10 +438,15 @@ lobsters = Dictionary[String, int]({
 "krivica": 3,
 "outer_coast": 4
 })
+weevers = Dictionary[String, int]({
+"cikat": 4,
+"susak": 4,
+"ilovik": 3
+})
 pen_shells = Dictionary[String, int]({
 "cikat": 3,
 "ilovik_meadow": 5
 })
-characters = Array[ExtResource("1_hal8y")]([SubResource("Resource_qoa4e"), SubResource("Resource_vmoku"), SubResource("Resource_p6swm"), SubResource("Resource_5b7bo"), SubResource("Resource_gqmmc"), SubResource("Resource_juxn1"), SubResource("Resource_bc1p2"), SubResource("Resource_pn28q"), SubResource("Resource_k26bm"), SubResource("Resource_eyl6s"), SubResource("Resource_lpi5v"), SubResource("Resource_oki01"), SubResource("Resource_ss5gg"), SubResource("Resource_78ix7"), SubResource("Resource_oltij"), SubResource("Resource_t3tsq"), SubResource("Resource_og5vi"), SubResource("Resource_ljpgf"), SubResource("Resource_1re7x"), SubResource("Resource_ferry")])
-grounds = Array[ExtResource("2_o8oro")]([SubResource("Resource_ebxmo"), SubResource("Resource_ey28q"), SubResource("Resource_itn6n"), SubResource("Resource_6rxbt"), SubResource("Resource_21jit"), SubResource("Resource_w7q3x"), SubResource("Resource_1622q"), SubResource("Resource_3xypc")])
-treasures = Array[ExtResource("4_ojvsi")]([SubResource("Resource_40mri"), SubResource("Resource_7dydg"), SubResource("Resource_3k5wy")])
+characters = Array[ExtResource("1_hal8y")]([SubResource("Resource_qoa4e"), SubResource("Resource_vmoku"), SubResource("Resource_p6swm"), SubResource("Resource_5b7bo"), SubResource("Resource_gqmmc"), SubResource("Resource_juxn1"), SubResource("Resource_bc1p2"), SubResource("Resource_pn28q"), SubResource("Resource_k26bm"), SubResource("Resource_eyl6s"), SubResource("Resource_lpi5v"), SubResource("Resource_oki01"), SubResource("Resource_ss5gg"), SubResource("Resource_78ix7"), SubResource("Resource_oltij"), SubResource("Resource_t3tsq"), SubResource("Resource_og5vi"), SubResource("Resource_ljpgf"), SubResource("Resource_1re7x"), SubResource("Resource_ferry"), SubResource("Resource_vela"), SubResource("Resource_ruza"), SubResource("Resource_grom"), SubResource("Resource_kisa")])
+grounds = Array[ExtResource("2_o8oro")]([SubResource("Resource_ebxmo"), SubResource("Resource_ey28q"), SubResource("Resource_itn6n"), SubResource("Resource_6rxbt"), SubResource("Resource_21jit"), SubResource("Resource_w7q3x"), SubResource("Resource_1622q"), SubResource("Resource_3xypc"), SubResource("Resource_nerez"), SubResource("Resource_osorf")])
+treasures = Array[ExtResource("4_ojvsi")]([SubResource("Resource_40mri"), SubResource("Resource_7dydg"), SubResource("Resource_3k5wy"), SubResource("Resource_lantern")])

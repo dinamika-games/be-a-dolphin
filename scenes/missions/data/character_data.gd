@@ -18,6 +18,11 @@ extends Resource
 ## The nick in its dorsal fin (0 to 4), for the dolphins.
 @export var nick := 0
 @export var calf := false
+## The pod of a dolphin (Pods: "island" is Mira's), whether it leads it, and
+## its looks (PodLooks; -1: drawn from its id).
+@export var pod := "island"
+@export var leads := false
+@export var looks := -1
 ## Its speed when cruising and at the most, in metres per second.
 @export var cruise := 5.0
 @export var top := 10.0

@@ -14,6 +14,13 @@ extends Resource
 ## Who gives it (a character id), and the reputation step it needs.
 @export var giver := ""
 @export var reputation := 1
+## A mission of a pod (Pods): its points go to that pod ("all": to every pod),
+## and it needs this step of Mira's standing with it (with "all": with every
+## other pod). The missions of a pod come in the order of their numbers.
+@export var pod := ""
+@export var standing := 1
+## A mission (by its id) that must be done before this one is offered.
+@export var after := ""
 ## The lines of the offer, and the answers.
 @export var offer: Array[String] = []
 @export var accept := "I'll do it!"

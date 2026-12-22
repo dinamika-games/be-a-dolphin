@@ -10,12 +10,15 @@ extends Control
 
 ## The test scenes: the title, what they show, and the scene (in scenes/).
 const TESTS := [
-    ["Voyage", "Go on with the saved voyage", "sea/sea.tscn"],
+    ["Start", "Sessions and dolphins (test saves)", "tests/start_test/start_test.tscn"],
+    ["Voyage", "Go on with the last session", "sea/sea.tscn"],
+    ["Two players", "The split screen (not saved)", "tests/sea_test/two_players_test.tscn"],
     ["New voyage", "From the first stroke (not saved)", "tests/sea_test/new_voyage_test.tscn"],
     ["Autopilot", "The bot plays", "tests/sea_test/autopilot_test.tscn"],
     ["Jellyfish", "A bloom of mauve stingers", "tests/sea_test/jellyfish_test.tscn"],
     ["Seahorse", "In the seagrass of Čikat", "tests/sea_test/seahorse_test.tscn"],
     ["Pen shell", "In the meadow", "tests/sea_test/pen_shell_test.tscn"],
+    ["Weever", "In the sand of the shallows", "tests/sea_test/weever_test.tscn"],
     ["Lobster", "On the rocky floor", "tests/sea_test/lobster_test.tscn"],
     ["Sea fans", "On the cliffs", "tests/sea_test/sea_fans_test.tscn"],
     ["Crevice", "Where a conger could live", "tests/sea_test/crevice_test.tscn"],
@@ -24,6 +27,10 @@ const TESTS := [
     ["Oki", "The shy octopus", "tests/sea_test/oki_test.tscn"],
     ["Jegi", "The conger in its cave", "tests/sea_test/jegi_test.tscn"],
     ["Veterinarian", "Mira hurt, held and treated", "tests/sea_test/vet_test.tscn"],
+    ["Cave", "By sonar, by Jegi's home", "tests/sea_test/cave_test.tscn"],
+    ["Cave mouth", "Diving into a cave", "tests/sea_test/cave_mouth_test.tscn"],
+    ["Cave through", "Through the cape of Cres", "tests/sea_test/cave_through_test.tscn"],
+    ["Rock arch", "In the shallows", "tests/sea_test/arch_test.tscn"],
     ["Fishing boat", "Off the south cape", "tests/sea_test/fishing_boat_test.tscn"],
     ["Sailing boat", "A summer cruiser", "tests/sea_test/sailing_boat_test.tscn"],
     ["Ferry", "Between the islands", "tests/sea_test/ferry_test.tscn"],
@@ -39,7 +46,7 @@ const TESTS := [
 ]
 
 const _COLUMNS := 4
-const _BUTTON := Vector2(400, 110)
+const _BUTTON := Vector2(400, 96)
 const _GAP := 16
 
 
@@ -56,7 +63,7 @@ func _ready() -> void:
     grid.add_theme_constant_override("h_separation", _GAP)
     grid.add_theme_constant_override("v_separation", _GAP)
     var width := _COLUMNS * _BUTTON.x + (_COLUMNS - 1) * _GAP
-    grid.position = Vector2((1920 - width) * 0.5, 180)
+    grid.position = Vector2((1920 - width) * 0.5, 150)
     add_child(grid)
     for test: Array in TESTS:
         var button := Button.new()

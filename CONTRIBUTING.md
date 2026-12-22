@@ -32,16 +32,21 @@ $GODOT --headless --path . --import
 ## Running the game
 
 ```
-$GODOT --path .                          # with the camera; goes on with the saved voyage
+$GODOT --path .                          # with the camera; the start screen (the sessions)
 $GODOT --path . -- --no-camera           # with the keyboard only
 $GODOT --path . scenes/tests/test_menu/test_menu.tscn   # the test scenes
 ```
 
-The test scenes (`scenes/tests/`, as in *Bird Dog*) are the sea set up for one thing, through the settings exported by `scenes/sea/sea.gd` (`new_voyage`, `saves`, `autopilot`, `pace`, `start_at`, `shows_hud`) rather than through options on the command line: a new voyage, the bot playing by itself, and the sea started right in front of the jellyfish, a seahorse, a pen shell, a lobster, the sea fans, Oki, the fishing boat, the sailing boat, the ferry, the castaway, the ghost net, the cliffs of Cres, the rocky shore, the harbour of Veli Lošinj and Mira fainting (`vet`) (`start_at`: a place, a character, `jelly`, `seahorse`, `pen_shell`, `lobster`, `gorgonian`, or `coast:<place>` for the coast nearest to a place); none of them saves. `scenes/tests/rocks_test/` turns the boulders of the coast around up close. The test menu starts each in its own process (with the same options, e.g. `-- --no-camera`), and the checks start every one of them (the step `smoke`).
+The test scenes (`scenes/tests/`, as in *Bird Dog*) are the sea set up for one thing, through the settings exported by `scenes/sea/sea.gd` (`new_voyage`, `saves`, `players`, `autopilot`, `pace`, `start_at`, `shows_hud`) rather than through options on the command line: a new voyage, the bot playing by itself, and the sea started right in front of the jellyfish, a seahorse, a pen shell, a lobster, the sea fans, Oki, the fishing boat, the sailing boat, the ferry, the castaway, the ghost net, the cliffs of Cres, the rocky shore, the harbour of Veli Lošinj and Mira fainting (`vet`) (`start_at`: a place, a character, `jelly`, `seahorse`, `pen_shell`, `lobster`, `gorgonian`, or `coast:<place>` for the coast nearest to a place); none of them saves. `scenes/tests/rocks_test/` turns the boulders of the coast around up close. The test menu starts each in its own process (with the same options, e.g. `-- --no-camera`), and the checks start every one of them (the step `smoke`).
 
-The keyboard always works: Space (or Up) is a superman, held down it holds the superman up; Left and Right bank (and pick an answer in a conversation); Esc saves and quits.
+The game starts on the start screen (`scenes/start/start.tscn`, `StartScreen`): the sessions (`Session`, `scenes/rules/session.gd`), each a voyage of one or two players in a file of its own, `user://sessions/<id>.json` (on Linux `~/.local/share/godot/app_userdata/Be a Dolphin/sessions/`; the old `user://voyage.json` becomes a session once), with their dolphins (name, ♀ or ♂, body, look and fin nick), the sea as it was left and the second dolphin. A new session asks how many play and lets each player make a dolphin (`DolphinMaker`, shown live by `DolphinStage`; the looks are `DolphinLook`: one of the young bodies of the pods, the traits of `pod_dolphin.gdshader` and the nick, cut out of the fin by the shader). The sea plays `Session.current` (run on its own, the session played last) and saves into it after each mission, each rest and each level; Esc saves and goes back to the start screen. `dev/rules/test_sessions.gd` checks saving, listing, opening and deleting sessions, the players' words in the texts, and the second dolphin. `scenes/tests/start_test/` is the start screen with sessions of its own (`user://test_sessions`).
+
+The texts name the first player with `{mira}` and the second with `{niko}`, and say `{she}`, `{She}`, `{her}` (her or him) and `{hers}` (her or his) of the first player (`Talk.names`, `Session.words`): never "Mira" or "she" for the player in a text, in the code or in the missions. `World.remark` fills them in by itself.
+
+With two players (`players = 2`, or a session of two; `scenes/tests/sea_test/two_players_test.tscn`), the vision splits the camera picture into halves (`VisionService.SetPlayerCount`), the second player swims a dolphin of their own (`Partner`, `scenes/rules/partner.gd`: own hunger and experience, the catches count for both, carried back when farther than 140 m from Mira), and the screen is split one above the other (`SplitScreen`, each half with its own chase camera).
+
+The keyboard always works: Space (or Up) is a superman, held down it holds the superman up; Left and Right bank (and pick an answer in a conversation); Esc saves and goes back to the start screen. With two players, the player on the left (the upper half of the screen) swims with W, A and D, the one on the right with Space and the arrows.
 The options of the vision (`--players=`, `--log-pose`, `--record=<file>`, `--frames`) are those of `scenes/vision/vision.gd`.
-The voyage is saved in `user://voyage.json` (on Linux `~/.local/share/godot/app_userdata/Be a Dolphin/`) after each mission, each rest and each level.
 
 To look at the game without playing it, `dev/pictures/screenshot.gd` takes screenshots (see the comment at its top; on a virtual display if you have `xvfb-run`, otherwise a window opens for a moment):
 
@@ -91,17 +96,24 @@ The wrecks lie on the sea bed (`Sea.WRECKS`: the Roman ship off the outer coast 
 
 The nets move with the water (`net.gdshader`, by the position of each vertex alone): the set nets of the fishermen (`net.glb`, off the places in `Sea.NETS`) hang from their floats and flutter like flags, waves running along them, bellied out by the current; the ghost net (`ghost_net.glb`) is a heap that stirs a little.
 
-The fish (`Models.FISH_FILES`: one mesh each) are drawn many at once (a `MultiMesh` per kind) with `scenes/sea/view/fish.gdshader`, which bends the body in a wave toward the tail (up and down for the flatfish) and gives every fish its own shade, brightness and mottling, a darker back, a paler belly and a silver glint in the sun, so that no two fish of a shoal look alike. To look at every kind:
+The fish (`Models.FISH_FILES`: one mesh each, and five variants of each in `assets/models/fish/<kind>_02..06.glb`: slender, robust, pale, dark and young) are drawn many at once by `FishViews` (`scenes/sea/view/fish_views.gd`: a `MultiMesh` per model, every fish keeping one model for life, the variants sized by their kind's own model so that the young stay small) with `scenes/sea/view/fish.gdshader`, which bends the body in a wave toward the tail (up and down for the flatfish) and gives every fish its own shade, brightness and mottling, a darker back, a paler belly and a silver glint in the sun, so that no two fish of a shoal look alike. To look at every kind:
 
 ```
 $GODOT --path . --resolution 1920x1080 --script dev/pictures/fish_preview.gd -- fish.png
 ```
+
+With `variants` after the file name, each kind's model and its variants side by side. The blue sharks and the conger eels have five variants too (`assets/models/sharks/`, `assets/models/congers/`, `Models.VARIANTS`): a shark (or an eel that is not a character) gets one of them or the model, its parts renamed as the model's so that it swims alike.
+
+## The caves and the arches
+
+The sea caves are data: `data/regions/<region>/caves/<id>.tres` (`CaveData`: the mouth at sea and the way in, the experience level from which Mira may dive in, the passages as nodes and links in metres from the mouth, x to the right and y in, a node's radius making it a chamber, the mouths, the cracks of light in the roof, and what the cave holds: `conger`, `jegi`, `lobsters`, `lost`, `air` or `through`; `treasure` makes the lost thing a treasure of the region, which Mira takes in her beak there instead of finding it at sea). `Cave` (`scenes/rules/cave.gd`) lays the passages under the cliff as capsules melted together and is the region Mira swims in while inside (a `Region`, so that `Swimmer` slides along its walls as along a coast); `Caves` (`scenes/rules/caves.gd`, stepped by `World.step` before Mira swims) dives her in when she swims into a mouth with a stroke (never when she glides past it), clicks, keeps her breath and turns her back in time, and rewards the finds once. A mission sends Mira into a cave with a `CaveStep` (`cave`, `find`, and the `character` who is not at home outside meanwhile): the arrow points to the mouth, the bot swims in front of it and in with a stroke, and in the cave goes for that find first ("Jegi's cave"). The rock arches are `data/regions/<region>/arches.tres` (`ArchesData`); `RockArches` makes their legs land to Mira. `CaveView` draws the cave by sonar (`sonar.gdshader`: one pass at half the size of the screen, from the capsules of the rules; the 3D sea is not drawn meanwhile) and `RockArchViews` builds the arches from the rock of the coasts. `dev/rules/test_caves.gd` checks that every cave lies under the land with its mouths clear at sea, that what it holds can be reached and swum back from on one breath, that an explorer finds it all and comes out, that a player steering anyhow never passes a wall, touches one less than a third of the time (the passages are wide for children) and comes out before the breath runs out, and that Mira swims through every arch and never through its legs. The test scenes `cave_test`, `cave_mouth_test` (diving in), `cave_through_test` and `arch_test` start there (`start_at`: `cave:<id>`, `mouth:<id>`, `arch:<n>`).
 
 ## The small life of the sea
 
 `Drifters` (`scenes/rules/drifters.gd`) holds the rules of the small life: jellyfish in their blooms (they sting Mira when she swims into them, never while she leaps), seahorses and pen shells in the meadows, lobsters on the rocky floor (they face Mira and flee backward with a flip of the tail when she comes too fast), and the sea fans on the cliffs. Where they live is in the region's data (`blooms`, `seahorses`, `pen_shells`, `lobsters`, `gorgonians`: a place and how many). `SmallLife` (`scenes/sea/view/small_life.gd`) draws them, each kind as one `MultiMesh` with a shader of its own; they live under the water, so they are drawn over it, veiled toward the colour of the sea by hand.
 
 * **The jellyfish** (`JellyRig`, `jellyfish.gdshader`) are rigged at their tentacles: the rig finds the eight long tentacles and the four oral arms of the model and cuts each into ten segments. For the nearest six jellies, the tentacles are chains of points in the water (Verlet, with drag toward the flow, keeping their length and bending only a little): the water flows down from the beating bell, rolls in a ring vortex below it, swirls in slow eddies, and is pushed aside by Mira's wake. The offsets go to the shader in a float texture; the other jellies wave procedurally. Tentacles thinner than a pixel and a half are drawn that wide, fainter in proportion, so that they stay unbroken lines instead of dots (the width of a pixel at each jelly is computed on the CPU).
+* **The weevers** (riba pauk, `assets/models/weevers/`): lying in the sand of the shallows where the region puts them (`weevers`: a place and how many; `Drifters`, no deeper than 3 m), drawn bigger than in life so that they can be seen from the surface, lit and veiled as the crevices. Swimming over one (not leaping) gets its spines: all of Mira's health, so she faints and wakes at the veterinarian (`Care.WEEVER_HURTS`); she is warned when she comes near one, and the bot swims round them. `dev/rules/test_weever.gd` checks it; `scenes/tests/sea_test/weever_test.tscn` starts in front of one.
 * **The lobsters** (`LobsterRig`, `lobster.gdshader`) are rigged at their ten legs: the rig splits the model into its pieces (the legs reach the floor, the feelers are in front, the tail behind) and the shader walks the legs in a wave from back to front, each pair half a step after the other side, folds the knees, sways the feelers and flips the tail.
 * **The sea fans** (`gorgonian.gdshader`) are the one model, made different by the shader: every fan is cut to its own wavy outline around its foot, bowed and twisted, swaying, in one of four colours (red, purple, red with yellow tips, yellow); 3 to 5 fans grow from one foot into a colony.
 
@@ -115,6 +127,7 @@ $GODOT --path . --resolution 1920x1080 --script dev/pictures/lobster_preview.gd 
 To start the game right in front of one of them, open its test scene (see above).
 
 * **The seagrass** (`Seagrass`, `seagrass.gdshader`): patches of Posidonia (`posidonia_patch.glb`) grow where the sea bed is painted as a meadow (the same noise and depths as `sea_bed.gdshader`), on a grid gathered around Mira as she swims. They sway the way grass does in games, in the vertex shader (GPU Gems, "Rendering Countless Blades of Waving Grass"; GPU Gems 3, ch. 16): every vertex goes with the flow by the square of how far along its leaf it is (the model's second UV), and as much lower, so the leaves hardly stretch. The flow is the to-and-fro of the waves travelling across the meadow, the current with its gusts (a moving noise), a flutter of each leaf, and Mira's wake. The near patches have half their leaves; the far ones only some (`Seagrass.leaves_of`, by a number of each leaf that `dev/rig/rig_posidonia.py` writes into the model's colours) and sway the cheap way, with the waves and the current alone. To look at a patch swaying, from the side, from above, and with Mira passing over it: `$GODOT --path . --windowed --script dev/pictures/seagrass_preview.gd -- seagrass.png`.
+* **The life of the bed** (`SeabedLife`, `seabed.gdshader`; `assets/models/seabed/`): algae, sea stars, sea urchins and sea cucumbers, each where it lives (the urchins, the red stars and the brown and red algae on the rocks of the shallows; the pale stars, the sea cucumbers and the green algae on the sand; a few sea cucumbers in the meadows), on a grid round Mira as the seagrass, one `MultiMesh` a model, drawn bigger than in life. The algae sway as the seagrass does: both take the flow of the sea (waves, current and gusts, flutter, Mira's wake) from `sea_flow.gdshaderinc`, so that a meadow and the algae beside it move as one sea; each vertex goes with the flow by the square of its height up the plant.
 * **The sand** of the bed is rippled: the normal map of `sand_ripples.glb` tiled over it and lit by the sun, in the shallows only. **Pebbles** (`pebbles.glb`) lie in some squares of the sandy shallows near Mira.
 
 ## The octopuses
@@ -224,6 +237,20 @@ To look at the dolphin close up, from the angle of the game and from the side, o
 ```
 $GODOT --path . --resolution 1920x1080 --script dev/pictures/dolphin_preview.gd -- preview.png [far] [turn]
 ```
+
+The dolphins of the three pods (`Pods`, `scenes/rules/pods.gd`, and DESIGN.md, "The three pods") are thirty other models, rigged to the same bones from their sources in `dev/rig/source/dolphins/` (with `roster.csv`: pod, age, leader, length) by `dev/rig/pod_dolphins.py`, which also writes `assets/models/dolphins/roster.json`:
+
+```
+cd dev/rig && python3 pod_dolphins.py source/dolphins ../../assets/models/dolphins
+```
+
+`PodLooks` (`scenes/sea/view/pod_looks.gd`) gives each dolphin a body of its pod and age and a skin of its own (`pod_dolphin.gdshader`: lightness, tint, cape, mottling, rake marks, a pink belly), by its pod's leanings and a number of its own, so that about a hundred look different. To see a hundred of them side by side:
+
+```
+$GODOT --path . --windowed --script dev/pictures/pod_preview.gd -- pods.png [how many] [columns]
+```
+
+The missions of a pod (`data/missions/pod_*.tres`) carry `pod` and `standing` (the step of her standing they need); they are errands, but come in the order of their numbers, before the giver's other errands, and `after` names a mission to be done first. `dev/rules/test_pods.gd` checks the members, the order and the gates, the rewards, the peace and the save.
 
 ## The icon and the packages
 

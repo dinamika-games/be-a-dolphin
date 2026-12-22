@@ -7,7 +7,10 @@ extends RefCounted
 ## pen shells standing in the sand there, where it is shallow, and the spiny
 ## lobsters, which walk slowly on the rocky bottom near the coast and shoot
 ## backwards with a flip of the tail when Mira comes too near, as real ones
-## do. And the colonies of red sea fans on the rocks near the cliffs.
+## do. And the colonies of red sea fans on the rocks near the cliffs. And the
+## greater weevers (riba pauk), buried in the sand of the shallows with only
+## their eyes and their black, venomous first dorsal fin showing: who swims
+## over one there gets its spines (Care.WEEVER_HURTS).
 
 ## How near a jellyfish stings, how slowly the blooms drift, and how far a
 ## jellyfish strays from the middle of its bloom.
@@ -31,6 +34,13 @@ const LOBSTER_FLEES := 2.2
 const LOBSTER_FLIP := 0.6
 const LOBSTER_CALMS := 4.0
 const LOBSTER_STEP := 0.22
+## The weevers lie this far around their place, no deeper (where a dolphin's
+## belly brushes the sand); their spines reach this far, and Mira is warned
+## of one this near.
+const WEEVER_SPREAD := 60.0
+const WEEVER_DEEPEST := 3.0
+const WEEVER_REACH := 1.6
+const WEEVER_WARNS := 10.0
 ## The sea fans stand this far around their place, no deeper.
 const GORGONIAN_SPREAD := 40.0
 const GORGONIAN_DEEPEST := 7.0
@@ -52,6 +62,8 @@ var lobster_gaits := PackedFloat32Array()
 var lobster_walking := PackedFloat32Array()
 var lobster_fleeing := PackedFloat32Array()
 var gorgonians := PackedVector2Array()
+var weevers := PackedVector2Array()
+var weever_headings := PackedFloat32Array()
 var gorgonian_depths := PackedFloat32Array()
 ## Which way each faces out from the coast (radians, from the north), and
 ## its place (to draw them by place).
@@ -105,6 +117,16 @@ func _init(region: Region, data: RegionData, rng: RandomNumberGenerator) -> void
             gorgonian_facings.append(atan2(out.x, out.y) + rng.randf_range(-0.4, 0.4))
             gorgonian_places.append(place_number)
         place_number += 1
+    for place: String in data.weevers:
+        var sand := region.place(place)
+        for k in int(data.weevers[place]):
+            # Only where it is shallow: the first of a few tries that is.
+            for attempt in 12:
+                var at := _in_water(region, sand, WEEVER_SPREAD, rng)
+                if region.depth(at) <= WEEVER_DEEPEST:
+                    weevers.append(at)
+                    weever_headings.append(rng.randf() * TAU)
+                    break
     for place: String in data.lobsters:
         var rocks := region.place(place)
         for k in int(data.lobsters[place]):
@@ -204,3 +226,15 @@ func _in_water(
     return region.to_sea(
         middle + Vector2.from_angle(rng.randf() * TAU) * spread * sqrt(rng.randf()), 3.0
     )
+
+
+## The nearest weever within `within` of `at`, or -1.
+func weever_near(at: Vector2, within: float) -> int:
+    var best := -1
+    var best_d := within
+    for k in weevers.size():
+        var d := weevers[k].distance_to(at)
+        if d < best_d:
+            best = k
+            best_d = d
+    return best

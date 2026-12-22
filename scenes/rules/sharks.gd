@@ -1,0 +1,127 @@
+class_name Sharks
+extends RefCounted
+
+## The blue sharks (DESIGN.md, section 4): from a reputation step on, one comes
+## in from the open sea every so often and circles the calves at home; a
+## mission sends others. One bites when Mira is right in front of its jaws, and
+## turns back after enough rams from the side. A bite hurts her (Care), and
+## she flees to the nearest quiet cove to rest.
+
+## A shark comes every so often, from this reputation step on.
+const FROM_STEP := 6
+const EVERY := Vector2(360.0, 540.0)
+## A shark bites this near, in front of it; it turns back after this many hits.
+const BITE_NEAR := 4.5
+const HITS := 3
+
+## The seconds until the next free shark, and the free shark there is.
+var next := 0.0
+var free: Creature = null
+
+
+func _init(rng: RandomNumberGenerator) -> void:
+    next = rng.randf_range(EVERY.x, EVERY.y)
+
+
+## A shark comes from the open sea and circles the place.
+func send(world: World, around: Vector2) -> Creature:
+    var shark := Creature.new()
+    shark.kind = "shark"
+    shark.name = tr("Blue shark")
+    var from := world.region.place(world.data.open_sea)
+    # It appears out of sight, on the way from the open sea.
+    var way := world.region.way(around, from)
+    var at := around
+    var walked := 0.0
+    for point in way:
+        walked += at.distance_to(point)
+        at = point
+        if walked > 160.0:
+            break
+    shark.position = at
+    shark.heading = atan2(around.x - at.x, around.y - at.y)
+    shark.length = 2.6
+    shark.cruise = 4.5
+    shark.top = 8.0
+    shark.turn_rate = deg_to_rad(45.0)
+    shark.goal = around
+    shark.keep = 28.0
+    shark.mode = Creature.Mode.CIRCLE
+    shark.temporary = true
+    world.creatures.append(shark)
+    world.event("shark", {"at": at})
+    return shark
+
+
+func step(world: World, dt: float) -> void:
+    if world.reputation.step() >= FROM_STEP and free == null and world.runner.story == null:
+        next -= dt
+        if next <= 0.0:
+            next = world.rng.randf_range(EVERY.x, EVERY.y)
+            free = send(world, world.region.place(world.data.home))
+            world.remark("brko", tr("A shark near the calves! Ram it from the side!"))
+    for shark: Creature in world.creatures.duplicate():
+        if shark.kind != "shark":
+            continue
+        if shark.has_meta("chased"):
+            if shark.has_arrived() or shark.position.distance_to(world.swimmer.position) > 250.0:
+                world.creatures.erase(shark)
+                if shark == free:
+                    free = null
+            continue
+        # Its jaws are in front.
+        var to_mira := world.swimmer.position - shark.position
+        if (
+            to_mira.length() < BITE_NEAR
+            and shark.forward().dot(to_mira.normalized()) > 0.8
+            and world.phase == World.Phase.SWIM
+        ):
+            bite(world, shark)
+
+
+## Mira rams a shark: from the side it is stunned and, after enough, turns
+## back to the open sea; from the front it bites.
+func ram(world: World, shark: Creature) -> void:
+    var to_mira := (world.swimmer.position - shark.position).normalized()
+    if shark.forward().dot(to_mira) > 0.7:
+        bite(world, shark)
+        return
+    shark.hits += 1
+    # Stunned for a moment, it turns away slowly.
+    shark.speed = 1.0
+    shark.heading += 0.6 * signf(shark.forward().cross(to_mira))
+    world.event("ram", {"at": shark.position, "hits": shark.hits})
+    if shark.hits >= maxi(2, HITS - int(world.experience.picks["lunge"]) / 2):
+        shark.go_to(world.region.place(world.data.open_sea))
+        shark.set_meta("chased", true)
+        shark.top = 10.0
+        shark.cruise = 10.0
+        world.count("sharks")
+        world.event("chased", {"at": shark.position})
+        world.reward(20, 5, "Shark")
+
+
+func bite(world: World, shark: Creature) -> void:
+    if world.phase != World.Phase.SWIM:
+        return
+    shark.heading += PI * 0.5
+    world.care.hurt(world, Care.BITE_HURTS)
+    if world.phase == World.Phase.FAINT:
+        world.count("bites")
+        world.event("bite", {"at": world.swimmer.position})
+        return
+    world.phase = World.Phase.FLEE
+    world.swimmer.bump()
+    var swimmer := world.swimmer
+    var nearest := world.region.place(world.data.coves[0])
+    for cove in world.data.coves:
+        var at := world.region.place(cove)
+        if (
+            world.region.way_length(swimmer.position, at)
+            < world.region.way_length(swimmer.position, nearest)
+        ):
+            nearest = at
+    swimmer.autopilot_to = nearest
+    world.count("bites")
+    world.event("bite", {"at": swimmer.position})
+    world.remark("", tr("Ouch! {mira} flees to a quiet cove."), 6.0)

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CaveData" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/cave_data.gd" id="1_cave"]
+
+[resource]
+script = ExtResource("1_cave")
+id = "cres"
+name = "The cave through the cape"
+mouth = Vector2(-630.1, 2654.9)
+facing = 63.7
+level = 4
+nodes = PackedVector3Array(0, 0, 9, 0, 16, 9, -8, 36, 11.75, -28, 50, 8.5, -46, 58, 14.5, -66, 54, 7.5, -80, 40, 7.75, -90, 24, 8, -94, 12, 8.25, 16, 54, 7.5, 22, 72, 9, -44, 80, 7.5, -36, 94, 9)
+links = PackedInt32Array(0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 2, 9, 9, 10, 4, 11, 11, 12)
+mouths = PackedInt32Array(0, 8)
+lights = PackedInt32Array(1, 4, 7)
+find_nodes = PackedInt32Array(8, 10, 12)
+find_kinds = PackedStringArray("through", "lobsters", "air")

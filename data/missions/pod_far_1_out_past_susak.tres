@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_missi"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_missi"]
+[ext_resource type="Script" path="res://scenes/missions/steps/follow_step.gd" id="3_follo"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="4_swim_"]
+
+[sub_resource type="Resource" id="Resource_step0"]
+script = ExtResource("4_swim_")
+character = "grom"
+radius = 16.0
+objective = "Find Grom and the far pod on the shelf beyond Susak."
+speaker = "grom"
+done_lines = Array[String](["Nona's grandchild. If you want to talk, swim. Keep up with us, if you can."])
+
+[sub_resource type="Resource" id="Resource_step1"]
+script = ExtResource("3_follo")
+leader = "grom"
+route = Array[String](["susak_shelf", "open_sea", "srakane", "susak_shelf"])
+keep_within = 35.0
+objective = "Keep up with Grom and the far pod."
+speaker = "grom"
+done_lines = Array[String](["You kept up. The far pod will remember your whistle, {mira}."])
+
+[resource]
+script = ExtResource("1_missi")
+id = "out_past_susak"
+number = 1
+title = "Out past Susak"
+story = false
+giver = "nona"
+reputation = 11
+pod = "far"
+standing = 1
+after = "three_pods"
+offer = Array[String](["The far pod hunts beyond Susak. Grom leads them. It was his calf, Mali, who drowned in that net.", "He does not talk to bay dolphins. But he respects those who keep up. Find him, and swim with them!"])
+accept = "I'll keep up!"
+xp = 60
+reputation_points = 12
+steps = Array[ExtResource("2_missi")]([SubResource("Resource_step0"), SubResource("Resource_step1")])

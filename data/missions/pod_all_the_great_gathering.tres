@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_missi"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_missi"]
+[ext_resource type="Script" path="res://scenes/missions/steps/gather_step.gd" id="3_gathe"]
+[ext_resource type="Script" path="res://scenes/missions/steps/hunt_step.gd" id="4_hunt_"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="5_swim_"]
+
+[sub_resource type="Resource" id="Resource_step0"]
+script = ExtResource("5_swim_")
+character = "vela"
+objective = "Ask Vela to bring the cliff pod."
+speaker = "vela"
+done_lines = Array[String](["All three pods, together? ...For you, {mira}, the cliff pod will come."])
+
+[sub_resource type="Resource" id="Resource_step1"]
+script = ExtResource("5_swim_")
+character = "grom"
+objective = "Ask Grom to bring the far pod."
+speaker = "grom"
+done_lines = Array[String](["Hunt beside the cliff pod. Mali would have wanted it. We come."])
+
+[sub_resource type="Resource" id="Resource_step2"]
+script = ExtResource("3_gathe")
+places = Array[String](["osor", "susak_shelf", "veli_losinj_out"])
+pods = Array[String](["cliff", "far", "island"])
+group = 3
+home = "srakane"
+objective = "Call the three pods together to the Srakane: {called} of {groups} called."
+
+[sub_resource type="Resource" id="Resource_step3"]
+script = ExtResource("4_hunt_")
+fish = "sardine"
+count = 5
+place = "srakane"
+objective = "Hunt the sardines with the three pods: {caught} of {count}."
+speaker = "nona"
+done_lines = Array[String](["Three pods, one hunt. I never thought I would see it again.", "The sea is one again, {mira}. You did that."])
+
+[resource]
+script = ExtResource("1_missi")
+id = "the_great_gathering"
+number = 1
+title = "The great gathering"
+story = false
+giver = "nona"
+reputation = 11
+pod = "all"
+standing = 4
+offer = Array[String](["The cliff pod trusts you. The far pod trusts you. Nobody has managed that since the winter of the net.", "The sardines are gathering off the Srakane: a shoal too big for any one pod.", "Call Vela and Grom, call all three pods together, and let us hunt as one, as we did long ago!"])
+accept = "I'll call them all!"
+xp = 200
+reputation_points = 40
+steps = Array[ExtResource("2_missi")]([SubResource("Resource_step0"), SubResource("Resource_step1"), SubResource("Resource_step2"), SubResource("Resource_step3")])

@@ -1,0 +1,219 @@
+class_name Session
+extends RefCounted
+
+## A session (DESIGN.md, section 14): one voyage of one or two children, kept
+## in a file of its own (user://sessions/<id>.json). It holds the players'
+## dolphins (each one's name, whether she or he, its body, its look and the
+## nick in its fin), the sea as it was left (WorldSave) and the second
+## dolphin's own hunger and experience (Partner).
+##
+## The start screen (scenes/start/) lists the sessions, makes new ones and
+## deletes them; the sea plays `Session.current` and saves into it. Without a
+## current session (the test scenes) the texts name Mira and call her "she".
+
+const DIRECTORY := "user://sessions"
+## The one save of the game before the sessions; taken over as a session once.
+const OLD_SAVE := "user://voyage.json"
+## The format of the files; bump it and convert the old ones on load.
+const FORMAT := 1
+## The longest name of a dolphin.
+const MAX_NAME := 16
+## The default names of the two players (DESIGN.md, section 3).
+const DEFAULT_NAMES := ["Mira", "Niko"]
+
+## The session being played (set by the start screen), or null.
+static var current: Session = null
+## Where the sessions are kept (the tests keep theirs elsewhere).
+static var directory := DIRECTORY
+
+## The name of its file.
+var id := ""
+## When it was made and when it was played last (Unix seconds).
+var created := 0.0
+var played := 0.0
+## The dolphins of the players (one or two): see `new_player`.
+var players: Array[Dictionary] = []
+## The sea as it was left (WorldSave), empty for a new session.
+var world: Dictionary = {}
+## The second dolphin as it was left (Partner), empty for one player.
+var partner: Dictionary = {}
+
+
+## A player's dolphin: its name, whether female, the nick in its fin (0 to 4),
+## and its look (DolphinLook: the body and the traits of its skin).
+static func new_player(index: int) -> Dictionary:
+    return {
+        "name": DEFAULT_NAMES[clampi(index, 0, 1)],
+        "female": index == 0,
+        "nick": 0,
+        "look": {},
+    }
+
+
+## A new session of these players, not saved yet.
+static func make(dolphins: Array[Dictionary]) -> Session:
+    var session := Session.new()
+    session.created = Time.get_unix_time_from_system()
+    session.played = session.created
+    # The time to the millisecond, and a few random letters: never the same twice.
+    session.id = "%d_%04d" % [int(session.created * 1000.0), randi() % 10000]
+    for player in dolphins:
+        session.players.append(player.duplicate(true))
+    return session
+
+
+## All the sessions saved, the last played first.
+static func all() -> Array[Session]:
+    _take_over_old_save()
+    var result: Array[Session] = []
+    var dir := DirAccess.open(directory)
+    if dir == null:
+        return result
+    for file: String in dir.get_files():
+        if file.ends_with(".json"):
+            var session := open(file.trim_suffix(".json"))
+            if session != null:
+                result.append(session)
+    result.sort_custom(func(a: Session, b: Session) -> bool: return a.played > b.played)
+    return result
+
+
+## The session saved under this id, or null.
+static func open(session_id: String) -> Session:
+    var path := "%s/%s.json" % [directory, session_id]
+    if not FileAccess.file_exists(path):
+        return null
+    var saved: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+    if not saved is Dictionary:
+        push_warning("The session %s cannot be read" % path)
+        return null
+    var session := from_dict(saved)
+    session.id = session_id
+    return session
+
+
+static func from_dict(saved: Dictionary) -> Session:
+    var session := Session.new()
+    session.created = float(saved.get("created", 0.0))
+    session.played = float(saved.get("played", session.created))
+    for player: Variant in saved.get("players", []):
+        if player is Dictionary:
+            var dolphin := new_player(session.players.size())
+            dolphin.merge(player, true)
+            dolphin["name"] = str(dolphin["name"]).strip_edges().left(MAX_NAME)
+            dolphin["female"] = bool(dolphin["female"])
+            dolphin["nick"] = clampi(int(dolphin["nick"]), 0, 4)
+            session.players.append(dolphin)
+    if session.players.is_empty():
+        session.players.append(new_player(0))
+    session.world = saved.get("world", {})
+    session.partner = saved.get("partner", {})
+    return session
+
+
+func to_dict() -> Dictionary:
+    return {
+        "format": FORMAT,
+        "created": created,
+        "played": played,
+        "players": players,
+        "world": world,
+        "partner": partner,
+    }
+
+
+## Change the players' dolphins (their names, ♀ or ♂, looks and nicks), as
+## many as there are; the sea and the progress stay as they are.
+func change_players(dolphins: Array[Dictionary]) -> void:
+    for k in mini(players.size(), dolphins.size()):
+        for key: String in ["name", "female", "nick", "look"]:
+            if dolphins[k].has(key):
+                players[k][key] = (
+                    dolphins[k][key].duplicate(true)
+                    if dolphins[k][key] is Dictionary
+                    else dolphins[k][key]
+                )
+        players[k]["name"] = str(players[k]["name"]).strip_edges().left(MAX_NAME)
+
+
+func player_count() -> int:
+    return players.size()
+
+
+## The name of a player ("Mira" if it was left empty).
+func name_of(index: int) -> String:
+    if index >= players.size():
+        return DEFAULT_NAMES[clampi(index, 0, 1)]
+    var name := str(players[index]["name"]).strip_edges()
+    return name if name != "" else DEFAULT_NAMES[clampi(index, 0, 1)]
+
+
+func is_female(index: int) -> bool:
+    return index >= players.size() or bool(players[index]["female"])
+
+
+## Write it whole to a new file first, then move that over the old one.
+func save() -> bool:
+    DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(directory))
+    played = Time.get_unix_time_from_system()
+    var path := "%s/%s.json" % [directory, id]
+    var temporary := path + ".new"
+    var file := FileAccess.open(temporary, FileAccess.WRITE)
+    if file == null:
+        push_warning("Cannot write the session to %s" % temporary)
+        return false
+    file.store_string(JSON.stringify(to_dict(), "  "))
+    file.close()
+    return (
+        DirAccess.rename_absolute(
+            ProjectSettings.globalize_path(temporary), ProjectSettings.globalize_path(path)
+        )
+        == OK
+    )
+
+
+## Delete the session for good.
+static func remove(session_id: String) -> void:
+    var path := ProjectSettings.globalize_path("%s/%s.json" % [directory, session_id])
+    if FileAccess.file_exists(path):
+        DirAccess.remove_absolute(path)
+    if current != null and current.id == session_id:
+        current = null
+
+
+## The words of the texts about the players: `{mira}` (the first player's
+## name), `{niko}` (the second's), and the first player's pronouns: `{she}`,
+## `{She}`, `{her}` (her or him) and `{hers}` (her or his, as in "{hers} fin").
+static func words() -> Dictionary:
+    var female := current == null or current.is_female(0)
+    return {
+        "mira": current.name_of(0) if current != null else TranslationServer.translate("Mira"),
+        "niko": current.name_of(1) if current != null else TranslationServer.translate("Niko"),
+        "she": TranslationServer.translate("she") if female else TranslationServer.translate("he"),
+        "She": TranslationServer.translate("She") if female else TranslationServer.translate("He"),
+        "her": TranslationServer.translate("her") if female else TranslationServer.translate("him"),
+        "hers":
+        (
+            TranslationServer.translate("her", "possessive")
+            if female
+            else TranslationServer.translate("his")
+        ),
+    }
+
+
+## The game before the sessions kept one voyage (OLD_SAVE): it becomes the
+## first session, of Mira, once.
+static func _take_over_old_save() -> void:
+    if directory != DIRECTORY or not FileAccess.file_exists(OLD_SAVE):
+        return
+    var saved: Variant = JSON.parse_string(FileAccess.get_file_as_string(OLD_SAVE))
+    if saved is Dictionary:
+        var mira: Array[Dictionary] = [new_player(0)]
+        var session := make(mira)
+        session.world = saved
+        if not session.save():
+            return
+    DirAccess.rename_absolute(
+        ProjectSettings.globalize_path(OLD_SAVE),
+        ProjectSettings.globalize_path(OLD_SAVE + ".taken_over")
+    )

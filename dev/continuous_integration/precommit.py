@@ -185,6 +185,14 @@ def shy(args: argparse.Namespace) -> bool:
     )
 
 
+def caves(args: argparse.Namespace) -> bool:
+    # Every cave can be found through and swum out of on one breath, its walls
+    # are never passed, and Mira swims under the arches, not through them.
+    return run_and_show(
+        [args.godot, "--headless", "--path", ".", "--script", "dev/rules/test_caves.gd"]
+    )
+
+
 def missions(args: argparse.Namespace) -> bool:
     # A bot plays every story mission, with the errands between, for each pace
     # of supermans (DESIGN.md, section 16).
@@ -230,6 +238,7 @@ STEPS: Dict[str, Callable[[argparse.Namespace], bool]] = {
     "smoke_scenes": smoke_scenes,
     "coast": coast,
     "shy": shy,
+    "caves": caves,
     "missions": missions,
 }
 

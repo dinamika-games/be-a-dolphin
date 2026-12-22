@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ArchesData" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/arches_data.gd" id="1_arch"]
+
+[resource]
+script = ExtResource("1_arch")
+centres = PackedVector2Array(898.1, -2509.1, -656.1, 2625.8, 605.8, -2291.6, -682, 2796.5)
+headings = PackedFloat32Array(101.5, -136.5, 169.6, 170.9)
+spans = PackedFloat32Array(9, 10, 8, 9)

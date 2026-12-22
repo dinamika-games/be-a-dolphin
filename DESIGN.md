@@ -78,6 +78,20 @@ The edge of the map is the open sea: Mira can swim out, but the water grows dark
 * **Pipo**, a calf who always swims off on his own.
 * The other dolphins of the pod, each with their own fin and whistle (about twenty), who greet Mira by her reputation.
 
+### The three pods
+
+Long ago the dolphins of Kvarner were one pod. Then came a winter when the sardines failed, and they fought over the last shoal; while they fought, **Mali**, a calf, drowned in a fishing net, and the pod broke in three. Now the sardines are few again, and each pod says the others take its fish.
+
+* **Nona's pod** (Mira's own), in the bays of Lošinj. What it thinks of Mira is her reputation (section 7).
+* **The cliff pod** of the channel of Osor, light grey, proud and old-fashioned, led by **Vela**. **Ruža**, one of its young, keeps swimming off to see the others.
+* **The far pod** of the open sea beyond Susak, darker, scarred, quick, led by **Grom**, whose calf was Mali. **Kiša**, one of its young, is learning to hunt flatfish on the shelf.
+
+This is the arc after the first chapter. Mira is young and no part of the old quarrel, so she can do what nobody else can: earn the trust of all three. With each of the other pods she has a **standing** in five steps (Stranger, Known, Welcome, Trusted, Friend), earned by its missions (Nona's pod is proud of her too: they earn her half as much reputation), which come one after the other and open by her standing: once the first chapter is done (Nona's whistle), Nona tells her the story and sends her to Vela; Vela asks for fish for the old ones, then to bring Ruža home from the far pod's waters; Grom asks her to keep up with his hunters, to guard the far calves from the sharks, and to bring up the net that took Mali. Ruža and Kiša have errands of their own. When both pods trust her, Nona asks her to call all three pods together to hunt the great shoal of sardines off the Srakane, as they did long ago (**The great gathering**). After it the pods are at peace, and some of each swim in the others' waters.
+
+Each dolphin of the pods looks like itself (about a hundred different ones, from thirty models): its body by its pod, age and size, and its skin varied by a shader (lighter or darker, a cape on the back, a mottling, rake marks of old fights, a pink belly).
+
+The screen shows Mira's standing with each pod she has met, under her reputation.
+
 ### The other animals
 
 * **Kora**, an old loggerhead turtle who grew up in these waters and knows every seagrass meadow. (Loggerheads hatched in Greece really grow up in the northern Adriatic.)
@@ -123,6 +137,12 @@ The edge of the map is the open sea: Mira can swim out, but the water grows dark
 * **Sea caves** open in the cliffs (the outer coast of Lošinj, the Blue Cave of Biševo, the cave of Odysseus on Mljet). Their mouths are dive spots; inside, the view goes dark, light falls through the mouth and through cracks in the roof, and Mira finds the way by her **sonar**: her clicks light up the walls around her for a moment, as echoes.
 * A cave holds something: a sleeping conger, lobsters, a lost thing from a wreck, a pocket of air under the roof where Mira can breathe, a way through to the other side of the cape.
 * **Breath** counts in the caves: the deeper ones open with more experience (section 6). Mira never drowns: when her breath runs low, she turns back by herself, and the way out glows.
+* **The sonar view** is strictly black and white: dark everywhere, the walls soft white where the echoes come back from them, nothing behind them. Every superman is a click (and Mira clicks by herself when the player has not for a few seconds): a ring runs out along the passages, a bright front lights the walls it reaches, and they fade; the walls once heard stay faintly, so the player remembers the way. Mira swims up the screen, her breath an arc around her.
+* **Diving in is a choice**: Mira dives in when she swims into the mouth with a superman, never when she only glides past along the cliff.
+* **A cave is a small maze, never a trap**: a few branches, short dead ends, one thing to find at the end (or the way through), and the light of the mouth always near. In a cave Mira swims slower and cannot leap; she slides along the walls as along a coast.
+* **Rock arches** stand in the shallows by the cliffs: Mira swims under them (and round their legs).
+* **The passages are wide** (most of them 15 to 20 m from wall to wall, the rooms wider still), so that a child who steers anyhow glides along the middle and touches a wall only now and then.
+* **Jegi lives in her cave**: in "Jegi's cave", Mira dives in and finds her curled in the dark at the end of it. **The lost lantern** of the cave of the outer coast is a treasure: Mira takes it in her beak and brings it to the divers of the museum.
 
 ### Shipwrecks: saving what was lost
 
@@ -142,6 +162,7 @@ The edge of the map is the open sea: Mira can swim out, but the water grows dark
 * **Jellyfish** (the mauve stinger, *Pelagia noctiluca*): bumping one makes Mira wobble and slow down.
 * **Nets** of the fishermen: Mira backs off and must go around, or leap over a floating line. A ghost net (a lost net drifting) is a mission for the yellow boat (section 5).
 * **Boats** and their propellers: a boat that comes too close makes a loud noise, and Mira wobbles away. Bow waves are a booster, not a danger.
+* **Weevers** (*riba pauk*, *Trachinus draco*) lie in the sand of the shallows with their black, venomous spines up, as they really do off the beaches of Kvarner. Swimming over one hurts so badly that Mira faints and wakes at the veterinarian's; a warning comes when she nears one, and she can swim round it or leap over it. (The one real danger of the shallows, told gently: the veterinarian is always there.)
 * **Litter** (plastic bags, bottles) is not a danger but something to pick up (section 9).
 
 ### Breathing and diving
@@ -258,7 +279,8 @@ Experience is Mira's body; **reputation is what the pod thinks of her.** It open
 
 ## 8. Looks
 
-* **The dorsal fin.** At the start, the player chooses the shape of the nick in Mira's dorsal fin (five shapes). Researchers really tell dolphins apart by their fins, and in mission 7 the yellow boat photographs it for their catalogue (the photograph appears in the pod's book).
+* **The dolphin of each player.** A new session begins with making the dolphins (screen 3, section 13), shown live, turning round: its **name** (default Mira, and Niko for the second player), **♀ or ♂** (the texts say she or he, her or him, by it), its **body** (one of six young of the three pods), and its **skin**: light or dark, warm or cool, a darker cape, speckles, the pale rake marks of other dolphins' teeth (scars), a pink belly. "Surprise me!" picks all of it by chance. In the sea the dolphin wears exactly this.
+* **The dorsal fin.** At the start, the player chooses the shape of the nick in Mira's dorsal fin (five shapes: smooth, a notch high, a notch low, two notches, the tip bitten off). Researchers really tell dolphins apart by their fins, and in mission 7 the yellow boat photographs it for their catalogue (the photograph appears in the pod's book).
 * **Trails.** Some missions give a new trail behind Mira (bubbles, a rainbow spray of the leaps, the glow of the plankton).
 
 ## 9. Boosters and things to find
@@ -288,6 +310,7 @@ Two children swim together as Mira and her cousin Niko, **one pod, not a race**.
 * **Shared:** the missions, the fish counted for missions, the reputation of the pair. Each has their own hunger and experience.
 * **Together is better:** two dolphins herd a shoal much better than one, and two rams from both sides chase a shark off at once. When both stroke within 0.3 s of each other, they leap together (real dolphins do it), and both get a little burst.
 * **Cooperation is never slower** than swimming alone; the bots check it (the guidelines, 20).
+* **Built so far:** the camera split in halves (the left player swims the upper half of the screen), the second dolphin in the sea with its own look, hunger and experience (it levels up by itself, in turn), the fish it catches counted for the shared missions, the split screen with a chase camera each, and the keys W/A/D and the arrows. So that both stay in one picture of the sea, the second dolphin is carried back when it strays farther than 140 m from Mira. **Still to do:** the cards of a new level for the second player, rams on sharks and tags by the second player, the missions' "near"-steps counting either dolphin, the leap together, the bot as a second player (to check that cooperation is never slower), and the camera picture with the second player's skeleton.
 
 ## 11. Controls
 
@@ -347,7 +370,7 @@ Two children swim together as Mira and her cousin Niko, **one pod, not a race**.
 
 ## 14. Saving
 
-As in the guidelines (section 13): **voyages**, each with its name, one or two players, each dolphin's name, fin, experience and reputation, the missions done and in progress, the pod's book and its counters, and the place in the sea. Written in quiet moments (after a mission, in a cove, at night), atomically.
+As in the guidelines (section 13): **voyages** (sessions, one file each, listed on the start screen, the last played first; deleting one asks first), each with its name, one or two players, each dolphin's name, fin, experience and reputation, the missions done and in progress, the pod's book and its counters, and the place in the sea. Written in quiet moments (after a mission, in a cove, at night), atomically.
 
 ## 15. Art and sound
 
@@ -449,7 +472,7 @@ The stream track of the first version and its three levels are gone; `scenes/sea
 
 **Departures, for now:** the places of the missions were moved nearer to Veli Lošinj than in the table of chapter 1 (the bura shelter in Krivica instead of Osor, the first shark near Ilovik instead of off Unije, the ghost net off the south cape instead of off Susak), since at a scale of 1:8 the far islands are 3 to 5 km of swimming away; Kora gives "Jegi's cave", since Mira must find Jegi first; Pipo's mother is Mara, and the calves are Pipo, Lina and Dino.
 
-**Not built yet:** the dives, the caves with the sonar and the breath, diving to the wrecks (the Roman ship and the steamship lie on the bed under their buoys, but the treasures still float on the surface), the day and the weather, the other regions and the migration routes, two players, the auto-pause, the screens around the sea (intro, set-up, warm-up, cool-down, the pod's book), the sounds and the music, the translations; Oki is a simple shape until its model exists (CONTRIBUTING.md, "The models").
+**Not built yet:** the dives (Mira dives into the caves at their mouths, but nowhere else yet), diving to the wrecks (the Roman ship and the steamship lie on the bed under their buoys, but the treasures still float on the surface), the day and the weather, the other regions and the migration routes, two players, the auto-pause, the screens around the sea (intro, set-up, warm-up, cool-down, the pod's book), the sounds and the music, the translations; Oki is a simple shape until its model exists (CONTRIBUTING.md, "The models").
 
 **Next:** play-test the open sea on the floor with the camera (the speed, the glide and the turn at this scale; the supermans per mission); the models of Kora, the shark and the boats; the caves and the dives; the screens of the start and the end of a session.
 

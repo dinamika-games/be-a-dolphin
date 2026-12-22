@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_missi"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_missi"]
+[ext_resource type="Script" path="res://scenes/missions/steps/guard_step.gd" id="3_guard"]
+
+[sub_resource type="Resource" id="Resource_step0"]
+script = ExtResource("3_guard")
+place = "susak_shelf"
+sharks = 2
+between = 10.0
+objective = "Guard the far pod's calves: {chased} of {sharks} sharks chased off."
+speaker = "grom"
+done_lines = Array[String](["Not a calf touched. You fight for dolphins that are not yours, {mira}. Why?"])
+
+[resource]
+script = ExtResource("1_missi")
+id = "the_far_calves"
+number = 2
+title = "The far calves"
+story = false
+giver = "grom"
+pod = "far"
+standing = 2
+offer = Array[String](["The blue sharks come in from the open sea after our calves, while my hunters are out.", "Guard the calves on the shelf!"])
+xp = 80
+reputation_points = 20
+steps = Array[ExtResource("2_missi")]([SubResource("Resource_step0")])

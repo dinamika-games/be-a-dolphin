@@ -4,7 +4,8 @@ extends RefCounted
 ## Runs the missions (DESIGN.md, section 5) and knows none of them: which
 ## mission each character offers now, the story mission and the errands under
 ## way, their steps, and what they earn. Mira carries one story mission and
-## two errands at a time.
+## two errands at a time. The missions of the other pods (Pods) are taken as
+## errands, but come one after the other, and open by her standing with them.
 
 const DIRECTORY := "res://data/missions"
 const MOST_ERRANDS := 2
@@ -17,6 +18,11 @@ var errands: Array[MissionRun] = []
 var done: Dictionary = {}
 ## The time until an errand can be offered again: id -> seconds.
 var resting: Dictionary = {}
+## Her standing with the pods (set by the world).
+var pods: Pods = null
+## The missions that are not stories, by giver: the missions of the pods in
+## their order, then the errands.
+var _offered_by: Dictionary = {}
 
 
 static func load_catalog() -> Array[Mission]:
@@ -38,6 +44,12 @@ static func load_catalog() -> Array[Mission]:
 
 func _init(missions: Array[Mission]) -> void:
     catalog = missions
+    for numbered: bool in [true, false]:
+        for mission in catalog:
+            if not mission.story and (mission.number > 0) == numbered:
+                if not _offered_by.has(mission.giver):
+                    _offered_by[mission.giver] = []
+                _offered_by[mission.giver].append(mission)
 
 
 func by_id(id: String) -> Mission:
@@ -67,11 +79,10 @@ func offer_from(character: String, reputation_step: int) -> Mission:
             return next
     if errands.size() >= MOST_ERRANDS:
         return null
-    for mission in catalog:
+    for mission: Mission in _offered_by.get(character, []):
         if (
-            not mission.story
-            and mission.giver == character
-            and reputation_step >= mission.reputation
+            reputation_step >= mission.reputation
+            and _is_open(mission, reputation_step)
             and not _is_running(mission)
             and float(resting.get(mission.id, 0.0)) <= 0.0
             and (mission.again_after > 0.0 or not is_done(mission.id))
@@ -150,6 +161,33 @@ func objectives(world: World) -> Array[PackedStringArray]:
     return result
 
 
+## Whether a mission of a pod is open: her standing with the pod is enough,
+## and the missions of the pod before it are done.
+func _is_open(mission: Mission, reputation_step: int) -> bool:
+    if mission.after != "" and not is_done(mission.after):
+        return false
+    if mission.pod == "" or pods == null:
+        return true
+    var standing_ok := (
+        pods.all_at_least(mission.standing)
+        if mission.pod == "all"
+        else pods.step(mission.pod, reputation_step) >= mission.standing
+    )
+    if not standing_ok:
+        return false
+    if mission.number > 0:
+        for other in catalog:
+            if (
+                other.pod == mission.pod
+                and not other.story
+                and 0 < other.number
+                and other.number < mission.number
+                and not is_done(other.id)
+            ):
+                return false
+    return true
+
+
 func _is_running(mission: Mission) -> bool:
     for run in runs():
         if run.mission == mission:
@@ -171,7 +209,10 @@ func _complete(run: MissionRun, world: World) -> void:
         errands.erase(run)
         if mission.again_after > 0.0:
             resting[mission.id] = mission.again_after
-    world.reward(mission.xp, mission.reputation_points, mission.title)
+    if mission.pod != "" and pods != null:
+        pods.reward(world, mission)
+    else:
+        world.reward(mission.xp, mission.reputation_points, mission.title)
     if mission.story:
         world.reputation.hold_floor()
     world.mission_done(mission)
