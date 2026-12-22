@@ -1,6 +1,8 @@
 shader_type spatial;
 render_mode cull_back;
 
+#include "res://scenes/sea/view/town_map.gdshaderinc"
+
 // The islands (DESIGN.md, section 15), from scanned textures as terrain
 // shaders do: dry stony ground, the green of the maquis and grass over it, and
 // the pale karst limestone along the coast and on the steep slopes, blended by
@@ -80,11 +82,20 @@ void fragment() {
 	float bushes = smoothstep(0.35, 0.65, fbm(plan * 0.05 + 9.0));
 	green = mix(green, maquis.rgb * shade * 2.6, 0.45 + 0.4 * bushes);
 
+	// The towns (Towns.ground_map): the ground between the houses trodden
+	// and dusty, darker and dirtier at the foot of their walls, and shaded
+	// by them the more, the taller and the more crowded they stand.
+	vec2 town = town_place(plan);
+	vec2 by_wall = town_at(town, 1.0);
+	vec2 around = town_at(town, 3.0);
+	float trodden = smoothstep(0.02, 0.2, town_at(town, 5.0).r);
+
 	// How steep, how green, how bare.
 	float steep = 1.0 - smoothstep(0.55, 0.85, n.y);
 	float greenness = clamp(COLOR.g * 1.4 + 0.08 + (fbm(plan * 0.03) - 0.5) * 0.9, 0.0, 1.0) * (1.0 - steep);
 	// The grass doesn't end along a line but in tufts.
 	float covered = smoothstep(0.35, 0.6, greenness + (green_near.g - 0.4) * 0.5);
+	covered *= 1.0 - 0.8 * trodden;
 	vec3 soil = mix(ground, green, covered);
 	vec3 soil_relief = mix(ground_relief, green_relief, covered);
 
@@ -119,6 +130,15 @@ void fragment() {
 	// The wet band just above the water, and the algae below it.
 	colour = mix(colour * 0.62, colour, smoothstep(-0.2, 0.9, p.y));
 	colour = mix(colour, vec3(0.24, 0.3, 0.22), smoothstep(-0.5, -4.0, p.y));
+	// Trodden ground in the towns, pale with the dust of the limestone; and
+	// the dirt and the shade at the foot of the houses.
+	float dust = trodden * (1.0 - bare) * 0.55;
+	colour = mix(colour, vec3(dot(colour, vec3(0.3, 0.59, 0.11))) * vec3(1.12, 1.06, 0.95), dust);
+	float at_wall = smoothstep(0.04, 0.5, by_wall.r);
+	colour = mix(colour, colour * vec3(0.5, 0.46, 0.4), at_wall);
+	colour *= 1.0 - 0.3 * clamp(around.r * (0.6 + around.g * 1.5), 0.0, 1.0);
+	AO = 1.0 - 0.6 * clamp(at_wall + around.r, 0.0, 1.0);
+	AO_LIGHT_AFFECT = 0.5;
 	// Large patches lighter and darker, so that the hills aren't one colour.
 	colour *= 0.86 + 0.28 * fbm(plan * 0.006 + 2.0);
 	// The relief fades out with the distance.

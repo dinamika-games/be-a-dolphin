@@ -5,8 +5,9 @@ extends RefCounted
 ## autopilot of the scene, the screenshots and the checks that play every
 ## mission headless. It steers by the way by water to whatever the game
 ## points at, takes the missions and the errands the characters offer, hunts
-## when hungry, lunges at fish, rams sharks from the side, and does a
-## superman only when Mira slows down, as a child would.
+## when hungry, lunges at fish, rams sharks from the side, swims out of the
+## way of a boat coming at it, and does a superman only when Mira slows down,
+## as a child would.
 ##
 ## `pace` is how eagerly it strokes: "few", "typical" or "many".
 
@@ -66,13 +67,22 @@ func decide(world: World, dt: float) -> void:
         var to := world.drifters.weevers[weever] - swimmer.position
         var left := swimmer.forward().cross(to) > 0.0
         aim = swimmer.position + swimmer.forward().rotated(-1.2 if left else 1.2) * 10.0
+    # Out of the way of a boat coming at her: to the side of its line she is on.
+    var boat := Boats.boat_coming(world, 3.5)
+    if boat != null:
+        var across := Vector2(-boat.forward().y, boat.forward().x)
+        if across.dot(swimmer.position - boat.position) < 0.0:
+            across = -across
+        aim = swimmer.position + across * 12.0
     bank = swimmer.steer_towards(aim)
     _unstick(world, dt)
     if _escape > 0.0:
         bank = 1.0
 
     var since := swimmer.since_kick
-    if _lunge_target(world) and since > 1.6:
+    if boat != null and since > 0.8:
+        supermans = 1
+    elif _lunge_target(world) and since > 1.6:
         supermans = 1
     elif (
         swimmer.speed < float(SLOWER_THAN[pace])

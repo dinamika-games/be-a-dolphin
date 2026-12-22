@@ -193,6 +193,15 @@ def caves(args: argparse.Namespace) -> bool:
     )
 
 
+def boats(args: argparse.Namespace) -> bool:
+    # Every boat goes round its route; one under way that hits Mira sends her
+    # to the veterinarian, one at rest or leapt over does not; the bot keeps
+    # out of their way.
+    return run_and_show(
+        [args.godot, "--headless", "--path", ".", "--script", "dev/rules/test_boats.gd"]
+    )
+
+
 def missions(args: argparse.Namespace) -> bool:
     # A bot plays every story mission, with the errands between, for each pace
     # of supermans (DESIGN.md, section 16).
@@ -239,6 +248,7 @@ STEPS: Dict[str, Callable[[argparse.Namespace], bool]] = {
     "coast": coast,
     "shy": shy,
     "caves": caves,
+    "boats": boats,
     "missions": missions,
 }
 

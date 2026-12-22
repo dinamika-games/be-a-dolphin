@@ -110,17 +110,20 @@ KITS: Dict[str, Dict[str, List[str]]] = {
 
 #: The colours of the plaster, by the style of the town (the models of Susak
 #: keep their own: they have no mask of the plaster).
+#: The colours of the plaster, by style. Lošinj's harbour houses are painted
+#: in strong lime colours (ochre, coral, yellow, sage, sky blue), faded only a
+#: little by the sun (house.gdshader fades them further).
 PALETTES: Dict[str, List[str]] = {
     "losinj": [
-        "#d9b779",  # ochre
-        "#d9a594",  # salmon
-        "#e3c3a1",  # apricot
-        "#e6dcc4",  # cream
-        "#b9c2c4",  # blue-grey
-        "#c2cbb0",  # pale green
-        "#dfbdb5",  # pink
-        "#ebe7dd",  # white
-        "#e2d09c",  # yellow
+        "#dba446",  # ochre
+        "#db8a68",  # salmon
+        "#e6a872",  # apricot
+        "#eadbb2",  # cream
+        "#98b1bd",  # blue-grey
+        "#a3b47e",  # pale green
+        "#da958a",  # pink
+        "#efebe0",  # white
+        "#e8c55e",  # yellow
     ],
     "village": [
         "#ece4d0",  # off-white

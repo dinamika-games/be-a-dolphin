@@ -26,7 +26,7 @@
      "y": -2440.25,
      "yaw": 1.551,
      "scale": 0.88,
-     "colour": "#d9b779",
+     "colour": "#dba446",
      "row": "front",
      "osm": "way/1289193795"
     },
@@ -36,7 +36,7 @@
      "y": -2431.74,
      "yaw": 2.217,
      "scale": 0.88,
-     "colour": "#dfbdb5",
+     "colour": "#da958a",
      "row": "front",
      "osm": "way/1289193828"
     },
@@ -46,7 +46,7 @@
      "y": -2384.64,
      "yaw": 1.3371,
      "scale": 0.911,
-     "colour": "#d9a594",
+     "colour": "#db8a68",
      "row": "front",
      "osm": "way/1289193796"
     },
@@ -56,7 +56,7 @@
      "y": -2376.86,
      "yaw": 1.3371,
      "scale": 0.911,
-     "colour": "#d9a594",
+     "colour": "#db8a68",
      "row": "front",
      "osm": "way/1289193796"
     },
@@ -66,7 +66,7 @@
      "y": -2343.34,
      "yaw": 2.3548,
      "scale": 0.949,
-     "colour": "#ebe7dd",
+     "colour": "#efebe0",
      "row": "front",
      "osm": "way/524589298"
     },
@@ -76,7 +76,7 @@
      "y": -2343.21,
      "yaw": 1.9229,
      "scale": 0.928,
-     "colour": "#e3c3a1",
+     "colour": "#e6a872",
      "row": "front",
      "osm": "way/1215638669"
     },
@@ -86,7 +86,7 @@
      "y": -2333.7,
      "yaw": 1.7221,
      "scale": 0.928,
-     "colour": "#e3c3a1",
+     "colour": "#e6a872",
      "row": "front",
      "osm": "way/1215638669"
     },
@@ -96,7 +96,7 @@
      "y": -2321.9,
      "yaw": 2.2208,
      "scale": 0.907,
-     "colour": "#c2cbb0",
+     "colour": "#a3b47e",
      "row": "front",
      "osm": "way/440869118"
     },
@@ -106,7 +106,7 @@
      "y": -2286.81,
      "yaw": 1.6546,
      "scale": 0.922,
-     "colour": "#e2d09c",
+     "colour": "#e8c55e",
      "row": "front",
      "osm": "way/663783668"
     },
@@ -116,7 +116,7 @@
      "y": -2297.91,
      "yaw": -1.785,
      "scale": 0.901,
-     "colour": "#ebe7dd",
+     "colour": "#efebe0",
      "row": "front",
      "osm": "way/663783667"
     },
@@ -126,7 +126,7 @@
      "y": -2305.72,
      "yaw": -1.785,
      "scale": 0.901,
-     "colour": "#ebe7dd",
+     "colour": "#efebe0",
      "row": "front",
      "osm": "way/663783667"
     },
@@ -136,7 +136,7 @@
      "y": -2295.07,
      "yaw": 1.6546,
      "scale": 0.966,
-     "colour": "#dfbdb5",
+     "colour": "#da958a",
      "row": "front",
      "osm": "way/663783666"
     },
@@ -146,7 +146,7 @@
      "y": -2277.99,
      "yaw": 1.6546,
      "scale": 0.958,
-     "colour": "#d9b779",
+     "colour": "#dba446",
      "row": "front",
      "osm": "way/663783687"
     },
@@ -156,7 +156,7 @@
      "y": -2269.46,
      "yaw": 2.4214,
      "scale": 0.922,
-     "colour": "#e2d09c",
+     "colour": "#e8c55e",
      "row": "front",
      "osm": "way/440522783"
     },
@@ -166,7 +166,7 @@
      "y": -2333.7,
      "yaw": 1.5838,
      "scale": 1.036,
-     "colour": "#c2cbb0",
+     "colour": "#a3b47e",
      "row": "back",
      "osm": "way/440522780"
     },
@@ -176,7 +176,7 @@
      "y": -2439.15,
      "yaw": 1.8295,
      "scale": 0.959,
-     "colour": "#ebe7dd",
+     "colour": "#efebe0",
      "row": "back",
      "osm": "way/1289193793"
     },
@@ -186,7 +186,7 @@
      "y": -2367.96,
      "yaw": 2.8589,
      "scale": 0.95,
-     "colour": "#e2d09c",
+     "colour": "#e8c55e",
      "row": "back",
      "osm": "way/524629988"
     },
@@ -196,7 +196,7 @@
      "y": -2374.98,
      "yaw": 2.6049,
      "scale": 1.063,
-     "colour": "#ebe7dd",
+     "colour": "#efebe0",
      "row": "back",
      "osm": "way/524629960"
     },
@@ -206,7 +206,7 @@
      "y": -2322.67,
      "yaw": 1.2824,
      "scale": 0.928,
-     "colour": "#dfbdb5",
+     "colour": "#da958a",
      "row": "back",
      "osm": "way/524630004"
     },
@@ -216,7 +216,7 @@
      "y": -2346.69,
      "yaw": 1.9229,
      "scale": 0.88,
-     "colour": "#dfbdb5",
+     "colour": "#da958a",
      "row": "back",
      "osm": "way/524629995"
     },
@@ -226,7 +226,7 @@
      "y": -2343.3,
      "yaw": 1.8113,
      "scale": 1.12,
-     "colour": "#d9b779",
+     "colour": "#dba446",
      "row": "back",
      "osm": "way/440522775"
     },
@@ -236,7 +236,7 @@
      "y": -2323.4,
      "yaw": 1.4265,
      "scale": 0.88,
-     "colour": "#d9a594",
+     "colour": "#db8a68",
      "row": "back",
      "osm": "way/524629999"
     },
@@ -246,7 +246,7 @@
      "y": -2296.18,
      "yaw": 2.5461,
      "scale": 1.12,
-     "colour": "#dfbdb5",
+     "colour": "#da958a",
      "row": "back",
      "osm": "way/663783675"
     },
@@ -256,7 +256,7 @@
      "y": -2384.04,
      "yaw": 2.856,
      "scale": 0.88,
-     "colour": "#e2d09c",
+     "colour": "#e8c55e",
      "row": "back",
      "osm": "way/301127579"
     },
@@ -266,7 +266,7 @@
      "y": -2283.23,
      "yaw": 1.5259,
      "scale": 1.12,
-     "colour": "#ebe7dd",
+     "colour": "#efebe0",
      "row": "back",
      "osm": "way/440522782"
     },
@@ -276,7 +276,7 @@
      "y": -2379.3,
      "yaw": 2.4296,
      "scale": 1.084,
-     "colour": "#c2cbb0",
+     "colour": "#a3b47e",
      "row": "back",
      "osm": "way/524629967"
     },
@@ -286,7 +286,7 @@
      "y": -2341.91,
      "yaw": 1.7315,
      "scale": 1.06,
-     "colour": "#e3c3a1",
+     "colour": "#e6a872",
      "row": "back",
      "osm": "way/524629964"
     },
@@ -296,7 +296,7 @@
      "y": -2387.4,
      "yaw": 2.7827,
      "scale": 1.028,
-     "colour": "#e6dcc4",
+     "colour": "#eadbb2",
      "row": "back",
      "osm": "way/1289193816"
     },
@@ -306,7 +306,7 @@
      "y": -2448.42,
      "yaw": 2.2433,
      "scale": 0.989,
-     "colour": "#dfbdb5",
+     "colour": "#da958a",
      "row": "back",
      "osm": "way/1312056816"
     },
@@ -316,7 +316,7 @@
      "y": -2386.84,
      "yaw": 2.4296,
      "scale": 1.12,
-     "colour": "#e2d09c",
+     "colour": "#e8c55e",
      "row": "back",
      "osm": "way/524629970"
     },
@@ -326,7 +326,7 @@
      "y": -2454.08,
      "yaw": 2.214,
      "scale": 1.12,
-     "colour": "#d9a594",
+     "colour": "#db8a68",
      "row": "back",
      "osm": "way/114730606"
     },
@@ -336,7 +336,7 @@
      "y": -2464.14,
      "yaw": 2.3578,
      "scale": 1.12,
-     "colour": "#b9c2c4",
+     "colour": "#98b1bd",
      "row": "back",
      "osm": "way/1312052566"
     },
@@ -346,7 +346,7 @@
      "y": -2397.13,
      "yaw": 2.4296,
      "scale": 0.962,
-     "colour": "#d9b779",
+     "colour": "#dba446",
      "row": "back",
      "osm": "way/309822885"
     },
@@ -356,7 +356,7 @@
      "y": -2366.36,
      "yaw": 2.2208,
      "scale": 0.972,
-     "colour": "#b9c2c4",
+     "colour": "#98b1bd",
      "row": "back",
      "osm": "way/1312056823"
     },
@@ -366,7 +366,7 @@
      "y": -2464.23,
      "yaw": 2.217,
      "scale": 1.12,
-     "colour": "#dfbdb5",
+     "colour": "#da958a",
      "row": "back",
      "osm": "way/301126083"
     },
@@ -376,7 +376,7 @@
      "y": -2475.48,
      "yaw": 2.6545,
      "scale": 1.12,
-     "colour": "#e2d09c",
+     "colour": "#e8c55e",
      "row": "back",
      "osm": "way/946833002"
     },
@@ -386,7 +386,7 @@
      "y": -2486.67,
      "yaw": 2.5444,
      "scale": 1.12,
-     "colour": "#e3c3a1",
+     "colour": "#e6a872",
      "row": "back",
      "osm": "way/440869835"
     }
@@ -409,7 +409,7 @@
      "y": -2438.87,
      "yaw": 1.9191,
      "scale": 0.917,
-     "colour": "#b9c2c4",
+     "colour": "#98b1bd",
      "row": "back",
      "osm": "way/1595914798"
     },
@@ -419,7 +419,7 @@
      "y": -2473.54,
      "yaw": 0.9668,
      "scale": 1.012,
-     "colour": "#d9b779",
+     "colour": "#dba446",
      "row": "back",
      "osm": "way/1595914767"
     }
@@ -442,7 +442,7 @@
      "y": -2766.91,
      "yaw": -2.4442,
      "scale": 0.905,
-     "colour": "#e3c3a1",
+     "colour": "#e6a872",
      "row": "front",
      "osm": "way/340207742"
     },
@@ -452,7 +452,7 @@
      "y": -2466.91,
      "yaw": -3.0694,
      "scale": 1.12,
-     "colour": "#ebe7dd",
+     "colour": "#efebe0",
      "row": "front",
      "osm": "way/1342399804"
     },
@@ -462,7 +462,7 @@
      "y": -2469.02,
      "yaw": -3.0694,
      "scale": 0.88,
-     "colour": "#e3c3a1",
+     "colour": "#e6a872",
      "row": "front",
      "osm": "way/1342399808"
     },
@@ -472,7 +472,7 @@
      "y": -2424.49,
      "yaw": 2.217,
      "scale": 1.12,
-     "colour": "#e6dcc4",
+     "colour": "#eadbb2",
      "row": "front",
      "osm": "way/776062542"
     },
@@ -482,7 +482,7 @@
      "y": -2420.0,
      "yaw": 2.7058,
      "scale": 0.88,
-     "colour": "#dfbdb5",
+     "colour": "#da958a",
      "row": "front",
      "osm": "way/1342399803"
     },
@@ -492,7 +492,7 @@
      "y": -2414.38,
      "yaw": 2.4993,
      "scale": 0.933,
-     "colour": "#c2cbb0",
+     "colour": "#a3b47e",
      "row": "front",
      "osm": "way/1342399802"
     },
@@ -502,7 +502,7 @@
      "y": -2102.3,
      "yaw": 2.0865,
      "scale": 1.03,
-     "colour": "#e2d09c",
+     "colour": "#e8c55e",
      "row": "front",
      "osm": "way/619553015"
     },
@@ -512,7 +512,7 @@
      "y": -2093.95,
      "yaw": 2.0865,
      "scale": 0.95,
-     "colour": "#dfbdb5",
+     "colour": "#da958a",
      "row": "front",
      "osm": "way/1257098136"
     },
@@ -522,7 +522,7 @@
      "y": -2086.12,
      "yaw": 2.0865,
      "scale": 0.95,
-     "colour": "#dfbdb5",
+     "colour": "#da958a",
      "row": "front",
      "osm": "way/1257098136"
     },
@@ -532,7 +532,7 @@
      "y": -2078.03,
      "yaw": 2.7555,
      "scale": 0.95,
-     "colour": "#dfbdb5",
+     "colour": "#da958a",
      "row": "front",
      "osm": "way/1257098136"
     },
@@ -542,7 +542,7 @@
      "y": -2074.64,
      "yaw": 2.7555,
      "scale": 0.95,
-     "colour": "#dfbdb5",
+     "colour": "#da958a",
      "row": "front",
      "osm": "way/1257098136"
     },
@@ -552,7 +552,7 @@
      "y": -2070.67,
      "yaw": 2.6024,
      "scale": 0.88,
-     "colour": "#b9c2c4",
+     "colour": "#98b1bd",
      "row": "front",
      "osm": "way/1018293547"
     },
@@ -562,7 +562,7 @@
      "y": -2063.76,
      "yaw": 2.2512,
      "scale": 0.95,
-     "colour": "#dfbdb5",
+     "colour": "#da958a",
      "row": "front",
      "osm": "way/1257098136"
     },
@@ -572,7 +572,7 @@
      "y": -2026.53,
      "yaw": -0.6626,
      "scale": 0.919,
-     "colour": "#c2cbb0",
+     "colour": "#a3b47e",
      "row": "front",
      "osm": "way/760574066"
     },
@@ -582,7 +582,7 @@
      "y": -2033.18,
      "yaw": -0.6626,
      "scale": 1.12,
-     "colour": "#dfbdb5",
+     "colour": "#da958a",
      "row": "front",
      "osm": "way/760574067"
     },
@@ -592,7 +592,7 @@
      "y": -2049.26,
      "yaw": -1.1066,
      "scale": 0.935,
-     "colour": "#b9c2c4",
+     "colour": "#98b1bd",
      "row": "front",
      "osm": "way/1309964170"
     },
@@ -602,7 +602,7 @@
      "y": -2056.98,
      "yaw": -1.1066,
      "scale": 0.941,
-     "colour": "#b9c2c4",
+     "colour": "#98b1bd",
      "row": "front",
      "osm": "way/67026082"
     },
@@ -612,7 +612,7 @@
      "y": -2082.23,
      "yaw": -1.4864,
      "scale": 0.941,
-     "colour": "#b9c2c4",
+     "colour": "#98b1bd",
      "row": "front",
      "osm": "way/67026082"
     },
@@ -622,7 +622,7 @@
      "y": -2092.27,
      "yaw": -1.7999,
      "scale": 0.941,
-     "colour": "#b9c2c4",
+     "colour": "#98b1bd",
      "row": "front",
      "osm": "way/67026082"
     },
@@ -632,7 +632,7 @@
      "y": -2109.59,
      "yaw": -0.9027,
      "scale": 0.982,
-     "colour": "#b9c2c4",
+     "colour": "#98b1bd",
      "row": "front",
      "osm": "way/352408441"
     },
@@ -642,7 +642,7 @@
      "y": -2124.05,
      "yaw": -1.062,
      "scale": 1.12,
-     "colour": "#d9b779",
+     "colour": "#dba446",
      "row": "front",
      "osm": "way/352408437"
     },
@@ -652,7 +652,7 @@
      "y": -2132.18,
      "yaw": -0.8373,
      "scale": 0.97,
-     "colour": "#d9b779",
+     "colour": "#dba446",
      "row": "front",
      "osm": "way/147025827"
     },
@@ -662,7 +662,7 @@
      "y": -2141.56,
      "yaw": -1.2082,
      "scale": 0.88,
-     "colour": "#d9b779",
+     "colour": "#dba446",
      "row": "front",
      "osm": "way/147025827"
     },
@@ -672,7 +672,7 @@
      "y": -2151.37,
      "yaw": -0.9368,
      "scale": 0.88,
-     "colour": "#d9b779",
+     "colour": "#dba446",
      "row": "front",
      "osm": "way/147025827"
     },
@@ -682,7 +682,7 @@
      "y": -2158.4,
      "yaw": -0.9368,
      "scale": 0.97,
-     "colour": "#d9b779",
+     "colour": "#dba446",
      "row": "front",
      "osm": "way/147025827"
     },
@@ -692,7 +692,7 @@
      "y": -2165.92,
      "yaw": -0.9368,
      "scale": 0.945,
-     "colour": "#ebe7dd",
+     "colour": "#efebe0",
      "row": "front",
      "osm": "way/352408435"
     },
@@ -702,7 +702,7 @@
      "y": -2174.84,
      "yaw": -1.0244,
      "scale": 1.12,
-     "colour": "#d9a594",
+     "colour": "#db8a68",
      "row": "front",
      "osm": "way/352408420"
     },
@@ -712,7 +712,7 @@
      "y": -2185.81,
      "yaw": -1.2708,
      "scale": 0.905,
-     "colour": "#e3c3a1",
+     "colour": "#e6a872",
      "row": "front",
      "osm": "way/352408430"
     },
@@ -722,7 +722,7 @@
      "y": -2199.05,
      "yaw": -2.2077,
      "scale": 0.986,
-     "colour": "#e2d09c",
+     "colour": "#e8c55e",
      "row": "front",
      "osm": "way/352393028"
     },
@@ -732,7 +732,7 @@
      "y": -2205.51,
      "yaw": -2.9447,
      "scale": 0.986,
-     "colour": "#e2d09c",
+     "colour": "#e8c55e",
      "row": "front",
      "osm": "way/352393028"
     },
@@ -742,7 +742,7 @@
      "y": -2202.32,
      "yaw": 2.5534,
      "scale": 0.986,
-     "colour": "#e2d09c",
+     "colour": "#e8c55e",
      "row": "front",
      "osm": "way/352393028"
     },
@@ -752,7 +752,7 @@
      "y": -2196.56,
      "yaw": 2.5534,
      "scale": 1.037,
-     "colour": "#d9b779",
+     "colour": "#dba446",
      "row": "front",
      "osm": "way/760573953"
     },
@@ -762,7 +762,7 @@
      "y": -2191.8,
      "yaw": 2.5534,
      "scale": 0.894,
-     "colour": "#b9c2c4",
+     "colour": "#98b1bd",
      "row": "front",
      "osm": "way/1091094763"
     },
@@ -772,7 +772,7 @@
      "y": -2187.29,
      "yaw": 2.5534,
      "scale": 0.959,
-     "colour": "#d9b779",
+     "colour": "#dba446",
      "row": "front",
      "osm": "way/167441769"
     },
@@ -782,7 +782,7 @@
      "y": -2182.85,
      "yaw": 2.786,
      "scale": 0.959,
-     "colour": "#d9b779",
+     "colour": "#dba446",
      "row": "front",
      "osm": "way/167441769"
     },
@@ -792,7 +792,7 @@
      "y": -2181.53,
      "yaw": 3.1067,
      "scale": 0.969,
-     "colour": "#c2cbb0",
+     "colour": "#a3b47e",
      "row": "front",
      "osm": "way/303383003"
     },
@@ -802,7 +802,7 @@
      "y": -2176.47,
      "yaw": 2.3811,
      "scale": 0.959,
-     "colour": "#d9b779",
+     "colour": "#dba446",
      "row": "front",
      "osm": "way/167441769"
     },
@@ -812,7 +812,7 @@
      "y": -2170.04,
      "yaw": 2.3232,
      "scale": 0.969,
-     "colour": "#c2cbb0",
+     "colour": "#a3b47e",
      "row": "front",
      "osm": "way/303383003"
     },
@@ -822,7 +822,7 @@
      "y": -2163.63,
      "yaw": 2.3232,
      "scale": 0.959,
-     "colour": "#d9b779",
+     "colour": "#dba446",
      "row": "front",
      "osm": "way/167441769"
     },
@@ -832,7 +832,7 @@
      "y": -2157.06,
      "yaw": 2.3232,
      "scale": 0.959,
-     "colour": "#d9b779",
+     "colour": "#dba446",
      "row": "front",
      "osm": "way/167441769"
     },
@@ -842,7 +842,7 @@
      "y": -2150.49,
      "yaw": 2.3232,
      "scale": 0.959,
-     "colour": "#d9b779",
+     "colour": "#dba446",
      "row": "front",
      "osm": "way/167441769"
     },
@@ -852,7 +852,7 @@
      "y": -2143.93,
      "yaw": 2.5956,
      "scale": 0.959,
-     "colour": "#d9b779",
+     "colour": "#dba446",
      "row": "front",
      "osm": "way/167441769"
     },
@@ -862,7 +862,7 @@
      "y": -2139.26,
      "yaw": 2.5956,
      "scale": 0.888,
-     "colour": "#ebe7dd",
+     "colour": "#efebe0",
      "row": "front",
      "osm": "way/760573924"
     },
@@ -872,7 +872,7 @@
      "y": -2136.5,
      "yaw": 2.7998,
      "scale": 0.934,
-     "colour": "#d9a594",
+     "colour": "#db8a68",
      "row": "front",
      "osm": "way/708581782"
     },
@@ -882,7 +882,7 @@
      "y": -2126.85,
      "yaw": 1.9766,
      "scale": 1.005,
-     "colour": "#dfbdb5",
+     "colour": "#da958a",
      "row": "front",
      "osm": "way/339732393"
     },
@@ -892,7 +892,7 @@
      "y": -2116.99,
      "yaw": 1.9336,
      "scale": 0.983,
-     "colour": "#dfbdb5",
+     "colour": "#da958a",
      "row": "front",
      "osm": "way/708543735"
     },
@@ -902,7 +902,7 @@
      "y": -2108.81,
      "yaw": 1.9336,
      "scale": 0.902,
-     "colour": "#d9a594",
+     "colour": "#db8a68",
      "row": "front",
      "osm": "way/760573900"
     },
@@ -912,7 +912,7 @@
      "y": -2098.6,
      "yaw": 2.4,
      "scale": 1.094,
-     "colour": "#c2cbb0",
+     "colour": "#a3b47e",
      "row": "front",
      "osm": "way/760573904"
     },
@@ -922,7 +922,7 @@
      "y": -2090.73,
      "yaw": 2.4,
      "scale": 0.898,
-     "colour": "#ebe7dd",
+     "colour": "#efebe0",
      "row": "front",
      "osm": "way/760573906"
     },
@@ -932,7 +932,7 @@
      "y": -2085.3,
      "yaw": 2.4,
      "scale": 1.059,
-     "colour": "#e2d09c",
+     "colour": "#e8c55e",
      "row": "front",
      "osm": "way/1091104010"
     },
@@ -942,7 +942,7 @@
      "y": -2079.89,
      "yaw": 2.4,
      "scale": 0.964,
-     "colour": "#dfbdb5",
+     "colour": "#da958a",
      "row": "front",
      "osm": "way/26796354"
     },
@@ -952,7 +952,7 @@
      "y": -2073.81,
      "yaw": 2.4,
      "scale": 0.964,
-     "colour": "#dfbdb5",
+     "colour": "#da958a",
      "row": "front",
      "osm": "way/26796354"
     },
@@ -962,7 +962,7 @@
      "y": -2067.74,
      "yaw": 2.4,
      "scale": 0.964,
-     "colour": "#dfbdb5",
+     "colour": "#da958a",
      "row": "front",
      "osm": "way/26796354"
     },
@@ -972,7 +972,7 @@
      "y": -2062.19,
      "yaw": 2.6068,
      "scale": 0.964,
-     "colour": "#dfbdb5",
+     "colour": "#da958a",
      "row": "front",
      "osm": "way/26796354"
     },
@@ -982,7 +982,7 @@
      "y": -2057.6,
      "yaw": 2.6068,
      "scale": 0.964,
-     "colour": "#dfbdb5",
+     "colour": "#da958a",
      "row": "front",
      "osm": "way/26796354"
     },
@@ -992,7 +992,7 @@
      "y": -2051.78,
      "yaw": 2.4023,
      "scale": 0.964,
-     "colour": "#dfbdb5",
+     "colour": "#da958a",
      "row": "front",
      "osm": "way/26796354"
     },
@@ -1002,7 +1002,7 @@
      "y": -2045.0,
      "yaw": 2.3501,
      "scale": 0.964,
-     "colour": "#dfbdb5",
+     "colour": "#da958a",
      "row": "front",
      "osm": "way/26796354"
     },
@@ -1012,7 +1012,7 @@
      "y": -2038.6,
      "yaw": 2.3501,
      "scale": 0.964,
-     "colour": "#dfbdb5",
+     "colour": "#da958a",
      "row": "front",
      "osm": "way/26796354"
     },
@@ -1022,7 +1022,7 @@
      "y": -2032.2,
      "yaw": 2.3501,
      "scale": 0.964,
-     "colour": "#dfbdb5",
+     "colour": "#da958a",
      "row": "front",
      "osm": "way/26796354"
     },
@@ -1032,7 +1032,7 @@
      "y": -2025.79,
      "yaw": 2.3501,
      "scale": 0.964,
-     "colour": "#dfbdb5",
+     "colour": "#da958a",
      "row": "front",
      "osm": "way/26796354"
     },
@@ -1042,7 +1042,7 @@
      "y": -2019.39,
      "yaw": 2.3501,
      "scale": 0.964,
-     "colour": "#dfbdb5",
+     "colour": "#da958a",
      "row": "front",
      "osm": "way/26796354"
     },
@@ -1052,7 +1052,7 @@
      "y": -2012.99,
      "yaw": 2.3501,
      "scale": 0.964,
-     "colour": "#dfbdb5",
+     "colour": "#da958a",
      "row": "front",
      "osm": "way/26796354"
     },
@@ -1062,7 +1062,7 @@
      "y": -2006.27,
      "yaw": 2.6094,
      "scale": 0.964,
-     "colour": "#dfbdb5",
+     "colour": "#da958a",
      "row": "front",
      "osm": "way/26796354"
     },
@@ -1072,7 +1072,7 @@
      "y": -2001.7,
      "yaw": 2.6094,
      "scale": 0.964,
-     "colour": "#dfbdb5",
+     "colour": "#da958a",
      "row": "front",
      "osm": "way/26796354"
     },
@@ -1082,7 +1082,7 @@
      "y": -1997.13,
      "yaw": 2.6094,
      "scale": 0.964,
-     "colour": "#dfbdb5",
+     "colour": "#da958a",
      "row": "front",
      "osm": "way/26796354"
     },
@@ -1092,7 +1092,7 @@
      "y": -1994.58,
      "yaw": 3.0218,
      "scale": 0.964,
-     "colour": "#dfbdb5",
+     "colour": "#da958a",
      "row": "front",
      "osm": "way/26796354"
     },
@@ -1102,7 +1102,7 @@
      "y": -2747.51,
      "yaw": 0.0872,
      "scale": 0.941,
-     "colour": "#e3c3a1",
+     "colour": "#e6a872",
      "row": "front",
      "osm": "way/301611098"
     },
@@ -1112,7 +1112,7 @@
      "y": -2745.52,
      "yaw": 0.1406,
      "scale": 0.969,
-     "colour": "#c2cbb0",
+     "colour": "#a3b47e",
      "row": "front",
      "osm": "way/301611083"
     },
@@ -1122,7 +1122,7 @@
      "y": -2783.45,
      "yaw": -3.1323,
      "scale": 1.12,
-     "colour": "#e3c3a1",
+     "colour": "#e6a872",
      "row": "front",
      "osm": "way/860328263"
     },
@@ -1132,7 +1132,7 @@
      "y": -2783.57,
      "yaw": -3.1323,
      "scale": 0.978,
-     "colour": "#d9a594",
+     "colour": "#db8a68",
      "row": "front",
      "osm": "way/860328262"
     },
@@ -1142,7 +1142,7 @@
      "y": -2800.78,
      "yaw": -0.6055,
      "scale": 0.991,
-     "colour": "#b9c2c4",
+     "colour": "#98b1bd",
      "row": "front",
      "osm": "way/860328265"
     },
@@ -1152,7 +1152,7 @@
      "y": -2830.41,
      "yaw": 1.134,
      "scale": 0.925,
-     "colour": "#b9c2c4",
+     "colour": "#98b1bd",
      "row": "front",
      "osm": "way/722953363"
     },
@@ -1162,7 +1162,7 @@
      "y": -2805.53,
      "yaw": -1.0815,
      "scale": 1.0,
-     "colour": "#c2cbb0",
+     "colour": "#a3b47e",
      "row": "front",
      "osm": "way/860328266"
     },
@@ -1172,7 +1172,7 @@
      "y": -2821.5,
      "yaw": -1.1434,
      "scale": 0.94,
-     "colour": "#e6dcc4",
+     "colour": "#eadbb2",
      "row": "front",
      "osm": "way/722953362"
     },
@@ -1182,7 +1182,7 @@
      "y": -2498.47,
      "yaw": 1.6099,
      "scale": 0.88,
-     "colour": "#d9a594",
+     "colour": "#db8a68",
      "row": "front",
      "osm": "way/1342399807"
     },
@@ -1192,7 +1192,7 @@
      "y": -2262.7,
      "yaw": -1.73,
      "scale": 1.12,
-     "colour": "#e2d09c",
+     "colour": "#e8c55e",
      "row": "front",
      "osm": "way/760574078"
     },
@@ -1202,7 +1202,7 @@
      "y": -2012.08,
      "yaw": -2.5555,
      "scale": 1.026,
-     "colour": "#b9c2c4",
+     "colour": "#98b1bd",
      "row": "front",
      "osm": "way/760574056"
     },
@@ -1212,7 +1212,7 @@
      "y": -2016.55,
      "yaw": -2.8311,
      "scale": 0.949,
-     "colour": "#ebe7dd",
+     "colour": "#efebe0",
      "row": "front",
      "osm": "way/760574059"
     },
@@ -1222,7 +1222,7 @@
      "y": -2173.54,
      "yaw": 2.5662,
      "scale": 0.937,
-     "colour": "#c2cbb0",
+     "colour": "#a3b47e",
      "row": "back",
      "osm": "way/760573931"
     },
@@ -1232,7 +1232,7 @@
      "y": -2149.76,
      "yaw": 2.9437,
      "scale": 0.931,
-     "colour": "#d9a594",
+     "colour": "#db8a68",
      "row": "back",
      "osm": "way/708543730"
     },
@@ -1242,7 +1242,7 @@
      "y": -2111.57,
      "yaw": 1.9336,
      "scale": 1.051,
-     "colour": "#b9c2c4",
+     "colour": "#98b1bd",
      "row": "back",
      "osm": "way/1091104006"
     },
@@ -1252,7 +1252,7 @@
      "y": -2091.32,
      "yaw": 2.3302,
      "scale": 0.88,
-     "colour": "#d9a594",
+     "colour": "#db8a68",
      "row": "back",
      "osm": "way/1091104021"
     },
@@ -1262,7 +1262,7 @@
      "y": -2195.14,
      "yaw": 3.1204,
      "scale": 1.12,
-     "colour": "#e6dcc4",
+     "colour": "#eadbb2",
      "row": "back",
      "osm": "way/760573938"
     },
@@ -1272,7 +1272,7 @@
      "y": -2163.55,
      "yaw": 2.7129,
      "scale": 1.087,
-     "colour": "#e3c3a1",
+     "colour": "#e6a872",
      "row": "back",
      "osm": "way/760573928"
     },
@@ -1282,7 +1282,7 @@
      "y": -2179.34,
      "yaw": 2.5938,
      "scale": 1.12,
-     "colour": "#d9b779",
+     "colour": "#dba446",
      "row": "back",
      "osm": "way/760573935"
     },
@@ -1292,7 +1292,7 @@
      "y": -2114.66,
      "yaw": -0.7332,
      "scale": 1.001,
-     "colour": "#e2d09c",
+     "colour": "#e8c55e",
      "row": "back",
      "osm": "way/352408436"
     },
@@ -1302,7 +1302,7 @@
      "y": -2166.03,
      "yaw": -1.1794,
      "scale": 0.966,
-     "colour": "#e3c3a1",
+     "colour": "#e6a872",
      "row": "back",
      "osm": "way/362206073"
     },
@@ -1312,7 +1312,7 @@
      "y": -2214.51,
      "yaw": 2.5864,
      "scale": 0.902,
-     "colour": "#e3c3a1",
+     "colour": "#e6a872",
      "row": "back",
      "osm": "way/760573946"
     },
@@ -1322,7 +1322,7 @@
      "y": -2202.73,
      "yaw": 2.2544,
      "scale": 1.026,
-     "colour": "#c2cbb0",
+     "colour": "#a3b47e",
      "row": "back",
      "osm": "way/1091094764"
     },
@@ -1332,7 +1332,7 @@
      "y": -2189.68,
      "yaw": 2.5712,
      "scale": 0.88,
-     "colour": "#b9c2c4",
+     "colour": "#98b1bd",
      "row": "back",
      "osm": "way/760573939"
     },
@@ -1342,7 +1342,7 @@
      "y": -2114.75,
      "yaw": 2.5761,
      "scale": 0.931,
-     "colour": "#c2cbb0",
+     "colour": "#a3b47e",
      "row": "back",
      "osm": "way/708543743"
     },
@@ -1352,7 +1352,7 @@
      "y": -2206.18,
      "yaw": 2.5534,
      "scale": 0.88,
-     "colour": "#ebe7dd",
+     "colour": "#efebe0",
      "row": "back",
      "osm": "way/1091094784"
     },
@@ -1362,7 +1362,7 @@
      "y": -2222.91,
      "yaw": -2.6179,
      "scale": 1.058,
-     "colour": "#e6dcc4",
+     "colour": "#eadbb2",
      "row": "back",
      "osm": "way/1061095161"
     },
@@ -1372,7 +1372,7 @@
      "y": -2227.67,
      "yaw": 2.9269,
      "scale": 0.985,
-     "colour": "#ebe7dd",
+     "colour": "#efebe0",
      "row": "back",
      "osm": "way/1091094712"
     },
@@ -1382,7 +1382,7 @@
      "y": -2098.34,
      "yaw": 2.7018,
      "scale": 1.077,
-     "colour": "#b9c2c4",
+     "colour": "#98b1bd",
      "row": "back",
      "osm": "way/1214521024"
     },
@@ -1392,7 +1392,7 @@
      "y": -2205.18,
      "yaw": 2.7963,
      "scale": 0.946,
-     "colour": "#e2d09c",
+     "colour": "#e8c55e",
      "row": "back",
      "osm": "way/1091094776"
     },
@@ -1402,7 +1402,7 @@
      "y": -2223.46,
      "yaw": 2.5534,
      "scale": 0.88,
-     "colour": "#d9a594",
+     "colour": "#db8a68",
      "row": "back",
      "osm": "way/1091094724"
     },
@@ -1412,7 +1412,7 @@
      "y": -2122.89,
      "yaw": 1.9336,
      "scale": 0.894,
-     "colour": "#e2d09c",
+     "colour": "#e8c55e",
      "row": "back",
      "osm": "way/708543737"
     },
@@ -1422,7 +1422,7 @@
      "y": -2175.15,
      "yaw": -1.2655,
      "scale": 0.999,
-     "colour": "#dfbdb5",
+     "colour": "#da958a",
      "row": "back",
      "osm": "way/1091094828"
     },
@@ -1432,7 +1432,7 @@
      "y": -2141.0,
      "yaw": -0.9621,
      "scale": 1.073,
-     "colour": "#c2cbb0",
+     "colour": "#a3b47e",
      "row": "back",
      "osm": "way/1118057684"
     },
@@ -1442,7 +1442,7 @@
      "y": -2211.99,
      "yaw": 2.304,
      "scale": 0.88,
-     "colour": "#e6dcc4",
+     "colour": "#eadbb2",
      "row": "back",
      "osm": "way/1091094762"
     },
@@ -1452,7 +1452,7 @@
      "y": -2388.88,
      "yaw": 2.2084,
      "scale": 1.12,
-     "colour": "#c2cbb0",
+     "colour": "#a3b47e",
      "row": "back",
      "osm": "way/1342399775"
     },
@@ -1462,7 +1462,7 @@
      "y": -2230.33,
      "yaw": -3.0409,
      "scale": 0.904,
-     "colour": "#c2cbb0",
+     "colour": "#a3b47e",
      "row": "back",
      "osm": "way/1091094710"
     },
@@ -1472,7 +1472,7 @@
      "y": -2185.35,
      "yaw": 2.3978,
      "scale": 1.058,
-     "colour": "#e3c3a1",
+     "colour": "#e6a872",
      "row": "back",
      "osm": "way/1091094770"
     },
@@ -1482,7 +1482,7 @@
      "y": -2055.12,
      "yaw": 2.5651,
      "scale": 1.114,
-     "colour": "#e2d09c",
+     "colour": "#e8c55e",
      "row": "back",
      "osm": "way/1091104019"
     },
@@ -1492,7 +1492,7 @@
      "y": -2485.07,
      "yaw": -3.0694,
      "scale": 1.0,
-     "colour": "#d9b779",
+     "colour": "#dba446",
      "row": "back",
      "osm": "way/1342399806"
     },
@@ -1502,7 +1502,7 @@
      "y": -2723.22,
      "yaw": 0.1984,
      "scale": 1.12,
-     "colour": "#d9a594",
+     "colour": "#db8a68",
      "row": "back",
      "osm": "way/301611079"
     },
@@ -1512,7 +1512,7 @@
      "y": -2201.6,
      "yaw": -2.0491,
      "scale": 0.922,
-     "colour": "#c2cbb0",
+     "colour": "#a3b47e",
      "row": "back",
      "osm": "way/1061095163"
     },
@@ -1522,7 +1522,7 @@
      "y": -2164.15,
      "yaw": 2.8571,
      "scale": 1.12,
-     "colour": "#e6dcc4",
+     "colour": "#eadbb2",
      "row": "back",
      "osm": "way/708543741"
     },
@@ -1532,7 +1532,7 @@
      "y": -2224.0,
      "yaw": 2.5804,
      "scale": 0.98,
-     "colour": "#e3c3a1",
+     "colour": "#e6a872",
      "row": "back",
      "osm": "way/1091094797"
     },
@@ -1542,7 +1542,7 @@
      "y": -2181.77,
      "yaw": 2.4472,
      "scale": 1.12,
-     "colour": "#e2d09c",
+     "colour": "#e8c55e",
      "row": "back",
      "osm": "way/1091084885"
     },
@@ -1552,7 +1552,7 @@
      "y": -2214.53,
      "yaw": -2.0871,
      "scale": 0.914,
-     "colour": "#b9c2c4",
+     "colour": "#98b1bd",
      "row": "back",
      "osm": "way/1061095162"
     },
@@ -1562,7 +1562,7 @@
      "y": -2092.89,
      "yaw": 2.3667,
      "scale": 1.12,
-     "colour": "#e3c3a1",
+     "colour": "#e6a872",
      "row": "back",
      "osm": "way/708543749"
     },
@@ -1572,7 +1572,7 @@
      "y": -2217.15,
      "yaw": 2.5825,
      "scale": 0.953,
-     "colour": "#e2d09c",
+     "colour": "#e8c55e",
      "row": "back",
      "osm": "way/1091094821"
     },
@@ -1582,7 +1582,7 @@
      "y": -2232.03,
      "yaw": -2.8031,
      "scale": 0.88,
-     "colour": "#e6dcc4",
+     "colour": "#eadbb2",
      "row": "back",
      "osm": "way/1091094708"
     },
@@ -1592,7 +1592,7 @@
      "y": -2439.13,
      "yaw": 2.532,
      "scale": 1.12,
-     "colour": "#b9c2c4",
+     "colour": "#98b1bd",
      "row": "back",
      "osm": "way/1214520961"
     },
@@ -1602,7 +1602,7 @@
      "y": -2721.87,
      "yaw": -0.7841,
      "scale": 1.089,
-     "colour": "#e3c3a1",
+     "colour": "#e6a872",
      "row": "back",
      "osm": "way/301611053"
     },
@@ -1612,7 +1612,7 @@
      "y": -2401.04,
      "yaw": 1.5758,
      "scale": 1.11,
-     "colour": "#ebe7dd",
+     "colour": "#efebe0",
      "row": "back",
      "osm": "way/1214520964"
     },
@@ -1622,7 +1622,7 @@
      "y": -2191.03,
      "yaw": -1.5373,
      "scale": 0.922,
-     "colour": "#dfbdb5",
+     "colour": "#da958a",
      "row": "back",
      "osm": "way/1061095164"
     },
@@ -1632,7 +1632,7 @@
      "y": -2454.79,
      "yaw": 2.5368,
      "scale": 1.12,
-     "colour": "#d9b779",
+     "colour": "#dba446",
      "row": "back",
      "osm": "way/1214520957"
     },
@@ -1642,7 +1642,7 @@
      "y": -2145.94,
      "yaw": -0.9368,
      "scale": 1.084,
-     "colour": "#dfbdb5",
+     "colour": "#da958a",
      "row": "back",
      "osm": "way/34889550"
     },
@@ -1652,7 +1652,7 @@
      "y": -2104.83,
      "yaw": 2.4033,
      "scale": 1.12,
-     "colour": "#d9a594",
+     "colour": "#db8a68",
      "row": "back",
      "osm": "way/708543748"
     },
@@ -1662,7 +1662,7 @@
      "y": -2190.64,
      "yaw": 2.2921,
      "scale": 1.067,
-     "colour": "#d9a594",
+     "colour": "#db8a68",
      "row": "back",
      "osm": "way/1091084887"
     },
@@ -1672,7 +1672,7 @@
      "y": -2444.86,
      "yaw": 2.06,
      "scale": 1.046,
-     "colour": "#d9a594",
+     "colour": "#db8a68",
      "row": "back",
      "osm": "way/1214520949"
     },
@@ -1682,7 +1682,7 @@
      "y": -2209.88,
      "yaw": 2.896,
      "scale": 0.993,
-     "colour": "#e6dcc4",
+     "colour": "#eadbb2",
      "row": "back",
      "osm": "way/1091094771"
     },
@@ -1692,7 +1692,7 @@
      "y": -2313.79,
      "yaw": 1.7145,
      "scale": 1.008,
-     "colour": "#d9b779",
+     "colour": "#dba446",
      "row": "back",
      "osm": "way/685723563"
     },
@@ -1702,7 +1702,7 @@
      "y": -2126.45,
      "yaw": 2.7185,
      "scale": 0.951,
-     "colour": "#d9b779",
+     "colour": "#dba446",
      "row": "back",
      "osm": "way/1091104029"
     },
@@ -1712,7 +1712,7 @@
      "y": -2369.27,
      "yaw": 1.3371,
      "scale": 0.966,
-     "colour": "#c2cbb0",
+     "colour": "#a3b47e",
      "row": "back",
      "osm": "way/1214520980"
     },
@@ -1722,7 +1722,7 @@
      "y": -2177.15,
      "yaw": 2.9046,
      "scale": 0.88,
-     "colour": "#b9c2c4",
+     "colour": "#98b1bd",
      "row": "back",
      "osm": "way/130440631"
     },
@@ -1732,7 +1732,7 @@
      "y": -2356.48,
      "yaw": 2.2872,
      "scale": 1.002,
-     "colour": "#d9a594",
+     "colour": "#db8a68",
      "row": "back",
      "osm": "way/166809151"
     }

@@ -82,6 +82,8 @@ var leap_scale := 1.0
 var hunger_scale := 1.0
 ## Steered by the game, not by the player (after a bite, she swims to a cove by herself).
 var autopilot_to := Vector2.INF
+## The next point of the way by water to it (the game sets it; INF: straight).
+var autopilot_via := Vector2.INF
 ## The side to which she slid along the coast last (1 right, -1 left).
 var _slide_side := 1.0
 
@@ -157,7 +159,7 @@ func step(dt: float, region: Region, player_bank: float, holding: bool) -> void:
     # The bank and the turn; the coast and the edge of the region turn her too.
     var wanted_bank := player_bank
     if autopilot_to != Vector2.INF:
-        wanted_bank = steer_towards(autopilot_to)
+        wanted_bank = steer_towards(autopilot_via if autopilot_via != Vector2.INF else autopilot_to)
     wanted_bank = clampf(wanted_bank + _avoidance(region), -1.0, 1.0)
     bank += (wanted_bank - bank) * (1.0 - exp(-dt / (BANK_TAU / agility)))
     if wobble > 0.0:

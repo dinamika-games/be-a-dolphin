@@ -80,6 +80,8 @@ func _play(pace: String, seed_value: int) -> bool:
                         print("    errand: %s" % event["title"])
                 "bite":
                     print("    bitten at %.0f s" % world.time)
+                "boat_hit":
+                    print("    hit by a boat (%s) at %.0f s" % [event["boat"], world.time])
                 "fed_by_pod":
                     print("    fed by the pod at %.0f s" % world.time)
                 "rescued":

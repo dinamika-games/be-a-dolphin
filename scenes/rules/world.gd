@@ -34,6 +34,9 @@ const SHY_SPEED := 0.6
 const HIDE_TIME := 4.0
 ## After a bite she rests this long.
 const REST := 30.0
+## Bitten, she swims to the cove by herself at most this long (seconds), and
+## rests where she is if it takes longer: the game never holds a player.
+const FLEE_LONGEST := 60.0
 ## Experience: per fish (by kind), per 100 m swum, per place found.
 const XP_PER_100_M := 1
 const XP_PER_PLACE := 10
@@ -62,6 +65,8 @@ var rng := RandomNumberGenerator.new()
 
 var phase := Phase.SWIM
 var rest_left := 0.0
+## How long she has been swimming to the cove by herself.
+var flee_time := 0.0
 ## Her health, and the veterinarians.
 var care: Care
 var conversation: Conversation = null
@@ -98,6 +103,8 @@ var caves: Caves
 
 var _swum_for_xp := 0.0
 var _steps := 0
+## The way by water to the cove, while she swims there by herself.
+var _flee_way := PackedVector2Array()
 
 
 func _init(region_data: RegionData, missions: Array[Mission], seed_value: int = 1) -> void:
@@ -150,10 +157,17 @@ func step(dt: float, supermans: int, player_bank: float, holding: bool) -> void:
     match phase:
         Phase.FLEE:
             supermans = 0
-            if swimmer.position.distance_to(swimmer.autopilot_to) < 15.0:
+            flee_time += dt
+            swimmer.autopilot_via = _flee_next()
+            if (
+                swimmer.position.distance_to(swimmer.autopilot_to) < 15.0
+                or flee_time > FLEE_LONGEST
+            ):
                 phase = Phase.REST
                 rest_left = REST
                 swimmer.autopilot_to = Vector2.INF
+                swimmer.autopilot_via = Vector2.INF
+                _flee_way = PackedVector2Array()
                 swimmer.boost = 0.0
                 remark("", tr("{mira} rests. You rest too."), REST)
                 event("rest")
@@ -205,6 +219,20 @@ func step(dt: float, supermans: int, player_bank: float, holding: bool) -> void:
     runner.step(self, dt)
     talk.update_shells(self)
     talk.maybe_talk(self)
+
+
+## The next point of the way by water to the cove (a straight line would run
+## her into a cape or a quay, along which she would slide for ever).
+func _flee_next() -> Vector2:
+    var at := swimmer.position
+    var to := swimmer.autopilot_to
+    if region.clear_line(at, to, 4.0):
+        return to
+    if _flee_way.is_empty() or _steps % 30 == 0:
+        _flee_way = region.way(at, to)
+    while _flee_way.size() > 1 and at.distance_to(_flee_way[0]) < 14.0:
+        _flee_way.remove_at(0)
+    return _flee_way[0] if not _flee_way.is_empty() else to
 
 
 ## A mauve stinger makes Mira wobble and slow down; a seahorse is a sight.

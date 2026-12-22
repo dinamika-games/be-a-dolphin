@@ -111,6 +111,7 @@ func bite(world: World, shark: Creature) -> void:
         world.event("bite", {"at": world.swimmer.position})
         return
     world.phase = World.Phase.FLEE
+    world.flee_time = 0.0
     world.swimmer.bump()
     var swimmer := world.swimmer
     var nearest := world.region.place(world.data.coves[0])

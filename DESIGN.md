@@ -103,7 +103,7 @@ The screen shows Mira's standing with each pod she has met, under her reputation
 
 * **The yellow boat**: researchers with a sea microphone who count the dolphins and photograph their fins (a fictional team, inspired by the real research around Lošinj). They give missions (find a dolphin they have not seen this year, lead them to a ghost net) and collect the litter Mira brings them.
 * **The fishermen of Veli Lošinj and Nerezine**, busy, who throw back the small fish, and whose nets are a danger (section 5).
-* **The sailing boats** of the summer, whose bow waves Mira rides.
+* **The sailing boats** of the summer, whose bow waves Mira rides, and the **ferries** between the islands: a sloop, a cutter, a ketch, a schooner, a gaff cutter, a racing yacht, a catamaran, a trimaran, a barka with a lateen sail and a dinghy; the car ferries, the coastal steamer, the mail boat, the fast catamaran and the excursion boat, each on a route of its own.
 
 ## 4. Life in the sea
 
@@ -161,7 +161,7 @@ The screen shows Mira's standing with each pod she has met, under her reputation
 
 * **Jellyfish** (the mauve stinger, *Pelagia noctiluca*): bumping one makes Mira wobble and slow down.
 * **Nets** of the fishermen: Mira backs off and must go around, or leap over a floating line. A ghost net (a lost net drifting) is a mission for the yellow boat (section 5).
-* **Boats** and their propellers: a boat that comes too close makes a loud noise, and Mira wobbles away. Bow waves are a booster, not a danger.
+* **Boats** and their propellers: a boat under way that runs into Mira hurts her so badly that she goes to the veterinarian (as a weever's spines do). She is warned when one comes at her ("Watch out, a boat!"), and can swim out of its way or leap over it; a boat at rest does not hurt her, nor does one while she is talking with somebody. Bow waves, just in front of the bow, are a booster.
 * **Weevers** (*riba pauk*, *Trachinus draco*) lie in the sand of the shallows with their black, venomous spines up, as they really do off the beaches of Kvarner. Swimming over one hurts so badly that Mira faints and wakes at the veterinarian's; a warning comes when she nears one, and she can swim round it or leap over it. (The one real danger of the shallows, told gently: the veterinarian is always there.)
 * **Litter** (plastic bags, bottles) is not a danger but something to pick up (section 9).
 

@@ -28,6 +28,9 @@ enum Mode {
 const WANDER_RADIUS := 60.0
 ## A point counts as reached this near.
 const REACHED := 4.0
+## A boat on its route goes on to the next place when it has come no nearer
+## to this one for this long (seconds).
+const ROUTE_GIVES_UP := 60.0
 ## It turns from the coast within this distance.
 const COAST_TURN := 14.0
 ## How often it asks again whether the line to where it swims is clear (seconds).
@@ -45,6 +48,8 @@ var cruise := 5.0
 var top := 9.0
 ## How fast it turns, in radians per second.
 var turn_rate := deg_to_rad(80.0)
+## The width of a boat's hull, in metres.
+var beam := 0.0
 ## Its length in metres, and how it looks (its grey, the nick in its fin).
 var length := 2.6
 var colour := Color(0.42, 0.5, 0.58)
@@ -94,6 +99,9 @@ var _stroke_wait := 0.0
 var _line_clear := false
 var _line_to := Vector2.INF
 var _line_wait := 0.0
+## On a route: the nearest it came to its next place, and since when.
+var _route_nearest := INF
+var _route_since := 0.0
 
 
 func forward() -> Vector2:
@@ -150,8 +158,18 @@ func step(dt: float, region: Region, rng: RandomNumberGenerator) -> void:
             if route.is_empty():
                 mode = Mode.IDLE
             else:
-                if position.distance_to(route[route_next]) < REACHED * 4.0:
+                # A place by the shore counts as reached as near as a big
+                # ship gets to it; and one it comes no nearer to for a while
+                # (the coast in the way), as passed.
+                var to_next := position.distance_to(route[route_next])
+                _route_since += dt
+                if to_next < _route_nearest - 5.0:
+                    _route_nearest = to_next
+                    _route_since = 0.0
+                if to_next < REACHED * 4.0 + length or _route_since > ROUTE_GIVES_UP:
                     route_next = (route_next + 1) % route.size()
+                    _route_nearest = INF
+                    _route_since = 0.0
                 aim = _next_on_way(region, route[route_next])
                 wanted_speed = cruise
     if waiting:
@@ -225,6 +243,7 @@ static func from_data(
     creature.name = spec.name
     creature.kind = spec.kind
     creature.length = spec.length
+    creature.beam = spec.beam if spec.beam > 0.0 else spec.length / 3.0
     creature.colour = spec.colour
     creature.nick = spec.nick
     creature.calf = spec.calf

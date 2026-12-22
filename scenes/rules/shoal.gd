@@ -125,8 +125,13 @@ func step(dt: float, region: Region, mira: Vector2) -> void:
         return
     var away := anchor - mira
     if away.length() < HERD_REACH and away.length() > 0.1:
-        var next := anchor + away.normalized() * HERD_SPEED * dt
-        if region.distance(next) > radius * 0.5:
-            anchor = next
+        # Away from her; against a coast it slides along it (as Mira does),
+        # else a shoal pressed against a cape would never move again.
+        var step := away.normalized() * HERD_SPEED * dt
+        for angle: float in [0.0, 0.5, -0.5, 1.0, -1.0, 1.4, -1.4]:
+            var next := anchor + step.rotated(angle) * cos(angle)
+            if region.distance(next) > radius * 0.5:
+                anchor = next
+                break
     for one in fish:
         one.anchor = anchor

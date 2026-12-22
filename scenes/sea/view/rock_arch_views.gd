@@ -26,6 +26,14 @@ const AROUND := 20
 
 func build(rules: RockArches) -> void:
     var material := CoastRocks.stone_material()
+    # Below the water, the stone is drawn again, over the water
+    # (rock_under.gdshader), lest it look like glass.
+    var under := ShaderMaterial.new()
+    under.shader = preload("res://scenes/sea/view/rock_under.gdshader")
+    under.set_shader_parameter("stone_colour", material.get_shader_parameter("stone_colour"))
+    under.set_shader_parameter("noise_volume", material.get_shader_parameter("noise_volume"))
+    under.render_priority = 1
+    material.next_pass = under
     for k in rules.centres.size():
         var arch := MeshInstance3D.new()
         arch.mesh = arch_mesh(rules.spans[k], k)

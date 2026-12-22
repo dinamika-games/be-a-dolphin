@@ -23,6 +23,28 @@ const FILES := {
     "sailing_1": "sailing_boat",
     "sailing_2": "sailing_boat",
     "ferry": "ferry",
+    # The ferries and the sailing boats of the pack
+    # adriatic-ferries-and-sailboats-20-assets (assets/models/boats/).
+    "ferry_01": "boats/ferry_01_double_ended_island_ro_ro",
+    "ferry_02": "boats/ferry_02_classic_coastal_passenger",
+    "ferry_03": "boats/ferry_03_fast_passenger_catamaran",
+    "ferry_04": "boats/ferry_04_large_ro_ro_island",
+    "ferry_05": "boats/ferry_05_small_open_vehicle_ferry",
+    "ferry_06": "boats/ferry_06_traditional_island_mailboat",
+    "ferry_07": "boats/ferry_07_coastal_passenger_ferry",
+    "ferry_08": "boats/ferry_08_modern_ro_ro",
+    "ferry_09": "boats/ferry_09_small_landing_ferry",
+    "ferry_10": "boats/ferry_10_dayliner_catamaran",
+    "sailing_3": "boats/sailboat_01_cruising_sloop",
+    "sailing_4": "boats/sailboat_02_classic_cutter",
+    "sailing_5": "boats/sailboat_03_blue_water_ketch",
+    "sailing_6": "boats/sailboat_04_cruising_catamaran",
+    "sailing_7": "boats/sailboat_05_racing_sloop",
+    "sailing_8": "boats/sailboat_06_adriatic_lateen_barka",
+    "sailing_9": "boats/sailboat_07_sailing_dinghy",
+    "sailing_10": "boats/sailboat_08_traditional_gaff_cutter",
+    "sailing_11": "boats/sailboat_09_two_masted_schooner",
+    "sailing_12": "boats/sailboat_10_sport_trimaran",
     "person": "castaway",
     "vulture": "griffon_vulture",
     "octopus": "octopus",
@@ -42,6 +64,9 @@ const WATERLINES := {
     "net": 4.2,
     "marker_buoy": 0.4
 }
+## The models of assets/models/boats/ float with their waterline at their
+## origin; their parts (one material) are merged into one mesh, one draw call.
+const BOATS := "boats/"
 ## The nets move with the water (net.gdshader): a fishing net hangs from its
 ## floats, a ghost net is a heap.
 const NETS := {"net": true, "ghost_net": false}
@@ -91,6 +116,9 @@ const VARIANT_COUNT := 5
 ## The fish which have a model of their own: assets/models/<kind>.glb, one mesh.
 const FISH_FILES := ["mullet", "sea_bream", "sardine", "garfish", "flatfish", "hake"]
 
+## The merged meshes (merged_mesh), by path.
+static var _merged := {}
+
 
 ## The mesh of a kind of fish from its model, or null until it exists.
 static func fish_mesh(kind: String) -> Mesh:
@@ -119,6 +147,39 @@ static func made_mesh(file: String) -> Mesh:
 ## The length of a mesh along Z.
 static func length_of_mesh(mesh: Mesh) -> float:
     return mesh.get_aabb().size.z
+
+
+## The parts of a model merged into one mesh (they share one material),
+## loaded once.
+static func merged_mesh(path: String) -> ArrayMesh:
+    if _merged.has(path):
+        return _merged[path]
+    var scene: Node3D = (load(path) as PackedScene).instantiate()
+    var tool := SurfaceTool.new()
+    var material: Material = null
+    for part: MeshInstance3D in scene.find_children("*", "MeshInstance3D", true, false):
+        var to_root := Transform3D.IDENTITY
+        var node: Node = part
+        while node != scene:
+            to_root = (node as Node3D).transform * to_root
+            node = node.get_parent()
+        for surface in part.mesh.get_surface_count():
+            tool.append_from(part.mesh, surface, to_root)
+            if material == null:
+                material = part.mesh.surface_get_material(surface)
+    var mesh := with_lods(tool.commit_to_arrays(), material)
+    scene.free()
+    _merged[path] = mesh
+    return mesh
+
+
+## A mesh of one surface (`arrays`) with its lower-poly levels of detail, as
+## Godot makes them on import: merging the parts of a model loses those.
+static func with_lods(arrays: Array, material: Material) -> ArrayMesh:
+    var importer := ImporterMesh.new()
+    importer.add_surface(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {}, material)
+    importer.generate_lods(25.0, 60.0, [])
+    return importer.get_mesh()
 
 
 ## The length (along Z) of all the meshes of a model.
@@ -158,8 +219,14 @@ static func make(kind: String, id: String, length: float, colour: Color) -> Node
                     file = variant
             var path := "%s/%s.glb" % [DIRECTORY, file]
             if ResourceLoader.exists(path):
-                var scene: PackedScene = load(path)
-                var model: Node3D = scene.instantiate()
+                var model: Node3D
+                if file.begins_with(BOATS):
+                    model = Node3D.new()
+                    var merged := MeshInstance3D.new()
+                    merged.mesh = merged_mesh(path)
+                    model.add_child(merged)
+                else:
+                    model = (load(path) as PackedScene).instantiate()
                 # A variant's parts are named after its file: as the model's.
                 for part: Node in model.get_children():
                     part.name = part.name.trim_prefix(file.get_file() + "_")
@@ -175,7 +242,9 @@ static func make(kind: String, id: String, length: float, colour: Color) -> Node
                 if made > 0.01:
                     model.scale = Vector3.ONE * (length / made)
                 # A boat sits in the water, not on it.
-                if WATERLINES.has(FILES[key]):
+                if file.begins_with(BOATS):
+                    pass
+                elif WATERLINES.has(FILES[key]):
                     model.position.y = -WATERLINES[FILES[key]] * model.scale.y
                 elif kind == "boat":
                     model.position.y = -0.25

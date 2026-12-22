@@ -40,9 +40,13 @@ static func takes_part(creature: Creature) -> bool:
     return creature.present and creature.kind != "gull"
 
 
-## Whether `creature` steers clear of Mira.
+## (A boat under way is not pushed aside by Mira: it hits her, unless she is
+## sent to it: Boats.is_sought.)
+## Whether `creature` steers clear of Mira: not a boat that stays where it is
+## (one waiting for a child fallen overboard would steer away from Mira
+## bringing it back).
 static func avoids_mira(creature: Creature) -> bool:
-    return not (creature.kind == "shark" or creature.it or creature.kind == "net")
+    return not (creature.kind == "shark" or creature.it or _anchored(creature))
 
 
 ## Sets `avoid` (a direction to add to the aim, with its weight as its length)
@@ -143,7 +147,12 @@ static func separate(creatures: Array[Creature], swimmer: Swimmer, region: Regio
             _move(b, push * (room - distance) * (1.0 - share), region)
         var from_mira := a.position - swimmer.position
         var mira_room := radii[i] + Swimmer.LENGTH * 0.5
-        if absf(from_mira.x) < mira_room and absf(from_mira.y) < mira_room and avoids_mira(a):
+        if (
+            absf(from_mira.x) < mira_room
+            and absf(from_mira.y) < mira_room
+            and avoids_mira(a)
+            and (not Boats.is_under_way(a) or a.get_meta("sought", false))
+        ):
             var distance := from_mira.length()
             if distance < mira_room:
                 _move(

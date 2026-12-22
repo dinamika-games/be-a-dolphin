@@ -230,6 +230,266 @@ colour = Color(1, 1, 1, 1)
 cruise = 6.0
 top = 7.0
 
+[sub_resource type="Resource" id="Resource_boat_ferry_01"]
+script = ExtResource("1_hal8y")
+id = "ferry_01"
+name = "The car ferry"
+kind = "boat"
+home = "open_sea"
+route = Array[String](["open_sea", "unije", "srakane", "susak_shelf"])
+length = 56
+beam = 14.0
+colour = Color(1, 1, 1, 1)
+cruise = 6.0
+top = 7.0
+
+[sub_resource type="Resource" id="Resource_boat_ferry_02"]
+script = ExtResource("1_hal8y")
+id = "ferry_02"
+name = "The coastal steamer"
+kind = "boat"
+home = "mali_losinj"
+route = Array[String](["mali_losinj", "cikat", "susak", "srakane", "unije"])
+length = 36
+beam = 8.3
+colour = Color(1, 1, 1, 1)
+cruise = 6.0
+top = 7.0
+
+[sub_resource type="Resource" id="Resource_boat_ferry_03"]
+script = ExtResource("1_hal8y")
+id = "ferry_03"
+name = "The fast catamaran"
+kind = "boat"
+home = "outer_coast"
+route = Array[String](["outer_coast", "susak", "srakane", "unije", "open_sea"])
+length = 34
+beam = 10.1
+colour = Color(1, 1, 1, 1)
+cruise = 9.0
+top = 10.0
+
+[sub_resource type="Resource" id="Resource_boat_ferry_04"]
+script = ExtResource("1_hal8y")
+id = "ferry_04"
+name = "The big ferry"
+kind = "boat"
+home = "open_sea"
+route = Array[String](["open_sea", "cres_cliffs"])
+length = 76
+beam = 17.0
+colour = Color(1, 1, 1, 1)
+cruise = 6.5
+top = 7.0
+
+[sub_resource type="Resource" id="Resource_boat_ferry_05"]
+script = ExtResource("1_hal8y")
+id = "ferry_05"
+name = "The little car ferry"
+kind = "boat"
+home = "nerezine"
+route = Array[String](["nerezine", "srakane"])
+length = 28
+beam = 8.5
+colour = Color(1, 1, 1, 1)
+cruise = 5.0
+top = 6.0
+
+[sub_resource type="Resource" id="Resource_boat_ferry_06"]
+script = ExtResource("1_hal8y")
+id = "ferry_06"
+name = "The mail boat"
+kind = "boat"
+home = "veli_losinj_out"
+route = Array[String](["veli_losinj_out", "south_cape", "ilovik", "ilovik_meadow", "east_sea"])
+length = 23
+beam = 5.9
+colour = Color(1, 1, 1, 1)
+cruise = 5.0
+top = 6.0
+
+[sub_resource type="Resource" id="Resource_boat_ferry_07"]
+script = ExtResource("1_hal8y")
+id = "ferry_07"
+name = "The passenger ferry"
+kind = "boat"
+home = "cres_cliffs"
+route = Array[String](["cres_cliffs", "nerezine", "unije"])
+length = 43
+beam = 9.4
+colour = Color(1, 1, 1, 1)
+cruise = 6.5
+top = 7.0
+
+[sub_resource type="Resource" id="Resource_boat_ferry_08"]
+script = ExtResource("1_hal8y")
+id = "ferry_08"
+name = "The new ferry"
+kind = "boat"
+home = "open_sea"
+route = Array[String](["open_sea", "srakane", "nerezine", "unije"])
+length = 48
+beam = 12.9
+colour = Color(1, 1, 1, 1)
+cruise = 6.5
+top = 7.0
+
+[sub_resource type="Resource" id="Resource_boat_ferry_09"]
+script = ExtResource("1_hal8y")
+id = "ferry_09"
+name = "The landing craft"
+kind = "boat"
+home = "ilovik"
+route = Array[String](["ilovik", "ilovik_meadow", "east_sea"])
+length = 19
+beam = 6.2
+colour = Color(1, 1, 1, 1)
+cruise = 4.5
+top = 5.5
+
+[sub_resource type="Resource" id="Resource_boat_ferry_10"]
+script = ExtResource("1_hal8y")
+id = "ferry_10"
+name = "The excursion catamaran"
+kind = "boat"
+home = "veli_losinj_out"
+route = Array[String](["veli_losinj_out", "east_sea", "ilovik", "south_cape", "krivica", "outer_coast", "cikat"])
+length = 42
+beam = 11.8
+colour = Color(1, 1, 1, 1)
+cruise = 7.5
+top = 8.5
+
+[sub_resource type="Resource" id="Resource_boat_sailing_3"]
+script = ExtResource("1_hal8y")
+id = "sailing_3"
+name = "A sailing boat"
+kind = "boat"
+home = "cikat"
+route = Array[String](["cikat", "outer_coast", "krivica", "south_cape"])
+length = 10.2
+beam = 3.3
+colour = Color(1, 1, 1, 1)
+cruise = 5.0
+top = 6.5
+
+[sub_resource type="Resource" id="Resource_boat_sailing_4"]
+script = ExtResource("1_hal8y")
+id = "sailing_4"
+name = "A cutter"
+kind = "boat"
+home = "east_sea"
+route = Array[String](["east_sea", "nerezine"])
+length = 12.5
+beam = 3.6
+colour = Color(1, 1, 1, 1)
+cruise = 5.0
+top = 6.5
+
+[sub_resource type="Resource" id="Resource_boat_sailing_5"]
+script = ExtResource("1_hal8y")
+id = "sailing_5"
+name = "A ketch"
+kind = "boat"
+home = "susak_shelf"
+route = Array[String](["susak_shelf", "open_sea", "unije"])
+length = 14
+beam = 4.1
+colour = Color(1, 1, 1, 1)
+cruise = 5.0
+top = 6.5
+
+[sub_resource type="Resource" id="Resource_boat_sailing_6"]
+script = ExtResource("1_hal8y")
+id = "sailing_6"
+name = "A sailing catamaran"
+kind = "boat"
+home = "ilovik_meadow"
+route = Array[String](["ilovik_meadow", "ilovik", "east_sea"])
+length = 12.3
+beam = 6.3
+colour = Color(1, 1, 1, 1)
+cruise = 5.0
+top = 6.5
+
+[sub_resource type="Resource" id="Resource_boat_sailing_7"]
+script = ExtResource("1_hal8y")
+id = "sailing_7"
+name = "A racing yacht"
+kind = "boat"
+home = "outer_coast"
+route = Array[String](["outer_coast", "susak", "susak_shelf"])
+length = 11.8
+beam = 3.7
+colour = Color(1, 1, 1, 1)
+cruise = 6.0
+top = 7.5
+
+[sub_resource type="Resource" id="Resource_boat_sailing_8"]
+script = ExtResource("1_hal8y")
+id = "sailing_8"
+name = "A barka with a lateen sail"
+kind = "boat"
+home = "veli_losinj_out"
+route = Array[String](["veli_losinj_out", "rovenska", "east_sea"])
+length = 6.7
+beam = 2.2
+colour = Color(1, 1, 1, 1)
+cruise = 3.5
+top = 4.5
+
+[sub_resource type="Resource" id="Resource_boat_sailing_9"]
+script = ExtResource("1_hal8y")
+id = "sailing_9"
+name = "A sailing dinghy"
+kind = "boat"
+home = "cikat"
+route = Array[String](["cikat", "mali_losinj"])
+length = 4.9
+beam = 1.6
+colour = Color(1, 1, 1, 1)
+cruise = 3.0
+top = 4.0
+
+[sub_resource type="Resource" id="Resource_boat_sailing_10"]
+script = ExtResource("1_hal8y")
+id = "sailing_10"
+name = "A gaff cutter"
+kind = "boat"
+home = "krivica"
+route = Array[String](["krivica", "south_cape", "ilovik_meadow"])
+length = 9.8
+beam = 3.0
+colour = Color(1, 1, 1, 1)
+cruise = 4.5
+top = 6.0
+
+[sub_resource type="Resource" id="Resource_boat_sailing_11"]
+script = ExtResource("1_hal8y")
+id = "sailing_11"
+name = "A schooner"
+kind = "boat"
+home = "srakane"
+route = Array[String](["srakane", "susak", "outer_coast", "cikat"])
+length = 16
+beam = 4.6
+colour = Color(1, 1, 1, 1)
+cruise = 5.0
+top = 6.5
+
+[sub_resource type="Resource" id="Resource_boat_sailing_12"]
+script = ExtResource("1_hal8y")
+id = "sailing_12"
+name = "A trimaran"
+kind = "boat"
+home = "east_sea"
+route = Array[String](["east_sea", "veli_losinj_out", "ilovik_meadow"])
+length = 9.4
+beam = 5.9
+colour = Color(1, 1, 1, 1)
+cruise = 6.5
+top = 8.0
+
 [sub_resource type="Resource" id="Resource_ljpgf"]
 script = ExtResource("1_hal8y")
 id = "divers"
@@ -447,6 +707,6 @@ pen_shells = Dictionary[String, int]({
 "cikat": 3,
 "ilovik_meadow": 5
 })
-characters = Array[ExtResource("1_hal8y")]([SubResource("Resource_qoa4e"), SubResource("Resource_vmoku"), SubResource("Resource_p6swm"), SubResource("Resource_5b7bo"), SubResource("Resource_gqmmc"), SubResource("Resource_juxn1"), SubResource("Resource_bc1p2"), SubResource("Resource_pn28q"), SubResource("Resource_k26bm"), SubResource("Resource_eyl6s"), SubResource("Resource_lpi5v"), SubResource("Resource_oki01"), SubResource("Resource_ss5gg"), SubResource("Resource_78ix7"), SubResource("Resource_oltij"), SubResource("Resource_t3tsq"), SubResource("Resource_og5vi"), SubResource("Resource_ljpgf"), SubResource("Resource_1re7x"), SubResource("Resource_ferry"), SubResource("Resource_vela"), SubResource("Resource_ruza"), SubResource("Resource_grom"), SubResource("Resource_kisa")])
+characters = Array[ExtResource("1_hal8y")]([SubResource("Resource_qoa4e"), SubResource("Resource_vmoku"), SubResource("Resource_p6swm"), SubResource("Resource_5b7bo"), SubResource("Resource_gqmmc"), SubResource("Resource_juxn1"), SubResource("Resource_bc1p2"), SubResource("Resource_pn28q"), SubResource("Resource_k26bm"), SubResource("Resource_eyl6s"), SubResource("Resource_lpi5v"), SubResource("Resource_oki01"), SubResource("Resource_ss5gg"), SubResource("Resource_78ix7"), SubResource("Resource_oltij"), SubResource("Resource_t3tsq"), SubResource("Resource_og5vi"), SubResource("Resource_ljpgf"), SubResource("Resource_1re7x"), SubResource("Resource_ferry"), SubResource("Resource_boat_ferry_01"), SubResource("Resource_boat_ferry_02"), SubResource("Resource_boat_ferry_03"), SubResource("Resource_boat_ferry_04"), SubResource("Resource_boat_ferry_05"), SubResource("Resource_boat_ferry_06"), SubResource("Resource_boat_ferry_07"), SubResource("Resource_boat_ferry_08"), SubResource("Resource_boat_ferry_09"), SubResource("Resource_boat_ferry_10"), SubResource("Resource_boat_sailing_3"), SubResource("Resource_boat_sailing_4"), SubResource("Resource_boat_sailing_5"), SubResource("Resource_boat_sailing_6"), SubResource("Resource_boat_sailing_7"), SubResource("Resource_boat_sailing_8"), SubResource("Resource_boat_sailing_9"), SubResource("Resource_boat_sailing_10"), SubResource("Resource_boat_sailing_11"), SubResource("Resource_boat_sailing_12"), SubResource("Resource_vela"), SubResource("Resource_ruza"), SubResource("Resource_grom"), SubResource("Resource_kisa")])
 grounds = Array[ExtResource("2_o8oro")]([SubResource("Resource_ebxmo"), SubResource("Resource_ey28q"), SubResource("Resource_itn6n"), SubResource("Resource_6rxbt"), SubResource("Resource_21jit"), SubResource("Resource_w7q3x"), SubResource("Resource_1622q"), SubResource("Resource_3xypc"), SubResource("Resource_nerez"), SubResource("Resource_osorf")])
 treasures = Array[ExtResource("4_ojvsi")]([SubResource("Resource_40mri"), SubResource("Resource_7dydg"), SubResource("Resource_3k5wy"), SubResource("Resource_lantern")])

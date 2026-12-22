@@ -14,6 +14,8 @@ extends Resource
 ## A boat sails along these places, around and around.
 @export var route: Array[String] = []
 @export var length := 2.6
+## The width of a boat's hull, in metres (0: a third of its length).
+@export var beam := 0.0
 @export var colour := Color(0.42, 0.5, 0.58)
 ## The nick in its dorsal fin (0 to 4), for the dolphins.
 @export var nick := 0

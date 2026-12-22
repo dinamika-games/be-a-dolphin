@@ -169,6 +169,8 @@ func build(of: Region) -> void:
     add_child(cliffs)
     cliffs.build()
     _build_towns()
+    # The ground darker and trodden around the houses.
+    towns.apply_map(material)
     _build_reed_fences()
     _build_piers()
     _build_lighthouses()
