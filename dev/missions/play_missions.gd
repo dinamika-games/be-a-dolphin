@@ -18,10 +18,14 @@ extends SceneTree
 
 const REGION := "res://data/regions/losinj/region.tres"
 const DT := 1.0 / 15.0
-## A story mission, from its offer to its end, may take this long at most (seconds of the game).
-const LONGEST_MISSION := 900.0
-## The whole chapter may take this long at most, and with every errand.
-const LONGEST_CHAPTER := 3.0 * 3600.0
+## A story mission, from its offer to its end, may take this long at most (seconds of the game):
+## the bot's luck varies (a shark chased far off, a boat in the way, a faint),
+## so this leaves room above the 10 to 22 minutes a mission takes it at worst
+## ("Two sharks" took the bot from 5 to 21 minutes, by where the first shark led it).
+const LONGEST_MISSION := 1500.0
+## The whole chapter may take this long at most, and with every errand (the
+## bot playing few supermans needs the most: about three hours).
+const LONGEST_CHAPTER := 3.5 * 3600.0
 const LONGEST_EVERY := 8.0 * 3600.0
 
 

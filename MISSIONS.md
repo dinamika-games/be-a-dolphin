@@ -21,14 +21,14 @@ The 31 missions of the prototype are counted as 1–31 here: the story missions 
 |---|---|---|---|---|---|---|
 | 1–31 | 1: The summer of the young (built) | Lošinj and Cres | 1–14 | 8 | 9 | 1–11 |
 | 32–67 | 1, continued | Lošinj and Cres; **Istria and Brijuni** (Nona's old friend, DESIGN.md section 5) | — | 28 | 8 | 3–11 |
-| 68–121 | 2: The fish of the Kornati | **The Kornati**; **Šibenik and the Krka** | 15–44 | 16 | 8 (the Kornati pod) | 11–12 |
-| 122–200 | 3: The far islands | **Vis and Biševo**; **Mljet and Dubrovnik**; home to Lošinj for the end | 45–82 | 31 | 10 (the pod of Vis and others) | 13–15 |
+| 68–121 | 2: The fish of the Kornati | **The Kornati**; **Šibenik and the Krka** | 15–44 | 16 | 8 (the Kornati pod) | 9–12 |
+| 122–200 | 3: The far islands | **Vis and Biševo**; **Mljet and Dubrovnik**; home to Lošinj for the end | 45–82 | 31 | 10 (the pod of Vis and others) | 12–15 |
 
 So 68 new story missions (82 in all), 75 new errands and 26 new missions of the pods.
 
 * **Chapter 1 has no new story missions**: its chain 1–14 is built and its ids and numbers stay. What it gains are errands (the new and the old characters of Lošinj), the journey to **Istria and Brijuni** that DESIGN.md promises at "Wave rider" (an errand chain, joined by `after`, from Nona's old friend Jadra), and the missions of the three pods after the great gathering.
-* **Chapter 2** (reputation 11 "Pathfinder" to 12 "Friend of the islands"): the fish have left the bay of Telašćica; Mira follows them south through the Kornati to the mouth of the Krka, meets the young turtle Lada and the mussel farmers, and finds the ghost net that blocks the passage of Mala Proversa.
-* **Chapter 3** (13 "Leader of the hunt" to 15 "Heart of the pod"): Val, a young striped dolphin from far away; the Blue Cave of Biševo and Medi, the monk seal of the Bear Cave; a storm with people in the water; the old Greek wrecks of Vis; Mljet, its lakes and the cave of Odysseus; the walls of Dubrovnik; and home, where the elders ask Mira's advice and the whole pod follows her whistle.
+* **Chapter 2** (reputation 9 "Hunter" to 12 "Friend of the islands", as in DESIGN.md; its story opens at 11, after Nona's whistle): the fish have left the bay of Telašćica; Mira follows them south through the Kornati to the mouth of the Krka, meets the young turtle Lada and the mussel farmers, and finds the ghost net that blocks the passage of Mala Proversa.
+* **Chapter 3** (12 "Friend of the islands" to 15 "Heart of the pod"): Val, a young striped dolphin from far away; the Blue Cave of Biševo and Medi, the monk seal of the Bear Cave; a storm with people in the water; the old Greek wrecks of Vis; Mljet, its lakes and the cave of Odysseus; the walls of Dubrovnik; and home, where the elders ask Mira's advice and the whole pod follows her whistle.
 
 ### Reputation steps
 
@@ -49,7 +49,7 @@ So 68 new story missions (82 in all), 75 new errands and 26 new missions of the 
 * **Middle (68–121):** two to four steps, two mechanics combined (find then guide, herd then guard), the first weather (the bura of the Kornati), journeys between regions, three choices, about 15–22 supermans.
 * **Late (122–200):** three to six steps, three mechanics combined, caves by sonar, storms with two rescues at once, choices whose consequences come back missions later, about 18–25 supermans (DESIGN.md section 12: never more than 25; a long mission is long by its glides and rests, not by its strokes).
 
-The rewards follow the prototype: errands 10–40 xp and 3–10 reputation points (the few errands that are long journeys between regions or reunions, up to 80 xp and 15 points); story missions of chapter 2 90–180 xp and 25–40 points, of chapter 3 110–300 xp and 30–50 points; missions of the pods 40–200 xp and 12–40 points.
+The rewards in experience follow the prototype: errands 10–40 xp (the few that are long journeys between regions or reunions, up to 80), story missions of chapter 2 90–180 xp, of chapter 3 110–300 xp, missions of the pods 40–200 xp. The reputation points of chapter 1 follow the prototype (errands 3–10); those of chapters 2 and 3 are a third of it: errands 1–3 (up to 5), story missions of chapter 2 8–13 and of chapter 3 10–17; missions of the pods keep 6–35, since the same points are their standing with the pod, and only half of them go to her reputation. Reputation rises no higher than the step the next story mission needs (`Reputation.ceiling_step`), so that steps 12 to 15 come with the story of chapters 2 and 3 and "Heart of the pod" with the finale, however much else Mira does; what she earns above it is lost, and the bar waits full.
 
 ## Choices, for children
 
@@ -423,14 +423,14 @@ pod `far` #6 · ch 1 · losinj: susak_shelf · giver `grom` · rep 11, standing 
 The regions `kornati` (opened by 69): the bay of Telašćica with its high cliffs and the salt lake Mir behind a narrow ridge, Sali, the passage of Mala Proversa, the long channel of Kornat, the "crowns" (the cliffs that fall into the open sea), Levrnaka, Piškera, Vrulje, Žut, Ravni Žakan; and `sibenik` (opened by 90): the fortress of St Nicholas at the narrow channel of St Anthony, Šibenik, the mouth of the Krka and the bay of Prukljan, the mussel farms, Zlarin, Prvić and Krapanj of the sponge divers. New characters: Stina, the leader of the Kornati pod, and her young Zora and Bodo; Kirnja, an old grouper; the green boat of the park rangers; Vranka, a shag; Lada, a young loggerhead; the mussel farmer; the sponge divers of Krapanj; Šime, an old fisherman of Sali.
 
 ### 68. News from the south · `news_from_the_south`
-story #15 · ch 2 · losinj: susak · giver `nona` · rep 11, after `the_great_gathering` · 90 xp / 25
+story #15 · ch 2 · losinj: susak · giver `nona` · rep 11, after `the_great_gathering` · 90 xp / 8
 > "The gulls bring strange news from the south, {mira}. They say the fish have left a bay called Telašćica, in the Kornati."
 > "A pod lives there, and it is hungry. Go and ask the gull of Susak what she saw."
 1. `swim_to` character=gull: "Ask the gull of Susak about the Kornati." → gull: "Empty! A whole bay, and not a sardine in it. The gulls of the Kornati fly all the way to Šibenik to eat. Something is wrong down there."
 2. `swim_to` character=nona: "Tell Nona." → nona: "A hungry pod and an empty bay. That is how our quarrel began, long ago. Rest tonight; tomorrow you swim south."
 
 ### 69. The long swim south · `the_long_swim_south`
-story #16 · ch 2 · losinj → kornati: telascica · giver `nona` · rep 11 · opens `kornati` · 120 xp / 30
+story #16 · ch 2 · losinj → kornati: telascica · giver `nona` · rep 11 · opens `kornati` · 120 xp / 10
 > "Follow the coast south, past the islands of Zadar, to the bay of Telašćica. It is a long swim: rest in the bays on the way."
 > "The Kornati pod is led by Stina. She is proud, like Vela. Tell her the pod of Lošinj sends help, not hunters."
 1. `swim_to` place=telascica, radius=40: "Swim south to the bay of Telašćica."
@@ -439,7 +439,7 @@ story #16 · ch 2 · losinj → kornati: telascica · giver `nona` · rep 11 · 
 New: region `kornati`; places `telascica`; character `stina` (pod `kornati`, leads).
 
 ### 70. The empty bay · `empty_telascica`
-story #17 · ch 2 · kornati: telascica, telascica_cliffs, mir_shore · giver `stina` · rep 11 · 100 xp / 25
+story #17 · ch 2 · kornati: telascica, telascica_cliffs, mir_shore · giver `stina` · rep 11 · 100 xp / 8
 > "See for yourself. Swim the whole bay: under the cliffs, by the salt lake, round the islets."
 > "Every summer it was full of fish. Now my calves go hungry to sleep."
 1. `swim_to` place=telascica_cliffs: "Swim under the cliffs of Telašćica." → (narrator) "The cliffs fall a hundred and sixty metres into the sea. Below them: nothing. Not one fish."
@@ -456,7 +456,7 @@ pod `kornati` #1 · ch 2 · kornati: telascica, sali · giver `stina` · rep 11,
 New: place `sali`.
 
 ### 72. Old Kirnja · `old_kirnja`
-story #18 · ch 2 · kornati: telascica_cliffs · giver `stina` · rep 11 · 100 xp / 25
+story #18 · ch 2 · kornati: telascica_cliffs · giver `stina` · rep 11 · 100 xp / 8
 > "If anyone knows where the fish went, it is old Kirnja. He is a grouper, older than my grandmother, and he never leaves the cliffs."
 > "He hides in the cracks. Find him."
 1. `find` character=kirnja, place=telascica_cliffs, spread=100: "Find old Kirnja in the cracks of the cliffs." → kirnja: "Hrrm. A dolphin who asks before {she} eats. The fish? They went south, little one. Every shoal, through the Kornati. Something turned them back at the door."
@@ -465,7 +465,7 @@ story #18 · ch 2 · kornati: telascica_cliffs · giver `stina` · rep 11 · 100
 New: character `kirnja` (model `dusky_grouper`).
 
 ### 73. The green boat · `the_green_boat`
-story #19 · ch 2 · kornati: telascica, levrnaka · giver `ranger_boat` · rep 11 · 100 xp / 25
+story #19 · ch 2 · kornati: telascica, levrnaka · giver `ranger_boat` · rep 11 · 100 xp / 8
 > "Hello! We are the rangers of the Kornati. We know the yellow boat of Lošinj. They told us about a dolphin who helps!"
 > "Swim beside us for a while, so we can photograph your fin. Then our two boats will both know you."
 1. `stay_near` character=ranger_boat, route=[telascica, levrnaka], seconds=20, within=14: "Swim beside the green boat: {seconds} s more." → ranger_boat: "There it is, your nick! The yellow boat has it in their book too. You are the first dolphin in both."
@@ -474,7 +474,7 @@ story #19 · ch 2 · kornati: telascica, levrnaka · giver `ranger_boat` · rep 
 New: character `ranger_boat` (model `ranger_boat`); place `levrnaka`.
 
 ### 74. Kirnja's cave · `kirnjas_cave`
-errand · ch 2 · kornati: telascica_cliffs · giver `kirnja` · rep 11, after `old_kirnja` · 30 xp / 8 · once
+errand · ch 2 · kornati: telascica_cliffs · giver `kirnja` · rep 11, after `old_kirnja` · 30 xp / 3 · once
 > "Hrrm. In the cave under my cliff lies a lamp. The fishermen lost it long ago, fishing at night."
 > "It bothers me. Take it to the green boat, will you?"
 1. `cave` cave=telascica_cave, find=lost: "Find the old lamp in the cave under the cliffs. Click to hear the walls!"
@@ -483,7 +483,7 @@ errand · ch 2 · kornati: telascica_cliffs · giver `kirnja` · rep 11, after `
 New: cave `telascica_cave` (treasure `fishing_lamp`).
 
 ### 75. The shags of the Kornati · `the_shags_of_the_kornati`
-story #20 · ch 2 · kornati: piskera · giver `vranka` · rep 11 · 100 xp / 25
+story #20 · ch 2 · kornati: piskera · giver `vranka` · rep 11 · 100 xp / 8
 > "You are looking for the fish? I see everything from the air. I dive for them too, deep, kicking with my big feet."
 > "A few small shoals are left by Piškera. Catch three and show me: then I'll tell you which way the big ones went."
 1. `hunt` fish=sardine, count=3, place=piskera: "Catch sardines by Piškera: {caught} of {count}."
@@ -492,20 +492,20 @@ story #20 · ch 2 · kornati: piskera · giver `vranka` · rep 11 · 100 xp / 25
 New: character `vranka` (model `mediterranean_shag`); place `piskera`; ground sardine at piskera.
 
 ### 76. Fish for Vranka's chicks · `fish_for_vrankas_chicks`
-errand · ch 2 · kornati: piskera · giver `vranka` · rep 11, after `the_shags_of_the_kornati` · 20 xp / 6 · again after 240 s
+errand · ch 2 · kornati: piskera · giver `vranka` · rep 11, after `the_shags_of_the_kornati` · 20 xp / 2 · again after 240 s
 > "My chicks eat all day, and the fish are so few. Could you catch two for them?"
 1. `hunt` fish=sardine, count=2, place=piskera: "Catch sardines for Vranka's chicks: {caught} of {count}."
 2. `swim_to` character=vranka: "Bring them to Vranka." → vranka: "Gulp, gulp! Shags spread their wings to dry them after a dive. Mine are drying with full bellies now."
 
 ### 77. Through the islands · `through_the_islands`
-story #21 · ch 2 · kornati: levrnaka, piskera, kornat_channel, vrulje · giver `stina` · rep 11 · 110 xp / 25
+story #21 · ch 2 · kornati: levrnaka, piskera, kornat_channel, vrulje · giver `stina` · rep 11 · 110 xp / 8
 > "Vranka says south-east. Then we follow the shoals' way, through the islands. Stay close: the channels between the Kornati are narrow, and there are so many islands I lose count."
 1. `follow` leader=stina, route=[levrnaka, piskera, kornat_channel, vrulje], keep_within=30: "Follow Stina through the Kornati to Vrulje." → stina: "Eighty-nine islands, and nearly every one bare stone. People kept sheep here and built walls of stone to keep them, all by hand."
 
 New: places `kornat_channel`, `vrulje`.
 
 ### 78. The crowns · `the_crowns`
-story #22 · ch 2 · kornati: mana_crowns · giver `stina` · rep 11 · 110 xp / 30
+story #22 · ch 2 · kornati: mana_crowns · giver `stina` · rep 11 · 110 xp / 10
 > "My daughter Zora swam out to the crowns: the cliffs on the open side, where the islands fall into the deep sea. She wants to find the fish herself."
 > "The waves are big there. Find her, and bring her back to me."
 1. `find` character=zora, place=mana_crowns, spread=130: "Find Zora under the crowns: listen for her whistle." → zora: "I'm not lost! I'm looking for the fish! ...Okay, I'm a little lost."
@@ -522,7 +522,7 @@ pod `kornati` #2 · ch 2 · kornati: vrulje · giver `stina` · rep 11, standing
 New: ground mullet at vrulje.
 
 ### 80. The quiet bay · `the_quiet_bay`
-story #23 · ch 2 · kornati: ravni_zakan · giver `ranger_boat` · rep 11 · 110 xp / 30
+story #23 · ch 2 · kornati: ravni_zakan · giver `ranger_boat` · rep 11 · 110 xp / 10
 > "The pod needs a quiet bay to rest in, away from the fast boats. Their noise is loud under water, and the dolphins can't hear each other."
 > "Show us where Stina's pod sleeps, and we'll put buoys there, so the boats go slowly."
 1. `guide` companions=[ranger_boat], place=ravni_zakan, speed=6: "Lead the green boat to the bay where the pod rests." → ranger_boat: "We'll lay the buoys at once. Slow boats only, from now on. Dolphins talk with whistles: here they will hear each other again."
@@ -531,7 +531,7 @@ story #23 · ch 2 · kornati: ravni_zakan · giver `ranger_boat` · rep 11 · 11
 New: place `ravni_zakan`; object `quiet_zone_buoy` (reuse `marker_buoy`).
 
 ### 81. The bura of the Kornati · `the_bura_of_the_kornati`  ⟡ choice
-story #24 · ch 2 · kornati: vrulje → sali · giver `stina` · rep 11 · weather bura · 130 xp / 30
+story #24 · ch 2 · kornati: vrulje → sali · giver `stina` · rep 11 · weather bura · 130 xp / 10
 > "The bura is coming! It blows down from the mountains, and out here there is nowhere to hide."
 > "Lead the calves to Sali. You can go inside, along the islands, where the wind is weaker but the way is long and rocky. Or outside, across the open water: short, but rough."
 1. NEW `choice` speaker=stina, lines=["Which way do you lead the calves?"]:
@@ -543,7 +543,7 @@ Consequence: inside, Mira passes old Šime sheltering in his boat (82); outside,
 New: characters `bodo`, `kornati_calf` (pod `kornati`); place `kornati_open_sea`.
 
 ### 82. Šime's story · `simes_shelter`
-errand · ch 2 · kornati: kornat_channel · giver `sime` · rep 11, after `the_bura_of_the_kornati`, requires `route_inside` · 30 xp / 8 · once
+errand · ch 2 · kornati: kornat_channel · giver `sime` · rep 11, after `the_bura_of_the_kornati`, requires `route_inside` · 30 xp / 3 · once
 > "I saw you in the bura, leading the little ones along the stone. My grandfather did the same with his boat: always inside, along the islands."
 > "My nets are full of the bura's litter now. Would you bring me what floats around here?"
 1. `collect` thing=litter, place=kornat_channel, count=4, spread=60: "Pick up what the bura left in the channel: {picked} of {count}."
@@ -552,14 +552,14 @@ errand · ch 2 · kornati: kornat_channel · giver `sime` · rep 11, after `the_
 New: character `sime` (boat: reuse `wooden_gajeta_1`).
 
 ### 83. The sailor from the storm · `the_sailor_from_the_storm`
-errand · ch 2 · kornati: kornati_open_sea · giver `sailing_kornati` · rep 11, after `the_bura_of_the_kornati`, requires `route_outside` · 40 xp / 10 · once
+errand · ch 2 · kornati: kornati_open_sea · giver `sailing_kornati` · rep 11, after `the_bura_of_the_kornati`, requires `route_outside` · 40 xp / 3 · once
 > "Dolphin! A gust knocked our friend into the water when you passed with the calves! He has his life jacket on, but the waves carry him away from us."
 1. NEW `rescue` who=adult, place=kornati_open_sea, spread=60, to_character=sailing_kornati: "Bring the sailor back to his boat." → sailing_kornati: "Got him! Cold and wet and laughing. We'll tell everyone in Sali about the dolphin of the bura."
 
 New: character `sailing_kornati` (reuse `sailboat_03_blue_water_ketch`); model `castaway_adult`.
 
 ### 84. The race of Sali · `the_race_of_sali`
-story #25 · ch 2 · kornati: sali · giver `sime` · rep 11 · 110 xp / 30
+story #25 · ch 2 · kornati: sali · giver `sime` · rep 11 · 110 xp / 10
 > "Today is the feast of Sali! The boats race across the harbour, and the whole village shouts."
 > "Swim beside my boat in the race, dolphin. With a dolphin beside it, a boat can't lose!"
 1. `follow` leader=sime, route=[sali, telascica, sali], keep_within=25: "Swim beside Šime's boat in the race of Sali." → sime: "Second! Second is very good for an old man and his old boat. Did you hear them cheer for you?"
@@ -568,7 +568,7 @@ story #25 · ch 2 · kornati: sali · giver `sime` · rep 11 · 110 xp / 30
 New: LeapStep.
 
 ### 85. Zora's salt lake · `zoras_salt_lake`
-story #26 · ch 2 · kornati: mir_shore · giver `zora` · rep 11 · 100 xp / 25
+story #26 · ch 2 · kornati: mir_shore · giver `zora` · rep 11 · 100 xp / 8
 > "Mama says I may go anywhere with you. Come, I'll show you the lake behind the stones! We can't swim in, but we can listen to it."
 1. `follow` leader=zora, route=[telascica, mir_shore], keep_within=25: "Follow Zora to the salt lake."
 2. `swim_to` character=stina: "Swim back to Stina with Zora." → stina: "The lake fills through cracks in the rock, so it is saltier and warmer than the sea. People bathe in its mud. Zora loves it. Did she tell you about the fish yet?" → zora: "Oh! Yes! At the lake I heard the shoals. Far away, behind Kornat. Going south!"
@@ -579,7 +579,7 @@ pod `kornati` errand · ch 2 · kornati: vrulje · giver `zora` · rep 11, stand
 1. `tag` rivals=[zora, bodo], place=vrulje, seconds=70: "Play tag with Zora and Bodo by Vrulje." → bodo: "Again! Again!"
 
 ### 87. Lada · `lada_the_young_turtle`
-story #27 · ch 2 · kornati: zut, ravni_zakan · giver `stina` · rep 11 · 110 xp / 30
+story #27 · ch 2 · kornati: zut, ravni_zakan · giver `stina` · rep 11 · 110 xp / 10
 > "A gull came down from your islands, with a message from an old turtle. Kora, she calls herself."
 > "She says: a young turtle called Lada is lost in the Kornati, far from the meadows. Help her as you once helped me."
 1. `find` character=lada, place=zut, spread=140: "Find the young turtle Lada near Žut." → lada: "Are you the dolphin Kora sent? There's no seagrass here, only stone!"
@@ -588,14 +588,14 @@ story #27 · ch 2 · kornati: zut, ravni_zakan · giver `stina` · rep 11 · 110
 Kora's message comes by the gulls, so the mission is offered in the Kornati. New: character `lada` (reuse `kora_turtle`, 0.6 m, lighter); place `zut`.
 
 ### 88. Count the pen shells · `count_the_pen_shells`
-errand · ch 2 · kornati: telascica · giver `ranger_boat` · rep 11, after `the_green_boat` · 35 xp / 10 · once
+errand · ch 2 · kornati: telascica · giver `ranger_boat` · rep 11, after `the_green_boat` · 35 xp / 3 · once
 > "The great pen shells of the Adriatic fell sick a few years ago, and most of them died. Scientists look everywhere for the ones that lived."
 > "Search the meadow in Telašćica. If you find a living one, we'll protect it."
 1. `collect` thing=pen_shell, take=false, place=telascica, count=2, spread=70: "Find living pen shells in Telašćica: {picked} of {count}."
 2. `swim_to` character=ranger_boat: "Tell the green boat where they are." → ranger_boat: "Two! Alive and open! These ones might be strong against the sickness. Their young could bring the meadows back, here and up in Lošinj too."
 
 ### 89. The tuna pass · `the_tuna_pass`
-story #28 · ch 2 · kornati: kornati_open_sea · giver `stina` · rep 12 · 120 xp / 30
+story #28 · ch 2 · kornati: kornati_open_sea · giver `stina` · rep 12 · 120 xp / 10
 > "The great tuna are passing outside the crowns. They are as big as we are, and faster than anything in the sea."
 > "Where they go, there are sardines. Follow them, but don't come too close: they don't share."
 1. `follow` leader=tuna, route=[mana_crowns, kornati_open_sea, kornat_channel], keep_within=45: "Follow the tuna along the open side of the Kornati." → (narrator) "The tuna turn east, into the islands, and vanish towards the coast."
@@ -604,7 +604,7 @@ story #28 · ch 2 · kornati: kornati_open_sea · giver `stina` · rep 12 · 120
 New: character `tuna` (a group of three; model `bluefin_tuna`).
 
 ### 90. Towards the river · `towards_the_river`
-story #29 · ch 2 · kornati → sibenik: st_nicholas_fortress · giver `vranka` · rep 12 · opens `sibenik` · 130 xp / 30
+story #29 · ch 2 · kornati → sibenik: st_nicholas_fortress · giver `vranka` · rep 12 · opens `sibenik` · 130 xp / 10
 > "I'll fly ahead and you swim below me. East, along the islands, to the fortress at the river's door."
 > "Watch for my shadow on the water!"
 1. `follow` leader=vranka, route=[vrulje, zut], keep_within=50: "Follow Vranka's shadow east past Žut."
@@ -613,7 +613,7 @@ story #29 · ch 2 · kornati → sibenik: st_nicholas_fortress · giver `vranka`
 New: region `sibenik`; place `st_nicholas_fortress`; landmark `st_nicholas_fortress` (the fortress).
 
 ### 91. The fortress channel · `the_fortress_channel`
-story #30 · ch 2 · sibenik: st_anthony_channel, sibenik, krka_mouth · giver `vranka` · rep 12 · 120 xp / 30
+story #30 · ch 2 · sibenik: st_anthony_channel, sibenik, krka_mouth · giver `vranka` · rep 12 · 120 xp / 10
 > "The channel is narrow, and the ferries come through it all day. Watch out for them!"
 > "Swim through to the town, and then up to where the river meets the sea."
 1. `swim_to` place=st_anthony_channel: "Swim into the narrow channel of St Anthony. Watch for the ferries!"
@@ -623,7 +623,7 @@ story #30 · ch 2 · sibenik: st_anthony_channel, sibenik, krka_mouth · giver `
 New: places `st_anthony_channel`, `sibenik`, `krka_mouth`; landmark `sibenik_st_james_cathedral`; character `sibenik_ferry` (reuse `ferry_07_coastal_passenger_ferry`); grounds at krka_mouth.
 
 ### 92. The mussel farmers · `the_mussel_farmers`
-story #31 · ch 2 · sibenik: krka_mussel_farm, st_anthony_channel · giver `mussel_farmer` · rep 12 · 120 xp / 30
+story #31 · ch 2 · sibenik: krka_mussel_farm, st_anthony_channel · giver `mussel_farmer` · rep 12 · 120 xp / 10
 > "So many fish came into the river this summer! It's wonderful, and terrible: the sea bream are eating our mussels off the ropes."
 > "Could you herd them out, away from the farm? Not far: just out to the channel."
 1. `herd` fish=sea_bream, count=12, from=krka_mussel_farm, to=st_anthony_channel: "Herd the sea bream away from the mussel farm." → mussel_farmer: "Shoo, bream, shoo! Taste the water here: the fresh river floats on top of the salty sea, like oil on water. Mussels love it."
@@ -632,14 +632,14 @@ story #31 · ch 2 · sibenik: krka_mussel_farm, st_anthony_channel · giver `mus
 New: place `krka_mussel_farm`; character `mussel_farmer` (boat `mussel_boat`); object `mussel_farm`.
 
 ### 93. Lada at the river mouth · `lada_at_the_river_mouth`
-story #32 · ch 2 · sibenik: krka_mussel_farm · giver `mussel_farmer` · rep 12 · 130 xp / 30
+story #32 · ch 2 · sibenik: krka_mussel_farm · giver `mussel_farmer` · rep 12 · 130 xp / 10
 > "A young turtle is caught in a loose rope at the farm! She can still breathe, but she can't swim free."
 > "Find her, and bring me to her. I'll cut the rope."
 1. `find` character=lada, place=krka_mussel_farm, spread=80: "Find the turtle in the ropes of the farm." → lada: "{mira}! I followed the jellyfish all the way here, and then the rope... I'm sorry!"
 2. `guide` companions=[mussel_farmer], to_character=lada, speed=5: "Lead the farmer to Lada." → mussel_farmer: "Snip! Free. Off you go, little one. And I'll tie that rope properly, I promise."
 
 ### 94. The hungry ones · `the_hungry_ones`  ⟡ choice
-story #33 · ch 2 · sibenik: zlarin → prvic or krapanj · giver `vranka` · rep 12 · 140 xp / 35
+story #33 · ch 2 · sibenik: zlarin → prvic or krapanj · giver `vranka` · rep 12 · 140 xp / 12
 > "A shoal of sardines came round Zlarin. Your Kornati friends followed the fish here, hungry, and wait by Prvić."
 > "But my chicks are on the rocks of Krapanj, and they are hungry too. You can only lead the shoal one way. Where do you take it?"
 1. NEW `choice` speaker=vranka, lines=["Where do you lead the shoal?"]:
@@ -651,7 +651,7 @@ Consequence: with the pod, Stina's hunters are strong and guard the passage late
 New: places `zlarin`, `prvic`, `krapanj`; ground sardine at zlarin.
 
 ### 95. The sponge divers · `the_sponge_divers`
-story #34 · ch 2 · sibenik: krapanj · giver `krapanj_divers` · rep 12 · 120 xp / 30
+story #34 · ch 2 · sibenik: krapanj · giver `krapanj_divers` · rep 12 · 120 xp / 10
 > "On Krapanj we have dived for sponges for three hundred years. A monk from Crete taught our great-great-grandfathers."
 > "Our grandfather's old brass helmet fell from the boat. It's heavy, and the sea is deep. Could you find it?"
 1. `collect` thing=diving_helmet, place=krapanj, count=1, spread=60: "Find the old diving helmet off Krapanj."
@@ -661,7 +661,7 @@ Consequence: the sponge divers come to cut the ghost net free (107).
 New: character `krapanj_divers` (model `sponge_boat`); object `diving_helmet`.
 
 ### 96. The coral of Zlarin · `the_coral_of_zlarin`
-errand · ch 2 · sibenik: zlarin · giver `krapanj_divers` · rep 12, after `the_sponge_divers` · 35 xp / 10 · once
+errand · ch 2 · sibenik: zlarin · giver `krapanj_divers` · rep 12, after `the_sponge_divers` · 35 xp / 3 · once
 > "The people of Zlarin made jewellery from red coral for centuries. Now the coral is protected, and nobody takes it."
 > "There is a cave by Zlarin with red coral on its ceiling. Swim through and tell us if it is still growing. Look, but don't touch!"
 1. `cave` cave=zlarin, find=through: "Swim through the coral cave of Zlarin. Click to see!"
@@ -675,7 +675,7 @@ pod `kornati` #3 · ch 2 · kornati: piskera · giver `stina` · rep 12, standin
 1. `guard` place=piskera, sharks=2, between=10: "Guard the Kornati calves: {chased} of {sharks} sharks chased off." → stina: "Zora watched every ram. Now she wants to be a shark chaser. Thank you, {mira}... I think."
 
 ### 98. Bodo up the river · `bodo_up_the_river`  ⟡ choice
-story #35 · ch 2 · sibenik: prukljan → st_anthony_channel · giver `stina` · rep 12 · 140 xp / 35
+story #35 · ch 2 · sibenik: prukljan → st_anthony_channel · giver `stina` · rep 12 · 140 xp / 12
 > "Bodo! My son swam after the fish up the river, past the town, all the way to the lake of Prukljan. The water is half fresh there: it's no place for a dolphin."
 > "Find him, and bring him back out to the sea."
 1. `find` character=bodo, place=prukljan, spread=120: "Find Bodo in the bay of Prukljan." → bodo: "The water tastes funny here. And the ferries are so loud in the channel. I'm scared to swim past them."
@@ -688,17 +688,17 @@ Consequence: Bodo now likes racing the ferries' waves (99), or the glowing river
 New: place `prukljan`.
 
 ### 99. Bodo's ferry race · `bodos_ferry_race`
-errand · ch 2 · sibenik: st_anthony_channel · giver `bodo` · rep 12, after `bodo_up_the_river`, requires `bodo_now` · 20 xp / 6 · again after 200 s
+errand · ch 2 · sibenik: st_anthony_channel · giver `bodo` · rep 12, after `bodo_up_the_river`, requires `bodo_now` · 20 xp / 2 · again after 200 s
 > "Since you led me past the ferries, I'm not scared of them anymore! I want to ride one's wave, like you. Race me!"
 1. NEW `bow_ride` boat=sibenik_ferry, seconds=15: "Ride the ferry's bow wave with Bodo: {seconds} s more." → bodo: "Whee! Mama will never believe it."
 
 ### 100. The glowing river · `bodos_glowing_river`
-errand · ch 2 · sibenik: prukljan · giver `bodo` · rep 12, after `bodo_up_the_river`, requires `bodo_evening` · weather night · 20 xp / 6 · again after 300 s
+errand · ch 2 · sibenik: prukljan · giver `bodo` · rep 12, after `bodo_up_the_river`, requires `bodo_evening` · weather night · 20 xp / 2 · again after 300 s
 > "Remember the evening we waited? When it got dark, the water started to glow! Come and see it again."
 1. `follow` leader=bodo, route=[st_anthony_channel, sibenik, krka_mouth], keep_within=25: "Follow Bodo through the glowing water." → bodo: "Every stroke sparkles! It's like swimming through stars."
 
 ### 101. Floats of the mussel farm · `floats_of_the_mussel_farm`
-errand · ch 2 · sibenik: krka_mussel_farm · giver `mussel_farmer` · rep 12, after `the_mussel_farmers` · 20 xp / 6 · again after 300 s
+errand · ch 2 · sibenik: krka_mussel_farm · giver `mussel_farmer` · rep 12, after `the_mussel_farmers` · 20 xp / 2 · again after 300 s
 > "The wind tore some floats off our lines, and they drift out to sea. Bring them back before a turtle bites one?"
 1. `collect` thing=float, place=krka_mussel_farm, count=4, spread=70: "Find the loose floats: {picked} of {count}."
 2. `swim_to` character=mussel_farmer: "Bring them to the mussel farmer." → mussel_farmer: "Back on the line they go, every one. A farmer could get used to a dolphin."
@@ -706,7 +706,7 @@ errand · ch 2 · sibenik: krka_mussel_farm · giver `mussel_farmer` · rep 12, 
 New: object `float` (model `farm_float`).
 
 ### 102. What the fish say · `what_the_fish_say`
-story #36 · ch 2 · sibenik → kornati: mala_proversa · giver `kirnja` · rep 12 · 130 xp / 30
+story #36 · ch 2 · sibenik → kornati: mala_proversa · giver `kirnja` · rep 12 · 130 xp / 10
 > "Hrrm. Vranka tells me you found where the fish went. Now find why. I told you: something turned them back at the door."
 > "The door of Telašćica is the passage of Mala Proversa. Go and look. Look under the water."
 1. `swim_to` place=mala_proversa, radius=25: "Swim to the passage of Mala Proversa." → (narrator) "A narrow passage between two islands. By the shore lie the stones of a Roman house, two thousand years old. And the water is strangely quiet."
@@ -715,7 +715,7 @@ story #36 · ch 2 · sibenik → kornati: mala_proversa · giver `kirnja` · rep
 New: place `mala_proversa`.
 
 ### 103. The net in the passage · `the_net_in_the_passage`
-story #37 · ch 2 · kornati: mala_proversa · giver `kirnja` · rep 12 · 130 xp / 30
+story #37 · ch 2 · kornati: mala_proversa · giver `kirnja` · rep 12 · 130 xp / 10
 > "Swim slowly through the passage, and listen to what your clicks bring back."
 1. `find` character=ghost_net_2, place=mala_proversa, spread=60, found_within=16: "Find what blocks the passage of Mala Proversa." → (narrator) "A huge lost net, stretched across the passage from wall to wall, under the water. {mira} knows that sound: a ghost net, like the one off the cape of Lošinj. Every shoal that comes home turns back from it."
 2. `swim_to` character=stina: "Tell Stina." → stina: "A net. All summer, a net across our door. The fish were wiser than we were."
@@ -723,25 +723,25 @@ story #37 · ch 2 · kornati: mala_proversa · giver `kirnja` · rep 12 · 130 x
 New: character `ghost_net_2` (model `ghost_net_wall`).
 
 ### 104. Call the rangers · `call_the_rangers`
-story #38 · ch 2 · kornati: mala_proversa · giver `stina` · rep 12 · 130 xp / 30
+story #38 · ch 2 · kornati: mala_proversa · giver `stina` · rep 12 · 130 xp / 10
 > "The green boat said: if you find out why, tell us first. Go and fetch them!"
 1. `guide` companions=[ranger_boat], to_character=ghost_net_2, speed=6, radius=22: "Lead the green boat to the net." → ranger_boat: "It's enormous. We can lift it, but somebody must dive down and cut it free from the rocks first. We need divers."
 
 ### 105. Stina's hunters · `stinas_hunters`
-story #39 · ch 2 · kornati: mala_proversa · giver `stina` · rep 12, requires `shoal_to_pod` · 140 xp / 35
+story #39 · ch 2 · kornati: mala_proversa · giver `stina` · rep 12, requires `shoal_to_pod` · 140 xp / 12
 > "You fed my pod at Prvić, and now my hunters are strong. Fish are trapped in the net, and that calls the sharks."
 > "Guard the passage with my hunters until the divers come."
 1. `guard` place=mala_proversa, sharks=2, between=10: "Guard the passage with Stina's hunters: {chased} of {sharks} sharks chased off." → stina: "Not one shark got near the net. Your fish made us strong, {mira}, and we used it well."
 
 ### 106. The shags watch · `the_shags_watch`
-story #40 · ch 2 · kornati: mala_proversa → telascica · giver `vranka` · rep 12, requires `shoal_to_shags` · 140 xp / 35
+story #40 · ch 2 · kornati: mala_proversa → telascica · giver `vranka` · rep 12, requires `shoal_to_shags` · 140 xp / 12
 > "You fed my chicks at Krapanj, so now my whole colony watches the passage for you from above."
 > "And we see Lada! She is swimming straight for the net, after a jellyfish. Quick!"
 1. `find` character=lada, place=mala_proversa, spread=80: "Find Lada before she reaches the net!" → lada: "But the jellyfish was right there... oh. Oh! A net!"
 2. `guide` companions=[lada], place=telascica, speed=4, stay=true: "Lead Lada away to Telašćica." → vranka: "Safe! The shags see everything, little dolphin. Now we watch the net until it's gone."
 
 ### 107. The divers come · `the_divers_come`
-story #41 · ch 2 · kornati: sali → mala_proversa · giver `ranger_boat` · rep 12 · 140 xp / 35
+story #41 · ch 2 · kornati: sali → mala_proversa · giver `ranger_boat` · rep 12 · 140 xp / 12
 > "The sponge divers of Krapanj have come! They say a dolphin once found their grandfather's helmet. They are waiting in Sali."
 > "Lead them to the net!"
 1. `swim_to` character=krapanj_divers: "Swim to the sponge divers in Sali." → krapanj_divers: "We said: if ever you need divers, call us. Show us the way!"
@@ -750,18 +750,18 @@ story #41 · ch 2 · kornati: sali → mala_proversa · giver `ranger_boat` · r
 The net leaves the sea: `ghost_net_2` has `CharacterData.until = the_divers_come` (gone once the mission is done).
 
 ### 108. The way is open · `the_way_is_open`
-story #42 · ch 2 · kornati: kornat_channel → telascica · giver `stina` · rep 12 · 160 xp / 35
+story #42 · ch 2 · kornati: kornat_channel → telascica · giver `stina` · rep 12 · 160 xp / 12
 > "The fish are waiting in the channel of Kornat, afraid to try the passage again. Show them the way home!"
 1. `herd` fish=sardine, count=18, from=kornat_channel, to=telascica, helper=zora: "Herd the shoal home through Mala Proversa into Telašćica." → stina: "They're home. Look at them, {mira}: the bay is silver again."
 
 ### 109. The feast of Telašćica · `telascica_feast`
-story #43 · ch 2 · kornati: vrulje, piskera, sali → telascica · giver `stina` · rep 12 · 180 xp / 40
+story #43 · ch 2 · kornati: vrulje, piskera, sali → telascica · giver `stina` · rep 12 · 180 xp / 13
 > "Tonight the whole Kornati pod eats in Telašćica, for the first time this summer. But they are scattered over the islands, searching."
 > "Call them home with our whistle. Badly, as you whistle it. They will come."
 1. `gather` places=[vrulje, piskera, sali], pods=[kornati, kornati, kornati], group=3, home=telascica: "Whistle the Kornati pod home: {called} of {groups} called." → stina: "The whole pod, behind a dolphin from Lošinj. From now on you are one of us too, {mira}."
 
 ### 110. Home for a while · `home_for_a_while`
-story #44 · ch 2 · kornati → losinj · giver `stina` · rep 12 · 120 xp / 30
+story #44 · ch 2 · kornati → losinj · giver `stina` · rep 12 · 120 xp / 10
 > "Go home to your grandmother, and tell her: the Kornati pod is fed, and it owes her grandchild a great debt."
 > "And come back. Zora will not stop asking."
 1. `swim_to` character=nona: "Swim home to Nona." → nona: "You followed the fish through eighty-nine islands, found a net nobody could see, and fed a pod that was not yours."
@@ -774,13 +774,13 @@ pod `kornati` #4 · ch 2 · kornati → losinj: osor · giver `stina` · rep 12,
 2. `tag` rivals=[zora, ruza], place=osor, seconds=60: "Play tag with Zora and Ruža." → zora: "Your friends are fun. Can I stay a week? Mama said maybe."
 
 ### 112. Litter of the Kornati · `litter_of_the_kornati`
-errand · ch 2 · kornati: levrnaka · giver `ranger_boat` · rep 11, after `the_green_boat` · 20 xp / 6 · again after 300 s
+errand · ch 2 · kornati: levrnaka · giver `ranger_boat` · rep 11, after `the_green_boat` · 20 xp / 2 · again after 300 s
 > "The sandy beach of Levrnaka is beautiful, and the wind blows all the litter of the sea onto it. Help us?"
 1. `collect` thing=litter, place=levrnaka, count=4, spread=60: "Pick up the litter by Levrnaka: {picked} of {count}."
 2. `swim_to` character=ranger_boat: "Bring it to the green boat." → ranger_boat: "Clean again, until the next wind. And then we'll call you again!"
 
 ### 113. The sea microphone · `the_sea_microphone`
-errand · ch 2 · kornati: kornat_channel · giver `ranger_boat` · rep 12, after `the_quiet_bay` · 35 xp / 10 · once
+errand · ch 2 · kornati: kornat_channel · giver `ranger_boat` · rep 12, after `the_quiet_bay` · 35 xp / 3 · once
 > "We put a microphone in the sea, on a buoy, to hear the dolphins. Every dolphin has its own whistle, like a name."
 > "Swim near the buoy and whistle, so we can test it?"
 1. `swim_to` character=listening_buoy: "Swim to the listening buoy in the channel of Kornat."
@@ -789,12 +789,12 @@ errand · ch 2 · kornati: kornat_channel · giver `ranger_boat` · rep 12, afte
 New: character `listening_buoy` (kind buoy; reuse `marker_buoy`).
 
 ### 114. A shark at Vrulje · `shark_at_vrulje`
-errand · ch 2 · kornati: vrulje · giver `stina` · rep 12, after `the_kornati_calves` · 30 xp / 8 · again after 400 s
+errand · ch 2 · kornati: vrulje · giver `stina` · rep 12, after `the_kornati_calves` · 30 xp / 3 · again after 400 s
 > "A blue shark came round the crowns. The calves are by Vrulje. Will you?"
 1. `guard` place=vrulje, sharks=1: "Chase the shark from Vrulje: {chased} of {sharks}." → zora: "I helped! I swam next to you! ...From far away."
 
 ### 115. The lost mask · `the_lost_mask`
-errand · ch 2 · kornati: levrnaka · giver `sailing_kornati` · rep 11 · 20 xp / 6 · once
+errand · ch 2 · kornati: levrnaka · giver `sailing_kornati` · rep 11 · 20 xp / 2 · once
 > "My diving mask sank by the beach of Levrnaka! I can't see a thing under water without it."
 1. `collect` thing=diving_mask, place=levrnaka, count=1, spread=50: "Find the diving mask by Levrnaka."
 2. `swim_to` character=sailing_kornati: "Bring it back to the sailing boat." → sailing_kornati: "My mask! Now I can see the fish again. And a dolphin, up close!"
@@ -802,18 +802,18 @@ errand · ch 2 · kornati: levrnaka · giver `sailing_kornati` · rep 11 · 20 x
 New: object `diving_mask`.
 
 ### 116. Šime's grandson · `a_grandson_overboard`
-errand · ch 2 · kornati: vrulje · giver `sime` · rep 12, after `the_race_of_sali` · 40 xp / 10 · once
+errand · ch 2 · kornati: vrulje · giver `sime` · rep 12, after `the_race_of_sali` · 40 xp / 3 · once
 > "My grandson leaned out too far to wave at you, and splash! He has his life jacket on, but the current is taking him."
 1. NEW `rescue` who=child, place=vrulje, spread=50, to_character=sime: "Bring Šime's grandson back to the boat." → sime: "Up you come! He says he wants to be a dolphin now. I told him: then learn to swim first!"
 
 ### 117. Jellyfish for Lada · `jellyfish_for_lada`
-errand · ch 2 · kornati: zut · giver `lada` · rep 12, after `lada_the_young_turtle` · 25 xp / 7 · once
+errand · ch 2 · kornati: zut · giver `lada` · rep 12, after `lada_the_young_turtle` · 25 xp / 2 · once
 > "Kora told me: jellyfish are a turtle's sweets. But I always swim into the stinging end. Show me where they are?"
 1. `guide` companions=[lada], place=zut, speed=4: "Lead Lada to the jellyfish by Žut." → lada: "Mmm. From above, not from below. Kora was right!"
 2. `guide` companions=[lada], place=ravni_zakan, speed=4, stay=true: "Lead Lada back to her seagrass."
 
 ### 118. The Šibenik ferry wave · `the_sibenik_ferry_wave`
-errand · ch 2 · sibenik: st_anthony_channel · giver `zora` · rep 12, after `the_fortress_channel` · 15 xp / 4 · again after 200 s
+errand · ch 2 · sibenik: st_anthony_channel · giver `zora` · rep 12, after `the_fortress_channel` · 15 xp / 1 · again after 200 s
 > "Bodo says the ferry of Šibenik makes the best waves. Show me how you ride them!"
 1. NEW `bow_ride` boat=sibenik_ferry, seconds=15: "Ride the bow wave of the Šibenik ferry: {seconds} s more." → zora: "That's better than any wave of the crowns!"
 
@@ -843,7 +843,7 @@ The regions `vis` (opened by 124): Komiža with its fishing boats and the Veneti
 A character may stand in the data of several regions under the same id (the yellow boat comes south for its summer count; Zora, Stina, Jadra visit), since one region is loaded at a time.
 
 ### 122. A stranger in the bay · `a_stranger_in_the_bay`
-story #45 · ch 3 · losinj: open_sea · giver `nona` · rep 13 · 120 xp / 30
+story #45 · ch 3 · losinj: open_sea · giver `nona` · rep 13 · 120 xp / 10
 > "{mira}, the gulls saw a dolphin out in the open sea, alone. Not one of ours, not of the cliff pod, not of the far pod. A small one, with stripes."
 > "Alone is no way for a young dolphin to be. Find him."
 1. `find` character=val, place=open_sea, spread=200: "Find the striped dolphin in the open sea." → val: "Hello? You're not my family. You're... bigger. And grey. Where am I?"
@@ -852,14 +852,14 @@ story #45 · ch 3 · losinj: open_sea · giver `nona` · rep 13 · 120 xp / 30
 New: character `val` (model `striped_dolphin`, rigged as the dolphins).
 
 ### 123. Val is hungry · `val_is_hungry`
-story #46 · ch 3 · losinj: srakane · giver `val` · rep 13 · 110 xp / 30
+story #46 · ch 3 · losinj: srakane · giver `val` · rep 13 · 110 xp / 10
 > "I haven't eaten for two days. My family hunts the little fish of the deep, but here I can't find any."
 > "Will you show me how you hunt here?"
 1. `hunt` fish=sardine, count=3, place=srakane: "Catch sardines by the Srakane for Val: {caught} of {count}."
 2. `swim_to` character=val: "Bring them to Val." → val: "Sardines! At home we eat the little squid that come up at night. These are good too. Thank you, big grey dolphin."
 
 ### 124. The way south · `the_way_south`
-story #47 · ch 3 · losinj → vis: komiza · giver `nona` · rep 13 · opens `vis` · 150 xp / 35
+story #47 · ch 3 · losinj → vis: komiza · giver `nona` · rep 13 · opens `vis` · 150 xp / 12
 > "Val's family lives in the deep sea around the far islands, past Vis. Take him there, {mira}. It is the longest swim you have ever made."
 > "Rest in the Kornati on the way. Stina will be glad to see you."
 1. `guide` companions=[val], place=komiza, speed=7, radius=35: "Lead Val south to the far islands, to Komiža." → val: "I know this water! It tastes like home!"
@@ -867,14 +867,14 @@ story #47 · ch 3 · losinj → vis: komiza · giver `nona` · rep 13 · opens `
 New: region `vis`; place `komiza`; landmark `komiza_kastel`.
 
 ### 125. The fishermen of Komiža · `the_fishermen_of_komiza`
-story #48 · ch 3 · vis: komiza, vis_open_sea · giver `komiza_falkusa` · rep 13 · 120 xp / 30
+story #48 · ch 3 · vis: komiza, vis_open_sea · giver `komiza_falkusa` · rep 13 · 120 xp / 10
 > "A dolphin with a striped friend! We sail out on our falkuša, the old boat of Komiža. Swim with us, and we'll tell you what we saw at sea."
 1. `stay_near` character=komiza_falkusa, route=[komiza, vis_open_sea, komiza], seconds=25, within=16: "Sail with the falkuša: {seconds} s more." → komiza_falkusa: "Our great-grandfathers sailed boats like this all the way to Palagruža, in the middle of the sea, to fish sardines. We saw striped dolphins by the black island, Brusnik, two days ago!"
 
 New: character `komiza_falkusa` (model `falkusa`); place `vis_open_sea`.
 
 ### 126. The black island · `the_black_island`
-story #49 · ch 3 · vis: brusnik · giver `val` · rep 13 · 120 xp / 30
+story #49 · ch 3 · vis: brusnik · giver `val` · rep 13 · 120 xp / 10
 > "Brusnik! Let's go, let's go! Maybe they're still there!"
 1. `follow` leader=val, route=[komiza, brusnik], keep_within=30: "Follow Val to the black island of Brusnik." → (narrator) "An island of black, rounded stones, not white like all the others. It was made by a volcano, long ago."
 2. `swim_to` place=brusnik, radius=40: "Listen for Val's family around Brusnik." → (narrator) "Nothing. Only the waves on the black stones." → val: "They've gone. Maybe further out... Who lives here? Maybe somebody saw them."
@@ -882,7 +882,7 @@ story #49 · ch 3 · vis: brusnik · giver `val` · rep 13 · 120 xp / 30
 New: place `brusnik`.
 
 ### 127. Bonaca · `bonaca`
-story #50 · ch 3 · vis: stiniva · giver `komiza_falkusa` · rep 13 · 120 xp / 30
+story #50 · ch 3 · vis: stiniva · giver `komiza_falkusa` · rep 13 · 120 xp / 10
 > "Your kind lives here too, dolphin: a pod of grey ones like you. They rest in the cove of Stiniva, behind the cliffs. Their leader is old and wise."
 1. `find` character=bonaca, place=stiniva, spread=100: "Find the leader of the pod of the far islands near Stiniva." → bonaca: "A grey one from the north, and a striped one from the deep. The sea is full of surprises this summer. I am Bonaca: it means a calm sea."
 2. `swim_to` character=bonaca: "Ask Bonaca about Val's family." → bonaca: "The striped ones pass here at the end of every summer, out in the deep. They will come. Stay with us until then, both of you."
@@ -897,7 +897,7 @@ pod `vis` #1 · ch 3 · vis: stiniva, vis_town, komiza · giver `bonaca` · rep 
 New: places `vis_town`, `issa`.
 
 ### 129. The Blue Cave · `the_blue_cave`
-story #51 · ch 3 · vis: bisevo_blue · giver `cave_boat` · rep 13 · 130 xp / 30
+story #51 · ch 3 · vis: bisevo_blue · giver `cave_boat` · rep 13 · 130 xp / 10
 > "Have you seen the Blue Cave of Biševo, dolphin? At noon the sun shines into it through a hole under the water, and everything glows blue."
 > "People come from all over the world to see it. You can swim in from below, where the boats can't!"
 1. `cave` cave=bisevo_blue, find=through: "Swim into the Blue Cave by the opening under the water, and find the way through." → (narrator) "Blue light everywhere: the water glows as if lit from inside, and the rocks shine silver."
@@ -906,13 +906,13 @@ story #51 · ch 3 · vis: bisevo_blue · giver `cave_boat` · rep 13 · 130 xp /
 New: cave `bisevo_blue`; place `bisevo_blue`; character `cave_boat` (reuse `wooden_pasara_1`, the small open boat).
 
 ### 130. Litter of Stiniva · `litter_of_stiniva`
-errand · ch 3 · vis: stiniva · giver `bonaca` · rep 13, after `bonaca` · 25 xp / 7 · again after 300 s
+errand · ch 3 · vis: stiniva · giver `bonaca` · rep 13, after `bonaca` · 25 xp / 2 · again after 300 s
 > "The waves carry the litter of the whole sea into our cove, and the cliffs keep it in. Help me clear it, so the calves can rest."
 1. `collect` thing=litter, place=stiniva, count=5, spread=50: "Pick up the litter in Stiniva: {picked} of {count}."
 2. `swim_to` character=cave_boat: "Bring it to the boatmen." → cave_boat: "We'll take it to the port. The cove is clean again, dolphin."
 
 ### 131. The Bear Cave · `the_bear_cave`
-story #52 · ch 3 · vis: bear_cave · giver `val` · rep 13 · 140 xp / 35
+story #52 · ch 3 · vis: bear_cave · giver `val` · rep 13 · 140 xp / 12
 > "{mira}! I heard something in the cave on the other side of Biševo. A breathing, like a huge animal. Not a dolphin. Let's look!"
 1. `cave` cave=bear_cave, find=character, character=medi: "Swim into the Bear Cave and find who breathes in the dark. Click to hear the walls!" → medi: "Who's there? Go away! ...Oh. A dolphin. Dolphins don't hurt seals. Come in, but quietly."
 2. `swim_to` character=val: "Tell Val who it was." → val: "A seal! A real one! The fishermen say there used to be seals here, long ago, and they called the cave after them. 'Sea bears'!"
@@ -920,7 +920,7 @@ story #52 · ch 3 · vis: bear_cave · giver `val` · rep 13 · 140 xp / 35
 New: cave `bear_cave`; place `bear_cave`; character `medi` (model `monk_seal`); NEW CaveStep find=character.
 
 ### 132. Medi's fish · `medis_fish`
-story #53 · ch 3 · vis: bear_cave · giver `medi` · rep 13 · 130 xp / 30
+story #53 · ch 3 · vis: bear_cave · giver `medi` · rep 13 · 130 xp / 10
 > "I am a monk seal. There are very few of us left in the whole sea. I hide in caves, because people's boats frighten me."
 > "I'm hungry, and I don't like going out in the day. Would you bring me two hake from the deep water?"
 1. `hunt` fish=hake, count=2, place=bear_cave: "Catch hake near Biševo for Medi: {caught} of {count}."
@@ -929,7 +929,7 @@ story #53 · ch 3 · vis: bear_cave · giver `medi` · rep 13 · 130 xp / 30
 New: ground hake at bear_cave.
 
 ### 133. The secret of the Bear Cave · `the_secret_of_the_bear_cave`  ⟡ choice
-story #54 · ch 3 · vis: bear_cave · giver `yellow_boat` · rep 13 · 150 xp / 35
+story #54 · ch 3 · vis: bear_cave · giver `yellow_boat` · rep 13 · 150 xp / 12
 > "{mira}! We came south for our summer count. And on our sea microphone we heard a strange sound, near Biševo. Almost like... a seal?"
 > "Have you seen one? If there is a seal, we could protect her cave: no boats, no noise. But only if you think that is right."
 1. `swim_to` character=medi, radius=10: "Swim to Medi and think." → medi: "The yellow boat? I don't know them. You know them. You decide, {mira}."
@@ -941,7 +941,7 @@ Consequence: told, the people protect the cave with a line of buoys (134, 154); 
 New: the yellow boat in region `vis` (same id).
 
 ### 134. The quiet line · `the_quiet_line`
-story #55 · ch 3 · vis: bear_cave · giver `yellow_boat` · rep 13, requires `seal_told` · 140 xp / 35
+story #55 · ch 3 · vis: bear_cave · giver `yellow_boat` · rep 13, requires `seal_told` · 140 xp / 12
 > "We have permission! A line of buoys in front of the Bear Cave: no boat may come closer. Lead us there, so we lay it in the right place, and not over Medi's door."
 1. `guide` companions=[yellow_boat], place=bear_cave, speed=6, radius=25: "Lead the yellow boat to the Bear Cave."
 2. `stay_near` character=yellow_boat, route=[bear_cave], seconds=25, within=20: "Stay by the yellow boat while they lay the buoys: {seconds} s more." → yellow_boat: "Done. Twelve buoys, and a sign on the shore. Medi will have her quiet."
@@ -950,7 +950,7 @@ story #55 · ch 3 · vis: bear_cave · giver `yellow_boat` · rep 13, requires `
 New: object `quiet_zone_buoy` (as in 80).
 
 ### 135. Medi's pup · `medis_pup`
-story #56 · ch 3 · vis: bear_cave · giver `medi` · rep 13, requires `seal_secret` · 140 xp / 35
+story #56 · ch 3 · vis: bear_cave · giver `medi` · rep 13, requires `seal_secret` · 140 xp / 12
 > "You kept my secret. So I will show you my biggest one. Come in, to the beach at the end of the cave. Quietly!"
 1. `cave` cave=bear_cave, find=air: "Swim to the end of the Bear Cave, where the beach is." → (narrator) "On the pebbles in the dark lies a pup: black and woolly, with a white patch on its belly, fast asleep."
 2. `swim_to` character=medi, radius=10: "Swim back out to Medi." → medi: "My daughter. Born here, in the dark, as seals were born here long ago. You are the only one who knows, {mira}."
@@ -958,7 +958,7 @@ story #56 · ch 3 · vis: bear_cave · giver `medi` · rep 13, requires `seal_se
 New: object `monk_seal_pup`.
 
 ### 136. The old wrecks of Vis · `the_old_wrecks_of_vis`
-story #57 · ch 3 · vis: issa, vis_town · giver `vis_divers` · rep 13 · 140 xp / 35
+story #57 · ch 3 · vis: issa, vis_town · giver `vis_divers` · rep 13 · 140 xp / 12
 > "Two thousand four hundred years ago, Greek sailors founded a town here: Issa. Their ships sank in storms, with their jars of wine and oil."
 > "The storm last week uncovered an old Greek jar in the sand off Issa. Can you find it and bring it up, before the sand covers it again?"
 1. `swim_to` place=issa: "Swim to the old Greek town of Issa."
@@ -968,7 +968,7 @@ story #57 · ch 3 · vis: issa, vis_town · giver `vis_divers` · rep 13 · 140 
 New: character `vis_divers` (reuse `research_boat`, white); object `greek_amphora`.
 
 ### 137. The clay lamp · `the_clay_lamp`
-errand · ch 3 · vis: issa · giver `vis_divers` · rep 13, after `the_old_wrecks_of_vis` · 30 xp / 8 · once
+errand · ch 3 · vis: issa · giver `vis_divers` · rep 13, after `the_old_wrecks_of_vis` · 30 xp / 3 · once
 > "Where there was one jar, there is more. Divers saw a little clay lamp near the jar's place. Bring it to us?"
 1. `collect` thing=clay_lamp, place=issa, count=1, spread=50: "Find the little clay lamp off Issa."
 2. `swim_to` character=vis_divers: "Bring it to the divers of Vis." → vis_divers: "An oil lamp! The Greeks lit their houses with these: a wick, and olive oil."
@@ -984,7 +984,7 @@ pod `vis` #2 · ch 3 · vis: komiza · giver `bonaca` · rep 13, standing 2, aft
 New: ground at komiza.
 
 ### 139. The falcons of Svetac · `the_falcons_of_svetac`
-story #58 · ch 3 · vis: svetac · giver `bonaca` · rep 13 · 130 xp / 30
+story #58 · ch 3 · vis: svetac · giver `bonaca` · rep 13 · 130 xp / 10
 > "If you want to know where the striped ones are, ask the falcons of Svetac. They nest on its cliffs, and from up there they see the whole sea."
 1. `swim_to` place=svetac: "Swim out to the far island of Svetac."
 2. `swim_to` character=sokolica: "Ask the falcon Sokolica." → sokolica: "Striped ones? Out in the deep, south-west, a big family, leaping. They're coming closer every day."
@@ -993,14 +993,14 @@ story #58 · ch 3 · vis: svetac · giver `bonaca` · rep 13 · 130 xp / 30
 New: place `svetac`; character `sokolica` (model `eleonoras_falcon`).
 
 ### 140. The Green Cave · `the_green_cave`
-errand · ch 3 · vis: ravnik · giver `cave_boat` · rep 13, after `the_blue_cave` · 35 xp / 10 · once
+errand · ch 3 · vis: ravnik · giver `cave_boat` · rep 13, after `the_blue_cave` · 35 xp / 3 · once
 > "The Blue Cave has a little sister: the Green Cave of Ravnik. The light falls in through a hole in its roof, and the water turns green as an emerald."
 1. `cave` cave=ravnik_green, find=through: "Swim through the Green Cave of Ravnik." → cave_boat: "Green, wasn't it? Two caves, two colours, one sun."
 
 New: cave `ravnik_green`; place `ravnik`.
 
 ### 141. Val's family · `vals_family`  ⟡ choice
-story #59 · ch 3 · vis: vis_open_sea · giver `val` · rep 13 · 160 xp / 40
+story #59 · ch 3 · vis: vis_open_sea · giver `val` · rep 13 · 160 xp / 13
 > "The falcon said south-west! Come with me, {mira}, please!"
 1. `follow` leader=val, route=[brusnik, vis_open_sea], keep_within=35: "Follow Val out into the deep sea."
 2. `find` character=val_pod, place=vis_open_sea, spread=200: "Listen for Val's family in the deep sea." → (narrator) "Dozens of striped dolphins, leaping high out of the water. One of them whistles Val's name."
@@ -1013,7 +1013,7 @@ Consequence: Val stays and plays (151; and he is in Lošinj, by `CharacterData.r
 New: character `val_pod` (model `striped_dolphin`, many).
 
 ### 142. The devil ray · `the_devil_ray`
-errand · ch 3 · vis: vis_open_sea · giver `vis_divers` · rep 13 · 40 xp / 10 · once
+errand · ch 3 · vis: vis_open_sea · giver `vis_divers` · rep 13 · 40 xp / 3 · once
 > "A devil ray was seen in the open sea: a giant ray with wings as wide as a boat! It's very rare, and protected."
 > "Find it, and stay near it so we can photograph it. Gently: it's shy."
 1. `find` character=devil_ray, place=vis_open_sea, spread=180: "Find the devil ray in the open sea."
@@ -1022,7 +1022,7 @@ errand · ch 3 · vis: vis_open_sea · giver `vis_divers` · rep 13 · 40 xp / 1
 New: character `devil_ray` (model `devil_ray`).
 
 ### 143. Jugo · `jugo`  ⟡ choice
-story #60 · ch 3 · vis: komiza, stiniva · giver `bonaca` · rep 14 · weather jugo · 180 xp / 40
+story #60 · ch 3 · vis: komiza, stiniva · giver `bonaca` · rep 14 · weather jugo · 180 xp / 13
 > "A storm! The jugo came faster than anyone thought. Two calls at once: a fisherman of Komiža fell from his falkuša, and the kayaks by Stiniva turned over."
 > "My pod will hold whoever you don't reach first. Nobody sinks, {mira}: they all have their jackets. But who do you swim to first?"
 1. NEW `choice` speaker=bonaca, lines=["Who do you help first?"]:
@@ -1034,24 +1034,24 @@ Consequence: whoever Mira reached first comes back with an invitation (144, or 1
 New: characters `kayak_group` (model `sea_kayak`); `castaway_adult`.
 
 ### 144. The falkuša regatta · `the_falkusa_regatta`
-errand · ch 3 · vis: komiza, brusnik · giver `komiza_falkusa` · rep 14, after `jugo`, requires `storm_fisher_first` · 40 xp / 10 · once
+errand · ch 3 · vis: komiza, brusnik · giver `komiza_falkusa` · rep 14, after `jugo`, requires `storm_fisher_first` · 40 xp / 3 · once
 > "You came to me first in the storm. Now come to our feast: the old boats race out to Brusnik and back, as our great-grandfathers did, to Palagruža."
 1. `follow` leader=komiza_falkusa, route=[komiza, brusnik, komiza], keep_within=30: "Race beside the falkuša to Brusnik and back." → komiza_falkusa: "First! Our great-grandfathers would have sung all the way home. So we will too."
 2. NEW `leap` character=komiza_falkusa, count=2: "Leap for the winners!" → komiza_falkusa: "The whole harbour saw that. Now the dolphin has won the regatta too."
 
 ### 145. The kayak children · `the_kayak_children`
-errand · ch 3 · vis: stiniva → komiza · giver `kayak_group` · rep 14, after `jugo`, requires `storm_kayak_first` · 40 xp / 10 · once
+errand · ch 3 · vis: stiniva → komiza · giver `kayak_group` · rep 14, after `jugo`, requires `storm_kayak_first` · 40 xp / 3 · once
 > "You came to us first in the storm. Today we paddle with the kayak school, all children. Will you swim with us to Komiža? They'll never forget it."
 1. `guide` companions=[kayak_group], place=komiza, speed=4: "Lead the kayak school from Stiniva to Komiža." → kayak_group: "Every one of them waved at you. Every single one."
 
 ### 146. After the storm · `after_the_storm`
-story #61 · ch 3 · vis: komiza · giver `komiza_falkusa` · rep 14 · 130 xp / 30
+story #61 · ch 3 · vis: komiza · giver `komiza_falkusa` · rep 14 · 130 xp / 10
 > "The jugo blew everything into the sea: nets, floats, buckets, a whole crate of oranges! Help us bring it back."
 1. `collect` thing=litter, place=komiza, count=5, spread=70: "Pick up what the storm blew into the sea: {picked} of {count}."
 2. `swim_to` character=komiza_falkusa: "Bring it to the fishermen." → komiza_falkusa: "Clean water again. The jugo takes, and friends give back."
 
 ### 147. The tour boat · `the_tour_boat`
-story #62 · ch 3 · vis: bear_cave → bisevo_blue · giver `cave_boat` · rep 14 · 140 xp / 35
+story #62 · ch 3 · vis: bear_cave → bisevo_blue · giver `cave_boat` · rep 14 · 140 xp / 12
 > "A new tour boat came, with people who don't know these waters. They want to see the Bear Cave up close, engines and all."
 > "Lead them to the Blue Cave instead. It's prettier anyway, and Medi stays in peace."
 1. `swim_to` place=bear_cave: "Swim to the Bear Cave before the tour boat."
@@ -1067,14 +1067,14 @@ pod `vis` #3 · ch 3 · vis: stiniva · giver `bonaca` · rep 14, standing 3, af
 New: character `pero` (pod `vis`).
 
 ### 149. Bonaca's test · `bonacas_test`
-story #63 · ch 3 · vis: vis_open_sea → komiza · giver `bonaca` · rep 14 · 160 xp / 35
+story #63 · ch 3 · vis: vis_open_sea → komiza · giver `bonaca` · rep 14 · 160 xp / 12
 > "In the far islands, the one who leads the hunt is the one the pod follows. Lead our hunt today, {mira}."
 1. `herd` fish=sardine, count=18, from=vis_open_sea, to=komiza, helper=bonaca: "Lead the hunt: herd the sardines to Komiža." → bonaca: "The whole pod followed you. They didn't even look at me. I'm not hurt, {mira}: I'm proud."
 
 New: ground sardine at vis_open_sea.
 
 ### 150. The sunfish · `the_sunfish`
-errand · ch 3 · vis: vis_open_sea · giver `pero` · rep 14, after `the_vis_calves` · 30 xp / 8 · once
+errand · ch 3 · vis: vis_open_sea · giver `pero` · rep 14, after `the_vis_calves` · 30 xp / 3 · once
 > "There's a giant round fish lying on the surface out there! Flat, like a plate, with a fin on top. Is it sick? Come and see!"
 1. `find` character=sunfish, place=vis_open_sea, spread=160: "Find the strange round fish." → sunfish: "Sick? I'm warming up in the sun. I dive deep to eat jellyfish, and the deep is cold."
 2. `swim_to` character=pero: "Tell Pero." → pero: "A sunfish! The heaviest fish with bones in the whole sea, Mama says. And it eats jellyfish, like turtles!"
@@ -1082,30 +1082,30 @@ errand · ch 3 · vis: vis_open_sea · giver `pero` · rep 14, after `the_vis_ca
 New: character `sunfish` (model `ocean_sunfish`).
 
 ### 151. Tag with Val · `tag_with_val`
-errand · ch 3 · vis: komiza · giver `val` · rep 14, after `vals_family`, requires `val_stays` · 15 xp / 5 · again after 150 s
+errand · ch 3 · vis: komiza · giver `val` · rep 14, after `vals_family`, requires `val_stays` · 15 xp / 2 · again after 150 s
 > "Tag! Striped dolphins are the fastest tag players in the sea. You're it!"
 1. `tag` rivals=[val, pero], place=komiza, seconds=70: "Play tag with Val and Pero." → val: "You almost caught me! Almost."
 
 ### 152. The striped ones visit · `the_striped_ones_visit`
-errand · ch 3 · vis: brusnik · giver `bonaca` · rep 14, after `vals_family`, requires `val_goes` · 40 xp / 10 · once
+errand · ch 3 · vis: brusnik · giver `bonaca` · rep 14, after `vals_family`, requires `val_goes` · 40 xp / 3 · once
 > "The striped ones are back, by Brusnik, and they ask for you. Val is with them, and very proud."
 1. `swim_to` character=val_pod: "Swim to the striped dolphins by Brusnik." → val: "{mira}! Watch, I can leap higher than anyone now!"
 2. NEW `leap` character=val, count=3: "Leap with Val's family!" → val_pod: "A grey one who leaps like a striped one. Come and leap with us whenever you like."
 
 ### 153. Medi's beach · `medis_beach`
-errand · ch 3 · vis: bear_cave · giver `medi` · rep 14, after `medis_pup`, requires `seal_secret` · 25 xp / 7 · again after 300 s
+errand · ch 3 · vis: bear_cave · giver `medi` · rep 14, after `medis_pup`, requires `seal_secret` · 25 xp / 2 · again after 300 s
 > "My pup is growing, and I must stay with her. Would you bring me a fish? Just one. And don't tell!"
 1. `hunt` count=1, place=bear_cave: "Catch a fish near Biševo for Medi."
 2. `swim_to` character=medi, radius=10: "Bring it to Medi. Slowly!" → medi: "She swam today, for the first time! Badly. Like you, at first, I bet."
 
 ### 154. The buoy line holds · `the_buoy_line_holds`
-errand · ch 3 · vis: bear_cave · giver `yellow_boat` · rep 14, after `the_quiet_line`, requires `seal_told` · 25 xp / 7 · again after 300 s
+errand · ch 3 · vis: bear_cave · giver `yellow_boat` · rep 14, after `the_quiet_line`, requires `seal_told` · 25 xp / 2 · again after 300 s
 > "After every storm we check the buoys in front of the Bear Cave. Swim along the line and see that they are all there?"
 1. `collect` thing=quiet_zone_buoy, take=false, place=bear_cave, count=4, spread=40: "Check the buoys in front of the Bear Cave: {picked} of {count}."
 2. `swim_to` character=yellow_boat: "Tell the yellow boat." → yellow_boat: "All there. And our microphone hears Medi snoring. That's the best sound in the sea."
 
 ### 155. The far rock · `the_far_rock`
-story #64 · ch 3 · vis: palagruza · giver `komiza_falkusa` · rep 14 · 160 xp / 35
+story #64 · ch 3 · vis: palagruza · giver `komiza_falkusa` · rep 14 · 160 xp / 12
 > "Far out in the middle of the Adriatic is a rock with a lighthouse: Palagruža. From there you can see Italy on a clear day."
 > "The lighthouse keepers need a part we're bringing them. Swim ahead of us and keep watch for the big ships?"
 1. `guide` companions=[komiza_falkusa], place=palagruza, speed=6, radius=30: "Lead the falkuša to Palagruža." → komiza_falkusa: "The lighthouse! It's the farthest light of our sea. Ships from both shores steer by it."
@@ -1114,7 +1114,7 @@ story #64 · ch 3 · vis: palagruza · giver `komiza_falkusa` · rep 14 · 160 x
 New: place `palagruza`; landmark `palagruza_lighthouse` (reuse `lighthouse_5`, larger).
 
 ### 156. The fin whale · `the_fin_whale`
-errand · ch 3 · vis: vis_open_sea · giver `yellow_boat` · rep 14 · 40 xp / 10 · once
+errand · ch 3 · vis: vis_open_sea · giver `yellow_boat` · rep 14 · 40 xp / 3 · once
 > "Our microphone heard a very deep sound. A whale! A fin whale, the second-biggest animal on Earth. They come into the Adriatic only now and then."
 > "Find it and stay near it while we photograph its back. Not too close: it's as long as a ferry!"
 1. `find` character=fin_whale, place=vis_open_sea, spread=220, found_within=30: "Find the fin whale in the open sea." → (narrator) "A back as long as a street rises out of the water, and a blow as tall as a tree."
@@ -1134,7 +1134,7 @@ pod `vis` errand · ch 3 · vis: komiza · giver `pero` · rep 14, standing 2, a
 2. `swim_to` character=pero: "Bring them to Pero." → pero: "Mmm! One day I'll catch fish for you."
 
 ### 159. Pero follows the ships · `pero_follows_the_ships`
-story #65 · ch 3 · vis → dubrovnik: pomena · giver `bonaca` · rep 14 · opens `dubrovnik` · 160 xp / 35
+story #65 · ch 3 · vis → dubrovnik: pomena · giver `bonaca` · rep 14 · opens `dubrovnik` · 160 xp / 12
 > "Pero swam after the great white ships, the ones as tall as towns. They sail south-east, to Dubrovnik. He wants to see where they go."
 > "He'll be on Mljet by now, if he rests. Find him, {mira}. He listens to you."
 1. `swim_to` place=pomena, radius=40: "Swim south-east to Mljet."
@@ -1143,7 +1143,7 @@ story #65 · ch 3 · vis → dubrovnik: pomena · giver `bonaca` · rep 14 · op
 New: region `dubrovnik`; place `pomena`.
 
 ### 160. The lakes of Mljet · `the_lakes_of_mljet`
-story #66 · ch 3 · dubrovnik: soline, veliko_jezero, st_mary_islet · giver `pero` · rep 14 · 140 xp / 35
+story #66 · ch 3 · dubrovnik: soline, veliko_jezero, st_mary_islet · giver `pero` · rep 14 · 140 xp / 12
 > "The rangers say there are lakes inside the island, and they're full of sea water! And there's an island in the lake, and a church on the island! Let's go!"
 1. `swim_to` place=soline: "Swim into the narrow channel of Soline."
 2. `swim_to` place=st_mary_islet: "Swim across the great lake to the islet of St Mary." → (narrator) "An islet in a lake on an island in the sea. On it, an old monastery, eight hundred years old, mirrored in the still water."
@@ -1152,7 +1152,7 @@ story #66 · ch 3 · dubrovnik: soline, veliko_jezero, st_mary_islet · giver `p
 New: places `soline`, `veliko_jezero`, `st_mary_islet`; landmark `mljet_st_mary_monastery`; character `mljet_rangers` (reuse `ranger_boat`).
 
 ### 161. The cave of Odysseus · `odysseus_cave`
-story #67 · ch 3 · dubrovnik: odysseus_cave · giver `mljet_rangers` · rep 14 · 150 xp / 35
+story #67 · ch 3 · dubrovnik: odysseus_cave · giver `mljet_rangers` · rep 14 · 150 xp / 12
 > "There is an old story: the sailor Odysseus was shipwrecked on Mljet, and stayed here seven years. His cave is on the south side, with a hole in its roof."
 > "You can only swim in from the sea. Go and see!"
 1. `cave` cave=odysseus, find=through: "Swim into the cave of Odysseus." → (narrator) "Light falls in from the hole in the roof, onto a pool of blue. Pero whispers, as if someone might still live here."
@@ -1161,13 +1161,13 @@ story #67 · ch 3 · dubrovnik: odysseus_cave · giver `mljet_rangers` · rep 14
 New: cave `odysseus`; place `odysseus_cave`.
 
 ### 162. Litter of Pomena · `litter_of_pomena`
-errand · ch 3 · dubrovnik: pomena · giver `mljet_rangers` · rep 14, after `the_lakes_of_mljet` · 25 xp / 7 · again after 300 s
+errand · ch 3 · dubrovnik: pomena · giver `mljet_rangers` · rep 14, after `the_lakes_of_mljet` · 25 xp / 2 · again after 300 s
 > "Summer boats, summer litter. Will you help us keep the national park clean?"
 1. `collect` thing=litter, place=pomena, count=5, spread=60: "Pick up the litter by Pomena: {picked} of {count}."
 2. `swim_to` character=mljet_rangers: "Bring it to the rangers." → mljet_rangers: "Thank you, park ranger {mira}!"
 
 ### 163. The oysters of Ston · `the_oysters_of_ston`
-story #68 · ch 3 · dubrovnik: mali_ston_bay · giver `ston_farmer` · rep 14 · 140 xp / 35
+story #68 · ch 3 · dubrovnik: mali_ston_bay · giver `ston_farmer` · rep 14 · 140 xp / 12
 > "In the bay of Mali Ston we have grown oysters for hundreds of years, where the fresh water and the sea mix."
 > "A young loggerhead got into our bay and can't find the way out between the lines. Find her, and lead her out to sea?"
 1. `find` character=ston_turtle, place=mali_ston_bay, spread=100: "Find the young turtle among the oyster lines." → ston_turtle: "So many ropes, and they all look the same!"
@@ -1176,13 +1176,13 @@ story #68 · ch 3 · dubrovnik: mali_ston_bay · giver `ston_farmer` · rep 14 �
 New: places `mali_ston_bay`, `dubrovnik_open_sea`; characters `ston_farmer` (boat `mussel_boat`), `ston_turtle` (reuse `kora_turtle`, 0.6 m); object `mussel_farm` (oyster lines).
 
 ### 164. Floats of Ston · `floats_of_ston`
-errand · ch 3 · dubrovnik: mali_ston_bay · giver `ston_farmer` · rep 14, after `the_oysters_of_ston` · 20 xp / 6 · again after 300 s
+errand · ch 3 · dubrovnik: mali_ston_bay · giver `ston_farmer` · rep 14, after `the_oysters_of_ston` · 20 xp / 2 · again after 300 s
 > "The wind took some of our floats again. Bring them back?"
 1. `collect` thing=float, place=mali_ston_bay, count=4, spread=70: "Find the loose floats: {picked} of {count}."
 2. `swim_to` character=ston_farmer: "Bring them to the oyster farmer." → ston_farmer: "All four! You know the way of floats better than the wind does."
 
 ### 165. The carrack · `the_carrack`
-story #69 · ch 3 · dubrovnik: dubrovnik_old_harbour, lokrum · giver `carrack` · rep 14 · 140 xp / 35
+story #69 · ch 3 · dubrovnik: dubrovnik_old_harbour, lokrum · giver `carrack` · rep 14 · 140 xp / 12
 > "Ahoy! This is a copy of the old ships of Dubrovnik: carracks. Five hundred years ago they sailed the whole Mediterranean."
 > "We sail round Lokrum today. Swim at our bow, and the passengers will think the old days are back!"
 1. NEW `bow_ride` boat=carrack, seconds=15: "Ride at the bow of the carrack: {seconds} s more."
@@ -1191,14 +1191,14 @@ story #69 · ch 3 · dubrovnik: dubrovnik_old_harbour, lokrum · giver `carrack`
 New: places `dubrovnik_old_harbour`, `lokrum`; character `carrack` (model `carrack`); landmark `dubrovnik_walls`.
 
 ### 166. The swimmer of Lopud · `the_swimmer_of_lopud`
-errand · ch 3 · dubrovnik: lopud · giver `kayak_group` · rep 14 · 40 xp / 10 · once
+errand · ch 3 · dubrovnik: lopud · giver `kayak_group` · rep 14 · 40 xp / 3 · once
 > "A boy swam out from the sandy beach of Lopud, much too far. He's tired, and his mum is calling him from the beach!"
 1. NEW `rescue` who=child, place=lopud, spread=60, to_place=lopud: "Bring the boy back to the beach of Lopud." → kayak_group: "He's on the sand, wrapped in a towel, waving at you. His mum too!"
 
 New: place `lopud`.
 
 ### 167. Kayaks under the walls · `the_kayaks_under_the_walls`
-story #70 · ch 3 · dubrovnik: lovrijenac, dubrovnik_old_harbour · giver `kayak_group` · rep 14 · 140 xp / 35
+story #70 · ch 3 · dubrovnik: lovrijenac, dubrovnik_old_harbour · giver `kayak_group` · rep 14 · 140 xp / 12
 > "We paddle round the walls of Dubrovnik today. A paddle slipped out of a girl's hands under the fortress of Lovrijenac, and the current takes it away."
 > "Bring it back? Then swim with us under the walls!"
 1. `collect` thing=kayak_paddle, place=lovrijenac, count=1, spread=60: "Find the lost paddle under Lovrijenac."
@@ -1207,7 +1207,7 @@ story #70 · ch 3 · dubrovnik: lovrijenac, dubrovnik_old_harbour · giver `kaya
 New: place `lovrijenac`; landmark `lovrijenac_fortress`; object `kayak_paddle`.
 
 ### 168. Pero in the harbour · `pero_in_the_harbour`
-story #71 · ch 3 · dubrovnik: gruz → lokrum · giver `harbour_pilot` · rep 14 · 160 xp / 35
+story #71 · ch 3 · dubrovnik: gruz → lokrum · giver `harbour_pilot` · rep 14 · 160 xp / 12
 > "A young dolphin is swimming between the cruise ships in the port of Gruž! Their propellers are huge. He must get out of there."
 > "We'll warn the ships. You bring him out!"
 1. `find` character=pero, place=gruz, spread=100: "Find Pero among the big ships in Gruž." → pero: "They're like floating towns! But they're so loud I can't hear anything."
@@ -1216,21 +1216,23 @@ story #71 · ch 3 · dubrovnik: gruz → lokrum · giver `harbour_pilot` · rep 
 New: place `gruz`; characters `harbour_pilot` (model `pilot_boat`), `cruise_ship` (model `cruise_ship`, under way on a route).
 
 ### 169. Lokrum · `lokrum`
-story #72 · ch 3 · dubrovnik: lokrum · giver `pero` · rep 14 · 120 xp / 30
+story #72 · ch 3 · dubrovnik: lokrum · giver `pero` · rep 14 · 120 xp / 10
 > "I'm tired, {mira}. Can we rest a little? On that green island, I heard birds screaming. Strange birds."
 1. `swim_to` place=lokrum: "Swim to the quiet side of Lokrum with Pero."
 2. `stay_near` character=pero, route=[lokrum], seconds=25, within=15: "Rest with Pero: {seconds} s more." → (narrator) "On the shore, a peacock spreads its tail of a hundred eyes and screams." → pero: "Peacocks! On an island! Who brought them here?" → (narrator) "People brought them, more than a hundred and fifty years ago. They liked it, and stayed."
 
 ### 170. The moray of the walls · `the_moray_of_the_walls`
-errand · ch 3 · dubrovnik: lovrijenac → losinj · giver `murina` · rep 14 · 40 xp / 10 · once
+errand · ch 3 · dubrovnik: lovrijenac, dubrovnik_old_harbour · giver `murina` · rep 14 · 40 xp / 3 · once
 > "A dolphin from the north? Do you know Jegi, the old conger of Lošinj? We were young together, in the same wreck, long ago."
-> "Tell her: Murina of Dubrovnik still has all her teeth."
-1. `swim_to` character=jegi: "Bring Murina's message to Jegi in Lošinj." → jegi: "Murina! Still alive, still showing off her teeth. Tell her: Jegi is lazy, and happy."
+> "The gull of the old harbour flies north. Ask her to tell Jegi: Murina of Dubrovnik still has all her teeth."
+1. `swim_to` character=gull: "Ask the gull of the old harbour to carry Murina's message north." → gull: "To Lošinj? I'll be there before you, dolphin. Teeth, yes. Jegi will laugh."
+
+(Short on purpose: Mira does not swim back to Lošinj for a message; the gull carries it.)
 
 New: character `murina` (model `moray_eel`), in a crevice by Lovrijenac (reuse `eel_crevice_2`).
 
 ### 171. The big ship · `the_big_ship`
-story #73 · ch 3 · dubrovnik: lopud · giver `harbour_pilot` · rep 14 · 150 xp / 35
+story #73 · ch 3 · dubrovnik: lopud · giver `harbour_pilot` · rep 14 · 150 xp / 12
 > "A big ship wants to drop its anchor by Lopud. But the bottom there is seagrass, and an anchor tears it up. Seagrass grows only a finger's width in a year."
 > "Show us where the sand is, and we'll tell the ship to anchor there."
 1. `guide` companions=[harbour_pilot], place=lopud_sand, speed=6: "Lead the pilot boat to the sand off Lopud." → harbour_pilot: "Sand, and not a blade of grass. The ship will anchor here. The meadow stays whole."
@@ -1247,7 +1249,7 @@ pod `vis` #4 · ch 3 · vis: brusnik · giver `bonaca` · rep 14, standing 3, af
 New: fish `dentex` (model `dentex`); ground dentex at brusnik.
 
 ### 173. The carrack's compass · `the_carracks_compass`
-errand · ch 3 · dubrovnik: dubrovnik_old_harbour · giver `carrack` · rep 14, after `the_carrack` · 30 xp / 8 · once
+errand · ch 3 · dubrovnik: dubrovnik_old_harbour · giver `carrack` · rep 14, after `the_carrack` · 30 xp / 3 · once
 > "Our old brass compass fell overboard in the harbour! A ship without a compass is a ship that gets lost."
 1. `collect` thing=brass_compass, place=dubrovnik_old_harbour, count=1, spread=50: "Find the brass compass in the old harbour."
 2. `swim_to` character=carrack: "Bring it back to the carrack." → carrack: "Its needle points north again. Towards your home, dolphin."
@@ -1255,7 +1257,7 @@ errand · ch 3 · dubrovnik: dubrovnik_old_harbour · giver `carrack` · rep 14,
 New: object `brass_compass`.
 
 ### 174. The walls of Dubrovnik · `the_walls_of_dubrovnik`
-story #74 · ch 3 · dubrovnik: lokrum, cavtat, lopud → dubrovnik_old_harbour · giver `bonaca` · rep 14 · 200 xp / 40
+story #74 · ch 3 · dubrovnik: lokrum, cavtat, lopud → dubrovnik_old_harbour · giver `bonaca` · rep 14 · 200 xp / 13
 > "My pod came to fetch Pero. And the dolphins of Dubrovnik want to meet the one who brought him out of the port."
 > "The people on the walls say they have never seen many dolphins together under them. Call everybody, {mira}, and let's show them!"
 1. `gather` places=[lokrum, cavtat, lopud], pods=[vis, vis, vis], group=3, home=dubrovnik_old_harbour: "Whistle everybody together to the old harbour: {called} of {groups} called."
@@ -1270,7 +1272,7 @@ pod `vis` #5 · ch 3 · vis: vis_open_sea → stiniva · giver `bonaca` · rep 1
    → bonaca: "The pod of the far islands is yours whenever you come, {mira}."
 
 ### 176. Nona's call · `nonas_call`
-story #75 · ch 3 · dubrovnik → losinj · giver `gull` · rep 14 · 150 xp / 35
+story #75 · ch 3 · dubrovnik → losinj · giver `gull` · rep 14 · 150 xp / 12
 > "Nona sent me all the way down here. She says: come home. The sardines are few again, like in the winter of the quarrel, and Vela and Grom have started to argue."
 1. `swim_to` character=nona: "Swim home to Nona." → nona: "You have grown, {mira}. The gulls say the whole south knows your whistle now."
    "I am old. The sardines are few, and the old wound opens. The pods will listen to you sooner than to me."
@@ -1278,19 +1280,19 @@ story #75 · ch 3 · dubrovnik → losinj · giver `gull` · rep 14 · 150 xp / 
 The gull of Susak flies to Dubrovnik for this (same id in `dubrovnik`, `CharacterData.after = pero_in_the_harbour`).
 
 ### 177. The calves follow · `the_calves_follow`
-story #76 · ch 3 · losinj: rovenska · giver `nona` · rep 14 · 130 xp / 30
+story #76 · ch 3 · losinj: rovenska · giver `nona` · rep 14 · 130 xp / 10
 > "The calves copy everything you do. Pipo leaps like you, Lina turns like you. Teach them properly, before you are busy with the old ones."
 1. `guide` companions=[pipo, lina, dino], place=rovenska, speed=7: "Lead the calves to Rovenska."
 2. NEW `leap` place=rovenska, count=3: "Show the calves how to leap!" → pipo: "Again! Like that! Mama, look, I'm a big dolphin!"
 3. `hunt` fish=mullet, count=2, place=rovenska: "Show them how to catch a mullet: {caught} of {count}." → nona: "That is how it goes, {mira}: Luna taught you, you teach them, and one day they teach theirs."
 
 ### 178. Pipo grows up · `pipo_grows_up`
-errand · ch 3 · losinj: veli_losinj_out · giver `pipo` · rep 14, after `the_calves_follow` · 15 xp / 5 · again after 150 s
+errand · ch 3 · losinj: veli_losinj_out · giver `pipo` · rep 14, after `the_calves_follow` · 15 xp / 2 · again after 150 s
 > "I'm not a calf anymore! Well, a bit. Tag, and this time I'm the one who catches you!"
 1. `tag` rivals=[pipo, lina, dino], place=veli_losinj_out, seconds=75: "Play tag with Pipo, Lina and Dino." → pipo: "I almost had you! Next summer I'll be faster than you, {mira}."
 
 ### 179. Jadra comes south · `jadra_visits`
-errand · ch 3 · losinj: unije · giver `nona` · rep 14, after `jadras_story` · 60 xp / 15 · once
+errand · ch 3 · losinj: unije · giver `nona` · rep 14, after `jadras_story` · 60 xp / 5 · once
 > "Jadra kept her word: she came south, after all these summers! But she's old, and tired from the swim. She is resting by Unije."
 > "Bring her to me, slowly."
 1. `find` character=jadra, place=unije, spread=120: "Find Jadra near Unije." → jadra: "{mira}! I told you I'd come. My old fins are slower than my promises."
@@ -1299,14 +1301,14 @@ errand · ch 3 · losinj: unije · giver `nona` · rep 14, after `jadras_story` 
 New: Jadra in region `losinj` (`CharacterData.after = jadras_story`).
 
 ### 180. The winter sardines · `the_winter_sardines`
-story #77 · ch 3 · losinj: susak, srakane, open_sea · giver `nona` · rep 14 · 150 xp / 35
+story #77 · ch 3 · losinj: susak, srakane, open_sea · giver `nona` · rep 14 · 150 xp / 12
 > "Before the pods can share the sardines, somebody must find them. Ask the gulls: they see the shoals from above."
 1. `swim_to` character=gull: "Ask the gull of Susak."
 2. `follow` leader=gull, route=[susak, srakane, open_sea], keep_within=45: "Follow the gull to where it dives." → (narrator) "There, in the open sea, the gulls dive: a shoal, but small. Enough for one pod, not for three."
 3. `swim_to` character=nona: "Tell Nona." → nona: "Then the sardines must be shared, or the old quarrel comes back. Vela and Grom are both asking for you."
 
 ### 181. The elders' quarrel · `the_elders_quarrel`  ⟡ choice
-story #78 · ch 3 · losinj: osor, susak_shelf · giver `nona` · rep 14 · 170 xp / 40
+story #78 · ch 3 · losinj: osor, susak_shelf · giver `nona` · rep 14 · 170 xp / 13
 > "Once, the pods let you choose where they hunt. Now Vela and Grom ask your advice on the old quarrel itself, {mira}. No dolphin so young was ever asked that."
 > "Listen to both, then tell them what you think."
 1. `swim_to` character=vela: "Listen to Vela at Osor." → vela: "The far pod hunts the sardines before they reach the channel. It is the winter of the net all over again."
@@ -1317,13 +1319,13 @@ story #78 · ch 3 · losinj: osor, susak_shelf · giver `nona` · rep 14 · 170 
 4. `swim_to` character=vela: "Tell Vela and Grom." → vela: "From any other young one, I would not have taken it. From you, {mira}, I take it." → grom: "Agreed. Mali would have agreed too."
 
 ### 182. Shared by days · `shared_by_days`
-story #79 · ch 3 · losinj: open_sea → srakane; east_sea → osor · giver `grom` · rep 14, requires `elders_days` · 180 xp / 40
+story #79 · ch 3 · losinj: open_sea → srakane; east_sea → osor · giver `grom` · rep 14, requires `elders_days` · 180 xp / 13
 > "Today is the far pod's day. Help us herd the shoal to the Srakane. And tomorrow, you'll help Vela the same way. That's fair, no?"
 1. `herd` fish=sardine, count=14, from=open_sea, to=srakane, helper=grom: "The far pod's day: herd the sardines to the Srakane."
 2. `herd` fish=sardine, count=14, from=east_sea, to=osor, helper=vela: "The cliff pod's day: herd the sardines to Osor." → vela: "One day each, and both pods fed. The young ones of both pods already ask whose day it is, to visit."
 
 ### 183. Shared by places · `shared_by_places`
-story #80 · ch 3 · losinj: unije · giver `vela` · rep 14, requires `elders_places` · 180 xp / 40
+story #80 · ch 3 · losinj: unije · giver `vela` · rep 14, requires `elders_places` · 180 xp / 13
 > "Each pod in its own sea, and the bays for all. But the sharks don't know our borders. At Unije, where the seas meet, they come for the calves of both pods."
 > "Guard them with Grom and me, side by side."
 1. `follow` leader=vela, route=[osor, unije], keep_within=30: "Swim with Vela to Unije, where the seas meet."
@@ -1342,7 +1344,7 @@ pod `far` #7 · ch 3 · losinj: srakane · giver `grom` · rep 14, standing 4, a
 2. NEW `leap` place=srakane, count=2: "Play Mali's game with Grom and the calves!" → grom: "Round and round. ...Thank you. Now Mali's game is played again, by the calves of two pods."
 
 ### 186. Heart of the pod · `heart_of_the_pod`
-story #81 · ch 3 · losinj: osor, susak_shelf, veli_losinj_out, unije → open_sea → srakane · giver `nona` · rep 15 · 300 xp / 50
+story #81 · ch 3 · losinj: osor, susak_shelf, veli_losinj_out, unije → open_sea → srakane · giver `nona` · rep 15 · 300 xp / 17
 > "The great winter shoal has come at last, off the Srakane. Too big for any pod, too fast for any two."
 > "Call them all: the cliff pod, the far pod, our own, and the friends you made in the south, who came north to see you. Then lead the hunt. This one is yours, {mira}."
 1. `gather` places=[osor, susak_shelf, veli_losinj_out, unije], pods=[cliff, far, island, kornati], group=3, home=open_sea: "Whistle all the pods together in the open sea: {called} of {groups} called."
@@ -1352,7 +1354,7 @@ story #81 · ch 3 · losinj: osor, susak_shelf, veli_losinj_out, unije → open_
 The striped dolphins swim in the herd on both paths: with `val_goes` they come back to help, as Val promised; with `val_stays` they come to fetch Val, as his mother promised, and he swims beside Mira until they leave together. Neither changes the steps.
 
 ### 187. The summer route · `the_summer_route`  ⟡ choice
-story #82 · ch 3 · losinj: veli_losinj · giver `nona` · rep 15 · 150 xp / 30
+story #82 · ch 3 · losinj: veli_losinj · giver `nona` · rep 15 · 150 xp / 10
 > "You lead now. The first thing a leader decides: where does the pod spend the summer?"
 > "Here at home, in our bays, with the calves and the turtles? Or the summer route south, to your friends in the Kornati and the far islands? Both are good. Choose."
 1. NEW `choice` speaker=nona, lines=["Where does the pod spend the summer?"]:
@@ -1373,12 +1375,12 @@ pod `all` #3 · ch 3 · losinj: osor, susak_shelf, veli_losinj → ilovik_meadow
 Errands for after the game (reputation 15), open with `summer_home`.
 
 ### 189. The bay patrol · `the_bay_patrol`
-errand · ch 3 · losinj: veli_losinj_out · giver `brko` · rep 15, after `the_summer_route`, requires `summer_home` · 35 xp / 8 · again after 400 s
+errand · ch 3 · losinj: veli_losinj_out · giver `brko` · rep 15, after `the_summer_route`, requires `summer_home` · 35 xp / 3 · again after 400 s
 > "A leader still chases sharks. Two of them out by the harbour mouth: you and me, like the old days."
 1. `guard` place=veli_losinj_out, sharks=2, between=10: "Guard the harbour with Brko: {chased} of {sharks} sharks chased off." → brko: "You ram harder than I do now. Don't tell anyone I said that."
 
 ### 190. The newborn · `the_newborn`
-errand · ch 3 · losinj: rovenska → veli_losinj · giver `mara` · rep 15, after `the_summer_route`, requires `summer_home` · 40 xp / 10 · once
+errand · ch 3 · losinj: rovenska → veli_losinj · giver `mara` · rep 15, after `the_summer_route`, requires `summer_home` · 40 xp / 3 · once
 > "Pipo has a little sister! Zvjezdica, born last night. She doesn't know how to swim properly yet."
 > "Will you take her to meet Nona? She'll follow you: babies follow the leader."
 1. `guide` companions=[newborn], to_character=nona, speed=3: "Lead the newborn calf to Nona. Slowly!" → nona: "Welcome to the sea, little star. One day {mira} will teach you your first stroke, as Luna taught {her}."
@@ -1387,23 +1389,23 @@ errand · ch 3 · losinj: rovenska → veli_losinj · giver `mara` · rep 15, af
 New: character `newborn` (name "Zvjezdica", pod `island`, calf; the dolphin rig, very small).
 
 ### 191. Lada comes north · `lada_visits_kora`
-errand · ch 3 · losinj: unije → ilovik_meadow · giver `kora` · rep 15, after `the_summer_route`, requires `summer_home` · 40 xp / 10 · once
+errand · ch 3 · losinj: unije → ilovik_meadow · giver `kora` · rep 15, after `the_summer_route`, requires `summer_home` · 40 xp / 3 · once
 > "The gulls say Lada swam all the way north, to see me! She is by Unije, and has no idea where my meadow is."
 1. `find` character=lada, place=unije, spread=120: "Find Lada near Unije." → lada: "{mira}! I followed the jellyfish north. And the coast. And a ferry, a bit."
 2. `guide` companions=[lada], place=ilovik_meadow, speed=4, stay=true: "Lead Lada to Kora's meadow." → kora: "So you are Lada. Come, child, eat. I'll tell you which jellyfish are the sweet ones."
 
 ### 192. The great count · `the_great_count`
-errand · ch 3 · losinj: veli_losinj_out, east_sea · giver `yellow_boat` · rep 15, after `the_summer_route`, requires `summer_home` · 40 xp / 10 · once
+errand · ch 3 · losinj: veli_losinj_out, east_sea · giver `yellow_boat` · rep 15, after `the_summer_route`, requires `summer_home` · 40 xp / 3 · once
 > "Every few years we count the whole pod of Lošinj, fin by fin. With you leading, they all swim together! Swim beside us with the pod."
 1. `stay_near` character=yellow_boat, route=[veli_losinj_out, east_sea, ilovik], seconds=30, within=20: "Lead the pod beside the yellow boat: {seconds} s more." → yellow_boat: "Every fin, in one afternoon! The pod of Lošinj is doing well, {mira}. Better than in years."
 
 ### 193. The whistle of the heart · `the_whistle_of_the_heart`
-errand · ch 3 · losinj: ilovik, south_cape, krivica → veli_losinj · giver `nona` · rep 15, after `the_summer_route`, requires `summer_home` · 40 xp / 10 · again after 600 s
+errand · ch 3 · losinj: ilovik, south_cape, krivica → veli_losinj · giver `nona` · rep 15, after `the_summer_route`, requires `summer_home` · 40 xp / 3 · again after 600 s
 > "The pod is scattered over every bay again, as on the day I grew tired and you whistled them home for me. Do it again. It's your whistle now."
 1. `gather` places=[ilovik, south_cape, krivica], group=3, home=veli_losinj: "Whistle the pod home: {called} of {groups} bays." → nona: "They come faster for you than they ever came for me."
 
 ### 194. The young hunters · `teaching_the_calves_to_hunt`
-errand · ch 3 · losinj: rovenska · giver `luna` · rep 15, after `the_summer_route`, requires `summer_home` · 25 xp / 7 · again after 300 s
+errand · ch 3 · losinj: rovenska · giver `luna` · rep 15, after `the_summer_route`, requires `summer_home` · 25 xp / 2 · again after 300 s
 > "Lina and Dino want to learn to hunt as you do. Show them the mullets of Rovenska, as I once showed you."
 1. `hunt` fish=mullet, count=3, place=rovenska: "Hunt mullets in Rovenska while the calves watch: {caught} of {count}."
 2. `swim_to` character=luna: "Swim back to Luna." → luna: "Three mullets, in Rovenska. I told you then you would never go hungry. Now they won't either: Dino caught one by himself."
@@ -1413,12 +1415,12 @@ errand · ch 3 · losinj: rovenska · giver `luna` · rep 15, after `the_summer_
 Errands for after the game (reputation 15), open with `summer_south`.
 
 ### 195. Summer in the Kornati · `summer_in_the_kornati`
-errand · ch 3 · losinj → kornati: telascica · giver `nona` · rep 15, after `the_summer_route`, requires `summer_south` · 70 xp / 15 · once
+errand · ch 3 · losinj → kornati: telascica · giver `nona` · rep 15, after `the_summer_route`, requires `summer_south` · 70 xp / 5 · once
 > "Lead us south, {mira}. I want to see the bay you made silver again."
 1. `guide` companions=[nona, luna, pipo], place=telascica, speed=5, radius=35: "Lead Nona, Luna and Pipo south to Telašćica." → stina: "Nona of Lošinj, in my bay! Welcome. Your grandchild saved it." → nona: "I know. I hear about it every day."
 
 ### 196. The Kornati feast · `the_kornati_feast_again`
-errand · ch 3 · kornati: telascica · giver `stina` · rep 15, after `summer_in_the_kornati`, requires `summer_south` · 30 xp / 8 · again after 300 s
+errand · ch 3 · kornati: telascica · giver `stina` · rep 15, after `summer_in_the_kornati`, requires `summer_south` · 30 xp / 3 · again after 300 s
 > "Two pods in one bay, and the fish are back. Let's hunt for both, {mira}!"
 1. `hunt` count=4, place=telascica: "Hunt in Telašćica for both pods: {caught} of {count}."
 2. `swim_to` character=stina: "Bring the fish to Stina." → stina: "Zora and Pipo are already best friends. That's how it starts."
@@ -1426,24 +1428,24 @@ errand · ch 3 · kornati: telascica · giver `stina` · rep 15, after `summer_i
 New: ground at telascica (the fish are back after `the_way_is_open`).
 
 ### 197. The far islands with the calves · `the_far_islands_again`
-errand · ch 3 · kornati → vis: komiza · giver `pipo` · rep 15, after `summer_in_the_kornati`, requires `summer_south` · 70 xp / 15 · once
+errand · ch 3 · kornati → vis: komiza · giver `pipo` · rep 15, after `summer_in_the_kornati`, requires `summer_south` · 70 xp / 5 · once
 > "You've been to the far islands, with the seal and the striped ones! Take us too! Please, please, please?"
 1. `guide` companions=[pipo, lina, dino], place=komiza, speed=6, radius=35: "Lead the calves to Komiža." → bonaca: "The calves of the north! Pero, show them the cove."
 
 ### 198. The blue light · `the_blue_cave_with_the_calves`
-errand · ch 3 · vis: bisevo_blue · giver `pipo` · rep 15, after `the_far_islands_again`, requires `summer_south` · 40 xp / 10 · again after 400 s
+errand · ch 3 · vis: bisevo_blue · giver `pipo` · rep 15, after `the_far_islands_again`, requires `summer_south` · 40 xp / 3 · again after 400 s
 > "Is it true the cave glows blue? Go first and tell us, and then we'll all go!"
 1. `cave` cave=bisevo_blue, find=through: "Swim through the Blue Cave first."
 2. `swim_to` character=pipo: "Tell the calves." → pipo: "Blue! Bluer than the sky? Then I'm going in. Lina! Dino! Come on!"
 
 ### 199. Dubrovnik by night · `dubrovnik_at_night`
-errand · ch 3 · dubrovnik: lokrum, dubrovnik_old_harbour · giver `pero` · rep 15, after `the_far_islands_again`, requires `summer_south` · weather night · 35 xp / 8 · again after 400 s
+errand · ch 3 · dubrovnik: lokrum, dubrovnik_old_harbour · giver `pero` · rep 15, after `the_far_islands_again`, requires `summer_south` · weather night · 35 xp / 3 · again after 400 s
 > "At night the walls are lit with lamps, and the sea glows when you swim. Race me round Lokrum, and then leap for the people on the walls!"
 1. `follow` leader=pero, route=[dubrovnik_old_harbour, lokrum, dubrovnik_old_harbour], keep_within=30: "Race Pero round Lokrum in the glowing sea."
 2. NEW `leap` place=dubrovnik_old_harbour, count=2: "Leap under the lit walls!" → pero: "They clapped! Did you hear them clap?"
 
 ### 200. The long way home · `the_long_way_home`
-errand · ch 3 · vis → losinj: veli_losinj · giver `nona` · rep 15, after `the_far_islands_again`, requires `summer_south` · 80 xp / 15 · once
+errand · ch 3 · vis → losinj: veli_losinj · giver `nona` · rep 15, after `the_far_islands_again`, requires `summer_south` · 80 xp / 5 · once
 > "The summer is ending, {mira}. The days are shorter, and the bura will come soon. Lead us home, all of us, the long way, past every friend."
 1. `guide` companions=[nona, luna, pipo, lina, dino], place=veli_losinj, speed=5, radius=35: "Lead the pod home to Lošinj, past the Kornati and Istria." → nona: "One strong beat, and a long glide, all the way home. That is how dolphins swim: I told you so on your very first morning."
    "Every pod from Istria to Dubrovnik knows our whistle now. Next summer, you choose again, {mira}. I'll follow."
@@ -1502,8 +1504,8 @@ What the missions 32–200 need that the game does not have yet. "Model" names t
 | `murina` | Murina, an old moray eel, Jegi's friend from youth | eel, dubrovnik: lovrijenac | `moray_eel` (in reuse `eel_crevice_2`) | 170 |
 | `newborn` | Zvjezdica, Mara's newborn calf, Pipo's sister | dolphin, pod `island`, calf, losinj | the dolphin rig, very small | 190 |
 
-Existing characters in other regions (same id): `yellow_boat` (vis, 133–156), `gull` (dubrovnik, 176), `jadra` (losinj, 179), `stina` and `zora` (losinj, 111, 119), `nona`, `luna`, `pipo`, `lina`, `dino` (kornati and vis, 195–200), `kisa` (in 185), the Kornati pod (losinj, 186), `ruza` (in 111).
-Existing characters with new missions: `lina` (34, 35, 37), `oki` (36, 38), `sailing_5` (42), `ferry_01` (41), `kora` (45, 188, 191; her message in 87), `jegi` (46, 170), `divers` (39), `fishing_boat` (40), `mara` (33, 190).
+Existing characters in other regions (same id): `yellow_boat` (vis, 133–156), `gull` (dubrovnik, 170, 176), `jadra` (losinj, 179), `stina` and `zora` (losinj, 111, 119), `nona`, `luna`, `pipo`, `lina`, `dino` (kornati and vis, 195–200), `kisa` (in 185), the Kornati pod (losinj, 186), `ruza` (in 111).
+Existing characters with new missions: `lina` (34, 35, 37), `oki` (36, 38), `sailing_5` (42), `ferry_01` (41), `kora` (45, 188, 191; her message in 87), `jegi` (46), `divers` (39), `fishing_boat` (40), `mara` (33, 190).
 
 ## New pods
 
@@ -1572,7 +1574,7 @@ Place ids are unique in the whole game. Each region needs `RegionData.exits` (th
 | | `lopud` | the sandy bay of Lopud | 166, 171, 174 |
 | | `lopud_sand` | the sandy anchorage off Lopud | 171 |
 | | `lokrum` | Lokrum (the peacocks) | 165, 168, 169, 174, 199 |
-| | `dubrovnik_old_harbour` | the old harbour under the walls | 165, 167, 173, 174, 199 |
+| | `dubrovnik_old_harbour` | the old harbour under the walls | 165, 167, 170, 173, 174, 199 |
 | | `lovrijenac` | the rock of Fort Lovrijenac (Murina) | 167, 170 |
 | | `gruz` | the port of Gruž and its cruise ships | 168 |
 | | `cavtat` | Cavtat | 174 |

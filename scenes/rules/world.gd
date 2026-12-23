@@ -440,6 +440,7 @@ func reward(xp: int, reputation_points: int, why: String) -> void:
         if levels > 0:
             event("level", {"level": experience.level})
     if reputation_points > 0:
+        reputation.ceiling_step = runner.reputation_ceiling()
         var steps := reputation.add(reputation_points)
         event("reputation", {"amount": reputation_points, "why": why})
         if steps > 0:

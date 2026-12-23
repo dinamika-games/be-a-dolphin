@@ -77,6 +77,20 @@ func next_story() -> Mission:
     return null
 
 
+## The step reputation may rise to (Reputation.ceiling_step): the step the
+## next story mission needs; with none left, the top of the chapter after the
+## last one done, and with no story at all, the last step.
+func reputation_ceiling() -> int:
+    var next := next_story()
+    if next != null:
+        return maxi(next.reputation, 1)
+    var last := 0
+    for mission in catalog:
+        if mission.story and is_done(mission.id):
+            last = maxi(last, mission.chapter)
+    return int(Reputation.TOPS_AFTER.get(last, Reputation.STARTS.size()))
+
+
 ## Whether the flags of the choices let the mission be offered.
 func is_allowed(mission: Mission) -> bool:
     for flag in mission.requires_flags:

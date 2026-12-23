@@ -275,6 +275,7 @@ Experience is Mira's body; **reputation is what the pod thinks of her.** It open
 
 * **Reputation points** come from missions (the most), rescues, errands, things saved from wrecks, fish brought to others, sharks chased off, tags won, and calves and turtles helped. Enough points make the next step.
 * **Reputation goes down** when **the pod must feed Mira** (section 4), and a little when she leaves a mission half-done to do something else. It can fall back by a step, never below the step of the last story mission done, and what is lost can be earned back.
+* **Reputation waits for the story.** It rises no higher than the step the next story mission needs: the pod waits to see how Mira does with Nona's next task. So the steps come with the chapters (the first to 11, the second to 12, the third to 15), and "Heart of the pod" with the finale, however many errands, rescues and games Mira plays meanwhile; the bar stays full until the story goes on.
 * **The pod shows it.** At low reputation the others pass by; at high reputation they swim beside Mira, greet her with a whistle, and the calves copy her leaps.
 
 ## 8. Looks
