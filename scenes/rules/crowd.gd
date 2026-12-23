@@ -127,10 +127,15 @@ static func separate(creatures: Array[Creature], swimmer: Swimmer, region: Regio
     var n := creatures.size()
     var radii := PackedFloat32Array()
     radii.resize(n)
+    # The positions, read once (a property of an object is slow to read in
+    # the inner loop), and kept up to date where somebody is pushed.
+    var at := PackedVector2Array()
+    at.resize(n)
     var largest := 0.0
     for i in n:
         radii[i] = radius(creatures[i]) if takes_part(creatures[i]) else -1.0
         largest = maxf(largest, radii[i])
+        at[i] = creatures[i].position
     for i in n:
         if radii[i] < 0.0:
             continue
@@ -139,19 +144,21 @@ static func separate(creatures: Array[Creature], swimmer: Swimmer, region: Regio
         for j in range(i + 1, n):
             if radii[j] < 0.0:
                 continue
-            var b := creatures[j]
-            var d := b.position - a.position
+            var d := at[j] - at[i]
             if absf(d.x) > reach or absf(d.y) > reach:
                 continue
             var room := radii[i] + radii[j]
             var distance := d.length()
             if distance >= room:
                 continue
+            var b := creatures[j]
             var push := d / distance if distance > 0.01 else Vector2.RIGHT
             var share := _share(a, b)
             _move(a, -push * (room - distance) * share, region)
             _move(b, push * (room - distance) * (1.0 - share), region)
-        var from_mira := a.position - swimmer.position
+            at[i] = a.position
+            at[j] = b.position
+        var from_mira := at[i] - swimmer.position
         var mira_room := radii[i] + Swimmer.LENGTH * 0.5
         if (
             absf(from_mira.x) < mira_room
@@ -169,6 +176,7 @@ static func separate(creatures: Array[Creature], swimmer: Swimmer, region: Regio
                     ),
                     region
                 )
+                at[i] = a.position
 
 
 ## How much of the push `a` takes: a net or a boat at anchor none, a boat

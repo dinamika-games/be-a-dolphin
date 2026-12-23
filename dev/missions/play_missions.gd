@@ -11,12 +11,19 @@ extends SceneTree
 ## plays first and second, so that every mission lies on one of the two paths.
 ## With `--every`, it plays on after the story until every mission open on its
 ## path (by the flags of its choices) is done once, and fails if one is not.
+## With `--snapshots`, it saves the world as each story mission becomes the
+## next (WorldSave, as JSON) into SNAPSHOTS/<pace>_<seed>_<choices>/<id>.json,
+## for dev/missions/play_mission.gd to play that one mission from there.
 ##
 ## Run:
 ##   $GODOT --headless --path . --script dev/missions/play_missions.gd -- \\
 ##     [--pace=few|typical|many] [--seed=N] [--choices=first|second|seeded] [--every]
+##     [--snapshots]
 
 const REGION := "res://data/regions/losinj/region.tres"
+## The step of the game (seconds), 1/15 as in the game. `--dt=0.1` runs half
+## as fast again, but is a trial: it is not yet shown to give the same
+## results (CONTRIBUTING.md, "Testing in tiers").
 const DT := 1.0 / 15.0
 ## A story mission, from its offer to its end, may take this long at most (seconds of the game):
 ## DESIGN.md wants three to eight minutes; the bot's luck varies (a shark
@@ -27,6 +34,13 @@ const LONGEST_MISSION := 1200.0
 ## bot took 91 to 125 minutes on 2026-12-23, the fewest supermans the longest).
 const LONGEST_CHAPTER := 2.5 * 3600.0
 const LONGEST_EVERY := 8.0 * 3600.0
+## Where --snapshots saves the world before each story mission.
+const SNAPSHOTS := "res://.cache/missions"
+
+## The folder of this run's snapshots ("" without --snapshots).
+var _snapshots := ""
+## The step of this run (--dt).
+var _dt := DT
 
 
 func _initialize() -> void:
@@ -35,6 +49,8 @@ func _initialize() -> void:
     var choices := "seeded"
     var every := false
     for arg in OS.get_cmdline_user_args():
+        if arg.begins_with("--dt="):
+            _dt = float(arg.trim_prefix("--dt="))
         if arg.begins_with("--pace="):
             pace = arg.trim_prefix("--pace=")
         elif arg.begins_with("--seed="):
@@ -43,11 +59,26 @@ func _initialize() -> void:
             choices = arg.trim_prefix("--choices=")
         elif arg == "--every":
             every = true
+        elif arg == "--snapshots":
+            _snapshots = "x"
     if not choices in ["first", "second", "seeded"]:
         print("--choices must be first, second or seeded, not %s" % choices)
         quit(2)
         return
+    if _snapshots != "":
+        _snapshots = "%s/%s_%d_%s" % [SNAPSHOTS, pace, seed_value, choices]
+        DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(_snapshots))
     quit(0 if _play(pace, seed_value, choices, every) else 1)
+
+
+## Save the world as it is now, before the next story mission.
+static func snapshot(world: World, folder: String) -> void:
+    var next := world.runner.next_story()
+    if folder == "" or next == null:
+        return
+    var path := ProjectSettings.globalize_path("%s/%s.json" % [folder, next.id])
+    var file := FileAccess.open(path, FileAccess.WRITE)
+    file.store_string(JSON.stringify(WorldSave.to_dict(world), "  "))
 
 
 # gdlint: disable=max-returns
@@ -58,6 +89,7 @@ func _play(pace: String, seed_value: int, choices: String, every: bool) -> bool:
     var bot := Bot.new(pace, choices, seed_value)
     bot.prefers_new = every
     world.begin()
+    snapshot(world, _snapshots)
     var stories: Array[Mission] = missions.filter(func(m: Mission) -> bool: return m.story)
     print(
         (
@@ -73,8 +105,8 @@ func _play(pace: String, seed_value: int, choices: String, every: bool) -> bool:
     var ok := true
     var started_wall := Time.get_ticks_msec()
     while world.time < longest:
-        bot.decide(world, DT)
-        world.step(DT, bot.supermans, bot.bank, bot.holding)
+        bot.decide(world, _dt)
+        world.step(_dt, bot.supermans, bot.bank, bot.holding)
         var story := world.runner.story
         if story != null and story.mission.id != current:
             current = story.mission.id
@@ -106,6 +138,7 @@ func _play(pace: String, seed_value: int, choices: String, every: bool) -> bool:
                             print("    FAIL: longer than %d s" % LONGEST_MISSION)
                             ok = false
                         current = ""
+                        snapshot(world, _snapshots)
                     else:
                         print("    errand: %s" % event["title"])
                 "bite":

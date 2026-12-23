@@ -58,6 +58,10 @@ var swimmer := Swimmer.new()
 var hunger := Hunger.new()
 var experience := Experience.new()
 var reputation := Reputation.new()
+## Timing World.step by its parts (dev/missions/profile_step.gd): on,
+## `profile` sums the microseconds each part took.
+var profiling := false
+var profile := {}
 var pods := Pods.new()
 var runner: MissionRunner = null
 var tag := TagGame.new()
@@ -106,6 +110,7 @@ var _swum_for_xp := 0.0
 var _steps := 0
 ## The way by water to the cove, while she swims there by herself.
 var _flee_way := PackedVector2Array()
+var _lap_at := 0
 
 
 func _init(region_data: RegionData, missions: Array[Mission], seed_value: int = 1) -> void:
@@ -150,11 +155,14 @@ func begin() -> void:
 
 func step(dt: float, supermans: int, player_bank: float, holding: bool) -> void:
     time += dt
+    if profiling:
+        _lap_at = Time.get_ticks_usec()
     # The story may go on by other ways than a reward (a choice closing a story
     # mission): the saved reputation counts then too.
     if update_reputation_ceiling() > 0:
         event("reputation_step", {"step": reputation.step(), "name": reputation.step_name()})
     remark_left = maxf(0.0, remark_left - dt)
+    _lap("reputation")
     if talk.step(self, dt, supermans, player_bank):
         # While talking she glides on, straight.
         supermans = 0
@@ -194,8 +202,10 @@ func step(dt: float, supermans: int, player_bank: float, holding: bool) -> void:
     if phase == Phase.SWIM or phase == Phase.FLEE or phase == Phase.REST:
         care.heal(dt, phase == Phase.REST)
 
+    _lap("talk, phases")
     apply_body()
     caves.step(self, dt, supermans)
+    _lap("body, caves")
     for k in supermans:
         swimmer.kick()
         event("stroke", {"at": swimmer.position})
@@ -211,21 +221,40 @@ func step(dt: float, supermans: int, player_bank: float, holding: bool) -> void:
     elif was_leaping and not swimmer.is_leaping():
         event("splash", {"at": swimmer.position})
 
+    _lap("swimmer")
     if hunger.step(dt, swimmer.speed):
         _fed_by_pod()
     _swum_xp()
+    _lap("hunger")
     _step_creatures(dt)
+    _lap("creatures")
     _step_fish(dt)
+    _lap("fish")
     _step_drifters(dt)
+    _lap("drifters")
     if tag.step(dt, swimmer):
         _tag_over()
     sharks.step(self, dt)
     _step_things()
+    _lap("tag, sharks, things")
     boats.step(self, dt)
+    _lap("boats")
     _find_places()
     runner.step(self, dt)
+    _lap("missions")
     talk.update_shells(self)
     talk.maybe_talk(self)
+    _lap("shells, offers")
+
+
+## With `profiling` on, the microseconds since the last lap go to
+## `profile[name]` (dev/missions/profile_step.gd); off, it costs a test.
+func _lap(name: String) -> void:
+    if not profiling:
+        return
+    var now := Time.get_ticks_usec()
+    profile[name] = int(profile.get(name, 0)) + now - _lap_at
+    _lap_at = now
 
 
 ## The next point of the way by water to the cove (a straight line would run
@@ -586,7 +615,9 @@ func _step_creatures(dt: float) -> void:
         else:
             creature.avoid = Vector2.ZERO
             creature.brake = 1.0
+    _lap("creatures: who is near")
     Crowd.steering(near, swimmer)
+    _lap("creatures: crowd steering")
     for k in creatures.size():
         var creature := creatures[k]
         if creature.has_meta("follows_mira"):
@@ -620,7 +651,9 @@ func _step_creatures(dt: float) -> void:
             creature.step(dt, region, rng)
         elif (_steps + k) % OUT_OF_SIGHT_EVERY == 0:
             creature.step(dt * OUT_OF_SIGHT_EVERY, region, rng)
+    _lap("creatures: steps")
     Crowd.separate(creatures, swimmer, region)
+    _lap("creatures: crowd separate")
     _step_shy(dt)
 
 

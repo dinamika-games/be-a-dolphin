@@ -247,6 +247,53 @@ $GODOT --headless --path . --script dev/missions/play_missions.gd -- --pace=typi
 
 `--choices=first|second|seeded` is how the bot answers the choices of the missions, and `--every` lets it play on after the story until every mission open on its path is done once (it goes first to whoever offers a mission it has not done, `Bot.prefers_new`); the continuous integration plays first and second, so that every mission lies on one of the two paths. A `ChoiceStep` asks Mira to choose between `ChoiceOption`s: each sets a flag (`Session.flags`), may give pod points, and splices its own steps into the mission; a mission opens or stays shut by the flags (`requires_flags`, `excludes_flags`), and `after` holds for story missions too. Besides, a mission may rescue (`RescueStep`), leap (`LeapStep`), ride a bow wave (`BowRideStep`), and count without taking (`CollectStep.take = false`). The missions are planned in `MISSIONS.md` (200 of them, over the regions to come); those of Lošinj that need no new region or model are authored in `data/missions/`. `dev/rules/test_choices.gd` and `dev/rules/test_steps.gd` test the choices and the new steps.
 
+## Testing in tiers
+
+A bot playthrough of chapter 1 takes 20 to 35 minutes of the computer's time, so it is not the check to run after every edit. Check in three tiers, by how long they take:
+
+1. **Seconds, after every edit.** The script check (`precommit.py --select check_scripts`, or `$GODOT --headless --path . --check-only --script <file>` for the files changed) and the one rule test of `dev/rules/` that covers the change. Run the script check before anything long: a script that does not compile makes a test hang until it is killed, and the error shows only then.
+2. **Minutes, per mission.** The bot plays only the mission changed, from the world as it was just before it (`dev/missions/play_mission.gd`, below): a change to "The first shark" is a run of a few minutes, not of an hour and a half. Run **one** representative run per change (the typical pace, one seed), not the whole matrix.
+3. **About 35 minutes, once before a commit (and in CI).** The full matrix of paces, seeds and answers (`precommit.py --select missions`, or `play_missions.gd` for each), in the background while the next task goes on.
+
+Give a long test a timeout well above what it takes (`test_steps` and `test_oki` take several minutes): a timeout too short kills a test that was fine.
+
+### Measure before changing mission data
+
+Before moving a mission, changing a count or a reward, **measure** with a small probe: a script of a few lines that prints the numbers the change depends on. What counts is the way by water, not the straight line: Čikat is 600 m from Veli Lošinj as the crow flies but 2.2 km round the island, so a mission moved there by its straight distance grew longer instead of shorter. `dev/missions/probe.gd` prints the ways by water from a place to every other (and the reputation the story missions give against what they need):
+
+```
+$GODOT --headless --path . --script dev/missions/probe.gd -- --from=veli_losinj
+```
+
+### One mission at a time
+
+`dev/missions/play_mission.gd` plays one story mission with the bot, from a snapshot of the world just before it was offered:
+
+```
+$GODOT --headless --path . --script dev/missions/play_missions.gd -- --choices=first --snapshots   # once: writes .cache/missions/<pace>_<seed>_<choices>/<mission>.json
+$GODOT --headless --path . --script dev/missions/play_mission.gd -- --mission=the_first_shark [--pace=typical] [--seed=1] [--runs=3]
+```
+
+Without a snapshot it builds the world instead: every story mission before done, the reputation it needs and the experience of the story missions before. A snapshot holds the whole saved world (`WorldSave`); remake the snapshots when what comes before the mission changes. `--runs=N` plays it N times with other seeds, to see how much the bot's luck varies; every seed starts from the snapshot of the playthrough with seed 1 (`--snapshot-seed=N` for another).
+
+### Whether a change keeps the results
+
+The bot's luck varies a lot ("Bura" took it from 261 to 747 s with the same setup), so one run says little. `dev/missions/compare_runs.py` plays missions from their snapshots with many seeds under two setups, in parallel, and prints the median, the 90th percentile, the longest run and the failures of each, side by side:
+
+```
+venv/bin/python dev/missions/compare_runs.py --missions bura the_first_shark --seeds 12 --a "" --b "--dt=0.1"
+```
+
+### Where the time of a run goes
+
+`dev/missions/profile_step.gd` times World.step by its parts (`World.profiling`, `Region.profiling` counts the costly questions) while the bot plays for some minutes of the game:
+
+```
+$GODOT --headless --path . --script dev/missions/profile_step.gd -- --mission=the_first_shark --seconds=300 [--dt=0.1]
+```
+
+On 2026-12-23 the creatures took two thirds of a frame: their steering asked `is_land` (21 µs, most of it the piers) and `clear_line` (170 µs for a far target) hundreds of times a frame, and `Crowd.separate` read every creature's position for every pair. Those are faster now and give the very same results (Mira ends a 300 s run at the same point to the millimetre): a bot run went from 4.7 to about 7.5 times the game's speed. A step of 0.1 s instead of 1/15 (`--dt=0.1`) makes it about 11 times; it is a trial until `compare_runs.py` shows the same results with it.
+
 ## The dolphin models
 
 The dolphins are two models of one rig: `scenes/sea/dolphin/dolphin.glb` (detailed, for Mira and anyone near) and `dolphin_far.glb` (light, for the distance).

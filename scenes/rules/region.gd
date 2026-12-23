@@ -42,6 +42,8 @@ const PIER_TOWNS := {
 ## ... each of one of these kinds (the models pier, pier_2 to pier_6 of the
 ## view, in this order): how long, half as wide, and the head at the end
 ## (how long, half as wide; a T for pier_6).
+## The squares near a pier (_measure_piers) count a margin up to this.
+const PIER_CELL_MARGIN := 8.0
 const PIER_KINDS: Array[Array] = [
     [20.0, 2.6, 0.0, 0.0],
     [20.0, 3.0, 0.0, 0.0],
@@ -55,6 +57,13 @@ const PIER_KINDS: Array[Array] = [
 const PIER_IN := 4.0
 const PIER_CLEAR := 30.0
 const PIER_APART := 45.0
+
+## Counting the costly questions (dev/missions/profile_step.gd): on, `calls`
+## counts how often each is asked.
+static var profiling := false
+static var calls := {}
+## No pier near (on_pier).
+static var _no_piers := PackedInt32Array()
 
 var id := ""
 var half_size := Vector2.ZERO
@@ -81,6 +90,14 @@ var _nav := AStarGrid2D.new()
 var _edges := {}
 ## Each ring's way round: 1 if its land is on the left of its edges, -1 if right.
 var _windings := PackedFloat32Array()
+## The roots and reaches of the piers, for a quick test (_measure_piers).
+var _pier_roots := PackedVector2Array()
+var _pier_reach := PackedFloat32Array()
+var _pier_cells := {}
+## The land's bytes and size, read faster than the image (is_land); 255 on land.
+var _land_bytes := PackedByteArray()
+var _land_width := 0
+var _land_height := 0
 
 
 static func load_region(region_id: String) -> Region:
@@ -124,10 +141,13 @@ func place(place_id: String) -> Vector2:
 
 
 func is_land(point: Vector2) -> bool:
+    if profiling:
+        calls["is_land"] = int(calls.get("is_land", 0)) + 1
     var pixel := _land_pixel(point)
-    if pixel.x < 0 or pixel.y < 0 or pixel.x >= land.get_width() or pixel.y >= land.get_height():
+    if pixel.x < 0 or pixel.y < 0 or pixel.x >= _land_width or pixel.y >= _land_height:
         return false
-    return land.get_pixel(pixel.x, pixel.y).r > 0.5 or on_pier(point)
+    # (The land's bytes, not get_pixel: asked hundreds of times a frame.)
+    return _land_bytes[pixel.y * _land_width + pixel.x] >= 128 or on_pier(point)
 
 
 ## The exact distance to the coast as drawn (the rings of the islands):
@@ -135,6 +155,8 @@ func is_land(point: Vector2) -> bool:
 ## coast, and NEAR_COAST (or -NEAR_COAST) farther. Finer than `distance`
 ## (kept on the grid), for what must keep a few metres from the coast.
 func coast_distance(point: Vector2) -> float:
+    if profiling:
+        calls["coast_distance"] = int(calls.get("coast_distance", 0)) + 1
     var square := Vector2i(floori(point.x / GRID), floori(point.y / GRID))
     var nearest := INF
     var signed := 0.0
@@ -155,7 +177,11 @@ func coast_distance(point: Vector2) -> float:
         # (The land of the islands only: not the piers, which `is_land` adds.)
         var pixel := _land_pixel(point)
         var inside := Rect2i(Vector2i.ZERO, land.get_size()).has_point(pixel)
-        return -NEAR_COAST if inside and land.get_pixel(pixel.x, pixel.y).r > 0.5 else NEAR_COAST
+        return (
+            -NEAR_COAST
+            if inside and _land_bytes[pixel.y * _land_width + pixel.x] >= 128
+            else NEAR_COAST
+        )
     return signed
 
 
@@ -218,7 +244,20 @@ func _file_edges() -> void:
 
 ## Whether the point is on a pier, or within `margin` of one.
 func on_pier(point: Vector2, margin: float = 0.0) -> bool:
-    for pier in piers:
+    if _pier_reach.size() != piers.size():
+        _measure_piers()
+    var near: PackedInt32Array = _no_piers
+    if margin <= PIER_CELL_MARGIN:
+        near = _pier_cells.get(Vector2i(floori(point.x / GRID), floori(point.y / GRID)), _no_piers)
+    else:
+        near = PackedInt32Array(range(piers.size()))
+    for k in near:
+        # Farther than its far corner from its root: not on it (asked often,
+        # by is_land; the test below is the exact one).
+        var reach := _pier_reach[k] + margin
+        if point.distance_squared_to(_pier_roots[k]) > reach * reach:
+            continue
+        var pier := piers[k]
         var kind: Array = PIER_KINDS[pier["kind"]]
         var off: Vector2 = point - pier["root"]
         var out: Vector2 = pier["out"]
@@ -231,6 +270,28 @@ func on_pier(point: Vector2, margin: float = 0.0) -> bool:
         if along >= float(kind[0]) - float(kind[2]) - margin and across <= float(kind[3]) + margin:
             return true
     return false
+
+
+## The roots of the piers and how far each reaches from it, at most (on_pier).
+## And the squares of GRID near a pier (within its reach and PIER_CELL_MARGIN),
+## each with the piers near it, in order: a point is on none of the others.
+func _measure_piers() -> void:
+    _pier_roots.clear()
+    _pier_reach.clear()
+    _pier_cells.clear()
+    for pier in piers:
+        var kind: Array = PIER_KINDS[pier["kind"]]
+        var root: Vector2 = pier["root"]
+        var reach := Vector2(float(kind[0]), maxf(float(kind[1]), float(kind[3]))).length()
+        _pier_roots.append(root)
+        _pier_reach.append(reach)
+        var out := reach + PIER_CELL_MARGIN
+        for x in range(floori((root.x - out) / GRID), floori((root.x + out) / GRID) + 1):
+            for y in range(floori((root.y - out) / GRID), floori((root.y + out) / GRID) + 1):
+                var cell := Vector2i(x, y)
+                var those: PackedInt32Array = _pier_cells.get(cell, PackedInt32Array())
+                those.append(_pier_roots.size() - 1)
+                _pier_cells[cell] = those
 
 
 ## Where a body at `from` that would move to `to` really goes, never onto the
@@ -271,7 +332,12 @@ func contains(point: Vector2) -> bool:
 
 ## The distance to the nearest coast: positive at sea, negative on land (interpolated).
 func distance(point: Vector2) -> float:
-    var g := _grid_of(point) - Vector2(0.5, 0.5)
+    if profiling:
+        calls["distance"] = int(calls.get("distance", 0)) + 1
+    # (_grid_of, written out: this is asked hundreds of times a frame.)
+    var g := (
+        Vector2((point.x + half_size.x) / GRID, (half_size.y - point.y) / GRID) - Vector2(0.5, 0.5)
+    )
     var x0 := clampi(floori(g.x), 0, grid_size.x - 2)
     var y0 := clampi(floori(g.y), 0, grid_size.y - 2)
     var fx := clampf(g.x - x0, 0.0, 1.0)
@@ -305,17 +371,41 @@ func depth(point: Vector2) -> float:
 
 ## Whether the straight line by water from a to b keeps `clearance` from the coast.
 func clear_line(a: Vector2, b: Vector2, clearance: float = NAV_CLEARANCE * 0.5) -> bool:
+    if profiling:
+        calls["clear_line"] = int(calls.get("clear_line", 0)) + 1
     var length := a.distance_to(b)
     var steps := maxi(1, ceili(length / (GRID * 0.5)))
     # The ends may lie nearer the coast (Mira by the shore, a place in a bay).
+    # (`distance` written out, the same sums in the same order: a line to a
+    # far target is a few hundred samples, and this is asked every frame.)
+    var width := grid_size.x
+    var last_x := grid_size.x - 2
+    var last_y := grid_size.y - 2
     for k in range(1, steps):
-        if distance(a.lerp(b, float(k) / steps)) < clearance:
+        var point := a.lerp(b, float(k) / steps)
+        var g := (
+            Vector2((point.x + half_size.x) / GRID, (half_size.y - point.y) / GRID)
+            - Vector2(0.5, 0.5)
+        )
+        var x0 := clampi(floori(g.x), 0, last_x)
+        var y0 := clampi(floori(g.y), 0, last_y)
+        var fx := clampf(g.x - x0, 0.0, 1.0)
+        var fy := clampf(g.y - y0, 0.0, 1.0)
+        var row := y0 * width + x0
+        var d := lerpf(
+            lerpf(distances[row], distances[row + 1], fx),
+            lerpf(distances[row + width], distances[row + width + 1], fx),
+            fy
+        )
+        if d < clearance:
             return false
     return true
 
 
 ## The way by water from a to b, as points (without a), shortened where the line is clear.
 func way(a: Vector2, b: Vector2) -> PackedVector2Array:
+    if profiling:
+        calls["way"] = int(calls.get("way", 0)) + 1
     if clear_line(a, b):
         return PackedVector2Array([b])
     var from := _nearest_open(_cell_of(a))
@@ -488,6 +578,9 @@ func _rasterize() -> void:
             var x1 := clampi(roundi(crossings[k + 1]), 0, width)
             if x1 > x0:
                 land.fill_rect(Rect2i(x0, row, x1 - x0, 1), Color.WHITE)
+    _land_bytes = land.get_data()
+    _land_width = width
+    _land_height = height
 
 
 ## The distances to the coast on the grid: two passes of a chamfer transform,
