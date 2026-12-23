@@ -281,7 +281,7 @@ Without a snapshot it builds the world instead: every story mission before done,
 The bot's luck varies a lot ("Bura" took it from 261 to 747 s with the same setup), so one run says little. `dev/missions/compare_runs.py` plays missions from their snapshots with many seeds under two setups, in parallel, and prints the median, the 90th percentile, the longest run and the failures of each, side by side:
 
 ```
-venv/bin/python dev/missions/compare_runs.py --missions bura the_first_shark --seeds 12 --a "" --b "--dt=0.1"
+venv/bin/python dev/missions/compare_runs.py --missions bura the_first_shark --seeds 12 --b=--dt=0.1
 ```
 
 ### Where the time of a run goes

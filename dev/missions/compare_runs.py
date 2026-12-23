@@ -10,7 +10,7 @@ coarser step of the game, a faster rule) can be shown to keep the results.
 
 Run:
     python3 dev/missions/compare_runs.py --missions bura the_first_shark \\
-        --seeds 12 --a "" --b "--dt=0.1"
+        --seeds 12 --b=--dt=0.1
 """
 
 import argparse
