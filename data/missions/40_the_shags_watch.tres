@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/find_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/guide_step.gd" id="4_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+character = "lada"
+place = "mala_proversa"
+spread = 80.0
+objective = "Find Lada before she reaches the net!"
+speaker = "lada"
+done_lines = Array[String](["But the jellyfish was right there... oh. Oh! A net!"])
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("4_s")
+companions = Array[String](["lada"])
+place = "telascica"
+speed = 4.0
+stay = true
+objective = "Lead Lada away to Telašćica."
+speaker = "vranka"
+done_lines = Array[String](["Safe! The shags see everything, little dolphin. Now we watch the net until it's gone."])
+
+[resource]
+script = ExtResource("1_s")
+id = "the_shags_watch"
+number = 40
+chapter = 2
+title = "The shags watch"
+giver = "vranka"
+reputation = 12
+requires_flags = Array[String](["shoal_to_shags"])
+offer = Array[String](["You fed my chicks at the fortress, so now my whole colony watches the passage for you from above.", "And we see Lada! She is swimming straight for the net, after a jellyfish. Quick!"])
+xp = 140
+reputation_points = 12
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2")])

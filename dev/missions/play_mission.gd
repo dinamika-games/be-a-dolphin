@@ -32,6 +32,8 @@ const LONGEST_MISSION := 1200.0
 const LONGEST_BEFORE := 1800.0
 ## The step of this run (--dt).
 var _dt := DT
+## With `--trace`, where Mira and her target are every 20 s of the game.
+var _trace := 0.0
 
 
 func _initialize() -> void:
@@ -59,6 +61,10 @@ func _initialize() -> void:
             runs = maxi(1, int(arg.trim_prefix("--runs=")))
         elif arg == "--built":
             built = true
+        elif arg == "--trace":
+            _trace = 20.0
+        elif arg.begins_with("--trace="):
+            _trace = float(arg.get_slice("=", 1))
     var catalog := MissionRunner.load_catalog()
     var mission: Mission = null
     for one in catalog:
@@ -95,17 +101,15 @@ func _play(
     mission: Mission, pace: String, seed_value: int, choices: String, saved: Variant
 ) -> bool:
     var region_id := Journey.region_of(saved) if saved is Dictionary else Regions.HOME
-    if not mission.story:
-        # An errand starts in the region of its giver.
-        var homes := Regions.of_character(mission.giver)
-        region_id = homes[0] if not homes.is_empty() else Regions.HOME
+    if not saved is Dictionary:
+        region_id = _home_of(mission)
     var world := World.new(Regions.data(region_id), MissionRunner.load_catalog(), seed_value)
     if saved is Dictionary:
         world.from_dict(saved)
     elif mission.story:
-        _build(world, mission)
+        _build(world, mission, choices)
     else:
-        _build_errand(world, mission)
+        _build_errand(world, mission, choices)
     world.begin()
     if (
         mission.story
@@ -133,6 +137,40 @@ func _play(
             supermans = world.swimmer.supermans
         if world.runner.is_done(mission.id):
             break
+        if _trace > 0.0 and int(world.time / _dt) % int(_trace / _dt) == 0:
+            print(
+                (
+                    "    %5.0f s %s at %s, target %s, full %.2f, level %d, dives %s: %s"
+                    % [
+                        world.time,
+                        world.data.id,
+                        world.swimmer.position.round(),
+                        world.target().round(),
+                        world.hunger.full,
+                        world.experience.level,
+                        world.counters.get("cave_dives", 0),
+                        world.runner.objectives(world)
+                    ]
+                )
+            )
+            if world.carrying != "":
+                var treasure := world.data.treasures.filter(
+                    func(t: Treasure) -> bool: return t.id == world.carrying
+                )
+                var to: String = treasure[0].recipient if not treasure.is_empty() else "?"
+                print("          carrying %s to %s" % [world.carrying, to])
+            var boats := world.boats
+            if boats.castaway != null:
+                print(
+                    (
+                        "          a child of %s (at %s) in the water at %s"
+                        % [
+                            boats.castaway_boat.id,
+                            boats.castaway_boat.position.round(),
+                            boats.castaway.position.round()
+                        ]
+                    )
+                )
         if offered < 0.0 and world.time > LONGEST_BEFORE:
             print("  FAIL seed %d: not offered in %d s" % [seed_value, LONGEST_BEFORE])
             return false
@@ -159,13 +197,39 @@ func _play(
     return true
 
 
+## The region a built world starts in: the giver's (for a giver who lives in
+## several, the one of the first place the mission names, else the home
+## waters; never where the giver only visits).
+func _home_of(mission: Mission) -> String:
+    var homes: Array[String] = []
+    for region_id in Regions.of_character(mission.giver):
+        for spec in Regions.data(region_id).characters:
+            if spec.id == mission.giver and spec.after == "":
+                homes.append(region_id)
+    # A mission that opens a region starts outside it.
+    if homes.size() > 1:
+        homes.erase(mission.opens_region)
+    if homes.is_empty():
+        return Regions.HOME
+    if homes.has(mission.region):
+        return mission.region
+    for step in mission.steps:
+        var place := str(step.get("place")) if "place" in step else ""
+        if place != "" and homes.has(Regions.of_place(place)):
+            return Regions.of_place(place)
+    return Regions.HOME if homes.has(Regions.HOME) else homes[0]
+
+
 ## Without a snapshot: every story mission before this one done, the
 ## reputation it needs, and the experience of the story missions before.
-func _build(world: World, mission: Mission) -> void:
+func _build(world: World, mission: Mission, choices: String) -> void:
     for one in world.runner.catalog:
-        if one.story and one.number < mission.number:
+        # (And every mission of the chapters before.)
+        if one.story and one.number < mission.number or one.chapter < mission.chapter:
             world.runner.done[one.id] = 1
-            world.experience.add(one.xp)
+            if one.story:
+                world.experience.add(one.xp)
+            _choose(world, one, choices)
     world.reputation.points = int(Reputation.STARTS[mission.reputation - 1])
     world.update_reputation_ceiling()
     world.reputation.hold_floor()
@@ -177,15 +241,26 @@ func _build(world: World, mission: Mission) -> void:
         )
 
 
+## The answers of a mission's choices, as the bot gives them (`--choices`),
+## set as flags: the missions after it are those of that path.
+func _choose(world: World, mission: Mission, choices: String) -> void:
+    for step in mission.steps:
+        if step is ChoiceStep and (step as ChoiceStep).options.size() == 2:
+            var option: ChoiceOption = (step as ChoiceStep).options[1 if choices == "second" else 0]
+            if not world.runner.flags.has(option.flag):
+                world.runner.flags.append(option.flag)
+
+
 ## An errand, built: every other mission done (the errands that come again
 ## resting), so that the giver offers only this one; the reputation it needs
 ## and the experience of the story missions that open by then.
-func _build_errand(world: World, mission: Mission) -> void:
+func _build_errand(world: World, mission: Mission, choices: String) -> void:
     var runner := world.runner
     for one in runner.catalog:
         if one == mission:
             continue
         runner.done[one.id] = 1
+        _choose(world, one, choices)
         if one.again_after > 0.0:
             runner.resting[one.id] = 1.0e9
         if one.story and one.reputation <= mission.reputation:
@@ -193,6 +268,9 @@ func _build_errand(world: World, mission: Mission) -> void:
     world.reputation.points = int(Reputation.STARTS[mission.reputation - 1])
     world.update_reputation_ceiling()
     world.reputation.hold_floor()
+    # The standing a mission of a pod needs.
+    if mission.pod != "" and mission.pod != "all":
+        world.pods.points[mission.pod] = int(Pods.STARTS[mission.standing - 1])
     # Mira starts near the giver, as a player who comes to take the errand.
     if world.characters.has(mission.giver):
         var giver := world.character(mission.giver)

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/cave_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="4_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+cave = "telascica_cave"
+find = "lost"
+objective = "Find the old lamp in the cave under the cliffs. Click to hear the walls!"
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("4_s")
+character = "ranger_boat"
+objective = "Bring the lamp to the green boat."
+speaker = "ranger_boat"
+done_lines = Array[String](["A fishing lamp! The fishermen of the Kornati fished at night with these, and the fish swam up to the light."])
+
+[resource]
+script = ExtResource("1_s")
+id = "kirnjas_cave"
+chapter = 2
+title = "Kirnja's cave"
+story = false
+giver = "kirnja"
+reputation = 11
+region = "kornati"
+after = "old_kirnja"
+offer = Array[String](["Hrrm. In the cave under my cliff lies a lamp. The fishermen lost it long ago, fishing at night.", "It bothers me. Take it to the green boat, will you?"])
+xp = 30
+reputation_points = 3
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2")])

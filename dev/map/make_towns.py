@@ -261,6 +261,54 @@ TOWNS: Dict[str, dict] = {
         "houses": 40,
         "landmarks": [],
     },
+    # The Kornati, and Šibenik and the Krka. PLACEHOLDER(town-houses): Lošinj's
+    # kits; the fortress of St Nicholas and the cathedral of St James stand as
+    # sights of the region (RegionSights).
+    "sali": {
+        "region": "kornati",
+        "middle": (15.1650, 43.9375),
+        "style": "village",
+        "boxes": {"sali": (43.932, 15.156, 43.943, 15.172)},
+        "reach": 700.0,
+        "houses": 45,
+        "landmarks": [],
+    },
+    "sibenik": {
+        "region": "sibenik",
+        "middle": (15.8910, 43.7350),
+        "style": "losinj",
+        "boxes": {"sibenik": (43.728, 15.884, 43.742, 15.900)},
+        "reach": 700.0,
+        "houses": 100,
+        "landmarks": [],
+    },
+    "zlarin": {
+        "region": "sibenik",
+        "middle": (15.8365, 43.6975),
+        "style": "village",
+        "boxes": {"zlarin": (43.692, 15.830, 43.702, 15.843)},
+        "reach": 500.0,
+        "houses": 35,
+        "landmarks": [],
+    },
+    "prvic": {
+        "region": "sibenik",
+        "middle": (15.7995, 43.7250),
+        "style": "village",
+        "boxes": {"prvic": (43.720, 15.793, 43.729, 15.806)},
+        "reach": 450.0,
+        "houses": 30,
+        "landmarks": [],
+    },
+    "krapanj": {
+        "region": "sibenik",
+        "middle": (15.9165, 43.6730),
+        "style": "village",
+        "boxes": {"krapanj": (43.669, 15.911, 43.677, 15.922)},
+        "reach": 350.0,
+        "houses": 30,
+        "landmarks": [],
+    },
 }
 
 #: Not houses.

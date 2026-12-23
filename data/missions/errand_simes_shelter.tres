@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/collect_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="4_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+thing = "litter"
+place = "zut"
+count = 4
+spread = 60.0
+objective = "Pick up what the bura left by Žut: {picked} of {count}."
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("4_s")
+character = "sime"
+objective = "Bring it to Šime."
+speaker = "sime"
+done_lines = Array[String](["Thank you. When I was a boy, these islands were full of fish. I hope you find out where they went, dolphin."])
+
+[resource]
+script = ExtResource("1_s")
+id = "simes_shelter"
+chapter = 2
+title = "Šime's story"
+story = false
+giver = "sime"
+reputation = 11
+region = "kornati"
+after = "the_bura_of_the_kornati"
+requires_flags = Array[String](["route_inside"])
+offer = Array[String](["I saw you in the bura, leading the little ones along the stone. My grandfather did the same with his boat: always inside, along the islands.", "My nets are full of the bura's litter now. Would you bring me what floats by Žut?"])
+xp = 30
+reputation_points = 3
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2")])

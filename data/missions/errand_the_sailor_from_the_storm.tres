@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/rescue_step.gd" id="3_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+who = "adult"
+place = "kornati_open_sea"
+spread = 60.0
+to_character = "sailing_kornati"
+objective = "Bring the sailor back to his boat."
+speaker = "sailing_kornati"
+done_lines = Array[String](["Got him! Cold and wet and laughing. We'll tell everyone in Sali about the dolphin of the bura."])
+
+[resource]
+script = ExtResource("1_s")
+id = "the_sailor_from_the_storm"
+chapter = 2
+title = "The sailor from the storm"
+story = false
+giver = "sailing_kornati"
+reputation = 11
+region = "kornati"
+after = "the_bura_of_the_kornati"
+requires_flags = Array[String](["route_outside"])
+offer = Array[String](["Dolphin! A gust knocked our friend into the water when you passed with the calves! He has his life jacket on, but the waves carry him away from us."])
+xp = 40
+reputation_points = 3
+steps = Array[ExtResource("2_s")]([SubResource("Res_1")])

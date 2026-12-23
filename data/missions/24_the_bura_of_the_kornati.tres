@@ -1,0 +1,66 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/guide_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/data/choice_option.gd" id="4_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/choice_step.gd" id="5_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="6_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+companions = Array[String](["zora", "bodo", "kornati_calf"])
+place = "sali"
+speed = 5.0
+gather_at = "zut"
+objective = "Lead the calves inside, along the islands, to Sali."
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("4_s")
+answer = "Inside, along the islands!"
+flag = "route_inside"
+lines = Array[String](["Slow and safe. Keep them close to the stone."])
+steps = Array[ExtResource("2_s")]([SubResource("Res_1")])
+
+[sub_resource type="Resource" id="Res_3"]
+script = ExtResource("3_s")
+companions = Array[String](["zora", "bodo", "kornati_calf"])
+place = "sali"
+speed = 7.0
+gather_at = "zut"
+objective = "Lead the calves across the open water to Sali."
+
+[sub_resource type="Resource" id="Res_4"]
+script = ExtResource("4_s")
+answer = "Outside, the short way!"
+flag = "route_outside"
+lines = Array[String](["Fast, then! Keep them together in the waves."])
+steps = Array[ExtResource("2_s")]([SubResource("Res_3")])
+
+[sub_resource type="Resource" id="Res_5"]
+script = ExtResource("5_s")
+options = Array[ExtResource("4_s")]([SubResource("Res_2"), SubResource("Res_4")])
+lines = Array[String](["Which way do you lead the calves?"])
+objective = "Tell Stina which way you lead the calves."
+speaker = "stina"
+
+[sub_resource type="Resource" id="Res_6"]
+script = ExtResource("6_s")
+character = "stina"
+objective = "Tell Stina the calves are safe."
+speaker = "stina"
+done_lines = Array[String](["All of them, in Sali, out of the wind. Not one calf lost. Hm. I could not have done it better, {mira}."])
+
+[resource]
+script = ExtResource("1_s")
+id = "the_bura_of_the_kornati"
+number = 24
+chapter = 2
+title = "The bura of the Kornati"
+giver = "stina"
+reputation = 11
+weather = "bura"
+offer = Array[String](["The bura is coming! It blows down from the mountains, and out here there is nowhere to hide.", "The calves are playing by Žut. Lead them to Sali. You can go inside, along the islands, where the wind is weaker but the way is rocky. Or outside, across the open water: short, but rough."])
+xp = 130
+reputation_points = 10
+steps = Array[ExtResource("2_s")]([SubResource("Res_5"), SubResource("Res_6")])

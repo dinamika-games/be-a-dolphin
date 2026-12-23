@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/tag_step.gd" id="3_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+rivals = Array[String](["zora", "bodo"])
+place = "mir_shore"
+seconds = 70.0
+objective = "Play tag with Zora and Bodo in the bay."
+speaker = "bodo"
+done_lines = Array[String](["Again! Again!"])
+
+[resource]
+script = ExtResource("1_s")
+id = "zoras_tag"
+chapter = 2
+title = "Zora's tag"
+story = false
+giver = "zora"
+reputation = 11
+pod = "kornati"
+standing = 2
+region = "kornati"
+again_after = 150.0
+offer = Array[String](["Tag! The Kornati way: whoever is it may only swim in the bay! You're it, {mira}!"])
+xp = 15
+reputation_points = 6
+steps = Array[ExtResource("2_s")]([SubResource("Res_1")])

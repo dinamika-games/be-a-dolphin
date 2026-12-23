@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/follow_step.gd" id="3_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+leader = "stina"
+route = Array[String](["mir_shore", "mala_proversa", "sali"])
+keep_within = 30.0
+objective = "Follow Stina along the shore to Sali."
+speaker = "stina"
+done_lines = Array[String](["You whistle it badly. But you whistle it. The Kornati pod will answer you now."])
+
+[resource]
+script = ExtResource("1_s")
+id = "the_kornati_whistle"
+number = 1
+chapter = 2
+title = "The Kornati whistle"
+story = false
+giver = "stina"
+reputation = 11
+pod = "kornati"
+standing = 1
+region = "kornati"
+after = "the_long_swim_south"
+offer = Array[String](["If you swim in our waters, you must know our whistle. Follow me across the bay, through the passage and along the shore to Sali, and listen."])
+xp = 50
+reputation_points = 12
+steps = Array[ExtResource("2_s")]([SubResource("Res_1")])

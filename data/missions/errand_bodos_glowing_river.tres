@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/follow_step.gd" id="3_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+leader = "bodo"
+route = Array[String](["st_anthony_channel", "sibenik", "krka_mouth"])
+keep_within = 25.0
+objective = "Follow Bodo through the glowing water."
+speaker = "bodo"
+done_lines = Array[String](["Every stroke sparkles! It's like swimming through stars."])
+
+[resource]
+script = ExtResource("1_s")
+id = "bodos_glowing_river"
+chapter = 2
+title = "The glowing river"
+story = false
+giver = "bodo"
+reputation = 12
+region = "sibenik"
+after = "bodo_up_the_river"
+requires_flags = Array[String](["bodo_evening"])
+weather = "night"
+again_after = 300.0
+offer = Array[String](["Remember the evening we waited? When it got dark, the water started to glow! Come and see it again."])
+xp = 20
+reputation_points = 2
+steps = Array[ExtResource("2_s")]([SubResource("Res_1")])

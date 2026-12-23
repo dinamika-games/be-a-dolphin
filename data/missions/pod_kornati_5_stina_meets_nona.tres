@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/guide_step.gd" id="3_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+companions = Array[String](["stina"])
+to_character = "nona"
+speed = 5.0
+objective = "Lead Stina north to Nona."
+speaker = "nona"
+done_lines = Array[String](["Stina of the Kornati. Welcome. My grandchild talks of nothing but your islands. ...And Stina says: of nothing but you."])
+
+[resource]
+script = ExtResource("1_s")
+id = "stina_meets_nona"
+number = 5
+chapter = 2
+title = "Stina meets Nona"
+story = false
+giver = "stina"
+reputation = 11
+pod = "kornati"
+standing = 4
+region = "kornati"
+after = "zora_goes_north"
+offer = Array[String](["I want to meet the dolphin who raised you. Lead me to Lošinj, {mira}."])
+xp = 100
+reputation_points = 30
+steps = Array[ExtResource("2_s")]([SubResource("Res_1")])

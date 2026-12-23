@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/guide_step.gd" id="4_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+character = "krapanj_divers"
+objective = "Swim to the sponge divers in Sali."
+speaker = "krapanj_divers"
+done_lines = Array[String](["We said: if ever you need divers, call us. Show us the way!"])
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("4_s")
+companions = Array[String](["krapanj_divers"])
+to_character = "ghost_net_2"
+speed = 6.0
+radius = 22.0
+objective = "Lead the divers to the net."
+speaker = "krapanj_divers"
+done_lines = Array[String](["Cut, cut, cut... it's free! The rangers are pulling it up. The passage is open!"])
+
+[resource]
+script = ExtResource("1_s")
+id = "the_divers_come"
+number = 41
+chapter = 2
+title = "The divers come"
+giver = "ranger_boat"
+reputation = 12
+offer = Array[String](["The sponge divers of Krapanj have come! They say a dolphin once found their grandfather's helmet. They are waiting in Sali.", "Lead them to the net!"])
+xp = 140
+reputation_points = 12
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2")])

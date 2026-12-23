@@ -24,6 +24,8 @@ var resting: Dictionary = {}
 var flags := PackedStringArray()
 ## Her standing with the pods (set by the world).
 var pods: Pods = null
+## The region of the world (Mission.region).
+var region := ""
 ## The missions that are not stories, by giver: the missions of the pods in
 ## their order, then the errands.
 var _offered_by: Dictionary = {}
@@ -195,6 +197,8 @@ func step(world: World, dt: float) -> void:
             current = run.current()
             if current != null:
                 _begin(run, world)
+                if run.state.has("away"):
+                    break
         if run.is_done():
             _complete(run, world)
 
@@ -240,7 +244,9 @@ func objectives(world: World) -> Array[PackedStringArray]:
 ## Whether a mission of a pod is open: her standing with the pod is enough,
 ## and the missions of the pod before it are done.
 func _is_open(mission: Mission, reputation_step: int) -> bool:
-    if mission.after != "" and not is_done(mission.after):
+    # (An errand of another region is offered there.)
+    var elsewhere := mission.region != "" and region != "" and mission.region != region
+    if elsewhere or (mission.after != "" and not is_done(mission.after)):
         return false
     if not is_allowed(mission):
         return false

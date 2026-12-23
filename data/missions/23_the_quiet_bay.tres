@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/guide_step.gd" id="3_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+companions = Array[String](["ranger_boat"])
+place = "ravni_zakan"
+speed = 6.0
+objective = "Lead the green boat to the quiet bay of Ravni Žakan."
+speaker = "ranger_boat"
+done_lines = Array[String](["We'll lay the buoys at once. Slow boats only, from now on. Dolphins talk with whistles: here they will hear each other again."])
+
+[resource]
+script = ExtResource("1_s")
+id = "the_quiet_bay"
+number = 23
+chapter = 2
+title = "The quiet bay"
+giver = "ranger_boat"
+reputation = 11
+offer = Array[String](["The pod needs a quiet bay to rest in, away from the fast boats. Their noise is loud under water, and the dolphins can't hear each other.", "Show us the bay of Ravni Žakan, where the seagrass grows, and we'll put buoys there, so the boats go slowly."])
+xp = 110
+reputation_points = 10
+steps = Array[ExtResource("2_s")]([SubResource("Res_1")])

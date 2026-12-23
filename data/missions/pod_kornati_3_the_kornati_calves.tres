@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/guard_step.gd" id="3_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+place = "levrnaka"
+sharks = 2
+between = 10.0
+objective = "Guard the Kornati calves: {chased} of {sharks} sharks chased off."
+speaker = "stina"
+done_lines = Array[String](["Zora watched every ram. Now she wants to be a shark chaser. Thank you, {mira}... I think."])
+
+[resource]
+script = ExtResource("1_s")
+id = "the_kornati_calves"
+number = 3
+chapter = 2
+title = "The Kornati calves"
+story = false
+giver = "stina"
+reputation = 11
+pod = "kornati"
+standing = 3
+region = "kornati"
+after = "fish_for_the_kornati_mothers"
+offer = Array[String](["While my hunters are away, two blue sharks circle the calves by Levrnaka. You know how to chase them."])
+xp = 80
+reputation_points = 25
+steps = Array[ExtResource("2_s")]([SubResource("Res_1")])

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/cave_step.gd" id="3_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+cave = "zlarin"
+find = "through"
+objective = "Swim through the coral cave of Zlarin. Click to see!"
+done_lines = Array[String](["The red coral is still growing! It grows only a few millimetres a year, in the dark: this coral is older than all the divers of Krapanj. They will be so glad to hear it."])
+
+[resource]
+script = ExtResource("1_s")
+id = "the_coral_of_zlarin"
+chapter = 2
+title = "The coral of Zlarin"
+story = false
+giver = "krapanj_divers"
+reputation = 12
+region = "sibenik"
+after = "the_sponge_divers"
+offer = Array[String](["The people of Zlarin made jewellery from red coral for centuries. Now the coral is protected, and nobody takes it.", "There is a cave by Zlarin with red coral on its ceiling. Swim through and see if it is still growing. Look, but don't touch!"])
+xp = 35
+reputation_points = 3
+steps = Array[ExtResource("2_s")]([SubResource("Res_1")])

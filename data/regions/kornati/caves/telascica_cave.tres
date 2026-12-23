@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CaveData" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/cave_data.gd" id="1_cave"]
+
+[resource]
+script = ExtResource("1_cave")
+id = "telascica_cave"
+name = "The cave under the cliffs of Telašćica"
+mouth = Vector2(-718.4, 485.4)
+facing = 33.2
+level = 1
+nodes = PackedVector3Array(0, 0, 8, 0, 13, 8, -3, 25, 7.5, 2, 36, 10, 9, 22, 6.5)
+links = PackedInt32Array(0, 1, 1, 2, 2, 3, 1, 4)
+mouths = PackedInt32Array(0)
+lights = PackedInt32Array(1)
+find_nodes = PackedInt32Array(3)
+find_kinds = PackedStringArray("lost")
+treasure = "fishing_lamp"

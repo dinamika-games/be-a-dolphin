@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/hunt_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="4_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+fish = "sea_bream"
+count = 3
+place = "levrnaka"
+objective = "Catch sea bream by Levrnaka: {caught} of {count}."
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("4_s")
+character = "vranka"
+objective = "Show Vranka."
+speaker = "vranka"
+done_lines = Array[String](["Good. The big shoals went south-east, along the islands, towards the river where the fresh water comes in. I have seen them from above."])
+
+[resource]
+script = ExtResource("1_s")
+id = "the_shags_of_the_kornati"
+number = 20
+chapter = 2
+title = "The shags of the Kornati"
+giver = "vranka"
+reputation = 11
+offer = Array[String](["You are looking for the fish? I see everything from the air. I dive for them too, deep, kicking with my big feet.", "A few small shoals are left by Levrnaka. Catch three and show me: then I'll tell you which way the big ones went."])
+xp = 100
+reputation_points = 8
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2")])

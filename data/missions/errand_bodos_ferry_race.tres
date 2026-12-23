@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/bow_ride_step.gd" id="3_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+boat = "sibenik_ferry"
+seconds = 15.0
+objective = "Ride the ferry's bow wave with Bodo: {seconds} s more."
+speaker = "bodo"
+done_lines = Array[String](["Whee! Mama will never believe it."])
+
+[resource]
+script = ExtResource("1_s")
+id = "bodos_ferry_race"
+chapter = 2
+title = "Bodo's ferry race"
+story = false
+giver = "bodo"
+reputation = 12
+region = "sibenik"
+after = "bodo_up_the_river"
+requires_flags = Array[String](["bodo_now"])
+again_after = 200.0
+offer = Array[String](["Since you led me past the ferries, I'm not scared of them anymore! I want to ride one's wave, like you. Race me!"])
+xp = 20
+reputation_points = 2
+steps = Array[ExtResource("2_s")]([SubResource("Res_1")])

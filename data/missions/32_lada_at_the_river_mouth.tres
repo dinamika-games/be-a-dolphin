@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/find_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/guide_step.gd" id="4_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+character = "lada"
+place = "krka_mussel_farm"
+spread = 80.0
+objective = "Find the turtle in the ropes of the farm."
+speaker = "lada"
+done_lines = Array[String](["{mira}! I followed the jellyfish all the way here, and then the rope... I'm sorry!"])
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("4_s")
+companions = Array[String](["mussel_farmer"])
+to_character = "lada"
+speed = 5.0
+radius = 14.0
+objective = "Lead the farmer to Lada."
+speaker = "mussel_farmer"
+done_lines = Array[String](["Snip! Free. Off you go, little one. And I'll tie that rope properly, I promise."])
+
+[sub_resource type="Resource" id="Res_3"]
+script = ExtResource("4_s")
+companions = Array[String](["lada"])
+place = "st_nicholas_fortress"
+speed = 4.0
+stay = true
+objective = "Swim with Lada down the channel to the sea."
+speaker = "lada"
+done_lines = Array[String](["Thank you! I'll stay here by the sea door, where the jellyfish come in, and far from the ropes."])
+
+[resource]
+script = ExtResource("1_s")
+id = "lada_at_the_river_mouth"
+number = 32
+chapter = 2
+title = "Lada at the river mouth"
+giver = "mussel_farmer"
+reputation = 12
+offer = Array[String](["A young turtle is caught in a loose rope at the farm! She can still breathe, but she can't swim free.", "Find her, and bring me to her. I'll cut the rope."])
+xp = 130
+reputation_points = 10
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2"), SubResource("Res_3")])

@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/find_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/guide_step.gd" id="4_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+character = "zora"
+place = "mana_crowns"
+spread = 130.0
+objective = "Find Zora under the crowns: listen for her whistle."
+speaker = "zora"
+done_lines = Array[String](["I'm not lost! I'm looking for the fish! ...Okay, I'm a little lost."])
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("4_s")
+companions = Array[String](["zora"])
+to_character = "stina"
+speed = 6.0
+objective = "Bring Zora back to Stina."
+speaker = "stina"
+done_lines = Array[String](["Zora. What did I say about the crowns? ...{mira}, I owe you. She is as stubborn as I was."])
+
+[resource]
+script = ExtResource("1_s")
+id = "the_crowns"
+number = 22
+chapter = 2
+title = "The crowns"
+giver = "stina"
+reputation = 11
+offer = Array[String](["My daughter Zora swam out to the crowns: the cliffs on the open side, where the islands fall into the deep sea. She wants to find the fish herself.", "The waves are big there. Find her, and bring her back to me."])
+xp = 110
+reputation_points = 10
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2")])

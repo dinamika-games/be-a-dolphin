@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/hunt_step.gd" id="4_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+place = "st_anthony_channel"
+radius = 20.0
+objective = "Swim into the narrow channel of St Anthony. Watch for the ferries!"
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("3_s")
+place = "sibenik"
+radius = 25.0
+objective = "Swim past the town of Šibenik."
+done_lines = Array[String](["Above the water stands a church built all of stone, even its roof, with a row of stone faces looking down at the sea."])
+
+[sub_resource type="Resource" id="Res_3"]
+script = ExtResource("4_s")
+count = 3
+place = "krka_mouth"
+objective = "Find the shoals at the river's mouth: {caught} of {count}."
+done_lines = Array[String](["Fish everywhere! Sardines, bream, mullets, all crowded where the river's green water meets the sea."])
+
+[sub_resource type="Resource" id="Res_4"]
+script = ExtResource("3_s")
+place = "prukljan"
+radius = 30.0
+objective = "Swim on up the bay, as far as the fish went."
+done_lines = Array[String](["Here the water tastes almost fresh. Even the fish turned back here."])
+
+[sub_resource type="Resource" id="Res_5"]
+script = ExtResource("3_s")
+character = "vranka"
+objective = "Swim back out to Vranka at the fortress."
+speaker = "vranka"
+done_lines = Array[String](["The whole river full of fish, and the Kornati empty. Something drove them out. We must find out what."])
+
+[resource]
+script = ExtResource("1_s")
+id = "the_fortress_channel"
+number = 30
+chapter = 2
+title = "The fortress channel"
+giver = "vranka"
+reputation = 12
+offer = Array[String](["The channel is narrow, and the ferries come through it all day. Watch out for them!", "Swim through to the town, and then up to where the river meets the sea."])
+xp = 120
+reputation_points = 10
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2"), SubResource("Res_3"), SubResource("Res_4"), SubResource("Res_5")])

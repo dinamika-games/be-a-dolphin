@@ -164,12 +164,12 @@ static func story_exit(world: World) -> Vector2:
     if runner.story != null:
         return Vector2.INF
     var next := runner.next_story()
-    if next == null or world.characters.has(next.giver):
+    if next == null or Visitors.is_here(world, next.giver):
         return Vector2.INF
-    var homes := Regions.of_character(next.giver)
-    if homes.is_empty():
-        return Vector2.INF
-    return exit_toward(world, homes[0])
+    for home in Regions.of_character(next.giver):
+        if home != world.data.id:
+            return exit_toward(world, home)
+    return Vector2.INF
 
 
 ## For a player who wants every mission (Bot.prefers_new): the start of the
@@ -179,13 +179,22 @@ static func errand_exit(world: World) -> Vector2:
     var runner := world.runner
     var step := world.reputation.step()
     for mission in runner.catalog:
-        if mission.story or runner.is_done(mission.id) or world.characters.has(mission.giver):
+        if mission.story or runner.is_done(mission.id):
+            continue
+        # (Its giver is here, and it is offered here: no journey for it.)
+        var offered_here := mission.region == "" or mission.region == world.data.id
+        if Visitors.is_here(world, mission.giver) and offered_here:
             continue
         if step < mission.reputation or not runner.is_allowed(mission):
             continue
         if mission.after != "" and not runner.is_done(mission.after):
             continue
-        for region_id in Regions.of_character(mission.giver):
+        var regions := Regions.of_character(mission.giver)
+        if mission.region != "":
+            regions = PackedStringArray([mission.region])
+        for region_id in regions:
+            if region_id == world.data.id:
+                continue
             var exit := exit_toward(world, region_id)
             if exit != Vector2.INF:
                 return exit

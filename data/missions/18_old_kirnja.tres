@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/find_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="4_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+character = "kirnja"
+place = "telascica_cliffs"
+spread = 100.0
+objective = "Find old Kirnja in the cracks of the cliffs."
+speaker = "kirnja"
+done_lines = Array[String](["Hrrm. A dolphin who asks before {she} eats. The fish? They went south, little one. Every shoal, through the Kornati. Something turned them back at the door."])
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("4_s")
+character = "stina"
+objective = "Bring Kirnja's words to Stina."
+speaker = "stina"
+done_lines = Array[String](["'Turned back at the door.' He always talks in riddles. But south: then that is where we look."])
+
+[resource]
+script = ExtResource("1_s")
+id = "old_kirnja"
+number = 18
+chapter = 2
+title = "Old Kirnja"
+giver = "stina"
+reputation = 11
+offer = Array[String](["If anyone knows where the fish went, it is old Kirnja. He is a grouper, older than my grandmother, and he never leaves the cliffs.", "He hides in the cracks. Find him."])
+xp = 100
+reputation_points = 8
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2")])

@@ -205,10 +205,19 @@ func approach(world: World, id: String, find: String) -> Vector2:
         var node := _find_node(into, find)
         return into.nodes[node] if node >= 0 else Vector2.INF
     var mouth := into.nodes[into.data.mouths[0]]
+    var out := into.outward[0]
     var from := world.swimmer.position - mouth
-    if from.length() < ENTER_NEAR + 6.0 or from.normalized().dot(into.outward[0]) > 0.85:
+    if from.length() < ENTER_NEAR + 6.0:
         return mouth
-    return mouth + into.outward[0] * 18.0
+    # Beside the mouth or behind it: first out in front of it.
+    var along := from.dot(out)
+    if along < 12.0:
+        return mouth + out * 25.0
+    # In front: to a point on the line out of the mouth a little nearer than
+    # she is, so that she comes onto that line and swims along it into the
+    # mouth (she turns in a wide curve: aimed straight at the mouth from the
+    # side, she would curve past it); from far, to 40 m out in front of it.
+    return mouth + out * clampf(along - 12.0, 0.0, 40.0)
 
 
 ## The mouth of the cave a mission sends Mira into, when she is this near it

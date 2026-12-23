@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/stay_near_step.gd" id="4_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+character = "ranger_boat"
+objective = "Swim to the green boat by Levrnaka."
+speaker = "ranger_boat"
+done_lines = Array[String](["Hello! We are the rangers of the Kornati. We know the yellow boat of Lošinj. They told us about a dolphin who helps!", "Swim beside us for a while, so we can photograph your fin. Then our two boats will both know you."])
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("4_s")
+character = "ranger_boat"
+route = Array[String](["levrnaka", "mana_crowns", "levrnaka"])
+seconds = 40.0
+within = 14.0
+objective = "Swim beside the green boat: {seconds} s more."
+speaker = "ranger_boat"
+done_lines = Array[String](["There it is, your nick! The yellow boat has it in their book too. You are the first dolphin in both."])
+
+[sub_resource type="Resource" id="Res_3"]
+script = ExtResource("3_s")
+character = "ranger_boat"
+objective = "Tell them about the empty bay."
+speaker = "ranger_boat"
+done_lines = Array[String](["We see it too. Fewer fish every week. If you find out why, tell us first!"])
+
+[resource]
+script = ExtResource("1_s")
+id = "the_green_boat"
+number = 19
+chapter = 2
+title = "The green boat"
+giver = "stina"
+reputation = 11
+offer = Array[String](["A green boat came to Levrnaka this morning. Its people look at the fish, and they don't catch any.", "Your yellow boat of Lošinj does the same, you said. Go and see them."])
+xp = 100
+reputation_points = 8
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2"), SubResource("Res_3")])

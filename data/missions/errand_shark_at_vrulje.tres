@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/guard_step.gd" id="3_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+place = "vrulje"
+sharks = 1
+objective = "Chase the shark from Vrulje: {chased} of {sharks}."
+speaker = "zora"
+done_lines = Array[String](["I helped! I swam next to you! ...From far away."])
+
+[resource]
+script = ExtResource("1_s")
+id = "shark_at_vrulje"
+chapter = 2
+title = "A shark at Vrulje"
+story = false
+giver = "stina"
+reputation = 12
+region = "kornati"
+after = "the_kornati_calves"
+again_after = 400.0
+offer = Array[String](["A blue shark came round the crowns. The calves are by Vrulje. Will you?"])
+xp = 30
+reputation_points = 3
+steps = Array[ExtResource("2_s")]([SubResource("Res_1")])

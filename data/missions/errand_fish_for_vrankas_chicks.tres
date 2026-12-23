@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/hunt_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="4_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+fish = "mullet"
+count = 2
+place = "vrulje"
+objective = "Catch mullets by Vrulje for Vranka's chicks: {caught} of {count}."
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("4_s")
+character = "vranka"
+objective = "Bring them to Vranka."
+speaker = "vranka"
+done_lines = Array[String](["Gulp, gulp! Shags spread their wings to dry them after a dive. Mine are drying with full bellies now."])
+
+[resource]
+script = ExtResource("1_s")
+id = "fish_for_vrankas_chicks"
+chapter = 2
+title = "Fish for Vranka's chicks"
+story = false
+giver = "vranka"
+reputation = 11
+region = "kornati"
+after = "the_shags_of_the_kornati"
+again_after = 240.0
+offer = Array[String](["My chicks eat all day, and the fish are so few. Could you catch two for them?"])
+xp = 20
+reputation_points = 2
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2")])

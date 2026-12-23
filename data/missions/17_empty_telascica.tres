@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="3_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+place = "telascica_cliffs"
+radius = 25.0
+objective = "Swim under the cliffs of Telašćica."
+done_lines = Array[String](["The cliffs fall a hundred and sixty metres into the sea. Below them: nothing. Not one fish."])
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("3_s")
+place = "mir_shore"
+radius = 20.0
+objective = "Swim to the shore of the salt lake."
+done_lines = Array[String](["Behind a narrow ridge of stone lies a lake saltier than the sea. No fish in front of it either."])
+
+[sub_resource type="Resource" id="Res_3"]
+script = ExtResource("3_s")
+character = "stina"
+objective = "Tell Stina."
+speaker = "stina"
+done_lines = Array[String](["Empty everywhere. The fish did not die, {mira}. They left. But why?"])
+
+[resource]
+script = ExtResource("1_s")
+id = "empty_telascica"
+number = 17
+chapter = 2
+title = "The empty bay"
+giver = "stina"
+reputation = 11
+offer = Array[String](["See for yourself. Swim the bay: under the cliffs outside, and by the salt lake inside.", "Every summer it was full of fish. Now my calves go hungry to sleep."])
+xp = 100
+reputation_points = 8
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2"), SubResource("Res_3")])

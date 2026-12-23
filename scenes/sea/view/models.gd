@@ -179,6 +179,10 @@ const PLACEHOLDERS: Array[String] = [
 const MISSION_THINGS := {
     # PLACEHOLDER(mission-assets): the draft duck; recheck the scale with the made one.
     "toy_duck": ["missions/toy_duck", 8.0],
+    # PLACEHOLDER(mission-assets): the draft helmet, mask and float of chapter 2.
+    "diving_helmet": ["missions/diving_helmet", 3.0],
+    "diving_mask": ["missions/diving_mask", 4.0],
+    "float": ["missions/farm_float", 2.0],
 }
 
 ## The kinds whose model has variants (assets/models/<folder>/<file>_02..06.glb,
@@ -284,8 +288,9 @@ static func _extent_of(model: Node3D, axis: int) -> float:
 ## The model for a creature: its own (by id), its kind's, or a stand-in.
 static func make(kind: String, id: String, length: float, colour: Color) -> Node3D:
     for key: String in [id, kind]:
-        if FILES.has(key):
-            var file: String = FILES[key]
+        var files: Dictionary = FILES if FILES.has(key) else RegionModels.FILES
+        if files.has(key):
+            var file: String = files[key]
             if key == kind and VARIANTS.has(file):
                 var n := randi() % (VARIANT_COUNT + 1)
                 var variant := "%s/%s_%02d" % [VARIANTS[file], file, n + 1]
@@ -310,16 +315,16 @@ static func make(kind: String, id: String, length: float, colour: Color) -> Node
                 model.rotation.y = PI
                 # A person's length is her height, a net's its longest side.
                 var made := _height_of(model) if kind == "person" else _length_of(model)
-                if NETS.has(FILES[key]):
+                if NETS.has(files[key]):
                     made = _extent_of(model, Vector3.AXIS_X)
-                    moving_net(model, NETS[FILES[key]])
+                    moving_net(model, NETS[files[key]])
                 if made > 0.01:
                     model.scale = Vector3.ONE * (length / made)
                 # A boat sits in the water, not on it.
                 if file.begins_with(BOATS):
                     pass
-                elif WATERLINES.has(FILES[key]):
-                    model.position.y = -WATERLINES[FILES[key]] * model.scale.y
+                elif WATERLINES.has(files[key]):
+                    model.position.y = -WATERLINES[files[key]] * model.scale.y
                 elif kind == "boat":
                     model.position.y = -0.25
                 holder.add_child(model)

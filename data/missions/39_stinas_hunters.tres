@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/guard_step.gd" id="3_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+place = "mala_proversa"
+sharks = 2
+between = 10.0
+objective = "Guard the passage with Stina's hunters: {chased} of {sharks} sharks chased off."
+speaker = "stina"
+done_lines = Array[String](["Not one shark got near the net. Your fish made us strong, {mira}, and we used it well."])
+
+[resource]
+script = ExtResource("1_s")
+id = "stinas_hunters"
+number = 39
+chapter = 2
+title = "Stina's hunters"
+giver = "stina"
+reputation = 12
+requires_flags = Array[String](["shoal_to_pod"])
+offer = Array[String](["You fed my pod at Zlarin, and now my hunters are strong. Fish are trapped in the net, and that calls the sharks.", "Guard the passage with my hunters until the divers come."])
+xp = 140
+reputation_points = 12
+steps = Array[ExtResource("2_s")]([SubResource("Res_1")])

@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="3_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+place = "mala_proversa"
+radius = 25.0
+objective = "Swim to the passage of Mala Proversa."
+done_lines = Array[String](["A narrow passage between two islands. By the shore lie the stones of a Roman house, two thousand years old. And the water is strangely quiet."])
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("3_s")
+character = "kirnja"
+objective = "Tell Kirnja."
+speaker = "kirnja"
+done_lines = Array[String](["Quiet, you say. The fish feel what you do not see. Go back with your clicks, little one."])
+
+[resource]
+script = ExtResource("1_s")
+id = "what_the_fish_say"
+number = 36
+chapter = 2
+title = "What the fish say"
+giver = "kirnja"
+reputation = 12
+offer = Array[String](["Hrrm. Vranka tells me you found where the fish went. Now find why. I told you: something turned them back at the door.", "The door of Telašćica is the passage of Mala Proversa. Go and look. Look under the water."])
+xp = 130
+reputation_points = 10
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2")])

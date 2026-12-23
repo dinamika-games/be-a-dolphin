@@ -121,6 +121,9 @@ func _show_off(world: World) -> void:
         return
     for run in world.runner.runs():
         var step := run.current()
+        # (A step in another region waits until Mira is there.)
+        if step == null or Regions.of_step(world, step) != "":
+            continue
         if step is LeapStep and (step as LeapStep).is_near(world, run):
             supermans = 1 if swimmer.since_kick > 1.6 and not swimmer.is_leaping() else 0
             return

@@ -30,6 +30,10 @@ extends Resource
 ## The region (an id of data/regions/) that is open from when the mission is
 ## accepted (DESIGN.md, section 2). Not used yet: one region is loaded.
 @export var opens_region := ""
+## The region an errand is offered in ("" in any): for a giver who lives in
+## two regions (Stina, Zora and Bodo in the Kornati and at Šibenik), so that
+## each region's errands are offered there.
+@export var region := ""
 ## The weather the sea turns to while the mission runs ("bura", "jugo",
 ## "night" or ""). Not used until the weather is built (DESIGN.md, section 18).
 @export var weather := ""

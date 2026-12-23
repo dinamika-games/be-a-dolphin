@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/collect_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="4_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+thing = "diving_helmet"
+place = "zlarin"
+count = 1
+spread = 70.0
+objective = "Find the old diving helmet off Zlarin."
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("4_s")
+character = "krapanj_divers"
+objective = "Bring it to the sponge divers."
+speaker = "krapanj_divers"
+done_lines = Array[String](["Grandfather's helmet! Thank you, dolphin. If ever you need divers, you call us. Divers help those who help."])
+
+[resource]
+script = ExtResource("1_s")
+id = "the_sponge_divers"
+number = 34
+chapter = 2
+title = "The sponge divers"
+giver = "krapanj_divers"
+reputation = 12
+offer = Array[String](["On Krapanj we have dived for sponges for three hundred years. A monk from Crete taught our great-great-grandfathers.", "Our grandfather's old brass helmet fell from the boat, on the way to Zlarin. It's heavy, and the sea is deep. Could you find it?"])
+xp = 120
+reputation_points = 10
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2")])

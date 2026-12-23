@@ -1,0 +1,83 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/find_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/guide_step.gd" id="4_s"]
+[ext_resource type="Script" path="res://scenes/missions/data/choice_option.gd" id="5_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/stay_near_step.gd" id="6_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/choice_step.gd" id="7_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+character = "bodo"
+place = "prukljan"
+spread = 80.0
+objective = "Find Bodo up the river."
+speaker = "bodo"
+done_lines = Array[String](["The water tastes funny here. And the ferries are so loud in the channel. I'm scared to swim past them."])
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("4_s")
+companions = Array[String](["bodo"])
+place = "st_anthony_channel"
+speed = 7.0
+objective = "Lead Bodo past the ferries, out through the channel."
+
+[sub_resource type="Resource" id="Res_3"]
+script = ExtResource("5_s")
+answer = "Now! Stay right behind me."
+flag = "bodo_now"
+lines = Array[String](["Right behind you!"])
+steps = Array[ExtResource("2_s")]([SubResource("Res_2")])
+
+[sub_resource type="Resource" id="Res_4"]
+script = ExtResource("6_s")
+character = "bodo"
+route = Array[String](["prukljan"])
+seconds = 30.0
+within = 20.0
+objective = "Wait with Bodo until evening: {seconds} s more."
+
+[sub_resource type="Resource" id="Res_5"]
+script = ExtResource("4_s")
+companions = Array[String](["bodo"])
+place = "st_anthony_channel"
+speed = 6.0
+objective = "Lead Bodo out through the quiet channel."
+
+[sub_resource type="Resource" id="Res_6"]
+script = ExtResource("5_s")
+answer = "We'll wait for the evening."
+flag = "bodo_evening"
+lines = Array[String](["Can we watch the sun go down?"])
+steps = Array[ExtResource("2_s")]([SubResource("Res_4"), SubResource("Res_5")])
+
+[sub_resource type="Resource" id="Res_7"]
+script = ExtResource("7_s")
+options = Array[ExtResource("5_s")]([SubResource("Res_3"), SubResource("Res_6")])
+lines = Array[String](["Do we go now, or wait for the evening, when the ferries stop?"])
+objective = "Tell Bodo when you go."
+speaker = "bodo"
+
+[sub_resource type="Resource" id="Res_8"]
+script = ExtResource("4_s")
+companions = Array[String](["bodo"])
+to_character = "stina"
+speed = 7.0
+objective = "Bring Bodo to Stina."
+speaker = "stina"
+done_lines = Array[String](["Bodo! ...You brought him home, {mira}. Again you bring my children home."])
+
+[resource]
+script = ExtResource("1_s")
+id = "bodo_up_the_river"
+number = 35
+chapter = 2
+title = "Bodo up the river"
+giver = "stina"
+reputation = 12
+offer = Array[String](["Bodo! My son swam after the fish up the river, past the town, all the way to the head of the bay. The water is half fresh there: it's no place for a dolphin.", "Find him, and bring him back out to the sea."])
+xp = 140
+reputation_points = 12
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_7"), SubResource("Res_8")])

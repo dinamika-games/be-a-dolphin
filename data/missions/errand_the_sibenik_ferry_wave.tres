@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/bow_ride_step.gd" id="3_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+boat = "sibenik_ferry"
+seconds = 15.0
+objective = "Ride the bow wave of the Šibenik ferry: {seconds} s more."
+speaker = "zora"
+done_lines = Array[String](["That's better than any wave of the crowns!"])
+
+[resource]
+script = ExtResource("1_s")
+id = "the_sibenik_ferry_wave"
+chapter = 2
+title = "The Šibenik ferry wave"
+story = false
+giver = "zora"
+reputation = 12
+region = "sibenik"
+after = "the_fortress_channel"
+again_after = 200.0
+offer = Array[String](["Bodo says the ferry of Šibenik makes the best waves. Show me how you ride them!"])
+xp = 15
+reputation_points = 1
+steps = Array[ExtResource("2_s")]([SubResource("Res_1")])

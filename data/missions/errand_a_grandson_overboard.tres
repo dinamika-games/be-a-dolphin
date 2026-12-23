@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/rescue_step.gd" id="3_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+who = "child"
+place = "mala_proversa"
+spread = 60.0
+to_character = "sime"
+objective = "Bring Šime's grandson back to the boat."
+speaker = "sime"
+done_lines = Array[String](["Up you come! He says he wants to be a dolphin now. I told him: then learn to swim first!"])
+
+[resource]
+script = ExtResource("1_s")
+id = "a_grandson_overboard"
+chapter = 2
+title = "Šime's grandson"
+story = false
+giver = "sime"
+reputation = 12
+region = "kornati"
+after = "the_race_of_sali"
+offer = Array[String](["My grandson leaned out too far to wave at you in the passage, and splash! He has his life jacket on, but the current is taking him."])
+xp = 40
+reputation_points = 3
+steps = Array[ExtResource("2_s")]([SubResource("Res_1")])

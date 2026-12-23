@@ -81,6 +81,9 @@ REGIONS: Dict[str, dict] = {
             # the open water north-east of Veli Lošinj, near the pod (a mission
             # is a few minutes and some 25 supermans).
             "route_istria": (14.5520, 44.5520),
+            # Where the old route to the Kornati starts: out south-east of
+            # Ilovik, the last island on the way south.
+            "route_kornati": (14.5750, 44.4450),
         },
     },
     # Istria and Brijuni (MISSIONS.md, 50-59): the south-west of Istria from
@@ -136,6 +139,128 @@ REGIONS: Dict[str, dict] = {
             # Porer to the south-east (near the Brijuni rather than at the edge
             # of the box: a mission is a few minutes and some 25 supermans).
             "route_losinj": (13.7850, 44.8450),
+        },
+    },
+    # The Kornati (MISSIONS.md, chapter 2, 68-121): from Sali and the bay of
+    # Telašćica on Dugi otok over Žut and Kornat to Piškera and Ravni Žakan.
+    "kornati": {
+        "box": (15.08, 43.69, 15.47, 43.97),
+        # As Istria (1:8 made the ways too long for a mission of minutes).
+        "scale": 12.0,
+        "despike": True,
+        # Creeks and capes narrower than this (metres of the game) go.
+        "pinch": 12.0,
+        # Dugi otok and Pašman run out of the box to the north-west and north.
+        "close": "box",
+        # Straits too narrow at 1:12 for the way by water (it keeps 14 m from
+        # the coast), widened: where (longitude, latitude) and how far around
+        # (metres of the game). Mala Proversa, the door of Telašćica.
+        "open": [
+            ((15.2165, 43.8890), 34.0),
+            ((15.2199, 43.8904), 32.0),
+            ((15.21075, 43.88627), 28.0),
+        ],
+        # Islets left out (a point on each): the two in the mouth of Telašćica,
+        # which close it to the way by water at 1:12.
+        "drop": [(15.2114, 43.8780), (15.2114, 43.8670)],
+        "names": {
+            "Dugi otok": [(15.12, 43.94)],
+            "Kornat": [(15.33, 43.81)],
+            "Žut": [(15.3129, 43.8559)],
+            "Levrnaka": [(15.2475, 43.8241)],
+            "Piškera": [(15.3383, 43.7678)],
+            "Mana": [(15.2695, 43.8013)],
+            "Ravni Žakan": [(15.4338, 43.7275)],
+            "Katina": [(15.225, 43.882)],
+        },
+        "places": {
+            # The Kornati pod's home, in the middle of the bay.
+            "telascica": (15.1900, 43.8950),
+            # Under the high cliffs on the open side of Dugi otok, west of Mir.
+            "telascica_cliffs": (15.1470, 43.8860),
+            # The sea in front of the salt lake Mir, in the bay.
+            "mir_shore": (15.1620, 43.8935),
+            "sali": (15.1660, 43.9360),
+            # Out of the harbour of Sali, clear of its piers (for the boats).
+            "sali_out": (15.1796, 43.9349),
+            # The passage between Dugi otok and Katina, the door of the bay.
+            "mala_proversa": (15.2165, 43.8890),
+            # Lojena, the sandy beach of Levrnaka.
+            "levrnaka": (15.2475, 43.8193),
+            "piskera": (15.3434, 43.7617),
+            "kornat_channel": (15.3589, 43.7764),
+            "vrulje": (15.3060, 43.8101),
+            # The "crowns": the cliffs of Mana that fall into the open sea.
+            "mana_crowns": (15.2620, 43.7960),
+            "kornati_open_sea": (15.2400, 43.7700),
+            "ravni_zakan": (15.4200, 43.7200),
+            "zut": (15.3000, 43.8700),
+            # In the open water east of Mala Proversa, and in front of its door
+            # (for herding: a shoal is not herded through the passage).
+            "proversa_wait": (15.2542, 43.9066),
+            "proversa_door": (15.2333, 43.8954),
+            # Where the old routes start (RegionData.exits): to Lošinj in the
+            # open sea off the mouth of Telašćica, to Šibenik south-east of
+            # Piškera (near the places of the missions, not at the edges).
+            # The bay of Lavsa between Piškera and Ravni Žakan (the jellyfish).
+            "lavsa": (15.3694, 43.7560),
+            "route_losinj": (15.1830, 43.8530),
+            "route_sibenik": (15.4640, 43.6990),
+        },
+    },
+    # Šibenik and the Krka (MISSIONS.md, chapter 2, 90-101): the channel of
+    # St Anthony under the fortress of St Nicholas, Šibenik, the mouth of the
+    # Krka, Zlarin, Prvić and Krapanj.
+    "sibenik": {
+        "box": (15.75, 43.65, 15.96, 43.785),
+        "scale": 8.0,
+        "despike": True,
+        # Creeks and capes narrower than this (metres of the game) go.
+        "pinch": 12.0,
+        "close": "box",
+        # The channel of St Anthony, some 40 m wide at 1:8, too narrow for
+        # the way by water: widened along its middle to some 60 m.
+        "open": [
+            ((15.85271, 43.72174), 28.0),
+            ((15.85649, 43.72325), 30.0),
+            ((15.85798, 43.72454), 30.0),
+            ((15.85560, 43.72562), 28.0),
+            ((15.85947, 43.72612), 32.0),
+            ((15.86335, 43.72663), 32.0),
+            ((15.86693, 43.72756), 32.0),
+            ((15.87051, 43.72821), 32.0),
+            ((15.87389, 43.72842), 32.0),
+            ((15.87489, 43.72864), 30.0),
+            ((15.87856, 43.72818), 32.0),
+        ],
+        "names": {
+            "Zlarin": [(15.8449, 43.6850)],
+            "Prvić": [(15.7939, 43.7310)],
+            "Krapanj": [(15.9139, 43.6734)],
+        },
+        "places": {
+            # Before the fortress, at the sea end of the channel.
+            "st_nicholas_fortress": (15.8500, 43.7190),
+            "st_anthony_channel": (15.8660, 43.7262),
+            "sibenik": (15.8880, 43.7340),
+            # Where the green water of the river meets the sea, north of the town.
+            "krka_mouth": (15.8780, 43.7400),
+            "krka_mussel_farm": (15.8657, 43.7490),
+            # The coastline of OpenStreetMap ends at the head of the bay, where
+            # the river begins: the way up to the lake of Prukljan is drawn as
+            # the head of the bay (the river is not sea).
+            "prukljan": (15.8510, 43.7600),
+            "zlarin": (15.8354, 43.6965),
+            # The open strait between Zlarin and the mainland (for herding).
+            "zlarin_strait": (15.8560, 43.6993),
+            # Off the north cape of Zlarin.
+            "zlarin_north": (15.8421, 43.7132),
+            # Off the harbour of Prvić Luka (in it, the way by water cannot reach).
+            "prvic": (15.7995, 43.7156),
+            "krapanj": (15.9170, 43.6722),
+            # The open sea south of Zlarin (the sharks come from here).
+            "sibenik_open_sea": (15.8000, 43.6650),
+            "route_kornati": (15.7750, 43.6950),
         },
     },
 }
@@ -356,7 +481,35 @@ def despike(points: List[Point]) -> List[Point]:
     return points
 
 
-def untangle(points: List[Point]) -> List[Point]:
+def pinch(points: List[Point], width: float, longest: float = 600.0) -> List[Point]:
+    """Close the inlets and cut off the capes narrower than `width` (metres of
+    the game): where two points of the coast, a few points apart along it,
+    come nearer than that, the coast between them goes. At a small scale a
+    creek is a trap a swimmer cannot turn in, and a thin cape lies between
+    the samples of the grid the way by water is found on."""
+    points = list(points)
+    changed = True
+    while changed and len(points) > 8:
+        changed = False
+        n = len(points)
+        for i in range(n):
+            walk = 0.0
+            for step in range(1, n // 2):
+                j = (i + step) % n
+                walk += math.dist(points[(i + step - 1) % n], points[j])
+                if walk > longest:
+                    break
+                if step >= 3 and walk > 3.0 * width and math.dist(points[i], points[j]) < width:
+                    keep = [points[(j + k) % n] for k in range(n - step + 1)]
+                    points = keep
+                    changed = True
+                    break
+            if changed:
+                break
+    return points
+
+
+def untangle(points: List[Point], by_area: bool = False) -> List[Point]:
     """Cut off the small loops where the simplified coast crosses itself (the
     land of the game would have holes there)."""
 
@@ -382,15 +535,50 @@ def untangle(points: List[Point]) -> List[Point]:
                         round(p1[0] + (p2[0] - p1[0]) * t, 2),
                         round(p1[1] + (p2[1] - p1[1]) * t, 2),
                     )
-                    if b - a <= n // 2:
-                        points = points[: a + 1] + [cross] + points[b + 1 :]
+                    outer = points[: a + 1] + [cross] + points[b + 1 :]
+                    inner = [cross] + points[a + 1 : b + 1]
+                    if by_area:
+                        # Keep the larger part by its area (a widened strait
+                        # may cross itself far from its ends in the ring).
+                        keep_outer = abs(area(outer)) >= abs(area(inner))
                     else:
-                        points = [cross] + points[a + 1 : b + 1]
+                        keep_outer = b - a <= n // 2
+                    points = outer if keep_outer else inner
                     crossed = True
                     break
             if crossed:
                 break
     return points
+
+
+def open_up(points: List[Point], centre: Point, radius: float) -> List[Point]:
+    """Widen a passage: the coast within `radius` of `centre` (metres of the
+    game) is pushed out to a ragged circle around it, so that a strait too
+    narrow at the scale (the way by water keeps 14 m from the coast) is open."""
+    fine: List[Point] = []
+    n = len(points)
+    for k in range(n):
+        a, b = points[k], points[(k + 1) % n]
+        fine.append(a)
+        # Edges passing near the circle are cut into short pieces first, so
+        # that the circle's edge is followed rather than cut straight across.
+        nearest, _ = nearest_on_coast(centre, [[a, b]])
+        if math.dist(nearest, centre) < radius * 1.3:
+            pieces = int(math.dist(a, b) / 1.5)
+            for i in range(1, pieces):
+                t = i / pieces
+                fine.append((a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t))
+    result: List[Point] = []
+    for x, y in fine:
+        d = math.dist((x, y), centre)
+        if d < radius:
+            angle = math.atan2(y - centre[1], x - centre[0])
+            # Ragged, as a coast is, not a drawn circle.
+            r = radius * (1.0 + 0.12 * math.sin(angle * 3.0) + 0.07 * math.cos(angle * 7.0 + 1.0))
+            r = max(r, d)
+            x, y = centre[0] + math.cos(angle) * r, centre[1] + math.sin(angle) * r
+        result.append((round(x, 2), round(y, 2)))
+    return douglas_peucker(result + [result[0]], 0.8)[:-1]
 
 
 def close_round_box(chain: List[Point], box: Sequence[float]) -> List[Point]:
@@ -484,6 +672,13 @@ def main() -> None:
         points = douglas_peucker(points + [points[0]], SIMPLIFY)[:-1]
         if region.get("despike"):
             points = despike(untangle(points))
+        if region.get("pinch"):
+            points = untangle(pinch(points, region["pinch"]))
+        for at, radius in region.get("open", []):
+            points = untangle(open_up(points, project(at), radius), by_area=True)
+        # Islets left out, to open a strait too narrow at the scale.
+        if any(contains(cut, at) for at in region.get("drop", [])):
+            continue
         name = ""
         for candidate, labels in region["names"].items():
             if any(contains(cut, at) for at in labels):

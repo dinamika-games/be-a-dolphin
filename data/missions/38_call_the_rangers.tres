@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/guide_step.gd" id="3_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+companions = Array[String](["ranger_boat"])
+to_character = "ghost_net_2"
+speed = 6.0
+radius = 22.0
+objective = "Lead the green boat to the net."
+speaker = "ranger_boat"
+done_lines = Array[String](["It's enormous. We can lift it, but somebody must dive down and cut it free from the rocks first. We need divers."])
+
+[resource]
+script = ExtResource("1_s")
+id = "call_the_rangers"
+number = 38
+chapter = 2
+title = "Call the rangers"
+giver = "stina"
+reputation = 12
+offer = Array[String](["The green boat said: if you find out why, tell us first. Go and fetch them!"])
+xp = 130
+reputation_points = 10
+steps = Array[ExtResource("2_s")]([SubResource("Res_1")])

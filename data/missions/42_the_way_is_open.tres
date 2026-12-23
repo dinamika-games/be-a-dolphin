@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/herd_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="4_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+fish = "sardine"
+count = 12
+from = "proversa_wait"
+to = "proversa_door"
+radius = 50.0
+helper = "zora"
+objective = "Herd the shoal to the door of Mala Proversa."
+done_lines = Array[String](["At the door the sardines hesitate... and then they pour through the passage, home into Telašćica, by themselves."])
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("4_s")
+place = "telascica"
+radius = 40.0
+objective = "Swim after them into Telašćica."
+speaker = "stina"
+done_lines = Array[String](["They're home. Look at them, {mira}: the bay is silver again."])
+
+[resource]
+script = ExtResource("1_s")
+id = "the_way_is_open"
+number = 42
+chapter = 2
+title = "The way is open"
+giver = "stina"
+reputation = 12
+offer = Array[String](["The fish are waiting outside, east of the passage, afraid to try it again. Show them the way home!"])
+xp = 160
+reputation_points = 12
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2")])

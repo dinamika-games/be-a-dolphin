@@ -407,6 +407,11 @@ func clear_line(a: Vector2, b: Vector2, clearance: float = NAV_CLEARANCE * 0.5) 
         )
         if d < clearance:
             return false
+        # Near a coast, land narrower than the grid (a thin cape: the
+        # distances on either side of it are all at sea) is on the land
+        # image; between two samples too.
+        if d < clearance + GRID and (is_land(point) or is_land(point - (b - a) / (2.0 * steps))):
+            return false
     return true
 
 

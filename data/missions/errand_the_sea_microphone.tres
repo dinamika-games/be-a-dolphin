@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/stay_near_step.gd" id="4_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+character = "listening_buoy"
+objective = "Swim to the listening buoy in the channel of Kornat."
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("4_s")
+character = "listening_buoy"
+seconds = 15.0
+within = 20.0
+objective = "Whistle by the buoy: {seconds} s more."
+speaker = "ranger_boat"
+done_lines = Array[String](["We heard you! Your whistle is in our library now, next to Stina's and Zora's."])
+
+[resource]
+script = ExtResource("1_s")
+id = "the_sea_microphone"
+chapter = 2
+title = "The sea microphone"
+story = false
+giver = "ranger_boat"
+reputation = 12
+region = "kornati"
+after = "the_quiet_bay"
+offer = Array[String](["We put a microphone in the sea, on a buoy, to hear the dolphins. Every dolphin has its own whistle, like a name.", "Swim near the buoy and whistle, so we can test it?"])
+xp = 35
+reputation_points = 3
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2")])

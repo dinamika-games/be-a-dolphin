@@ -1,0 +1,379 @@
+[gd_resource type="Resource" script_class="RegionData" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/region_data.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/data/character_data.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/data/ground.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/data/treasure.gd" id="4_s"]
+[ext_resource type="Script" path="res://scenes/missions/data/town_data.gd" id="5_s"]
+[ext_resource type="Script" path="res://scenes/missions/data/lighthouse_data.gd" id="6_s"]
+[ext_resource type="Script" path="res://scenes/missions/data/sight_data.gd" id="7_s"]
+
+[sub_resource type="Resource" id="Character_stina"]
+script = ExtResource("2_s")
+id = "stina"
+name = "Stina"
+pod = "kornati"
+home = "telascica"
+length = 2.9
+colour = Color(0.36, 0.42, 0.5, 1)
+nick = 2
+cruise = 5.5
+top = 10.5
+leads = true
+greetings = Array[String](["This is the Kornati pod's water, stranger. Swim softly.", "{mira} of Lošinj! The pod is glad when you come."])
+greeting_steps = Array[int]([1, 12])
+
+[sub_resource type="Resource" id="Character_zora"]
+script = ExtResource("2_s")
+id = "zora"
+name = "Zora"
+pod = "kornati"
+home = "telascica"
+length = 2.1
+colour = Color(0.44, 0.5, 0.58, 1)
+nick = 1
+cruise = 5.5
+top = 10.5
+greetings = Array[String](["Race you to the crowns! ...Mama says I may not."])
+greeting_steps = Array[int]([1])
+
+[sub_resource type="Resource" id="Character_bodo"]
+script = ExtResource("2_s")
+id = "bodo"
+name = "Bodo"
+pod = "kornati"
+home = "telascica"
+length = 1.5
+colour = Color(0.48, 0.54, 0.6, 1)
+nick = 0
+cruise = 5.5
+top = 10.5
+calf = true
+greetings = Array[String](["Are you really from the north? Is it cold there?"])
+greeting_steps = Array[int]([1])
+
+[sub_resource type="Resource" id="Character_kornati_calf"]
+script = ExtResource("2_s")
+id = "kornati_calf"
+name = "Iskra"
+pod = "kornati"
+home = "telascica"
+length = 1.4
+colour = Color(0.5, 0.56, 0.62, 1)
+nick = 0
+cruise = 5.5
+top = 10.5
+calf = true
+greetings = Array[String](["Hello! I'm the smallest of the pod."])
+greeting_steps = Array[int]([1])
+
+[sub_resource type="Resource" id="Character_kirnja"]
+script = ExtResource("2_s")
+id = "kirnja"
+name = "Kirnja"
+kind = "fish"
+home = "telascica_cliffs"
+length = 1.3
+colour = Color(0.42, 0.3, 0.22, 1)
+cruise = 0.6
+top = 2.0
+greetings = Array[String](["Hrrm. The cliffs remember everything, little one."])
+greeting_steps = Array[int]([1])
+
+[sub_resource type="Resource" id="Character_ranger_boat"]
+script = ExtResource("2_s")
+id = "ranger_boat"
+name = "The green boat"
+kind = "boat"
+home = "levrnaka"
+length = 9.0
+colour = Color(0.2, 0.5, 0.3, 1)
+cruise = 4.5
+top = 7.0
+greetings = Array[String](["The rangers of the Kornati say hello! Eighty-nine islands, and we know them all."])
+greeting_steps = Array[int]([1])
+
+[sub_resource type="Resource" id="Character_vranka"]
+script = ExtResource("2_s")
+id = "vranka"
+name = "Vranka"
+kind = "gull"
+home = "piskera"
+length = 0.8
+colour = Color(0.12, 0.14, 0.13, 1)
+cruise = 3.0
+top = 8.0
+greetings = Array[String](["Kraa! I dive deeper than you think, dolphin."])
+greeting_steps = Array[int]([1])
+
+[sub_resource type="Resource" id="Character_sime"]
+script = ExtResource("2_s")
+id = "sime"
+name = "Šime"
+kind = "boat"
+home = "sali_out"
+route = Array[String](["sali_out"])
+length = 7.0
+colour = Color(0.9, 0.88, 0.8, 1)
+cruise = 5.0
+top = 7.0
+greetings = Array[String](["Fifty summers I have fished these islands, dolphin."])
+greeting_steps = Array[int]([1])
+
+[sub_resource type="Resource" id="Character_sailing_kornati"]
+script = ExtResource("2_s")
+id = "sailing_kornati"
+name = "A sailing boat"
+kind = "boat"
+home = "levrnaka"
+length = 13.0
+beam = 4.0
+colour = Color(1, 1, 1, 1)
+cruise = 5.0
+top = 7.0
+greetings = Array[String](["What a beach! We sail here every summer."])
+greeting_steps = Array[int]([1])
+
+[sub_resource type="Resource" id="Character_tuna"]
+script = ExtResource("2_s")
+id = "tuna"
+name = "The tuna"
+kind = "fish"
+home = "kornati_open_sea"
+length = 2.4
+colour = Color(0.2, 0.25, 0.4, 1)
+cruise = 6.0
+top = 12.0
+
+[sub_resource type="Resource" id="Character_lada"]
+script = ExtResource("2_s")
+id = "lada"
+name = "Lada"
+kind = "turtle"
+home = "ravni_zakan"
+length = 0.6
+colour = Color(0.68, 0.52, 0.32, 1)
+cruise = 2.8
+top = 5.0
+greetings = Array[String](["Seagrass, seagrass, seagrass! I love it here."])
+greeting_steps = Array[int]([1])
+
+[sub_resource type="Resource" id="Character_ghost_net_2"]
+script = ExtResource("2_s")
+id = "ghost_net_2"
+name = "A ghost net"
+kind = "net"
+home = "mala_proversa"
+length = 14.0
+colour = Color(0.5, 0.55, 0.45, 1)
+cruise = 0.0
+top = 0.0
+until = "the_divers_come"
+
+[sub_resource type="Resource" id="Character_listening_buoy"]
+script = ExtResource("2_s")
+id = "listening_buoy"
+name = "The listening buoy"
+kind = "boat"
+home = "kornat_channel"
+length = 1.6
+colour = Color(0.95, 0.75, 0.1, 1)
+cruise = 0.0
+top = 0.0
+
+[sub_resource type="Resource" id="Character_sailing_kornati_2"]
+script = ExtResource("2_s")
+id = "sailing_kornati_2"
+name = "A sailing boat"
+kind = "boat"
+home = "kornati_open_sea"
+route = Array[String](["kornati_open_sea", "mana_crowns", "levrnaka", "kornati_open_sea", "piskera"])
+length = 11.0
+beam = 3.6
+colour = Color(1, 1, 1, 1)
+cruise = 5.0
+top = 7.0
+
+[sub_resource type="Resource" id="Character_krapanj_divers"]
+script = ExtResource("2_s")
+id = "krapanj_divers"
+name = "The sponge divers of Krapanj"
+kind = "boat"
+home = "sali_out"
+length = 8.0
+colour = Color(0.85, 0.75, 0.55, 1)
+cruise = 4.0
+top = 6.5
+after = "the_divers_come"
+
+[sub_resource type="Resource" id="Character_kornati_fishing"]
+script = ExtResource("2_s")
+id = "kornati_fishing"
+name = "A fishing boat"
+kind = "boat"
+home = "sali_out"
+route = Array[String](["sali_out", "zut", "mala_proversa"])
+length = 8.0
+colour = Color(0.95, 0.95, 0.92, 1)
+cruise = 4.0
+top = 6.0
+
+[sub_resource type="Resource" id="Res_17"]
+script = ExtResource("3_s")
+fish = "sardine"
+place = "piskera"
+count = 14
+radius = 24.0
+
+[sub_resource type="Resource" id="Res_18"]
+script = ExtResource("3_s")
+fish = "mullet"
+place = "telascica"
+count = 8
+radius = 18.0
+
+[sub_resource type="Resource" id="Res_19"]
+script = ExtResource("3_s")
+fish = "sardine"
+place = "mir_shore"
+count = 10
+radius = 20.0
+
+[sub_resource type="Resource" id="Res_20"]
+script = ExtResource("3_s")
+fish = "mullet"
+place = "vrulje"
+count = 8
+radius = 18.0
+
+[sub_resource type="Resource" id="Res_21"]
+script = ExtResource("3_s")
+fish = "mullet"
+place = "sali"
+count = 8
+radius = 18.0
+
+[sub_resource type="Resource" id="Res_22"]
+script = ExtResource("3_s")
+fish = "sea_bream"
+place = "levrnaka"
+count = 6
+radius = 18.0
+
+[sub_resource type="Resource" id="Res_23"]
+script = ExtResource("3_s")
+fish = "sardine"
+place = "kornati_open_sea"
+count = 12
+radius = 24.0
+
+[sub_resource type="Resource" id="Res_24"]
+script = ExtResource("3_s")
+fish = "garfish"
+place = "zut"
+count = 6
+radius = 18.0
+
+[sub_resource type="Resource" id="Res_25"]
+script = ExtResource("3_s")
+fish = "hake"
+place = "mana_crowns"
+count = 5
+radius = 18.0
+
+[sub_resource type="Resource" id="Res_26"]
+script = ExtResource("3_s")
+fish = "sea_bream"
+place = "ravni_zakan"
+count = 6
+radius = 18.0
+
+[sub_resource type="Resource" id="Res_27"]
+script = ExtResource("3_s")
+fish = "flatfish"
+place = "kornat_channel"
+count = 5
+radius = 16.0
+
+[sub_resource type="Resource" id="Res_28"]
+script = ExtResource("4_s")
+id = "fishing_lamp"
+name = "an old fishing lamp"
+place = "telascica_cliffs"
+recipient = "ranger_boat"
+reputation = 11
+xp = 20
+reputation_points = 2
+fact = "The fishermen of the Kornati fished at night with lamps, and the fish swam up to the light."
+
+[sub_resource type="Resource" id="Res_29"]
+script = ExtResource("4_s")
+id = "proversa_tile"
+name = "a Roman roof tile from Mala Proversa"
+place = "mala_proversa"
+recipient = "ranger_boat"
+reputation = 11
+xp = 20
+reputation_points = 2
+fact = "By the passage of Mala Proversa stand the walls of a Roman villa; its fish ponds lie under the sea."
+
+[sub_resource type="Resource" id="Town_sali"]
+script = ExtResource("5_s")
+place = "sali"
+houses = 45
+reach = 160.0
+piers = 2
+pier_reach = 110.0
+
+[sub_resource type="Resource" id="Res_31"]
+script = ExtResource("6_s")
+model = "lighthouse_4"
+near = Vector2(-430.0, 470.0)
+
+[sub_resource type="Resource" id="Res_32"]
+script = ExtResource("6_s")
+model = "lighthouse_2"
+near = Vector2(1000.0, -1110.0)
+
+[resource]
+script = ExtResource("1_s")
+id = "kornati"
+title = "The Kornati"
+home = "telascica"
+coves = Array[String](["telascica", "vrulje", "ravni_zakan"])
+open_sea = "kornati_open_sea"
+vets = Array[String](["sali", "telascica", "vrulje", "piskera", "levrnaka", "ravni_zakan", "zut"])
+pod_size = 4
+pod_homes = Dictionary[String, String]({
+"kornati": "telascica"
+})
+pod_titles = Dictionary[String, String]({
+"kornati": "The Kornati pod"
+})
+pod_members = 8
+blooms = Dictionary[String, int]({
+"lavsa": 12
+})
+seahorses = Dictionary[String, int]({
+"ravni_zakan": 4
+})
+pen_shells = Dictionary[String, int]({
+"telascica": 4
+})
+lobsters = Dictionary[String, int]({
+"piskera": 3
+})
+gorgonians = Dictionary[String, int]({
+"mana_crowns": 8,
+"telascica_cliffs": 6
+})
+exits = Dictionary[String, String]({
+"losinj": "route_losinj",
+"sibenik": "route_sibenik"
+})
+characters = Array[ExtResource("2_s")]([SubResource("Character_stina"), SubResource("Character_zora"), SubResource("Character_bodo"), SubResource("Character_kornati_calf"), SubResource("Character_kirnja"), SubResource("Character_ranger_boat"), SubResource("Character_vranka"), SubResource("Character_sime"), SubResource("Character_sailing_kornati"), SubResource("Character_tuna"), SubResource("Character_lada"), SubResource("Character_ghost_net_2"), SubResource("Character_listening_buoy"), SubResource("Character_sailing_kornati_2"), SubResource("Character_krapanj_divers"), SubResource("Character_kornati_fishing")])
+grounds = Array[ExtResource("3_s")]([SubResource("Res_17"), SubResource("Res_18"), SubResource("Res_19"), SubResource("Res_20"), SubResource("Res_21"), SubResource("Res_22"), SubResource("Res_23"), SubResource("Res_24"), SubResource("Res_25"), SubResource("Res_26"), SubResource("Res_27")])
+treasures = Array[ExtResource("4_s")]([SubResource("Res_28"), SubResource("Res_29")])
+towns = Array[ExtResource("5_s")]([SubResource("Town_sali")])
+lighthouses = Array[ExtResource("6_s")]([SubResource("Res_31"), SubResource("Res_32")])
+sights = Array[ExtResource("7_s")]([])

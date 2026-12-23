@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/find_step.gd" id="4_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+place = "levrnaka"
+radius = 40.0
+objective = "Swim to Levrnaka, where the shoals' way home begins."
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("4_s")
+character = "ghost_net_2"
+place = "mala_proversa"
+spread = 12.0
+found_within = 16.0
+objective = "Find what blocks the passage of Mala Proversa."
+done_lines = Array[String](["A huge lost net, stretched across the passage under the water. {mira} knows that sound: a ghost net, like the one off the cape of Lošinj. Every shoal that comes home turns back from it."])
+
+[sub_resource type="Resource" id="Res_3"]
+script = ExtResource("3_s")
+character = "stina"
+objective = "Tell Stina."
+speaker = "stina"
+done_lines = Array[String](["A net. All summer, a net across our door. The fish were wiser than we were."])
+
+[resource]
+script = ExtResource("1_s")
+id = "the_net_in_the_passage"
+number = 37
+chapter = 2
+title = "The net in the passage"
+giver = "kirnja"
+reputation = 12
+offer = Array[String](["Hrrm. 'Turned back at the door', I said. Swim the way the shoals come home: from Levrnaka, up to the passage of Mala Proversa.", "Then slowly through it, and listen to what your clicks bring back."])
+xp = 130
+reputation_points = 10
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2"), SubResource("Res_3")])

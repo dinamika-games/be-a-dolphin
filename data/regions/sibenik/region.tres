@@ -1,0 +1,317 @@
+[gd_resource type="Resource" script_class="RegionData" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/region_data.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/data/character_data.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/data/ground.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/data/treasure.gd" id="4_s"]
+[ext_resource type="Script" path="res://scenes/missions/data/town_data.gd" id="5_s"]
+[ext_resource type="Script" path="res://scenes/missions/data/lighthouse_data.gd" id="6_s"]
+[ext_resource type="Script" path="res://scenes/missions/data/sight_data.gd" id="7_s"]
+
+[sub_resource type="Resource" id="Character_stina"]
+script = ExtResource("2_s")
+id = "stina"
+name = "Stina"
+pod = "kornati"
+home = "st_nicholas_fortress"
+length = 2.9
+colour = Color(0.36, 0.42, 0.5, 1)
+nick = 2
+cruise = 5.5
+top = 10.5
+leads = true
+greetings = Array[String](["This is the Kornati pod's water, stranger. Swim softly.", "{mira} of Lošinj! The pod is glad when you come."])
+greeting_steps = Array[int]([1, 12])
+
+[sub_resource type="Resource" id="Character_zora"]
+script = ExtResource("2_s")
+id = "zora"
+name = "Zora"
+pod = "kornati"
+home = "prvic"
+length = 2.1
+colour = Color(0.44, 0.5, 0.58, 1)
+nick = 1
+cruise = 5.5
+top = 10.5
+greetings = Array[String](["Race you to the crowns! ...Mama says I may not."])
+greeting_steps = Array[int]([1])
+
+[sub_resource type="Resource" id="Character_bodo"]
+script = ExtResource("2_s")
+id = "bodo"
+name = "Bodo"
+pod = "kornati"
+home = "prvic"
+length = 1.5
+colour = Color(0.48, 0.54, 0.6, 1)
+nick = 0
+cruise = 5.5
+top = 10.5
+calf = true
+greetings = Array[String](["Are you really from the north? Is it cold there?"])
+greeting_steps = Array[int]([1])
+
+[sub_resource type="Resource" id="Character_vranka"]
+script = ExtResource("2_s")
+id = "vranka"
+name = "Vranka"
+kind = "gull"
+home = "st_nicholas_fortress"
+length = 0.8
+colour = Color(0.12, 0.14, 0.13, 1)
+cruise = 3.0
+top = 8.0
+greetings = Array[String](["Kraa! From up here the river is green and the sea is blue."])
+greeting_steps = Array[int]([1])
+
+[sub_resource type="Resource" id="Character_lada"]
+script = ExtResource("2_s")
+id = "lada"
+name = "Lada"
+kind = "turtle"
+home = "krka_mouth"
+length = 0.6
+colour = Color(0.68, 0.52, 0.32, 1)
+cruise = 2.8
+top = 5.0
+greetings = Array[String](["So many jellyfish in the river water!"])
+greeting_steps = Array[int]([1])
+
+[sub_resource type="Resource" id="Character_mussel_farmer"]
+script = ExtResource("2_s")
+id = "mussel_farmer"
+name = "The mussel farmer"
+kind = "boat"
+home = "krka_mussel_farm"
+length = 8.5
+colour = Color(0.2, 0.45, 0.75, 1)
+cruise = 3.5
+top = 5.0
+greetings = Array[String](["The mussels of the Krka are the sweetest of the sea: the river feeds them."])
+greeting_steps = Array[int]([1])
+
+[sub_resource type="Resource" id="Character_krapanj_divers"]
+script = ExtResource("2_s")
+id = "krapanj_divers"
+name = "The sponge divers of Krapanj"
+kind = "boat"
+home = "krapanj"
+length = 8.0
+colour = Color(0.85, 0.75, 0.55, 1)
+cruise = 4.0
+top = 6.5
+greetings = Array[String](["Krapanj is the smallest inhabited island of the Adriatic, and the lowest. And we are its divers!"])
+greeting_steps = Array[int]([1])
+
+[sub_resource type="Resource" id="Character_sibenik_ferry"]
+script = ExtResource("2_s")
+id = "sibenik_ferry"
+name = "The ferry of Šibenik"
+kind = "boat"
+home = "sibenik"
+route = Array[String](["sibenik", "st_anthony_channel", "st_nicholas_fortress", "zlarin", "prvic", "zlarin", "st_nicholas_fortress", "st_anthony_channel"])
+length = 24.0
+beam = 6.5
+colour = Color(1, 1, 1, 1)
+cruise = 6.0
+top = 8.0
+
+[sub_resource type="Resource" id="Character_sailing_sibenik"]
+script = ExtResource("2_s")
+id = "sailing_sibenik"
+name = "A sailing boat"
+kind = "boat"
+home = "prvic"
+route = Array[String](["prvic", "sibenik_open_sea", "krapanj", "sibenik_open_sea"])
+length = 10.0
+beam = 3.4
+colour = Color(1, 1, 1, 1)
+cruise = 5.0
+top = 7.0
+
+[sub_resource type="Resource" id="Res_10"]
+script = ExtResource("3_s")
+fish = "sardine"
+place = "krka_mouth"
+count = 12
+radius = 22.0
+
+[sub_resource type="Resource" id="Res_11"]
+script = ExtResource("3_s")
+fish = "sardine"
+place = "st_nicholas_fortress"
+count = 10
+radius = 20.0
+
+[sub_resource type="Resource" id="Res_12"]
+script = ExtResource("3_s")
+fish = "mullet"
+place = "krka_mouth"
+count = 8
+radius = 18.0
+
+[sub_resource type="Resource" id="Res_13"]
+script = ExtResource("3_s")
+fish = "sea_bream"
+place = "sibenik"
+count = 6
+radius = 18.0
+
+[sub_resource type="Resource" id="Res_14"]
+script = ExtResource("3_s")
+fish = "sardine"
+place = "zlarin"
+count = 12
+radius = 24.0
+
+[sub_resource type="Resource" id="Res_15"]
+script = ExtResource("3_s")
+fish = "mullet"
+place = "prvic"
+count = 8
+radius = 18.0
+
+[sub_resource type="Resource" id="Res_16"]
+script = ExtResource("3_s")
+fish = "flatfish"
+place = "krapanj"
+count = 5
+radius = 16.0
+
+[sub_resource type="Resource" id="Res_17"]
+script = ExtResource("3_s")
+fish = "hake"
+place = "sibenik_open_sea"
+count = 5
+radius = 18.0
+
+[sub_resource type="Resource" id="Res_18"]
+script = ExtResource("3_s")
+fish = "sardine"
+place = "krapanj"
+count = 12
+radius = 22.0
+
+[sub_resource type="Resource" id="Res_19"]
+script = ExtResource("3_s")
+fish = "mullet"
+place = "zlarin"
+count = 8
+radius = 18.0
+
+[sub_resource type="Resource" id="Res_20"]
+script = ExtResource("4_s")
+id = "zlarin_coral_bead"
+name = "a red coral bead of Zlarin"
+place = "zlarin"
+recipient = "krapanj_divers"
+reputation = 12
+xp = 20
+reputation_points = 2
+fact = "The people of Zlarin made jewellery of red coral for five hundred years."
+
+[sub_resource type="Resource" id="Town_sibenik"]
+script = ExtResource("5_s")
+place = "sibenik"
+houses = 100
+reach = 220.0
+piers = 2
+pier_reach = 140.0
+
+[sub_resource type="Resource" id="Town_zlarin"]
+script = ExtResource("5_s")
+place = "zlarin"
+houses = 35
+reach = 130.0
+piers = 1
+pier_reach = 90.0
+
+[sub_resource type="Resource" id="Town_prvic"]
+script = ExtResource("5_s")
+place = "prvic"
+houses = 30
+reach = 120.0
+piers = 1
+pier_reach = 80.0
+
+[sub_resource type="Resource" id="Town_krapanj"]
+script = ExtResource("5_s")
+place = "krapanj"
+houses = 30
+reach = 100.0
+piers = 1
+pier_reach = 70.0
+
+[sub_resource type="Resource" id="Res_25"]
+script = ExtResource("6_s")
+model = "lighthouse_3"
+near = Vector2(-120.0, -40.0)
+
+[sub_resource type="Resource" id="Res_26"]
+script = ExtResource("7_s")
+model = "missions/st_nicholas_fortress"
+place = "st_nicholas_fortress"
+inland = 30.0
+along = 0.0
+size = 45.0
+sink = 0.5
+
+[sub_resource type="Resource" id="Res_27"]
+script = ExtResource("7_s")
+model = "missions/sibenik_st_james_cathedral"
+place = "sibenik"
+inland = 45.0
+along = -20.0
+size = 38.0
+sink = 0.5
+
+[sub_resource type="Resource" id="Res_28"]
+script = ExtResource("7_s")
+model = "missions/mussel_farm"
+place = "krka_mussel_farm"
+inland = -20.0
+along = 30.0
+size = 24.0
+sink = 0.1
+
+[resource]
+script = ExtResource("1_s")
+id = "sibenik"
+title = "Šibenik and the Krka"
+home = "sibenik"
+coves = Array[String](["prvic", "zlarin", "krapanj"])
+open_sea = "sibenik_open_sea"
+vets = Array[String](["sibenik", "zlarin", "prvic", "krapanj", "krka_mouth"])
+pod_size = 4
+pod_homes = Dictionary[String, String]({
+"kornati": "prvic"
+})
+pod_titles = Dictionary[String, String]({
+"kornati": "The Kornati pod"
+})
+pod_members = 6
+blooms = Dictionary[String, int]({
+"krka_mouth": 10
+})
+seahorses = Dictionary[String, int]({
+"prvic": 3
+})
+pen_shells = Dictionary[String, int]({
+"zlarin": 3
+})
+lobsters = Dictionary[String, int]({
+"krapanj": 3
+})
+gorgonians = Dictionary[String, int]({
+"zlarin": 6
+})
+exits = Dictionary[String, String]({
+"kornati": "route_kornati"
+})
+characters = Array[ExtResource("2_s")]([SubResource("Character_stina"), SubResource("Character_zora"), SubResource("Character_bodo"), SubResource("Character_vranka"), SubResource("Character_lada"), SubResource("Character_mussel_farmer"), SubResource("Character_krapanj_divers"), SubResource("Character_sibenik_ferry"), SubResource("Character_sailing_sibenik")])
+grounds = Array[ExtResource("3_s")]([SubResource("Res_10"), SubResource("Res_11"), SubResource("Res_12"), SubResource("Res_13"), SubResource("Res_14"), SubResource("Res_15"), SubResource("Res_16"), SubResource("Res_17"), SubResource("Res_18"), SubResource("Res_19")])
+treasures = Array[ExtResource("4_s")]([SubResource("Res_20")])
+towns = Array[ExtResource("5_s")]([SubResource("Town_sibenik"), SubResource("Town_zlarin"), SubResource("Town_prvic"), SubResource("Town_krapanj")])
+lighthouses = Array[ExtResource("6_s")]([SubResource("Res_25")])
+sights = Array[ExtResource("7_s")]([SubResource("Res_26"), SubResource("Res_27"), SubResource("Res_28")])

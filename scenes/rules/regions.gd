@@ -24,6 +24,9 @@ static func ids() -> PackedStringArray:
         for folder in DirAccess.get_directories_at(DIRECTORY):
             if ResourceLoader.exists(path_of(folder)):
                 _ids.append(folder)
+        # (In a fixed order: a character of several regions is first looked
+        # for in the first.)
+        _ids.sort()
     return _ids
 
 
@@ -135,10 +138,12 @@ static func of_step(world: World, step: MissionStep) -> String:
 ## The region of a place or a character which is not in this world ("" if it
 ## is, or if it is neither).
 static func _elsewhere(world: World, name: String) -> String:
-    if world.region.has_place(name) or world.characters.has(name):
+    if world.region.has_place(name) or Visitors.is_here(world, name):
         return ""
     var region_id := of_place(name)
     if region_id != "":
         return region_id
-    var homes := of_character(name)
-    return homes[0] if not homes.is_empty() else ""
+    for home in of_character(name):
+        if home != world.data.id:
+            return home
+    return ""

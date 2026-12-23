@@ -54,6 +54,21 @@ const TESTS := [
     ["Jadra", "Istria: Nona's old friend", "tests/sea_test/istria_jadra_test.tscn"],
     ["Perla", "Istria: the tagged turtle", "tests/sea_test/istria_perla_test.tscn"],
     ["Istria autopilot", "The bot plays in Istria", "tests/sea_test/istria_autopilot_test.tscn"],
+    ["Telašćica", "Kornati: the bay of Telašćica", "tests/sea_test/kornati_telascica_test.tscn"],
+    ["Kirnja", "Kornati: the old grouper", "tests/sea_test/kornati_kirnja_test.tscn"],
+    ["Sali", "Kornati: the harbour of Sali", "tests/sea_test/kornati_sali_test.tscn"],
+    ["Crowns", "Kornati: the cliffs of Mana", "tests/sea_test/kornati_crowns_test.tscn"],
+    ["Mala Proversa", "Kornati: the passage", "tests/sea_test/kornati_proversa_test.tscn"],
+    [
+        "Kornati autopilot",
+        "The bot plays in the Kornati",
+        "tests/sea_test/kornati_autopilot_test.tscn"
+    ],
+    ["Fortress", "Šibenik: St Nicholas", "tests/sea_test/sibenik_fortress_test.tscn"],
+    ["Šibenik", "Šibenik: the town and its cathedral", "tests/sea_test/sibenik_town_test.tscn"],
+    ["Mussel farm", "Šibenik: the mouth of the Krka", "tests/sea_test/sibenik_mussels_test.tscn"],
+    ["Krapanj", "Šibenik: the sponge divers' island", "tests/sea_test/sibenik_krapanj_test.tscn"],
+    ["Šibenik autopilot", "The bot plays by Šibenik", "tests/sea_test/sibenik_autopilot_test.tscn"],
 ]
 
 const _COLUMNS := 5
@@ -74,8 +89,13 @@ func _ready() -> void:
     grid.add_theme_constant_override("h_separation", _GAP)
     grid.add_theme_constant_override("v_separation", _GAP)
     var width := _COLUMNS * _BUTTON.x + (_COLUMNS - 1) * _GAP
-    grid.position = Vector2((1920 - width) * 0.5, 150)
-    add_child(grid)
+    # More tests than fit on the screen scroll.
+    var scroll := ScrollContainer.new()
+    scroll.position = Vector2((1920 - width) * 0.5, 150)
+    scroll.size = Vector2(width + 24, 1080 - 150 - 30)
+    scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+    add_child(scroll)
+    scroll.add_child(grid)
     for test: Array in TESTS:
         var button := Button.new()
         button.custom_minimum_size = _BUTTON

@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/herd_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="4_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+fish = "sea_bream"
+count = 8
+from = "krka_mussel_farm"
+to = "krka_mouth"
+objective = "Herd the sea bream away from the mussel farm."
+speaker = "mussel_farmer"
+done_lines = Array[String](["Shoo, bream, shoo! Taste the water here: the fresh river floats on top of the salty sea, like oil on water. Mussels love it."])
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("4_s")
+character = "mussel_farmer"
+objective = "Ask the farmer why so many fish came this year."
+speaker = "mussel_farmer"
+done_lines = Array[String](["Usually half of them stay out in the Kornati. Something there must be scaring them off. Ask the rangers?"])
+
+[resource]
+script = ExtResource("1_s")
+id = "the_mussel_farmers"
+number = 31
+chapter = 2
+title = "The mussel farmers"
+giver = "mussel_farmer"
+reputation = 12
+offer = Array[String](["So many fish came into the river this summer! It's wonderful, and terrible: the sea bream are eating our mussels off the ropes.", "Could you herd them out, away from the farm? Not far: just down to where the river opens."])
+xp = 120
+reputation_points = 10
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2")])

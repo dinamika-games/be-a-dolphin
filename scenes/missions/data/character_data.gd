@@ -30,6 +30,12 @@ extends Resource
 @export var top := 10.0
 ## What it says when it has no mission for Mira, by her reputation step: the
 ## first line whose step she has reached, from the end.
+## A visitor (Visitors): in this region only from when the mission `after`
+## is taken, and no longer once the mission `until` is done (mission ids;
+## empty: always). Stina and Zora come north to Lošinj, the ghost net of Mala
+## Proversa leaves the sea when the divers have cut it.
+@export var after := ""
+@export var until := ""
 @export var greetings: Array[String] = []
 @export var greeting_steps: Array[int] = []
 

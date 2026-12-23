@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="3_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+character = "nona"
+objective = "Swim home to Nona."
+speaker = "nona"
+done_lines = Array[String](["You followed the fish through the islands, found a net nobody could see, and fed a pod that was not yours.", "Rest now, {mira}. The far islands are calling, and soon you will hear them too."])
+
+[resource]
+script = ExtResource("1_s")
+id = "home_for_a_while"
+number = 44
+chapter = 2
+title = "Home for a while"
+giver = "stina"
+reputation = 12
+offer = Array[String](["Go home to your grandmother, and tell her: the Kornati pod is fed, and it owes her grandchild a great debt.", "And come back. Zora will not stop asking."])
+xp = 120
+reputation_points = 10
+steps = Array[ExtResource("2_s")]([SubResource("Res_1")])

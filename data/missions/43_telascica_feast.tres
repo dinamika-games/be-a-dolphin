@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/gather_step.gd" id="3_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+places = Array[String](["mir_shore", "sali", "mala_proversa"])
+pods = Array[String](["kornati", "kornati", "kornati"])
+group = 3
+home = "telascica"
+objective = "Whistle the Kornati pod home: {called} of {groups} called."
+speaker = "stina"
+done_lines = Array[String](["The whole pod, behind a dolphin from Lošinj. From now on you are one of us too, {mira}."])
+
+[resource]
+script = ExtResource("1_s")
+id = "telascica_feast"
+number = 43
+chapter = 2
+title = "The feast of Telašćica"
+giver = "stina"
+reputation = 12
+offer = Array[String](["Tonight the whole Kornati pod eats in Telašćica, for the first time this summer. But they are scattered, searching.", "Call them home with our whistle. Badly, as you whistle it. They will come."])
+xp = 180
+reputation_points = 13
+steps = Array[ExtResource("2_s")]([SubResource("Res_1")])

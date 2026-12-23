@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/guide_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/tag_step.gd" id="4_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+companions = Array[String](["zora"])
+place = "veli_losinj_out"
+speed = 6.0
+objective = "Lead Zora north to Veli Lošinj."
+speaker = "lina"
+done_lines = Array[String](["A dolphin from the Kornati? Here? Come on, I'll show you our harbour!"])
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("4_s")
+rivals = Array[String](["zora", "lina"])
+place = "veli_losinj_out"
+seconds = 60.0
+objective = "Play tag with Zora and Lina."
+speaker = "zora"
+done_lines = Array[String](["Your friends are fun. Can I stay a week? Mama said maybe."])
+
+[resource]
+script = ExtResource("1_s")
+id = "zora_goes_north"
+number = 4
+chapter = 2
+title = "Zora goes north"
+story = false
+giver = "stina"
+reputation = 11
+pod = "kornati"
+standing = 3
+region = "kornati"
+after = "the_kornati_calves"
+offer = Array[String](["Zora wants to see your home, and the calves you talk about. I let her go, if you lead her."])
+xp = 90
+reputation_points = 30
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2")])

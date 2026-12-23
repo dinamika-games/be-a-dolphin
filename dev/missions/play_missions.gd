@@ -14,11 +14,14 @@ extends SceneTree
 ## With `--snapshots`, it saves the world as each story mission becomes the
 ## next (WorldSave, as JSON) into SNAPSHOTS/<pace>_<seed>_<choices>/<id>.json,
 ## for dev/missions/play_mission.gd to play that one mission from there.
+## With `--from=<id>`, it starts at that story mission of the home waters, as
+## if every story mission before it, and every mission of the chapters before,
+## were done (for the first mission of a chapter: to play one chapter).
 ##
 ## Run:
 ##   $GODOT --headless --path . --script dev/missions/play_missions.gd -- \\
 ##     [--pace=few|typical|many] [--seed=N] [--choices=first|second|seeded] [--every]
-##     [--snapshots]
+##     [--snapshots] [--from=<id>]
 
 ## The step of the game (seconds), 1/15 as in the game. `--dt=` changes it,
 ## for trials only: 0.1 was 1.5 times faster but not shown to keep the
@@ -40,6 +43,8 @@ const SNAPSHOTS := "res://.cache/missions"
 var _snapshots := ""
 ## The step of this run (--dt).
 var _dt := DT
+## The story mission to start at (--from), "" for the start of the game.
+var _from := ""
 
 
 func _initialize() -> void:
@@ -60,6 +65,8 @@ func _initialize() -> void:
             every = true
         elif arg == "--snapshots":
             _snapshots = "x"
+        elif arg.begins_with("--from="):
+            _from = arg.trim_prefix("--from=")
     if not choices in ["first", "second", "seeded"]:
         print("--choices must be first, second or seeded, not %s" % choices)
         quit(2)
@@ -80,6 +87,36 @@ static func snapshot(world: World, folder: String) -> void:
     file.store_string(JSON.stringify(WorldSave.to_dict(world), "  "))
 
 
+## Everything before the story mission `id` done (`--from`): the story
+## missions before it and the missions of the chapters before, the flags of
+## their choices as the bot answers them, their experience, and the
+## reputation it needs.
+static func _start_at(world: World, id: String, choices: String) -> bool:
+    var runner := world.runner
+    var from: Mission = null
+    for one in runner.catalog:
+        if one.id == id and one.story:
+            from = one
+    if from == null:
+        return false
+    for one in runner.catalog:
+        if one.story and one.number < from.number or one.chapter < from.chapter:
+            runner.done[one.id] = 1
+            if one.story:
+                world.experience.add(one.xp)
+            for step in one.steps:
+                if step is ChoiceStep and (step as ChoiceStep).options.size() == 2:
+                    var option: ChoiceOption = (step as ChoiceStep).options[
+                        1 if choices == "second" else 0
+                    ]
+                    if not runner.flags.has(option.flag):
+                        runner.flags.append(option.flag)
+    world.reputation.points = int(Reputation.STARTS[from.reputation - 1])
+    world.update_reputation_ceiling()
+    world.reputation.hold_floor()
+    return true
+
+
 # gdlint: disable=max-returns
 func _play(pace: String, seed_value: int, choices: String, every: bool) -> bool:
     var missions := MissionRunner.load_catalog()
@@ -87,6 +124,9 @@ func _play(pace: String, seed_value: int, choices: String, every: bool) -> bool:
     var bot := Bot.new(pace, choices, seed_value)
     bot.prefers_new = every
     world.begin()
+    if _from != "" and not _start_at(world, _from, choices):
+        print("--from must be a story mission, not %s" % _from)
+        return false
     snapshot(world, _snapshots)
     var stories: Array[Mission] = missions.filter(func(m: Mission) -> bool: return m.story)
     print(

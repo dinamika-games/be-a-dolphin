@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="3_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+character = "gull"
+objective = "Ask the gull of Susak about the Kornati."
+speaker = "gull"
+done_lines = Array[String](["Empty! A whole bay, and not a sardine in it. The gulls of the Kornati fly all the way to Šibenik to eat. Something is wrong down there.", "Tell your grandmother. A hungry pod is a quarrel waiting to happen."])
+
+[resource]
+script = ExtResource("1_s")
+id = "news_from_the_south"
+number = 15
+chapter = 2
+title = "News from the south"
+giver = "nona"
+reputation = 11
+after = "the_great_gathering"
+offer = Array[String](["The gulls bring strange news from the south, {mira}. They say the fish have left a bay called Telašćica, in the Kornati.", "A pod lives there, and it is hungry. Go and ask the gull of Susak what she saw."])
+xp = 90
+reputation_points = 8
+steps = Array[ExtResource("2_s")]([SubResource("Res_1")])

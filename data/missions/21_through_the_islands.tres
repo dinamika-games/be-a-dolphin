@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/follow_step.gd" id="3_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+leader = "stina"
+route = Array[String](["levrnaka", "vrulje"])
+keep_within = 30.0
+objective = "Follow Stina through the Kornati to Vrulje."
+speaker = "stina"
+done_lines = Array[String](["Eighty-nine islands, and nearly every one bare stone. People kept sheep here and built walls of stone to keep them, all by hand."])
+
+[resource]
+script = ExtResource("1_s")
+id = "through_the_islands"
+number = 21
+chapter = 2
+title = "Through the islands"
+giver = "stina"
+reputation = 11
+offer = Array[String](["Vranka says south-east. Then we follow the shoals' way, through the islands. Stay close: the channels between the Kornati are narrow, and there are so many islands I lose count."])
+xp = 110
+reputation_points = 8
+steps = Array[ExtResource("2_s")]([SubResource("Res_1")])

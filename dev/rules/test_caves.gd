@@ -43,6 +43,20 @@ func _initialize() -> void:
         for k in 4:
             _check_anyhow(data, cave, 100 + k)
     _check_arches(data)
+    # The caves of the other regions (the Kornati, Šibenik), as Lošinj's.
+    for region_id in Regions.ids():
+        if region_id == Regions.HOME:
+            continue
+        var other := Regions.data(region_id)
+        var other_region := Region.load_region(region_id)
+        var other_caves := Caves.new(other_region)
+        for cave in other_caves.caves:
+            _check_layout(cave, other_region, other_caves.arches)
+            _check_entering(other, cave)
+            _check_exploring(other, cave)
+            _check_lingering(other, cave)
+            for k in 4:
+                _check_anyhow(other, cave, 100 + k)
     var share := float(touching) / maxf(1.0, float(frames))
     print("  steering anyhow, touching a wall %.0f %% of the time" % (share * 100.0))
     _check(share < TOUCHING_AT_MOST, "the players touch the walls too often")

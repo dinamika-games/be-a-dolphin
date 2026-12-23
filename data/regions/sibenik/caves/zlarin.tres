@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CaveData" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/cave_data.gd" id="1_cave"]
+
+[resource]
+script = ExtResource("1_cave")
+id = "zlarin"
+name = "The coral cave of Zlarin"
+mouth = Vector2(-308.2, -224.0)
+facing = -141.0
+level = 1
+nodes = PackedVector3Array(0, 0, 8, 0, 14, 8, -3, 29, 7.5, 2, 44, 9.5, -2, 60, 7.5, 0, 81, 8)
+links = PackedInt32Array(0, 1, 1, 2, 2, 3, 3, 4, 4, 5)
+mouths = PackedInt32Array(0, 5)
+lights = PackedInt32Array(1, 3)
+find_nodes = PackedInt32Array(5)
+find_kinds = PackedStringArray("through")

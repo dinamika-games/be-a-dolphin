@@ -118,6 +118,7 @@ func _init(region_data: RegionData, missions: Array[Mission], seed_value: int = 
     rng.seed = seed_value
     region = Region.load_region(data.id)
     runner = MissionRunner.new(missions)
+    runner.region = data.id
     var home := region.place(data.home)
     swimmer.position = home
     swimmer.heading = PI
@@ -155,6 +156,7 @@ func begin() -> void:
 
 func step(dt: float, supermans: int, player_bank: float, holding: bool) -> void:
     time += dt
+    Visitors.update(self)
     if profiling:
         _lap_at = Time.get_ticks_usec()
     # The story may go on by other ways than a reward (a choice closing a story
@@ -544,7 +546,12 @@ func from_dict(saved: Dictionary) -> void:
 
 
 func _add_character(spec: CharacterData) -> void:
-    var creature := Creature.from_data(spec, region, data.home, rng)
+    # A visitor (Visitors) has luck of its own, and leaves the others theirs.
+    var luck := rng
+    if spec.after != "" or spec.until != "":
+        luck = RandomNumberGenerator.new()
+        luck.seed = hash(spec.id) ^ rng.seed
+    var creature := Creature.from_data(spec, region, data.home, luck)
     characters[spec.id] = creature
     creatures.append(creature)
 

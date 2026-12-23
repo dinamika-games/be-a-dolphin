@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/collect_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="4_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+thing = "diving_mask"
+place = "piskera"
+count = 1
+spread = 50.0
+objective = "Find the diving mask by Piškera."
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("4_s")
+character = "sailing_kornati"
+objective = "Bring it back to the sailing boat."
+speaker = "sailing_kornati"
+done_lines = Array[String](["My mask! Now I can see the fish again. And a dolphin, up close!"])
+
+[resource]
+script = ExtResource("1_s")
+id = "the_lost_mask"
+chapter = 2
+title = "The lost mask"
+story = false
+giver = "sailing_kornati"
+reputation = 11
+region = "kornati"
+offer = Array[String](["My diving mask sank where we anchored last night, by Piškera! I can't see a thing under water without it."])
+xp = 20
+reputation_points = 2
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2")])

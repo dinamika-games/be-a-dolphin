@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/guard_step.gd" id="3_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+place = "mana_crowns"
+sharks = 2
+between = 12.0
+objective = "Guard the crowns with Zora: {chased} of {sharks} sharks chased off."
+speaker = "zora"
+done_lines = Array[String](["I rammed one! From the side, like you showed me! It went away! ...Mama says you are a friend of the Kornati, {mira}, for as long as there are islands."])
+
+[resource]
+script = ExtResource("1_s")
+id = "friend_of_the_kornati"
+number = 6
+chapter = 2
+title = "Friend of the Kornati"
+story = false
+giver = "stina"
+reputation = 11
+pod = "kornati"
+standing = 4
+region = "kornati"
+after = "stina_meets_nona"
+offer = Array[String](["Zora wants to chase her first shark. I am afraid, and she is ready. Swim beside her, {mira}, under the crowns."])
+xp = 120
+reputation_points = 35
+steps = Array[ExtResource("2_s")]([SubResource("Res_1")])

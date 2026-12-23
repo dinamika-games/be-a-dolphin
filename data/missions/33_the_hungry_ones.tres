@@ -1,0 +1,71 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/herd_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/data/choice_option.gd" id="4_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/choice_step.gd" id="5_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="6_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+fish = "sardine"
+count = 10
+from = "zlarin_strait"
+to = "zlarin_north"
+radius = 60.0
+helper = "zora"
+objective = "Herd the sardines to the Kornati pod, off the cape of Zlarin."
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("4_s")
+answer = "To the Kornati pod!"
+flag = "shoal_to_pod"
+pod_points = Dictionary[String, int]({
+"kornati": 10
+})
+lines = Array[String](["Then I'll find fish for my chicks elsewhere. Go on!"])
+steps = Array[ExtResource("2_s")]([SubResource("Res_1")])
+
+[sub_resource type="Resource" id="Res_3"]
+script = ExtResource("3_s")
+fish = "sardine"
+count = 10
+from = "zlarin_strait"
+to = "st_nicholas_fortress"
+radius = 60.0
+objective = "Herd the sardines to the rocks under the fortress."
+
+[sub_resource type="Resource" id="Res_4"]
+script = ExtResource("4_s")
+answer = "To Vranka's chicks!"
+flag = "shoal_to_shags"
+lines = Array[String](["Thank you! Stina's pod is quick: they'll catch the next one."])
+steps = Array[ExtResource("2_s")]([SubResource("Res_3")])
+
+[sub_resource type="Resource" id="Res_5"]
+script = ExtResource("5_s")
+options = Array[ExtResource("4_s")]([SubResource("Res_2"), SubResource("Res_4")])
+lines = Array[String](["Where do you lead the shoal?"])
+objective = "Tell Vranka where you lead the shoal."
+speaker = "vranka"
+
+[sub_resource type="Resource" id="Res_6"]
+script = ExtResource("6_s")
+character = "stina"
+objective = "Tell Stina."
+speaker = "stina"
+done_lines = Array[String](["Good. Everybody eats in the end, {mira}. That is how the sea works when nobody quarrels."])
+
+[resource]
+script = ExtResource("1_s")
+id = "the_hungry_ones"
+number = 33
+chapter = 2
+title = "The hungry ones"
+giver = "vranka"
+reputation = 12
+offer = Array[String](["A shoal of sardines came round Zlarin, into the strait. Your Kornati friends followed the fish here, hungry, and wait off the cape of Zlarin.", "But my chicks are on the rocks under the fortress, and they are hungry too. You can only lead the shoal one way. Where do you take it?"])
+xp = 140
+reputation_points = 12
+steps = Array[ExtResource("2_s")]([SubResource("Res_5"), SubResource("Res_6")])

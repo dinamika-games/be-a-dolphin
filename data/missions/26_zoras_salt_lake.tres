@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/follow_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="4_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+leader = "zora"
+route = Array[String](["mir_shore", "telascica_cliffs"])
+keep_within = 25.0
+objective = "Follow Zora to the salt lake, and round to the cliffs."
+speaker = "zora"
+done_lines = Array[String](["Listen! Can you hear it? The lake is just behind these cliffs: it fills from the sea through cracks in the rock. And... I heard something else. Far away."])
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("4_s")
+character = "stina"
+objective = "Swim back to Stina with Zora."
+speaker = "stina"
+done_lines = Array[String](["The lake is saltier and warmer than the sea. People bathe in its mud. What did Zora hear?", "The shoals? Far away, behind Kornat, going south... Then Kirnja and Vranka were right."])
+
+[resource]
+script = ExtResource("1_s")
+id = "zoras_salt_lake"
+number = 26
+chapter = 2
+title = "Zora's salt lake"
+giver = "zora"
+reputation = 11
+offer = Array[String](["Mama says I may go anywhere with you. Come, I'll show you the lake behind the stones! We can't swim in, but we can listen to it."])
+xp = 100
+reputation_points = 8
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2")])

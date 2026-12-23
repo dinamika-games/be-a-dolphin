@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/follow_step.gd" id="3_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+leader = "lada"
+route = Array[String](["lavsa"])
+keep_within = 40.0
+objective = "Swim with Lada to the jellyfish by Lavsa, and show her how."
+speaker = "lada"
+done_lines = Array[String](["Mmm. From above, not from below. Kora was right!"])
+
+[resource]
+script = ExtResource("1_s")
+id = "jellyfish_for_lada"
+chapter = 2
+title = "Jellyfish for Lada"
+story = false
+giver = "lada"
+reputation = 12
+region = "kornati"
+after = "lada_the_young_turtle"
+offer = Array[String](["Kora told me: jellyfish are a turtle's sweets. But I always swim into the stinging end. There are some by Lavsa: come with me and show me how?"])
+xp = 25
+reputation_points = 2
+steps = Array[ExtResource("2_s")]([SubResource("Res_1")])

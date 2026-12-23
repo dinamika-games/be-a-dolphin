@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/find_step.gd" id="4_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+place = "ilovik"
+radius = 30.0
+objective = "Swim south to Ilovik, the last island of home."
+done_lines = Array[String](["The last houses of home. From here the old route runs south, past the islands of Zadar, all the way to the Kornati."])
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("3_s")
+place = "telascica"
+radius = 40.0
+objective = "Swim the old route south to the bay of Telašćica."
+
+[sub_resource type="Resource" id="Res_3"]
+script = ExtResource("4_s")
+character = "stina"
+place = "telascica"
+spread = 150.0
+objective = "Find Stina, the leader of the Kornati pod: listen for her whistle."
+speaker = "stina"
+done_lines = Array[String](["A dolphin from Lošinj, alone, so far south? Then the gulls were right, and the whole sea is talking about our empty bay.", "Help, not hunters, you say. Good. We have nothing left to hunt."])
+
+[resource]
+script = ExtResource("1_s")
+id = "the_long_swim_south"
+number = 16
+chapter = 2
+title = "The long swim south"
+giver = "nona"
+reputation = 11
+opens_region = "kornati"
+offer = Array[String](["Follow the old route south, past the islands of Zadar, to the bay of Telašćica in the Kornati.", "The Kornati pod is led by Stina. She is proud, like Vela. Tell her the pod of Lošinj sends help, not hunters."])
+xp = 120
+reputation_points = 10
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2"), SubResource("Res_3")])
