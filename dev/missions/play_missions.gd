@@ -36,6 +36,9 @@ const LONGEST_MISSION := 1200.0
 ## bot took 91 to 125 minutes on 2026-12-23, the fewest supermans the longest).
 const LONGEST_CHAPTER := 2.5 * 3600.0
 const LONGEST_EVERY := 8.0 * 3600.0
+## At least; and this long for each story mission still to play (chapter 2
+## has 30, chapter 1 14).
+const LONGEST_PER_STORY := 9.0 * 60.0
 ## Where --snapshots saves the world before each story mission.
 const SNAPSHOTS := "res://.cache/missions"
 
@@ -135,7 +138,10 @@ func _play(pace: String, seed_value: int, choices: String, every: bool) -> bool:
             % [stories.size(), " and every errand" if every else "", pace, seed_value, choices]
         )
     )
-    var longest := LONGEST_EVERY if every else LONGEST_CHAPTER
+    var to_play := stories.filter(func(m: Mission) -> bool: return not world.runner.is_done(m.id))
+    var longest := maxf(
+        LONGEST_EVERY if every else LONGEST_CHAPTER, LONGEST_PER_STORY * to_play.size()
+    )
     var report_at := 1800.0
     var started := 0.0
     var supermans_at_start := 0
