@@ -7,11 +7,12 @@
 [sub_resource type="Resource" id="Resource_qooht"]
 script = ExtResource("3_y8n0o")
 companions = Array[String](["pipo", "lina", "dino"])
-place = "krivica"
+place = "rovenska"
 speed = 7.5
-objective = "Lead the calves to the shelter of Krivica."
+gather_at = "east_sea"
+objective = "Find the calves out in the channel and lead them behind the breakwater of Rovenska."
 speaker = "nona"
-done_lines = Array[String](["Well done. Here, under the hills, the bura cannot reach us."])
+done_lines = Array[String](["Well done. Here, behind the stones of the breakwater, the bura cannot reach us."])
 
 [resource]
 script = ExtResource("1_abm26")
@@ -20,7 +21,7 @@ number = 8
 title = "Bura"
 giver = "nona"
 reputation = 5
-offer = Array[String](["Feel how cold the air is? The bura is coming from the mountains.", "Lead the calves to the bay of Krivica, where the wind cannot reach. Quickly, but keep them together!"])
+offer = Array[String](["Feel how cold the air is? The bura is coming from the mountains.", "The calves are playing out in the channel! Bring them behind the breakwater of Rovenska, where the wind cannot reach. Quickly, but keep them together!"])
 steps = Array[ExtResource("2_bdkpn")]([SubResource("Resource_qooht")])
 xp = 60
 reputation_points = 33

@@ -3,6 +3,11 @@ extends MissionStep
 
 ## Lead somebody slower to a place (Kora to her meadow, the calves to shelter,
 ## the yellow boat to a ghost net): they follow Mira, and she waits for them.
+## With `gather_at`, they are out at that place first (the calves playing in
+## the channel when the bura comes), and follow her once she comes to them.
+
+## Mira gathers the companions this near.
+const GATHER_NEAR := 25.0
 
 @export var companions: Array[String] = []
 ## Where to: a place, or where somebody is.
@@ -13,16 +18,36 @@ extends MissionStep
 @export var radius := 25.0
 ## The companions stay at the place afterwards (it becomes their home).
 @export var stay := false
+## Where the companions are when the step begins, playing, until Mira comes
+## (empty: they follow her from wherever they are).
+@export var gather_at := ""
 
 
-func begin(world: World, _run: MissionRun) -> void:
-    for id in companions:
-        var who := world.character(id)
+func begin(world: World, run: MissionRun) -> void:
+    run.state["gathered"] = gather_at == ""
+    for k in companions.size():
+        var who := world.character(companions[k])
         who.present = true
-        world.follow_mira(who, 6.0, speed)
+        if gather_at == "":
+            world.follow_mira(who, 6.0, speed)
+            continue
+        # Out at the place, swimming round and round in play.
+        var at := world.region.place(gather_at)
+        who.position = world.region.to_sea(at + Vector2.from_angle(k * TAU / 3.0) * 8.0, 4.0)
+        who.goal = at
+        who.keep = 10.0
+        who.mode = Creature.Mode.CIRCLE
 
 
-func update(world: World, _run: MissionRun, _dt: float) -> bool:
+func update(world: World, run: MissionRun, _dt: float) -> bool:
+    if not bool(run.state.get("gathered", true)):
+        for id in companions:
+            if world.character(id).position.distance_to(world.swimmer.position) < GATHER_NEAR:
+                run.state["gathered"] = true
+        if not bool(run.state["gathered"]):
+            return false
+        for id in companions:
+            world.follow_mira(world.character(id), 6.0, speed)
     # Another mission that ended meanwhile may have sent a companion home
     # (two errands with Pipo at once); then it follows her again.
     if not world.tag.running:
@@ -37,7 +62,10 @@ func update(world: World, _run: MissionRun, _dt: float) -> bool:
     return true
 
 
-func target(world: World, _run: MissionRun) -> Vector2:
+func target(world: World, run: MissionRun) -> Vector2:
+    # Out to the companions first, where they play.
+    if not bool(run.state.get("gathered", true)):
+        return world.character(companions[0]).position
     # Back to a companion who fell far behind; else on to the place.
     for id in companions:
         var who := world.character(id)
