@@ -14,6 +14,7 @@ Run:
 """
 
 import argparse
+import math
 import concurrent.futures
 import os
 import pathlib
@@ -57,6 +58,32 @@ def play(godot: str, mission: str, seed: int, extra: str) -> dict:
     }
 
 
+def rank_test(a: list, b: list) -> float:
+    """Two-sided p-value of the Mann-Whitney rank test (normal approximation,
+    ties averaged): how likely a difference this large is by the bot's luck
+    alone. Small (below 0.05): the setups differ."""
+    both = sorted([(v, 0) for v in a] + [(v, 1) for v in b])
+    ranks = [0.0] * len(both)
+    k = 0
+    while k < len(both):
+        j = k
+        while j + 1 < len(both) and both[j + 1][0] == both[k][0]:
+            j += 1
+        for i in range(k, j + 1):
+            ranks[i] = (k + j) / 2.0 + 1.0
+        k = j + 1
+    n_a, n_b = len(a), len(b)
+    if n_a == 0 or n_b == 0:
+        return 1.0
+    u = sum(r for r, (_, group) in zip(ranks, both) if group == 0) - n_a * (n_a + 1) / 2.0
+    mean = n_a * n_b / 2.0
+    spread = math.sqrt(n_a * n_b * (n_a + n_b + 1) / 12.0)
+    if spread == 0.0:
+        return 1.0
+    z = (abs(u - mean) - 0.5) / spread
+    return math.erfc(max(z, 0.0) / math.sqrt(2.0))
+
+
 def percentile(values: list, share: float) -> float:
     ordered = sorted(values)
     return ordered[min(len(ordered) - 1, int(round(share * (len(ordered) - 1))))]
@@ -92,8 +119,10 @@ def main() -> int:
     print(f'A: "{args.a}"   B: "{args.b}"   {args.seeds} seeds each')
     print(f"{'mission':22} setup  median    p90   longest  supermans  failed  computer")
     worst_gap = 0.0
+    differ = []
     for mission in args.missions:
         medians = {}
+        times = {}
         for name in setups:
             runs = [results[(mission, name, s)] for s in range(1, args.seeds + 1)]
             done = [r for r in runs if r["ok"]]
@@ -102,6 +131,7 @@ def main() -> int:
             if done:
                 took = [r["took"] for r in done]
                 medians[name] = statistics.median(took)
+                times[name] = took
                 print(
                     f"{mission:22} {name:5} {statistics.median(took):6.0f} s"
                     f" {percentile(took, 0.9):5.0f} s {max(took):6.0f} s"
@@ -115,7 +145,21 @@ def main() -> int:
                     print(f"{'':22}       {run['why']}")
         if len(medians) == 2 and medians["A"] > 0:
             worst_gap = max(worst_gap, abs(medians["B"] - medians["A"]) / medians["A"])
+            p = rank_test(times["A"], times["B"])
+            if p < 0.05:
+                differ.append(mission)
+            print(
+                f"{'':22}       rank test p = {p:.2f}"
+                f"{'  (they differ)' if p < 0.05 else ''};"
+                f" A {sorted(times['A'])}, B {sorted(times['B'])}"
+            )
     print(f"Largest difference of the medians: {worst_gap * 100:.0f} %")
+    print(
+        "Differ beyond the bot's luck (p < 0.05): "
+        + (", ".join(differ) if differ else "none")
+        + ". With few seeds a real difference can hide in the luck: none"
+        " found is not the same as none."
+    )
     return 0
 
 

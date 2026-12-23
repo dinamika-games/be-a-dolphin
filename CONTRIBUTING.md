@@ -292,7 +292,9 @@ venv/bin/python dev/missions/compare_runs.py --missions bura the_first_shark --s
 $GODOT --headless --path . --script dev/missions/profile_step.gd -- --mission=the_first_shark --seconds=300 [--dt=0.1]
 ```
 
-On 2026-12-23 the creatures took two thirds of a frame: their steering asked `is_land` (21 µs, most of it the piers) and `clear_line` (170 µs for a far target) hundreds of times a frame, and `Crowd.separate` read every creature's position for every pair. Those are faster now and give the very same results (Mira ends a 300 s run at the same point to the millimetre): a bot run went from 4.7 to about 7.5 times the game's speed. A step of 0.1 s instead of 1/15 (`--dt=0.1`) makes it about 11 times; it is a trial until `compare_runs.py` shows the same results with it.
+On 2026-12-23 the creatures took two thirds of a frame: their steering asked `is_land` (21 µs, most of it the piers) and `clear_line` (170 µs for a far target) hundreds of times a frame, and `Crowd.separate` read every creature's position for every pair. Those are faster now and give the very same results (Mira ends a 300 s run at the same point to the millimetre): a bot run went from 4.7 to about 7.5 times the game's speed. A step of 0.1 s instead of 1/15 (`--dt=0.1`) is only 1.5 times faster (ten steps a second instead of fifteen), and it was **not adopted**: on 2026-12-23, 7 missions with 12 seeds each showed no bias one way (three slower, four faster), but medians apart by up to 35 % per mission, which 12 seeds cannot tell from the bot's luck. The bot runs keep the game's step, 1/15; speed comes from running one mission, from running seeds in parallel, and from making World.step faster with the same results.
+
+`compare_runs.py` prints a rank test (Mann-Whitney) for each mission: p below 0.05 means the two setups differ beyond the bot's luck. A large p with few seeds does not prove them the same; for a change meant to keep the results exactly (a faster rule), compare one run to the millimetre instead (`profile_step.gd` prints where Mira ends).
 
 ## The dolphin models
 

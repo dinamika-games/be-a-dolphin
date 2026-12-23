@@ -21,9 +21,9 @@ extends SceneTree
 ##     [--snapshots]
 
 const REGION := "res://data/regions/losinj/region.tres"
-## The step of the game (seconds), 1/15 as in the game. `--dt=0.1` runs half
-## as fast again, but is a trial: it is not yet shown to give the same
-## results (CONTRIBUTING.md, "Testing in tiers").
+## The step of the game (seconds), 1/15 as in the game. `--dt=` changes it,
+## for trials only: 0.1 was 1.5 times faster but not shown to keep the
+## results (CONTRIBUTING.md, "Where the time of a run goes").
 const DT := 1.0 / 15.0
 ## A story mission, from its offer to its end, may take this long at most (seconds of the game):
 ## DESIGN.md wants three to eight minutes; the bot's luck varies (a shark

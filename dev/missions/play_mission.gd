@@ -22,9 +22,9 @@ extends SceneTree
 ## `--seed`; `--snapshot-seed=N` takes another's.
 
 const REGION := "res://data/regions/losinj/region.tres"
-## The step of the game (seconds), 1/15 as in the game. `--dt=0.1` runs half
-## as fast again, but is a trial: it is not yet shown to give the same
-## results (CONTRIBUTING.md, "Testing in tiers").
+## The step of the game (seconds), 1/15 as in the game. `--dt=` changes it,
+## for trials only: 0.1 was 1.5 times faster but not shown to keep the
+## results (CONTRIBUTING.md, "Where the time of a run goes").
 const DT := 1.0 / 15.0
 ## As play_missions.gd: a mission may take this long, from its offer to its
 ## end; and the bot may take this long to be offered it (errands first).
