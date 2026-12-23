@@ -37,7 +37,7 @@ $GODOT --path . -- --no-camera           # with the keyboard only
 $GODOT --path . scenes/tests/test_menu/test_menu.tscn   # the test scenes
 ```
 
-The test scenes (`scenes/tests/`, as in *Bird Dog*) are the sea set up for one thing, through the settings exported by `scenes/sea/sea.gd` (`new_voyage`, `saves`, `players`, `autopilot`, `pace`, `start_at`, `shows_hud`) rather than through options on the command line: a new voyage, the bot playing by itself, and the sea started right in front of the jellyfish, a seahorse, a pen shell, a lobster, the sea fans, Oki, the fishing boat, the sailing boat, the ferry, the castaway, the ghost net, the cliffs of Cres, the rocky shore, the harbour of Veli Lošinj and Mira fainting (`vet`) (`start_at`: a place, a character, `jelly`, `seahorse`, `pen_shell`, `lobster`, `gorgonian`, or `coast:<place>` for the coast nearest to a place); none of them saves. `scenes/tests/rocks_test/` turns the boulders of the coast around up close. The test menu starts each in its own process (with the same options, e.g. `-- --no-camera`), and the checks start every one of them (the step `smoke`).
+The test scenes (`scenes/tests/`, as in *Bird Dog*) are the sea set up for one thing, through the settings exported by `scenes/sea/sea.gd` (`new_voyage`, `saves`, `players`, `autopilot`, `pace`, `start_at`, `shows_hud`) rather than through options on the command line: a new voyage, the bot playing by itself, and the sea started right in front of the jellyfish, a seahorse, a pen shell, a lobster, the sea fans, Oki, the fishing boat, the sailing boat, the ferry, the castaway, the ghost net, the cliffs of Cres, the rocky shore, the harbour of Veli Lošinj and Mira fainting (`vet`) (`start_at`: a place, a character, `jelly`, `seahorse`, `pen_shell`, `lobster`, `gorgonian`, or `coast:<place>` for the coast nearest to a place, in whichever region has it, or `route:<region>` to swim along the route to a region); none of them saves. The Istria scenes start at the Brijuni, Pula's Arena, Rovinj, the dinosaur footprints, Porer, the mussel farm of Lim, Jadra, Perla, and the bot playing in Istria; "Journey" swims the old route from Lošinj to Istria. `scenes/tests/rocks_test/` turns the boulders of the coast around up close. The test menu starts each in its own process (with the same options, e.g. `-- --no-camera`), and the checks start every one of them (the step `smoke`).
 
 The game starts on the start screen (`scenes/start/start.tscn`, `StartScreen`): the sessions (`Session`, `scenes/rules/session.gd`), each a voyage of one or two players in a file of its own, `user://sessions/<id>.json` (on Linux `~/.local/share/godot/app_userdata/Be a Dolphin/sessions/`; the old `user://voyage.json` becomes a session once), with their dolphins (name, ♀ or ♂, body, look and fin nick), the sea as it was left and the second dolphin. A new session asks how many play and lets each player make a dolphin (`DolphinMaker`, shown live by `DolphinStage`; the looks are `DolphinLook`: one of the young bodies of the pods, the traits of `pod_dolphin.gdshader` and the nick, cut out of the fin by the shader). The sea plays `Session.current` (run on its own, the session played last) and saves into it after each mission, each rest and each level; Esc saves and goes back to the start screen. `dev/rules/test_sessions.gd` checks saving, listing, opening and deleting sessions, the players' words in the texts, and the second dolphin. `scenes/tests/start_test/` is the start screen with sessions of its own (`user://test_sessions`).
 
@@ -60,15 +60,28 @@ $GODOT --path . --windowed --resolution 1920x1080 --script dev/pictures/screensh
 * `scenes/rules/` are the rules, with no drawing: `World` holds the whole game at sea and advances it with `step(dt, supermans, bank, holding)`; `Swimmer` (Mira's strokes, glide, bank and leap), `Hunger`, `Experience`, `Reputation`, `Creature` (everyone else, with a simple brain), `Fish` and `Shoal`, `TagGame`, `Conversation`, `Region` (the land, the distances to the coast, the depth and the way by water) and `Bot` (a player for the autopilot and the checks).
 * `scenes/missions/` runs the missions as data, as in *Bird Dog*: `MissionRunner` knows no mission; the steps (`scenes/missions/steps/`) are typed resources with `begin`, `update` and `target`; the data classes are in `scenes/missions/data/`.
 * `scenes/sea/` draws it: `sea.tscn` (the camera, the water, the sea bed, the islands, the dolphins and everyone else) and the HUD.
-* `data/regions/<region>/region.tres` is what lives in a region (the characters, the shoals, the treasures, the coves); `data/missions/*.tres` are the story missions (by number) and the errands. Edit them in the Godot inspector or as text; the ids are stable forever, since the saves refer to them.
+* `data/regions/<region>/region.tres` is what lives in a region (the characters, the shoals, the treasures, the coves, the towns with their piers, the lighthouses, the sights such as Pula's Arena, and `exits`: where the migration route to each neighbouring region starts); `data/missions/*.tres` are the story missions (by number) and the errands. Edit them in the Godot inspector or as text; the ids are stable forever, since the saves refer to them. The ids of the places and characters are unique across all the regions.
+
+## The regions and the journeys
+
+One region is loaded at a time (`World` is built from one `RegionData`). `Regions` (`scenes/rules/regions.gd`) knows them all: which region a place or a character is in, which regions are open (Lošinj, and every region a mission done or running `opens_region`), and the way from region to region over their `exits`.
+
+* **A step in another region is "away"** (`MissionRunner`): it does not begin; the arrow points to the start of the route there and the objective reads "The old route to Istria and Brijuni". It begins when Mira arrives.
+* **The journey** (`Journey`, `scenes/rules/journey.gd`): when Mira, swimming freely (no conversation, nothing carried, no tag), comes within 30 m of the start of a route to an open region (after having been 80 m away from it, so she does not bounce back on arrival), the world is saved (`WorldSave`), the other region's world is made from it, and Mira arrives at the start of the route back, facing in. The missions keep their steps, time, reputation and everything else; the homes moved by missions in a region not loaded are kept (`homes_elsewhere` in the save). In the game (`JourneyView`) the screen fades to deep blue with the route's name, the scene reloads with the other region, and the save remembers the region.
+* `start_at = "route:istria"` (a test scene) starts swimming towards the route there, opened.
+
+To add a region: add it to `REGIONS` in `make_region.py` (its box, scale, islands, places; with `"rocks"` for islets the coastline lacks, `"close": "box"` when the mainland runs out of the box), its towns to `make_towns.py` (with `"region"`), write `region.tres` (as Istria's), add the exit to the neighbour's `exits` (and a `route_<region>` place in both), and the test scenes.
 
 ## The coasts of a region
 
-`dev/map/make_region.py` makes `data/regions/<region>/coast.json` from the coastline of OpenStreetMap (© OpenStreetMap contributors, ODbL; see `data/regions/LICENSE`): it downloads the coastline of the region's box from the Overpass API once into `.cache/map/`, joins it into islands, scales it down eight times, simplifies it, and places the places of the missions (by their longitude and latitude in the script) in the sea in front of their coast.
+`dev/map/make_region.py` makes `data/regions/<region>/coast.json` from the coastline of OpenStreetMap (© OpenStreetMap contributors, ODbL; see `data/regions/LICENSE`): it downloads the coastline of the region's box from the Overpass API once into `.cache/map/`, joins it into islands, scales it down (Lošinj eight times, Istria twelve: a mission should take minutes), simplifies it, and places the places of the missions (by their longitude and latitude in the script) in the sea in front of their coast.
 
 ```
 python3 dev/map/make_region.py --region losinj
+python3 dev/map/make_region.py --region istria
 ```
+
+A mainland cut by the box (Istria) is closed round the outside of the box (`"close": "box"`), not straight across, which would leave a triangle of sea inland. An islet the coastline lacks (Porer) is a ring of `"rocks"`. The named islands are kept however small.
 
 ## The towns of a region
 
@@ -80,7 +93,10 @@ python3 dev/map/make_region.py --region losinj
 
 ```
 python3 -I dev/map/make_towns.py --region losinj
+python3 -I dev/map/make_towns.py --region istria
 ```
+
+The towns of Istria (Pula, Rovinj, Fažana, Medulin and the harbour of Brijuni) are built from Lošinj's kits, a PLACEHOLDER(town-houses) until houses of Istria are made; they have no landmarks yet (Pula's Arena and Rovinj's St Euphemia stand as sights of the region, `RegionSights`).
 
 The models (in metres, +Y up, the front to +Z, the origin on the ground in the middle of the footprint, the walls 0.5 m below it; one atlas each) were made from the prompts in `~/Downloads/be-a-dolphin/towns/` (the pack `adriatic-losinj-architecture-28-assets`, with front, side, back and top previews of each):
 
@@ -267,14 +283,14 @@ $GODOT --headless --path . --script dev/missions/probe.gd -- --from=veli_losinj
 
 ### One mission at a time
 
-`dev/missions/play_mission.gd` plays one story mission with the bot, from a snapshot of the world just before it was offered:
+`dev/missions/play_mission.gd` plays one mission with the bot (a story mission or an errand), from a snapshot of the world just before it was offered:
 
 ```
 $GODOT --headless --path . --script dev/missions/play_missions.gd -- --choices=first --snapshots   # once: writes .cache/missions/<pace>_<seed>_<choices>/<mission>.json
 $GODOT --headless --path . --script dev/missions/play_mission.gd -- --mission=the_first_shark [--pace=typical] [--seed=1] [--runs=3]
 ```
 
-Without a snapshot it builds the world instead: every story mission before done, the reputation it needs and the experience of the story missions before. A snapshot holds the whole saved world (`WorldSave`); remake the snapshots when what comes before the mission changes. `--runs=N` plays it N times with other seeds, to see how much the bot's luck varies; every seed starts from the snapshot of the playthrough with seed 1 (`--snapshot-seed=N` for another).
+Without a snapshot it builds the world instead: every story mission before done, the reputation it needs and the experience of the story missions before. An errand is always built, in its giver's region, with every other mission done and Mira near the giver; it plays on across a journey when the errand leads to another region (Nona's old friend, Jadra's story). `probe.gd` measures in the region of its `--from` place. A snapshot holds the whole saved world (`WorldSave`); remake the snapshots when what comes before the mission changes. `--runs=N` plays it N times with other seeds, to see how much the bot's luck varies; every seed starts from the snapshot of the playthrough with seed 1 (`--snapshot-seed=N` for another).
 
 ### Whether a change keeps the results
 
@@ -342,6 +358,14 @@ On Linux, install an export for yourself with its launcher in the applications m
 ```
 dev/packaging/linux/install.sh [<folder of the export>]   # default: build/linux; into ~/.local/share
 dev/packaging/linux/install.sh --uninstall
+```
+
+## The tests of the rules and the camera
+
+Run the headless tests with `-- --no-camera`: once the C# part is built, the camera (the `Vision` autoload) starts even headless and keeps the process from quitting. Write their output to a file rather than through `grep`, which holds it back.
+
+```
+$GODOT --headless --path . --script dev/rules/test_journeys.gd -- --no-camera
 ```
 
 ## Checks

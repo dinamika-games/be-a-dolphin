@@ -4,6 +4,8 @@
 [ext_resource type="Script" path="res://scenes/missions/data/ground.gd" id="2_o8oro"]
 [ext_resource type="Script" path="res://scenes/missions/data/region_data.gd" id="3_31vny"]
 [ext_resource type="Script" path="res://scenes/missions/data/treasure.gd" id="4_ojvsi"]
+[ext_resource type="Script" path="res://scenes/missions/data/town_data.gd" id="5_towns"]
+[ext_resource type="Script" path="res://scenes/missions/data/lighthouse_data.gd" id="6_lights"]
 
 [sub_resource type="Resource" id="Resource_qoa4e"]
 script = ExtResource("1_hal8y")
@@ -675,6 +677,97 @@ pod = "far"
 greetings = Array[String](["Are the bays warm? We never go there.", "Grom laughs again since you came, {mira}."])
 greeting_steps = Array[int]([1, 4])
 
+[sub_resource type="Resource" id="Town_veli_losinj"]
+script = ExtResource("5_towns")
+place = "veli_losinj"
+houses = 55
+reach = 140.0
+piers = 2
+pier_reach = 110.0
+
+[sub_resource type="Resource" id="Town_mali_losinj"]
+script = ExtResource("5_towns")
+place = "mali_losinj"
+houses = 90
+reach = 220.0
+piers = 3
+pier_reach = 160.0
+
+[sub_resource type="Resource" id="Town_nerezine"]
+script = ExtResource("5_towns")
+place = "nerezine"
+houses = 30
+reach = 120.0
+piers = 2
+pier_reach = 90.0
+
+[sub_resource type="Resource" id="Town_osor"]
+script = ExtResource("5_towns")
+place = "osor"
+houses = 22
+reach = 90.0
+piers = 1
+pier_reach = 70.0
+
+[sub_resource type="Resource" id="Town_susak"]
+script = ExtResource("5_towns")
+place = "susak"
+houses = 25
+reach = 90.0
+piers = 1
+pier_reach = 70.0
+
+[sub_resource type="Resource" id="Town_ilovik"]
+script = ExtResource("5_towns")
+place = "ilovik"
+houses = 18
+reach = 90.0
+piers = 1
+pier_reach = 70.0
+
+[sub_resource type="Resource" id="Town_unije"]
+script = ExtResource("5_towns")
+place = "unije"
+houses = 18
+reach = 90.0
+piers = 1
+pier_reach = 70.0
+
+[sub_resource type="Resource" id="Lighthouse_0"]
+script = ExtResource("6_lights")
+model = "lighthouse_3"
+near = Vector2(1191, -2837)
+
+[sub_resource type="Resource" id="Lighthouse_1"]
+script = ExtResource("6_lights")
+model = "lighthouse_5"
+near = Vector2(343, -1378)
+
+[sub_resource type="Resource" id="Lighthouse_2"]
+script = ExtResource("6_lights")
+model = "lighthouse_6"
+near = Vector2(-1000, -2480)
+
+[sub_resource type="Resource" id="Lighthouse_3"]
+script = ExtResource("6_lights")
+model = "lighthouse_4"
+near = Vector2(-1600, -540)
+
+[sub_resource type="Resource" id="Lighthouse_4"]
+script = ExtResource("6_lights")
+model = "lighthouse_2"
+near = Vector2(382, -1937)
+
+[sub_resource type="Resource" id="Lighthouse_5"]
+script = ExtResource("6_lights")
+model = "lighthouse_2"
+near = Vector2(1564, -2956)
+
+[sub_resource type="Resource" id="Lighthouse_6"]
+script = ExtResource("6_lights")
+model = "lighthouse_6"
+near = Vector2(-356, 1199)
+
 [resource]
 script = ExtResource("3_31vny")
 id = "losinj"
@@ -721,3 +814,8 @@ pen_shells = Dictionary[String, int]({
 characters = Array[ExtResource("1_hal8y")]([SubResource("Resource_qoa4e"), SubResource("Resource_vmoku"), SubResource("Resource_p6swm"), SubResource("Resource_5b7bo"), SubResource("Resource_gqmmc"), SubResource("Resource_juxn1"), SubResource("Resource_bc1p2"), SubResource("Resource_pn28q"), SubResource("Resource_k26bm"), SubResource("Resource_eyl6s"), SubResource("Resource_lpi5v"), SubResource("Resource_oki01"), SubResource("Resource_ss5gg"), SubResource("Resource_78ix7"), SubResource("Resource_oltij"), SubResource("Resource_t3tsq"), SubResource("Resource_og5vi"), SubResource("Resource_ljpgf"), SubResource("Resource_1re7x"), SubResource("Resource_ferry"), SubResource("Resource_boat_ferry_01"), SubResource("Resource_boat_ferry_02"), SubResource("Resource_boat_ferry_03"), SubResource("Resource_boat_ferry_04"), SubResource("Resource_boat_ferry_05"), SubResource("Resource_boat_ferry_06"), SubResource("Resource_boat_ferry_07"), SubResource("Resource_boat_ferry_08"), SubResource("Resource_boat_ferry_09"), SubResource("Resource_boat_ferry_10"), SubResource("Resource_boat_sailing_3"), SubResource("Resource_boat_sailing_4"), SubResource("Resource_boat_sailing_5"), SubResource("Resource_boat_sailing_6"), SubResource("Resource_boat_sailing_7"), SubResource("Resource_boat_sailing_8"), SubResource("Resource_boat_sailing_9"), SubResource("Resource_boat_sailing_10"), SubResource("Resource_boat_sailing_11"), SubResource("Resource_boat_sailing_12"), SubResource("Resource_vela"), SubResource("Resource_ruza"), SubResource("Resource_grom"), SubResource("Resource_kisa")])
 grounds = Array[ExtResource("2_o8oro")]([SubResource("Resource_ebxmo"), SubResource("Resource_ey28q"), SubResource("Resource_itn6n"), SubResource("Resource_6rxbt"), SubResource("Resource_21jit"), SubResource("Resource_w7q3x"), SubResource("Resource_1622q"), SubResource("Resource_3xypc"), SubResource("Resource_nerez"), SubResource("Resource_osorf"), SubResource("Resource_crhak")])
 treasures = Array[ExtResource("4_ojvsi")]([SubResource("Resource_40mri"), SubResource("Resource_7dydg"), SubResource("Resource_3k5wy"), SubResource("Resource_lantern")])
+towns = Array[ExtResource("5_towns")]([SubResource("Town_veli_losinj"), SubResource("Town_mali_losinj"), SubResource("Town_nerezine"), SubResource("Town_osor"), SubResource("Town_susak"), SubResource("Town_ilovik"), SubResource("Town_unije")])
+lighthouses = Array[ExtResource("6_lights")]([SubResource("Lighthouse_0"), SubResource("Lighthouse_1"), SubResource("Lighthouse_2"), SubResource("Lighthouse_3"), SubResource("Lighthouse_4"), SubResource("Lighthouse_5"), SubResource("Lighthouse_6")])
+exits = Dictionary[String, String]({
+"istria": "route_istria"
+})

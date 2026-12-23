@@ -28,17 +28,8 @@ const SHELF := 260.0
 const COAST_HEIGHT := 2.5
 const SLOPE := 0.14
 const TOP := 55.0
-## The stone piers of the harbours: this many at a town, along its coast
-## within this reach (metres) ...
-const PIER_TOWNS := {
-    "mali_losinj": [3, 160.0],
-    "veli_losinj": [2, 110.0],
-    "nerezine": [2, 90.0],
-    "osor": [1, 70.0],
-    "susak": [1, 70.0],
-    "ilovik": [1, 70.0],
-    "unije": [1, 70.0],
-}
+## The stone piers of the harbours are laid at the towns of the region's data
+## (RegionData.towns: TownData.piers along its coast within TownData.pier_reach),
 ## ... each of one of these kinds (the models pier, pier_2 to pier_6 of the
 ## view, in this order): how long, half as wide, and the head at the end
 ## (how long, half as wide; a T for pier_6).
@@ -77,6 +68,8 @@ var places: Dictionary = {}
 ## and its kind (of PIER_KINDS). They are land to the swimmers (is_land) but
 ## not to the distances and the way by water, which go round the coasts only.
 var piers: Array[Dictionary] = []
+## The towns whose harbours have piers: [place, how many, within what reach].
+var pier_towns: Array[Array] = []
 
 ## The land, one byte per CELL (255 on land), north up.
 var land := Image.new()
@@ -127,8 +120,23 @@ static func load_region(region_id: String) -> Region:
     for place: String in region.places:
         region.places[place] = region.to_sea(region.places[place], NAV_CLEARANCE + GRID * 0.5)
     region._file_edges()
+    region.pier_towns = pier_towns_of(region_id)
     region._lay_piers()
     return region
+
+
+## The towns of a region whose harbours have piers (RegionData.towns), in
+## their order: [place, how many piers, within what reach].
+static func pier_towns_of(region_id: String) -> Array[Array]:
+    var result: Array[Array] = []
+    var path := "%s/%s/region.tres" % [DIRECTORY, region_id]
+    if not ResourceLoader.exists(path):
+        return result
+    var data: RegionData = load(path)
+    for town in data.towns:
+        if town.piers > 0:
+            result.append([town.place, town.piers, town.pier_reach])
+    return result
 
 
 func has_place(place: String) -> bool:
@@ -451,15 +459,16 @@ func to_sea(point: Vector2, clearance: float = NAV_CLEARANCE) -> Vector2:
     return _middle_of(_nearest_open(_cell_of(point)))
 
 
-## The piers of the towns (PIER_TOWNS): square out from the coast near the
+## The piers of the towns (pier_towns): square out from the coast near the
 ## town, where the water is open ahead and beside the whole pier, clear of the
 ## places and of each other, the nearest to the town first.
 func _lay_piers() -> void:
-    for town: String in PIER_TOWNS:
+    for pier_town in pier_towns:
+        var town: String = pier_town[0]
         if not places.has(town):
             continue
-        var count := int(PIER_TOWNS[town][0])
-        var reach := float(PIER_TOWNS[town][1])
+        var count := int(pier_town[1])
+        var reach := float(pier_town[2])
         var around: Vector2 = places[town]
         # The coast within reach every 4 metres: the point and out to sea.
         var spots: Array[Array] = []

@@ -1,0 +1,47 @@
+class_name RegionSights
+extends Node3D
+
+## The sights of a region that have a model of their own (RegionData.sights):
+## the landmarks seen from the sea, the things on its shores and in its
+## water. Each stands by the coast nearest its place, inland or out at sea,
+## facing the sea, its longest side drawn as long as the data says.
+##
+## PLACEHOLDER(mission-assets): the models of assets/models/missions/ are
+## drafts (Models.PLACEHOLDERS); recheck the sizes in the data with the made ones.
+
+## They are drawn this far (the haze hides them past Sea.FOG_END).
+const DRAWN_TO := 900.0
+
+
+func build(data: RegionData, islands: Islands) -> void:
+    var region := islands.region
+    for sight in data.sights:
+        var path := "%s/%s.glb" % [Models.DIRECTORY, sight.model]
+        if not region.has_place(sight.place) or not ResourceLoader.exists(path):
+            continue
+        var at := region.place(sight.place)
+        # Onto the coast nearest the place.
+        for step in 40:
+            var off := region.distance(at)
+            if absf(off) < 0.5:
+                break
+            at -= region.away_from_coast(at) * off
+        var out := region.away_from_coast(at)
+        at += Vector2(-out.y, out.x) * sight.along - out * sight.inland
+        var model: Node3D = (load(path) as PackedScene).instantiate()
+        var box := AABB()
+        for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D"):
+            box = box.merge(mesh.transform * mesh.get_aabb())
+        var longest := maxf(box.size.x, box.size.z)
+        var scale := sight.size / longest if longest > 0.01 else 1.0
+        var ground := 0.0 if sight.inland < 0.0 else islands.height_at(at)
+        var holder := Node3D.new()
+        holder.position = Vector3(at.x, ground - sight.sink, -at.y)
+        # The made models face +Z: their front to the sea.
+        holder.rotation.y = atan2(out.x, -out.y) + sight.turn
+        model.scale = Vector3.ONE * scale
+        model.position.y = -box.position.y * scale
+        holder.add_child(model)
+        for mesh: GeometryInstance3D in model.find_children("*", "GeometryInstance3D"):
+            mesh.visibility_range_end = DRAWN_TO
+        add_child(holder)

@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/herd_step.gd" id="3_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+fish = "sea_bream"
+count = 10
+from = "lim_mouth"
+to = "lim_open_sea"
+objective = "Herd the sea bream out of the mouth of the Lim, to the open sea."
+speaker = "lim_farmer"
+done_lines = Array[String](["Out they go! The Lim channel is like a river of sea water, cutting deep into Istria. Our oysters thank you."])
+
+[resource]
+script = ExtResource("1_s")
+id = "the_mussels_of_lim"
+title = "The mussels of Lim"
+story = false
+giver = "lim_farmer"
+reputation = 7
+after = "nonas_old_friend"
+offer = Array[String](["In our long narrow bay we grow mussels and oysters on ropes. And the sea bream love them as much as people do!", "Could you herd the bream out of the bay? Gently, out to the open sea, where there is food for them too."])
+steps = Array[ExtResource("2_s")]([SubResource("Res_1")])
+xp = 30
+reputation_points = 8

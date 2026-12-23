@@ -34,18 +34,6 @@ const TREE_AREA := 260.0
 const TILE := 300.0
 ## ... and only this far, where the fog has hidden it (see Sea.FOG_END).
 const DRAWN_TO := 950.0
-## The towns: a place, how many houses, and how far around (their houses
-## stand as data/regions/<region>/towns.json says: Towns).
-const TOWNS := [
-    ["veli_losinj", 55, 140.0],
-    ["mali_losinj", 90, 220.0],
-    ["nerezine", 30, 120.0],
-    ["osor", 22, 90.0],
-    ["susak", 25, 90.0],
-    ["ilovik", 18, 90.0],
-    ["unije", 18, 90.0],
-]
-
 ## The reed fences: on the shore of this place, how many, and how far around.
 const REED_FENCES := ["susak", 14, 260.0]
 ## The quay of a town (its stairs: Sights) along this share of its reach.
@@ -70,18 +58,6 @@ const PIERS := [
 const DECK_UP := 1.0
 const PIER_DOWN := 2.6
 const PIER_STRETCH := 1.3
-## The lighthouses: the model, and near where (metres of the rules). On a
-## small rock (an islet) it stands in its middle; on an island, on the coast
-## nearest the point, its foot of rock just inside it.
-const LIGHTHOUSES := [
-    ["lighthouse_3", Vector2(1191, -2837)],  # The south cape of Lošinj.
-    ["lighthouse_5", Vector2(343, -1378)],  # A rock off the west of Lošinj.
-    ["lighthouse_6", Vector2(-1000, -2480)],  # The west point of Susak.
-    ["lighthouse_4", Vector2(-1600, -540)],  # The west point of Unije.
-    ["lighthouse_2", Vector2(382, -1937)],  # A rock off Mali Lošinj.
-    ["lighthouse_2", Vector2(1564, -2956)],  # A rock off Ilovik.
-    ["lighthouse_6", Vector2(-356, 1199)],  # A rock off Cres.
-]
 ## A rock this small (square metres) is an islet.
 const ISLET := 4000.0
 ## The swing bridge of Osor (closed), over the narrowest water between two
@@ -101,8 +77,13 @@ var cliffs := Cliffs.new()
 var sights := Sights.new()
 ## The landmarks and the houses of the towns.
 var towns := Towns.new()
-## Where each lighthouse stands (LIGHTHOUSES).
+## Where each lighthouse stands (RegionData.lighthouses).
 var lighthouses: Array[Vector2] = []
+## The towns and the lighthouses of the region (RegionData.towns and
+## RegionData.lighthouses): their houses stand as
+## data/regions/<region>/towns.json says (Towns).
+var town_list: Array[TownData] = []
+var lighthouse_list: Array[LighthouseData] = []
 
 var _noise := FastNoiseLite.new()
 var _cliff_noise := FastNoiseLite.new()
@@ -111,6 +92,11 @@ var _edge_noise := FastNoiseLite.new()
 
 func build(of: Region) -> void:
     region = of
+    var data_path := "res://data/regions/%s/region.tres" % region.id
+    if ResourceLoader.exists(data_path):
+        var data: RegionData = load(data_path)
+        town_list = data.towns
+        lighthouse_list = data.lighthouses
     cliffs.find(region)
     _noise.seed = 7
     _noise.frequency = 0.004
@@ -385,7 +371,9 @@ func _inside(point: Vector2, ring: PackedVector2Array, shrink: float) -> bool:
     var distance := region.distance(point)
     if distance < -shrink - 12.0:
         return true
-    if distance > 4.0:
+    # (The distances are kept on a grid of Region.GRID: on a strip of land
+    # narrower than two of its cells they read as sea.)
+    if distance > 4.0 + Region.GRID:
         return false
     return Geometry2D.is_point_in_polygon(point, ring)
 
@@ -525,9 +513,9 @@ func _plant_trees() -> void:
     var sizes := PackedFloat32Array()
     var turns := PackedFloat32Array()
     var middles: Array[Vector2] = []
-    for town: Array in TOWNS:
-        if region.has_place(str(town[0])):
-            middles.append(region.place(str(town[0])))
+    for town in town_list:
+        if region.has_place(town.place):
+            middles.append(region.place(town.place))
     # Where the sights stand, by squares of 50 m, to keep the trees off them.
     var cleared := {}
     for spot: Array in sights.clear + towns.clear:
@@ -623,8 +611,8 @@ func _build_reed_fences() -> void:
 func _build_towns() -> void:
     add_child(towns)
     towns.build(self)
-    for town: Array in TOWNS:
-        var place := str(town[0])
+    for town in town_list:
+        var place := town.place
         if region.has_place(place) and not towns.with_landmarks.has(place):
             _build_bell_tower(place, region.place(place))
 
@@ -632,12 +620,12 @@ func _build_towns() -> void:
 ## Each town: [its middle, how far it reaches] (rules metres), as built.
 func town_reaches() -> Array[Array]:
     var reaches: Array[Array] = []
-    for town: Array in TOWNS:
-        var place := str(town[0])
+    for town in town_list:
+        var place := town.place
         if towns.reaches.has(place):
             reaches.append(towns.reaches[place])
         elif region.has_place(place):
-            reaches.append([region.place(place), float(town[2])])
+            reaches.append([region.place(place), town.reach])
     return reaches
 
 
@@ -662,14 +650,14 @@ func _build_piers() -> void:
         add_child(model)
 
 
-## The lighthouses (LIGHTHOUSES): in the middle of an islet, or on the coast
-## of an island, facing the sea.
+## The lighthouses (RegionData.lighthouses): in the middle of an islet, or on
+## the coast of an island, facing the sea.
 func _build_lighthouses() -> void:
-    for entry: Array in LIGHTHOUSES:
-        var path := "%s/%s.glb" % [Models.DIRECTORY, entry[0]]
+    for entry in lighthouse_list:
+        var path := "%s/%s.glb" % [Models.DIRECTORY, entry.model]
         if not ResourceLoader.exists(path):
             continue
-        var near: Vector2 = entry[1]
+        var near: Vector2 = entry.near
         var model: Node3D = (load(path) as PackedScene).instantiate()
         var foot := 0.0
         for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D"):

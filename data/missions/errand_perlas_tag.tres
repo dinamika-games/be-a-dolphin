@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/find_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/guide_step.gd" id="4_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+character = "perla"
+place = "kamenjak"
+spread = 140.0
+objective = "Find Perla near Kamenjak: listen for her."
+speaker = "perla"
+done_lines = Array[String](["{mira}! I ate so many jellyfish. Look at me!"])
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("4_s")
+companions = Array[String](["turtle_hospital"])
+to_character = "perla"
+speed = 6.0
+objective = "Lead the turtle hospital to Perla."
+speaker = "turtle_hospital"
+done_lines = Array[String](["Fat and happy! Her tag says she swam all the way round Istria. Off you go, Perla."])
+
+[resource]
+script = ExtResource("1_s")
+id = "perlas_tag"
+title = "Perla's tag"
+story = false
+giver = "turtle_hospital"
+reputation = 9
+after = "the_turtle_hospital"
+offer = Array[String](["Perla carries a little radio on her shell. It tells us where she swims. Today it says: near Kamenjak!", "Find her, and lead our boat to her? We want to see if she is fat and happy."])
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2")])
+xp = 40
+reputation_points = 10

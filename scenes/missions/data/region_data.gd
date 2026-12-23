@@ -38,3 +38,13 @@ extends Resource
 @export var gorgonians: Dictionary[String, int] = {}
 ## The sailing boats of the summer, which make bow waves and lose people overboard.
 @export var sailing_routes: Array[String] = []
+## The towns, with their houses and the piers of their harbours.
+@export var towns: Array[TownData] = []
+## The lighthouses.
+@export var lighthouses: Array[LighthouseData] = []
+## The sights with a model of their own (RegionSights).
+@export var sights: Array[SightData] = []
+## The migration routes (DESIGN.md, section 2): another region (its id) ->
+## the place of this region where the route to it starts. Swimming out there
+## is the journey; a region is reached through the regions between.
+@export var exits: Dictionary[String, String] = {}

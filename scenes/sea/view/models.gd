@@ -49,6 +49,17 @@ const FILES := {
     "vulture": "griffon_vulture",
     "octopus": "octopus",
     "ghost_net": "ghost_net",
+    # Istria and Brijuni.
+    # PLACEHOLDER(mission-assets): Perla and the mussel boat are draft models.
+    "perla": "missions/young_loggerhead_tagged",
+    "lim_farmer": "missions/mussel_boat",
+    "turtle_hospital": "wooden_pasara_1",
+    "istria_divers": "wooden_gajeta_1",
+    "brijuni_boat": "boats/ferry_06_traditional_island_mailboat",
+    "istria_fishing": "fishing_boat",
+    "sailing_istria_1": "boats/sailboat_04_cruising_catamaran",
+    "sailing_istria_2": "sailing_boat",
+    "istria_ferry": "boats/ferry_03_fast_passenger_catamaran",
 }
 
 ## The height of the waterline above the origin of a made model (in the

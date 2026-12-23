@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/guide_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="4_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+companions = Array[String](["perla"])
+place = "istria_open_sea"
+speed = 3.5
+stay = true
+objective = "Swim with Perla out to the open sea."
+speaker = "perla"
+done_lines = Array[String](["The open sea! It smells of jellyfish and freedom. Thank you, {mira}."])
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("4_s")
+character = "turtle_hospital"
+objective = "Tell the turtle hospital."
+speaker = "turtle_hospital"
+done_lines = Array[String](["She went straight out. Every turtle we let go is a little party for us."])
+
+[resource]
+script = ExtResource("1_s")
+id = "the_turtle_hospital"
+title = "The turtle hospital"
+story = false
+giver = "turtle_hospital"
+reputation = 6
+after = "nonas_old_friend"
+offer = Array[String](["Hello, dolphin! We care for sick sea turtles here, by the old fort. This is Perla. She swallowed a fishing hook, and now she is well again.", "Today she goes home to the open sea. Will you swim with her, so she is not alone?"])
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2")])
+xp = 35
+reputation_points = 10

@@ -44,10 +44,20 @@ const TESTS := [
     ["Lighthouse", "On the south cape", "tests/sea_test/lighthouse_test.tscn"],
     ["Swing bridge", "Over the canal of Osor", "tests/sea_test/swing_bridge_test.tscn"],
     ["Boulders", "The rocks close up", "tests/rocks_test/rocks_test.tscn"],
+    ["Journey", "Along the old route to Istria", "tests/sea_test/journey_test.tscn"],
+    ["Brijuni", "Istria: the harbour of Brijuni", "tests/sea_test/istria_brijuni_test.tscn"],
+    ["Pula", "Istria: the Arena from the sea", "tests/sea_test/istria_pula_test.tscn"],
+    ["Rovinj", "Istria: St Euphemia", "tests/sea_test/istria_rovinj_test.tscn"],
+    ["Footprints", "Istria: the dinosaur shore", "tests/sea_test/istria_footprints_test.tscn"],
+    ["Porer", "Istria: the lighthouse rock", "tests/sea_test/istria_porer_test.tscn"],
+    ["Lim", "Istria: the mussel farm", "tests/sea_test/istria_lim_test.tscn"],
+    ["Jadra", "Istria: Nona's old friend", "tests/sea_test/istria_jadra_test.tscn"],
+    ["Perla", "Istria: the tagged turtle", "tests/sea_test/istria_perla_test.tscn"],
+    ["Istria autopilot", "The bot plays in Istria", "tests/sea_test/istria_autopilot_test.tscn"],
 ]
 
-const _COLUMNS := 4
-const _BUTTON := Vector2(400, 96)
+const _COLUMNS := 5
+const _BUTTON := Vector2(360, 84)
 const _GAP := 16
 
 
@@ -70,7 +80,7 @@ func _ready() -> void:
         var button := Button.new()
         button.custom_minimum_size = _BUTTON
         button.text = "%s\n%s" % [test[0], test[1]]
-        button.add_theme_font_size_override("font_size", 26)
+        button.add_theme_font_size_override("font_size", 23)
         button.pressed.connect(_start.bind("res://scenes/" + test[2]))
         grid.add_child(button)
     (grid.get_child(0) as Button).grab_focus()

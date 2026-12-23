@@ -12,17 +12,20 @@ extends SceneTree
 ##
 ## Run:
 ##   $GODOT --headless --path . --script dev/missions/probe.gd -- [--from=<place>]
-
-const REGION := "res://data/regions/losinj/region.tres"
+## (the region is that of the place: --from=brijuni measures Istria).
 
 
 func _initialize() -> void:
-    var data: RegionData = load(REGION)
-    var world := World.new(data, MissionRunner.load_catalog(), 1)
-    var from := data.home
+    var from := ""
     for arg in OS.get_cmdline_user_args():
         if arg.begins_with("--from="):
             from = arg.trim_prefix("--from=")
+    # The region of the place (place ids are unique in the whole game).
+    var region_id := Regions.of_place(from) if from != "" else Regions.HOME
+    var data := Regions.data(region_id if region_id != "" else Regions.HOME)
+    var world := World.new(data, MissionRunner.load_catalog(), 1)
+    if from == "":
+        from = data.home
     var region := world.region
     if not region.has_place(from):
         print("No place %s" % from)

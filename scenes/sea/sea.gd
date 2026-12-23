@@ -15,7 +15,6 @@ extends Node3D
 ## (scenes/tests/) instance this scene with the settings below: a new voyage,
 ## the bot at the fins, or Mira right in front of something to look at.
 
-const REGION := "res://data/regions/losinj/region.tres"
 const START := "res://scenes/start/start.tscn"
 ## Things farther than this are not drawn.
 const DRAW_REACH := 450.0
@@ -37,6 +36,8 @@ const NET_LENGTH := 20.0
 const WRECKS := [
     ["roman_wreck", "outer_coast", 75.0, 0.5],
     ["steamship_wreck", "srakane", 110.0, -0.4],
+    # The Baron Gautsch, out at sea off the Brijuni (Istria), at its place (-1).
+    ["steamship_wreck", "baron_gautsch", -1.0, 0.3],
 ]
 ## What lies beside a wreck on the bed: the model, where (in the wreck's own
 ## metres), its size and how it lies (its turn about x, y and z).
@@ -83,7 +84,7 @@ const WAKE_SHADER := preload("res://scenes/sea/view/wake.gdshader")
 ## crevice, octopus), litter, castaway for a child just fallen off a sailing boat,
 ## coast:<place> for the coast nearest to the place, pier:<n> for the side of
 ## the n-th pier, or lighthouse:<n> for the n-th lighthouse
-## (Islands.LIGHTHOUSES).
+## (RegionData.lighthouses).
 @export var start_at := ""
 ## Show the HUD (the test scenes of the views hide it, to see the sea).
 @export var shows_hud := true
@@ -134,12 +135,12 @@ var _octopuses: Dictionary = {}
 func _ready() -> void:
     _take_session()
     _set_up_resolution()
-    var data: RegionData = load(REGION)
-    world = World.new(data, MissionRunner.load_catalog(), int(Time.get_unix_time_from_system()))
-    if not new_voyage and not session.world.is_empty():
-        world.from_dict(session.world)
+    # The region of the session, or the one a journey arrives in (Journey).
+    var arriving := Journey.pending
+    Journey.pending = {}
+    world = JourneyView.make_world(self, arriving)
     world.begin()
-    if start_at != "":
+    if start_at != "" and arriving.is_empty():
         StartAt.place(world, start_at, _small_life)
     if autopilot:
         bot = Bot.new(pace)
@@ -160,6 +161,9 @@ func _ready() -> void:
     _build_vultures()
     _build_nets()
     _build_wrecks()
+    var sights := RegionSights.new()
+    add_child(sights)
+    sights.build(world.data, islands)
     mira = DolphinLook.model(session.players[0], Swimmer.LENGTH)
     add_child(mira)
     _chase = ChaseCamera.new(world.region, islands.cliffs, world.swimmer.heading)
@@ -186,13 +190,13 @@ func _ready() -> void:
     vets.build(world, islands, camera)
     add_child(CaveView.new(self))
     # The crevices are only known once the small life is built.
-    if start_at in ["crevice", "octopus", "jegi", "oki"]:
+    if start_at in ["crevice", "octopus", "jegi", "oki"] and arriving.is_empty():
         StartAt.place(world, start_at, _small_life)
     if split != null:
         add_child(split)
         split.build(self, session.players[1], islands.cliffs, vision)
-        if not new_voyage:
-            split.partner.from_dict(world, session.partner)
+        if not arriving.is_empty() or not new_voyage:
+            split.partner.from_dict(world, arriving.get("partner", session.partner))
         _apply_resolution()
 
     _build_smoothing()
@@ -204,6 +208,10 @@ func _ready() -> void:
     _hud.visible = shows_hud
     if split != null and shows_hud:
         split.show_overlay(layer)
+    if not arriving.is_empty():
+        var journey := JourneyView.new()
+        journey.clear(tr(world.data.title))
+        add_child(journey)
 
 
 ## The session to play: the one chosen on the start screen, or else the one
@@ -347,6 +355,9 @@ func _process(delta: float) -> void:
         split.step(dt)
     for event in world.take_events():
         _on_event(event)
+    # Swimming out on a migration route: the journey to the next region.
+    if Journey.pending.is_empty() and Journey.due(world) != "":
+        JourneyView.depart(self, Journey.due(world))
     _draw_mira(dt)
     if split != null:
         split.draw(dt)
@@ -569,7 +580,7 @@ func _build_wrecks() -> void:
         var at := world.region.place(place)
         var off_coast: float = wreck_of[2]
         # In from the open sea or out from the shore, to its distance.
-        for step in 20:
+        for step in 20 if off_coast >= 0.0 else 0:
             var off := world.region.distance(at) - off_coast
             if absf(off) < 2.0:
                 break

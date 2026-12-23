@@ -41,6 +41,8 @@ var _stuck_time := 0.0
 var _escape := 0.0
 var _hunting := false
 var _rng := RandomNumberGenerator.new()
+## The world it played last: after a journey (Journey) the way is another region's.
+var _world_id := 0
 
 
 func _init(how: String = "typical", choosing: String = "seeded", seed_value: int = 1) -> void:
@@ -53,6 +55,10 @@ func _init(how: String = "typical", choosing: String = "seeded", seed_value: int
 func decide(world: World, dt: float) -> void:
     supermans = 0
     holding = false
+    if world.get_instance_id() != _world_id:
+        _world_id = world.get_instance_id()
+        _way = PackedVector2Array()
+        _stuck_at = Vector2.INF
     var swimmer := world.swimmer
     if world.conversation != null:
         _talk(world, dt)
@@ -197,9 +203,17 @@ func _goal(world: World) -> Vector2:
     var target := world.target()
     if target != Vector2.INF:
         return target
+    # The story goes on in another region: back along the route (Journey).
+    var story_exit := Journey.story_exit(world)
+    if story_exit != Vector2.INF and _story_is_ready(world):
+        return story_exit
     var shell := _nearest_shell(world)
     if shell != Vector2.INF:
         return shell
+    if prefers_new and Journey.errand_exit(world) != Vector2.INF:
+        return Journey.errand_exit(world)
+    if story_exit != Vector2.INF:
+        return story_exit
     var fish := world.nearest_fish("", swimmer.position, 2000.0)
     if fish != null:
         return fish.position
@@ -207,6 +221,16 @@ func _goal(world: World) -> Vector2:
 
 
 # gdlint: enable=max-returns
+
+
+## Whether the next story mission can be offered now (her reputation, its `after`).
+func _story_is_ready(world: World) -> bool:
+    var next := world.runner.next_story()
+    return (
+        next != null
+        and world.reputation.step() >= next.reputation
+        and (next.after == "" or world.runner.is_done(next.after))
+    )
 
 
 func _wants_to_talk(world: World) -> bool:

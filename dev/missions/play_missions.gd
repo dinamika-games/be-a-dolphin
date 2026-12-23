@@ -20,7 +20,6 @@ extends SceneTree
 ##     [--pace=few|typical|many] [--seed=N] [--choices=first|second|seeded] [--every]
 ##     [--snapshots]
 
-const REGION := "res://data/regions/losinj/region.tres"
 ## The step of the game (seconds), 1/15 as in the game. `--dt=` changes it,
 ## for trials only: 0.1 was 1.5 times faster but not shown to keep the
 ## results (CONTRIBUTING.md, "Where the time of a run goes").
@@ -83,9 +82,8 @@ static func snapshot(world: World, folder: String) -> void:
 
 # gdlint: disable=max-returns
 func _play(pace: String, seed_value: int, choices: String, every: bool) -> bool:
-    var data: RegionData = load(REGION)
     var missions := MissionRunner.load_catalog()
-    var world := World.new(data, missions, seed_value)
+    var world := World.new(Regions.data(Regions.HOME), missions, seed_value)
     var bot := Bot.new(pace, choices, seed_value)
     bot.prefers_new = every
     world.begin()
@@ -151,6 +149,12 @@ func _play(pace: String, seed_value: int, choices: String, every: bool) -> bool:
                     print("    rescued somebody at %.0f s" % world.time)
                 "chose":
                     print("    chose %s (%s)" % [event["answer"], event["flag"]])
+        # The journeys between the regions (Journey).
+        var journey_to := Journey.due(world)
+        if journey_to != "":
+            world = Journey.travel(world, journey_to)
+            world.take_events()
+            print("    swam to %s at %.0f s" % [world.data.title, world.time])
         if world.runner.next_story() == null and (not every or _left(world).is_empty()):
             break
         if every and world.time >= report_at:

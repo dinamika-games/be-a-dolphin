@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/follow_step.gd" id="3_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+leader = "jadra"
+route = Array[String](["verudela", "kamenjak", "porer"])
+keep_within = 35.0
+objective = "Race Jadra round Kamenjak to the lighthouse of Porer."
+speaker = "jadra"
+done_lines = Array[String](["The lighthouse of Porer has shone for nearly two hundred years. Ships far out at sea see it and know where Istria ends."])
+
+[resource]
+script = ExtResource("1_s")
+id = "the_lighthouse_of_porer"
+title = "The lighthouse of Porer"
+story = false
+giver = "jadra"
+reputation = 6
+after = "jadras_hunt"
+offer = Array[String](["Do you see the light far to the south at night? That is Porer: a lighthouse on a rock so small there is room for nothing else.", "Race me there, round the cape of Kamenjak!"])
+steps = Array[ExtResource("2_s")]([SubResource("Res_1")])
+xp = 30
+reputation_points = 8

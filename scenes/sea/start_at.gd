@@ -10,8 +10,25 @@ extends RefCounted
 ## weever ("weever"),
 ## lobster ("lobster") or sea fan ("gorgonian"), or a child just fallen off a
 ## sailing boat ("castaway"), a thing of a mission ("toy_duck",
-## Models.MISSION_THINGS), facing it; or fainted ("vet").
+## Models.MISSION_THINGS), facing it; or fainted ("vet"); or swimming towards
+## the start of the migration route to a region, which is open ("route:<region>",
+## Journey).
 static func place(world: World, what: String, small_life: SmallLife) -> void:
+    if what.begins_with("route:") and world.data.exits.has(what.substr(6)):
+        var to := what.substr(6)
+        # The region opened, as by the mission that opens it.
+        for mission in world.runner.catalog:
+            if mission.opens_region == to:
+                world.runner.done[mission.id] = 1
+        var exit := world.region.place(world.data.exits[to])
+        var back := (world.region.place(world.data.home) - exit).normalized()
+        var from := world.region.to_sea(exit + back * (Journey.LEAVE + 20.0), 4.0)
+        world.swimmer.position = from
+        var ahead := exit - from
+        world.swimmer.heading = atan2(ahead.x, ahead.y)
+        # Gliding on to the route by herself.
+        world.swimmer.speed = 0.9
+        return
     if what == "vet":  # Hurt too badly at once: the nearest veterinarian treats her.
         world.care.hurt(world, Care.HEALTH)
         return
@@ -46,11 +63,9 @@ static func place(world: World, what: String, small_life: SmallLife) -> void:
         world.swimmer.heading = atan2(to.x, to.y)
         world.swimmer.speed = 0.0
         return
-    if what.begins_with("lighthouse:") and int(what.substr(11)) < Islands.LIGHTHOUSES.size():
-        target = (
-            Islands
-            . lighthouse_spot(world.region, Islands.LIGHTHOUSES[int(what.substr(11))][1], 4.0)[0]
-        )
+    if what.begins_with("lighthouse:") and int(what.substr(11)) < world.data.lighthouses.size():
+        var lighthouse := world.data.lighthouses[int(what.substr(11))]
+        target = Islands.lighthouse_spot(world.region, lighthouse.near, 4.0)[0]
         away = 40.0
     if what == "jelly" and not world.drifters.jellies.is_empty():
         target = world.drifters.jellies[0]

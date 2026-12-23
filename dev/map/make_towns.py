@@ -140,7 +140,12 @@ PALETTES: Dict[str, List[str]] = {
 #: their buildings (south, west, north, east), how far around the middle they
 #: reach (real metres), how many houses at most, and the landmarks (the model in
 #: assets/models/landmarks/, the way of OpenStreetMap it stands for and, if
-#: not the nearest, the water it looks over: longitude, latitude).
+#: not the nearest, the water it looks over: longitude, latitude); and the
+#: region they are in (without one: Lošinj). A town's name is the place of the
+#: region it stands by.
+#:
+#: PLACEHOLDER(town-houses): the towns of Istria are built of the kits of
+#: Lošinj until their own kits exist (expected 2026-12-24).
 TOWNS: Dict[str, dict] = {
     "veli_losinj": {
         "middle": (14.5015, 44.5215),
@@ -209,6 +214,52 @@ TOWNS: Dict[str, dict] = {
         "reach": 700.0,
         "houses": 45,
         "landmarks": [("unije_st_andrew", 712271205)],
+    },
+    # Istria and Brijuni. PLACEHOLDER(town-houses): Lošinj's kits.
+    "fazana": {
+        "region": "istria",
+        "middle": (13.8030, 44.9275),
+        "style": "village",
+        "boxes": {"fazana": (44.921, 13.797, 44.933, 13.812)},
+        "reach": 550.0,
+        "houses": 45,
+        "landmarks": [],
+    },
+    "brijuni": {
+        "region": "istria",
+        "middle": (13.7640, 44.9145),
+        "style": "village",
+        "boxes": {"brijuni": (44.906, 13.760, 44.918, 13.778)},
+        "reach": 900.0,
+        "houses": 15,
+        "landmarks": [],
+    },
+    "pula": {
+        "region": "istria",
+        "middle": (13.8430, 44.8725),
+        "style": "losinj",
+        "boxes": {"pula": (44.862, 13.834, 44.882, 13.853)},
+        "reach": 900.0,
+        "houses": 100,
+        "landmarks": [],
+    },
+    "rovinj": {
+        "region": "istria",
+        "middle": (13.6330, 45.0820),
+        "style": "losinj",
+        "boxes": {"rovinj": (45.076, 13.627, 45.088, 13.645)},
+        "reach": 650.0,
+        "houses": 100,
+        "landmarks": [],
+    },
+    "medulin": {
+        "region": "istria",
+        "middle": (13.9320, 44.8190),
+        "style": "village",
+        "boxes": {"medulin": (44.812, 13.924, 44.826, 13.942)},
+        "reach": 550.0,
+        "houses": 40,
+        "landmarks": [],
     },
 }
 
@@ -575,6 +626,8 @@ def main() -> None:
     # What stands already, in every town (their spread may meet).
     placed: List[Box] = []
     for town, spec in TOWNS.items():
+        if spec.get("region", "losinj") != args.region:
+            continue
         rng = random.Random(town)
         style = spec["style"]
         elements: Dict[int, dict] = {}

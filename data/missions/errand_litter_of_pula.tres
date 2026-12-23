@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/collect_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="4_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+thing = "litter"
+place = "pula_mouth"
+count = 4
+spread = 60.0
+objective = "Pick up the litter in front of Pula: {picked} of {count}."
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("4_s")
+character = "turtle_hospital"
+objective = "Bring it to the turtle hospital."
+speaker = "turtle_hospital"
+done_lines = Array[String](["Four bags fewer. Perla's cousins say thank you."])
+
+[resource]
+script = ExtResource("1_s")
+id = "litter_of_pula"
+title = "Litter of Pula"
+story = false
+giver = "turtle_hospital"
+reputation = 6
+after = "the_turtle_hospital"
+offer = Array[String](["A big harbour makes a lot of litter. A turtle thinks a floating bag is a jellyfish, and eats it.", "Bring us what you find in front of Pula, please."])
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2")])
+xp = 20
+reputation_points = 6
+again_after = 300.0

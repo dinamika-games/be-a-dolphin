@@ -30,6 +30,8 @@ static func to_dict(world: World) -> Dictionary:
         "found": world.found.keys(),
         "pages": world.pages.keys(),
         "homes": homes,
+        # Where the characters of the other regions live, by region (Journey).
+        "homes_elsewhere": (world.get_meta("homes_elsewhere", {}) as Dictionary).duplicate(true),
         "swum": world.swimmer.swum,
         "health": world.care.health,
     }
@@ -67,6 +69,9 @@ static func from_dict(world: World, saved: Dictionary) -> void:
             var creature: Creature = world.characters[id]
             creature.home = Vector2(float(home[0]), float(home[1]))
             creature.position = world.region.to_sea(creature.home, 4.0)
+    var elsewhere: Dictionary = (saved.get("homes_elsewhere", {}) as Dictionary).duplicate(true)
+    elsewhere.erase(world.data.id)
+    world.set_meta("homes_elsewhere", elsewhere)
     world.runner.from_dict(saved.get("missions", {}), world)
     world.update_reputation_ceiling()
     world.apply_body()

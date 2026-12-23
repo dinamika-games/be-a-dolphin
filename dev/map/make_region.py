@@ -77,8 +77,67 @@ REGIONS: Dict[str, dict] = {
             "ilovik": (14.5560, 44.4610),
             "ilovik_meadow": (14.5400, 44.4700),
             "open_sea": (14.2000, 44.5500),
+            # Where the old route to Istria starts (RegionData.exits): out in
+            # the open water north-east of Veli Lošinj, near the pod (a mission
+            # is a few minutes and some 25 supermans).
+            "route_istria": (14.5520, 44.5520),
         },
-    }
+    },
+    # Istria and Brijuni (MISSIONS.md, 50-59): the south-west of Istria from
+    # the Lim channel to Cape Kamenjak, with the Brijuni.
+    "istria": {
+        "box": (13.50, 44.73, 14.06, 45.16),
+        # Twelve times smaller, not eight: the coast of Istria is long, and the
+        # places of its missions (the Brijuni, Kamenjak, Porer, Rovinj, Lim)
+        # lie farther apart than Lošinj's; at 1:8 the race to Porer was 3.4 km
+        # by water and some 60 supermans, at 1:12 it is 2.2 km.
+        "scale": 12.0,
+        "despike": True,
+        # The coast of the mainland leaves the box twice: closed round the
+        # corners of the box (the land on its left), not straight across.
+        "close": "box",
+        "names": {
+            "Istria": [(13.85, 45.00)],
+            "Veli Brijun": [(13.765, 44.915)],
+            "Mali Brijun": [(13.738, 44.934)],
+            "Sveta Katarina": [(13.628, 45.077)],
+            "Sveti Andrija": [(13.618, 45.062)],
+        },
+        # Rocks too small for the coastline of OpenStreetMap: the name, where
+        # (longitude, latitude) and the radius in metres of the game (larger
+        # than the real one, to stand a lighthouse on).
+        "rocks": {"Porer": ((13.9919, 44.7578), 11.0)},
+        "places": {
+            "brijuni": (13.7730, 44.9100),
+            # The footprints on the south shore of Veli Brijun, near the harbour.
+            "brijuni_footprints": (13.7770, 44.9015),
+            # Round the big island, along which Jadra shows the way to them.
+            "brijuni_north": (13.7560, 44.9330),
+            "brijuni_west": (13.7200, 44.9040),
+            "fazana": (13.8000, 44.9280),
+            "pula": (13.8330, 44.8740),
+            "pula_mouth": (13.8060, 44.8720),
+            "verudela": (13.8330, 44.8330),
+            # The open sea west of Verudela, where Perla goes home.
+            "istria_open_sea": (13.7600, 44.8350),
+            "kamenjak": (13.9050, 44.7640),
+            "porer": (13.9919, 44.7545),
+            "rovinj": (13.6250, 45.0820),
+            "baron_gautsch": (13.5790, 44.9380),
+            # The mussel farm, in the channel (some 30 m wide at 1:12, too
+            # narrow to herd a shoal along: the_mussels_of_lim herds it from
+            # the wide mouth out to the open sea).
+            "lim_channel": (13.6456, 45.1459),
+            "lim_mouth": (13.6050, 45.1280),
+            "lim_open_sea": (13.5670, 45.1250),
+            "medulin": (13.9300, 44.8100),
+            # Where the old route to Lošinj and Cres starts (RegionData.exits):
+            # in the channel south of the Brijuni, past which it runs by Pula and
+            # Porer to the south-east (near the Brijuni rather than at the edge
+            # of the box: a mission is a few minutes and some 25 supermans).
+            "route_losinj": (13.7850, 44.8450),
+        },
+    },
 }
 
 #: A place is this far out from the coast, at least (metres of the game).
@@ -268,6 +327,121 @@ def to_sea(point: Point, rings: Sequence[Sequence[Point]]) -> Point:
     )
 
 
+# The sharpest corner a coast keeps (degrees): a sharper one is a spike, a pier
+# or a dock a few metres wide pressed by the scale into a slit, which the land
+# draws as a shard of water.
+SHARPEST = 25.0
+
+
+def despike(points: List[Point]) -> List[Point]:
+    """Drop the corners sharper than SHARPEST, until none is left."""
+    points = list(points)
+    removed = True
+    while removed and len(points) > 3:
+        removed = False
+        for k in range(len(points)):
+            a, b, c = points[k - 1], points[k], points[(k + 1) % len(points)]
+            u = (a[0] - b[0], a[1] - b[1])
+            v = (c[0] - b[0], c[1] - b[1])
+            lengths = math.hypot(*u) * math.hypot(*v)
+            if lengths < 1e-9:
+                points.pop(k)
+                removed = True
+                break
+            cosine = max(-1.0, min(1.0, (u[0] * v[0] + u[1] * v[1]) / lengths))
+            if math.degrees(math.acos(cosine)) < SHARPEST:
+                points.pop(k)
+                removed = True
+                break
+    return points
+
+
+def untangle(points: List[Point]) -> List[Point]:
+    """Cut off the small loops where the simplified coast crosses itself (the
+    land of the game would have holes there)."""
+
+    def side(a: Point, b: Point, c: Point) -> float:
+        return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+
+    points = list(points)
+    crossed = True
+    while crossed:
+        crossed = False
+        n = len(points)
+        for a in range(n):
+            p1, p2 = points[a], points[(a + 1) % n]
+            for b in range(a + 2, n):
+                if a == 0 and b == n - 1:
+                    continue
+                p3, p4 = points[b], points[(b + 1) % n]
+                d1, d2 = side(p3, p4, p1), side(p3, p4, p2)
+                d3, d4 = side(p1, p2, p3), side(p1, p2, p4)
+                if d1 * d2 < 0.0 and d3 * d4 < 0.0:
+                    t = d1 / (d1 - d2)
+                    cross = (
+                        round(p1[0] + (p2[0] - p1[0]) * t, 2),
+                        round(p1[1] + (p2[1] - p1[1]) * t, 2),
+                    )
+                    if b - a <= n // 2:
+                        points = points[: a + 1] + [cross] + points[b + 1 :]
+                    else:
+                        points = [cross] + points[a + 1 : b + 1]
+                    crossed = True
+                    break
+            if crossed:
+                break
+    return points
+
+
+def close_round_box(chain: List[Point], box: Sequence[float]) -> List[Point]:
+    """Close a chain cut by the box along a rectangle around it, counter-clockwise
+    from its end to its start, so that the land (on the left of the coastline)
+    is inside the ring."""
+    west, south, east, north = box
+    margin = 0.5
+    w, s, e, n = west - margin, south - margin, east + margin, north + margin
+    # The rectangle's corners counter-clockwise, from the south-east one.
+    corners = [(e, s), (e, n), (w, n), (w, s)]
+    perimeter = 2.0 * ((e - w) + (n - s))
+
+    def along(p: Point) -> float:
+        """Where on the rectangle (counter-clockwise from the south-east corner)
+        the point nearest to p is."""
+        x, y = min(max(p[0], w), e), min(max(p[1], s), n)
+        sides = [abs(x - e), abs(y - n), abs(x - w), abs(y - s)]
+        side = sides.index(min(sides))
+        if side == 0:
+            return y - s
+        if side == 1:
+            return (n - s) + (e - x)
+        if side == 2:
+            return (n - s) + (e - w) + (n - y)
+        return 2.0 * (n - s) + (e - w) + (x - w)
+
+    def point_at(t: float) -> Point:
+        t %= perimeter
+        if t < n - s:
+            return (e, s + t)
+        t -= n - s
+        if t < e - w:
+            return (e - t, n)
+        t -= e - w
+        if t < n - s:
+            return (w, n - t)
+        t -= n - s
+        return (w + t, s)
+
+    start, end = along(chain[0]), along(chain[-1])
+    span = (start - end) % perimeter
+    walk = [point_at(end)]
+    corner_at = [0.0, n - s, (n - s) + (e - w), 2.0 * (n - s) + (e - w)]
+    for k, at in sorted(enumerate(corner_at), key=lambda c: (c[1] - end) % perimeter):
+        if 0.0 < (at - end) % perimeter < span:
+            walk.append(corners[k])
+    walk.append(point_at(start))
+    return chain + walk + [chain[0]]
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
@@ -296,7 +470,10 @@ def main() -> None:
     rings, open_chains = chains(ways)
     # A chain cut by the box (Cres, to the north) is closed straight across,
     # outside the box; clipping then runs the cut along the edge of the box.
-    rings.extend(chain + [chain[0]] for chain in open_chains)
+    if region.get("close") == "box":
+        rings.extend(close_round_box(chain, box) for chain in open_chains)
+    else:
+        rings.extend(chain + [chain[0]] for chain in open_chains)
 
     islands = []
     for ring in rings:
@@ -305,15 +482,32 @@ def main() -> None:
             continue
         points = [project(p) for p in cut]
         points = douglas_peucker(points + [points[0]], SIMPLIFY)[:-1]
-        if len(points) < 3 or abs(area(points)) < SMALLEST:
-            continue
-        if area(points) < 0.0:
-            points.reverse()
+        if region.get("despike"):
+            points = despike(untangle(points))
         name = ""
         for candidate, labels in region["names"].items():
             if any(contains(cut, at) for at in labels):
                 name = candidate
+        # A named rock is kept however small (the lighthouse of Porer).
+        if len(points) < 3 or (abs(area(points)) < SMALLEST and not name):
+            continue
+        if area(points) < 0.0:
+            points.reverse()
         islands.append({"name": name, "points": [list(p) for p in points]})
+    for name, (at, radius) in region.get("rocks", {}).items():
+        middle_of_rock = project(at)
+        ring = []
+        for k in range(12):
+            # A little irregular, as a rock is.
+            r = radius * (1.0 + 0.18 * math.sin(k * 2.3) + 0.1 * math.cos(k * 3.7))
+            angle = 2.0 * math.pi * k / 12
+            ring.append(
+                [
+                    round(middle_of_rock[0] + math.cos(angle) * r, 2),
+                    round(middle_of_rock[1] + math.sin(angle) * r, 2),
+                ]
+            )
+        islands.append({"name": name, "points": ring})
     islands.sort(key=lambda island: -abs(area(island["points"])))
 
     places = {}

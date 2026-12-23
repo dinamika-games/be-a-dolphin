@@ -91,7 +91,10 @@ func _init(region: Region) -> void:
     arches = RockArches.build(
         region, load(arches_path) as ArchesData if ResourceLoader.exists(arches_path) else null
     )
-    var names := Array(DirAccess.get_files_at(folder + "/caves"))
+    # (A region without caves has no folder of them.)
+    var names: Array = []
+    if DirAccess.dir_exists_absolute(folder + "/caves"):
+        names = Array(DirAccess.get_files_at(folder + "/caves"))
     names.sort()
     for file: String in names:
         # An exported game lists its resources as .remap.

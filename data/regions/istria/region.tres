@@ -1,0 +1,362 @@
+[gd_resource type="Resource" script_class="RegionData" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/region_data.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/data/character_data.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/data/ground.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/data/treasure.gd" id="4_s"]
+[ext_resource type="Script" path="res://scenes/missions/data/town_data.gd" id="5_s"]
+[ext_resource type="Script" path="res://scenes/missions/data/lighthouse_data.gd" id="6_s"]
+[ext_resource type="Script" path="res://scenes/missions/data/sight_data.gd" id="7_s"]
+
+[sub_resource type="Resource" id="Character_jadra"]
+script = ExtResource("2_s")
+id = "jadra"
+name = "Jadra"
+pod = "brijuni"
+home = "brijuni"
+length = 2.9
+colour = Color(0.38, 0.44, 0.5, 1)
+nick = 4
+cruise = 6.0
+top = 11.0
+greetings = Array[String](["Welcome to the Brijuni, little one. Swim where you like.", "Nona's grandchild! My whole pod talks of you, {mira}."])
+greeting_steps = Array[int]([1, 7])
+
+[sub_resource type="Resource" id="Character_perla"]
+script = ExtResource("2_s")
+id = "perla"
+name = "Perla"
+kind = "turtle"
+home = "verudela"
+length = 0.8
+colour = Color(0.6, 0.42, 0.25, 1)
+cruise = 1.6
+top = 4.0
+greetings = Array[String](["The hook is gone, and I feel as light as a jellyfish!"])
+greeting_steps = Array[int]([1])
+
+[sub_resource type="Resource" id="Character_turtle_hospital"]
+script = ExtResource("2_s")
+id = "turtle_hospital"
+name = "The turtle hospital"
+kind = "boat"
+home = "verudela"
+length = 7.0
+colour = Color(0.92, 0.96, 1.0, 1)
+cruise = 4.0
+top = 7.0
+greetings = Array[String](["Hello, dolphin! We care for the sick sea turtles here, in the old fort."])
+greeting_steps = Array[int]([1])
+
+[sub_resource type="Resource" id="Character_istria_divers"]
+script = ExtResource("2_s")
+id = "istria_divers"
+name = "The divers of Rovinj"
+kind = "boat"
+home = "rovinj"
+length = 8.0
+colour = Color(0.95, 0.95, 0.95, 1)
+cruise = 4.5
+top = 7.0
+greetings = Array[String](["Off Rovinj lie old ships. We dive to see them."])
+greeting_steps = Array[int]([1])
+
+[sub_resource type="Resource" id="Character_lim_farmer"]
+script = ExtResource("2_s")
+id = "lim_farmer"
+name = "The mussel farmer of Lim"
+kind = "boat"
+home = "lim_channel"
+length = 8.5
+colour = Color(0.85, 0.3, 0.2, 1)
+cruise = 3.5
+top = 5.0
+greetings = Array[String](["Mussels and oysters, the best of Istria. Grown on ropes, in clean water."])
+greeting_steps = Array[int]([1])
+
+[sub_resource type="Resource" id="Character_brijuni_boat"]
+script = ExtResource("2_s")
+id = "brijuni_boat"
+name = "The boat to the Brijuni"
+kind = "boat"
+home = "fazana"
+route = Array[String](["fazana", "brijuni"])
+length = 23.0
+beam = 5.9
+colour = Color(1, 1, 1, 1)
+cruise = 5.0
+top = 6.0
+
+[sub_resource type="Resource" id="Character_istria_fishing"]
+script = ExtResource("2_s")
+id = "istria_fishing"
+name = "A fishing boat"
+kind = "boat"
+home = "medulin"
+route = Array[String](["medulin", "kamenjak", "porer", "kamenjak"])
+length = 8.0
+colour = Color(0.95, 0.95, 0.92, 1)
+cruise = 4.0
+top = 6.0
+
+[sub_resource type="Resource" id="Character_sailing_istria_1"]
+script = ExtResource("2_s")
+id = "sailing_istria_1"
+name = "A sailing boat"
+kind = "boat"
+home = "verudela"
+route = Array[String](["verudela", "istria_open_sea", "brijuni_footprints", "kamenjak"])
+length = 11.0
+beam = 6.0
+colour = Color(1, 1, 1, 1)
+cruise = 5.5
+top = 7.0
+
+[sub_resource type="Resource" id="Character_sailing_istria_2"]
+script = ExtResource("2_s")
+id = "sailing_istria_2"
+name = "A sailing boat"
+kind = "boat"
+home = "rovinj"
+route = Array[String](["rovinj", "baron_gautsch", "istria_open_sea", "baron_gautsch"])
+length = 10.0
+colour = Color(1, 1, 1, 1)
+cruise = 5.5
+top = 7.0
+
+[sub_resource type="Resource" id="Character_istria_ferry"]
+script = ExtResource("2_s")
+id = "istria_ferry"
+name = "The catamaran of Pula"
+kind = "boat"
+home = "pula"
+route = Array[String](["pula", "istria_open_sea", "baron_gautsch", "istria_open_sea"])
+length = 34.0
+beam = 10.1
+colour = Color(1, 1, 1, 1)
+cruise = 8.0
+top = 10.0
+
+[sub_resource type="Resource" id="Res_11"]
+script = ExtResource("3_s")
+fish = "mullet"
+place = "fazana"
+count = 8
+radius = 18.0
+
+[sub_resource type="Resource" id="Res_12"]
+script = ExtResource("3_s")
+fish = "mullet"
+place = "verudela"
+count = 6
+radius = 18.0
+
+[sub_resource type="Resource" id="Res_13"]
+script = ExtResource("3_s")
+fish = "sea_bream"
+place = "lim_channel"
+count = 8
+radius = 20.0
+
+[sub_resource type="Resource" id="Res_14"]
+script = ExtResource("3_s")
+fish = "sardine"
+place = "istria_open_sea"
+count = 14
+radius = 24.0
+
+[sub_resource type="Resource" id="Res_15"]
+script = ExtResource("3_s")
+fish = "garfish"
+place = "brijuni"
+count = 6
+radius = 18.0
+
+[sub_resource type="Resource" id="Res_16"]
+script = ExtResource("3_s")
+fish = "flatfish"
+place = "medulin"
+count = 5
+radius = 16.0
+
+[sub_resource type="Resource" id="Res_17"]
+script = ExtResource("3_s")
+fish = "hake"
+place = "baron_gautsch"
+count = 5
+radius = 18.0
+
+[sub_resource type="Resource" id="Res_18"]
+script = ExtResource("3_s")
+fish = "sea_bream"
+place = "rovinj"
+count = 6
+radius = 18.0
+
+[sub_resource type="Resource" id="Res_19"]
+script = ExtResource("3_s")
+fish = "sea_bream"
+place = "kamenjak"
+count = 6
+radius = 18.0
+
+[sub_resource type="Resource" id="Res_20"]
+script = ExtResource("3_s")
+fish = "mullet"
+place = "lim_mouth"
+count = 6
+radius = 18.0
+
+[sub_resource type="Resource" id="Res_21"]
+script = ExtResource("4_s")
+id = "verige_amphora"
+name = "a Roman amphora from the bay of Verige"
+place = "brijuni_footprints"
+recipient = "istria_divers"
+reputation = 5
+xp = 20
+reputation_points = 5
+fact = "The Romans built a great villa by the bay of Verige on Veli Brijun; its ruins stand there still."
+
+[sub_resource type="Resource" id="Res_22"]
+script = ExtResource("4_s")
+id = "gautsch_porthole"
+name = "a brass porthole of the Baron Gautsch"
+place = "baron_gautsch"
+recipient = "istria_divers"
+reputation = 7
+xp = 25
+reputation_points = 6
+fact = "The Baron Gautsch was a passenger steamer; she sank off the Brijuni in 1914 and is now a reef."
+
+[sub_resource type="Resource" id="Town_pula"]
+script = ExtResource("5_s")
+place = "pula"
+houses = 100
+reach = 260.0
+piers = 3
+pier_reach = 180.0
+
+[sub_resource type="Resource" id="Town_rovinj"]
+script = ExtResource("5_s")
+place = "rovinj"
+houses = 100
+reach = 220.0
+piers = 2
+pier_reach = 140.0
+
+[sub_resource type="Resource" id="Town_fazana"]
+script = ExtResource("5_s")
+place = "fazana"
+houses = 45
+reach = 150.0
+piers = 2
+pier_reach = 100.0
+
+[sub_resource type="Resource" id="Town_medulin"]
+script = ExtResource("5_s")
+place = "medulin"
+houses = 40
+reach = 140.0
+piers = 1
+pier_reach = 90.0
+
+[sub_resource type="Resource" id="Town_brijuni"]
+script = ExtResource("5_s")
+place = "brijuni"
+houses = 15
+reach = 90.0
+piers = 1
+pier_reach = 70.0
+
+[sub_resource type="Resource" id="Res_28"]
+script = ExtResource("6_s")
+model = "lighthouse_3"
+near = Vector2(1368, -1753)
+
+[sub_resource type="Resource" id="Res_29"]
+script = ExtResource("6_s")
+model = "lighthouse_6"
+near = Vector2(821, -1659)
+
+[sub_resource type="Resource" id="Res_30"]
+script = ExtResource("6_s")
+model = "lighthouse_2"
+near = Vector2(-1078, 1231)
+
+[sub_resource type="Resource" id="Res_31"]
+script = ExtResource("6_s")
+model = "lighthouse_4"
+near = Vector2(-62, -433)
+
+[sub_resource type="Resource" id="Res_32"]
+script = ExtResource("7_s")
+model = "missions/pula_arena"
+place = "pula"
+inland = 70.0
+along = 40.0
+size = 70.0
+sink = 0.5
+
+[sub_resource type="Resource" id="Res_33"]
+script = ExtResource("7_s")
+model = "missions/rovinj_st_euphemia"
+place = "rovinj"
+inland = 35.0
+size = 40.0
+sink = 0.5
+
+[sub_resource type="Resource" id="Res_34"]
+script = ExtResource("7_s")
+model = "missions/dinosaur_footprints"
+place = "brijuni_footprints"
+inland = 3.0
+size = 6.0
+sink = 0.6
+
+[sub_resource type="Resource" id="Res_35"]
+script = ExtResource("7_s")
+model = "missions/mussel_farm"
+place = "lim_channel"
+inland = -22.0
+along = 40.0
+size = 24.0
+sink = 0.1
+
+[resource]
+script = ExtResource("1_s")
+id = "istria"
+title = "Istria and Brijuni"
+home = "brijuni"
+coves = Array[String](["fazana", "verudela", "medulin"])
+open_sea = "istria_open_sea"
+vets = Array[String](["fazana", "pula", "rovinj", "medulin", "verudela", "brijuni", "kamenjak"])
+pod_size = 6
+blooms = Dictionary[String, int]({
+"istria_open_sea": 16
+})
+seahorses = Dictionary[String, int]({
+"fazana": 4
+})
+pen_shells = Dictionary[String, int]({
+"brijuni": 4
+})
+lobsters = Dictionary[String, int]({
+"kamenjak": 3
+})
+weevers = Dictionary[String, int]({
+"medulin": 3
+})
+gorgonians = Dictionary[String, int]({
+"kamenjak": 8,
+"porer": 5
+})
+characters = Array[ExtResource("2_s")]([SubResource("Character_jadra"), SubResource("Character_perla"), SubResource("Character_turtle_hospital"), SubResource("Character_istria_divers"), SubResource("Character_lim_farmer"), SubResource("Character_brijuni_boat"), SubResource("Character_istria_fishing"), SubResource("Character_sailing_istria_1"), SubResource("Character_sailing_istria_2"), SubResource("Character_istria_ferry")])
+grounds = Array[ExtResource("3_s")]([SubResource("Res_11"), SubResource("Res_12"), SubResource("Res_13"), SubResource("Res_14"), SubResource("Res_15"), SubResource("Res_16"), SubResource("Res_17"), SubResource("Res_18"), SubResource("Res_19"), SubResource("Res_20")])
+treasures = Array[ExtResource("4_s")]([SubResource("Res_21"), SubResource("Res_22")])
+towns = Array[ExtResource("5_s")]([SubResource("Town_pula"), SubResource("Town_rovinj"), SubResource("Town_fazana"), SubResource("Town_medulin"), SubResource("Town_brijuni")])
+lighthouses = Array[ExtResource("6_s")]([SubResource("Res_28"), SubResource("Res_29"), SubResource("Res_30"), SubResource("Res_31")])
+sights = Array[ExtResource("7_s")]([SubResource("Res_32"), SubResource("Res_33"), SubResource("Res_34"), SubResource("Res_35")])
+exits = Dictionary[String, String]({
+"losinj": "route_losinj"
+})

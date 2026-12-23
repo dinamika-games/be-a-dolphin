@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/follow_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="4_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+leader = "jadra"
+route = Array[String](["brijuni_north", "brijuni_west", "brijuni_footprints"])
+keep_within = 40.0
+objective = "Follow Jadra round the big island."
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("4_s")
+place = "brijuni_footprints"
+radius = 15.0
+objective = "Swim to the shore of the footprints."
+done_lines = Array[String](["Three toes, as big as a dolphin's head, pressed into the flat rock by the water."])
+
+[sub_resource type="Resource" id="Res_3"]
+script = ExtResource("4_s")
+character = "jadra"
+objective = "Tell Jadra what you saw."
+speaker = "jadra"
+done_lines = Array[String](["Dinosaurs walked here, on a muddy shore, more than a hundred million years ago. The mud turned to stone, and kept their steps."])
+
+[resource]
+script = ExtResource("1_s")
+id = "the_dinosaur_shore"
+title = "The dinosaur shore"
+story = false
+giver = "jadra"
+reputation = 5
+after = "nonas_old_friend"
+offer = Array[String](["Come, I will show you something your grandmother never believed.", "On the shore of the big island there are footprints in the stone. Huge ones. Swim along the shore and look!"])
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2"), SubResource("Res_3")])
+xp = 30
+reputation_points = 8

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="3_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+character = "nona"
+objective = "Bring Jadra's whistle home to Nona."
+speaker = "nona"
+done_lines = Array[String](["Jadra's whistle... I had almost forgotten how it goes. Next summer, then. I will be waiting."])
+
+[resource]
+script = ExtResource("1_s")
+id = "jadras_story"
+title = "Jadra's story"
+story = false
+giver = "jadra"
+reputation = 8
+after = "the_baron_gautsch"
+offer = Array[String](["When Nona and I were young, we swore to meet every summer. Then she had a pod to lead, and I had mine, and the summers went by.", "Take her my whistle, {mira}. Tell her: next summer, I come south."])
+steps = Array[ExtResource("2_s")]([SubResource("Res_1")])
+xp = 40
+reputation_points = 10
