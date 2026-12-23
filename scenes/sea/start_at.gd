@@ -9,7 +9,8 @@ extends RefCounted
 ## first jellyfish ("jelly"), seahorse ("seahorse"), pen shell ("pen_shell"),
 ## weever ("weever"),
 ## lobster ("lobster") or sea fan ("gorgonian"), or a child just fallen off a
-## sailing boat ("castaway"), facing it; or fainted ("vet").
+## sailing boat ("castaway"), a thing of a mission ("toy_duck",
+## Models.MISSION_THINGS), facing it; or fainted ("vet").
 static func place(world: World, what: String, small_life: SmallLife) -> void:
     if what == "vet":  # Hurt too badly at once: the nearest veterinarian treats her.
         world.care.hurt(world, Care.HEALTH)
@@ -87,6 +88,13 @@ static func place(world: World, what: String, small_life: SmallLife) -> void:
             if thing["kind"] == "litter" and (target == Vector2.INF or nearer):
                 target = at
         away = 5.0
+    elif Models.MISSION_THINGS.has(what):
+        # A thing of a mission (the yellow duck), laid ahead of Mira: to look at
+        # its model, a PLACEHOLDER(mission-assets) until the made one comes.
+        target = world.region.to_sea(world.swimmer.position + world.swimmer.forward() * 14.0, 4.0)
+        world.things.append({"kind": what, "id": what, "position": target})
+        # Not so near that she picks it up at once.
+        away = 9.0
     elif what in ["crevice", "octopus"]:
         return
     elif what == "gorgonian" and not world.drifters.gorgonians.is_empty():

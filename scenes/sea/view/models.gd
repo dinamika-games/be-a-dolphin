@@ -107,6 +107,69 @@ const TREASURES := {
     "box": ["sailor_box", 2.0, false],
 }
 
+## The models of the missions 42 to 200 (MISSION_PROMPTS.md, M1 to M44) lie in
+## assets/models/missions/, under the names of the prompts.
+const MISSIONS := "missions/"
+## PLACEHOLDER(mission-assets): every model of assets/models/missions/ is a
+## procedural low-poly draft (2026-12-23), until the better ones are made
+## (expected 2026-12-27). To replace one: overwrite its .glb under the same
+## name, check its size, waterline and facing (+Z front) in its test scene,
+## tune its scale where it is used (search PLACEHOLDER(mission-assets)), and
+## take its name out of this list; when the list is empty, delete it.
+const PLACEHOLDERS: Array[String] = [
+    "bluefin_tuna",
+    "brass_compass",
+    "carrack",
+    "castaway_adult",
+    "clay_lamp",
+    "cruise_ship",
+    "dentex",
+    "devil_ray",
+    "dinosaur_footprints",
+    "diving_helmet",
+    "diving_mask",
+    "dubrovnik_walls",
+    "dusky_grouper",
+    "eleonoras_falcon",
+    "falkusa",
+    "farm_float",
+    "fin_whale",
+    "fishing_lamp",
+    "ghost_net_wall",
+    "greek_amphora",
+    "kayak_paddle",
+    "komiza_kastel",
+    "lovrijenac_fortress",
+    "mediterranean_shag",
+    "mljet_st_mary_monastery",
+    "monk_seal",
+    "monk_seal_pup",
+    "moray_eel",
+    "mussel_boat",
+    "mussel_farm",
+    "ocean_sunfish",
+    "pilot_boat",
+    "pula_arena",
+    "ranger_boat",
+    "red_coral",
+    "rovinj_st_euphemia",
+    "salema",
+    "sea_kayak",
+    "sibenik_st_james_cathedral",
+    "sponge_boat",
+    "st_nicholas_fortress",
+    "striped_dolphin",
+    "toy_duck",
+    "young_loggerhead_tagged",
+]
+## The things of the missions which have a model (a CollectStep's `thing`):
+## the file and its scale (the duck of 12 cm is drawn 1 m long, to be seen
+## from afar). They float upright, their bottom at the water line.
+const MISSION_THINGS := {
+    # PLACEHOLDER(mission-assets): the draft duck; recheck the scale with the made one.
+    "toy_duck": ["missions/toy_duck", 8.0],
+}
+
 ## The kinds whose model has variants (assets/models/<folder>/<file>_02..06.glb,
 ## their parts named as the model's, after the file's name): a creature of the
 ## kind (not a character, who has its own) gets one of them, or the model.
@@ -635,6 +698,19 @@ static func thing(kind: String, id := "") -> Node3D:
             )
             (glint.material_override as StandardMaterial3D).emission_enabled = true
             (glint.material_override as StandardMaterial3D).emission = Color(1, 0.9, 0.4)
+            return root
+    if MISSION_THINGS.has(kind):
+        var path := "%s/%s.glb" % [DIRECTORY, MISSION_THINGS[kind][0]]
+        if ResourceLoader.exists(path):
+            var model: Node3D = (load(path) as PackedScene).instantiate()
+            var size: float = MISSION_THINGS[kind][1]
+            model.scale = Vector3.ONE * size
+            # Sitting a little in the water, turned a little, as a thing adrift.
+            # PLACEHOLDER(mission-assets): the sink (1 % of the size) suits the
+            # draft duck, whose bottom is at its origin; recheck with the made ones.
+            model.position = Vector3(0.0, -0.01 * size, 0.0)
+            model.rotation = Vector3(0.0, float(absi(hash(id)) % 628) / 100.0, 0.0)
+            root.add_child(model)
             return root
     if kind == "shiny":
         # A lost spoon or ring on the sand, glinting.

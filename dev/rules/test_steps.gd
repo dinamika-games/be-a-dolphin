@@ -6,7 +6,8 @@ extends SceneTree
 ## a place (LeapStep), a ride on a ferry's bow wave (BowRideStep, never hit by
 ## it), and things only counted, not taken (CollectStep.take: the seahorses
 ## and the pen shells of the meadow stay, things laid to be counted go when
-## the step ends): run with
+## the step ends), and the yellow duck found and brought to its sailing boat
+## (a thing of a mission with a model, Models.MISSION_THINGS): run with
 ## `godot --headless --path . --script dev/rules/test_steps.gd`.
 
 const DT := 1.0 / 15.0
@@ -86,6 +87,18 @@ func _initialize() -> void:
         not world.things.any(func(t: Dictionary) -> bool: return t.get("stays", false)),
         "the things to count are left in the sea"
     )
+
+    var duck: Mission = load("res://data/missions/errand_the_yellow_duck.tres")
+    world = _play(data, "duck", duck.steps)
+    _check(world.picked("toy_duck") == 1, "%d ducks found, not 1" % world.picked("toy_duck"))
+
+    # PLACEHOLDER(mission-assets): every draft still listed has its file (a
+    # made model replaces it under the same name).
+    for file in Models.PLACEHOLDERS:
+        _check(
+            ResourceLoader.exists("%s/%s%s.glb" % [Models.DIRECTORY, Models.MISSIONS, file]),
+            "no model %s%s.glb" % [Models.MISSIONS, file]
+        )
 
     print("steps: %d failures" % failures)
     quit(1 if failures > 0 else 0)

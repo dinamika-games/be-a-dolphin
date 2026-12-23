@@ -1,0 +1,507 @@
+[
+  {
+    "file": "toy_duck.glb",
+    "triangles": 628,
+    "budget": 800,
+    "nodes": [
+      "duck"
+    ],
+    "atlas": 512,
+    "mission_asset": 1
+  },
+  {
+    "file": "dinosaur_footprints.glb",
+    "triangles": 164,
+    "budget": 2000,
+    "nodes": [
+      "rock",
+      "footprints"
+    ],
+    "atlas": 512,
+    "mission_asset": 2
+  },
+  {
+    "file": "young_loggerhead_tagged.glb",
+    "triangles": 1356,
+    "budget": 8000,
+    "nodes": [
+      "body",
+      "flipper_front_right",
+      "flipper_back_right",
+      "flipper_front_left",
+      "flipper_back_left"
+    ],
+    "atlas": 512,
+    "mission_asset": 3
+  },
+  {
+    "file": "pula_arena.glb",
+    "triangles": 4960,
+    "budget": 5000,
+    "nodes": [
+      "outer_wall",
+      "towers",
+      "inside"
+    ],
+    "atlas": 2048,
+    "mission_asset": 4
+  },
+  {
+    "file": "rovinj_st_euphemia.glb",
+    "triangles": 746,
+    "budget": 6000,
+    "nodes": [
+      "church",
+      "bell_tower",
+      "statue"
+    ],
+    "atlas": 1024,
+    "mission_asset": 5
+  },
+  {
+    "file": "mussel_farm.glb",
+    "triangles": 3028,
+    "budget": 4000,
+    "nodes": [
+      "rope",
+      "floats",
+      "socks"
+    ],
+    "atlas": 512,
+    "mission_asset": 6
+  },
+  {
+    "file": "mussel_boat.glb",
+    "triangles": 850,
+    "budget": 4000,
+    "nodes": [
+      "hull",
+      "wheelhouse",
+      "crane",
+      "farmer"
+    ],
+    "atlas": 512,
+    "mission_asset": 7
+  },
+  {
+    "file": "dusky_grouper.glb",
+    "triangles": 652,
+    "budget": 4000,
+    "nodes": [
+      "body"
+    ],
+    "atlas": 512,
+    "mission_asset": 8
+  },
+  {
+    "file": "ranger_boat.glb",
+    "triangles": 1238,
+    "budget": 4000,
+    "nodes": [
+      "hull",
+      "wheelhouse",
+      "engine",
+      "rangers"
+    ],
+    "atlas": 512,
+    "mission_asset": 9
+  },
+  {
+    "file": "fishing_lamp.glb",
+    "triangles": 324,
+    "budget": 1000,
+    "nodes": [
+      "lamp"
+    ],
+    "atlas": 512,
+    "mission_asset": 10
+  },
+  {
+    "file": "mediterranean_shag.glb",
+    "triangles": 656,
+    "budget": 3000,
+    "nodes": [
+      "body",
+      "wing_right",
+      "wing_left"
+    ],
+    "atlas": 512,
+    "mission_asset": 11
+  },
+  {
+    "file": "castaway_adult.glb",
+    "triangles": 480,
+    "budget": 5000,
+    "nodes": [
+      "person"
+    ],
+    "atlas": 512,
+    "mission_asset": 12
+  },
+  {
+    "file": "bluefin_tuna.glb",
+    "triangles": 860,
+    "budget": 3000,
+    "nodes": [
+      "body"
+    ],
+    "atlas": 512,
+    "mission_asset": 13
+  },
+  {
+    "file": "st_nicholas_fortress.glb",
+    "triangles": 1156,
+    "budget": 6000,
+    "nodes": [
+      "walls",
+      "inner_buildings",
+      "gate"
+    ],
+    "atlas": 1024,
+    "mission_asset": 14
+  },
+  {
+    "file": "sibenik_st_james_cathedral.glb",
+    "triangles": 1568,
+    "budget": 6000,
+    "nodes": [
+      "church",
+      "dome",
+      "apses",
+      "steps"
+    ],
+    "atlas": 1024,
+    "mission_asset": 15
+  },
+  {
+    "file": "sponge_boat.glb",
+    "triangles": 1574,
+    "budget": 4000,
+    "nodes": [
+      "hull",
+      "wheelhouse",
+      "mast",
+      "divers"
+    ],
+    "atlas": 512,
+    "mission_asset": 16
+  },
+  {
+    "file": "diving_helmet.glb",
+    "triangles": 844,
+    "budget": 1000,
+    "nodes": [
+      "helmet"
+    ],
+    "atlas": 512,
+    "mission_asset": 17
+  },
+  {
+    "file": "red_coral.glb",
+    "triangles": 768,
+    "budget": 1500,
+    "nodes": [
+      "rock",
+      "coral"
+    ],
+    "atlas": 512,
+    "mission_asset": 18
+  },
+  {
+    "file": "farm_float.glb",
+    "triangles": 244,
+    "budget": 500,
+    "nodes": [
+      "float"
+    ],
+    "atlas": 512,
+    "mission_asset": 19
+  },
+  {
+    "file": "ghost_net_wall.glb",
+    "triangles": 1436,
+    "budget": 3000,
+    "nodes": [
+      "floats",
+      "bottom_rope",
+      "net"
+    ],
+    "atlas": 512,
+    "mission_asset": 20
+  },
+  {
+    "file": "diving_mask.glb",
+    "triangles": 460,
+    "budget": 800,
+    "nodes": [
+      "mask"
+    ],
+    "atlas": 512,
+    "mission_asset": 21
+  },
+  {
+    "file": "striped_dolphin.glb",
+    "triangles": 1732,
+    "budget": 6000,
+    "nodes": [
+      "body"
+    ],
+    "atlas": 512,
+    "mission_asset": 22
+  },
+  {
+    "file": "komiza_kastel.glb",
+    "triangles": 612,
+    "budget": 4000,
+    "nodes": [
+      "tower",
+      "clock_turret",
+      "wall"
+    ],
+    "atlas": 1024,
+    "mission_asset": 23
+  },
+  {
+    "file": "falkusa.glb",
+    "triangles": 1690,
+    "budget": 4000,
+    "nodes": [
+      "hull",
+      "mast",
+      "sail",
+      "oars",
+      "crew"
+    ],
+    "atlas": 512,
+    "mission_asset": 24
+  },
+  {
+    "file": "monk_seal.glb",
+    "triangles": 1108,
+    "budget": 6000,
+    "nodes": [
+      "body",
+      "flipper_right",
+      "flipper_left"
+    ],
+    "atlas": 512,
+    "mission_asset": 25
+  },
+  {
+    "file": "monk_seal_pup.glb",
+    "triangles": 1540,
+    "budget": 3000,
+    "nodes": [
+      "pup",
+      "pebbles"
+    ],
+    "atlas": 512,
+    "mission_asset": 26
+  },
+  {
+    "file": "greek_amphora.glb",
+    "triangles": 372,
+    "budget": 1000,
+    "nodes": [
+      "amphora"
+    ],
+    "atlas": 512,
+    "mission_asset": 27
+  },
+  {
+    "file": "clay_lamp.glb",
+    "triangles": 344,
+    "budget": 800,
+    "nodes": [
+      "lamp"
+    ],
+    "atlas": 512,
+    "mission_asset": 28
+  },
+  {
+    "file": "eleonoras_falcon.glb",
+    "triangles": 656,
+    "budget": 3000,
+    "nodes": [
+      "body",
+      "wing_right",
+      "wing_left"
+    ],
+    "atlas": 512,
+    "mission_asset": 29
+  },
+  {
+    "file": "devil_ray.glb",
+    "triangles": 588,
+    "budget": 4000,
+    "nodes": [
+      "body",
+      "wing_right",
+      "wing_left",
+      "tail"
+    ],
+    "atlas": 512,
+    "mission_asset": 30
+  },
+  {
+    "file": "sea_kayak.glb",
+    "triangles": 3196,
+    "budget": 4000,
+    "nodes": [
+      "kayaks",
+      "paddlers",
+      "paddles"
+    ],
+    "atlas": 512,
+    "mission_asset": 31
+  },
+  {
+    "file": "ocean_sunfish.glb",
+    "triangles": 668,
+    "budget": 3000,
+    "nodes": [
+      "body",
+      "dorsal_fin",
+      "anal_fin"
+    ],
+    "atlas": 512,
+    "mission_asset": 32
+  },
+  {
+    "file": "fin_whale.glb",
+    "triangles": 1626,
+    "budget": 8000,
+    "nodes": [
+      "body"
+    ],
+    "atlas": 512,
+    "mission_asset": 33
+  },
+  {
+    "file": "mljet_st_mary_monastery.glb",
+    "triangles": 826,
+    "budget": 8000,
+    "nodes": [
+      "islet",
+      "church",
+      "bell_tower",
+      "monastery",
+      "quay"
+    ],
+    "atlas": 1024,
+    "mission_asset": 34
+  },
+  {
+    "file": "carrack.glb",
+    "triangles": 2762,
+    "budget": 6000,
+    "nodes": [
+      "hull",
+      "masts",
+      "sails",
+      "people"
+    ],
+    "atlas": 512,
+    "mission_asset": 35
+  },
+  {
+    "file": "dubrovnik_walls.glb",
+    "triangles": 3304,
+    "budget": 10000,
+    "nodes": [
+      "fort_st_john",
+      "harbour_front",
+      "walls",
+      "roofs_behind"
+    ],
+    "atlas": 2048,
+    "mission_asset": 36
+  },
+  {
+    "file": "kayak_paddle.glb",
+    "triangles": 276,
+    "budget": 500,
+    "nodes": [
+      "paddle"
+    ],
+    "atlas": 512,
+    "mission_asset": 37
+  },
+  {
+    "file": "lovrijenac_fortress.glb",
+    "triangles": 860,
+    "budget": 5000,
+    "nodes": [
+      "walls",
+      "top",
+      "gate"
+    ],
+    "atlas": 1024,
+    "mission_asset": 38
+  },
+  {
+    "file": "pilot_boat.glb",
+    "triangles": 782,
+    "budget": 4000,
+    "nodes": [
+      "hull",
+      "wheelhouse",
+      "mast"
+    ],
+    "atlas": 512,
+    "mission_asset": 39
+  },
+  {
+    "file": "cruise_ship.glb",
+    "triangles": 4602,
+    "budget": 6000,
+    "nodes": [
+      "hull",
+      "superstructure",
+      "lifeboats",
+      "funnel"
+    ],
+    "atlas": 512,
+    "mission_asset": 40
+  },
+  {
+    "file": "moray_eel.glb",
+    "triangles": 796,
+    "budget": 4000,
+    "nodes": [
+      "body"
+    ],
+    "atlas": 512,
+    "mission_asset": 41
+  },
+  {
+    "file": "salema.glb",
+    "triangles": 452,
+    "budget": 600,
+    "nodes": [
+      "body"
+    ],
+    "atlas": 512,
+    "mission_asset": 42
+  },
+  {
+    "file": "dentex.glb",
+    "triangles": 452,
+    "budget": 600,
+    "nodes": [
+      "body"
+    ],
+    "atlas": 512,
+    "mission_asset": 43
+  },
+  {
+    "file": "brass_compass.glb",
+    "triangles": 240,
+    "budget": 1000,
+    "nodes": [
+      "compass"
+    ],
+    "atlas": 512,
+    "mission_asset": 44
+  }
+]

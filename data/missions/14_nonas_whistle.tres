@@ -22,4 +22,4 @@ reputation = 11
 offer = Array[String](["{mira}, I am tired, and the pod is scattered over every bay.", "Swim to each bay and whistle them together, then lead them home."])
 steps = Array[ExtResource("2_7q5xm")]([SubResource("Resource_kxp0g")])
 xp = 150
-reputation_points = 40
+reputation_points = 60

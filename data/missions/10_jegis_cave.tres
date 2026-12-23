@@ -31,4 +31,4 @@ reputation = 7
 offer = Array[String](["My old friend Jegi the conger lives in a cave of the outer coast.", "She has not sent me a word all spring. Will you find her and bring me her news?"])
 steps = Array[ExtResource("2_hsrv6")]([SubResource("Resource_lkjnq"), SubResource("Resource_iuouo")])
 xp = 70
-reputation_points = 25
+reputation_points = 43

@@ -102,7 +102,7 @@ func ram(world: World, shark: Creature) -> void:
 
 
 func bite(world: World, shark: Creature) -> void:
-    if world.phase != World.Phase.SWIM:
+    if world.phase != World.Phase.SWIM or world.care.is_safe():
         return
     shark.heading += PI * 0.5
     world.care.hurt(world, Care.BITE_HURTS)

@@ -179,7 +179,7 @@ As in *Baldur's Gate* or *Privateer*: a story mission says what to do and where 
 ### Where missions come from
 
 * **Characters with a mission** have a **shell above them** (a gold shell for a story mission, a white one for an errand). Swimming up to them and stopping (no supermans for 2 s) starts the conversation.
-* **The conversation** is a few short lines in bubbles, with two big answers to pick by banking (left or right) and a superman to confirm: "I'll do it!" or "Not now". As in *Bird Dog*, the target is always said plainly ("Find Pipo near Ilovik!"), and an arrow at the edge of the screen points to it.
+* **The conversation** is a few short lines in bubbles, with two big answers to pick by banking (left or right) and a superman to confirm: "I'll do it!" or "Not now". As in *Bird Dog*, the target is always said plainly ("Find Pipo out in the channel!"), and an arrow at the edge of the screen points to it.
 * **Story missions** come in chapters and unlock by **reputation** (section 7): Nona does not send a calf to chase sharks. **Errands** come from anybody, at any time, and are short ("Bring me a mullet from the seagrass"; "Show the yellow boat where the shoal is").
 * Mira can carry **one story mission and two errands** at a time. They are listed in the pod's book, one button away.
 
@@ -207,7 +207,7 @@ The first chapter takes Mira from a calf to a young dolphin the pod trusts. Each
 | 3 | Your first fish | Luna | 2 | The seagrass of Čikat | Catch three mullets with lunges. Learn hunger. |
 | 4 | You're it! | Iva and Toni | 2 | The bay | The first game of tag. |
 | 5 | Kora's meadow | Kora | 3 | The seagrass near Ilovik | Guide the old turtle to the meadow she can no longer find. |
-| 6 | Where is Pipo? | Pipo's mother | 4 | Ilovik | Find the calf by his whistle. |
+| 6 | Where is Pipo? | Pipo's mother | 4 | The channel off Veli Lošinj | Find the calf by his whistle. |
 | 7 | The yellow boat | The researchers | 4 | Mali Lošinj | Swim beside the boat so that they can photograph Mira's fin. |
 | 8 | Bura | Nona | 5 | The channel of Osor | Lead the calves to shelter under the cliffs before the wind. |
 | 9 | The first shark | Brko | 6 | Off Unije | A shark circles the calves: ram it from the side. |
@@ -275,7 +275,7 @@ Experience is Mira's body; **reputation is what the pod thinks of her.** It open
 
 * **Reputation points** come from missions (the most), rescues, errands, things saved from wrecks, fish brought to others, sharks chased off, tags won, and calves and turtles helped. Enough points make the next step.
 * **Reputation goes down** when **the pod must feed Mira** (section 4), and a little when she leaves a mission half-done to do something else. It can fall back by a step, never below the step of the last story mission done, and what is lost can be earned back.
-* **Reputation waits for the story.** It rises no higher than the step the next story mission needs: the pod waits to see how Mira does with Nona's next task. So the steps come with the chapters (the first to 11, the second to 12, the third to 15), and "Heart of the pod" with the finale, however many errands, rescues and games Mira plays meanwhile; the bar stays full until the story goes on.
+* **Reputation waits for the story.** It rises no higher than the step the next story mission needs: the pod waits to see how Mira does with Nona's next task. So the steps come with the chapters (the first to 11, the second to 12, the third to 15), and "Heart of the pod" with the finale, however many errands, rescues and games Mira plays meanwhile. **Nothing she earns is lost:** above the step, the points are kept ("+12 kept" beside the full bar, and every toast still says what she earned), and the moment the story goes on they count, so a step or more comes at once. Children must always see a reward.
 * **The pod shows it.** At low reputation the others pass by; at high reputation they swim beside Mira, greet her with a whistle, and the calves copy her leaps.
 
 ## 8. Looks
@@ -471,7 +471,7 @@ The stream track of the first version and its three levels are gone; `scenes/sea
 * **The test scenes** (`scenes/tests/`, with a menu, as in *Bird Dog*) start the sea in front of each thing worth looking at, instead of options on the command line.
 * **The shoals school** as boids, and fright spreads through a shoal like a wave when Mira comes: it bursts apart to the sides of her path and closes behind her, which makes the hunt a chase rather than a pick.
 
-**Departures, for now:** the places of the missions were moved nearer to Veli Lošinj than in the table of chapter 1 (the bura shelter in Krivica instead of Osor, the first shark near Ilovik instead of off Unije, the ghost net off the south cape instead of off Susak), since at a scale of 1:8 the far islands are 3 to 5 km of swimming away; Kora gives "Jegi's cave", since Mira must find Jegi first; Pipo's mother is Mara, and the calves are Pipo, Lina and Dino.
+**Departures, for now:** the places of the missions were moved nearer to Veli Lošinj than in the table of chapter 1 (the bura shelter in Krivica instead of Osor, the first shark and Pipo in the channel off Veli Lošinj instead of off Unije and near Ilovik (what counts is the way by water: Čikat, round the island, is 2.2 km from Veli Lošinj, the channel 400 m), the great shoal herded to the mouth of the harbour of Veli Lošinj, the ghost net off the south cape instead of off Susak), since at a scale of 1:8 the far islands are 3 to 5 km of swimming away and a mission should take three to eight minutes; the story missions of chapter 1 give more reputation from "Bura" on (33 to 60 points), so that one errand or so between them, not an hour of them, opens the next; Kora gives "Jegi's cave", since Mira must find Jegi first; Pipo's mother is Mara, and the calves are Pipo, Lina and Dino.
 
 **Not built yet:** the dives (Mira dives into the caves at their mouths, but nowhere else yet), diving to the wrecks (the Roman ship and the steamship lie on the bed under their buoys, but the treasures still float on the surface), the day and the weather, the other regions and the migration routes, two players, the auto-pause, the screens around the sea (intro, set-up, warm-up, cool-down, the pod's book), the sounds and the music, the translations; Oki is a simple shape until its model exists (CONTRIBUTING.md, "The models").
 

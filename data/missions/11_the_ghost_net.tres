@@ -34,4 +34,4 @@ reputation = 8
 offer = Array[String](["A fisherman lost a net in the last storm. Now it drifts, and catches whatever swims in.", "Find it, and lead us to it, so we can pull it out!"])
 steps = Array[ExtResource("2_radjw")]([SubResource("Resource_0lyjw"), SubResource("Resource_k8lo4")])
 xp = 80
-reputation_points = 25
+reputation_points = 48

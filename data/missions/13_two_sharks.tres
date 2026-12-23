@@ -23,4 +23,4 @@ reputation = 10
 offer = Array[String](["Two sharks this time. They come from the open sea, one after the other.", "Guard the calves in front of the harbour!"])
 steps = Array[ExtResource("2_tfyl6")]([SubResource("Resource_beg4c")])
 xp = 100
-reputation_points = 30
+reputation_points = 58

@@ -1,8 +1,10 @@
 extends SceneTree
 
 ## Bites and stings hurt Mira; out of health she faints, wakes by the nearest
-## veterinarian, is held there and treated, healed, and turned out to sea.
-## Every veterinarian waits on a coast, with water before it: run with
+## veterinarian, is held there and treated, healed, and turned out to sea;
+## then nothing hurts her for a while, and no weever lies where she is let go
+## (never from the veterinarian straight back to the veterinarian). Every
+## veterinarian waits on a coast, with water before it: run with
 ## `godot --headless --path . --script dev/rules/test_vet.gd`.
 
 const DT := 1.0 / 30.0
@@ -75,6 +77,23 @@ func _initialize() -> void:
     var out: Vector2 = world.care.vets[world.care.vet]["out"]
     if world.swimmer.forward().dot(out) < 0.9:
         printerr("FAIL not turned out to sea")
+        failures += 1
+    # Just let go: a weever's spines, a shark or a boat cannot send her back.
+    if not world.care.is_safe():
+        printerr("FAIL not safe just after the veterinarian")
+        failures += 1
+    world.care.hurt(world, Care.WEEVER_HURTS)
+    if world.phase != World.Phase.SWIM or world.care.health < Care.HEALTH:
+        printerr("FAIL hurt just after the veterinarian (phase %d)" % world.phase)
+        failures += 1
+    for spot: Vector2 in world.care.spots():
+        if world.drifters.weever_near(spot, Care.NO_WEEVERS) >= 0:
+            printerr("FAIL a weever lies by the veterinarian at %s" % spot)
+            failures += 1
+    for k in int(Care.SAFE_AFTER / DT) + 2:
+        world.step(DT, 0, 0.0, false)
+    if world.care.is_safe():
+        printerr("FAIL still safe after %.0f s" % Care.SAFE_AFTER)
         failures += 1
     print(
         (

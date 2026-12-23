@@ -68,4 +68,5 @@ static func from_dict(world: World, saved: Dictionary) -> void:
             creature.home = Vector2(float(home[0]), float(home[1]))
             creature.position = world.region.to_sea(creature.home, 4.0)
     world.runner.from_dict(saved.get("missions", {}), world)
+    world.update_reputation_ceiling()
     world.apply_body()

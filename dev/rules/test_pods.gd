@@ -29,6 +29,7 @@ func _initialize() -> void:
         if mission.story:
             world.runner.done[mission.id] = 1
     world.runner.story = null
+    world.update_reputation_ceiling()
     world.reputation.points = Reputation.STARTS[12]
     var step := world.reputation.step()
     _check(world.runner.offer_from("vela", step) == null, "Vela offers before the intro")

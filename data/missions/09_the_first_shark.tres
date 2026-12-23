@@ -6,7 +6,7 @@
 
 [sub_resource type="Resource" id="Resource_q8ds1"]
 script = ExtResource("3_0ys6e")
-place = "ilovik"
+place = "east_sea"
 objective = "Ram the shark from the side: {chased} of {sharks} chased off."
 speaker = "brko"
 done_lines = Array[String](["It's gone! You are brave, little one. Braver than I was at your age."])
@@ -18,7 +18,7 @@ number = 9
 title = "The first shark"
 giver = "brko"
 reputation = 6
-offer = Array[String](["A blue shark came in from the open sea. It circles the calves near Ilovik.", "Never go at its jaws! Ram it from the side, where the light shows. Three times, and it leaves."])
+offer = Array[String](["A blue shark came in from the open sea. It circles the calves out in the channel.", "Never go at its jaws! Ram it from the side, where the light shows. Three times, and it leaves."])
 steps = Array[ExtResource("2_cttf8")]([SubResource("Resource_q8ds1")])
 xp = 70
-reputation_points = 25
+reputation_points = 38

@@ -23,6 +23,11 @@ const FAINT_TIME := 1.6
 const TREAT_TIME := 9.0
 ## She floats this far out from the veterinarian's coast.
 const VET_OUT := 2.6
+## After the veterinarian, nothing hurts her for this long, so that she can
+## swim away (never from the veterinarian straight back to the veterinarian);
+## and no weever lies this near where she is let go.
+const SAFE_AFTER := 12.0
+const NO_WEEVERS := 30.0
 
 var health := HEALTH
 ## The veterinarians, one at each of the places given: {"place", "coast" (where
@@ -30,6 +35,8 @@ var health := HEALTH
 ## treated)}; and the one treating her (-1 none).
 var vets: Array[Dictionary] = []
 var vet := -1
+## The seconds she is still safe from every hurt (SAFE_AFTER).
+var safe_left := 0.0
 
 
 ## The veterinarians on the coasts nearest `places` of `region`.
@@ -57,7 +64,7 @@ func _init(region: Region, places: Array[String]) -> void:
 ## A bite or a sting hurts her (in `world`): she loses `amount` of her
 ## health, and faints without it (never where there is no veterinarian).
 func hurt(world: World, amount: float) -> void:
-    if world.phase == World.Phase.FAINT or world.phase == World.Phase.TREAT:
+    if world.phase == World.Phase.FAINT or world.phase == World.Phase.TREAT or is_safe():
         return
     health = maxf(0.0, health - amount)
     world.events.append({"kind": "hurt", "at": world.swimmer.position, "health": health})
@@ -71,7 +78,18 @@ func hurt(world: World, amount: float) -> void:
     world.events.append({"kind": "faint", "at": world.swimmer.position})
 
 
+## Whether nothing can hurt her now (just after the veterinarian).
+func is_safe() -> bool:
+    return safe_left > 0.0
+
+
+## Where the veterinarians let her go.
+func spots() -> Array:
+    return vets.map(func(v: Dictionary) -> Vector2: return v["sea"])
+
+
 func heal(dt: float, resting: bool) -> void:
+    safe_left = maxf(0.0, safe_left - dt)
     health = minf(HEALTH, health + (HEALS_RESTING if resting else HEALS) * dt)
 
 
@@ -105,6 +123,7 @@ func step(world: World, dt: float) -> void:
         )
         return
     health = HEALTH
+    safe_left = SAFE_AFTER
     var away: Vector2 = vets[vet]["out"]
     swimmer.heading = atan2(away.x, away.y)
     world.phase = World.Phase.SWIM

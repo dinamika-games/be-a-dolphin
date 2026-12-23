@@ -75,7 +75,12 @@ func on_event(event: Dictionary) -> void:
         "xp":
             _toast(tr("+{xp} experience").format({"xp": event["amount"]}), SKY)
         "reputation":
-            _toast(tr("+{points} reputation").format({"points": event["amount"]}), GOLD)
+            var line := (
+                tr("+{points} reputation, kept for the next story mission")
+                if event.get("saved", false)
+                else tr("+{points} reputation")
+            )
+            _toast(line.format({"points": event["amount"]}), GOLD)
         "reputation_step":
             _toast(
                 tr("The pod calls you {name}!").format({"name": tr(str(event["name"]))}), GOLD, 2.0
@@ -239,6 +244,14 @@ func _draw_portrait(world: World) -> void:
         20,
         Color(1, 1, 1, 0.8)
     )
+    # The points kept for when the story goes on: nothing she earns is lost.
+    if world.reputation.saved() > 0:
+        _text(
+            Vector2(left + 310.0, 126.0),
+            tr("+{points} kept").format({"points": world.reputation.saved()}),
+            20,
+            GOLD
+        )
     # Her health: red when low.
     var share := world.care.health / Care.HEALTH
     _bar(Rect2(left, 160.0, 300.0, 10.0), share, Color(1.0, 0.35, 0.3) if share < 0.35 else HEALTHY)

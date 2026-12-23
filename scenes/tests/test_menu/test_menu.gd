@@ -35,6 +35,7 @@ const TESTS := [
     ["Sailing boat", "A summer cruiser", "tests/sea_test/sailing_boat_test.tscn"],
     ["Ferry", "Between the islands", "tests/sea_test/ferry_test.tscn"],
     ["Castaway", "A child fallen overboard", "tests/sea_test/castaway_test.tscn"],
+    ["Yellow duck", "The toy duck of mission 42", "tests/sea_test/toy_duck_test.tscn"],
     ["Ghost net", "Lost off the south cape", "tests/sea_test/ghost_net_test.tscn"],
     ["Cliffs", "The cliffs of Cres", "tests/sea_test/cliffs_test.tscn"],
     ["Rocky shore", "North of Veli Lošinj", "tests/sea_test/rocky_shore_test.tscn"],

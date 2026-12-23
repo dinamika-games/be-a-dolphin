@@ -23,4 +23,4 @@ reputation = 5
 offer = Array[String](["Feel how cold the air is? The bura is coming from the mountains.", "Lead the calves to the bay of Krivica, where the wind cannot reach. Quickly, but keep them together!"])
 steps = Array[ExtResource("2_bdkpn")]([SubResource("Resource_qooht")])
 xp = 60
-reputation_points = 20
+reputation_points = 33

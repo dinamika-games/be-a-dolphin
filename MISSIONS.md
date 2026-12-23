@@ -49,7 +49,7 @@ So 68 new story missions (82 in all), 75 new errands and 26 new missions of the 
 * **Middle (68–121):** two to four steps, two mechanics combined (find then guide, herd then guard), the first weather (the bura of the Kornati), journeys between regions, three choices, about 15–22 supermans.
 * **Late (122–200):** three to six steps, three mechanics combined, caves by sonar, storms with two rescues at once, choices whose consequences come back missions later, about 18–25 supermans (DESIGN.md section 12: never more than 25; a long mission is long by its glides and rests, not by its strokes).
 
-The rewards in experience follow the prototype: errands 10–40 xp (the few that are long journeys between regions or reunions, up to 80), story missions of chapter 2 90–180 xp, of chapter 3 110–300 xp, missions of the pods 40–200 xp. The reputation points of chapter 1 follow the prototype (errands 3–10); those of chapters 2 and 3 are a third of it: errands 1–3 (up to 5), story missions of chapter 2 8–13 and of chapter 3 10–17; missions of the pods keep 6–35, since the same points are their standing with the pod, and only half of them go to her reputation. Reputation rises no higher than the step the next story mission needs (`Reputation.ceiling_step`), so that steps 12 to 15 come with the story of chapters 2 and 3 and "Heart of the pod" with the finale, however much else Mira does; what she earns above it is lost, and the bar waits full.
+The rewards in experience follow the prototype: errands 10–40 xp (the few that are long journeys between regions or reunions, up to 80), story missions of chapter 2 90–180 xp, of chapter 3 110–300 xp, missions of the pods 40–200 xp. The reputation points of chapter 1 follow the prototype for the errands (3–10); its story missions from "Bura" on give more (33–60), so that about one errand between two story missions opens the next, and being fed by the pod costs 6; those of chapters 2 and 3 are a third of it: errands 1–3 (up to 5), story missions of chapter 2 8–13 and of chapter 3 10–17; missions of the pods keep 6–35, since the same points are their standing with the pod, and only half of them go to her reputation. Reputation rises no higher than the step the next story mission needs (`Reputation.ceiling_step`), so that steps 12 to 15 come with the story of chapters 2 and 3 and "Heart of the pod" with the finale, however much else Mira does; what she earns above it is kept, shown beside the full bar, and counts the moment the story goes on.
 
 ## Choices, for children
 
@@ -219,13 +219,13 @@ errand · ch 1 · losinj: east_sea · giver `toni` · rep 4 · 15 xp / 4 · agai
 New: BowRideStep.
 
 ### 42. The yellow duck · `the_yellow_duck`
-errand · ch 1 · losinj: cikat · giver `sailing_5` · rep 4 · 20 xp / 6 · once
+errand · ch 1 · losinj: cikat · giver `sailing_3` · rep 4 · 20 xp / 6 · once
 > "Hello, dolphin! Our little one dropped her duck overboard, and now she won't stop crying."
 > "It must be floating somewhere in the bay of Čikat. Could you find it?"
 1. `collect` thing=toy_duck, place=cikat, count=1, spread=70: "Find the yellow duck in the bay of Čikat."
-2. `swim_to` character=sailing_5: "Bring the duck to the sailing boat." → sailing_5: "Look who brought it back! She says thank you, and she will never drop it again. Well. Maybe again."
+2. `swim_to` character=sailing_3: "Bring the duck to the sailing boat." → sailing_3: "Look who brought it back! She says thank you, and she will never drop it again. Well. Maybe again."
 
-New: `toy_duck`.
+New: `toy_duck` (`assets/models/missions/toy_duck.glb`, a placeholder draft for now: `PLACEHOLDER(mission-assets)`, see `assets/models/missions/README.md`). The giver is `sailing_3`, the sloop at home in Čikat (`sailing_5` sails far out, between the Susak shelf and Unije).
 
 ### 43. The glowing sea · `the_glowing_sea`
 errand · ch 1 · losinj: veli_losinj_out, rovenska · giver `luna` · rep 6, weather night · 20 xp / 6 · once
@@ -1505,7 +1505,7 @@ What the missions 32–200 need that the game does not have yet. "Model" names t
 | `newborn` | Zvjezdica, Mara's newborn calf, Pipo's sister | dolphin, pod `island`, calf, losinj | the dolphin rig, very small | 190 |
 
 Existing characters in other regions (same id): `yellow_boat` (vis, 133–156), `gull` (dubrovnik, 170, 176), `jadra` (losinj, 179), `stina` and `zora` (losinj, 111, 119), `nona`, `luna`, `pipo`, `lina`, `dino` (kornati and vis, 195–200), `kisa` (in 185), the Kornati pod (losinj, 186), `ruza` (in 111).
-Existing characters with new missions: `lina` (34, 35, 37), `oki` (36, 38), `sailing_5` (42), `ferry_01` (41), `kora` (45, 188, 191; her message in 87), `jegi` (46), `divers` (39), `fishing_boat` (40), `mara` (33, 190).
+Existing characters with new missions: `lina` (34, 35, 37), `oki` (36, 38), `sailing_3` (42), `ferry_01` (41), `kora` (45, 188, 191; her message in 87), `jegi` (46), `divers` (39), `fishing_boat` (40), `mara` (33, 190).
 
 ## New pods
 

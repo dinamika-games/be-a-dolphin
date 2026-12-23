@@ -8,12 +8,12 @@
 [sub_resource type="Resource" id="Resource_67bsw"]
 script = ExtResource("3_ptr4k")
 character = "pipo"
-place = "ilovik"
-spread = 90.0
+place = "east_sea"
+spread = 70.0
 found_within = 20.0
-objective = "Find Pipo near Ilovik: listen for his whistle."
+objective = "Find Pipo out in the channel: listen for his whistle."
 speaker = "pipo"
-done_lines = Array[String](["I was only following a seahorse!"])
+done_lines = Array[String](["I was only chasing the little fish!"])
 
 [sub_resource type="Resource" id="Resource_1vjga"]
 script = ExtResource("4_kva7i")
@@ -31,7 +31,7 @@ number = 6
 title = "Where is Pipo?"
 giver = "mara"
 reputation = 4
-offer = Array[String](["{mira}, my Pipo swam off again! Someone saw him near Ilovik.", "Listen for his whistle, and bring him home!"])
+offer = Array[String](["{mira}, my Pipo swam off again! Someone saw him out in the channel, chasing little fish.", "Listen for his whistle, and bring him home!"])
 steps = Array[ExtResource("2_phkwt")]([SubResource("Resource_67bsw"), SubResource("Resource_1vjga")])
 xp = 55
 reputation_points = 20

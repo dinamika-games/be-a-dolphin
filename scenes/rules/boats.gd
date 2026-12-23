@@ -122,7 +122,12 @@ static func boat_coming(world: World, seconds: float) -> Creature:
 ## veterinarian; she is warned before.
 func _collide(world: World) -> void:
     # Not while she listens to somebody (she cannot swim away then).
-    if world.phase != World.Phase.SWIM or world.swimmer.is_leaping() or world.conversation != null:
+    if (
+        world.phase != World.Phase.SWIM
+        or world.swimmer.is_leaping()
+        or world.conversation != null
+        or world.care.is_safe()
+    ):
         return
     var at := world.swimmer.position
     var boat := boat_at(world, at, Swimmer.LENGTH * 0.25)

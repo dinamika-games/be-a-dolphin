@@ -228,6 +228,43 @@ func _in_water(
     )
 
 
+## No weever lies within `clear` of these spots (where the veterinarians let
+## Mira swim off: she must never wake beside spines that send her back): one
+## too near is moved out onto shallow sand just beyond, or taken away if
+## there is none.
+func clear_weevers_near(region: Region, spots: Array, clear: float) -> void:
+    for k in range(weevers.size() - 1, -1, -1):
+        var spot := _too_near(weevers[k], spots, clear)
+        if spot == Vector2.INF:
+            continue
+        var away := weevers[k] - spot
+        var angle := away.angle() if away.length() > 0.01 else 0.0
+        var moved := false
+        for turn in 12:
+            for out: float in [1.2, 1.6, 2.0]:
+                var at: Vector2 = spot + Vector2.from_angle(angle + turn * TAU / 12.0) * clear * out
+                if (
+                    not region.is_land(at)
+                    and region.depth(at) <= WEEVER_DEEPEST
+                    and _too_near(at, spots, clear) == Vector2.INF
+                ):
+                    weevers[k] = at
+                    moved = true
+                    break
+            if moved:
+                break
+        if not moved:
+            weevers.remove_at(k)
+            weever_headings.remove_at(k)
+
+
+func _too_near(at: Vector2, spots: Array, clear: float) -> Vector2:
+    for spot: Vector2 in spots:
+        if at.distance_to(spot) < clear:
+            return spot
+    return Vector2.INF
+
+
 ## The nearest weever within `within` of `at`, or -1.
 func weever_near(at: Vector2, within: float) -> int:
     var best := -1

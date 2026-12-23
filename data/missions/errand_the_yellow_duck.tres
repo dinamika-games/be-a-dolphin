@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_duck1"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_duck2"]
+[ext_resource type="Script" path="res://scenes/missions/steps/collect_step.gd" id="3_duck3"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="4_duck4"]
+
+[sub_resource type="Resource" id="Resource_duck11"]
+script = ExtResource("3_duck3")
+thing = "toy_duck"
+place = "cikat"
+count = 1
+spread = 70.0
+objective = "Find the yellow duck in the bay of Čikat."
+
+[sub_resource type="Resource" id="Resource_duck12"]
+script = ExtResource("4_duck4")
+character = "sailing_3"
+radius = 14.0
+objective = "Bring the duck to the sailing boat."
+speaker = "sailing_3"
+done_lines = Array[String](["Look who brought it back! She says thank you, and she will never drop it again.", "Well. Maybe again."])
+
+[resource]
+script = ExtResource("1_duck1")
+id = "the_yellow_duck"
+title = "The yellow duck"
+story = false
+giver = "sailing_3"
+reputation = 4
+offer = Array[String](["Hello, dolphin! Our little one dropped her duck overboard, and now she won't stop crying.", "It must be floating somewhere in the bay of Čikat. Could you find it?"])
+steps = Array[ExtResource("2_duck2")]([SubResource("Resource_duck11"), SubResource("Resource_duck12")])
+xp = 20
+reputation_points = 6

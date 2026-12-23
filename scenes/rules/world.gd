@@ -133,6 +133,7 @@ func _init(region_data: RegionData, missions: Array[Mission], seed_value: int = 
         )
     drifters = Drifters.new(region, data, rng)
     care = Care.new(region, data.vets)
+    drifters.clear_weevers_near(region, care.spots(), Care.NO_WEEVERS)
     sharks = Sharks.new(rng)
     boats = Boats.new(rng)
     caves = Caves.new(region)
@@ -141,6 +142,7 @@ func _init(region_data: RegionData, missions: Array[Mission], seed_value: int = 
 
 ## Start the first mission by itself, if it is one that does (the tutorial).
 func begin() -> void:
+    update_reputation_ceiling()
     var first := runner.next_story()
     if first != null and first.starts_by_itself and not runner.is_done(first.id):
         talk.offer(self, first)
@@ -148,6 +150,10 @@ func begin() -> void:
 
 func step(dt: float, supermans: int, player_bank: float, holding: bool) -> void:
     time += dt
+    # The story may go on by other ways than a reward (a choice closing a story
+    # mission): the saved reputation counts then too.
+    if update_reputation_ceiling() > 0:
+        event("reputation_step", {"step": reputation.step(), "name": reputation.step_name()})
     remark_left = maxf(0.0, remark_left - dt)
     if talk.step(self, dt, supermans, player_bank):
         # While talking she glides on, straight.
@@ -254,7 +260,7 @@ func _step_drifters(dt: float) -> void:
 ## A weever's spines hurt Mira so badly that she faints (and wakes at the
 ## veterinarian's); she is warned when she comes near one.
 func _step_weevers() -> void:
-    if phase != Phase.SWIM:
+    if phase != Phase.SWIM or care.is_safe():
         return
     var at := swimmer.position
     if not swimmer.is_leaping() and drifters.weever_near(at, Drifters.WEEVER_REACH) >= 0:
@@ -439,12 +445,20 @@ func reward(xp: int, reputation_points: int, why: String) -> void:
         event("xp", {"amount": xp, "why": why})
         if levels > 0:
             event("level", {"level": experience.level})
+    var steps := update_reputation_ceiling()
     if reputation_points > 0:
-        reputation.ceiling_step = runner.reputation_ceiling()
-        var steps := reputation.add(reputation_points)
-        event("reputation", {"amount": reputation_points, "why": why})
-        if steps > 0:
-            event("reputation_step", {"step": reputation.step(), "name": reputation.step_name()})
+        steps += reputation.add(reputation_points)
+        event(
+            "reputation", {"amount": reputation_points, "why": why, "saved": reputation.saved() > 0}
+        )
+    if steps > 0:
+        event("reputation_step", {"step": reputation.step(), "name": reputation.step_name()})
+
+
+## Let reputation rise to the step the next story mission needs (after a story
+## mission, and on loading); returns the steps gained from the saved points.
+func update_reputation_ceiling() -> int:
+    return reputation.raise_ceiling(runner.reputation_ceiling())
 
 
 func mission_done(mission: Mission) -> void:
