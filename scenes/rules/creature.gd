@@ -108,6 +108,17 @@ func forward() -> Vector2:
     return Vector2(sin(heading), cos(heading))
 
 
+## The nearest water around `at` (a pier or a rock is land the distances to
+## the coast do not know).
+static func _off_the_land(at: Vector2, region: Region) -> Vector2:
+    for r: float in [2.0, 4.0, 8.0, 12.0, 16.0, 24.0, 32.0]:
+        for k in 16:
+            var point := at + Vector2.from_angle(TAU * k / 16.0) * r
+            if not region.is_land(point):
+                return point
+    return region.to_sea(at, 3.0)
+
+
 func has_arrived() -> bool:
     return position.distance_to(goal) < REACHED * 2.0
 
@@ -119,6 +130,10 @@ func go_to(point: Vector2) -> void:
 
 func step(dt: float, region: Region, rng: RandomNumberGenerator) -> void:
     _line_wait -= dt
+    # Pushed onto the land (by Mira, pressing on somebody small by the
+    # coast), somebody on the way first slips back into the sea.
+    if mode in [Mode.GO, Mode.ROUTE, Mode.FOLLOW] and region.is_land(position):
+        position = _off_the_land(position, region)
     var aim := position
     var wanted_speed := 0.0
     match mode:

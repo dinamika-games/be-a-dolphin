@@ -34,6 +34,8 @@ const LONGEST_BEFORE := 1800.0
 var _dt := DT
 ## With `--trace`, where Mira and her target are every 20 s of the game.
 var _trace := 0.0
+## With `--watch=<id>`, the trace also shows how that character moves.
+var _watch := ""
 
 
 func _initialize() -> void:
@@ -65,6 +67,8 @@ func _initialize() -> void:
             _trace = 20.0
         elif arg.begins_with("--trace="):
             _trace = float(arg.get_slice("=", 1))
+        elif arg.begins_with("--watch="):
+            _watch = arg.get_slice("=", 1)
     var catalog := MissionRunner.load_catalog()
     var mission: Mission = null
     for one in catalog:
@@ -153,6 +157,26 @@ func _play(
                     ]
                 )
             )
+            if world.characters.has(_watch):
+                var who := world.character(_watch)
+                print(
+                    (
+                        (
+                            "          %s at %s, mode %d, goal %s, speed %.1f, cruise %.1f,"
+                            + " waiting %s, present %s"
+                        )
+                        % [
+                            _watch,
+                            who.position.round(),
+                            who.mode,
+                            who.goal.round(),
+                            who.speed,
+                            who.cruise,
+                            who.waiting,
+                            who.present
+                        ]
+                    )
+                )
             if world.carrying != "":
                 var treasure := world.data.treasures.filter(
                     func(t: Treasure) -> bool: return t.id == world.carrying

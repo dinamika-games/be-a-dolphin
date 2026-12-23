@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
 [ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
 [ext_resource type="Script" path="res://scenes/missions/steps/find_step.gd" id="3_s"]
-[ext_resource type="Script" path="res://scenes/missions/steps/guide_step.gd" id="4_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="4_s"]
 
 [sub_resource type="Resource" id="Res_1"]
 script = ExtResource("3_s")
@@ -12,15 +12,12 @@ place = "mala_proversa"
 spread = 80.0
 objective = "Find Lada before she reaches the net!"
 speaker = "lada"
-done_lines = Array[String](["But the jellyfish was right there... oh. Oh! A net!"])
+done_lines = Array[String](["But the jellyfish was right there... oh. Oh! A net! I'll swim home the long way round, far from it."])
 
 [sub_resource type="Resource" id="Res_2"]
 script = ExtResource("4_s")
-companions = Array[String](["lada"])
-place = "telascica"
-speed = 4.0
-stay = true
-objective = "Lead Lada away to Telašćica."
+character = "vranka"
+objective = "Tell Vranka that Lada is safe."
 speaker = "vranka"
 done_lines = Array[String](["Safe! The shags see everything, little dolphin. Now we watch the net until it's gone."])
 

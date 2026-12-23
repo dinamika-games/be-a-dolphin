@@ -159,6 +159,8 @@ REGIONS: Dict[str, dict] = {
             ((15.2165, 43.8890), 34.0),
             ((15.2199, 43.8904), 32.0),
             ((15.21075, 43.88627), 28.0),
+            # A thin tongue and its creek at the head of Telašćica, a trap.
+            ((15.18821, 43.89964), 30.0),
         ],
         # Islets left out (a point on each): the two in the mouth of Telašćica,
         # which close it to the way by water at 1:12.

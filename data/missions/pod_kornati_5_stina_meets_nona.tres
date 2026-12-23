@@ -7,9 +7,10 @@
 [sub_resource type="Resource" id="Res_1"]
 script = ExtResource("3_s")
 companions = Array[String](["stina"])
-to_character = "nona"
+place = "east_sea"
+radius = 40.0
 speed = 5.0
-objective = "Lead Stina north to Nona."
+objective = "Lead Stina north to Nona's sea, east of Lošinj."
 speaker = "nona"
 done_lines = Array[String](["Stina of the Kornati. Welcome. My grandchild talks of nothing but your islands. ...And Stina says: of nothing but you."])
 
