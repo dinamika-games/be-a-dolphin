@@ -202,6 +202,24 @@ def boats(args: argparse.Namespace) -> bool:
     )
 
 
+def weather(args: argparse.Namespace) -> bool:
+    # The day passes in twenty minutes, the bura and the jugo come and go (and
+    # with their missions), a night mission brings the night; the bura pushes
+    # Mira downwind and never onto the land; the time and the weather are saved.
+    return run_and_show(
+        [args.godot, "--headless", "--path", ".", "--script", "dev/rules/test_weather.gd"]
+    )
+
+
+def harbour(args: argparse.Namespace) -> bool:
+    # The people of the harbours remember what Mira does: the fishermen grow
+    # cross and calm down again, fond ones toss her a fish, fond sailors
+    # cheer, the shows by the boats are scored and the best is kept; saved.
+    return run_and_show(
+        [args.godot, "--headless", "--path", ".", "--script", "dev/rules/test_harbour.gd"]
+    )
+
+
 def missions(args: argparse.Namespace) -> bool:
     # A bot plays every story mission, with the errands between, for each pace
     # of supermans (DESIGN.md, section 16); and both ways through the choices
@@ -263,6 +281,8 @@ STEPS: Dict[str, Callable[[argparse.Namespace], bool]] = {
     "shy": shy,
     "caves": caves,
     "boats": boats,
+    "weather": weather,
+    "harbour": harbour,
     "missions": missions,
 }
 

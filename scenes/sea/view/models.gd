@@ -161,6 +161,8 @@ const PLACEHOLDERS: Array[String] = [
     "mussel_farm",
     "ocean_sunfish",
     "pilot_boat",
+    # The draft Arena reads as a large dark box when seen up close (the Pula
+    # test scene): the one to make first.
     "pula_arena",
     "ranger_boat",
     "red_coral",

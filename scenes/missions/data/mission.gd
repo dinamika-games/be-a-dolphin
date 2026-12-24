@@ -35,7 +35,7 @@ extends Resource
 ## each region's errands are offered there.
 @export var region := ""
 ## The weather the sea turns to while the mission runs ("bura", "jugo",
-## "night" or ""). Not used until the weather is built (DESIGN.md, section 18).
+## "night" or ""): Weather.step turns to it.
 @export var weather := ""
 ## The lines of the offer, and the answers.
 @export var offer: Array[String] = []

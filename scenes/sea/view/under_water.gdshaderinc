@@ -15,6 +15,33 @@ uniform vec3 water_takes = vec3(0.2, 0.055, 0.04);
 uniform vec3 water_glow : source_color = vec3(0.1, 0.55, 0.6);
 // How fast that colour fills the way (per metre).
 uniform float water_glows = 0.13;
+// The light of the time of day on what is not lit by the renderer
+// (WeatherView): white by day, warm in the evening, dim and blue at night.
+global uniform vec3 scene_light;
+// The surf along the coasts (as water.gdshader draws it), laid over what lies
+// under the water: these things are drawn after the water, so that it does
+// not hide them, and would otherwise show through its foam. The signed
+// distance to the coast and the noise of the sea, shared (Sea._build_sea).
+global uniform sampler2D sea_distances : filter_linear, repeat_disable;
+global uniform sampler2D sea_noise : filter_linear_mipmap, repeat_enable;
+global uniform vec2 sea_half_size;
+global uniform float night;
+global uniform float light_gain;
+
+// How much surf foam covers the water above `world` (0 to 0.85).
+float under_water_surf(vec3 world) {
+	vec2 uv = (world.xz + sea_half_size) / (2.0 * sea_half_size);
+	if (uv.x < 0.0 || uv.y < 0.0 || uv.x > 1.0 || uv.y > 1.0) {
+		return 0.0;
+	}
+	float d = texture(sea_distances, uv).r;
+	float surf = (1.0 - smoothstep(-0.5, 2.0, d)) * smoothstep(-4.0, -1.5, d);
+	if (surf <= 0.0) {
+		return 0.0;
+	}
+	float froth = texture(sea_noise, world.xz * 0.05 + vec2(TIME * 0.02, 0.0)).r + 0.2;
+	return min(surf * smoothstep(0.45, 0.75, froth), 0.85);
+}
 
 // How deep a point lies (metres; 0 above the water).
 float under_water_depth(vec3 world) {
@@ -62,7 +89,15 @@ vec3 under_water(vec3 seen, vec3 world, vec3 camera) {
 	// The water lights up the way in front of it: dark things turn sea-green,
 	// not black.
 	float glow = 1.0 - exp(-way * water_glows);
-	return mix(seen * kept, water_glow, glow);
+	// (Lit by the time of day once under the surface.)
+	seen = mix(seen * kept, water_glow, glow) * mix(vec3(1.0), scene_light, min(way * 2.0, 1.0));
+	// Under the surf, the foam over it (at night it glows a little).
+	float foam = under_water_surf(world);
+	if (foam > 0.0) {
+		vec3 froth = mix(vec3(0.9) * scene_light, vec3(0.3, 0.85, 1.0) * light_gain * 0.25, night);
+		seen = mix(seen, froth, foam);
+	}
+	return seen;
 }
 
 // Its edges thin out in the water: the less it faces the eye, the more of the

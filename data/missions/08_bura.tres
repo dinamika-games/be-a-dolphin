@@ -21,6 +21,7 @@ number = 8
 title = "Bura"
 giver = "nona"
 reputation = 5
+weather = "bura"
 offer = Array[String](["Feel how cold the air is? The bura is coming from the mountains.", "The calves are playing out in the channel! Bring them behind the breakwater of Rovenska, where the wind cannot reach. Quickly, but keep them together!"])
 steps = Array[ExtResource("2_bdkpn")]([SubResource("Resource_qooht")])
 xp = 60

@@ -3,6 +3,9 @@ shader_type spatial;
 // with the sun of the morning in its colour, and no shadows.
 render_mode unshaded;
 
+// The light of the time of day on what the renderer does not light (WeatherView).
+global uniform vec3 scene_light;
+
 // The sea bed (DESIGN.md, sections 2 and 15): sand in the shallows, patches
 // of Posidonia seagrass and rock, darker with depth, the sand rippled, with
 // the light patterns of the waves (caustics) on it. Its height comes from the
@@ -23,7 +26,9 @@ uniform float light = 0.9;
 // lit by the sun: a tile of them this many metres wide.
 uniform sampler2D ripples : filter_linear_mipmap, repeat_enable;
 uniform float ripple_tile = 8.0;
-uniform vec3 to_sun = vec3(0.4, 0.8, 0.45);
+// Towards the sun or the moon, and how much daylight there is (WeatherView).
+global uniform vec3 to_sun;
+global uniform float daylight;
 
 varying vec3 world_position;
 varying float depth;
@@ -73,9 +78,9 @@ void fragment() {
 	float t = TIME;
 	vec2 q = p * 0.45;
 	float c = abs(sin(q.x + sin(q.y * 1.3 + t) * 0.8) * sin(q.y + sin(q.x * 1.1 - t * 0.8) * 0.8));
-	float caustics = pow(1.0 - c, 6.0) * (1.0 - smoothstep(2.0, 18.0, depth));
+	float caustics = pow(1.0 - c, 6.0) * (1.0 - smoothstep(2.0, 18.0, depth)) * daylight;
 
 	// Darker and bluer with depth.
 	vec3 colour = mix(ground, abyss.rgb, smoothstep(2.0, 35.0, depth));
-	ALBEDO = colour * light + vec3(0.9, 1.0, 0.9) * caustics * 0.18;
+	ALBEDO = (colour * light + vec3(0.9, 1.0, 0.9) * caustics * 0.18) * scene_light;
 }

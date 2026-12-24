@@ -1,6 +1,9 @@
 shader_type spatial;
 render_mode cull_disabled, unshaded, shadows_disabled;
 
+// The light of the time of day on what the renderer does not light (WeatherView).
+global uniform vec3 scene_light;
+
 // The trees and the shrubs of the islands far from the camera, each as a
 // picture of its model (assets/models/tree_impostors.png, baked by
 // dev/rig/bake_impostors.gd, lit as by the summer sun): one quad a tree,
@@ -41,5 +44,5 @@ void fragment() {
 	if (texel.a < alpha_cut) {
 		discard;
 	}
-	ALBEDO = texel.rgb;
+	ALBEDO = texel.rgb * scene_light;
 }

@@ -203,6 +203,15 @@ func step(world: World, dt: float) -> void:
             _complete(run, world)
 
 
+## The weather a running mission brings (Mission.weather; the story's first),
+## or "".
+func weather() -> String:
+    for run in runs():
+        if run.mission.weather != "":
+            return run.mission.weather
+    return ""
+
+
 ## Where the arrow points, and whether it is only a whistle from around there.
 func target(world: World) -> Vector2:
     for run in runs():

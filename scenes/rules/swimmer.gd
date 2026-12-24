@@ -76,6 +76,8 @@ var swum := 0.0
 var since_kick := 100.0
 ## What experience and hunger make of her (DESIGN.md, sections 4 and 6).
 var speed_scale := 1.0
+## The water pushes her this way (m/s): the bura (Weather.push).
+var drift := Vector2.ZERO
 var agility := 1.0
 var glide_scale := 1.0
 var leap_scale := 1.0
@@ -177,6 +179,11 @@ func step(dt: float, region: Region, player_bank: float, holding: bool) -> void:
     if not _is_free(region, next, forward()):
         next = _slide(region, step_length, player_bank, dt)
     swum += position.distance_to(next)
+    # The wind pushes her only where she would still be free of the coast.
+    if drift != Vector2.ZERO:
+        var pushed := next + drift * dt
+        if _is_free(region, pushed, forward()):
+            next = pushed
     position = next
 
     _leap(dt)

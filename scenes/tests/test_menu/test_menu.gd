@@ -43,6 +43,15 @@ const TESTS := [
     ["Pier", "A stone pier of a harbour", "tests/sea_test/piers_test.tscn"],
     ["Lighthouse", "On the south cape", "tests/sea_test/lighthouse_test.tscn"],
     ["Swing bridge", "Over the canal of Osor", "tests/sea_test/swing_bridge_test.tscn"],
+    ["Evening", "The golden hour in Veli Lošinj", "tests/sea_test/evening_test.tscn"],
+    ["Night", "Veli Lošinj by night, the glowing plankton", "tests/sea_test/night_test.tscn"],
+    [
+        "Lighthouse at night",
+        "The beams of the south cape",
+        "tests/sea_test/lighthouse_night_test.tscn"
+    ],
+    ["Bura", "Gusts and whitecaps in the channel", "tests/sea_test/bura_test.tscn"],
+    ["Jugo", "The long swell and the rain", "tests/sea_test/jugo_test.tscn"],
     ["Boulders", "The rocks close up", "tests/rocks_test/rocks_test.tscn"],
     ["Journey", "Along the old route to Istria", "tests/sea_test/journey_test.tscn"],
     ["Brijuni", "Istria: the harbour of Brijuni", "tests/sea_test/istria_brijuni_test.tscn"],

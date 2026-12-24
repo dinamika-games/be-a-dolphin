@@ -51,6 +51,7 @@ func step(world: World, dt: float, supermans: int, bank: float, holding: bool) -
         world.event("partner_stroke", {"at": swimmer.position})
         _lunge(world)
     var was_leaping := swimmer.is_leaping()
+    swimmer.drift = world.weather.push(world.region, swimmer.position, world.time)
     swimmer.step(dt, world.region, bank, holding)
     if swimmer.is_leaping() and not was_leaping:
         world.count("leaps")

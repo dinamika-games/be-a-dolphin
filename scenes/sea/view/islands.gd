@@ -84,6 +84,14 @@ var lighthouses: Array[Vector2] = []
 ## data/regions/<region>/towns.json says (Towns).
 var town_list: Array[TownData] = []
 var lighthouse_list: Array[LighthouseData] = []
+## How high the top of each lighthouse is (metres above the sea), for its lantern.
+var lighthouse_tops: Array[float] = []
+## Stairs down into the water besides those of the sights (the veterinarians'
+## stairs, Vets.stairs_of): [foot, out, width], set before `build`. The ragged
+## edge of the shore is pulled back where any stairs come down (_carved).
+var more_stairs: Array[Array] = []
+## The steel ladders of the piers and the quays.
+var ladders := Ladders.new()
 
 var _noise := FastNoiseLite.new()
 var _cliff_noise := FastNoiseLite.new()
@@ -126,6 +134,8 @@ func build(of: Region) -> void:
         )
     material.set_shader_parameter("noise_map", noise_map())
     var stone := CoastRocks.stone_material()
+    # The shores are made last, once the stairs are known (_carved).
+    var shores: Array[Array] = []
     for ring in region.islands:
         # In tiles, so that only the tiles in view and in reach are drawn. (A
         # small rock in the sea has a cliff but no land on top.)
@@ -138,20 +148,8 @@ func build(of: Region) -> void:
         if mesh != null and mesh.get_surface_count() > 0:
             for tile in _tiles(mesh):
                 tiles.append([tile, material])
-        var cliff := _shore_mesh(inner, shrink)
-        if cliff != null and cliff.get_surface_count() > 0:
-            for tile in _tiles(cliff):
-                tiles.append([tile, stone])
-        for pair in tiles:
-            var instance := MeshInstance3D.new()
-            instance.mesh = pair[0]
-            instance.material_override = pair[1]
-            # The land would be drawn again into the shadows every frame; its
-            # trees and houses cast them instead.
-            instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-            # Past the fog, nothing of it is seen.
-            instance.visibility_range_end = DRAWN_TO
-            add_child(instance)
+        shores.append([inner, shrink])
+        _add_tiles(tiles)
     add_child(cliffs)
     cliffs.build()
     _build_towns()
@@ -163,7 +161,47 @@ func build(of: Region) -> void:
     _build_swing_bridge()
     add_child(sights)
     sights.build(self)
+    add_child(ladders)
+    ladders.build(region, sights.ladders)
+    var stairs := sights.stairs + more_stairs
+    for shore: Array in shores:
+        var cliff := _shore_mesh(shore[0], shore[1], stairs)
+        if cliff != null and cliff.get_surface_count() > 0:
+            var tiles: Array[Array] = []
+            for tile in _tiles(cliff):
+                tiles.append([tile, stone])
+            _add_tiles(tiles)
     _plant_trees()
+
+
+## The tiles of the land or the shore: [mesh, material].
+func _add_tiles(tiles: Array[Array]) -> void:
+    for pair in tiles:
+        var instance := MeshInstance3D.new()
+        instance.mesh = pair[0]
+        instance.material_override = pair[1]
+        # The land would be drawn again into the shadows every frame; its
+        # trees and houses cast them instead.
+        instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+        # Past the fog, nothing of it is seen.
+        instance.visibility_range_end = DRAWN_TO
+        add_child(instance)
+
+
+## Whether the coast at `point` is where stairs come down (`stairs`:
+## [foot, out, width]): the shore must not cover them.
+static func _carved(point: Vector2, stairs: Array[Array]) -> bool:
+    for one: Array in stairs:
+        var foot: Vector2 = one[0]
+        if point.distance_squared_to(foot) > 225.0:
+            continue
+        var out: Vector2 = one[1]
+        var from_foot := point - foot
+        var along := from_foot.dot(out)
+        var across := absf(from_foot.dot(Vector2(-out.y, out.x)))
+        if across < float(one[2]) * 0.5 + 1.0 and along > -10.0 and along < 4.0:
+            return true
+    return false
 
 
 ## A seamless texture of smooth noise, for the shaders to look up instead of
@@ -384,7 +422,7 @@ func _inside(point: Vector2, ring: PackedVector2Array, shrink: float) -> bool:
 ## there, an overhang, a ledge), sloping out under the water, with smooth
 ## normals. Its first row is the edge of the land itself, so that it meets
 ## the land without a gap.
-func _shore_mesh(ring: PackedVector2Array, shrink: float) -> ArrayMesh:
+func _shore_mesh(ring: PackedVector2Array, shrink: float, stairs: Array[Array]) -> ArrayMesh:
     var count := ring.size()
     # The points of the coast every CLIFF_PIECE metres, with their height (the
     # land between two points of the coast is straight, so is its top) and
@@ -431,6 +469,10 @@ func _shore_mesh(ring: PackedVector2Array, shrink: float) -> ArrayMesh:
         # Pulled back at the mouth of a cave of the cliffs, so as not to close it.
         if cliffs.at_cave(Vector2(tops[k].x, -tops[k].z)):
             edges[k] = minf(edges[k], 0.5)
+        # Pulled back behind the coast of the rules where stairs come down
+        # into the water, so that they reach it.
+        elif _carved(Vector2(tops[k].x, -tops[k].z), stairs):
+            edges[k] = minf(edges[k], maxf(shrink - 0.4, 0.3))
         rims[k] = tops[k].y * (0.55 + 0.3 * _cliff_noise.get_noise_2d(along[k], 70.0)) + 0.4
     var rows: Array[PackedVector3Array] = []
     # The shore: from the edge of the land out to the ragged edge, rough.
@@ -671,6 +713,10 @@ func _build_lighthouses() -> void:
         model.rotation.y = atan2(out.x, -out.y)
         add_child(model)
         lighthouses.append(at)
+        var top := ground
+        for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D"):
+            top = maxf(top, (mesh.global_transform * mesh.get_aabb()).end.y)
+        lighthouse_tops.append(top)
 
 
 ## The swing bridge (SWING_BRIDGE) across the canal: the narrowest water

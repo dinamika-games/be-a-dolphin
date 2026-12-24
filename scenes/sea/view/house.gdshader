@@ -13,6 +13,24 @@ shader_type spatial;
 
 #include "res://scenes/sea/view/town_map.gdshaderinc"
 
+// The time of day (WeatherView): the warm light the sunlit ground throws back
+// up fades with the daylight; at night the windows light up, some of them,
+// in warm colours (`light_gain` makes up for the low exposure of the night).
+global uniform float daylight;
+global uniform float night;
+global uniform float light_gain;
+
+// The light of a window at night: lit or dark by its own chance, warm or a
+// little cooler. `cell` names the window (its place on the wall).
+vec3 window_light(vec2 cell, float seed) {
+	float chance = fract(sin(dot(cell + seed * 17.0, vec2(41.3, 289.1))) * 15731.743);
+	if (chance > 0.55) {
+		return vec3(0.0);
+	}
+	vec3 warm = mix(vec3(1.0, 0.62, 0.28), vec3(1.0, 0.85, 0.6), fract(chance * 7.3));
+	return warm * (0.5 + chance) * night * light_gain;
+}
+
 const vec3 LUMA = vec3(0.2126, 0.7152, 0.0722);
 
 uniform sampler2D atlas : source_color, filter_linear_mipmap, repeat_disable;
@@ -96,7 +114,10 @@ void fragment() {
 		}
 		seen *= mix(0.93, 1.04, fract(seed * 13.7));
 		ALBEDO = seen / (1.0 + highlight * dot(seen, LUMA));
-		EMISSION = ALBEDO * vec3(0.16, 0.11, 0.06) * 0.5;
+		EMISSION = ALBEDO * vec3(0.16, 0.11, 0.06) * 0.5 * daylight;
+		if (kind == 13 && night > 0.0) {
+			EMISSION += window_light(floor(world_at.xz / 1.4) + floor(world_at.y / 2.8), seed);
+		}
 		ROUGHNESS = 0.9;
 		SPECULAR = 0.3;
 	} else {
@@ -134,6 +155,7 @@ void fragment() {
 	float rain = dot(texture(plaster_detail, vec2(wall.x / plaster_size.x * 1.7, wall.y * 0.05) + shift).rgb, LUMA);
 
 	vec3 colour = made;
+	vec3 glow = vec3(0.0);
 	float rough = 0.9;
 	float specular = 0.3;
 	bool weathers = true;
@@ -191,6 +213,10 @@ void fragment() {
 		float glance = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 2.0);
 		colour = mix(vec3(0.05, 0.06, 0.065), vec3(0.32, 0.4, 0.46), 0.18 + 0.6 * glance);
 		colour *= mix(0.8, 1.15, blotch);
+		if (night > 0.0) {
+			// Lit from within: the room behind, brighter in the middle of the pane.
+			glow = window_light(floor(wall / vec2(1.4, 2.8)), seed);
+		}
 		rough = 0.15;
 		specular = 0.6;
 		weathers = false;
@@ -235,8 +261,9 @@ void fragment() {
 	// lower they are, which shows in their shade.
 	if (weathers) {
 		float bounce = mix(0.3, 1.0, 1.0 - smoothstep(0.0, 6.0, above)) * (1.0 - max(n.y, 0.0));
-		EMISSION = ALBEDO * vec3(0.16, 0.11, 0.06) * bounce;
+		EMISSION = ALBEDO * vec3(0.16, 0.11, 0.06) * bounce * daylight;
 	}
+	EMISSION += glow;
 	ROUGHNESS = rough;
 	SPECULAR = specular;
 	}

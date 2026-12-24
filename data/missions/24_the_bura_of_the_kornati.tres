@@ -11,8 +11,8 @@
 script = ExtResource("3_s")
 companions = Array[String](["zora", "bodo", "kornati_calf"])
 place = "sali"
-speed = 5.0
-gather_at = "zut"
+speed = 6.0
+gather_at = "proversa_wait"
 objective = "Lead the calves inside, along the islands, to Sali."
 
 [sub_resource type="Resource" id="Res_2"]
@@ -26,8 +26,8 @@ steps = Array[ExtResource("2_s")]([SubResource("Res_1")])
 script = ExtResource("3_s")
 companions = Array[String](["zora", "bodo", "kornati_calf"])
 place = "sali"
-speed = 7.0
-gather_at = "zut"
+speed = 8.0
+gather_at = "proversa_wait"
 objective = "Lead the calves across the open water to Sali."
 
 [sub_resource type="Resource" id="Res_4"]
@@ -60,7 +60,7 @@ title = "The bura of the Kornati"
 giver = "stina"
 reputation = 11
 weather = "bura"
-offer = Array[String](["The bura is coming! It blows down from the mountains, and out here there is nowhere to hide.", "The calves are playing by Žut. Lead them to Sali. You can go inside, along the islands, where the wind is weaker but the way is rocky. Or outside, across the open water: short, but rough."])
+offer = Array[String](["The bura is coming! It blows down from the mountains, and out here there is nowhere to hide.", "The calves are playing by Mala Proversa. Lead them to Sali. You can go inside, along the islands, where the wind is weaker but the way is rocky. Or outside, across the open water: short, but rough."])
 xp = 130
 reputation_points = 10
 steps = Array[ExtResource("2_s")]([SubResource("Res_5"), SubResource("Res_6")])

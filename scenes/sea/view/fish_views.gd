@@ -28,7 +28,7 @@ var _views := {}
 var _lengths := {}
 
 
-func build(to_sun: Vector3) -> void:
+func build() -> void:
     for kind: String in Fish.KINDS:
         var own := Models.fish_mesh(kind)
         var meshes: Array[Mesh] = []
@@ -41,9 +41,9 @@ func build(to_sun: Vector3) -> void:
                     meshes.append(variant)
         var views: Array[MultiMeshInstance3D] = []
         if meshes.is_empty():
-            views.append(_view(_shape(), null, kind, to_sun))
+            views.append(_view(_shape(), null, kind))
         for mesh in meshes:
-            views.append(_view(mesh, mesh, kind, to_sun))
+            views.append(_view(mesh, mesh, kind))
         _views[kind] = views
 
 
@@ -89,7 +89,7 @@ func draw(fish: Array[Fish], at: Vector2) -> void:
 
 
 ## A view of a kind: of a made model (`made`), or of a stand-in shape.
-func _view(mesh: Mesh, made: Mesh, kind: String, to_sun: Vector3) -> MultiMeshInstance3D:
+func _view(mesh: Mesh, made: Mesh, kind: String) -> MultiMeshInstance3D:
     var multimesh := MultiMesh.new()
     multimesh.transform_format = MultiMesh.TRANSFORM_3D
     multimesh.use_colors = made == null
@@ -108,7 +108,6 @@ func _view(mesh: Mesh, made: Mesh, kind: String, to_sun: Vector3) -> MultiMeshIn
         material.set_shader_parameter("head", made.get_aabb().end.z)
         material.set_shader_parameter("tail", made.get_aabb().position.z)
         material.set_shader_parameter("flatfish", kind == "flatfish")
-        material.set_shader_parameter("to_sun", to_sun)
         view.material_override = material
     add_child(view)
     return view

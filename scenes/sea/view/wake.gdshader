@@ -8,6 +8,9 @@ shader_type spatial;
 // middle at the origin.
 render_mode blend_mix, depth_draw_never, cull_disabled, unshaded, shadows_disabled;
 
+// The light of the time of day on what the renderer does not light (WeatherView).
+global uniform vec3 scene_light;
+
 uniform sampler2D noise_map : filter_linear_mipmap, repeat_enable;
 uniform vec4 foam_colour : source_color = vec4(0.95, 0.98, 1.0, 1.0);
 // The boat's length, and how fast it goes of its cruise.
@@ -51,6 +54,6 @@ void fragment() {
 	if (foam < 0.01) {
 		discard;
 	}
-	ALBEDO = foam_colour.rgb * 0.95;
+	ALBEDO = foam_colour.rgb * 0.95 * scene_light;
 	ALPHA = foam * 0.85;
 }

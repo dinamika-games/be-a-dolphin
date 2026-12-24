@@ -41,6 +41,10 @@ const BEACH_SIZE := 1.6
 ## Stairs along the quay of each town, this far apart along the coast.
 const STAIRS_PER_TOWN := 3
 const STAIRS_APART := 25.0
+## Steel ladders up the quay of each town (Ladders), this far from stairs
+## and from each other.
+const LADDERS_PER_TOWN := 3
+const LADDERS_APART := 15.0
 ## Boats moored off each town and each beach, this far out from the coast.
 const BOATS_PER_TOWN := 5
 const MOORED_OUT := Vector2(7.0, 16.0)
@@ -53,6 +57,12 @@ const CHUNK := 400.0
 
 ## Where the trees must not grow: [point, radius] (rules metres).
 var clear: Array[Array] = []
+## The stairs down into the water: [foot, out, width] (rules metres: where
+## they meet the water, the way out to sea, how wide they are), which the
+## boulders of the coast keep clear of (CoastRocks).
+var stairs: Array[Array] = []
+## The ladders up the quays (Ladders.spots): [top, out, how high the top].
+var ladders: Array[Array] = []
 
 var _islands: Islands
 var _region: Region
@@ -78,6 +88,7 @@ func build(islands: Islands) -> void:
     _build_beaches(towns, moorings)
     for town in towns:
         _build_stairs(town[0], town[1] * Islands.QUAY_SHARE)
+        _lay_ladders(town[0], town[1] * Islands.QUAY_SHARE)
         for k in BOATS_PER_TOWN:
             moorings.append([town[0], town[1] * 0.8])
     _moor(moorings)
@@ -233,6 +244,34 @@ func _build_stairs(around: Vector2, reach: float) -> void:
         var middle := at - out * (box.size.x * 0.5 - 0.8)
         _put(file, Transform3D(basis, Vector3(middle.x, -0.6, -middle.y)))
         clear.append([middle, 3.0])
+        stairs.append([at + out * 0.8, out, box.size.z])
+        done.append(at)
+
+
+## The ladders up the quay of the town around `around`, between its stairs.
+## The shore is cut back for them as for the stairs (`stairs` gets each one,
+## a metre wide): their rails stand at the edge of the land, 0.35 m in from
+## the coast of the rules.
+func _lay_ladders(around: Vector2, reach: float) -> void:
+    var done: Array[Vector2] = []
+    for pair in _coast:
+        if done.size() >= LADDERS_PER_TOWN:
+            return
+        var at: Vector2 = pair[0]
+        var out: Vector2 = pair[1]
+        if at.distance_to(around) > reach:
+            continue
+        var apart := true
+        for other in done:
+            apart = apart and other.distance_to(at) > LADDERS_APART * 1.6
+        for one: Array in stairs:
+            apart = apart and (one[0] as Vector2).distance_to(at) > LADDERS_APART
+        if not apart or _region.is_land(at + out * 6.0) or _near_pier(at, 8.0):
+            continue
+        var top := at - out * 0.35
+        ladders.append([top, out, _islands.coast_height(at)])
+        stairs.append([at + out * 0.3, out, 1.0])
+        clear.append([top, 2.0])
         done.append(at)
 
 

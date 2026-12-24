@@ -105,6 +105,10 @@ var sharks: Sharks
 var boats: Boats
 ## The sea caves and the rock arches.
 var caves: Caves
+## The time of day and the weather.
+var weather := Weather.new()
+## What the people of the harbours think of Mira, and her shows by the boats.
+var harbour := Harbour.new()
 
 var _swum_for_xp := 0.0
 var _steps := 0
@@ -116,6 +120,7 @@ var _lap_at := 0
 func _init(region_data: RegionData, missions: Array[Mission], seed_value: int = 1) -> void:
     data = region_data
     rng.seed = seed_value
+    weather.seed_value = seed_value
     region = Region.load_region(data.id)
     runner = MissionRunner.new(missions)
     runner.region = data.id
@@ -164,7 +169,8 @@ func step(dt: float, supermans: int, player_bank: float, holding: bool) -> void:
     if update_reputation_ceiling() > 0:
         event("reputation_step", {"step": reputation.step(), "name": reputation.step_name()})
     remark_left = maxf(0.0, remark_left - dt)
-    _lap("reputation")
+    weather.step(self, dt)
+    _lap("reputation, weather")
     if talk.step(self, dt, supermans, player_bank):
         # While talking she glides on, straight.
         supermans = 0
@@ -213,6 +219,9 @@ func step(dt: float, supermans: int, player_bank: float, holding: bool) -> void:
         event("stroke", {"at": swimmer.position})
         _lunge()
     var was_leaping := swimmer.is_leaping()
+    swimmer.drift = (
+        weather.push(region, swimmer.position, time) if phase == Phase.SWIM else Vector2.ZERO
+    )
     swimmer.step(dt, caves.walls(), player_bank, holding)
     if phase == Phase.TREAT:
         # Held by the veterinarian.
@@ -240,7 +249,8 @@ func step(dt: float, supermans: int, player_bank: float, holding: bool) -> void:
     _step_things()
     _lap("tag, sharks, things")
     boats.step(self, dt)
-    _lap("boats")
+    harbour.step(self, dt)
+    _lap("boats, harbour")
     _find_places()
     runner.step(self, dt)
     _lap("missions")
@@ -532,6 +542,7 @@ func count(counter: String, amount: int = 1) -> void:
 func event(kind: String, details: Dictionary = {}) -> void:
     details["kind"] = kind
     events.append(details)
+    harbour.notice(self, details)
 
 
 # --- Saving -----------------------------------------------------------------------

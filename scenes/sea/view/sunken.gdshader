@@ -4,6 +4,9 @@ shader_type spatial;
 // lit by the moving caustics, with a soft light from the sun to show its form.
 render_mode unshaded, cull_disabled, shadows_disabled;
 
+// The light of the time of day on what the renderer does not light (WeatherView).
+global uniform vec3 scene_light;
+
 uniform sampler2D atlas : source_color, filter_linear_mipmap;
 uniform vec4 abyss : source_color = vec4(0.04, 0.16, 0.3, 1.0);
 uniform float light = 0.9;
@@ -26,5 +29,5 @@ void fragment() {
 	float c = abs(sin(q.x + sin(q.y * 1.3 + t) * 0.8) * sin(q.y + sin(q.x * 1.1 - t * 0.8) * 0.8));
 	float caustics = pow(1.0 - c, 6.0) * (1.0 - smoothstep(2.0, 18.0, depth)) * max(world_normal.y, 0.0);
 	vec3 colour = mix(ground, abyss.rgb, smoothstep(2.0, 35.0, depth));
-	ALBEDO = colour * light + vec3(0.9, 1.0, 0.9) * caustics * 0.18;
+	ALBEDO = (colour * light + vec3(0.9, 1.0, 0.9) * caustics * 0.18) * scene_light;
 }

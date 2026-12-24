@@ -115,7 +115,7 @@ class_name ChoiceOption extends Resource
 * `Mission.opens_region := ""`: the region (an id of `data/regions/`) that is open from when the mission is accepted (DESIGN.md section 2: "a story mission opens a new region"); 50 opens `istria`, 69 `kornati`, 90 `sibenik`, 124 `vis`, 159 `dubrovnik`.
 * **Place ids are unique in the whole game** (`kornat_channel`, never a second `channel`), so a step names a place without its region. When a step's place or character is in another region, the arrow points to the exit of the migration route (`RegionData.exits: Dictionary[String, String]`, a region id to the place of this region where the route to it starts), and swimming out there is the journey (DESIGN.md section 2: a minute or two along the coast, never a loading screen in the sea).
 * A `GuideStep` whose companions follow Mira out of a region takes them along (Val to Vis; Bodo, Zora).
-* `Mission.weather := ""` (`bura`, `jugo`, `night`, or empty): the weather the world turns to while the mission runs. Until the weather is built (DESIGN.md section 18) it is ignored, and the missions still play.
+* `Mission.weather := ""` (`bura`, `jugo`, `night`, or empty): the weather the world turns to while the mission runs (`Weather`, DESIGN.md section 18): the bura and the jugo come within about forty seconds, the night within about twenty, and stay until the mission is done.
 
 ### Small new steps
 
@@ -1449,6 +1449,32 @@ errand · ch 3 · vis → losinj: veli_losinj · giver `nona` · rep 15, after `
 > "The summer is ending, {mira}. The days are shorter, and the bura will come soon. Lead us home, all of us, the long way, past every friend."
 1. `guide` companions=[nona, luna, pipo, lina, dino], place=veli_losinj, speed=5, radius=35: "Lead the pod home to Lošinj, past the Kornati and Istria." → nona: "One strong beat, and a long glide, all the way home. That is how dolphins swim: I told you so on your very first morning."
    "Every pod from Istria to Dubrovnik knows our whistle now. Next summer, you choose again, {mira}. I'll follow."
+
+## The villages: beyond the plan
+
+Three errands added after the plan of 200 (2026-12-24), numbered after it so that its numbers stay: two in the fishing villages of Banjole and Volme on the bay of Paltana, south of Pula, and one in Grebaštica, south-east of Šibenik. Bepo, Nina and her grandfather are new.
+
+### 201. Bepo's floats · `bepos_floats`
+errand · ch 1 · istria: kamenjak · giver `bepo` · rep 5, after `nonas_old_friend` · 25 xp / 7 · again after 300 s
+> "Ahoy, little dolphin! I am Bepo, the fisherman of Banjole."
+> "A wave tore the floats off my net, and the wind carried them south, towards Cape Kamenjak. Will you bring them back to my boat?"
+1. `collect` thing=float, place=kamenjak, count=3, spread=60: "Find the floats of Bepo's net, towards Cape Kamenjak: {picked} of {count}."
+2. `swim_to` character=bepo: "Bring them to Bepo." → bepo: "All three! Now my net will float again. In Banjole we say: a dolphin by the boat brings a good day."
+
+### 202. Perla in the bay of Volme · `perla_in_volme`
+errand · ch 1 · istria: volme · giver `turtle_hospital` · rep 9, after `perlas_tag` · 35 xp / 8 · again after 300 s
+> "A lady from Volme called us: a young turtle with a radio on her shell swims round and round in their little harbour. That's Perla!"
+> "Volme is the next bay past Banjole. Find her, and lead her back to us?"
+1. `find` character=perla, place=volme, spread=30: "Find Perla in the bay of Volme: listen for her." → perla: "So many boats here, and children swimming! But now I don't know the way out."
+2. `guide` companions=[perla], to_character=turtle_hospital, speed=2.5: "Lead Perla back to the turtle hospital. She is tired: go slowly." → turtle_hospital: "The bay of Paltana is the harbour of two villages, Banjole and Volme. Perla wanted to see both!"
+
+### 203. Dolphins in Grebaštica · `dolphins_in_grebastica`
+errand · ch 2 · sibenik: grebastica · giver `nina` · rep 12, after `the_sponge_divers` · 30 xp / 3 · again after 300 s
+> "Hello, dolphin! I'm Nina. Grandpa and I are fishing here, before our bay. Our village is Grebaštica, at the end of that long bay."
+> "Grandpa says that when he was little, dolphins swam right into our bay. Nobody in the village believes him! Will you swim home beside my boat, so that they all see?"
+1. `follow` leader=nina, route=[grebastica_mouth, grebastica], keep_within=25: "Swim beside Nina's boat into the bay of Grebaštica."
+2. `leap` place=grebastica, count=3: "Leap for the people of Grebaštica: {leaps} of {count}." → nina: "Grandpa is laughing and crying at the same time. Now everybody has to believe him!"
+3. `collect` thing=seahorse, take=false, place=grebastica, count=6, spread=120: "Find the seahorses in the seagrass of the bay: {picked} of {count}." → nina: "Six seahorses! Grandpa says they came back when the water of the bay got clean again."
 
 # Registry
 

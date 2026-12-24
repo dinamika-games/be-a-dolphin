@@ -55,8 +55,6 @@ const CREATURES_DRAWN_TO := 320.0
 ## This many rock arches at most foam the water round their legs (water.gdshader).
 const ARCHES := 4
 
-## The summer sun of the morning, from the south-east.
-const SUN_ROTATION := Vector3(-0.8378, 2.618, 0.0)
 ## The griffon vultures of Cres circle high over their cliffs (DESIGN.md,
 ## sections 1 and 2): a landmark seen from afar, with no part in the rules.
 const VULTURES := 3
@@ -88,6 +86,12 @@ const WAKE_SHADER := preload("res://scenes/sea/view/wake.gdshader")
 @export var start_at := ""
 ## Show the HUD (the test scenes of the views hide it, to see the sea).
 @export var shows_hud := true
+## Hold the time of day here (a share of the day from midnight: 0.5 noon,
+## 0.8 the evening, 0.0 midnight), or -1 to let it pass (Weather).
+@export_range(-1.0, 1.0) var clock := -1.0
+## Hold this weather at its full strength ("calm", "bura", "jugo"), or "" to
+## let it come and go (Weather).
+@export var weather := ""
 
 var world: World = null
 var controls: SwimControls = null
@@ -118,8 +122,11 @@ var _frame := 0
 var _quality := 1.0
 var _slow := 0.0
 var _fast := 0.0
-## Towards the sun: the light shines along the sun's -Z.
-var _to_sun := Basis.from_euler(SUN_ROTATION) * Vector3(0, 0, 1)
+## The time of day and the weather as they look, and the lights of the night.
+var _weather := WeatherView.new()
+var _night := NightLights.new()
+## The birds' shadows on the water, the swimmers' on the sea bed.
+var _shadows := Shadows.new()
 
 var _noises := {}
 
@@ -149,14 +156,19 @@ func _ready() -> void:
         vision.call("SetPlayerCount", session.player_count())
     controls = SwimControls.new(vision, 0, session.player_count())
 
-    _build_environment()
+    add_child(_weather)
+    _hold_weather()
+    _weather.draw(world.weather, 0.0)
     var islands := Islands.new()
+    islands.more_stairs = Vets.stairs_of(world)
     add_child(islands)
     islands.build(world.region)
+    add_child(_night)
+    _night.build(islands)
     islands.trees.camera = camera
     var rocks := CoastRocks.new()
     add_child(rocks)
-    rocks.build(world.region, islands)
+    rocks.build(world.region, islands, islands.sights.stairs + islands.more_stairs)
     _build_sea()
     _build_vultures()
     _build_nets()
@@ -175,10 +187,12 @@ func _ready() -> void:
     view.add_child(camera)
     camera.make_current()
     add_child(_fish)
-    _fish.build(_to_sun)
+    _fish.build()
     var seagrass := Seagrass.new()
     add_child(seagrass)
     seagrass.build(world, _noise(false))
+    add_child(_shadows)
+    _shadows.build(seagrass)
     _small_life = SmallLife.new()
     _small_life.camera = camera
     add_child(_small_life)
@@ -306,6 +320,7 @@ func _build_smoothing() -> void:
     material.shader = preload("res://scenes/sea/view/fxaa.gdshader")
     picture.material = material
     layer.add_child(picture)
+    _weather.add_rain(layer)
     if split != null:
         split.show_picture(layer, material)
 
@@ -350,9 +365,11 @@ func _process(delta: float) -> void:
         supermans += bot.supermans
         bank = bot.bank
         holding = bot.holding
+    _hold_weather()
     world.step(dt, supermans, bank, holding)
     if split != null:
         split.step(dt)
+    _draw_weather(dt)
     for event in world.take_events():
         _on_event(event)
     # Swimming out on a migration route: the journey to the next region.
@@ -369,6 +386,7 @@ func _process(delta: float) -> void:
     _draw_wakes()
     _follow(dt)
     _circle_vultures(dt)
+    _shadows.draw(world, mira, _views, _vultures)
 
 
 func _on_event(event: Dictionary) -> void:
@@ -376,13 +394,18 @@ func _on_event(event: Dictionary) -> void:
     match str(event["kind"]):
         "stroke":
             mira.stroke()
+            _night.burst(world.swimmer.position)
         "partner_stroke":
             split.stroke()
+            _night.burst(event.get("at", world.swimmer.position))
         "leap", "splash", "caught", "ram", "tagged":
             _splash(
                 event.get("at", world.swimmer.position), 1.0 if event["kind"] != "splash" else 1.6
             )
-        "mission_done", "rest", "level", "rescued":
+        "fish_tossed":
+            # The fish lands by her with a splash.
+            _splash(world.swimmer.position + world.swimmer.forward() * 2.0, 0.7)
+        "mission_done", "rest", "level", "rescued", "fond", "show_over":
             _save()
 
 
@@ -395,45 +418,24 @@ func _save() -> void:
     session.save()
 
 
-func _build_environment() -> void:
-    var sky_material := ShaderMaterial.new()
-    sky_material.shader = preload("res://scenes/sea/view/sky.gdshader")
-    sky_material.set_shader_parameter("to_sun", _to_sun)
-    var sky := Sky.new()
-    sky.sky_material = sky_material
-    # The light from the sky changes never: a small map of it is enough.
-    sky.radiance_size = Sky.RADIANCE_SIZE_32
-    var environment := Environment.new()
-    environment.background_mode = Environment.BG_SKY
-    environment.sky = sky
-    # The light of the sky as one colour, and no reflections of it: keeping a
-    # map of the sky up to date costs a weak graphics card a fifth of a frame.
-    environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-    environment.ambient_light_color = Color(0.62, 0.74, 0.88)
-    environment.ambient_light_energy = 0.6
-    environment.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
-    environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
-    environment.fog_enabled = true
-    environment.fog_mode = Environment.FOG_MODE_DEPTH
-    environment.fog_light_color = Color(0.72, 0.84, 0.95)
-    # The haze of a summer morning hides the far sea, so that it need not be drawn.
-    environment.fog_depth_begin = FOG_BEGIN
-    environment.fog_depth_end = FOG_END
-    environment.fog_density = 1.0
-    var world_environment := WorldEnvironment.new()
-    world_environment.environment = environment
-    add_child(world_environment)
-    # The summer sun of the morning, from the south-east.
-    var sun := DirectionalLight3D.new()
-    sun.rotation = SUN_ROTATION
-    sun.light_energy = 1.05
-    sun.light_color = Color(1.0, 0.97, 0.9)
-    sun.shadow_enabled = true
-    # One split near Mira only: the shadows are a dear part of a frame, and
-    # only the trees, the houses and the animals take them (not the sea).
-    sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
-    sun.directional_shadow_max_distance = 35.0
-    add_child(sun)
+## A test scene holds the time of day and the weather (`clock`, `weather`).
+func _hold_weather() -> void:
+    if clock >= 0.0:
+        world.weather.clock = clock
+    if weather != "":
+        world.weather.kind = weather
+        world.weather.strength = 1.0 if weather != "calm" else 0.0
+
+
+## The light, the sky and the sea of the time and the weather, and the
+## lights of the night with the plankton behind the dolphins of the players.
+func _draw_weather(dt: float) -> void:
+    var at := world.swimmer.position
+    _weather.draw(world.weather, dt, Vector3(at.x, 0.0, -at.y))
+    var swimmers: Array[Swimmer] = [world.swimmer]
+    if split != null:
+        swimmers.append(split.partner.swimmer)
+    _night.draw(WeatherView.darkness(world.weather.clock), swimmers, dt)
 
 
 func _build_sea() -> void:
@@ -447,6 +449,11 @@ func _build_sea() -> void:
     )
     image.convert(Image.FORMAT_RH)
     var distances := ImageTexture.create_from_image(image)
+    # Shared with what lies under the water, for the surf over it
+    # (under_water.gdshaderinc).
+    RenderingServer.global_shader_parameter_set("sea_distances", distances)
+    RenderingServer.global_shader_parameter_set("sea_noise", _noise(false))
+    RenderingServer.global_shader_parameter_set("sea_half_size", region.half_size)
 
     var water_mesh := PlaneMesh.new()
     water_mesh.size = Vector2(2400.0, 2400.0)
@@ -458,7 +465,6 @@ func _build_sea() -> void:
     water_material.set_shader_parameter("half_size", region.half_size)
     water_material.set_shader_parameter("noise_map", _noise(false))
     water_material.set_shader_parameter("wave_map", _noise(true))
-    water_material.set_shader_parameter("to_sun", _to_sun)
     # The rock arches, which stand in the open water, for its foam and its
     # clearing where it meets their legs (water.gdshader: ARCHES at most).
     var centres: Array[Vector4] = []
@@ -497,7 +503,6 @@ func _build_sea() -> void:
     bed_material.set_shader_parameter(
         "ripples", load("res://assets/models/sand_ripples_sand_ripples_normal.png")
     )
-    bed_material.set_shader_parameter("to_sun", _to_sun)
     bed_mesh.material = bed_material
     _sea_bed.mesh = bed_mesh
     _sea_bed.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -574,8 +579,11 @@ func _build_nets() -> void:
 func _build_wrecks() -> void:
     for wreck_of: Array in WRECKS:
         var place: String = wreck_of[1]
+        # (The place first: a wreck made and not added would never be freed.)
+        if not world.region.has_place(place):
+            continue
         var wreck := Models.sunken(wreck_of[0])
-        if wreck == null or not world.region.has_place(place):
+        if wreck == null:
             continue
         var at := world.region.place(place)
         var off_coast: float = wreck_of[2]
@@ -729,6 +737,8 @@ func _make_view(creature: Creature) -> Node3D:
         shell.scale = Vector3.ONE * 0.9
         shell.visible = false
         view.add_child(shell)
+    if creature.kind == "boat":
+        NightLights.add_to_boat(view, creature.length, not creature.id.begins_with("sailing"))
     if creature.kind == "shark":
         # The flanks glow softly where a ram counts.
         for side: float in [-1.0, 1.0]:
@@ -873,7 +883,7 @@ func _wake(boat: Creature) -> MeshInstance3D:
 func _draw_things() -> void:
     var things := world.things
     while _thing_views.size() > things.size():
-        _thing_views.pop_back().queue_free()
+        _free_thing(_thing_views.pop_back())
     for k in things.size():
         var kind := str(things[k]["kind"])
         var id := str(things[k].get("id", ""))
@@ -885,7 +895,7 @@ func _draw_things() -> void:
             view.set_meta("kind", kind + id)
             add_child(view)
             if k < _thing_views.size():
-                _thing_views[k].queue_free()
+                _free_thing(_thing_views[k])
                 _thing_views[k] = view
             else:
                 _thing_views.append(view)
@@ -895,6 +905,18 @@ func _draw_things() -> void:
             visible = world.reputation.step() >= _treasure_step(str(things[k]["id"]))
         _thing_views[k].visible = visible
         _thing_views[k].position = Vector3(at.x, sin(world.time * 1.5 + k) * 0.08, -at.y)
+
+
+## Frees the view of a thing, its materials taken off first: freed with the
+## node, a material went before the part that drew it, which then asked for it
+## (an error in the headless runs).
+func _free_thing(view: Node3D) -> void:
+    for found in view.find_children("*", "MeshInstance3D", true, false):
+        var part := found as MeshInstance3D
+        part.material_override = null
+        for surface in part.get_surface_override_material_count():
+            part.set_surface_override_material(surface, null)
+    view.queue_free()
 
 
 func _treasure_step(id: String) -> int:

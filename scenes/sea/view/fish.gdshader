@@ -18,7 +18,8 @@ uniform sampler2D atlas : source_color, filter_linear_mipmap;
 uniform float head = 0.15;
 uniform float tail = -0.15;
 uniform bool flatfish = false;
-uniform vec3 to_sun = vec3(0.3, 0.8, 0.5);
+// Towards the sun or the moon (WeatherView).
+global uniform vec3 to_sun;
 uniform float flash = 0.55;
 
 varying float own;
