@@ -106,9 +106,11 @@ func decide(world: World, dt: float) -> void:
         and not _near_shy(world)
     ):
         supermans = 1
-    # Before the mouth of the cave a mission sends it into: in with a stroke.
-    if world.caves.calling_mouth(world, 12.0) != Vector2.INF and since > 1.0:
-        supermans = 1
+    # Before the mouth of the cave a mission sends it into: in with a stroke;
+    # none while so fast that the stroke would be a leap over the mouth (it
+    # glides round until slow enough).
+    if world.caves.calling_mouth(world, 12.0) != Vector2.INF:
+        supermans = 1 if since > 1.0 and not swimmer.would_leap() else 0
     _show_off(world)
 
 

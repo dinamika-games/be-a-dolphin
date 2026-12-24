@@ -110,10 +110,15 @@ func kick() -> void:
     since_kick = 0.0
     boost = minf(1.0, boost + KICK * (0.5 if quick else 1.0))
     lunge = LUNGE_TIME
-    if leap_time < 0.0 and speed >= LEAP_FROM / leap_scale:
+    if would_leap():
         leap_time = 0.0
         leap_length = LEAP_TIME * leap_scale
         leaps += 1
+
+
+## Whether a superman now would be a leap (she is fast enough, not leaping).
+func would_leap() -> bool:
+    return leap_time < 0.0 and speed >= LEAP_FROM / leap_scale
 
 
 func add_boost(amount: float) -> void:
