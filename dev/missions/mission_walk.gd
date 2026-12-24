@@ -37,8 +37,29 @@ const WATER := 1.0
 ## narrower than the bot's ways is much shorter (_detour).
 const DETOUR := 1.6
 const StepChecks := preload("res://dev/missions/step_checks.gd")
+const HungerWalk := preload("res://dev/missions/hunger_walk.gd")
+## The features that are seconds spent where Mira is, not ways (their costs
+## turn them into seconds for the hunger walk); she does not hunt in tag or
+## in a cave.
+const SPENT := [
+    "intercept",
+    "timed_s",
+    "collect_m",
+    "find_m",
+    "cave_m",
+    "items",
+    "leaps",
+    "catches",
+    "sharks",
+    "rescues",
+    "bow",
+    "lines",
+    "journeys",
+]
 
 var catalog: Array[Mission] = []
+## The costs of the estimate (estimate.json), seconds per unit of each feature.
+var costs := {}
 ## Prints each leg (--legs).
 var legs := false
 ## The tight legs and the caves, for fuzz_spots.gd.
@@ -133,23 +154,6 @@ func _fine_nav(region: Region) -> AStarGrid2D:
 
 ## The way at Mira's scale from a to b (through the narrowest channels), as
 ## points from a to b.
-## A slow leg (led, towed, herded at their speed) longer than Mira stays fed
-## at that speed (Hunger.LASTS, faster hungry the faster she swims): she gets
-## hungry on the way. A player then turns back to the fish (the bot did, with
-## the companion in tow, before it kept its hunt near: Bot.HUNT_ON_THE_WAY) or
-## the pod feeds her, for some reputation.
-func _meal(walk: Dictionary, seconds: float, speed: float, what: String) -> void:
-    var share := clampf(speed / Swimmer.TOP_SPEED, 0.0, 1.0)
-    var fed := Hunger.LASTS / (0.6 + 0.6 * share)
-    if seconds > fed:
-        (walk["notes"] as Array[String]).append(
-            (
-                "%s: %.0f s at %.1f m/s, longer than Mira stays fed (%.0f s)"
-                % [what, seconds, speed, fed]
-            )
-        )
-
-
 ## A way round, while water too narrow for the bot's ways (a strait the map
 ## at its scale makes narrow) would be much shorter: the bot swims round, and
 ## may turn back hungry before it arrives. Such a strait is widened in
@@ -324,6 +328,7 @@ func walk(
         "problems": problems,
         "notes": notes,
     }
+    walk["hunger"] = HungerWalk.Tape.new()
     var giver := start if start != Vector2.INF else _where(walk, mission.giver)
     if giver == Vector2.INF:
         problems.append("the giver %s is not in %s" % [mission.giver, region_id])
@@ -356,12 +361,20 @@ func walk(
                 _add(walk, "lines", choice.options[pick].lines.size())
         k += 1
     walk["steps_walked"] = steps
+    HungerWalk.finish(self, walk)
     return walk
 
 
 func _add(walk: Dictionary, feature: String, amount: float) -> void:
     var features: Dictionary = walk["features"]
     features[feature] = float(features.get(feature, 0.0)) + amount
+    if feature in SPENT and walk.has("hunger"):
+        var may_hunt: bool = feature != "cave_m" and not walk.get("in_tag", false)
+        var where := "step %d" % walk["index"]
+        var seconds := amount * float(costs.get(feature, 0.0))
+        (walk["hunger"] as HungerWalk.Tape).stay(
+            walk["region"], walk["at"], seconds, may_hunt, where
+        )
 
 
 ## The journeys to another region: out by the exits, by the regions between.
@@ -576,7 +589,9 @@ func _step(walk: Dictionary, step: MissionStep) -> void:
     elif step is TagStep:
         var s := step as TagStep
         _leg(walk, _point(walk, s.place), "mira", 0.0, where)
+        walk["in_tag"] = true
         _add(walk, "timed_s", s.seconds)
+        walk["in_tag"] = false
     elif step is LeapStep:
         var s := step as LeapStep
         _leg(walk, _point(walk, s.place, s.character), "mira", 0.0, where)
@@ -592,6 +607,9 @@ func _step(walk: Dictionary, step: MissionStep) -> void:
                 problems.append("%s: no %s lives in %s" % [where, s.fish, walk["region"]])
         _leg(walk, at, "mira", 0.0, where)
         _add(walk, "catches", s.count)
+        # (Any fish: the least filling but the sardine's, which comes in threes.)
+        var food: float = Fish.KINDS[s.fish]["food"] if Fish.KINDS.has(s.fish) else 0.25
+        (walk["hunger"] as HungerWalk.Tape).eat(s.count * food)
     elif step is GuardStep:
         var s := step as GuardStep
         _leg(walk, _point(walk, s.place), "mira", 0.0, where)
@@ -820,6 +838,11 @@ func _leg(walk: Dictionary, to: Vector2, kind: String, speed: float, what: Strin
         length += points[j - 1].distance_to(points[j])
     if reach == "yes" and length > DETOUR * from.distance_to(to) + 200.0:
         _detour(walk, info, from, to, length, what)
+    # (Alone she swims at the speed the estimate fitted to the bot: a metre
+    # costs her less hunger the faster she swims, Hunger.step.)
+    var alone := 1.0 / maxf(0.05, float(costs.get("mira_m", 1.0 / MIRA_CRUISE)))
+    var pace := alone if kind == "mira" or kind == "gathered" else speed
+    (walk["hunger"] as HungerWalk.Tape).swim(walk["region"], points, pace, what)
     if kind == "mira":
         _add(walk, "mira_m", length)
         if (walk["mission"] as Mission).weather == "bura":
@@ -830,7 +853,6 @@ func _leg(walk: Dictionary, to: Vector2, kind: String, speed: float, what: Strin
         _add(walk, "mira_m", length)
     else:
         _add(walk, "slow_s", length / maxf(0.5, speed))
-        _meal(walk, length / maxf(0.5, speed), speed, what)
     var narrow := _narrowest(region, points, length) if reach == "yes" else [0.0, to]
     if kind != "mira" and reach == "yes":
         walk["narrowest"] = minf(float(walk.get("narrowest", INF)), float(narrow[0]))

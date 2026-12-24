@@ -23,6 +23,9 @@ extends SceneTree
 ##    the reputation they need reachable from the rewards before them (story
 ##    and errands, on each path of the choices), and the flags of the choices
 ##    used by some mission.
+## 8. Hunger: Mira's fullness carried through each mission, eating at the
+##    fishing grounds near the way as the bot does (hunger_walk.gd); where
+##    she runs empty is an error.
 ##
 ## Errors fail the run (exit 1); warnings and the estimate only print.
 ##
@@ -99,6 +102,7 @@ func _initialize() -> void:
     for mission in _catalog:
         _by_id[mission.id] = mission
     _read_costs()
+    _map.costs = _costs
     var features := {}
     for mission in _catalog:
         if not only.is_empty() and not only.has(mission.id):

@@ -173,6 +173,7 @@ func _play(mission: Mission, pace: String, seed_value: int, choices: String, sav
     var bot := Bot.new(pace, "first" if choices == "witness" else choices, seed_value)
     var offered := -1.0
     var supermans := 0
+    var fed := 0
     while true:
         bot.decide(world, _dt)
         world.step(_dt, bot.supermans, bot.bank, bot.holding)
@@ -188,6 +189,7 @@ func _play(mission: Mission, pace: String, seed_value: int, choices: String, sav
         if offered < 0.0 and story != null and story.mission.id == mission.id:
             offered = world.time
             supermans = world.swimmer.supermans
+            fed = world.hunger.fed_by_pod
         if world.runner.is_done(mission.id):
             break
         if _trace > 0.0 and int(world.time / _dt) % int(_trace / _dt) == 0:
@@ -257,12 +259,16 @@ func _play(mission: Mission, pace: String, seed_value: int, choices: String, sav
             return -1
     print(
         (
-            "  seed %-3d offered after %4.0f s, done in %4.0f s, %3d supermans, reputation %d"
+            (
+                "  seed %-3d offered after %4.0f s, done in %4.0f s, %3d supermans,"
+                + " fed by the pod %d, reputation %d"
+            )
             % [
                 seed_value,
                 offered,
                 world.time - offered,
                 world.swimmer.supermans - supermans,
+                world.hunger.fed_by_pod - fed,
                 world.reputation.step()
             ]
         )
