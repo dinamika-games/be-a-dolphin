@@ -137,6 +137,7 @@ func _fed_by_pod(world: World) -> void:
     )
     for one in school.fish:
         one.back = 1.0e9
+    world.pod_shoals += 1
     world.remark(
         "luna", tr("The pod herds a shoal to {niko}. Eat, little one, but learn to hunt!"), 7.0
     )

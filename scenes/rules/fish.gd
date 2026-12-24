@@ -72,4 +72,7 @@ func step(dt: float, region: Region, mira: Vector2, rng: RandomNumberGenerator) 
 
 func catch() -> void:
     alive = false
-    back = KINDS[kind]["back"]
+    # (A fish of a shoal the pod herded to a hungry dolphin, `back` 1.0e9,
+    # never comes back: World._step_fish drops it.)
+    if back < 1.0e8:
+        back = KINDS[kind]["back"]

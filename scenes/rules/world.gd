@@ -49,6 +49,9 @@ const ESCORT_FROM_STEP := 10
 ## step, and keep clear only of each other's bodies, not of each other's ways.
 const OUT_OF_SIGHT := 400.0
 const OUT_OF_SIGHT_EVERY := 4
+## Fish are drawn only this near (FishViews.REACH, 160 m, and a margin):
+## farther they swim their circles in coarser steps, as the creatures do.
+const FISH_SEEN := 200.0
 ## Things lying in the sea are picked up this near.
 const PICK_NEAR := 3.5
 
@@ -83,6 +86,9 @@ var characters: Dictionary = {}  # id -> Creature
 var creatures: Array[Creature] = []
 var shoals: Array[Shoal] = []
 var fish: Array[Fish] = []
+## How many shoals the pod herded to a hungry Mira (or partner) are still
+## swimming: their fish never come back (`back` 1.0e9), and they go once eaten.
+var pod_shoals := 0
 ## Things in the sea: {"kind", "id", "position"}; "litter" or a treasure's id;
 ## with "stays", only to be counted, not taken (CollectStep.take).
 var things: Array[Dictionary] = []
@@ -612,6 +618,7 @@ func _fed_by_pod() -> void:
     )
     for one in school.fish:
         one.back = 1.0e9
+    pod_shoals += 1
     remark("luna", tr("The pod herds a shoal to you. Eat, little one, but learn to hunt!"), 7.0)
     event("fed_by_pod", {"lost_steps": lost})
 
@@ -702,14 +709,31 @@ func _step_fish(dt: float) -> void:
     for shoal in shoals:
         shoal.step(dt, region, swimmer.position)
         shoal.school(dt, swimmer.position, swimmer.forward(), rng)
-    for one in fish:
-        one.step(dt, region, swimmer.position, rng)
-    # The shoals the pod herded to a hungry Mira do not come back.
+    # (Many grounds since the hunger walk, dev/missions/hunger_walk.gd: a
+    # few hundred fish in a region, most of them out of sight.)
+    var far := FISH_SEEN * FISH_SEEN
+    for k in fish.size():
+        var one := fish[k]
+        if one.position.distance_squared_to(swimmer.position) < far:
+            one.step(dt, region, swimmer.position, rng)
+        elif (_steps + k) % OUT_OF_SIGHT_EVERY == 0:
+            one.step(dt * OUT_OF_SIGHT_EVERY, region, swimmer.position, rng)
+    # The shoals the pod herded to a hungry Mira do not come back (looked for
+    # only while there are some: the filters ask every fish).
+    if pod_shoals == 0:
+        return
     shoals = shoals.filter(
         func(s: Shoal) -> bool:
             return s.fish.any(func(f: Fish) -> bool: return f.alive or f.back < 1.0e8)
     )
     fish = fish.filter(func(f: Fish) -> bool: return f.alive or f.back < 1.0e8)
+    pod_shoals = (
+        shoals
+        . filter(
+            func(s: Shoal) -> bool: return s.fish.any(func(f: Fish) -> bool: return f.back > 1.0e8)
+        )
+        . size()
+    )
 
 
 func _tag_over() -> void:

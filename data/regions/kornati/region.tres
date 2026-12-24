@@ -335,6 +335,13 @@ script = ExtResource("6_s")
 model = "lighthouse_2"
 near = Vector2(1000.0, -1110.0)
 
+[sub_resource type="Resource" id="Resource_fish4"]
+script = ExtResource("3_s")
+fish = "sea_bream"
+place = "fish_4"
+count = 6
+radius = 18.0
+
 [resource]
 script = ExtResource("1_s")
 id = "kornati"
@@ -372,7 +379,7 @@ exits = Dictionary[String, String]({
 "sibenik": "route_sibenik"
 })
 characters = Array[ExtResource("2_s")]([SubResource("Character_stina"), SubResource("Character_zora"), SubResource("Character_bodo"), SubResource("Character_kornati_calf"), SubResource("Character_kirnja"), SubResource("Character_ranger_boat"), SubResource("Character_vranka"), SubResource("Character_sime"), SubResource("Character_sailing_kornati"), SubResource("Character_tuna"), SubResource("Character_lada"), SubResource("Character_ghost_net_2"), SubResource("Character_listening_buoy"), SubResource("Character_sailing_kornati_2"), SubResource("Character_krapanj_divers"), SubResource("Character_kornati_fishing")])
-grounds = Array[ExtResource("3_s")]([SubResource("Res_17"), SubResource("Res_18"), SubResource("Res_19"), SubResource("Res_20"), SubResource("Res_21"), SubResource("Res_22"), SubResource("Res_23"), SubResource("Res_24"), SubResource("Res_25"), SubResource("Res_26"), SubResource("Res_27")])
+grounds = Array[ExtResource("3_s")]([SubResource("Res_17"), SubResource("Res_18"), SubResource("Res_19"), SubResource("Res_20"), SubResource("Res_21"), SubResource("Res_22"), SubResource("Res_23"), SubResource("Res_24"), SubResource("Res_25"), SubResource("Res_26"), SubResource("Res_27"), SubResource("Resource_fish4")])
 treasures = Array[ExtResource("4_s")]([SubResource("Res_28"), SubResource("Res_29")])
 towns = Array[ExtResource("5_s")]([SubResource("Town_sali")])
 lighthouses = Array[ExtResource("6_s")]([SubResource("Res_31"), SubResource("Res_32")])

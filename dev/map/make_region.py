@@ -130,6 +130,35 @@ REGIONS: Dict[str, dict] = {
             # Where the old route to the Kornati starts: out south-east of
             # Ilovik, the last island on the way south.
             "route_kornati": (14.5750, 44.4450),
+            # Fishing grounds where the hunger walk found Mira running empty
+            # (dev/missions/hunger_walk.gd): a shoal on the way.
+            "fish_1": (14.51358, 44.47692),
+            "fish_2": (14.35983, 44.50337),
+            "fish_3": (14.56008, 44.45903),
+            "fish_5": (14.56382, 44.52133),
+            "fish_6": (14.21861, 44.55842),
+            "fish_7": (14.30494, 44.59104),
+            "fish_8": (14.52652, 44.54828),
+            "fish_9": (14.48922, 44.58968),
+            "fish_10": (14.42756, 44.65019),
+            "fish_12": (14.34204, 44.56381),
+            "fish_13": (14.28462, 44.52198),
+            "fish_14": (14.3294, 44.64444),
+            "fish_15": (14.37661, 44.70337),
+            "fish_17": (14.23064, 44.62489),
+            "fish_18": (14.42816, 44.49093),
+            "fish_19": (14.36458, 44.75015),
+            "fish_20": (14.31859, 44.85126),
+            "fish_21": (14.2827, 44.58759),
+            "fish_22": (14.44424, 44.63387),
+            "fish_23": (14.54371, 44.50912),
+            "fish_24": (14.33142, 44.66449),
+            "fish_25": (14.34032, 44.71494),
+            "fish_27": (14.41421, 44.4734),
+            "fish_28": (14.2359, 44.60534),
+            "fish_29": (14.27178, 44.5398),
+            "fish_30": (14.33264, 44.81749),
+            "fish_32": (14.38611, 44.4734),
         },
     },
     # Istria and Brijuni (MISSIONS.md, 50-59): the south-west of Istria from
@@ -211,6 +240,13 @@ REGIONS: Dict[str, dict] = {
             # Porer to the south-east (near the Brijuni rather than at the edge
             # of the box: a mission is a few minutes and some 25 supermans).
             "route_losinj": (13.7850, 44.8450),
+            # Fishing grounds where the hunger walk found Mira running empty
+            # (dev/missions/hunger_walk.gd): a shoal on the way.
+            "fish_11": (13.80254, 44.85326),
+            "fish_16": (13.58673, 44.96764),
+            "fish_26": (13.76431, 44.89013),
+            "fish_31": (13.73385, 44.89617),
+            "fish_33": (13.71421, 44.92204),
         },
     },
     # The Kornati (MISSIONS.md, chapter 2, 68-121): from Sali and the bay of
@@ -280,6 +316,9 @@ REGIONS: Dict[str, dict] = {
             "lavsa": (15.3694, 43.7560),
             "route_losinj": (15.1830, 43.8530),
             "route_sibenik": (15.4640, 43.6990),
+            # Fishing grounds where the hunger walk found Mira running empty
+            # (dev/missions/hunger_walk.gd): a shoal on the way.
+            "fish_4": (15.20492, 43.86568),
         },
     },
     # Šibenik and the Krka (MISSIONS.md, chapter 2, 90-101): the channel of
