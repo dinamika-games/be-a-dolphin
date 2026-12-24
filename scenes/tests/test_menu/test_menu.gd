@@ -53,6 +53,8 @@ const TESTS := [
     ["Lim", "Istria: the mussel farm", "tests/sea_test/istria_lim_test.tscn"],
     ["Jadra", "Istria: Nona's old friend", "tests/sea_test/istria_jadra_test.tscn"],
     ["Perla", "Istria: the tagged turtle", "tests/sea_test/istria_perla_test.tscn"],
+    ["Banjole", "Istria: the fishing village", "tests/sea_test/istria_banjole_test.tscn"],
+    ["Volme", "Istria: the bay of Paltana", "tests/sea_test/istria_volme_test.tscn"],
     ["Istria autopilot", "The bot plays in Istria", "tests/sea_test/istria_autopilot_test.tscn"],
     ["Telašćica", "Kornati: the bay of Telašćica", "tests/sea_test/kornati_telascica_test.tscn"],
     ["Kirnja", "Kornati: the old grouper", "tests/sea_test/kornati_kirnja_test.tscn"],
@@ -68,6 +70,7 @@ const TESTS := [
     ["Šibenik", "Šibenik: the town and its cathedral", "tests/sea_test/sibenik_town_test.tscn"],
     ["Mussel farm", "Šibenik: the mouth of the Krka", "tests/sea_test/sibenik_mussels_test.tscn"],
     ["Krapanj", "Šibenik: the sponge divers' island", "tests/sea_test/sibenik_krapanj_test.tscn"],
+    ["Grebaštica", "Šibenik: the village pier", "tests/sea_test/sibenik_grebastica_test.tscn"],
     ["Šibenik autopilot", "The bot plays by Šibenik", "tests/sea_test/sibenik_autopilot_test.tscn"],
 ]
 

@@ -1861,6 +1861,411 @@
      "osm": "way/1387957074"
     }
    ]
+  },
+  "grebastica": {
+   "landmarks": [],
+   "houses": [
+    {
+     "model": "village_house_w12_s2",
+     "x": 920.37,
+     "y": -1120.83,
+     "yaw": -0.6801,
+     "scale": 0.931,
+     "colour": "#d9c08c",
+     "row": "front",
+     "osm": "way/114288683"
+    },
+    {
+     "model": "village_house_w12_s2",
+     "x": 935.11,
+     "y": -1125.69,
+     "yaw": 0.0849,
+     "scale": 0.88,
+     "colour": "#e3cfa2",
+     "row": "front",
+     "osm": "way/114287917"
+    },
+    {
+     "model": "village_house_w9_s2",
+     "x": 945.55,
+     "y": -1123.82,
+     "yaw": 0.2311,
+     "scale": 0.88,
+     "colour": "#e2c3b0",
+     "row": "front",
+     "osm": "way/114288488"
+    },
+    {
+     "model": "village_house_w12_s2",
+     "x": 959.87,
+     "y": -1119.42,
+     "yaw": 0.36,
+     "scale": 0.956,
+     "colour": "#ece4d0",
+     "row": "front",
+     "osm": "way/114288318"
+    },
+    {
+     "model": "village_house_w7_s2",
+     "x": 971.25,
+     "y": -1116.72,
+     "yaw": -0.1101,
+     "scale": 0.981,
+     "colour": "#ece4d0",
+     "row": "front",
+     "osm": "way/114288996"
+    },
+    {
+     "model": "village_house_w12_s2",
+     "x": 988.45,
+     "y": -1123.74,
+     "yaw": -0.4082,
+     "scale": 0.939,
+     "colour": "#e2c3b0",
+     "row": "front",
+     "osm": "way/114286532"
+    },
+    {
+     "model": "village_house_w12_s2",
+     "x": 999.3,
+     "y": -1128.43,
+     "yaw": -0.4082,
+     "scale": 0.907,
+     "colour": "#e2c3b0",
+     "row": "front",
+     "osm": "way/114286568"
+    },
+    {
+     "model": "village_house_w9_s2",
+     "x": 1045.96,
+     "y": -1117.87,
+     "yaw": -1.2343,
+     "scale": 1.045,
+     "colour": "#d9c08c",
+     "row": "front",
+     "osm": "way/942241805"
+    },
+    {
+     "model": "losinj_house_w8_s3",
+     "x": 1048.26,
+     "y": -1134.15,
+     "yaw": -1.4985,
+     "scale": 0.915,
+     "colour": "#e6dcc8",
+     "row": "front",
+     "osm": "way/942241803"
+    },
+    {
+     "model": "village_house_w9_s2",
+     "x": 1058.13,
+     "y": -1141.25,
+     "yaw": -0.5645,
+     "scale": 0.88,
+     "colour": "#e6dcc8",
+     "row": "front",
+     "osm": "way/942241809"
+    },
+    {
+     "model": "village_house_w7_s2",
+     "x": 1064.7,
+     "y": -1148.02,
+     "yaw": -0.8449,
+     "scale": 0.891,
+     "colour": "#f0ebe0",
+     "row": "front",
+     "osm": "way/942241810"
+    },
+    {
+     "model": "village_house_w7_s2",
+     "x": 1076.34,
+     "y": -1145.31,
+     "yaw": 0.7328,
+     "scale": 1.017,
+     "colour": "#d9c08c",
+     "row": "front",
+     "osm": "way/942241817"
+    },
+    {
+     "model": "village_house_w6_s2_attached",
+     "x": 1084.19,
+     "y": -1141.91,
+     "yaw": 0.1675,
+     "scale": 0.88,
+     "colour": "#e2c3b0",
+     "row": "front",
+     "osm": "way/942241826"
+    },
+    {
+     "model": "village_house_w12_s2",
+     "x": 1099.63,
+     "y": -1147.52,
+     "yaw": -0.7628,
+     "scale": 0.915,
+     "colour": "#ece4d0",
+     "row": "front",
+     "osm": "way/942241824"
+    },
+    {
+     "model": "village_house_w6_s2_attached",
+     "x": 1105.97,
+     "y": -1156.11,
+     "yaw": -1.289,
+     "scale": 0.88,
+     "colour": "#e2c3b0",
+     "row": "front",
+     "osm": "way/970117166"
+    },
+    {
+     "model": "village_house_w9_s2",
+     "x": 1119.37,
+     "y": -1163.09,
+     "yaw": -0.4205,
+     "scale": 0.985,
+     "colour": "#e6dcc8",
+     "row": "front",
+     "osm": "way/114289221"
+    },
+    {
+     "model": "village_house_w6_s2_attached",
+     "x": 1129.39,
+     "y": -1163.07,
+     "yaw": 0.1259,
+     "scale": 0.88,
+     "colour": "#e6dcc8",
+     "row": "front",
+     "osm": "way/298609401"
+    },
+    {
+     "model": "village_house_w6_s2_attached",
+     "x": 1157.26,
+     "y": -1173.57,
+     "yaw": -0.7691,
+     "scale": 0.88,
+     "colour": "#d9c08c",
+     "row": "front",
+     "osm": "way/1487813363"
+    },
+    {
+     "model": "village_house_w9_s2",
+     "x": 1167.46,
+     "y": -1176.36,
+     "yaw": -0.54,
+     "scale": 1.08,
+     "colour": "#e3cfa2",
+     "row": "front",
+     "osm": "way/114286969"
+    },
+    {
+     "model": "losinj_house_w14_s2",
+     "x": 1178.3,
+     "y": -1186.01,
+     "yaw": -0.767,
+     "scale": 0.989,
+     "colour": "#f0ebe0",
+     "row": "front",
+     "osm": "way/114288574"
+    },
+    {
+     "model": "village_house_w7_s2",
+     "x": 1188.86,
+     "y": -1193.65,
+     "yaw": -0.4767,
+     "scale": 1.009,
+     "colour": "#ece4d0",
+     "row": "front",
+     "osm": "way/114289314"
+    },
+    {
+     "model": "village_house_w7_s2",
+     "x": 1196.11,
+     "y": -1200.17,
+     "yaw": -0.8016,
+     "scale": 1.009,
+     "colour": "#ece4d0",
+     "row": "front",
+     "osm": "way/114289314"
+    },
+    {
+     "model": "village_house_w7_s2",
+     "x": 1210.36,
+     "y": -1210.58,
+     "yaw": -1.5685,
+     "scale": 1.078,
+     "colour": "#f0ebe0",
+     "row": "front",
+     "osm": "way/114285892"
+    },
+    {
+     "model": "village_house_w9_s2",
+     "x": 1198.36,
+     "y": -1223.31,
+     "yaw": -2.6581,
+     "scale": 0.899,
+     "colour": "#d9c08c",
+     "row": "front",
+     "osm": "way/298531805"
+    },
+    {
+     "model": "village_house_w9_s2_stair",
+     "x": 943.04,
+     "y": -1106.85,
+     "yaw": 0.36,
+     "scale": 0.882,
+     "colour": "#e3cfa2",
+     "row": "back",
+     "osm": "way/114285805"
+    },
+    {
+     "model": "village_house_w9_s2_stair",
+     "x": 1167.95,
+     "y": -1163.23,
+     "yaw": -0.7382,
+     "scale": 1.079,
+     "colour": "#d9c08c",
+     "row": "back",
+     "osm": "way/114286841"
+    },
+    {
+     "model": "village_house_w9_s2",
+     "x": 1121.29,
+     "y": -1148.36,
+     "yaw": 0.5135,
+     "scale": 0.88,
+     "colour": "#ece4d0",
+     "row": "back",
+     "osm": "way/114286788"
+    },
+    {
+     "model": "village_house_w6_s2_attached",
+     "x": 1235.12,
+     "y": -1207.98,
+     "yaw": -1.5708,
+     "scale": 0.894,
+     "colour": "#d9c08c",
+     "row": "back",
+     "osm": "way/298531823"
+    },
+    {
+     "model": "village_house_w12_s2",
+     "x": 634.35,
+     "y": -1244.49,
+     "yaw": -2.6244,
+     "scale": 1.034,
+     "colour": "#ece4d0",
+     "row": "back",
+     "osm": "way/114287352"
+    },
+    {
+     "model": "village_house_w9_s2",
+     "x": 1205.45,
+     "y": -1244.26,
+     "yaw": -2.9412,
+     "scale": 0.917,
+     "colour": "#f0ebe0",
+     "row": "back",
+     "osm": "way/298531828"
+    },
+    {
+     "model": "village_house_w5_s1_shed",
+     "x": 1115.14,
+     "y": -1125.76,
+     "yaw": -0.7384,
+     "scale": 1.063,
+     "colour": "#ece4d0",
+     "row": "back",
+     "osm": "way/970117176"
+    },
+    {
+     "model": "village_house_w7_s2",
+     "x": 1032.66,
+     "y": -1084.11,
+     "yaw": -0.2491,
+     "scale": 0.982,
+     "colour": "#d9c08c",
+     "row": "back",
+     "osm": "way/970117163"
+    },
+    {
+     "model": "village_house_w9_s2_stair",
+     "x": 930.02,
+     "y": -1107.26,
+     "yaw": -0.1874,
+     "scale": 0.984,
+     "colour": "#e2c3b0",
+     "row": "back",
+     "osm": "way/114288662"
+    },
+    {
+     "model": "village_house_w12_s2",
+     "x": 1139.59,
+     "y": -1233.26,
+     "yaw": -3.1416,
+     "scale": 1.007,
+     "colour": "#ece4d0",
+     "row": "back",
+     "osm": "way/1013460432"
+    },
+    {
+     "model": "village_house_w12_s2",
+     "x": 1070.77,
+     "y": -1132.83,
+     "yaw": -1.6697,
+     "scale": 1.1,
+     "colour": "#e3cfa2",
+     "row": "back",
+     "osm": "way/942241807"
+    },
+    {
+     "model": "village_house_w9_s2_stair",
+     "x": 990.15,
+     "y": -1101.88,
+     "yaw": -0.163,
+     "scale": 1.08,
+     "colour": "#d9c08c",
+     "row": "back",
+     "osm": "way/210833177"
+    },
+    {
+     "model": "village_house_w12_s2",
+     "x": 997.18,
+     "y": -1116.06,
+     "yaw": 1.4092,
+     "scale": 0.901,
+     "colour": "#f0ebe0",
+     "row": "back",
+     "osm": "way/114286030"
+    },
+    {
+     "model": "village_house_w9_s2_stair",
+     "x": 1145.51,
+     "y": -1243.98,
+     "yaw": 2.7078,
+     "scale": 1.034,
+     "colour": "#e3cfa2",
+     "row": "back",
+     "osm": "way/298531819"
+    },
+    {
+     "model": "village_house_w9_s2",
+     "x": 1009.12,
+     "y": -1106.71,
+     "yaw": -0.0492,
+     "scale": 0.898,
+     "colour": "#e6dcc8",
+     "row": "back",
+     "osm": "way/114286599"
+    },
+    {
+     "model": "village_house_w12_s2",
+     "x": 1191.94,
+     "y": -1169.34,
+     "yaw": -0.767,
+     "scale": 0.992,
+     "colour": "#e2c3b0",
+     "row": "back",
+     "osm": "way/114287522"
+    }
+   ]
   }
  }
 }

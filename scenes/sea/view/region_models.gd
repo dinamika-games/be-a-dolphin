@@ -22,4 +22,5 @@ const FILES := {
     "krapanj_divers": "missions/sponge_boat",
     "sibenik_ferry": "boats/ferry_07_coastal_passenger_ferry",
     "sailing_sibenik": "boats/sailboat_01_cruising_sloop",
+    "nina": "wooden_pasara_1",
 }

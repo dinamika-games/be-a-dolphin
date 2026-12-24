@@ -60,6 +60,7 @@ const FILES := {
     "sailing_istria_1": "boats/sailboat_04_cruising_catamaran",
     "sailing_istria_2": "sailing_boat",
     "istria_ferry": "boats/ferry_03_fast_passenger_catamaran",
+    "bepo": "wooden_pasara_2",
 }
 
 ## The height of the waterline above the origin of a made model (in the

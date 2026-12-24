@@ -144,8 +144,9 @@ PALETTES: Dict[str, List[str]] = {
 #: region they are in (without one: Lošinj). A town's name is the place of the
 #: region it stands by.
 #:
-#: PLACEHOLDER(town-houses): the towns of Istria are built of the kits of
-#: Lošinj until their own kits exist (expected 2026-12-24).
+#: PLACEHOLDER(town-houses): the towns of Istria (with Banjole and Volme),
+#: the Kornati and Šibenik (with Grebaštica) are built of the kits of Lošinj
+#: until their own kits exist (expected 2026-12-24).
 TOWNS: Dict[str, dict] = {
     "veli_losinj": {
         "middle": (14.5015, 44.5215),
@@ -261,6 +262,26 @@ TOWNS: Dict[str, dict] = {
         "houses": 40,
         "landmarks": [],
     },
+    # Banjole and Volme share the bay of Paltana: Banjole on its west and
+    # round its western cove, Volme at its head, by its little harbour.
+    "banjole": {
+        "region": "istria",
+        "middle": (13.8610, 44.8220),
+        "style": "village",
+        "boxes": {"banjole": (44.8185, 13.8500, 44.8320, 13.8715)},
+        "reach": 650.0,
+        "houses": 40,
+        "landmarks": [],
+    },
+    "volme": {
+        "region": "istria",
+        "middle": (13.8740, 44.8200),
+        "style": "village",
+        "boxes": {"volme": (44.8150, 13.8715, 44.8250, 13.8860)},
+        "reach": 450.0,
+        "houses": 25,
+        "landmarks": [],
+    },
     # The Kornati, and Šibenik and the Krka. PLACEHOLDER(town-houses): Lošinj's
     # kits; the fortress of St Nicholas and the cathedral of St James stand as
     # sights of the region (RegionSights).
@@ -307,6 +328,16 @@ TOWNS: Dict[str, dict] = {
         "boxes": {"krapanj": (43.669, 15.911, 43.677, 15.922)},
         "reach": 350.0,
         "houses": 30,
+        "landmarks": [],
+    },
+    # Along the inner arm of its bay, on both shores.
+    "grebastica": {
+        "region": "sibenik",
+        "middle": (15.9620, 43.6345),
+        "style": "village",
+        "boxes": {"grebastica": (43.6290, 15.9480, 43.6440, 15.9760)},
+        "reach": 600.0,
+        "houses": 40,
         "landmarks": [],
     },
 }

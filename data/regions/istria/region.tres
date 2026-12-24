@@ -48,6 +48,19 @@ top = 7.0
 greetings = Array[String](["Hello, dolphin! We care for the sick sea turtles here, in the old fort."])
 greeting_steps = Array[int]([1])
 
+[sub_resource type="Resource" id="Character_bepo"]
+script = ExtResource("2_s")
+id = "bepo"
+name = "Bepo of Banjole"
+kind = "boat"
+home = "banjole"
+length = 5.5
+colour = Color(0.85, 0.8, 0.7, 1)
+cruise = 3.0
+top = 5.0
+greetings = Array[String](["Good morning from Banjole! The sea is calm, the fish are lazy."])
+greeting_steps = Array[int]([1])
+
 [sub_resource type="Resource" id="Character_istria_divers"]
 script = ExtResource("2_s")
 id = "istria_divers"
@@ -269,6 +282,21 @@ reach = 90.0
 piers = 1
 pier_reach = 70.0
 
+[sub_resource type="Resource" id="Town_banjole"]
+script = ExtResource("5_s")
+place = "banjole"
+houses = 40
+reach = 120.0
+piers = 1
+pier_reach = 80.0
+
+[sub_resource type="Resource" id="Town_volme"]
+script = ExtResource("5_s")
+place = "volme"
+houses = 25
+reach = 60.0
+piers = 0
+
 [sub_resource type="Resource" id="Res_28"]
 script = ExtResource("6_s")
 model = "lighthouse_3"
@@ -351,10 +379,10 @@ gorgonians = Dictionary[String, int]({
 "kamenjak": 8,
 "porer": 5
 })
-characters = Array[ExtResource("2_s")]([SubResource("Character_jadra"), SubResource("Character_perla"), SubResource("Character_turtle_hospital"), SubResource("Character_istria_divers"), SubResource("Character_lim_farmer"), SubResource("Character_brijuni_boat"), SubResource("Character_istria_fishing"), SubResource("Character_sailing_istria_1"), SubResource("Character_sailing_istria_2"), SubResource("Character_istria_ferry")])
+characters = Array[ExtResource("2_s")]([SubResource("Character_jadra"), SubResource("Character_perla"), SubResource("Character_turtle_hospital"), SubResource("Character_istria_divers"), SubResource("Character_lim_farmer"), SubResource("Character_brijuni_boat"), SubResource("Character_istria_fishing"), SubResource("Character_sailing_istria_1"), SubResource("Character_sailing_istria_2"), SubResource("Character_istria_ferry"), SubResource("Character_bepo")])
 grounds = Array[ExtResource("3_s")]([SubResource("Res_11"), SubResource("Res_12"), SubResource("Res_13"), SubResource("Res_14"), SubResource("Res_15"), SubResource("Res_16"), SubResource("Res_17"), SubResource("Res_18"), SubResource("Res_19"), SubResource("Res_20")])
 treasures = Array[ExtResource("4_s")]([SubResource("Res_21"), SubResource("Res_22")])
-towns = Array[ExtResource("5_s")]([SubResource("Town_pula"), SubResource("Town_rovinj"), SubResource("Town_fazana"), SubResource("Town_medulin"), SubResource("Town_brijuni")])
+towns = Array[ExtResource("5_s")]([SubResource("Town_pula"), SubResource("Town_rovinj"), SubResource("Town_fazana"), SubResource("Town_medulin"), SubResource("Town_brijuni"), SubResource("Town_banjole"), SubResource("Town_volme")])
 lighthouses = Array[ExtResource("6_s")]([SubResource("Res_28"), SubResource("Res_29"), SubResource("Res_30"), SubResource("Res_31")])
 sights = Array[ExtResource("7_s")]([SubResource("Res_32"), SubResource("Res_33"), SubResource("Res_34"), SubResource("Res_35")])
 exits = Dictionary[String, String]({

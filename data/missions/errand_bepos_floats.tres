@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/collect_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="4_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+thing = "float"
+place = "kamenjak"
+count = 3
+spread = 60.0
+objective = "Find the floats of Bepo's net, towards Cape Kamenjak: {picked} of {count}."
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("4_s")
+character = "bepo"
+objective = "Bring them to Bepo."
+speaker = "bepo"
+done_lines = Array[String](["All three! Now my net will float again. In Banjole we say: a dolphin by the boat brings a good day.", "My grandfather fished from this same little wooden boat. It is called a pasara."])
+
+[resource]
+script = ExtResource("1_s")
+id = "bepos_floats"
+title = "Bepo's floats"
+story = false
+giver = "bepo"
+reputation = 5
+after = "nonas_old_friend"
+again_after = 300.0
+offer = Array[String](["Ahoy, little dolphin! I am Bepo, the fisherman of Banjole.", "A wave tore the floats off my net, and the wind carried them south, towards Cape Kamenjak. Will you bring them back to my boat?"])
+xp = 25
+reputation_points = 7
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2")])
