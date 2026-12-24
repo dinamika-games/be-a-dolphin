@@ -44,16 +44,36 @@ REGIONS: Dict[str, dict] = {
         # Straits too narrow at 1:8 for the way by water (it keeps 14 m from the
         # coast), widened, though the map has them narrower: where (longitude,
         # latitude) and how far around (metres of the game). The canal of Osor,
-        # from Osor out to the south-east, and the channel from Ilovik out to
-        # the north-west, past Sveti Petar (CONTRIBUTING.md, the static checker).
+        # from the bay of Osor in the north-west (the way west, to the Srakane)
+        # out to the south-east, and the channel between Ilovik and Sveti Petar,
+        # both ways out (CONTRIBUTING.md, the static checker: "a strait to widen").
         "open": [
-            ((14.39359, 44.69086), 24.0),
-            ((14.39501, 44.68957), 24.0),
-            ((14.39662, 44.68784), 24.0),
-            ((14.39824, 44.68612), 24.0),
-            ((14.39986, 44.68497), 24.0),
-            ((14.40148, 44.68382), 24.0),
-            ((14.40269, 44.68281), 24.0),
+            # A needle of the coast, 30 m long and a metre wide, in the harbour
+            # of Veli Lošinj (land to the rules since Region._fill_thin_land,
+            # it closed the harbour to the way by water).
+            ((14.50883, 44.52320), 12.0),
+            ((14.38823, 44.69561), 30.0),
+            ((14.38945, 44.69474), 30.0),
+            ((14.39066, 44.69388), 30.0),
+            ((14.39187, 44.69302), 30.0),
+            ((14.39309, 44.69201), 30.0),
+            ((14.39359, 44.69086), 30.0),
+            ((14.39501, 44.68957), 30.0),
+            ((14.39662, 44.68784), 30.0),
+            ((14.39824, 44.68612), 30.0),
+            ((14.39986, 44.68497), 30.0),
+            ((14.40148, 44.68382), 30.0),
+            ((14.40269, 44.68281), 30.0),
+            ((14.56493, 44.45802), 30.0),
+            ((14.56645, 44.46039), 26.0),
+            ((14.56746, 44.46219), 26.0),
+            # (Round Ilovik's south-east cape, where the pod caught on it.)
+            ((14.56210, 44.46061), 16.0),
+            ((14.56443, 44.46075), 16.0),
+            ((14.56190, 44.45845), 30.0),
+            ((14.55887, 44.45895), 30.0),
+            ((14.55584, 44.45967), 30.0),
+            ((14.55280, 44.46075), 30.0),
             ((14.54977, 44.46233), 24.0),
             ((14.54866, 44.46305), 24.0),
             ((14.54704, 44.4642), 24.0),
@@ -92,7 +112,9 @@ REGIONS: Dict[str, dict] = {
             "octopus_rocks": (14.45548, 44.51881),
             "krivica": (14.4870, 44.5010),
             "nerezine": (14.4000, 44.6590),
-            "osor": (14.3925, 44.6935),
+            # In the middle of the widened canal, in open water (by the town it
+            # was moved out into the narrow bay to the north-west).
+            "osor": (14.39501, 44.68957),
             "cres_cliffs": (14.3330, 44.8850),
             "susak": (14.3105, 44.5135),
             "susak_shelf": (14.2990, 44.5020),
@@ -150,6 +172,9 @@ REGIONS: Dict[str, dict] = {
             ((13.86187, 44.81591), 18.0),
             ((13.86187, 44.81419), 18.0),
             ((13.85943, 44.81419), 18.0),
+            # (A spike of the coast left in the mouth, thinner than the land
+            # image: Region._fill_thin_land would make it land.)
+            ((13.86300, 44.81252), 16.0),
         ],
         "places": {
             "brijuni": (13.7730, 44.9100),

@@ -173,10 +173,29 @@ def smoke_scenes(args: argparse.Namespace) -> bool:
 
 
 def coast(args: argparse.Namespace) -> bool:
-    # Mira swims at the coasts in many ways and never goes onto the land nor
-    # gets stuck: she slides along them.
+    # Mira swims at the coasts of every region in many ways, and straight at
+    # the thinnest land, and never goes onto the land, through it, nor gets
+    # stuck: she slides along them.
     return run_and_show(
         [args.godot, "--headless", "--path", ".", "--script", "dev/rules/test_coast.gd"]
+    )
+
+
+def coast_holes(args: argparse.Namespace) -> bool:
+    # The coasts as the rules hold them (the land image) have no hole where the
+    # coast as drawn has land, the rings never cross, every place is at sea:
+    # from the map alone, without swimming.
+    return run_and_show(
+        [args.godot, "--headless", "--path", ".", "--script", "dev/rules/test_coast_holes.gd"]
+    )
+
+
+def guard_and_tag(args: argparse.Namespace) -> bool:
+    # At every place a mission guards or plays tag, a scripted Mira against the
+    # rule alone (no bot, no mission): every shark is chased off in time, she
+    # tags at least once, nobody grinds along the coast.
+    return run_and_show(
+        [args.godot, "--headless", "--path", ".", "--script", "dev/rules/test_guard_and_tag.gd"]
     )
 
 
@@ -236,6 +255,24 @@ def mission_check(args: argparse.Namespace) -> bool:
             "dev/missions/check_missions.gd",
             "--",
             f"--spots={SPOTS}",
+        ]
+    )
+
+
+def mission_setups(args: argparse.Namespace) -> bool:
+    # The world play_mission.gd --built makes for each mission offers it at
+    # once (seconds, no simulating): else the bot runs would only say "not
+    # offered" after half an hour.
+    return run_and_show(
+        [
+            args.godot,
+            "--headless",
+            "--path",
+            ".",
+            "--script",
+            "dev/missions/play_mission.gd",
+            "--",
+            "--setup-only",
         ]
     )
 
@@ -327,18 +364,21 @@ STEPS: Dict[str, Callable[[argparse.Namespace], bool]] = {
     "check_scripts": check_scripts,
     "smoke_scenes": smoke_scenes,
     "coast": coast,
+    "coast_holes": coast_holes,
+    "guard_and_tag": guard_and_tag,
     "shy": shy,
     "caves": caves,
     "boats": boats,
     "weather": weather,
     "harbour": harbour,
     "mission_check": mission_check,
+    "mission_setups": mission_setups,
     "mission_spots": mission_spots,
     "missions": missions,
 }
 
 # While prototyping: only the formatting, lint and typing, to iterate fast (section 1).
-PROTOTYPE_STEPS = ["format", "lint", "build", "check_scripts", "mission_check"]
+PROTOTYPE_STEPS = ["format", "lint", "build", "check_scripts", "mission_check", "mission_setups"]
 
 # The steps which --overwrite fixes; every other step only checks.
 OVERWRITABLE = {"format"}

@@ -37,6 +37,12 @@
         218
       ]
     },
+    "bodos_glowing_river": {
+      "median": 234,
+      "runs": [
+        234
+      ]
+    },
     "bura": {
       "median": 59,
       "runs": [
@@ -157,6 +163,12 @@
         62
       ]
     },
+    "jellyfish_for_kora": {
+      "median": 1011,
+      "runs": [
+        1011
+      ]
+    },
     "jellyfish_for_lada": {
       "median": 124,
       "runs": [
@@ -259,6 +271,18 @@
         612
       ]
     },
+    "okis_door": {
+      "median": 337,
+      "runs": [
+        337
+      ]
+    },
+    "okis_pen_shell": {
+      "median": 108,
+      "runs": [
+        108
+      ]
+    },
     "old_kirnja": {
       "median": 177,
       "runs": [
@@ -281,6 +305,12 @@
       "median": 322,
       "runs": [
         322
+      ]
+    },
+    "ruza_among_the_far_ones": {
+      "median": 897,
+      "runs": [
+        897
       ]
     },
     "sardines_for_the_gull": {
@@ -505,6 +535,12 @@
         103
       ]
     },
+    "the_sailor_from_the_storm": {
+      "median": 200,
+      "runs": [
+        200
+      ]
+    },
     "the_sea_microphone": {
       "median": 118,
       "runs": [
@@ -515,6 +551,12 @@
       "median": 206,
       "runs": [
         206
+      ]
+    },
+    "the_shags_watch": {
+      "median": 380,
+      "runs": [
+        380
       ]
     },
     "the_sibenik_ferry_wave": {
@@ -563,6 +605,12 @@
       "median": 39,
       "runs": [
         39
+      ]
+    },
+    "three_pods": {
+      "median": 395,
+      "runs": [
+        395
       ]
     },
     "through_the_islands": {

@@ -63,6 +63,7 @@ const SPOT_APART := 60.0
 const WEATHERS := ["", "bura", "jugo", "night"]
 
 const MissionWalk := preload("res://dev/missions/mission_walk.gd")
+const Provenance := preload("res://dev/missions/provenance.gd")
 
 var _catalog: Array[Mission] = []
 var _by_id := {}
@@ -105,6 +106,8 @@ func _initialize() -> void:
         features[mission.id] = _check_mission(mission)
     if only.is_empty():
         _check_chain()
+        _check_places()
+        _check_bot_times()
     if spots_path != "":
         var spots := _distinct_spots()
         var file := FileAccess.open(spots_path, FileAccess.WRITE)
@@ -439,6 +442,151 @@ func _solve(
 
 ## The story missions of each chapter, in order, gated and reachable, on each
 ## path of the choices; and the flags of the choices used.
+## Whether the bot times (bot_times.json) were measured on the coasts, the rules
+## and the missions as they are now (Provenance): a stale one is named, with
+## what changed, rather than taken for a fact about the game as it is.
+func _check_bot_times() -> void:
+    if not FileAccess.file_exists(BOT_TIMES):
+        return
+    var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(BOT_TIMES))
+    var entries: Dictionary = (parsed as Dictionary).get("missions", {})
+    var unknown := 0
+    var stale: Array[String] = []
+    for id: String in entries:
+        var mission: Mission = _by_id.get(id)
+        var entry: Dictionary = entries[id]
+        if mission == null:
+            stale.append("%s (no such mission)" % id)
+            continue
+        if not entry.has("provenance"):
+            unknown += 1
+            continue
+        var regions: Array[String] = [_map.start_region(mission)]
+        for region_id: String in [mission.region, mission.opens_region]:
+            if region_id != "" and not regions.has(region_id):
+                regions.append(region_id)
+        var why := Provenance.stale(entry["provenance"], mission, regions)
+        if why != "":
+            stale.append("%s (%s)" % [id, why])
+    var current := entries.size() - unknown - stale.size()
+    print(
+        (
+            "  bot times: %d measured on the game as it is, %d stale, %d of unknown provenance"
+            % [current, stale.size(), unknown]
+        )
+    )
+    if not stale.is_empty():
+        print("    note: stale bot times (play them again): %s" % ", ".join(stale))
+
+
+## Every place of every region is reached from its open sea by the bot's ways
+## (not only through water narrower than they keep), and no pocket of water
+## Mira can swim into is shut off from them: a harbour shut by a spit of the
+## coast, a strait the map makes too narrow. The bot, in such a pocket, finds
+## no way out and circles.
+func _check_places() -> void:
+    for region_id in Regions.ids():
+        var info := _map.region_info(region_id)
+        var region: Region = info["region"]
+        var data: RegionData = info["data"]
+        if not region.has_place(data.open_sea):
+            continue
+        var sea := region.place(data.open_sea)
+        var shut: Array[String] = []
+        for place: String in region.places:
+            if _map.call("_reach", info, region.places[place], sea) != "yes":
+                shut.append(place)
+        if not shut.is_empty():
+            print(
+                (
+                    "    warning: %s: the bot's ways do not reach %s from the open sea"
+                    % [region_id, ", ".join(shut)]
+                )
+            )
+            _warnings += 1
+        var pockets := _pockets(info, sea)
+        if not pockets.is_empty():
+            pockets.sort_custom(func(a: Array, b: Array) -> bool: return int(a[1]) > int(b[1]))
+            var largest: Array[String] = []
+            for pocket: Array in pockets.slice(0, 3):
+                largest.append("%s m² at %s" % [pocket[1], pocket[0]])
+            print(
+                (
+                    "    warning: %s: %d pockets of water the bot's ways cannot leave (%s)"
+                    % [region_id, pockets.size(), ", ".join(largest)]
+                )
+            )
+            _warnings += 1
+
+
+## The open cells of the bot's ways (Region's grid, the diagonals only past no
+## coast) not joined to the open sea's, in the same water as it (Mira can swim
+## in): [where, area] of each larger than one cell.
+func _pockets(info: Dictionary, sea: Vector2) -> Array[Array]:
+    var region: Region = info["region"]
+    var size := region.grid_size
+    var nav: AStarGrid2D = region._nav
+    var seen := PackedByteArray()
+    seen.resize(size.x * size.y)
+    var open_water := int(_map.call("_water_of", info, sea))
+    var result: Array[Array] = []
+    var main := -1
+    var components: Array[PackedInt32Array] = []
+    for start in size.x * size.y:
+        if seen[start] != 0 or nav.is_point_solid(Vector2i(start % size.x, start / size.x)):
+            continue
+        var cells := PackedInt32Array([start])
+        seen[start] = 1
+        var k := 0
+        while k < cells.size():
+            var x := cells[k] % size.x
+            @warning_ignore("integer_division")
+            var y := cells[k] / size.x
+            k += 1
+            for dy in range(-1, 2):
+                for dx in range(-1, 2):
+                    var nx := x + dx
+                    var ny := y + dy
+                    if (dx == 0 and dy == 0) or nx < 0 or ny < 0 or nx >= size.x or ny >= size.y:
+                        continue
+                    if nav.is_point_solid(Vector2i(nx, ny)) or seen[ny * size.x + nx] != 0:
+                        continue
+                    if dx != 0 and dy != 0:
+                        if (
+                            nav.is_point_solid(Vector2i(x + dx, y))
+                            or nav.is_point_solid(Vector2i(x, y + dy))
+                        ):
+                            continue
+                    seen[ny * size.x + nx] = 1
+                    cells.append(ny * size.x + nx)
+        components.append(cells)
+    var sea_cell := Vector2i(
+        clampi(floori((sea.x + region.half_size.x) / Region.GRID), 0, size.x - 1),
+        clampi(floori((region.half_size.y - sea.y) / Region.GRID), 0, size.y - 1)
+    )
+    for c in components.size():
+        if components[c].has(sea_cell.y * size.x + sea_cell.x):
+            main = c
+    for c in components.size():
+        var cells := components[c]
+        if c == main or cells.size() < 2:
+            continue
+        var middle := Vector2.ZERO
+        for cell in cells:
+            @warning_ignore("integer_division")
+            middle += Vector2(
+                (cell % size.x + 0.5) * Region.GRID - region.half_size.x,
+                region.half_size.y - (cell / size.x + 0.5) * Region.GRID
+            )
+        middle /= cells.size()
+        if int(_map.call("_water_of", info, middle)) != open_water:
+            continue
+        result.append(
+            ["(%.0f, %.0f)" % [middle.x, middle.y], cells.size() * int(Region.GRID * Region.GRID)]
+        )
+    return result
+
+
 func _check_chain() -> void:
     print("\nThe chain of the chapters:")
     var problems: Array[String] = []

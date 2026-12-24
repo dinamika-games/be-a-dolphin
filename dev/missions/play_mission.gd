@@ -15,8 +15,16 @@ extends SceneTree
 ##
 ## Run:
 ##   $GODOT --headless --path . --script dev/missions/play_mission.gd -- \\
-##     --mission=<id> [--pace=few|typical|many] [--seed=N] [--choices=first|second]
-##     [--runs=N] [--built] [--snapshot-seed=N] [--dt=0.1]
+##     --mission=<id> [--pace=few|typical|many] [--seed=N]
+##     [--choices=first|second|witness] [--runs=N] [--built] [--snapshot-seed=N] [--dt=0.1]
+##   ... --script dev/missions/play_mission.gd -- --setup-only [--mission=<id>[,<id>]]
+## A built world answers the choices before the mission along a witness
+## (`dev/missions/witness.gd`: answers under which it and its `after` chain
+## open) unless `--choices` says otherwise. `--setup-only` builds the world of
+## every mission (or those given) and checks, without simulating, that the
+## mission is offered at once: it names what is missing (a mission before, a
+## flag, the standing of a pod, the region, the reputation), in milliseconds
+## a mission, rather than "not offered" after half an hour.
 ## `--runs=N` plays it N times, with the seeds N, N+1, ... (from the same
 ## snapshot), to see how much the bot's luck varies; `--built` ignores the
 ## snapshot. The snapshot is that of the playthrough with seed 1, whatever
@@ -26,12 +34,16 @@ extends SceneTree
 ## for trials only: 0.1 was 1.5 times faster but not shown to keep the
 ## results (CONTRIBUTING.md, "Where the time of a run goes").
 const DT := 1.0 / 15.0
+const Witness := preload("res://dev/missions/witness.gd")
+const Provenance := preload("res://dev/missions/provenance.gd")
 ## As play_missions.gd: a mission may take this long, from its offer to its
 ## end; and the bot may take this long to be offered it (errands first).
 const LONGEST_MISSION := 1200.0
 const LONGEST_BEFORE := 1800.0
 ## The step of this run (--dt).
 var _dt := DT
+## The answers of the choices along the witness of the mission played.
+var _answers := {}
 ## With `--trace`, where Mira and her target are every 20 s of the game.
 var _trace := 0.0
 ## With `--watch=<id>`, the trace also shows how that character moves.
@@ -42,8 +54,10 @@ func _initialize() -> void:
     var id := ""
     var pace := "typical"
     var seed_value := 1
-    var choices := "first"
+    var choices := ""
     var runs := 1
+    var setup_only := false
+    var record := ""
     var snapshot_seed := 1
     var built := false
     for arg in OS.get_cmdline_user_args():
@@ -63,6 +77,10 @@ func _initialize() -> void:
             runs = maxi(1, int(arg.trim_prefix("--runs=")))
         elif arg == "--built":
             built = true
+        elif arg == "--setup-only":
+            setup_only = true
+        elif arg.begins_with("--record-time="):
+            record = "res://" + arg.trim_prefix("--record-time=").trim_prefix("res://")
         elif arg == "--trace":
             _trace = 20.0
         elif arg.begins_with("--trace="):
@@ -70,6 +88,11 @@ func _initialize() -> void:
         elif arg.begins_with("--watch="):
             _watch = arg.get_slice("=", 1)
     var catalog := MissionRunner.load_catalog()
+    if setup_only:
+        quit(0 if _check_setups(catalog, id, choices if choices != "" else "witness") else 1)
+        return
+    if choices == "":
+        choices = "witness" if built else "first"
     var mission: Mission = null
     for one in catalog:
         if one.id == id:
@@ -95,33 +118,59 @@ func _initialize() -> void:
             ]
         )
     )
+    var provenance := Provenance.now(mission)
+    print("  provenance %s" % JSON.stringify(provenance))
     var ok := true
+    var times: Array[int] = []
     for k in runs:
-        ok = _play(mission, pace, seed_value + k, choices, saved) and ok
+        var time := _play(mission, pace, seed_value + k, choices, saved)
+        ok = time >= 0 and ok
+        if time >= 0:
+            times.append(time)
+    if record != "" and ok and built and pace == "typical":
+        _record(record, mission, times, provenance)
     quit(0 if ok else 1)
 
 
-func _play(
-    mission: Mission, pace: String, seed_value: int, choices: String, saved: Variant
-) -> bool:
-    var region_id := Journey.region_of(saved) if saved is Dictionary else Regions.HOME
-    if not saved is Dictionary:
-        region_id = _home_of(mission)
-    var world := World.new(Regions.data(region_id), MissionRunner.load_catalog(), seed_value)
+## Writes the times of the runs into bot_times.json (`--record-time`), with what
+## they were measured on (Provenance), replacing the mission's entry.
+func _record(path: String, mission: Mission, times: Array[int], provenance: Dictionary) -> void:
+    var doc: Dictionary = {}
+    if FileAccess.file_exists(path):
+        doc = JSON.parse_string(FileAccess.get_file_as_string(path))
+    var missions: Dictionary = doc.get("missions", {})
+    times.sort()
+    missions[mission.id] = {
+        "median": times[times.size() / 2], "runs": times, "provenance": provenance
+    }
+    var sorted := {}
+    var ids := missions.keys()
+    ids.sort()
+    for id: String in ids:
+        sorted[id] = missions[id]
+    doc["missions"] = sorted
+    var file := FileAccess.open(path, FileAccess.WRITE)
+    file.store_string(JSON.stringify(doc, "  ") + "\n")
+    file.close()
+    print("  recorded in %s" % path.trim_prefix("res://"))
+
+
+## Plays the mission once: the seconds from the offer to the end, or -1.
+func _play(mission: Mission, pace: String, seed_value: int, choices: String, saved: Variant) -> int:
+    var world: World = null
     if saved is Dictionary:
+        world = World.new(
+            Regions.data(Journey.region_of(saved)), MissionRunner.load_catalog(), seed_value
+        )
         world.from_dict(saved)
-    elif mission.story:
-        _build(world, mission, choices)
+        world.begin()
     else:
-        _build_errand(world, mission, choices)
-    world.begin()
-    if (
-        mission.story
-        and (world.runner.next_story() == null or world.runner.next_story().id != mission.id)
-    ):
-        print("  FAIL: the next story mission is not %s" % mission.id)
-        return false
-    var bot := Bot.new(pace, choices, seed_value)
+        world = _built_world(mission, choices, seed_value)
+    var shut := _why_shut(world, mission)
+    if shut != "":
+        print("  FAIL: %s is not offered: %s" % [mission.id, shut])
+        return -1
+    var bot := Bot.new(pace, "first" if choices == "witness" else choices, seed_value)
     var offered := -1.0
     var supermans := 0
     while true:
@@ -197,7 +246,7 @@ func _play(
                 )
         if offered < 0.0 and world.time > LONGEST_BEFORE:
             print("  FAIL seed %d: not offered in %d s" % [seed_value, LONGEST_BEFORE])
-            return false
+            return -1
         if offered >= 0.0 and world.time - offered > LONGEST_MISSION:
             print(
                 (
@@ -205,7 +254,7 @@ func _play(
                     % [seed_value, LONGEST_MISSION, world.runner.objectives(world)]
                 )
             )
-            return false
+            return -1
     print(
         (
             "  seed %-3d offered after %4.0f s, done in %4.0f s, %3d supermans, reputation %d"
@@ -218,7 +267,87 @@ func _play(
             ]
         )
     )
-    return true
+    return roundi(world.time - offered)
+
+
+## The world of a mission, built (not from a snapshot), begun.
+func _built_world(mission: Mission, choices: String, seed_value: int) -> World:
+    var catalog := MissionRunner.load_catalog()
+    _answers = Witness.answers(catalog, mission) if choices == "witness" else {}
+    var world := World.new(Regions.data(_home_of(mission)), catalog, seed_value)
+    if mission.story:
+        _build(world, mission, choices)
+    else:
+        _build_errand(world, mission, choices)
+    world.begin()
+    return world
+
+
+# gdlint: disable=max-returns
+
+
+## Why the built world does not offer the mission at once ("" when it does):
+## the conditions of MissionRunner._is_open, each named.
+func _why_shut(world: World, mission: Mission) -> String:
+    var runner := world.runner
+    if mission.story:
+        var next := runner.next_story()
+        if next == null or next.id != mission.id:
+            return "the next story mission is %s" % (next.id if next != null else "none")
+        return ""
+    if not world.characters.has(mission.giver):
+        return "its giver %s is not in %s" % [mission.giver, world.data.id]
+    if mission.region != "" and runner.region != "" and mission.region != runner.region:
+        return "it is offered in %s, the world is %s" % [mission.region, runner.region]
+    if mission.after != "" and not runner.is_done(mission.after):
+        return "%s, before it, is not done" % mission.after
+    for flag in mission.requires_flags:
+        if not runner.flags.has(flag):
+            return "the flag %s is not set by these answers" % flag
+    for flag in mission.excludes_flags:
+        if runner.flags.has(flag):
+            return "the flag %s is set" % flag
+    if not runner.is_allowed(mission):
+        return "not allowed (MissionRunner.is_allowed)"
+    if mission.pod != "" and runner.pods != null:
+        var step := world.reputation.step()
+        if mission.pod == "all" and not runner.pods.all_at_least(mission.standing):
+            return "not every pod at standing %d" % mission.standing
+        if mission.pod != "all" and runner.pods.step(mission.pod, step) < mission.standing:
+            return "the %s pod below standing %d" % [mission.pod, mission.standing]
+    if not runner._is_open(mission, world.reputation.step()):
+        return "shut (MissionRunner._is_open), for another reason"
+    if world.reputation.step() < mission.reputation:
+        return "the reputation %d below %d" % [world.reputation.step(), mission.reputation]
+    return ""
+
+
+# gdlint: enable=max-returns
+
+
+## `--setup-only`: the built world of every mission (or those given) offers it.
+func _check_setups(catalog: Array[Mission], ids: String, choices: String) -> bool:
+    var only := ids.split(",", false)
+    var started := Time.get_ticks_msec()
+    # (Each region loaded once: nothing is simulated.)
+    Region.reuse = true
+    var failed := 0
+    var count := 0
+    for mission in catalog:
+        if not only.is_empty() and not only.has(mission.id):
+            continue
+        count += 1
+        var shut := _why_shut(_built_world(mission, choices, 1), mission)
+        if shut != "":
+            failed += 1
+            print("FAIL %-32s %s" % [mission.id, shut])
+    print(
+        (
+            "%d built worlds, %d do not offer their mission, in %.1f s"
+            % [count, failed, (Time.get_ticks_msec() - started) / 1000.0]
+        )
+    )
+    return failed == 0
 
 
 ## The region a built world starts in: the giver's (for a giver who lives in
@@ -270,7 +399,10 @@ func _build(world: World, mission: Mission, choices: String) -> void:
 func _choose(world: World, mission: Mission, choices: String) -> void:
     for step in mission.steps:
         if step is ChoiceStep and (step as ChoiceStep).options.size() == 2:
-            var option: ChoiceOption = (step as ChoiceStep).options[1 if choices == "second" else 0]
+            var pick := 1 if choices == "second" else 0
+            if choices == "witness":
+                pick = int(_answers.get(mission.id, 0))
+            var option: ChoiceOption = (step as ChoiceStep).options[pick]
             if not world.runner.flags.has(option.flag):
                 world.runner.flags.append(option.flag)
 
@@ -292,8 +424,12 @@ func _build_errand(world: World, mission: Mission, choices: String) -> void:
     world.reputation.points = int(Reputation.STARTS[mission.reputation - 1])
     world.update_reputation_ceiling()
     world.reputation.hold_floor()
-    # The standing a mission of a pod needs.
-    if mission.pod != "" and mission.pod != "all":
+    # The standing a mission of a pod needs (of every pod for "all": Pods.all_at_least).
+    if mission.pod == "all":
+        for pod: String in world.pods.others:
+            var least := int(Pods.STARTS[mission.standing - 1])
+            world.pods.points[pod] = maxi(int(world.pods.points.get(pod, 0)), least)
+    elif mission.pod != "":
         world.pods.points[mission.pod] = int(Pods.STARTS[mission.standing - 1])
     # Mira starts near the giver, as a player who comes to take the errand.
     if world.characters.has(mission.giver):

@@ -22,6 +22,10 @@ const SHELL_REACH := 4000.0
 ## It starts to hunt below this share of hunger, and puts food first below the other.
 const HUNT_BELOW := 0.4
 const STARVING := 0.15
+## How far it goes for fish: anywhere near, or only this near while a mission
+## points somewhere (metres).
+const HUNT_REACH := 2500.0
+const HUNT_ON_THE_WAY := 300.0
 
 var pace := "typical"
 var choices := "seeded"
@@ -184,8 +188,11 @@ func _goal(world: World) -> Vector2:
         _hunting = false
     var food: Fish = null
     if _hunting and not world.tag.running:
-        # A hungry player swims to where the fish are, however far.
-        food = world.nearest_fish("", swimmer.position, 2500.0)
+        # A hungry player swims to where the fish are, however far; but not
+        # back a kilometre while the mission points on (a companion in tow
+        # would follow back): there, fish near by, else the pod feeds her.
+        var reach := HUNT_REACH if world.target() == Vector2.INF else HUNT_ON_THE_WAY
+        food = world.nearest_fish("", swimmer.position, reach)
     # Nearly empty, food comes before everything but fleeing in tag.
     if food != null and world.hunger.full < STARVING:
         return food.position

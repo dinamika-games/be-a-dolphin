@@ -56,6 +56,11 @@ static var calls := {}
 ## No pier near (on_pier).
 static var _no_piers := PackedInt32Array()
 
+## For tools that build many worlds without playing them (play_mission.gd
+## --setup-only): each region is loaded once and shared.
+static var reuse := false
+static var _loaded := {}
+
 var id := ""
 var half_size := Vector2.ZERO
 var attribution := ""
@@ -94,6 +99,15 @@ var _land_height := 0
 
 
 static func load_region(region_id: String) -> Region:
+    if reuse and _loaded.has(region_id):
+        return _loaded[region_id]
+    var region := _load_region(region_id)
+    if reuse:
+        _loaded[region_id] = region
+    return region
+
+
+static func _load_region(region_id: String) -> Region:
     var region := Region.new()
     region.id = region_id
     var text := FileAccess.get_file_as_string("%s/%s/coast.json" % [DIRECTORY, region_id])
@@ -114,12 +128,13 @@ static func load_region(region_id: String) -> Region:
         var at: Array = places_data[place]
         region.places[place] = Vector2(float(at[0]), float(at[1]))
     region._rasterize()
+    region._file_edges()
+    region._fill_thin_land()
     region._measure()
     region._build_nav()
     # A place deep in a narrow bay moves out to where the way by water reaches it.
     for place: String in region.places:
         region.places[place] = region.to_sea(region.places[place], NAV_CLEARANCE + GRID * 0.5)
-    region._file_edges()
     region.pier_towns = pier_towns_of(region_id)
     region._lay_piers()
     return region
@@ -156,6 +171,26 @@ func is_land(point: Vector2) -> bool:
         return false
     # (The land's bytes, not get_pixel: asked hundreds of times a frame.)
     return _land_bytes[pixel.y * _land_width + pixel.x] >= 128 or on_pier(point)
+
+
+## The nearest point of the coast as drawn, within NEAR_COAST; else INF.
+func coast_point(point: Vector2) -> Vector2:
+    var square := Vector2i(floori(point.x / GRID), floori(point.y / GRID))
+    var nearest := Vector2.INF
+    for key: int in _edges.get(square, PackedInt32Array()):
+        @warning_ignore("integer_division")
+        var ring := islands[key / EDGE_KEY]
+        var i := key % EDGE_KEY
+        var on := Geometry2D.get_closest_point_to_segment(
+            point, ring[i], ring[(i + 1) % ring.size()]
+        )
+        if nearest == Vector2.INF or point.distance_to(on) < point.distance_to(nearest):
+            nearest = on
+    return (
+        nearest
+        if nearest != Vector2.INF and point.distance_to(nearest) <= NEAR_COAST
+        else Vector2.INF
+    )
 
 
 ## The exact distance to the coast as drawn (the rings of the islands):
@@ -606,6 +641,49 @@ func _rasterize() -> void:
     _land_bytes = land.get_data()
     _land_width = width
     _land_height = height
+
+
+## Land drawn thinner than a pixel of the land image (a spit, a breakwater:
+## no pixel's middle on it) is no land to `is_land`, and Mira would swim
+## through what the coast shows (dev/rules/test_coast_holes.gd). Along every
+## edge of the coast, where no land is met going in before the land as drawn
+## ends, the pixel just inside is made land.
+func _fill_thin_land() -> void:
+    for ring in islands:
+        var area := 0.0
+        for i in ring.size():
+            area += ring[i].cross(ring[(i + 1) % ring.size()])
+        # Counter-clockwise (area > 0): the land on the left.
+        var winding := 1.0 if area > 0.0 else -1.0
+        for i in ring.size():
+            var a := ring[i]
+            var b := ring[(i + 1) % ring.size()]
+            var length := a.distance_to(b)
+            if length < 0.01:
+                continue
+            var inward := (b - a).orthogonal().normalized() * -winding
+            var samples := maxi(1, ceili(length / (CELL * 0.25)))
+            for k in samples:
+                var at := a.lerp(b, (k + 0.5) / samples)
+                var met := false
+                for depth in range(1, int(CELL * 1.5) + 1):
+                    var point := at + inward * depth
+                    if is_land(point):
+                        met = true
+                        break
+                    if coast_distance(point) > 0.0:
+                        # (Out of the drawn land again: it is thinner.)
+                        break
+                if not met:
+                    var pixel := _land_pixel(at + inward * 0.5)
+                    if (
+                        pixel.x >= 0
+                        and pixel.y >= 0
+                        and pixel.x < _land_width
+                        and pixel.y < _land_height
+                    ):
+                        _land_bytes[pixel.y * _land_width + pixel.x] = 255
+    land.set_data(_land_width, _land_height, false, Image.FORMAT_L8, _land_bytes)
 
 
 ## The distances to the coast on the grid: two passes of a chamfer transform,

@@ -33,6 +33,11 @@ const DRIFTER_KINDS := ["seahorse", "pen_shell", "lobster", "gorgonian"]
 ## about this much in its middle).
 const WATER := 1.0
 
+## A way by water this many times the straight line is asked whether water
+## narrower than the bot's ways is much shorter (_detour).
+const DETOUR := 1.6
+const StepChecks := preload("res://dev/missions/step_checks.gd")
+
 var catalog: Array[Mission] = []
 ## Prints each leg (--legs).
 var legs := false
@@ -128,6 +133,41 @@ func _fine_nav(region: Region) -> AStarGrid2D:
 
 ## The way at Mira's scale from a to b (through the narrowest channels), as
 ## points from a to b.
+## A slow leg (led, towed, herded at their speed) longer than Mira stays fed
+## at that speed (Hunger.LASTS, faster hungry the faster she swims): she gets
+## hungry on the way. A player then turns back to the fish (the bot did, with
+## the companion in tow, before it kept its hunt near: Bot.HUNT_ON_THE_WAY) or
+## the pod feeds her, for some reputation.
+func _meal(walk: Dictionary, seconds: float, speed: float, what: String) -> void:
+    var share := clampf(speed / Swimmer.TOP_SPEED, 0.0, 1.0)
+    var fed := Hunger.LASTS / (0.6 + 0.6 * share)
+    if seconds > fed:
+        (walk["notes"] as Array[String]).append(
+            (
+                "%s: %.0f s at %.1f m/s, longer than Mira stays fed (%.0f s)"
+                % [what, seconds, speed, fed]
+            )
+        )
+
+
+## A way round, while water too narrow for the bot's ways (a strait the map
+## at its scale makes narrow) would be much shorter: the bot swims round, and
+## may turn back hungry before it arrives. Such a strait is widened in
+## dev/map/make_region.py ("open").
+func _detour(
+    walk: Dictionary, info: Dictionary, from: Vector2, to: Vector2, length: float, what: String
+) -> void:
+    var fine := _fine_way(info, from, to)
+    var short := 0.0
+    for j in range(1, fine.size()):
+        short += fine[j - 1].distance_to(fine[j])
+    if short < length * 0.7:
+        var ways := "%.0f m round, %.0f m through narrow water" % [length, short]
+        (walk["notes"] as Array[String]).append(
+            "%s: from %s to %s, %s: a strait to widen" % [what, _fmt(from), _fmt(to), ways]
+        )
+
+
 func _fine_way(info: Dictionary, a: Vector2, b: Vector2) -> PackedVector2Array:
     var region: Region = info["region"]
     var nav: AStarGrid2D = info["fine"]
@@ -299,7 +339,9 @@ func walk(
         _check_names(walk, step)
         # (Where the step begins, for fuzz_spots.gd to replay it from there.)
         walk["step_at"] = walk["at"]
+        walk["narrowest"] = INF
         _step(walk, step)
+        StepChecks.check(self, walk, step, "step %d (%s)" % [k, _kind(step)])
         _add(walk, "steps", 1.0)
         _add(walk, "lines", step.done_lines.size())
         if step is ChoiceStep:
@@ -468,11 +510,9 @@ func _step(walk: Dictionary, step: MissionStep) -> void:
         var s := step as GuideStep
         if s.gather_at != "":
             _leg(walk, _point(walk, s.gather_at), "mira", 0.0, where)
+        # (World.follow_mira sets their top speed to the step's: theirs is not
+        # what limits them.)
         var speed := s.speed
-        for id in s.companions:
-            var spec: CharacterData = info["characters"].get(id)
-            if spec != null:
-                speed = minf(speed, spec.top)
         if s.gather_at == "":
             # They follow her from where they are, and she swims to the one
             # far behind: they meet on the way.
@@ -778,6 +818,8 @@ func _leg(walk: Dictionary, to: Vector2, kind: String, speed: float, what: Strin
     var length := 0.0
     for j in range(1, points.size()):
         length += points[j - 1].distance_to(points[j])
+    if reach == "yes" and length > DETOUR * from.distance_to(to) + 200.0:
+        _detour(walk, info, from, to, length, what)
     if kind == "mira":
         _add(walk, "mira_m", length)
         if (walk["mission"] as Mission).weather == "bura":
@@ -788,7 +830,10 @@ func _leg(walk: Dictionary, to: Vector2, kind: String, speed: float, what: Strin
         _add(walk, "mira_m", length)
     else:
         _add(walk, "slow_s", length / maxf(0.5, speed))
+        _meal(walk, length / maxf(0.5, speed), speed, what)
     var narrow := _narrowest(region, points, length) if reach == "yes" else [0.0, to]
+    if kind != "mira" and reach == "yes":
+        walk["narrowest"] = minf(float(walk.get("narrowest", INF)), float(narrow[0]))
     var need: float = NEEDS[kind]
     if legs:
         print(

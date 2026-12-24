@@ -1,12 +1,15 @@
 extends SceneTree
 
-## Mira swims at the coasts of the region from many places, and at every pier
-## from both sides and at its end, steered in many ways (no bank, a constant
-## bank, a random one), and must never touch the land with her body or her
-## nose, nor get stuck: she slides along the coast (see Swimmer._slide).
+## Mira swims at the coasts of every region from many places, at every pier
+## from both sides and at its end, and straight at the thinnest land (spits
+## and breakwaters, which she must not swim through: see also
+## test_coast_holes.gd), steered in many ways (no bank, a constant bank, a
+## random one), and must never touch the land with her body or her nose, nor
+## cross it, nor get stuck: she slides along the coast (see Swimmer._slide).
 ## Fails with a non-zero exit code.
 ##
 ## Run: $GODOT --headless --path . --script dev/rules/test_coast.gd
+## (`-- --region=<id>` for one region).
 
 const DT := 1.0 / 30.0
 const STARTS := 60
@@ -14,9 +17,28 @@ const SECONDS := 60.0
 ## In any 15 seconds, she must swim at least this far (metres of her path).
 const LEAST_PROGRESS := 20.0
 
+## A pixel of the land image (4 m) holds land up to this far in from the coast
+## as drawn; deeper, she is through it.
+const DRAWN_INSIDE := 3.0
+## Land thinner than this across is swum at straight, from either side.
+const THIN := 8.0
+
 
 func _initialize() -> void:
-    var region := Region.load_region("losinj")
+    var only := ""
+    for arg in OS.get_cmdline_user_args():
+        if arg.begins_with("--region="):
+            only = arg.trim_prefix("--region=")
+    var failures := 0
+    for id in DirAccess.get_directories_at(Region.DIRECTORY):
+        if not FileAccess.file_exists("%s/%s/coast.json" % [Region.DIRECTORY, id]):
+            continue
+        if only == "" or id == only:
+            failures += _check_region(Region.load_region(id))
+    quit(1 if failures > 0 else 0)
+
+
+func _check_region(region: Region) -> int:
     var rng := RandomNumberGenerator.new()
     rng.seed = 7
     var failures := 0
@@ -36,6 +58,8 @@ func _initialize() -> void:
             # (In a narrow harbour, a side may be the shore.)
             if not region.is_land(from):
                 runs.append([from, middle])
+    var thin := _thin_land(region)
+    runs.append_array(thin)
     for k in runs.size():
         var start: Vector2 = runs[k][0]
         var bank_kind: float = banks[k % banks.size()]
@@ -59,11 +83,15 @@ func _initialize() -> void:
             var before := swimmer.position
             swimmer.step(DT, region, bank if bank_kind != 2.0 else bank, false)
             var nose := swimmer.position + swimmer.forward() * Swimmer.NOSE
-            if region.is_land(swimmer.position) or region.is_land(nose):
+            # In the land as drawn, deeper than a pixel of the land image can
+            # explain: through a hole (the coast the player sees).
+            var through := region.coast_distance(swimmer.position) < -DRAWN_INSIDE
+            if region.is_land(swimmer.position) or region.is_land(nose) or through:
                 printerr(
                     (
-                        "FAIL start %s bank %s: on land at %s (t %.1f) body %s nose %s moved %.2f"
+                        "FAIL %s start %s bank %s: on land at %s (t %.1f) body %s nose %s, %.2f"
                         % [
+                            region.id,
                             start.round(),
                             bank_kind,
                             swimmer.position,
@@ -89,18 +117,50 @@ func _initialize() -> void:
         if stuck:
             printerr(
                 (
-                    "FAIL start %s bank %s: stuck near %s"
-                    % [start.round(), bank_kind, swimmer.position.round()]
+                    "FAIL %s start %s bank %s: stuck near %s"
+                    % [region.id, start.round(), bank_kind, swimmer.position.round()]
                 )
             )
             failures += 1
     print(
         (
-            "%d runs at the coast and the piers, %d steps slid along them, %d failures"
-            % [runs.size(), slid, failures]
+            (
+                "%-8s %d runs at the coast, the piers and %d at thin land, %d steps slid,"
+                % [region.id, runs.size(), thin.size(), slid]
+            )
+            + " %d failures" % failures
         )
     )
-    quit(1 if failures > 0 else 0)
+    return failures
+
+
+## Runs straight across the thinnest land: from 12 m off each stretch of
+## coast whose land, square to it, is thinner than THIN, at the land.
+func _thin_land(region: Region) -> Array[Array]:
+    var result: Array[Array] = []
+    var last := Vector2.INF
+    for ring in region.islands:
+        for i in ring.size():
+            var a := ring[i]
+            var b := ring[(i + 1) % ring.size()]
+            if a.distance_to(b) < 1.0:
+                continue
+            var middle := (a + b) * 0.5
+            var normal := (b - a).orthogonal().normalized()
+            if not Geometry2D.is_point_in_polygon(middle + normal * 0.3, ring):
+                normal = -normal
+            var across := 0.5
+            while across < THIN and region.coast_distance(middle + normal * across) < 0.0:
+                across += 0.5
+            if across >= THIN or across < 1.0 or middle.distance_to(last) < 30.0:
+                continue
+            var from := middle - normal * 12.0
+            # (Not where the water before it is narrow: another coast is near.)
+            if region.is_land(from) or region.coast_distance(from) < 4.0:
+                continue
+            last = middle
+            result.append([from, middle + normal * across * 0.5])
+    return result
 
 
 ## A point at sea, 8 to 30 metres from a coast.

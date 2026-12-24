@@ -58,6 +58,8 @@ const WARPS := 12
 ## for this long, or the step has pointed elsewhere for this long (seconds).
 const NO_PROGRESS := 20.0
 const OFF_LEG := 8.0
+## A herded shoal gets this many times the time of the others.
+const HERD_TIME := 1.7
 ## A leap this near the mouth of a cave is reported (a stroke too fast, which
 ## carries her over the mouth instead of into it).
 const LEAP_NEAR := 12.0
@@ -256,6 +258,9 @@ func _try_passage(
     var setup := _reach_leg(world, run, index, step, spot, end)
     if setup != "":
         return "FAIL setup: " + setup
+    if step is HerdStep:
+        # (A shoal is herded at Shoal.HERD_SPEED, zig-zagging: slow.)
+        seconds *= HERD_TIME
     var at := _vector(spot["at"])
     var along := _along(way, at)
     var start := _point_at(way, maxf(0.0, along - BEFORE))
@@ -517,6 +522,17 @@ func _try_cave(
     var out := Vector2(float(out_array[0]), float(out_array[1]))
     var angle := deg_to_rad(float(CAVE_ANGLES[k % CAVE_ANGLES.size()]))
     var start := world.region.to_sea(mouth + out.rotated(angle) * CAVE_OUT, 6.0)
+    # A start must be out before the mouth by water, not pushed to sea on the
+    # far side of the land: nearer, and straighter out, until it is.
+    var tries := 0
+    while world.region.way_length(start, mouth) > CAVE_OUT * 1.6 and tries < 6:
+        tries += 1
+        angle *= 0.5
+        start = world.region.to_sea(
+            mouth + out.rotated(angle) * CAVE_OUT * (1.0 - tries * 0.1), 6.0
+        )
+    if world.region.way_length(start, mouth) > CAVE_OUT * 1.6:
+        return "FAIL setup: no start out before the mouth by water (%s)" % _fmt(start)
     var swimmer := world.swimmer
     swimmer.position = start
     var toward := (mouth - start).normalized()
@@ -541,13 +557,14 @@ func _try_cave(
             var leaps := ", %d leaps at the mouth" % leaps_near if leaps_near > 0 else ""
             return "pass in %.0f s (in at %.0f s%s)" % [time, entered, leaps]
     return (
-        "FAIL after %.0f s: %s, Mira at (%.0f, %.0f), %d leaps at the mouth"
+        "FAIL after %.0f s: %s, Mira at (%.0f, %.0f), %d leaps at the mouth; sent to %s"
         % [
             CAVE_SECONDS,
             "in the cave since %.0f s" % entered if entered >= 0.0 else "never in",
             swimmer.position.x,
             swimmer.position.y,
-            leaps_near
+            leaps_near,
+            _fmt(_heading(world, run, run.steps[index]))
         ]
     )
 
