@@ -452,6 +452,17 @@ func way_length(a: Vector2, b: Vector2) -> float:
     return total
 
 
+## Whether there is a way by water from a to b at all (`way` falls back to a
+## partial way, then the straight line, when there is none: a lake, a bay
+## closed by a pier). For dev/missions/check_missions.gd.
+func reaches(a: Vector2, b: Vector2) -> bool:
+    if clear_line(a, b):
+        return true
+    var from := _nearest_open(_cell_of(a))
+    var to := _nearest_open(_cell_of(b))
+    return from == to or not _nav.get_id_path(from, to, false).is_empty()
+
+
 ## The nearest point at sea at least `clearance` from the coast.
 func to_sea(point: Vector2, clearance: float = NAV_CLEARANCE) -> Vector2:
     if distance(point) >= clearance:

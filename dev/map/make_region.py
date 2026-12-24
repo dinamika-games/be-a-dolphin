@@ -41,6 +41,30 @@ REGIONS: Dict[str, dict] = {
     "losinj": {
         "box": (14.15, 44.43, 14.62, 44.95),
         "scale": 8.0,
+        # Straits too narrow at 1:8 for the way by water (it keeps 14 m from the
+        # coast), widened, though the map has them narrower: where (longitude,
+        # latitude) and how far around (metres of the game). The canal of Osor,
+        # from Osor out to the south-east, and the channel from Ilovik out to
+        # the north-west, past Sveti Petar (CONTRIBUTING.md, the static checker).
+        "open": [
+            ((14.39359, 44.69086), 24.0),
+            ((14.39501, 44.68957), 24.0),
+            ((14.39662, 44.68784), 24.0),
+            ((14.39824, 44.68612), 24.0),
+            ((14.39986, 44.68497), 24.0),
+            ((14.40148, 44.68382), 24.0),
+            ((14.40269, 44.68281), 24.0),
+            ((14.54977, 44.46233), 24.0),
+            ((14.54866, 44.46305), 24.0),
+            ((14.54704, 44.4642), 24.0),
+            ((14.54542, 44.46535), 24.0),
+            ((14.54381, 44.4665), 24.0),
+            ((14.54219, 44.46722), 24.0),
+            ((14.54057, 44.46765), 24.0),
+            ((14.53916, 44.46866), 24.0),
+        ],
+        # Only the coasts near those circles change; the rest keeps its points.
+        "open_near": True,
         "names": {
             # Lošinj is cut in two by the canal of Privlaka in Mali Lošinj.
             "Lošinj": [(14.39, 44.63), (14.487, 44.516)],

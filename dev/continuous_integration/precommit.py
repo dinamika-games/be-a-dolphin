@@ -24,6 +24,9 @@ SOLUTION = "BeADolphin.sln"
 # The GDScript lives here; venv/ and addons/ are not ours.
 GDSCRIPT_DIRECTORIES = ["scenes", "dev"]
 
+# Where the static checker of the missions writes the spots to fuzz.
+SPOTS = ".cache/missions/spots.json"
+
 # Godot reports some errors only on the output, but still exits with zero.
 GODOT_ERROR_RE = re.compile(r"^(SCRIPT ERROR|ERROR|Parse Error)", re.MULTILINE)
 
@@ -220,6 +223,52 @@ def harbour(args: argparse.Namespace) -> bool:
     )
 
 
+def mission_check(args: argparse.Namespace) -> bool:
+    # The static checker of the missions (seconds): references, ways by water,
+    # widths, the time estimate, the chain; it writes the spots to fuzz.
+    return run_and_show(
+        [
+            args.godot,
+            "--headless",
+            "--path",
+            ".",
+            "--script",
+            "dev/missions/check_missions.gd",
+            "--",
+            f"--spots={SPOTS}",
+        ]
+    )
+
+
+def mission_spots(args: argparse.Namespace) -> bool:
+    # Directed fuzzing (minutes): the bot through each risky spot the checker
+    # found (dev/missions/fuzz_spots.gd), in shards side by side.
+    # (The spots of the missions as they are now: the checker takes seconds.)
+    if not mission_check(args):
+        return False
+    shards = max(1, args.jobs)
+
+    def one(shard: int) -> Tuple[str, bool, str]:
+        code, output = run(
+            [
+                args.godot,
+                "--headless",
+                "--path",
+                ".",
+                "--script",
+                "dev/missions/fuzz_spots.gd",
+                "--",
+                f"--spots={SPOTS}",
+                f"--shard={shard}/{shards}",
+            ],
+            3600,
+        )
+        print(output, flush=True)
+        return f"spots, shard {shard}/{shards}", not godot_failed(code, output), ""
+
+    return _parallel(one, list(range(shards)), shards)
+
+
 def missions(args: argparse.Namespace) -> bool:
     # A bot plays every story mission, with the errands between, for each pace
     # of supermans (DESIGN.md, section 16); and both ways through the choices
@@ -283,11 +332,13 @@ STEPS: Dict[str, Callable[[argparse.Namespace], bool]] = {
     "boats": boats,
     "weather": weather,
     "harbour": harbour,
+    "mission_check": mission_check,
+    "mission_spots": mission_spots,
     "missions": missions,
 }
 
 # While prototyping: only the formatting, lint and typing, to iterate fast (section 1).
-PROTOTYPE_STEPS = ["format", "lint", "build", "check_scripts"]
+PROTOTYPE_STEPS = ["format", "lint", "build", "check_scripts", "mission_check"]
 
 # The steps which --overwrite fixes; every other step only checks.
 OVERWRITABLE = {"format"}

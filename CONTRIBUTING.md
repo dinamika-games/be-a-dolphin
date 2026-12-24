@@ -278,11 +278,51 @@ $GODOT --headless --path . --script dev/missions/play_missions.gd -- --pace=typi
 
 ## Testing in tiers
 
-A bot playthrough of chapter 1 takes 20 to 35 minutes of the computer's time, so it is not the check to run after every edit. Check in three tiers, by how long they take:
+A bot playthrough of chapter 1 takes 20 to 35 minutes of the computer's time, so it is not the check to run after every edit. Most of what goes wrong with a mission can be found without playing it, from the map. Check in tiers, by how long they take:
 
-1. **Seconds, after every edit.** The script check (`precommit.py --select check_scripts`, or `$GODOT --headless --path . --check-only --script <file>` for the files changed) and the one rule test of `dev/rules/` that covers the change. Run the script check before anything long: a script that does not compile makes a test hang until it is killed, and the error shows only then.
-2. **Minutes, per mission.** The bot plays only the mission changed, from the world as it was just before it (`dev/missions/play_mission.gd`, below): a change to "The first shark" is a run of a few minutes, not of an hour and a half. Run **one** representative run per change (the typical pace, one seed), not the whole matrix.
-3. **About 35 minutes, once before a commit (and in CI).** The full matrix of paces, seeds and answers (`precommit.py --select missions`, or `play_missions.gd` for each), in the background while the next task goes on.
+1. **Seconds, after every edit.** The script check (`precommit.py --select check_scripts`, or `$GODOT --headless --path . --check-only --script <file>` for the files changed), the one rule test of `dev/rules/` that covers the change, and, after a change to a mission or a region, **the static checker** of all the missions (`dev/missions/check_missions.gd`, below; part of `precommit.py --prototype`). Run the script check before anything long: a script that does not compile makes a test hang until it is killed, and the error shows only then.
+2. **Minutes, at the risky spots.** **Directed fuzzing** (`dev/missions/fuzz_spots.gd`, below; `precommit.py --select mission_spots`): the bot plays only the part of a step that the checker flags as risky, a narrow passage or a cave's mouth, for a minute from a few starting points.
+3. **Minutes, per mission.** The bot plays only the mission changed, from the world as it was just before it (`dev/missions/play_mission.gd`, below): a change to "The first shark" is a run of a few minutes, not of an hour and a half. Run **one** representative run per change (the typical pace, one seed), not the whole matrix.
+4. **About 35 minutes, before a release or nightly (and in CI).** The full matrix of paces, seeds and answers (`precommit.py --select missions`, or `play_missions.gd` for each), in the background while the next task goes on: the safety net for what neither the checker nor the fuzzing sees.
+
+### Each change to a mission: the workflow
+
+Follow this for every change to a mission or to a region's map, without exceptions:
+
+1. **Run the checker** (`check_missions.gd`, about 5 s). Fix every error; read the warnings of the missions changed.
+2. **Fuzz only the spots of the mission changed** (`fuzz_spots.gd -- --mission=<id>`, 1 to 2 minutes), after writing the spots with the checker's `--spots`.
+3. **One bot run of that mission** (`play_mission.gd -- --mission=<id>`, one seed), only when its behaviour or its timing changed: new steps, other places, other speeds or counts. Not for a changed line of text.
+4. **The full set of bot runs nightly or before a release** (`precommit.py --select missions`), not per change.
+
+### The static checker of the missions
+
+`dev/missions/check_missions.gd` reads every mission, the regions and the ways by water, and checks in a few seconds, without playing:
+
+1. **References:** the places, characters, caves and what they hold, fish, givers, pods, flags, `after` and `region` exist, and every place and somebody a step names is in the region where the step runs (as `Regions.of_step` decides it).
+2. **Ways:** from where Mira is (by the giver, or where the step before left her) to each target there is a way by water, across the journeys between the regions too. A way only through water narrower than the bot's ways (`Region.NAV_CLEARANCE`: the Osor canal, the Ilovik channel) is a warning: there the bot's way falls back to a straight line and Mira slides along the coast.
+3. **Widths:** the water along each way is wide enough for who swims it: the companions led or followed, the pod gathered, a herded shoal, somebody towed.
+4. **Time:** an estimate of each mission from the lengths of its ways, the speeds (a guide's `speed`, the leader's cruise, the herded shoal's, the tow's), the seconds the data fix (tag, stay near, bow ride, between sharks) and costs per step and per thing (leaps, catches, sharks, lines, journeys), plus a share for the stops to hunt; a story mission outside 3 to 8 minutes is a warning. A giver who sails a route counts from each place of the route in turn.
+5. **Stuck spots:** what a step lays around a place (litter, somebody hidden, somebody in the water) can be reached by water; the small life to count (seahorses, pen shells) is near enough; the cave holds the find and opens at the level the story gives.
+6. **Weather:** the seconds the bura's push adds to each leg, with the lee of the land (`Weather.push`).
+7. **The chain:** the story missions in order, their `after`, and on each path of the choices (always the first answer, always the second) the reputation each story mission needs, reached by the story before it and the errands then open (their step, region, `after`, flags; the missions of a pod by the standing and the order); every flag of a choice opens or closes some mission.
+
+```
+$GODOT --headless --path . --script dev/missions/check_missions.gd -- [--mission=<id>[,<id>]] [--legs] [--spots=.cache/missions/spots.json]
+```
+
+Errors fail it; warnings print. `--legs` prints each leg (how long, what kind, its narrowest point), `--spots` writes the spots to fuzz. The estimate's costs are in `dev/missions/estimate.json`, fitted to bot runs by `--calibrate` (from `dev/missions/bot_times.json`: one bot run of each mission, the typical pace, from a built world). Calibrate again when the bot or the speeds change much; with fresh times, the estimate predicts well enough to flag a mission far too long or too short, not to the minute (the bot's luck alone varies by a factor of two).
+
+What the checker cannot see is how the bot and the creatures behave: a stroke that leaps over a cave's mouth, companions that will not follow, a shoal that will not squeeze through. That is for the fuzzing and the bot runs.
+
+### Directed fuzzing
+
+`dev/missions/fuzz_spots.gd` plays the bot through each spot the checker writes: every tight leg (with the companions, the gathered pod, the shoal or the one towed, set beside Mira some 100 m before the spot), every way through water narrower than the bot's ways, and every entry into a cave (from 120 m out, at several angles; a leap at the mouth is reported). A start passes when all of them are 60 m past the spot, or the step is done, in time. The world is built in the step's region, with the mission taken and set at that step, so a spot takes seconds, not the minutes of the whole mission.
+
+```
+$GODOT --headless --path . --script dev/missions/fuzz_spots.gd -- [--mission=<id>[,<id>]] [--kind=cave] [--starts=3] [--seconds=90] [--trace]
+```
+
+`precommit.py --select mission_spots` runs the checker, then the spots in shards side by side.
 
 Give a long test a timeout well above what it takes (`test_steps` and `test_oki` take several minutes): a timeout too short kills a test that was fine.
 

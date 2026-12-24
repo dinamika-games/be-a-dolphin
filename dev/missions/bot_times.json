@@ -1,0 +1,635 @@
+{
+  "about": "Bot times (seconds from the offer to the end) of the missions: one run each of dev/missions/play_mission.gd --built (pace typical, seed 1; choices first, second for the missions only on that path), 2026-12-24. What check_missions.gd --calibrate fits the estimate to. Make them again when the missions, the speeds or the bot change much.",
+  "missions": {
+    "a_fish_for_nona": {
+      "median": 14,
+      "runs": [
+        14
+      ]
+    },
+    "a_garfish_for_toni": {
+      "median": 12,
+      "runs": [
+        12
+      ]
+    },
+    "a_grandson_overboard": {
+      "median": 325,
+      "runs": [
+        325
+      ]
+    },
+    "bepos_floats": {
+      "median": 188,
+      "runs": [
+        188
+      ]
+    },
+    "bodo_up_the_river": {
+      "median": 234,
+      "runs": [
+        234
+      ]
+    },
+    "bodos_ferry_race": {
+      "median": 218,
+      "runs": [
+        218
+      ]
+    },
+    "bura": {
+      "median": 59,
+      "runs": [
+        59
+      ]
+    },
+    "call_the_rangers": {
+      "median": 267,
+      "runs": [
+        267
+      ]
+    },
+    "count_the_pen_shells": {
+      "median": 184,
+      "runs": [
+        184
+      ]
+    },
+    "dolphins_in_grebastica": {
+      "median": 205,
+      "runs": [
+        205
+      ]
+    },
+    "empty_telascica": {
+      "median": 219,
+      "runs": [
+        219
+      ]
+    },
+    "fish_for_bodo": {
+      "median": 193,
+      "runs": [
+        193
+      ]
+    },
+    "fish_for_the_cliff_calves": {
+      "median": 12,
+      "runs": [
+        12
+      ]
+    },
+    "fish_for_the_kornati_mothers": {
+      "median": 268,
+      "runs": [
+        268
+      ]
+    },
+    "fish_for_the_old_ones": {
+      "median": 30,
+      "runs": [
+        30
+      ]
+    },
+    "fish_for_vrankas_chicks": {
+      "median": 107,
+      "runs": [
+        107
+      ]
+    },
+    "flatfish_for_kisa": {
+      "median": 16,
+      "runs": [
+        16
+      ]
+    },
+    "floats_of_the_mussel_farm": {
+      "median": 102,
+      "runs": [
+        102
+      ]
+    },
+    "friend_of_the_kornati": {
+      "median": 351,
+      "runs": [
+        351
+      ]
+    },
+    "games_at_osor": {
+      "median": 248,
+      "runs": [
+        248
+      ]
+    },
+    "hake_for_brko": {
+      "median": 704,
+      "runs": [
+        704
+      ]
+    },
+    "home_for_a_while": {
+      "median": 252,
+      "runs": [
+        252
+      ]
+    },
+    "jadras_hunt": {
+      "median": 52,
+      "runs": [
+        52
+      ]
+    },
+    "jadras_story": {
+      "median": 88,
+      "runs": [
+        88
+      ]
+    },
+    "jegis_cave": {
+      "median": 267,
+      "runs": [
+        267
+      ]
+    },
+    "jegis_new_neighbour": {
+      "median": 62,
+      "runs": [
+        62
+      ]
+    },
+    "jellyfish_for_lada": {
+      "median": 124,
+      "runs": [
+        124
+      ]
+    },
+    "keep_up_with_brko": {
+      "median": 916,
+      "runs": [
+        916
+      ]
+    },
+    "kirnjas_cave": {
+      "median": 102,
+      "runs": [
+        102
+      ]
+    },
+    "koras_meadow": {
+      "median": 124,
+      "runs": [
+        124
+      ]
+    },
+    "lada_at_the_river_mouth": {
+      "median": 202,
+      "runs": [
+        202
+      ]
+    },
+    "lada_the_young_turtle": {
+      "median": 431,
+      "runs": [
+        431
+      ]
+    },
+    "left_fin_right_fin": {
+      "median": 125,
+      "runs": [
+        125
+      ]
+    },
+    "lina_plays_tag": {
+      "median": 72,
+      "runs": [
+        72
+      ]
+    },
+    "lina_through_the_jellies": {
+      "median": 28,
+      "runs": [
+        28
+      ]
+    },
+    "litter_after_the_bura": {
+      "median": 401,
+      "runs": [
+        401
+      ]
+    },
+    "litter_for_the_yellow_boat": {
+      "median": 32,
+      "runs": [
+        32
+      ]
+    },
+    "litter_of_pula": {
+      "median": 188,
+      "runs": [
+        188
+      ]
+    },
+    "litter_of_the_kornati": {
+      "median": 24,
+      "runs": [
+        24
+      ]
+    },
+    "news_from_ilovik": {
+      "median": 199,
+      "runs": [
+        199
+      ]
+    },
+    "news_from_the_south": {
+      "median": 663,
+      "runs": [
+        663
+      ]
+    },
+    "nonas_old_friend": {
+      "median": 151,
+      "runs": [
+        151
+      ]
+    },
+    "nonas_whistle": {
+      "median": 612,
+      "runs": [
+        612
+      ]
+    },
+    "old_kirnja": {
+      "median": 177,
+      "runs": [
+        177
+      ]
+    },
+    "perla_in_volme": {
+      "median": 209,
+      "runs": [
+        209
+      ]
+    },
+    "perlas_tag": {
+      "median": 192,
+      "runs": [
+        192
+      ]
+    },
+    "pipo_and_the_seahorse": {
+      "median": 322,
+      "runs": [
+        322
+      ]
+    },
+    "sardines_for_the_gull": {
+      "median": 367,
+      "runs": [
+        367
+      ]
+    },
+    "seahorse_count": {
+      "median": 470,
+      "runs": [
+        470
+      ]
+    },
+    "shark_at_vrulje": {
+      "median": 173,
+      "runs": [
+        173
+      ]
+    },
+    "simes_shelter": {
+      "median": 204,
+      "runs": [
+        204
+      ]
+    },
+    "something_shiny_for_oki": {
+      "median": 122,
+      "runs": [
+        122
+      ]
+    },
+    "stina_meets_nona": {
+      "median": 596,
+      "runs": [
+        596
+      ]
+    },
+    "stinas_hunters": {
+      "median": 499,
+      "runs": [
+        499
+      ]
+    },
+    "tag_again": {
+      "median": 65,
+      "runs": [
+        65
+      ]
+    },
+    "telascica_feast": {
+      "median": 311,
+      "runs": [
+        311
+      ]
+    },
+    "the_baron_gautsch": {
+      "median": 325,
+      "runs": [
+        325
+      ]
+    },
+    "the_bow_wave": {
+      "median": 278,
+      "runs": [
+        278
+      ]
+    },
+    "the_bura_of_the_kornati": {
+      "median": 437,
+      "runs": [
+        437
+      ]
+    },
+    "the_coral_of_zlarin": {
+      "median": 152,
+      "runs": [
+        152
+      ]
+    },
+    "the_crowns": {
+      "median": 320,
+      "runs": [
+        320
+      ]
+    },
+    "the_dinosaur_shore": {
+      "median": 143,
+      "runs": [
+        143
+      ]
+    },
+    "the_divers_come": {
+      "median": 670,
+      "runs": [
+        670
+      ]
+    },
+    "the_far_calves": {
+      "median": 438,
+      "runs": [
+        438
+      ]
+    },
+    "the_first_shark": {
+      "median": 320,
+      "runs": [
+        320
+      ]
+    },
+    "the_first_stroke": {
+      "median": 33,
+      "runs": [
+        33
+      ]
+    },
+    "the_fortress_channel": {
+      "median": 208,
+      "runs": [
+        208
+      ]
+    },
+    "the_ghost_net": {
+      "median": 477,
+      "runs": [
+        477
+      ]
+    },
+    "the_glowing_sea": {
+      "median": 47,
+      "runs": [
+        47
+      ]
+    },
+    "the_great_shoal": {
+      "median": 356,
+      "runs": [
+        356
+      ]
+    },
+    "the_green_boat": {
+      "median": 183,
+      "runs": [
+        183
+      ]
+    },
+    "the_hungry_ones": {
+      "median": 479,
+      "runs": [
+        479
+      ]
+    },
+    "the_jugo_swell": {
+      "median": 386,
+      "runs": [
+        386
+      ]
+    },
+    "the_kornati_calves": {
+      "median": 182,
+      "runs": [
+        182
+      ]
+    },
+    "the_kornati_whistle": {
+      "median": 170,
+      "runs": [
+        170
+      ]
+    },
+    "the_lighthouse_of_porer": {
+      "median": 234,
+      "runs": [
+        234
+      ]
+    },
+    "the_long_swim_south": {
+      "median": 332,
+      "runs": [
+        332
+      ]
+    },
+    "the_lost_mask": {
+      "median": 192,
+      "runs": [
+        192
+      ]
+    },
+    "the_mussel_farmers": {
+      "median": 1076,
+      "runs": [
+        1076
+      ]
+    },
+    "the_mussels_of_lim": {
+      "median": 170,
+      "runs": [
+        170
+      ]
+    },
+    "the_net_in_the_passage": {
+      "median": 248,
+      "runs": [
+        248
+      ]
+    },
+    "the_net_that_took_mali": {
+      "median": 786,
+      "runs": [
+        786
+      ]
+    },
+    "the_quiet_bay": {
+      "median": 373,
+      "runs": [
+        373
+      ]
+    },
+    "the_race_of_sali": {
+      "median": 103,
+      "runs": [
+        103
+      ]
+    },
+    "the_sea_microphone": {
+      "median": 118,
+      "runs": [
+        118
+      ]
+    },
+    "the_shags_of_the_kornati": {
+      "median": 206,
+      "runs": [
+        206
+      ]
+    },
+    "the_sibenik_ferry_wave": {
+      "median": 305,
+      "runs": [
+        305
+      ]
+    },
+    "the_sponge_divers": {
+      "median": 211,
+      "runs": [
+        211
+      ]
+    },
+    "the_tuna_pass": {
+      "median": 282,
+      "runs": [
+        282
+      ]
+    },
+    "the_turtle_hospital": {
+      "median": 192,
+      "runs": [
+        192
+      ]
+    },
+    "the_way_is_open": {
+      "median": 201,
+      "runs": [
+        201
+      ]
+    },
+    "the_yellow_boat": {
+      "median": 41,
+      "runs": [
+        41
+      ]
+    },
+    "the_yellow_duck": {
+      "median": 175,
+      "runs": [
+        175
+      ]
+    },
+    "the_young_vulture": {
+      "median": 39,
+      "runs": [
+        39
+      ]
+    },
+    "through_the_islands": {
+      "median": 330,
+      "runs": [
+        330
+      ]
+    },
+    "towards_the_river": {
+      "median": 158,
+      "runs": [
+        158
+      ]
+    },
+    "two_calls": {
+      "median": 43,
+      "runs": [
+        43
+      ]
+    },
+    "two_sharks": {
+      "median": 739,
+      "runs": [
+        739
+      ]
+    },
+    "what_the_fish_say": {
+      "median": 453,
+      "runs": [
+        453
+      ]
+    },
+    "where_is_pipo": {
+      "median": 124,
+      "runs": [
+        124
+      ]
+    },
+    "your_first_fish": {
+      "median": 43,
+      "runs": [
+        43
+      ]
+    },
+    "youre_it": {
+      "median": 81,
+      "runs": [
+        81
+      ]
+    },
+    "zora_goes_north": {
+      "median": 384,
+      "runs": [
+        384
+      ]
+    },
+    "zoras_salt_lake": {
+      "median": 412,
+      "runs": [
+        412
+      ]
+    },
+    "zoras_tag": {
+      "median": 83,
+      "runs": [
+        83
+      ]
+    }
+  }
+}
