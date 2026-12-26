@@ -96,6 +96,12 @@ const TESTS := [
         "The bot plays by Dubrovnik",
         "tests/sea_test/dubrovnik_autopilot_test.tscn"
     ],
+    ["Korčula", "Korčula: the old town on its peninsula", "tests/sea_test/korcula_town_test.tscn"],
+    ["Badija", "Korčula: the monastery islet", "tests/sea_test/korcula_badija_test.tscn"],
+    ["Lumbarda", "Korčula: the village of the Greeks", "tests/sea_test/korcula_lumbarda_test.tscn"],
+    ["Vela Luka", "Korčula: the great harbour", "tests/sea_test/korcula_vela_luka_test.tscn"],
+    ["To Korčula", "The old route from Mljet to Korčula", "tests/sea_test/korcula_route_test.tscn"],
+    ["Korčula autopilot", "The bot plays by Korčula", "tests/sea_test/korcula_autopilot_test.tscn"],
 ]
 
 const _COLUMNS := 5

@@ -416,6 +416,44 @@ TOWNS: Dict[str, dict] = {
         "houses": 40,
         "landmarks": [],
     },
+    # Korčula. PLACEHOLDER(town-houses): Lošinj's kits stand in for the dense
+    # old town of Korčula on its peninsula until its own houses exist.
+    "korcula_town": {
+        "region": "korcula",
+        "middle": (17.1360, 42.9615),
+        "style": "losinj",
+        "boxes": {"korcula_town": (42.9560, 17.1270, 42.9660, 17.1450)},
+        "reach": 600.0,
+        "houses": 90,
+        "landmarks": [],
+    },
+    "lumbarda": {
+        "region": "korcula",
+        "middle": (17.1700, 42.9250),
+        "style": "village",
+        "boxes": {"lumbarda": (42.9200, 17.1600, 42.9310, 17.1800)},
+        "reach": 500.0,
+        "houses": 35,
+        "landmarks": [],
+    },
+    "vela_luka": {
+        "region": "korcula",
+        "middle": (16.7140, 42.9620),
+        "style": "village",
+        "boxes": {"vela_luka": (42.9570, 16.7000, 42.9680, 16.7260)},
+        "reach": 600.0,
+        "houses": 45,
+        "landmarks": [],
+    },
+    "orebic": {
+        "region": "korcula",
+        "middle": (17.1780, 42.9745),
+        "style": "village",
+        "boxes": {"orebic": (42.9700, 17.1650, 42.9800, 17.1900)},
+        "reach": 600.0,
+        "houses": 40,
+        "landmarks": [],
+    },
 }
 
 #: Not houses.

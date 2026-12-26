@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/collect_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="4_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+thing = "crate"
+place = "vrnik"
+count = 3
+spread = 55.0
+objective = "Find the stonemasons' boxes around Vrnik: {picked} of {count}."
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("4_s")
+character = "vrnik_barge"
+objective = "Bring them to the stone barge."
+speaker = "vrnik_barge"
+done_lines = Array[String](["All our chisels! My grandfather's are in this one. Without them, we are just men sitting on a rock."])
+
+[resource]
+script = ExtResource("1_s")
+id = "the_stones_of_vrnik"
+chapter = 3
+title = "The stones of Vrnik"
+story = false
+giver = "vrnik_barge"
+reputation = 14
+region = "korcula"
+after = "the_little_ferry"
+again_after = 300.0
+offer = Array[String](["On the islet of Vrnik we have cut stone for a thousand years. The town of Korčula is built of it, every wall and every step.", "This morning a wave tipped our boxes of chisels into the sea. Will you bring them back?"])
+xp = 30
+reputation_points = 3
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2")])

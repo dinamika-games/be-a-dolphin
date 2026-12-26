@@ -480,6 +480,8 @@ REGIONS: Dict[str, dict] = {
             # south-east of Ravnik.
             "route_kornati": (16.02757, 43.08438),
             "route_dubrovnik": (16.30324, 42.98305),
+            # To Korčula, east of Ravnik, beside the route to Dubrovnik.
+            "route_korcula": (16.32000, 43.00000),
         },
     },
     # Dubrovnik and Mljet (MISSIONS.md, chapter 3, 159-176): Pomena and the
@@ -583,6 +585,57 @@ REGIONS: Dict[str, dict] = {
             # Home to the north-west by the open sea, past Vis without swimming
             # across it (to the Kornati, as the gull calls Mira home).
             "route_kornati": (17.70400, 42.68305),
+            # To Korčula, north-west of Pomena, in the channel of Mljet.
+            "route_korcula": (17.31500, 42.81000),
+        },
+    },
+    # Korčula (MISSIONS.md, "Korčula: beyond the plan", 204-): a stop between
+    # Vis and Dubrovnik, with Korčula town on its peninsula, Badija and the
+    # islets of the archipelago before it, Lumbarda, Vela Luka in its long
+    # bay to the west, and the channel to Pelješac (the mainland, cut by the
+    # box to the north).
+    "korcula": {
+        "box": (16.58, 42.88, 17.24, 43.00),
+        "scale": 12.0,
+        "despike": True,
+        "pinch": 12.0,
+        "close": "box",
+        "names": {
+            "Korčula": [(16.90, 42.95)],
+            "Pelješac": [(17.15, 42.995)],
+            "Badija": [(17.1601, 42.9545)],
+            "Vrnik": [(17.1800, 42.9440)],
+            "Proizd": [(16.6150, 42.9870)],
+            "Ošjak": [(16.6880, 42.9690)],
+        },
+        "places": {
+            # Before the old town on its peninsula, and its harbours.
+            "korcula_town": (17.1355, 42.9640),
+            "korcula_east_harbour": (17.1420, 42.9600),
+            # The monastery of Badija, on its north-west shore, and the
+            # islets between Badija and Lumbarda (Vrnik of the stonemasons).
+            "badija": (17.1585, 42.9597),
+            "vrnik": (17.1830, 42.9450),
+            "lumbarda": (17.1760, 42.9255),
+            # The sandy beach of Pržina, south of Lumbarda (sand is rare here).
+            "przina": (17.1850, 42.9140),
+            # The channel between Korčula and Orebić on Pelješac, and Viganj
+            # of the windsurfers, where the wind blows down it.
+            "peljesac_channel": (17.1500, 42.9700),
+            "orebic": (17.1780, 42.9725),
+            "viganj": (17.1050, 42.9800),
+            # Vela Luka at the head of its long bay, the islet of Ošjak in the
+            # bay, and Proizd off the west cape.
+            "vela_luka": (16.7020, 42.9622),
+            "osjak": (16.6900, 42.9660),
+            "proizd": (16.6180, 42.9830),
+            "pupnatska_luka": (17.0240, 42.9290),
+            # The open sea south of the island, towards Lastovo.
+            "korcula_open_sea": (16.9800, 42.8950),
+            # Where the old routes start (RegionData.exits): to Vis west of
+            # Proizd, to Dubrovnik south-east of Lumbarda.
+            "route_vis": (16.5950, 42.9650),
+            "route_dubrovnik": (17.2250, 42.9050),
         },
     },
 }

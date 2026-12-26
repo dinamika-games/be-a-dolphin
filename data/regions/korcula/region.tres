@@ -1,0 +1,310 @@
+[gd_resource type="Resource" script_class="RegionData" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/region_data.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/data/character_data.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/data/ground.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/data/treasure.gd" id="4_s"]
+[ext_resource type="Script" path="res://scenes/missions/data/town_data.gd" id="5_s"]
+[ext_resource type="Script" path="res://scenes/missions/data/lighthouse_data.gd" id="6_s"]
+[ext_resource type="Script" path="res://scenes/missions/data/sight_data.gd" id="7_s"]
+
+[sub_resource type="Resource" id="Character_maestral"]
+script = ExtResource("2_s")
+id = "maestral"
+name = "Maestral"
+home = "peljesac_channel"
+length = 2.8
+colour = Color(0.4, 0.46, 0.54, 1)
+nick = 3
+pod = "korcula"
+cruise = 5.5
+top = 11.0
+greetings = Array[String](["The wind of the channel is my namesake. Swim with it, not against it.", "{mira}! The channel knows your whistle now."])
+greeting_steps = Array[int]([1, 14])
+
+[sub_resource type="Resource" id="Character_kate"]
+script = ExtResource("2_s")
+id = "kate"
+name = "Kate of Korčula"
+kind = "boat"
+home = "korcula_east_harbour"
+route = Array[String](["korcula_east_harbour"])
+length = 5.0
+colour = Color(0.85, 0.35, 0.25, 1)
+cruise = 2.0
+top = 5.0
+greetings = Array[String](["Grandma rows, I steer. Badija is just over there!"])
+greeting_steps = Array[int]([1])
+
+[sub_resource type="Resource" id="Character_korcula_ferry"]
+script = ExtResource("2_s")
+id = "korcula_ferry"
+name = "The little ferry of Orebić"
+kind = "boat"
+home = "korcula_town"
+route = Array[String](["korcula_town", "orebic"])
+length = 24.0
+beam = 8.0
+colour = Color(0.95, 0.95, 0.92, 1)
+cruise = 4.5
+top = 6.0
+
+[sub_resource type="Resource" id="Character_viganj_boat"]
+script = ExtResource("2_s")
+id = "viganj_boat"
+name = "The boat of the windsurf school"
+kind = "boat"
+home = "viganj"
+length = 6.0
+colour = Color(0.95, 0.55, 0.15, 1)
+cruise = 4.5
+top = 8.0
+greetings = Array[String](["When the maestral blows down the channel, half the world comes to Viganj to surf."])
+greeting_steps = Array[int]([1])
+
+[sub_resource type="Resource" id="Character_vrnik_barge"]
+script = ExtResource("2_s")
+id = "vrnik_barge"
+name = "The stone barge of Vrnik"
+kind = "boat"
+home = "vrnik"
+length = 10.0
+colour = Color(0.8, 0.78, 0.72, 1)
+cruise = 2.5
+top = 4.0
+greetings = Array[String](["The stone of Vrnik built half of Korčula. And a little of Venice, they say!"])
+greeting_steps = Array[int]([1])
+
+[sub_resource type="Resource" id="Character_korcula_divers"]
+script = ExtResource("2_s")
+id = "korcula_divers"
+name = "The divers of Lumbarda"
+kind = "boat"
+home = "lumbarda"
+length = 8.0
+colour = Color(0.95, 0.95, 0.92, 1)
+cruise = 4.5
+top = 7.0
+
+[sub_resource type="Resource" id="Character_vela_luka_fisher"]
+script = ExtResource("2_s")
+id = "vela_luka_fisher"
+name = "Old Ante of Vela Luka"
+kind = "boat"
+home = "osjak"
+length = 6.0
+colour = Color(0.85, 0.8, 0.7, 1)
+cruise = 3.0
+top = 5.0
+greetings = Array[String](["Vela Luka means the great harbour. It is long, like my stories."])
+greeting_steps = Array[int]([1])
+
+[sub_resource type="Resource" id="Character_vela_turtle"]
+script = ExtResource("2_s")
+id = "vela_turtle"
+name = "A young loggerhead"
+kind = "turtle"
+home = "proizd"
+length = 0.6
+colour = Color(0.68, 0.52, 0.32, 1)
+cruise = 2.0
+top = 4.0
+
+[sub_resource type="Resource" id="Character_sailing_korcula"]
+script = ExtResource("2_s")
+id = "sailing_korcula"
+name = "A sailing boat"
+kind = "boat"
+home = "peljesac_channel"
+route = Array[String](["peljesac_channel", "viganj", "orebic"])
+length = 12.0
+beam = 3.8
+colour = Color(1, 1, 1, 1)
+cruise = 5.0
+top = 7.0
+
+[sub_resource type="Resource" id="Character_korcula_fishing"]
+script = ExtResource("2_s")
+id = "korcula_fishing"
+name = "A fishing boat"
+kind = "boat"
+home = "lumbarda"
+route = Array[String](["lumbarda", "korcula_open_sea", "pupnatska_luka"])
+length = 8.0
+colour = Color(0.95, 0.95, 0.92, 1)
+cruise = 4.5
+top = 7.0
+
+[sub_resource type="Resource" id="Ground_0"]
+script = ExtResource("3_s")
+fish = "sardine"
+place = "peljesac_channel"
+count = 12
+radius = 22.0
+
+[sub_resource type="Resource" id="Ground_1"]
+script = ExtResource("3_s")
+fish = "mullet"
+place = "korcula_town"
+count = 8
+radius = 18.0
+
+[sub_resource type="Resource" id="Ground_2"]
+script = ExtResource("3_s")
+fish = "sea_bream"
+place = "badija"
+count = 7
+radius = 18.0
+
+[sub_resource type="Resource" id="Ground_3"]
+script = ExtResource("3_s")
+fish = "flatfish"
+place = "lumbarda"
+count = 6
+radius = 16.0
+
+[sub_resource type="Resource" id="Ground_4"]
+script = ExtResource("3_s")
+fish = "mullet"
+place = "osjak"
+count = 8
+radius = 18.0
+
+[sub_resource type="Resource" id="Ground_5"]
+script = ExtResource("3_s")
+fish = "dentex"
+place = "proizd"
+count = 5
+radius = 20.0
+
+[sub_resource type="Resource" id="Ground_6"]
+script = ExtResource("3_s")
+fish = "sea_bream"
+place = "pupnatska_luka"
+count = 6
+radius = 16.0
+
+[sub_resource type="Resource" id="Ground_7"]
+script = ExtResource("3_s")
+fish = "sardine"
+place = "korcula_open_sea"
+count = 14
+radius = 24.0
+
+[sub_resource type="Resource" id="Ground_8"]
+script = ExtResource("3_s")
+fish = "garfish"
+place = "viganj"
+count = 6
+radius = 18.0
+
+[sub_resource type="Resource" id="Ground_9"]
+script = ExtResource("3_s")
+fish = "hake"
+place = "vrnik"
+count = 5
+radius = 18.0
+
+[sub_resource type="Resource" id="Treasure_korkyra_coin"]
+script = ExtResource("4_s")
+id = "korkyra_coin"
+name = "a Greek coin of Korkyra Melaina"
+place = "lumbarda"
+recipient = "korcula_divers"
+reputation = 14
+xp = 20
+reputation_points = 2
+fact = "Greeks from the island of Vis settled at Lumbarda more than two thousand years ago. They called Korčula Korkyra Melaina: Black Corfu, for its dark pine woods."
+
+[sub_resource type="Resource" id="Town_korcula_town"]
+script = ExtResource("5_s")
+place = "korcula_town"
+houses = 60
+reach = 150.0
+piers = 2
+pier_reach = 110.0
+
+[sub_resource type="Resource" id="Town_lumbarda"]
+script = ExtResource("5_s")
+place = "lumbarda"
+houses = 35
+reach = 120.0
+piers = 1
+pier_reach = 90.0
+
+[sub_resource type="Resource" id="Town_vela_luka"]
+script = ExtResource("5_s")
+place = "vela_luka"
+houses = 45
+reach = 140.0
+piers = 2
+pier_reach = 100.0
+
+[sub_resource type="Resource" id="Town_orebic"]
+script = ExtResource("5_s")
+place = "orebic"
+houses = 40
+reach = 140.0
+piers = 1
+pier_reach = 100.0
+
+[sub_resource type="Resource" id="Light_0"]
+script = ExtResource("6_s")
+model = "lighthouse_2"
+near = Vector2(-1990.0, 380.0)
+
+[sub_resource type="Resource" id="Light_1"]
+script = ExtResource("6_s")
+model = "lighthouse_5"
+near = Vector2(1968.0, -202.0)
+
+[sub_resource type="Resource" id="Sight_0"]
+script = ExtResource("7_s")
+model = "landmarks/osor_cathedral_and_bell_tower"
+place = "korcula_town"
+inland = 22.0
+along = 0.0
+size = 24.0
+
+[sub_resource type="Resource" id="Sight_1"]
+script = ExtResource("7_s")
+model = "landmarks/nerezine_franciscan_monastery"
+place = "badija"
+inland = 16.0
+along = 0.0
+size = 26.0
+
+[resource]
+script = ExtResource("1_s")
+id = "korcula"
+title = "Korčula"
+home = "badija"
+coves = Array[String](["pupnatska_luka", "lumbarda", "osjak"])
+open_sea = "korcula_open_sea"
+vets = Array[String](["korcula_town", "lumbarda", "vela_luka", "badija", "orebic"])
+pod_size = 3
+pod_homes = Dictionary[String, String]({})
+pod_titles = Dictionary[String, String]({})
+pod_members = 8
+seahorses = Dictionary[String, int]({
+"lumbarda": 3
+})
+pen_shells = Dictionary[String, int]({
+"przina": 3
+})
+lobsters = Dictionary[String, int]({
+"vrnik": 3
+})
+gorgonians = Dictionary[String, int]({
+"proizd": 6
+})
+exits = Dictionary[String, String]({
+"vis": "route_vis",
+"dubrovnik": "route_dubrovnik"
+})
+characters = Array[ExtResource("2_s")]([SubResource("Character_maestral"), SubResource("Character_kate"), SubResource("Character_korcula_ferry"), SubResource("Character_viganj_boat"), SubResource("Character_vrnik_barge"), SubResource("Character_korcula_divers"), SubResource("Character_vela_luka_fisher"), SubResource("Character_vela_turtle"), SubResource("Character_sailing_korcula"), SubResource("Character_korcula_fishing")])
+grounds = Array[ExtResource("3_s")]([SubResource("Ground_0"), SubResource("Ground_1"), SubResource("Ground_2"), SubResource("Ground_3"), SubResource("Ground_4"), SubResource("Ground_5"), SubResource("Ground_6"), SubResource("Ground_7"), SubResource("Ground_8"), SubResource("Ground_9")])
+treasures = Array[ExtResource("4_s")]([SubResource("Treasure_korkyra_coin")])
+towns = Array[ExtResource("5_s")]([SubResource("Town_korcula_town"), SubResource("Town_lumbarda"), SubResource("Town_vela_luka"), SubResource("Town_orebic")])
+lighthouses = Array[ExtResource("6_s")]([SubResource("Light_0"), SubResource("Light_1")])
+sights = Array[ExtResource("7_s")]([SubResource("Sight_0"), SubResource("Sight_1")])

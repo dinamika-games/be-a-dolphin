@@ -2,7 +2,7 @@ class_name RegionModels
 extends RefCounted
 
 ## The models of the characters of the regions of chapters 2 and 3 (the
-## Kornati, Šibenik and the Krka; Vis, Dubrovnik and Mljet), by their ids:
+## Kornati, Šibenik and the Krka; Vis, Dubrovnik and Mljet; Korčula), by their ids:
 ## `Models.make` looks here for an id that is not in `Models.FILES` (DESIGN.md,
 ## section 18).
 
@@ -51,4 +51,16 @@ const FILES := {
     "lopud_ferry": "boats/ferry_07_coastal_passenger_ferry",
     "sailing_dubrovnik": "boats/sailboat_05_racing_sloop",
     "dubrovnik_fishing": "fishing_boat",
+    # Korčula. PLACEHOLDER(mission-assets): the boat of the windsurf school
+    # (the pilot boat) and the stone barge of Vrnik (the mussel boat) are
+    # draft models.
+    "kate": "wooden_pasara_1",
+    "korcula_ferry": "boats/ferry_07_coastal_passenger_ferry",
+    "viganj_boat": "missions/pilot_boat",
+    "vrnik_barge": "missions/mussel_boat",
+    "korcula_divers": "research_boat",
+    "vela_luka_fisher": "wooden_gajeta_1",
+    "vela_turtle": "kora_turtle",
+    "sailing_korcula": "boats/sailboat_01_cruising_sloop",
+    "korcula_fishing": "fishing_boat",
 }

@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/collect_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="4_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+thing = "greek_amphora"
+place = "przina"
+count = 2
+spread = 45.0
+objective = "Find the Greek amphorae by the beach of Pržina: {picked} of {count}."
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("4_s")
+character = "korcula_divers"
+objective = "Bring them to the divers of Lumbarda."
+speaker = "korcula_divers"
+done_lines = Array[String](["Wine jars from Greek ships! They called this island Korkyra Melaina: Black Corfu, for its dark pine woods.", "Children will see these in the museum of Korčula. We'll say a dolphin found them."])
+
+[resource]
+script = ExtResource("1_s")
+id = "the_amphorae_of_przina"
+chapter = 3
+title = "The amphorae of Pržina"
+story = false
+giver = "korcula_divers"
+reputation = 14
+region = "korcula"
+after = "the_deer_of_badija"
+again_after = 400.0
+offer = Array[String](["Greeks from Vis came to Lumbarda more than two thousand years ago. They grew grapes in the sand, as Lumbarda still does.", "The storm last winter uncovered two old jars, amphorae, by the sandy beach of Pržina. Can you find them for the museum?"])
+xp = 35
+reputation_points = 3
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2")])

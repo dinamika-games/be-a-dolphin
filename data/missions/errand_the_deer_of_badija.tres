@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/follow_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/leap_step.gd" id="4_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+leader = "kate"
+route = Array[String](["korcula_east_harbour", "badija"])
+keep_within = 25.0
+objective = "Swim beside Kate's boat across to Badija."
+speaker = "kate"
+done_lines = Array[String](["There's the monastery! The monks lived here for six hundred years."])
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("4_s")
+place = "badija"
+count = 3
+objective = "Leap off the shore of Badija: {leaps} of {count}."
+speaker = "kate"
+done_lines = Array[String](["Look, look! A deer! Two deer! They came down to the water to see you!", "Grandma says she has rowed here all her life, and never saw a deer and a dolphin look at each other before."])
+
+[resource]
+script = ExtResource("1_s")
+id = "the_deer_of_badija"
+chapter = 3
+title = "The deer of Badija"
+story = false
+giver = "kate"
+reputation = 14
+region = "korcula"
+after = "the_island_between"
+again_after = 300.0
+offer = Array[String](["Hello, dolphin! I'm Kate. Grandma and I are rowing to Badija, the island with the old monastery.", "On Badija live deer, real deer, and they are tame! Sometimes they come down to the sea. Swim with us, and leap, so they come and look?"])
+xp = 30
+reputation_points = 3
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2")])

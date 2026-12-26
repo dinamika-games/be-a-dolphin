@@ -483,7 +483,8 @@ gorgonians = Dictionary[String, int]({
 })
 exits = Dictionary[String, String]({
 "vis": "route_vis",
-"kornati": "route_kornati"
+"kornati": "route_kornati",
+"korcula": "route_korcula"
 })
 characters = Array[ExtResource("2_s")]([SubResource("Character_pero"), SubResource("Character_visitor_bonaca"), SubResource("Character_ston_turtle"), SubResource("Character_murina"), SubResource("Character_visitor_gull"), SubResource("Character_mljet_rangers"), SubResource("Character_ston_farmer"), SubResource("Character_carrack"), SubResource("Character_harbour_pilot"), SubResource("Character_cruise_ship"), SubResource("Character_kayak_group"), SubResource("Character_lopud_ferry"), SubResource("Character_sailing_dubrovnik"), SubResource("Character_dubrovnik_fishing")])
 grounds = Array[ExtResource("3_s")]([SubResource("Ground_0"), SubResource("Ground_1"), SubResource("Ground_2"), SubResource("Ground_3"), SubResource("Ground_4"), SubResource("Ground_5"), SubResource("Ground_6"), SubResource("Ground_7"), SubResource("Resource_fish36"), SubResource("Resource_fish37"), SubResource("Resource_fish38"), SubResource("Resource_fish39"), SubResource("Resource_fish40"), SubResource("Resource_fish41"), SubResource("Resource_fish42"), SubResource("Resource_fish43"), SubResource("Resource_fish49"), SubResource("Resource_fish50"), SubResource("Resource_fish51"), SubResource("Resource_fish52"), SubResource("Resource_fish56"), SubResource("Resource_fish57"), SubResource("Resource_fish58"), SubResource("Resource_fish59"), SubResource("Resource_fish60"), SubResource("Resource_fish61")])

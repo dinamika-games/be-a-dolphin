@@ -1477,6 +1477,69 @@ errand · ch 2 · sibenik: grebastica · giver `nina` · rep 12, after `the_spon
 2. `leap` place=grebastica, count=3: "Leap for the people of Grebaštica: {leaps} of {count}." → nina: "Grandpa is laughing and crying at the same time. Now everybody has to believe him!"
 3. `collect` thing=seahorse, take=false, place=grebastica, count=6, spread=120: "Find the seahorses in the seagrass of the bay: {picked} of {count}." → nina: "Six seahorses! Grandpa says they came back when the water of the bay got clean again."
 
+## Korčula: beyond the plan
+
+Eight errands added after the plan (2026-12-26), numbered after it, in a region of their own between Vis and Dubrovnik: `korcula` (Korčula town on its peninsula, Badija and the islets before it, Lumbarda and the beach of Pržina, Vela Luka in its long bay, Proizd, and the channel to Orebić and Viganj on Pelješac). The routes start west of Proizd to Vis and south-east of Lumbarda to Dubrovnik; Vis has its route to Korčula east of Ravnik, Dubrovnik north-west of Pomena. Maestral, Kate and her grandmother, the school boat of Viganj, the stone barge of Vrnik, the divers of Lumbarda, old Ante of Vela Luka and a young loggerhead are new. The towns (Korčula, Lumbarda, Vela Luka, Orebić) are Lošinj's houses (PLACEHOLDER(town-houses)); Osor's cathedral stands in for St Mark's and Nerezine's monastery for Badija's (PLACEHOLDER(korcula-landmarks)).
+
+### 204. The island between · `the_island_between`
+errand · ch 3 · dubrovnik → korcula: korcula_town, peljesac_channel · giver `mljet_rangers` · rep 14, after `pero_follows_the_ships` · opens `korcula` · 60 xp / 4 · once
+> "North-west of Mljet lies a long green island: Korčula. Its little town sits on the sea like a stone ship."
+> "The fishermen there talk of a big dolphin who whistles alone in the channel behind it, every summer. Will you swim over and see who it is? It is not far."
+1. `swim_to` place=korcula_town, radius=40: "Swim north-west to Korčula, the island between." → (narrator) "Korčula: a town of stone on a little peninsula, its streets cut like the bones of a fish..."
+2. `find` character=maestral, place=peljesac_channel, spread=80: "Find the dolphin who whistles in the channel of Pelješac." → maestral: "A visitor from the north? I am Maestral. I am named after the wind that blows down this channel every summer afternoon."
+
+New: region `korcula`; character `maestral` (pod `korcula`, which has no home of its own: Jadra's way).
+
+### 205. The little ferry · `the_little_ferry`
+errand · ch 3 · korcula: korcula_town, orebic · giver `maestral` · rep 14, after `the_island_between` · 20 xp / 2 · again after 240 s
+> "The little ferry crosses from Orebić to Korčula and back, all day long. Its bow wave is the best ride in the channel."
+1. `bow_ride` boat=korcula_ferry, seconds=12: "Ride the bow wave of the little ferry: {seconds} s more."
+2. `swim_to` character=maestral: "Swim back to Maestral." → maestral: "You glided! The captains of Orebić sailed all the oceans of the world in their day..."
+
+### 206. The windsurfers of Viganj · `the_windsurfers_of_viganj`
+errand · ch 3 · korcula: viganj · giver `viganj_boat` · rep 14, after `the_island_between` · 35 xp / 3 · again after 300 s
+> "The maestral is blowing hard today! Two of our windsurfers fell off their boards, and the wind carried the boards away."
+1. `rescue` who=adult, place=viganj, spread=50, to_character=viganj_boat, count=2: "Bring the windsurfers to the boat of the school: {saved} of {count}." → viganj_boat: "Both of them! They say they will tell this story at every beach in Europe."
+
+### 207. The deer of Badija · `the_deer_of_badija`
+errand · ch 3 · korcula: korcula_east_harbour, badija · giver `kate` · rep 14, after `the_island_between` · 30 xp / 3 · again after 300 s
+> "Hello, dolphin! I'm Kate. Grandma and I are rowing to Badija, the island with the old monastery."
+> "On Badija live deer, real deer, and they are tame! Sometimes they come down to the sea. Swim with us, and leap, so they come and look?"
+1. `follow` leader=kate, route=[korcula_east_harbour, badija], keep_within=25: "Swim beside Kate's boat across to Badija."
+2. `leap` place=badija, count=3: "Leap off the shore of Badija: {leaps} of {count}." → kate: "Look, look! A deer! Two deer! They came down to the water to see you!"
+
+(The deer are told, not drawn: nothing walks on the land yet.)
+
+### 208. The stones of Vrnik · `the_stones_of_vrnik`
+errand · ch 3 · korcula: vrnik · giver `vrnik_barge` · rep 14, after `the_little_ferry` · 30 xp / 3 · again after 300 s
+> "On the islet of Vrnik we have cut stone for a thousand years. The town of Korčula is built of it, every wall and every step."
+1. `collect` thing=crate, place=vrnik, count=3, spread=55: "Find the stonemasons' boxes around Vrnik: {picked} of {count}."
+2. `swim_to` character=vrnik_barge: "Bring them to the stone barge." → vrnik_barge: "All our chisels! My grandfather's are in this one."
+
+### 209. The amphorae of Pržina · `the_amphorae_of_przina`
+errand · ch 3 · korcula: przina · giver `korcula_divers` · rep 14, after `the_deer_of_badija` · 35 xp / 3 · again after 400 s
+> "Greeks from Vis came to Lumbarda more than two thousand years ago. They grew grapes in the sand, as Lumbarda still does."
+1. `collect` thing=greek_amphora, place=przina, count=2, spread=45: "Find the Greek amphorae by the beach of Pržina: {picked} of {count}."
+2. `swim_to` character=korcula_divers: "Bring them to the divers of Lumbarda." → korcula_divers: "Wine jars from Greek ships! They called this island Korkyra Melaina: Black Corfu, for its dark pine woods."
+
+New: treasure `korkyra_coin` by Lumbarda (to the divers).
+
+### 210. Round the islets with Maestral · `round_the_islets_with_maestral`
+errand · ch 3 · korcula: peljesac_channel, badija, vrnik · giver `maestral` · rep 14, after `the_little_ferry` · 30 xp / 2 · again after 240 s
+> "Before the town lie little islands, like a necklace: Badija, Planjak, Vrnik and the rest. I swim round them every morning."
+1. `follow` leader=maestral, route=[peljesac_channel, badija, vrnik, korcula_east_harbour], keep_within=30: "Follow Maestral round the islets of Korčula."
+2. `hunt` count=2, place=peljesac_channel: "Catch fish in the channel: {caught} of {count}."
+3. `swim_to` character=maestral: "Bring one to Maestral." → maestral: "In the old days the people of Korčula danced with swords in the square, the Moreška. You swim like one of their dancers."
+
+### 211. The turtle of Proizd · `the_turtle_of_proizd`
+errand · ch 3 · korcula: proizd, osjak · giver `vela_luka_fisher` · rep 14, after `the_island_between` · 35 xp / 3 · again after 300 s
+> "Dolphin! I am Ante, I have fished out of Vela Luka for sixty years."
+> "A young turtle was swimming round the islet of Proizd this morning, all alone, and the waves out there are big. Find her and bring her into our quiet bay?"
+1. `find` character=vela_turtle, place=proizd, spread=60: "Find the young turtle near the islet of Proizd."
+2. `guide` companions=[vela_turtle], place=osjak, speed=2.5, radius=30: "Lead the turtle into the bay of Vela Luka, by the islet of Ošjak. Go slowly." → vela_luka_fisher: "Vela Luka means the great harbour, {mira}. Everyone is welcome in it, turtles too."
+
+(Ante waits by Ošjak, not in the narrow head of the bay, some 40 m wide at 1:12.)
+
 # Registry
 
 What the missions 32–200 need that the game does not have yet. "Model" names the file asked for in `~/Downloads/be-a-dolphin/MISSION_PROMPTS.md`, or the model that is reused.

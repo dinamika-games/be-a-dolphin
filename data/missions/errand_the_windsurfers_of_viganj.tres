@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/rescue_step.gd" id="3_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+who = "adult"
+place = "viganj"
+spread = 50.0
+to_character = "viganj_boat"
+count = 2
+objective = "Bring the windsurfers to the boat of the school: {saved} of {count}."
+speaker = "viganj_boat"
+done_lines = Array[String](["Both of them! They say they will tell this story at every beach in Europe.", "Next time, they promise, they will wait for the wind to calm down."])
+
+[resource]
+script = ExtResource("1_s")
+id = "the_windsurfers_of_viganj"
+chapter = 3
+title = "The windsurfers of Viganj"
+story = false
+giver = "viganj_boat"
+reputation = 14
+region = "korcula"
+after = "the_island_between"
+again_after = 300.0
+offer = Array[String](["The maestral is blowing hard today! Two of our windsurfers fell off their boards, and the wind carried the boards away.", "They're floating in their life jackets near Viganj, perfectly safe, but tired. Will you bring them to my boat?"])
+xp = 35
+reputation_points = 3
+steps = Array[ExtResource("2_s")]([SubResource("Res_1")])
