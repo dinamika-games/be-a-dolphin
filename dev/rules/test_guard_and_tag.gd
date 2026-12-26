@@ -1,0 +1,190 @@
+extends SceneTree
+
+## The sharks and the tag at every place a mission sends Mira to guard or to
+## play tag (GuardStep, TagStep), each played against the rule alone: no
+## mission, no bot, a scripted Mira of a few lines in the real region. In
+## seconds, it shows what the static checker (dev/missions/check_missions.gd)
+## cannot: that the rules play out there.
+##
+## * Guard: a shark is sent to the place (Sharks.send); Mira swims to its
+##   flank and lunges when beside it. Every shark must be chased off in time
+##   (a bite only costs time), and must not grind along the coast for long.
+## * Tag: the rivals of the step play with her at the place (TagGame); she
+##   chases the nearest when she is it, and flees when not. She must tag at
+##   least once (a reward always: MISSIONS.md), and no rival may sit on the
+##   coast for long.
+##
+## Run with `godot --headless --path . --script dev/rules/test_guard_and_tag.gd`.
+
+const DT := 1.0 / 15.0
+## A shark is chased off within this long, bites included (seconds).
+const GUARD_LONGEST := 240.0
+## Somebody this near the coast for this long in all is stuck on it.
+const ON_COAST := 1.5
+const ON_COAST_LONGEST := 15.0
+
+var failures := 0
+
+
+func _initialize() -> void:
+    var catalog := MissionRunner.load_catalog()
+    var seen := {}
+    var started := Time.get_ticks_msec()
+    for mission in catalog:
+        for step in mission.steps:
+            var key := ""
+            if step is GuardStep:
+                key = "guard:" + (step as GuardStep).place
+            elif step is TagStep:
+                key = "tag:%s:%s" % [(step as TagStep).place, ",".join((step as TagStep).rivals)]
+            if key == "" or seen.has(key):
+                continue
+            seen[key] = true
+            if step is GuardStep:
+                _guard(catalog, mission, step as GuardStep)
+            else:
+                _tag(catalog, mission, step as TagStep)
+    print("%d places in %.0f s" % [seen.size(), (Time.get_ticks_msec() - started) / 1000.0])
+    if failures == 0:
+        print("PASS test_guard_and_tag")
+    quit(1 if failures > 0 else 0)
+
+
+func _world(catalog: Array[Mission], place: String) -> World:
+    var region_id := Regions.of_place(place)
+    if region_id == "":
+        return null
+    var world := World.new(Regions.data(region_id), catalog, 3)
+    # (Nobody's mission: no free shark meanwhile, nor hunger.)
+    world.sharks.next = 1.0e9
+    world.swimmer.position = world.region.to_sea(world.region.place(place), 6.0)
+    return world
+
+
+## Each shark of the step, one after the other, chased off from its flank.
+func _guard(catalog: Array[Mission], mission: Mission, step: GuardStep) -> void:
+    var world := _world(catalog, step.place)
+    if world == null:
+        _fail("%s: no place %s" % [mission.id, step.place])
+        return
+    var around := world.region.place(step.place)
+    for n in step.sharks:
+        var shark := world.send_shark(around)
+        var time := 0.0
+        var on_coast := 0.0
+        var bites := int(world.counters.get("bites", 0))
+        while not shark.has_meta("chased") and time < GUARD_LONGEST:
+            world.hunger.full = 1.0
+            var swimmer := world.swimmer
+            # Beside the shark, on her side of it, a little ahead of its middle.
+            var to_mira := swimmer.position - shark.position
+            var side := Vector2(shark.forward().y, -shark.forward().x)
+            if side.dot(to_mira) < 0.0:
+                side = -side
+            var aim := shark.position + side * 4.0 + shark.forward()
+            var beside := shark.forward().dot(to_mira.normalized()) < 0.5
+            var near := to_mira.length() < World.LUNGE_REACH + 2.0
+            var strokes := 0
+            if near and beside and swimmer.since_kick > 0.8:
+                strokes = 1
+            elif swimmer.speed < 0.45 and swimmer.since_kick > 1.6:
+                strokes = 1
+            world.step(DT, strokes, swimmer.steer_towards(aim), false)
+            time += DT
+            if world.region.distance(shark.position) < ON_COAST:
+                on_coast += DT
+        var bitten := int(world.counters.get("bites", 0)) - bites
+        if not shark.has_meta("chased"):
+            _fail(
+                (
+                    "%s, shark %d at %s: not chased off in %.0f s (%d bites, shark at (%.0f, %.0f))"
+                    % [
+                        mission.id,
+                        n + 1,
+                        step.place,
+                        GUARD_LONGEST,
+                        bitten,
+                        shark.position.x,
+                        shark.position.y
+                    ]
+                )
+            )
+        elif on_coast > ON_COAST_LONGEST:
+            _fail(
+                (
+                    "%s, shark %d at %s: on the coast for %.0f s"
+                    % [mission.id, n + 1, step.place, on_coast]
+                )
+            )
+        else:
+            print(
+                (
+                    "  guard %-24s shark %d chased off in %3.0f s, %d bites"
+                    % [step.place, n + 1, time, bitten]
+                )
+            )
+        world.creatures.erase(shark)
+
+
+## A whole game of tag: she must tag at least once, nobody stuck on the coast.
+func _tag(catalog: Array[Mission], mission: Mission, step: TagStep) -> void:
+    var world := _world(catalog, step.place)
+    if world == null:
+        _fail("%s: no place %s" % [mission.id, step.place])
+        return
+    var players: Array[Creature] = []
+    var around := world.region.place(step.place)
+    for k in step.rivals.size():
+        if not world.characters.has(step.rivals[k]):
+            _fail("%s: no rival %s in %s" % [mission.id, step.rivals[k], world.data.id])
+            return
+        var rival := world.character(step.rivals[k])
+        rival.present = true
+        rival.position = world.region.to_sea(around + Vector2.from_angle(k * 2.1) * 12.0, 3.0)
+        players.append(rival)
+    world.tag.start(players, step.seconds)
+    var on_coast := {}
+    while world.tag.running:
+        world.hunger.full = 1.0
+        var swimmer := world.swimmer
+        var aim := world.tag.target(swimmer.position)
+        if aim == Vector2.INF:
+            # Not it: away from who is.
+            var it := world.tag.it
+            var away := (swimmer.position - it.position).normalized() if it != null else Vector2.UP
+            aim = world.region.to_sea(swimmer.position + away * 40.0, 6.0)
+        var strokes := 0
+        var near := aim.distance_to(swimmer.position) < TagGame.REACH + World.LUNGE_REACH
+        if world.tag.mira_is_it and near and swimmer.since_kick > 0.8:
+            strokes = 1
+        elif swimmer.speed < 0.45 and swimmer.since_kick > 1.6:
+            strokes = 1
+        world.step(DT, strokes, swimmer.steer_towards(aim), false)
+        for player in players:
+            if world.region.distance(player.position) < ON_COAST:
+                on_coast[player.id] = float(on_coast.get(player.id, 0.0)) + DT
+    var stuck := ""
+    for id: String in on_coast:
+        if float(on_coast[id]) > ON_COAST_LONGEST:
+            stuck += " %s on the coast for %.0f s;" % [id, on_coast[id]]
+    if world.tag.tags_by_mira < 1:
+        _fail(
+            (
+                "%s, tag at %s: Mira never tagged anybody in %.0f s"
+                % [mission.id, step.place, step.seconds]
+            )
+        )
+    elif stuck != "":
+        _fail("%s, tag at %s:%s" % [mission.id, step.place, stuck])
+    else:
+        print(
+            (
+                "  tag   %-24s %d tags by Mira in %.0f s, she was tagged %d times"
+                % [step.place, world.tag.tags_by_mira, step.seconds, world.tag.times_mira_tagged]
+            )
+        )
+
+
+func _fail(message: String) -> void:
+    print("FAIL: " + message)
+    failures += 1

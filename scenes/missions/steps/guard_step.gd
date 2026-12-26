@@ -11,35 +11,53 @@ extends MissionStep
 @export var between := 8.0
 
 
+## What the step keeps while it runs.
+class State:
+    extends StepState
+
+    ## The sharks sent so far, the seconds until the next, and those still circling.
+    var sent := 0
+    var wait := 0.0
+    var circling: Array[Creature] = []
+
+
+func new_state() -> StepState:
+    return State.new()
+
+
 func begin(_world: World, run: MissionRun) -> void:
-    run.state["sent"] = 0
-    run.state["wait"] = 0.0
-    run.state["sharks"] = []
+    _state(run).sent = 0
+    _state(run).wait = 0.0
+    _state(run).circling = []
 
 
 func update(world: World, run: MissionRun, dt: float) -> bool:
-    var mine: Array = run.state["sharks"]
-    var left: Array = mine.filter(func(s: Creature) -> bool: return world.has_creature(s))
-    run.state["sharks"] = left
-    if left.is_empty():
-        if int(run.state["sent"]) >= sharks:
+    var state := _state(run)
+    state.circling.assign(
+        state.circling.filter(func(s: Creature) -> bool: return world.has_creature(s))
+    )
+    if state.circling.is_empty():
+        if state.sent >= sharks:
             return true
-        run.state["wait"] = float(run.state["wait"]) - dt
-        if float(run.state["wait"]) <= 0.0:
-            left.append(world.send_shark(world.region.place(place)))
-            run.state["sent"] = int(run.state["sent"]) + 1
-            run.state["wait"] = between
+        state.wait -= dt
+        if state.wait <= 0.0:
+            state.circling.append(world.send_shark(world.region.place(place)))
+            state.sent += 1
+            state.wait = between
     return false
 
 
 func target(world: World, run: MissionRun) -> Vector2:
-    var mine: Array = run.state.get("sharks", [])
-    for shark: Creature in mine:
+    for shark in _state(run).circling:
         if world.has_creature(shark):
             return shark.position
     return world.region.place(place)
 
 
 func objective_text(_world: World, run: MissionRun) -> String:
-    var chased := int(run.state.get("sent", 0)) - (run.state.get("sharks", []) as Array).size()
+    var chased := _state(run).sent - _state(run).circling.size()
     return tr(objective).format({"chased": maxi(0, chased), "sharks": sharks})
+
+
+func _state(run: MissionRun) -> State:
+    return run.state as State

@@ -18,6 +18,9 @@ shader_type spatial;
 // hide them), veiled by the sea in here.
 render_mode blend_mix, depth_draw_never, cull_disabled, unshaded, shadows_disabled;
 
+// The light of the time of day on what the renderer does not light (WeatherView).
+global uniform vec3 scene_light;
+
 const int SEGMENTS = 10;
 
 uniform sampler2D atlas : source_color, filter_linear_mipmap;
@@ -109,7 +112,7 @@ void fragment() {
     edge = edge * edge;
     vec3 seen = colour.rgb * 0.9 + glow * (edge * 0.45 + beat_here * 0.12);
     // The tips hang deeper: more of the sea between.
-    ALBEDO = mix(seen, sea, veil + down * 0.25);
+    ALBEDO = mix(seen, sea, veil + down * 0.25) * scene_light;
     // The bell is clearer in the middle and brighter at the edges; the
     // tentacles fade out to their tips.
     ALPHA = clamp(colour.a * 0.85 + edge * 0.35, 0.0, 1.0) * (1.0 - down * down * 0.55)

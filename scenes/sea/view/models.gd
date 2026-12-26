@@ -60,6 +60,7 @@ const FILES := {
     "sailing_istria_1": "boats/sailboat_04_cruising_catamaran",
     "sailing_istria_2": "sailing_boat",
     "istria_ferry": "boats/ferry_03_fast_passenger_catamaran",
+    "bepo": "wooden_pasara_2",
 }
 
 ## The height of the waterline above the origin of a made model (in the
@@ -160,6 +161,8 @@ const PLACEHOLDERS: Array[String] = [
     "mussel_farm",
     "ocean_sunfish",
     "pilot_boat",
+    # The draft Arena reads as a large dark box when seen up close (the Pula
+    # test scene): the one to make first.
     "pula_arena",
     "ranger_boat",
     "red_coral",

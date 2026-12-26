@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/follow_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/leap_step.gd" id="4_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/collect_step.gd" id="5_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+leader = "nina"
+route = Array[String](["grebastica_mouth", "grebastica"])
+keep_within = 25.0
+objective = "Swim beside Nina's boat into the bay of Grebaštica."
+speaker = "nina"
+done_lines = Array[String](["Look, they are coming down to the shore! Everybody is waving!"])
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("4_s")
+place = "grebastica"
+count = 3
+objective = "Leap for the people of Grebaštica: {leaps} of {count}."
+speaker = "nina"
+done_lines = Array[String](["Grandpa is laughing and crying at the same time. He says now everybody has to believe him!", "He says there is one more thing dolphins used to do here: look for the seahorses in the seagrass. Will you?"])
+
+[sub_resource type="Resource" id="Res_3"]
+script = ExtResource("5_s")
+thing = "seahorse"
+take = false
+place = "grebastica"
+count = 6
+spread = 120.0
+objective = "Find the seahorses in the seagrass of the bay: {picked} of {count}."
+speaker = "nina"
+done_lines = Array[String](["Six seahorses! Grandpa says they came back when the water of the bay got clean again.", "Come back to our bay whenever you like, {mira}. Grebaštica is your village too now."])
+
+[resource]
+script = ExtResource("1_s")
+id = "dolphins_in_grebastica"
+chapter = 2
+title = "Dolphins in Grebaštica"
+story = false
+giver = "nina"
+reputation = 12
+region = "sibenik"
+after = "the_sponge_divers"
+again_after = 300.0
+offer = Array[String](["Hello, dolphin! I'm Nina. Grandpa and I are fishing here, before our bay. Our village is Grebaštica, at the end of that long bay.", "Grandpa says that when he was little, dolphins swam right into our bay. Nobody in the village believes him! Will you swim home beside my boat, so that they all see? Grandpa rows slowly."])
+xp = 30
+reputation_points = 3
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2"), SubResource("Res_3")])

@@ -47,8 +47,8 @@ func _initialize() -> void:
     _check(third != null and third.id == "ruza_among_the_far_ones", "Vela does not offer third")
     _check(
         (
-            world.runner.offer_from("nona", step) == null
-            or world.runner.offer_from("nona", step).pod != "all"
+            world.runner.offer_from("vela", step) == null
+            or world.runner.offer_from("vela", step).pod != "all"
         ),
         "the gathering opens before the far pod trusts Mira"
     )
@@ -65,7 +65,7 @@ func _initialize() -> void:
         "no standing_step event"
     )
 
-    var gathering := world.runner.offer_from("nona", step)
+    var gathering := world.runner.offer_from("vela", step)
     _check(
         gathering != null and gathering.id == "the_great_gathering", "the gathering does not open"
     )

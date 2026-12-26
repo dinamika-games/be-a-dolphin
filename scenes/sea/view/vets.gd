@@ -51,6 +51,20 @@ func build(world: World, islands: Islands, view_camera: Camera3D) -> void:
         VetMotion.pose(model, "wait", 0.0)
 
 
+## The stairs of the veterinarians: [foot, out, width] (as Sights.stairs),
+## known from the rules before they are built, for the boulders to keep clear.
+static func stairs_of(world: World) -> Array[Array]:
+    var result: Array[Array] = []
+    for k in world.care.vets.size():
+        var spot: Dictionary = world.care.vets[k]
+        var out: Vector2 = spot["out"]
+        var at: Vector2 = (spot["sea"] as Vector2) - out * STANDS_IN
+        var mesh := Models.made_mesh(Sights.STAIRS[k % Sights.STAIRS.size()])
+        var width := mesh.get_aabb().size.z if mesh != null else 3.0
+        result.append([at + out * STAIRS_OUT, out, width])
+    return result
+
+
 ## Stairs from the coast down into the water, their foot under the figure
 ## (made going down to -X).
 func _build_stairs(k: int, at: Vector2, out: Vector2, high: float) -> void:

@@ -34,6 +34,8 @@ static func to_dict(world: World) -> Dictionary:
         "homes_elsewhere": (world.get_meta("homes_elsewhere", {}) as Dictionary).duplicate(true),
         "swum": world.swimmer.swum,
         "health": world.care.health,
+        "weather": world.weather.to_dict(),
+        "harbour": world.harbour.to_dict(),
     }
 
 
@@ -43,6 +45,8 @@ static func from_dict(world: World, saved: Dictionary) -> void:
     swimmer.position = world.region.to_sea(Vector2(float(at[0]), float(at[1])), 4.0)
     swimmer.heading = float(saved.get("heading", swimmer.heading))
     swimmer.swum = float(saved.get("swum", 0.0))
+    world.weather.from_dict(saved.get("weather", {}))
+    world.harbour.from_dict(saved.get("harbour", {}))
     world.care.health = maxf(1.0, float(saved.get("health", Care.HEALTH)))
     world.hunger.full = float(saved.get("full", 1.0))
     world.hunger.fed_by_pod = int(saved.get("fed_by_pod", 0))
@@ -61,7 +65,7 @@ static func from_dict(world: World, saved: Dictionary) -> void:
         world.found[str(place)] = true
     for page: Variant in saved.get("pages", []):
         world.pages[str(page)] = true
-        world.things = world.things.filter(func(t: Dictionary) -> bool: return t["id"] != str(page))
+        world.things = world.things.filter(func(t: Thing) -> bool: return t.id != str(page))
     var homes: Dictionary = saved.get("homes", {})
     for id: String in homes:
         if world.characters.has(id):

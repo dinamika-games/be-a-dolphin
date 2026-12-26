@@ -115,7 +115,7 @@ class_name ChoiceOption extends Resource
 * `Mission.opens_region := ""`: the region (an id of `data/regions/`) that is open from when the mission is accepted (DESIGN.md section 2: "a story mission opens a new region"); 50 opens `istria`, 69 `kornati`, 90 `sibenik`, 124 `vis`, 159 `dubrovnik`.
 * **Place ids are unique in the whole game** (`kornat_channel`, never a second `channel`), so a step names a place without its region. When a step's place or character is in another region, the arrow points to the exit of the migration route (`RegionData.exits: Dictionary[String, String]`, a region id to the place of this region where the route to it starts), and swimming out there is the journey (DESIGN.md section 2: a minute or two along the coast, never a loading screen in the sea).
 * A `GuideStep` whose companions follow Mira out of a region takes them along (Val to Vis; Bodo, Zora).
-* `Mission.weather := ""` (`bura`, `jugo`, `night`, or empty): the weather the world turns to while the mission runs. Until the weather is built (DESIGN.md section 18) it is ignored, and the missions still play.
+* `Mission.weather := ""` (`bura`, `jugo`, `night`, or empty): the weather the world turns to while the mission runs (`Weather`, DESIGN.md section 18): the bura and the jugo come within about forty seconds, the night within about twenty, and stay until the mission is done.
 
 ### Small new steps
 
@@ -258,7 +258,6 @@ errand · ch 1 · losinj: susak · giver `gull` · rep 8, after `the_ghost_net` 
 > "The calves want to see the sandy shallows of Susak! But the weevers hide in the sand there, with their spines up."
 > "Lead them over the sand, and go round every weever."
 1. `guide` companions=[pipo, lina, dino], place=susak, speed=6, radius=25: "Lead the calves across the sand of Susak. Go round the weevers!" → gull: "Not one spine! The weever lies in the sand with only its eyes out. Go round it, or leap over it."
-2. `guide` companions=[pipo, lina, dino], to_character=nona, speed=7: "Lead the calves back to Nona."
 
 ### 48. After the bura · `litter_after_the_bura`
 errand · ch 1 · losinj: krivica · giver `yellow_boat` · rep 6, after `bura` · 20 xp / 6 · again after 300 s
@@ -268,8 +267,8 @@ errand · ch 1 · losinj: krivica · giver `yellow_boat` · rep 6, after `bura` 
 
 ### 49. Keep up with Brko · `keep_up_with_brko`
 errand · ch 1 · losinj: veli_losinj_out, east_sea, south_cape · giver `brko` · rep 9, after `the_great_shoal` · 25 xp / 7 · again after 300 s
-> "A hunt leader must be fast. Let's see if you can keep up with me. Round the south cape and back!"
-1. `follow` leader=brko, route=[veli_losinj_out, east_sea, south_cape, veli_losinj_out], keep_within=25: "Keep up with Brko round the south cape." → brko: "Hm. You kept up. Don't tell the others I was out of breath."
+> "A hunt leader must be fast. Let's see if you can keep up with me. Out past the east and round the south cape!"
+1. `follow` leader=brko, route=[veli_losinj_out, east_sea, south_cape], keep_within=25: "Keep up with Brko round the south cape." → brko: "Hm. You kept up. Don't tell the others I was out of breath."
 
 ## Istria and Brijuni: Nona's old friend
 
@@ -362,13 +361,15 @@ New: model `young_loggerhead_tagged` (Perla, with her tag).
 
 ## The three pods, before and after the gathering
 
+(2026-12-26: the legs of the longest missions were shortened so that each stays under 900 s by the checker's estimate, which check_missions.gd now enforces: the hunts herd from the fishing grounds near Osor and the Srakane, the great gathering is given by Vela at Osor with the pods waiting near the Srakane, out_past_susak is given by the gull on Susak and Grom's loop leaves out the Srakane, Ruža is found on her way to the Srakane, the calves of the weevers swim home by themselves, and Brko's race ends at the south cape.)
+
 The pods' missions carry on from `ruza_among_the_far_ones` (cliff 3) and `the_net_that_took_mali` (far 3), which already earn the standing "Trusted" (4, at 60 points) that `the_great_gathering` needs: one more each, where the old wounds are (Vela's lost hunting ground, Mali's rock), then a choice of where the three pods hunt together next, and what the other pod gives in return.
 
 ### 60. Where the cliff pod hunted · `where_the_cliff_pod_hunted`
 pod `cliff` #4 · ch 1 · losinj: osor, cres_cliffs · giver `vela` · rep 11, standing 3, after `ruza_among_the_far_ones` · 70 xp / 25 · once
 > "Before the quarrel, the cliff pod hunted under the white cliffs of Cres. We have not been there since."
 > "Ruža wants to see it. I... want to see it too. Lead us there, {mira}, and hunt beside us."
-1. `guide` companions=[vela, ruza], place=cres_cliffs, speed=5: "Lead Vela and Ruža to the cliffs of Cres."
+1. `guide` companions=[vela, ruza], place=cres_cliffs, speed=6.5: "Lead Vela and Ruža to the cliffs of Cres."
 2. `hunt` fish=hake, count=3, place=cres_cliffs: "Hunt hake under the cliffs with the cliff pod: {caught} of {count}." → vela: "The vultures still circle above, as when I was a calf. Thank you for bringing an old dolphin home."
 
 New: ground hake at cres_cliffs.
@@ -397,14 +398,14 @@ pod `all` #2 · ch 1 · losinj: veli_losinj · giver `nona` · rep 11, standing 
 Consequence: 64 and 66 (Srakane), or 65 and 67 (Osor).
 
 ### 64. The hunt at the Srakane · `hunt_at_the_srakane`
-pod `far` #5 · ch 1 · losinj: open_sea → srakane · giver `grom` · rep 11, standing 4, after `the_next_hunt`, requires `hunt_srakane` · 90 xp / 30 · once
+pod `far` #5 · ch 1 · losinj: fish_21 → srakane · giver `grom` · rep 11, standing 4, after `the_next_hunt`, requires `hunt_srakane` · 90 xp / 30 · once
 > "You chose my sea. Then lead the hunt, little one. Bring the sardines to the Srakane, and the three pods will be waiting."
-1. `herd` fish=sardine, count=16, from=open_sea, to=srakane, helper=grom: "Herd the sardines to the three pods at the Srakane." → grom: "Three pods, at my rock, and not a fin raised in anger. You did that, {mira}."
+1. `herd` fish=sardine, count=16, from=fish_21, to=srakane, helper=grom: "Herd the sardines to the three pods at the Srakane." → grom: "Three pods, at my rock, and not a fin raised in anger. You did that, {mira}."
 
 ### 65. The hunt in the channel · `hunt_in_the_channel`
-pod `cliff` #5 · ch 1 · losinj: east_sea → osor · giver `vela` · rep 11, standing 4, after `the_next_hunt`, requires `hunt_osor` · 90 xp / 30 · once
+pod `cliff` #5 · ch 1 · losinj: fish_25 → osor · giver `vela` · rep 11, standing 4, after `the_next_hunt`, requires `hunt_osor` · 90 xp / 30 · once
 > "You chose our channel. Then lead the hunt. Bring the sardines up to Osor, and the three pods will be waiting."
-1. `herd` fish=sardine, count=16, from=east_sea, to=osor, helper=vela: "Herd the sardines to the three pods at Osor." → vela: "The far pod in our channel, hunting beside us. My old ones cried, {mira}. The good kind of crying."
+1. `herd` fish=sardine, count=16, from=fish_25, to=osor, helper=vela: "Herd the sardines to the three pods at Osor." → vela: "The far pod in our channel, hunting beside us. My old ones cried, {mira}. The good kind of crying."
 
 ### 66. Games at Osor · `games_at_osor`
 pod `cliff` #6 · ch 1 · losinj: osor · giver `vela` · rep 11, standing 4, after `hunt_at_the_srakane`, requires `hunt_srakane` · 60 xp / 20 · once
@@ -1449,6 +1450,32 @@ errand · ch 3 · vis → losinj: veli_losinj · giver `nona` · rep 15, after `
 > "The summer is ending, {mira}. The days are shorter, and the bura will come soon. Lead us home, all of us, the long way, past every friend."
 1. `guide` companions=[nona, luna, pipo, lina, dino], place=veli_losinj, speed=5, radius=35: "Lead the pod home to Lošinj, past the Kornati and Istria." → nona: "One strong beat, and a long glide, all the way home. That is how dolphins swim: I told you so on your very first morning."
    "Every pod from Istria to Dubrovnik knows our whistle now. Next summer, you choose again, {mira}. I'll follow."
+
+## The villages: beyond the plan
+
+Three errands added after the plan of 200 (2026-12-24), numbered after it so that its numbers stay: two in the fishing villages of Banjole and Volme on the bay of Paltana, south of Pula, and one in Grebaštica, south-east of Šibenik. Bepo, Nina and her grandfather are new.
+
+### 201. Bepo's floats · `bepos_floats`
+errand · ch 1 · istria: kamenjak · giver `bepo` · rep 5, after `nonas_old_friend` · 25 xp / 7 · again after 300 s
+> "Ahoy, little dolphin! I am Bepo, the fisherman of Banjole."
+> "A wave tore the floats off my net, and the wind carried them south, towards Cape Kamenjak. Will you bring them back to my boat?"
+1. `collect` thing=float, place=kamenjak, count=3, spread=60: "Find the floats of Bepo's net, towards Cape Kamenjak: {picked} of {count}."
+2. `swim_to` character=bepo: "Bring them to Bepo." → bepo: "All three! Now my net will float again. In Banjole we say: a dolphin by the boat brings a good day."
+
+### 202. Perla in the bay of Volme · `perla_in_volme`
+errand · ch 1 · istria: volme · giver `turtle_hospital` · rep 9, after `perlas_tag` · 35 xp / 8 · again after 300 s
+> "A lady from Volme called us: a young turtle with a radio on her shell swims round and round in their little harbour. That's Perla!"
+> "Volme is the next bay past Banjole. Find her, and lead her back to us?"
+1. `find` character=perla, place=volme, spread=30: "Find Perla in the bay of Volme: listen for her." → perla: "So many boats here, and children swimming! But now I don't know the way out."
+2. `guide` companions=[perla], to_character=turtle_hospital, speed=2.5: "Lead Perla back to the turtle hospital. She is tired: go slowly." → turtle_hospital: "The bay of Paltana is the harbour of two villages, Banjole and Volme. Perla wanted to see both!"
+
+### 203. Dolphins in Grebaštica · `dolphins_in_grebastica`
+errand · ch 2 · sibenik: grebastica · giver `nina` · rep 12, after `the_sponge_divers` · 30 xp / 3 · again after 300 s
+> "Hello, dolphin! I'm Nina. Grandpa and I are fishing here, before our bay. Our village is Grebaštica, at the end of that long bay."
+> "Grandpa says that when he was little, dolphins swam right into our bay. Nobody in the village believes him! Will you swim home beside my boat, so that they all see?"
+1. `follow` leader=nina, route=[grebastica_mouth, grebastica], keep_within=25: "Swim beside Nina's boat into the bay of Grebaštica."
+2. `leap` place=grebastica, count=3: "Leap for the people of Grebaštica: {leaps} of {count}." → nina: "Grandpa is laughing and crying at the same time. Now everybody has to believe him!"
+3. `collect` thing=seahorse, take=false, place=grebastica, count=6, spread=120: "Find the seahorses in the seagrass of the bay: {picked} of {count}." → nina: "Six seahorses! Grandpa says they came back when the water of the bay got clean again."
 
 # Registry
 

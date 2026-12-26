@@ -89,3 +89,70 @@ textures/default_filters/anisotropic_filtering_level=1
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 anti_aliasing/quality/msaa_2d=1
+
+[shader_globals]
+
+to_sun={
+"type": "vec3",
+"value": Vector3(0.433, 0.743, 0.511)
+}
+sun_colour={
+"type": "vec3",
+"value": Vector3(1, 0.97, 0.9)
+}
+sky_colour={
+"type": "vec3",
+"value": Vector3(0.72, 0.84, 0.95)
+}
+daylight={
+"type": "float",
+"value": 1.0
+}
+night={
+"type": "float",
+"value": 0.0
+}
+light_gain={
+"type": "float",
+"value": 1.0
+}
+sea_tint={
+"type": "vec3",
+"value": Vector3(1, 1, 1)
+}
+swell={
+"type": "float",
+"value": 0.0
+}
+whitecaps={
+"type": "float",
+"value": 0.0
+}
+wind={
+"type": "vec2",
+"value": Vector2(0, 0)
+}
+scene_light={
+"type": "vec3",
+"value": Vector3(1, 1, 1)
+}
+mira_at={
+"type": "vec3",
+"value": Vector3(0, 0, 100000)
+}
+mira_clear={
+"type": "float",
+"value": 0.0
+}
+sea_distances={
+"type": "sampler2D",
+"value": ""
+}
+sea_noise={
+"type": "sampler2D",
+"value": ""
+}
+sea_half_size={
+"type": "vec2",
+"value": Vector2(2324, 3618)
+}

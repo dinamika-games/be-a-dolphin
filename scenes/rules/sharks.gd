@@ -13,6 +13,10 @@ const EVERY := Vector2(360.0, 540.0)
 ## A shark bites this near, in front of it; it turns back after this many hits.
 const BITE_NEAR := 4.5
 const HITS := 3
+## A shark circles this far from what it circles (the keep of Creature.CIRCLE),
+## and is this long.
+const CIRCLE := 28.0
+const LENGTH := 2.6
 
 ## The seconds until the next free shark, and the free shark there is.
 var next := 0.0
@@ -21,6 +25,15 @@ var free: Creature = null
 
 func _init(rng: RandomNumberGenerator) -> void:
     next = rng.randf_range(EVERY.x, EVERY.y)
+
+
+## Where a shark sent to `around` circles: the nearest point at sea from which
+## its whole circle is at sea. Round a place by the coast, the circle ran into
+## the land, and a shark could stick in a corner of it where Mira cannot come
+## beside it (the second shark of the_kornati_calves at Levrnaka): the step
+## then never ended.
+static func circle_centre(region: Region, around: Vector2) -> Vector2:
+    return region.to_sea(around, CIRCLE + LENGTH)
 
 
 ## A shark comes from the open sea and circles the place.
@@ -40,12 +53,12 @@ func send(world: World, around: Vector2) -> Creature:
             break
     shark.position = at
     shark.heading = atan2(around.x - at.x, around.y - at.y)
-    shark.length = 2.6
+    shark.length = LENGTH
     shark.cruise = 4.5
     shark.top = 8.0
     shark.turn_rate = deg_to_rad(45.0)
-    shark.goal = around
-    shark.keep = 28.0
+    shark.goal = circle_centre(world.region, around)
+    shark.keep = CIRCLE
     shark.mode = Creature.Mode.CIRCLE
     shark.temporary = true
     world.creatures.append(shark)

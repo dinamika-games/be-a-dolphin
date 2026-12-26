@@ -84,7 +84,7 @@ func _initialize() -> void:
         "a seahorse was taken"
     )
     _check(
-        not world.things.any(func(t: Dictionary) -> bool: return t.get("stays", false)),
+        not world.things.any(func(t: Thing) -> bool: return t.stays),
         "the things to count are left in the sea"
     )
 

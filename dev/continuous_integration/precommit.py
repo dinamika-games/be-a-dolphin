@@ -24,6 +24,9 @@ SOLUTION = "BeADolphin.sln"
 # The GDScript lives here; venv/ and addons/ are not ours.
 GDSCRIPT_DIRECTORIES = ["scenes", "dev"]
 
+# Where the static checker of the missions writes the spots to fuzz.
+SPOTS = ".cache/missions/spots.json"
+
 # Godot reports some errors only on the output, but still exits with zero.
 GODOT_ERROR_RE = re.compile(r"^(SCRIPT ERROR|ERROR|Parse Error)", re.MULTILINE)
 
@@ -170,10 +173,29 @@ def smoke_scenes(args: argparse.Namespace) -> bool:
 
 
 def coast(args: argparse.Namespace) -> bool:
-    # Mira swims at the coasts in many ways and never goes onto the land nor
-    # gets stuck: she slides along them.
+    # Mira swims at the coasts of every region in many ways, and straight at
+    # the thinnest land, and never goes onto the land, through it, nor gets
+    # stuck: she slides along them.
     return run_and_show(
         [args.godot, "--headless", "--path", ".", "--script", "dev/rules/test_coast.gd"]
+    )
+
+
+def coast_holes(args: argparse.Namespace) -> bool:
+    # The coasts as the rules hold them (the land image) have no hole where the
+    # coast as drawn has land, the rings never cross, every place is at sea:
+    # from the map alone, without swimming.
+    return run_and_show(
+        [args.godot, "--headless", "--path", ".", "--script", "dev/rules/test_coast_holes.gd"]
+    )
+
+
+def guard_and_tag(args: argparse.Namespace) -> bool:
+    # At every place a mission guards or plays tag, a scripted Mira against the
+    # rule alone (no bot, no mission): every shark is chased off in time, she
+    # tags at least once, nobody grinds along the coast.
+    return run_and_show(
+        [args.godot, "--headless", "--path", ".", "--script", "dev/rules/test_guard_and_tag.gd"]
     )
 
 
@@ -200,6 +222,111 @@ def boats(args: argparse.Namespace) -> bool:
     return run_and_show(
         [args.godot, "--headless", "--path", ".", "--script", "dev/rules/test_boats.gd"]
     )
+
+
+def weather(args: argparse.Namespace) -> bool:
+    # The day passes in twenty minutes, the bura and the jugo come and go (and
+    # with their missions), a night mission brings the night; the bura pushes
+    # Mira downwind and never onto the land; the time and the weather are saved.
+    return run_and_show(
+        [args.godot, "--headless", "--path", ".", "--script", "dev/rules/test_weather.gd"]
+    )
+
+
+def harbour(args: argparse.Namespace) -> bool:
+    # The people of the harbours remember what Mira does: the fishermen grow
+    # cross and calm down again, fond ones toss her a fish, fond sailors
+    # cheer, the shows by the boats are scored and the best is kept; saved.
+    return run_and_show(
+        [args.godot, "--headless", "--path", ".", "--script", "dev/rules/test_harbour.gd"]
+    )
+
+
+def castaway(args: argparse.Namespace) -> bool:
+    # A child fallen off each sailing boat, at stops all along its route, is
+    # rescued by the bot (the rescue counts only beside the boat).
+    return run_and_show(
+        [args.godot, "--headless", "--path", ".", "--script", "dev/rules/test_castaway.gd"]
+    )
+
+
+def properties(args: argparse.Namespace) -> bool:
+    # Invariants over random play, shrunk when broken; metamorphic relations
+    # of the swimmer (the mirror, half the step).
+    return run_and_show(
+        [args.godot, "--headless", "--path", ".", "--script", "dev/rules/test_properties.gd"]
+    )
+
+
+def checker_mutations(args: argparse.Namespace) -> bool:
+    # The static checker flags the map broken the ways it once was.
+    return run_and_show(
+        [args.godot, "--headless", "--path", ".", "--script", "dev/missions/test_checker.gd"]
+    )
+
+
+def mission_check(args: argparse.Namespace) -> bool:
+    # The static checker of the missions (seconds): references, ways by water,
+    # widths, the time estimate, the chain; it writes the spots to fuzz.
+    return run_and_show(
+        [
+            args.godot,
+            "--headless",
+            "--path",
+            ".",
+            "--script",
+            "dev/missions/check_missions.gd",
+            "--",
+            f"--spots={SPOTS}",
+        ]
+    )
+
+
+def mission_setups(args: argparse.Namespace) -> bool:
+    # The world play_mission.gd --built makes for each mission offers it at
+    # once (seconds, no simulating): else the bot runs would only say "not
+    # offered" after half an hour.
+    return run_and_show(
+        [
+            args.godot,
+            "--headless",
+            "--path",
+            ".",
+            "--script",
+            "dev/missions/play_mission.gd",
+            "--",
+            "--setup-only",
+        ]
+    )
+
+
+def mission_spots(args: argparse.Namespace) -> bool:
+    # Directed fuzzing (minutes): the bot through each risky spot the checker
+    # found (dev/missions/fuzz_spots.gd), in shards side by side.
+    # (The spots of the missions as they are now: the checker takes seconds.)
+    if not mission_check(args):
+        return False
+    shards = max(1, args.jobs)
+
+    def one(shard: int) -> Tuple[str, bool, str]:
+        code, output = run(
+            [
+                args.godot,
+                "--headless",
+                "--path",
+                ".",
+                "--script",
+                "dev/missions/fuzz_spots.gd",
+                "--",
+                f"--spots={SPOTS}",
+                f"--shard={shard}/{shards}",
+            ],
+            3600,
+        )
+        print(output, flush=True)
+        return f"spots, shard {shard}/{shards}", not godot_failed(code, output), ""
+
+    return _parallel(one, list(range(shards)), shards)
 
 
 def missions(args: argparse.Namespace) -> bool:
@@ -260,14 +387,32 @@ STEPS: Dict[str, Callable[[argparse.Namespace], bool]] = {
     "check_scripts": check_scripts,
     "smoke_scenes": smoke_scenes,
     "coast": coast,
+    "coast_holes": coast_holes,
+    "guard_and_tag": guard_and_tag,
     "shy": shy,
     "caves": caves,
     "boats": boats,
+    "weather": weather,
+    "harbour": harbour,
+    "castaway": castaway,
+    "properties": properties,
+    "checker_mutations": checker_mutations,
+    "mission_check": mission_check,
+    "mission_setups": mission_setups,
+    "mission_spots": mission_spots,
     "missions": missions,
 }
 
 # While prototyping: only the formatting, lint and typing, to iterate fast (section 1).
-PROTOTYPE_STEPS = ["format", "lint", "build", "check_scripts"]
+PROTOTYPE_STEPS = [
+    "format",
+    "lint",
+    "build",
+    "check_scripts",
+    "checker_mutations",
+    "mission_check",
+    "mission_setups",
+]
 
 # The steps which --overwrite fixes; every other step only checks.
 OVERWRITABLE = {"format"}

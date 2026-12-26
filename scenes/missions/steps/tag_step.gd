@@ -10,32 +10,44 @@ extends MissionStep
 @export var seconds := 75.0
 
 
+## What the step keeps while it runs.
+class State:
+    extends StepState
+
+    ## Whether the game has started.
+    var started := false
+
+
+func new_state() -> StepState:
+    return State.new()
+
+
 func begin(world: World, run: MissionRun) -> void:
-    run.state["started"] = false
+    _state(run).started = false
     for rival in rivals:
         world.character(rival).go_to(world.region.place(place))
 
 
 func update(world: World, run: MissionRun, _dt: float) -> bool:
-    if not bool(run.state["started"]):
+    if not _state(run).started:
         if world.swimmer.position.distance_to(world.region.place(place)) < 40.0:
             var players: Array[Creature] = []
             for rival in rivals:
                 players.append(world.character(rival))
             world.tag.start(players, seconds)
-            run.state["started"] = true
+            _state(run).started = true
         return false
     return not world.tag.running
 
 
 func target(world: World, run: MissionRun) -> Vector2:
-    if not bool(run.state["started"]):
+    if not _state(run).started:
         return world.region.place(place)
     return world.tag.target(world.swimmer.position)
 
 
 func objective_text(world: World, run: MissionRun) -> String:
-    if not bool(run.state.get("started", false)):
+    if not _state(run).started:
         return tr(objective)
     return tr("Tag! Tags: {tags}").format({"tags": world.tag.tags_by_mira})
 
@@ -44,3 +56,7 @@ func finish(world: World, _run: MissionRun) -> void:
     world.tag.stop()
     for rival in rivals:
         world.send_home(world.character(rival))
+
+
+func _state(run: MissionRun) -> State:
+    return run.state as State

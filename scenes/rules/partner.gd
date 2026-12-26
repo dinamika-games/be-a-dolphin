@@ -51,6 +51,7 @@ func step(world: World, dt: float, supermans: int, bank: float, holding: bool) -
         world.event("partner_stroke", {"at": swimmer.position})
         _lunge(world)
     var was_leaping := swimmer.is_leaping()
+    swimmer.drift = world.weather.push(world.region, swimmer.position, world.time)
     swimmer.step(dt, world.region, bank, holding)
     if swimmer.is_leaping() and not was_leaping:
         world.count("leaps")
@@ -117,9 +118,9 @@ func _lunge(world: World) -> void:
         var to := one.position - swimmer.position
         if to.length() < reach and forward.dot(to.normalized()) > 0.2:
             one.catch()
-            var kind: Dictionary = Fish.KINDS[one.kind]
-            hunger.eat(float(kind["food"]))
-            experience.add(int(kind["xp"]))
+            var kind := Fish.kind_of(one.kind)
+            hunger.eat(kind.food)
+            experience.add(kind.xp)
             world.count("caught")
             world.count("caught:" + one.kind)
             world.event("caught", {"fish": one.kind, "at": one.position, "partner": true})
@@ -136,6 +137,7 @@ func _fed_by_pod(world: World) -> void:
     )
     for one in school.fish:
         one.back = 1.0e9
+    world.pod_shoals += 1
     world.remark(
         "luna", tr("The pod herds a shoal to {niko}. Eat, little one, but learn to hunt!"), 7.0
     )

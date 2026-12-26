@@ -18,9 +18,25 @@ const SEEN_NEAR := 6.0
 @export var take := true
 
 
+## What the step keeps while it runs.
+class State:
+    extends StepState
+
+    ## How many Mira had taken when the step began (to take).
+    var start := 0
+    ## The sights not yet counted (indices into _sights), and how many counted, of how many.
+    var left: Array[int] = []
+    var counted := 0
+    var needed := 0
+
+
+func new_state() -> StepState:
+    return State.new()
+
+
 func begin(world: World, run: MissionRun) -> void:
     if take:
-        run.state["start"] = world.picked(thing)
+        _state(run).start = world.picked(thing)
         world.scatter(thing, world.region.place(place), count, spread)
         return
     # The ones of the small life near the place; others are laid there, to stay.
@@ -36,28 +52,28 @@ func begin(world: World, run: MissionRun) -> void:
                 around + Vector2.from_angle(world.rng.randf() * TAU) * spread * world.rng.randf(),
                 4.0
             )
-            world.things.append({"kind": thing, "id": thing, "position": at, "stays": true})
+            world.things.append(Thing.new(thing, thing, at, true))
         all = _sights(world)
         for k in all.size():
             left.append(k)
     if left.size() < count:
         push_warning("Only %d %s near %s, not %d" % [left.size(), thing, place, count])
-    run.state["left"] = left
-    run.state["counted"] = 0
-    run.state["needed"] = mini(count, left.size())
+    _state(run).left = left
+    _state(run).counted = 0
+    _state(run).needed = mini(count, left.size())
 
 
 func update(world: World, run: MissionRun, _dt: float) -> bool:
     if take:
-        return world.picked(thing) - int(run.state["start"]) >= count
-    var left: Array[int] = run.state["left"]
+        return world.picked(thing) - _state(run).start >= count
+    var left: Array[int] = _state(run).left
     var all := _sights(world)
     for k: int in left.duplicate():
         if k < all.size() and all[k].distance_to(world.swimmer.position) < SEEN_NEAR:
             left.erase(k)
-            run.state["counted"] = int(run.state["counted"]) + 1
+            _state(run).counted += 1
             world.event("counted", {"thing": thing, "at": all[k]})
-    return int(run.state["counted"]) >= int(run.state["needed"])
+    return _state(run).counted >= _state(run).needed
 
 
 func target(world: World, run: MissionRun) -> Vector2:
@@ -66,7 +82,7 @@ func target(world: World, run: MissionRun) -> Vector2:
         return nearest if nearest != Vector2.INF else world.region.place(place)
     var all := _sights(world)
     var best := Vector2.INF
-    for k: int in run.state.get("left", []):
+    for k: int in _state(run).left:
         if (
             k < all.size()
             and (
@@ -82,16 +98,16 @@ func target(world: World, run: MissionRun) -> Vector2:
 
 
 func objective_text(world: World, run: MissionRun) -> String:
-    var done := int(run.state.get("counted", 0))
+    var done := _state(run).counted
     if take:
-        done = world.picked(thing) - int(run.state.get("start", 0))
+        done = world.picked(thing) - _state(run).start
     return tr(objective).format({"picked": done, "count": count})
 
 
 func finish(world: World, _run: MissionRun) -> void:
     if not take:
         world.things = world.things.filter(
-            func(t: Dictionary) -> bool: return not (t.get("stays", false) and t["kind"] == thing)
+            func(t: Thing) -> bool: return not (t.stays and t.kind == thing)
         )
 
 
@@ -109,6 +125,10 @@ func _sights(world: World) -> PackedVector2Array:
             return world.drifters.gorgonians
     var result := PackedVector2Array()
     for one in world.things:
-        if one.get("stays", false) and one["kind"] == thing:
-            result.append(one["position"])
+        if one.stays and one.kind == thing:
+            result.append(one.position)
     return result
+
+
+func _state(run: MissionRun) -> State:
+    return run.state as State

@@ -130,6 +130,20 @@ colour = Color(1, 1, 1, 1)
 cruise = 5.0
 top = 7.0
 
+[sub_resource type="Resource" id="Character_nina"]
+script = ExtResource("2_s")
+id = "nina"
+name = "Nina of Grebaštica"
+kind = "boat"
+home = "grebastica_out"
+route = Array[String](["grebastica_out"])
+length = 5.0
+colour = Color(0.3, 0.55, 0.8, 1)
+cruise = 2.0
+top = 5.0
+greetings = Array[String](["Grandpa lets me steer his boat. Our village is Grebaštica, in the long bay!"])
+greeting_steps = Array[int]([1])
+
 [sub_resource type="Resource" id="Res_10"]
 script = ExtResource("3_s")
 fish = "sardine"
@@ -200,6 +214,20 @@ place = "zlarin"
 count = 8
 radius = 18.0
 
+[sub_resource type="Resource" id="Res_19b"]
+script = ExtResource("3_s")
+fish = "mullet"
+place = "grebastica"
+count = 8
+radius = 18.0
+
+[sub_resource type="Resource" id="Res_19c"]
+script = ExtResource("3_s")
+fish = "sardine"
+place = "grebastica_mouth"
+count = 10
+radius = 22.0
+
 [sub_resource type="Resource" id="Res_20"]
 script = ExtResource("4_s")
 id = "zlarin_coral_bead"
@@ -242,6 +270,14 @@ houses = 30
 reach = 100.0
 piers = 1
 pier_reach = 70.0
+
+[sub_resource type="Resource" id="Town_grebastica"]
+script = ExtResource("5_s")
+place = "grebastica"
+houses = 40
+reach = 130.0
+piers = 1
+pier_reach = 90.0
 
 [sub_resource type="Resource" id="Res_25"]
 script = ExtResource("6_s")
@@ -295,7 +331,8 @@ blooms = Dictionary[String, int]({
 "krka_mouth": 10
 })
 seahorses = Dictionary[String, int]({
-"prvic": 3
+"prvic": 3,
+"grebastica": 6
 })
 pen_shells = Dictionary[String, int]({
 "zlarin": 3
@@ -309,9 +346,9 @@ gorgonians = Dictionary[String, int]({
 exits = Dictionary[String, String]({
 "kornati": "route_kornati"
 })
-characters = Array[ExtResource("2_s")]([SubResource("Character_stina"), SubResource("Character_zora"), SubResource("Character_bodo"), SubResource("Character_vranka"), SubResource("Character_lada"), SubResource("Character_mussel_farmer"), SubResource("Character_krapanj_divers"), SubResource("Character_sibenik_ferry"), SubResource("Character_sailing_sibenik")])
-grounds = Array[ExtResource("3_s")]([SubResource("Res_10"), SubResource("Res_11"), SubResource("Res_12"), SubResource("Res_13"), SubResource("Res_14"), SubResource("Res_15"), SubResource("Res_16"), SubResource("Res_17"), SubResource("Res_18"), SubResource("Res_19")])
+characters = Array[ExtResource("2_s")]([SubResource("Character_stina"), SubResource("Character_zora"), SubResource("Character_bodo"), SubResource("Character_vranka"), SubResource("Character_lada"), SubResource("Character_mussel_farmer"), SubResource("Character_krapanj_divers"), SubResource("Character_sibenik_ferry"), SubResource("Character_sailing_sibenik"), SubResource("Character_nina")])
+grounds = Array[ExtResource("3_s")]([SubResource("Res_10"), SubResource("Res_11"), SubResource("Res_12"), SubResource("Res_13"), SubResource("Res_14"), SubResource("Res_15"), SubResource("Res_16"), SubResource("Res_17"), SubResource("Res_18"), SubResource("Res_19"), SubResource("Res_19b"), SubResource("Res_19c")])
 treasures = Array[ExtResource("4_s")]([SubResource("Res_20")])
-towns = Array[ExtResource("5_s")]([SubResource("Town_sibenik"), SubResource("Town_zlarin"), SubResource("Town_prvic"), SubResource("Town_krapanj")])
+towns = Array[ExtResource("5_s")]([SubResource("Town_sibenik"), SubResource("Town_zlarin"), SubResource("Town_prvic"), SubResource("Town_krapanj"), SubResource("Town_grebastica")])
 lighthouses = Array[ExtResource("6_s")]([SubResource("Res_25")])
 sights = Array[ExtResource("7_s")]([SubResource("Res_26"), SubResource("Res_27"), SubResource("Res_28")])

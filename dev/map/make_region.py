@@ -41,6 +41,50 @@ REGIONS: Dict[str, dict] = {
     "losinj": {
         "box": (14.15, 44.43, 14.62, 44.95),
         "scale": 8.0,
+        # Straits too narrow at 1:8 for the way by water (it keeps 14 m from the
+        # coast), widened, though the map has them narrower: where (longitude,
+        # latitude) and how far around (metres of the game). The canal of Osor,
+        # from the bay of Osor in the north-west (the way west, to the Srakane)
+        # out to the south-east, and the channel between Ilovik and Sveti Petar,
+        # both ways out (CONTRIBUTING.md, the static checker: "a strait to widen").
+        "open": [
+            # A needle of the coast, 30 m long and a metre wide, in the harbour
+            # of Veli Lošinj (land to the rules since Region._fill_thin_land,
+            # it closed the harbour to the way by water).
+            ((14.50883, 44.52320), 12.0),
+            ((14.38823, 44.69561), 30.0),
+            ((14.38945, 44.69474), 30.0),
+            ((14.39066, 44.69388), 30.0),
+            ((14.39187, 44.69302), 30.0),
+            ((14.39309, 44.69201), 30.0),
+            ((14.39359, 44.69086), 30.0),
+            ((14.39501, 44.68957), 30.0),
+            ((14.39662, 44.68784), 30.0),
+            ((14.39824, 44.68612), 30.0),
+            ((14.39986, 44.68497), 30.0),
+            ((14.40148, 44.68382), 30.0),
+            ((14.40269, 44.68281), 30.0),
+            ((14.56493, 44.45802), 30.0),
+            ((14.56645, 44.46039), 26.0),
+            ((14.56746, 44.46219), 26.0),
+            # (Round Ilovik's south-east cape, where the pod caught on it.)
+            ((14.56210, 44.46061), 16.0),
+            ((14.56443, 44.46075), 16.0),
+            ((14.56190, 44.45845), 30.0),
+            ((14.55887, 44.45895), 30.0),
+            ((14.55584, 44.45967), 30.0),
+            ((14.55280, 44.46075), 30.0),
+            ((14.54977, 44.46233), 24.0),
+            ((14.54866, 44.46305), 24.0),
+            ((14.54704, 44.4642), 24.0),
+            ((14.54542, 44.46535), 24.0),
+            ((14.54381, 44.4665), 24.0),
+            ((14.54219, 44.46722), 24.0),
+            ((14.54057, 44.46765), 24.0),
+            ((14.53916, 44.46866), 24.0),
+        ],
+        # Only the coasts near those circles change; the rest keeps its points.
+        "open_near": True,
         "names": {
             # Lošinj is cut in two by the canal of Privlaka in Mali Lošinj.
             "Lošinj": [(14.39, 44.63), (14.487, 44.516)],
@@ -68,7 +112,9 @@ REGIONS: Dict[str, dict] = {
             "octopus_rocks": (14.45548, 44.51881),
             "krivica": (14.4870, 44.5010),
             "nerezine": (14.4000, 44.6590),
-            "osor": (14.3925, 44.6935),
+            # In the middle of the widened canal, in open water (by the town it
+            # was moved out into the narrow bay to the north-west).
+            "osor": (14.39501, 44.68957),
             "cres_cliffs": (14.3330, 44.8850),
             "susak": (14.3105, 44.5135),
             "susak_shelf": (14.2990, 44.5020),
@@ -87,6 +133,35 @@ REGIONS: Dict[str, dict] = {
             # Where the old route to the Kornati starts: out south-east of
             # Ilovik, the last island on the way south.
             "route_kornati": (14.5750, 44.4450),
+            # Fishing grounds where the hunger walk found Mira running empty
+            # (dev/missions/hunger_walk.gd): a shoal on the way.
+            "fish_1": (14.51358, 44.47692),
+            "fish_2": (14.35983, 44.50337),
+            "fish_3": (14.56008, 44.45903),
+            "fish_5": (14.56382, 44.52133),
+            "fish_6": (14.21861, 44.55842),
+            "fish_7": (14.30494, 44.59104),
+            "fish_8": (14.52652, 44.54828),
+            "fish_9": (14.48922, 44.58968),
+            "fish_10": (14.42756, 44.65019),
+            "fish_12": (14.34204, 44.56381),
+            "fish_13": (14.28462, 44.52198),
+            "fish_14": (14.3294, 44.64444),
+            "fish_15": (14.37661, 44.70337),
+            "fish_17": (14.23064, 44.62489),
+            "fish_18": (14.42816, 44.49093),
+            "fish_19": (14.36458, 44.75015),
+            "fish_20": (14.31859, 44.85126),
+            "fish_21": (14.2827, 44.58759),
+            "fish_22": (14.44424, 44.63387),
+            "fish_23": (14.54371, 44.50912),
+            "fish_24": (14.33142, 44.66449),
+            "fish_25": (14.34032, 44.71494),
+            "fish_27": (14.41421, 44.4734),
+            "fish_28": (14.2359, 44.60534),
+            "fish_29": (14.27178, 44.5398),
+            "fish_30": (14.33264, 44.81749),
+            "fish_32": (14.38611, 44.4734),
         },
     },
     # Istria and Brijuni (MISSIONS.md, 50-59): the south-west of Istria from
@@ -113,6 +188,26 @@ REGIONS: Dict[str, dict] = {
         # (longitude, latitude) and the radius in metres of the game (larger
         # than the real one, to stand a lighthouse on).
         "rocks": {"Porer": ((13.9919, 44.7578), 11.0)},
+        # The bay of Paltana, the harbour of Banjole and Volme: some 25 m wide
+        # at 1:12, a slit with a mouth of 16 m, widened to a harbour a swimmer
+        # can turn in, its mouth a chain of the cells of the way by water
+        # (Region.GRID, 16 m, from the corner of the box) each 14 m clear of
+        # the coast, so that the way can go in and out (the rest of the coast
+        # as it was).
+        "open_near": True,
+        "open": [
+            ((13.86918, 44.81936), 26.0),
+            ((13.86674, 44.81936), 22.0),
+            ((13.86674, 44.81764), 18.0),
+            ((13.86431, 44.81764), 18.0),
+            ((13.86431, 44.81591), 18.0),
+            ((13.86187, 44.81591), 18.0),
+            ((13.86187, 44.81419), 18.0),
+            ((13.85943, 44.81419), 18.0),
+            # (A spike of the coast left in the mouth, thinner than the land
+            # image: Region._fill_thin_land would make it land.)
+            ((13.86300, 44.81252), 16.0),
+        ],
         "places": {
             "brijuni": (13.7730, 44.9100),
             # The footprints on the south shore of Veli Brijun, near the harbour.
@@ -137,11 +232,24 @@ REGIONS: Dict[str, dict] = {
             "lim_mouth": (13.6050, 45.1280),
             "lim_open_sea": (13.5670, 45.1250),
             "medulin": (13.9300, 44.8100),
+            # Banjole, off the mouth of its western cove (Centinera), and Volme,
+            # in the middle of the bay of Paltana before its little harbour (the
+            # bay is narrower than twice OFFSHORE: the third number is how far out
+            # from the coast is enough there).
+            "banjole": (13.8525, 44.8140),
+            "volme": (13.86918, 44.81936, 20.0),
             # Where the old route to Lošinj and Cres starts (RegionData.exits):
             # in the channel south of the Brijuni, past which it runs by Pula and
             # Porer to the south-east (near the Brijuni rather than at the edge
             # of the box: a mission is a few minutes and some 25 supermans).
             "route_losinj": (13.7850, 44.8450),
+            # Fishing grounds where the hunger walk found Mira running empty
+            # (dev/missions/hunger_walk.gd): a shoal on the way.
+            "fish_11": (13.80254, 44.85326),
+            "fish_16": (13.58673, 44.96764),
+            "fish_26": (13.76431, 44.89013),
+            "fish_31": (13.73385, 44.89617),
+            "fish_33": (13.71421, 44.92204),
         },
     },
     # The Kornati (MISSIONS.md, chapter 2, 68-121): from Sali and the bay of
@@ -214,13 +322,23 @@ REGIONS: Dict[str, dict] = {
             # To Vis (chapter 3): beside the route to Lošinj, on the open side,
             # so that a journey through the Kornati is a short swim.
             "route_vis": (15.2050, 43.8380),
+            # Fishing grounds where the hunger walk found Mira running empty
+            # (dev/missions/hunger_walk.gd): a shoal on the way.
+            "fish_4": (15.20492, 43.86568),
         },
     },
     # Šibenik and the Krka (MISSIONS.md, chapter 2, 90-101): the channel of
     # St Anthony under the fortress of St Nicholas, Šibenik, the mouth of the
-    # Krka, Zlarin, Prvić and Krapanj.
+    # Krka, Zlarin, Prvić, Krapanj and the bay of Grebaštica.
     "sibenik": {
-        "box": (15.75, 43.65, 15.96, 43.785),
+        # Widened to take in the bay of Grebaštica to the south-east (it was
+        # 15.75, 43.65, 15.96, 43.785): round the same middle (15.855,
+        # 43.7175), so that nothing placed in metres moves (the caves, the
+        # lighthouse), and by whole cells of the way by water (Region.GRID,
+        # 16 m from the corner of the box: the half size grew by 16 and 27
+        # cells, to 1312.00 and 1371.26 m), so that its grid, and the ways
+        # through the narrow channel, stay where they were.
+        "box": (15.7245456, 43.6189545, 15.9854544, 43.8160455),
         "scale": 8.0,
         "despike": True,
         # Creeks and capes narrower than this (metres of the game) go.
@@ -266,6 +384,13 @@ REGIONS: Dict[str, dict] = {
             # Off the harbour of Prvić Luka (in it, the way by water cannot reach).
             "prvic": (15.7995, 43.7156),
             "krapanj": (15.9170, 43.6722),
+            # The bay of Grebaštica, past Brodarica and Krapanj: in its inner
+            # arm before the village (some 55 m wide at 1:8), and at its mouth.
+            "grebastica": (15.9584, 43.6331),
+            "grebastica_mouth": (15.9220, 43.6420),
+            # Out before the bay, west of its northern cape (whose thin tip
+            # would trap a boat coming round it from Krapanj): Nina fishes here.
+            "grebastica_out": (15.8980, 43.6450),
             # The open sea south of Zlarin (the sharks come from here).
             "sibenik_open_sea": (15.8000, 43.6650),
             "route_kornati": (15.7750, 43.6950),
@@ -597,15 +722,15 @@ def nearest_on_coast(point: Point, rings: Sequence[Sequence[Point]]) -> Tuple[Po
     return best, normal
 
 
-def to_sea(point: Point, rings: Sequence[Sequence[Point]]) -> Point:
+def to_sea(point: Point, rings: Sequence[Sequence[Point]], offshore: float = OFFSHORE) -> Point:
     """The point itself when it is at sea, away from the coast; else just off the nearest coast."""
     on_land = any(contains(ring, point) for ring in rings)
     coast, normal = nearest_on_coast(point, rings)
-    if not on_land and math.dist(coast, point) >= OFFSHORE:
+    if not on_land and math.dist(coast, point) >= offshore:
         return point
     return (
-        round(coast[0] + normal[0] * OFFSHORE * 1.5, 2),
-        round(coast[1] + normal[1] * OFFSHORE * 1.5, 2),
+        round(coast[0] + normal[0] * offshore * 1.5, 2),
+        round(coast[1] + normal[1] * offshore * 1.5, 2),
     )
 
 
@@ -708,15 +833,19 @@ def untangle(points: List[Point], by_area: bool = False) -> List[Point]:
     return points
 
 
-def open_up(points: List[Point], centre: Point, radius: float) -> List[Point]:
+def open_up(points: List[Point], centre: Point, radius: float, alone: bool = False) -> List[Point]:
     """Widen a passage: the coast within `radius` of `centre` (metres of the
     game) is pushed out to a ragged circle around it, so that a strait too
-    narrow at the scale (the way by water keeps 14 m from the coast) is open."""
+    narrow at the scale (the way by water keeps 14 m from the coast) is open.
+    With `alone`, the rest of the coast keeps its points (else the whole ring
+    is simplified again)."""
     fine: List[Point] = []
+    kept: List[bool] = []
     n = len(points)
     for k in range(n):
         a, b = points[k], points[(k + 1) % n]
         fine.append(a)
+        kept.append(math.dist(a, centre) >= radius)
         # Edges passing near the circle are cut into short pieces first, so
         # that the circle's edge is followed rather than cut straight across.
         nearest, _ = nearest_on_coast(centre, [[a, b]])
@@ -725,6 +854,7 @@ def open_up(points: List[Point], centre: Point, radius: float) -> List[Point]:
             for i in range(1, pieces):
                 t = i / pieces
                 fine.append((a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t))
+                kept.append(False)
     result: List[Point] = []
     for x, y in fine:
         d = math.dist((x, y), centre)
@@ -735,7 +865,19 @@ def open_up(points: List[Point], centre: Point, radius: float) -> List[Point]:
             r = max(r, d)
             x, y = centre[0] + math.cos(angle) * r, centre[1] + math.sin(angle) * r
         result.append((round(x, 2), round(y, 2)))
-    return douglas_peucker(result + [result[0]], 0.8)[:-1]
+    if not alone or not any(kept):
+        return douglas_peucker(result + [result[0]], 0.8)[:-1]
+    # Simplify only the new stretches, between the points kept.
+    start = kept.index(True)
+    result, kept = result[start:] + result[:start], kept[start:] + kept[:start]
+    simple: List[Point] = []
+    run: List[Point] = []
+    for point, keep in zip(result + [result[0]], kept + [True]):
+        run.append(point)
+        if keep:
+            simple.extend(douglas_peucker(run, 0.8)[:-1] if len(run) > 1 else [])
+            run = [point]
+    return simple
 
 
 def channel(points: List[Point], axis: List[Point], half: float) -> List[Point]:
@@ -888,7 +1030,18 @@ def main() -> None:
         if region.get("pinch"):
             points = untangle(pinch(points, region["pinch"]))
         for at, radius in region.get("open", []):
-            points = untangle(open_up(points, project(at), radius), by_area=True)
+            centre = project(at)
+            # "open_near": only the rings near the circle are touched (else
+            # open_up simplifies every ring again, as the Kornati were made).
+            if region.get("open_near") and (
+                math.dist(nearest_on_coast(centre, [points])[0], centre) > radius * 1.3
+            ):
+                continue
+            points = untangle(
+                open_up(points, centre, radius, bool(region.get("open_near"))), by_area=True
+            )
+            if region.get("open_near") and region.get("despike"):
+                points = despike(points)
         # Islets left out, to open a strait too narrow at the scale.
         if any(contains(cut, at) for at in region.get("drop", [])):
             continue
@@ -919,11 +1072,13 @@ def main() -> None:
     islands.sort(key=lambda island: -abs(area(island["points"])))
 
     places = {}
-    for place, at in region["places"].items():
+    for place, (lon, lat, *offshore) in region["places"].items():
         if place in region.get("exact", []):
-            places[place] = list(project(at))
+            places[place] = list(project((lon, lat)))
             continue
-        places[place] = list(to_sea(project(at), [island["points"] for island in islands]))
+        places[place] = list(
+            to_sea(project((lon, lat)), [island["points"] for island in islands], *offshore)
+        )
 
     width, height = project((east, north))
     out = {

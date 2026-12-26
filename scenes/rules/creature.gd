@@ -159,8 +159,7 @@ func step(dt: float, region: Region, rng: RandomNumberGenerator) -> void:
             # Faster when far behind, slow when close.
             wanted_speed = clampf((gap - keep) * 0.6, 0.0, top)
         Mode.FLEE:
-            var away := (position - target).normalized()
-            aim = position + away * 30.0
+            aim = _flee_aim(region)
             wanted_speed = top
         Mode.CIRCLE:
             var around := (position - goal).normalized()
@@ -190,6 +189,23 @@ func step(dt: float, region: Region, rng: RandomNumberGenerator) -> void:
     if waiting:
         wanted_speed = minf(wanted_speed, 0.4)
     _steer(dt, region, aim, wanted_speed)
+
+
+## Away from the target; with the coast behind, the way nearest to away
+## that leads on through water (along the coast, or, cornered, past the one
+## it flees), rather than into it.
+func _flee_aim(region: Region) -> Vector2:
+    var away := (position - target).normalized()
+    if away == Vector2.ZERO:
+        away = forward()
+    for turn: float in [0.0, 0.5, -0.5, 1.0, -1.0, 1.5, -1.5, 2.0, -2.0, 2.5, -2.5, 2.9, -2.9]:
+        var way := away.rotated(turn)
+        if (
+            region.distance(position + way * 20.0) > 4.0
+            and region.clear_line(position, position + way * 20.0, 2.0)
+        ):
+            return position + way * 30.0
+    return position + away * 30.0
 
 
 func _next_on_way(region: Region, to: Vector2) -> Vector2:

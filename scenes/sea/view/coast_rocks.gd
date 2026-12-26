@@ -77,7 +77,9 @@ static func noise_volume() -> ImageTexture3D:
     return _noise_volume
 
 
-func build(region: Region, islands: Islands) -> void:
+## The boulders keep clear of `stairs` ([foot, out, width], Sights.stairs):
+## none on the steps nor in the water in front of them.
+func build(region: Region, islands: Islands, stairs: Array[Array] = []) -> void:
     var material := stone_material()
     for shape in SHAPES:
         _shapes.append(boulder(shape))
@@ -126,8 +128,10 @@ func build(region: Region, islands: Islands) -> void:
                     )
                     if region.distance(spot) + size * 0.45 > REACH:
                         continue
-                    # Not in the stone of a pier.
+                    # Not in the stone of a pier, nor on the stairs.
                     if region.on_pier(spot, size * 0.5 + 0.5):
+                        continue
+                    if _on_stairs(spot, size, stairs):
                         continue
                     var turn := Basis(Vector3.UP, rng.randf() * TAU)
                     var tilt := Basis(Vector3(1, 0, 0), rng.randf_range(-0.3, 0.3))
@@ -357,3 +361,19 @@ static func _sphere(divisions: int) -> Array:
         faces[f + 1] = faces[f + 2]
         faces[f + 2] = first
     return [vertices, faces]
+
+
+## Whether a boulder this big at `spot` would lie on stairs or in the water in
+## front of them (`stairs`: [foot, out, width]).
+static func _on_stairs(spot: Vector2, size: float, stairs: Array[Array]) -> bool:
+    for one: Array in stairs:
+        var foot: Vector2 = one[0]
+        if spot.distance_squared_to(foot) > 400.0:
+            continue
+        var out: Vector2 = one[1]
+        var from_foot := spot - foot
+        var along := from_foot.dot(out)
+        var across := absf(from_foot.dot(Vector2(-out.y, out.x)))
+        if across < float(one[2]) * 0.5 + size * 0.5 + 0.8 and along > -12.0 and along < 6.0:
+            return true
+    return false

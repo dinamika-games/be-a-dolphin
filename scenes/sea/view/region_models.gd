@@ -23,6 +23,7 @@ const FILES := {
     "krapanj_divers": "missions/sponge_boat",
     "sibenik_ferry": "boats/ferry_07_coastal_passenger_ferry",
     "sailing_sibenik": "boats/sailboat_01_cruising_sloop",
+    "nina": "wooden_pasara_1",
     # Chapter 3: Vis and Biševo, Dubrovnik and Mljet.
     # PLACEHOLDER(mission-assets): Medi, Sokolica, the devil ray, the sunfish,
     # the fin whale, Murina, the falkuša, the kayaks, the carrack, the pilot

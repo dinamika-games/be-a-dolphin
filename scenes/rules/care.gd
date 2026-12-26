@@ -45,13 +45,21 @@ func _init(region: Region, places: Array[String]) -> void:
         if not region.has_place(place):
             continue
         var at := region.place(place)
-        # Onto the coast as drawn.
+        # Towards the coast, then onto the nearest point of it as drawn (the
+        # land of the rules, by its pixels, may turn the way near a spit).
         for k in 40:
             var off := region.coast_distance(at)
             if absf(off) < 0.2:
                 break
+            var on := region.coast_point(at)
+            if on != Vector2.INF:
+                at = on
+                break
             at -= region.away_from_coast(at) * clampf(off, -3.0, 3.0)
-        var out := region.away_from_coast(at)
+        # Out towards the place (at sea), or away from the land of the rules.
+        var out := (region.place(place) - at).normalized()
+        if out == Vector2.ZERO or region.coast_distance(at + out) < 0.0:
+            out = region.away_from_coast(at)
         # Out on the water, off the land of the rules too (on its grid).
         var sea := at + out * VET_OUT
         for k in 12:

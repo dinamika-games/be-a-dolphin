@@ -11,8 +11,22 @@ extends MissionStep
 @export var pods: Array[String] = []
 
 
+## What the step keeps while it runs.
+class State:
+    extends StepState
+
+    ## The group waiting at each place.
+    var groups: Array[Array] = []
+    ## The groups called (indices into groups).
+    var called: Array[int] = []
+
+
+func new_state() -> StepState:
+    return State.new()
+
+
 func begin(world: World, run: MissionRun) -> void:
-    var groups: Array = []
+    var groups: Array[Array] = []
     for place_id in places:
         var members: Array[Creature] = []
         for k in group:
@@ -26,13 +40,13 @@ func begin(world: World, run: MissionRun) -> void:
             dolphin.mode = Creature.Mode.IDLE
             members.append(dolphin)
         groups.append(members)
-    run.state["groups"] = groups
-    run.state["called"] = []
+    _state(run).groups = groups
+    _state(run).called = []
 
 
 func update(world: World, run: MissionRun, _dt: float) -> bool:
-    var groups: Array = run.state["groups"]
-    var called: Array = run.state["called"]
+    var groups: Array = _state(run).groups
+    var called: Array = _state(run).called
     for k in groups.size():
         if called.has(k):
             continue
@@ -50,8 +64,8 @@ func update(world: World, run: MissionRun, _dt: float) -> bool:
 
 
 func target(world: World, run: MissionRun) -> Vector2:
-    var groups: Array = run.state.get("groups", [])
-    var called: Array = run.state.get("called", [])
+    var groups: Array = _state(run).groups
+    var called: Array = _state(run).called
     var best := Vector2.INF
     for k in groups.size():
         if called.has(k):
@@ -70,12 +84,16 @@ func target(world: World, run: MissionRun) -> Vector2:
 
 
 func objective_text(_world: World, run: MissionRun) -> String:
-    var called: Array = run.state.get("called", [])
+    var called: Array = _state(run).called
     return tr(objective).format({"called": called.size(), "groups": places.size()})
 
 
 func finish(world: World, run: MissionRun) -> void:
-    for members: Array in run.state.get("groups", []):
+    for members: Array in _state(run).groups:
         for member: Creature in members:
             member.home = world.region.place(home)
             world.send_home(member)
+
+
+func _state(run: MissionRun) -> State:
+    return run.state as State

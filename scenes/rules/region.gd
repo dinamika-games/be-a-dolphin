@@ -28,33 +28,69 @@ const SHELF := 260.0
 const COAST_HEIGHT := 2.5
 const SLOPE := 0.14
 const TOP := 55.0
-## The stone piers of the harbours are laid at the towns of the region's data
-## (RegionData.towns: TownData.piers along its coast within TownData.pier_reach),
-## ... each of one of these kinds (the models pier, pier_2 to pier_6 of the
-## view, in this order): how long, half as wide, and the head at the end
-## (how long, half as wide; a T for pier_6).
 ## The squares near a pier (_measure_piers) count a margin up to this.
 const PIER_CELL_MARGIN := 8.0
-const PIER_KINDS: Array[Array] = [
-    [20.0, 2.6, 0.0, 0.0],
-    [20.0, 3.0, 0.0, 0.0],
-    [20.0, 3.4, 0.0, 0.0],
-    [16.0, 3.35, 0.0, 0.0],
-    [24.0, 3.35, 0.0, 0.0],
-    [20.0, 2.05, 6.0, 6.05],
-]
 ## A pier starts this far inland of the coast, and keeps this far from the
 ## places (where the characters wait) and from the other piers.
 const PIER_IN := 4.0
 const PIER_CLEAR := 30.0
 const PIER_APART := 45.0
 
+
+## A kind of stone pier: how long, half as wide, and the head at the end (how
+## long, half as wide; a T for pier_6).
+class PierKind:
+    var length: float
+    var half_wide: float
+    var head_length: float
+    var head_half_wide: float
+
+    func _init(long: float, half: float, head_long: float, head_half: float) -> void:
+        length = long
+        half_wide = half
+        head_length = head_long
+        head_half_wide = head_half
+
+
+## A stone pier laid at a town (_lay_piers): from its root on the coast out
+## along `out`, of a kind (an index of pier_kinds, and of the view's models).
+class Pier:
+    var root: Vector2
+    var out: Vector2
+    var kind: int
+
+    func _init(from: Vector2, toward: Vector2, of_kind: int) -> void:
+        root = from
+        out = toward
+        kind = of_kind
+
+    func shape() -> PierKind:
+        return Region.pier_kinds[kind]
+
+
+## The stone piers of the harbours are laid at the towns of the region's data
+## (RegionData.towns: TownData.piers along its coast within TownData.pier_reach),
+## each of one of these kinds (the models pier, pier_2 to pier_6 of the view,
+## in this order).
+static var pier_kinds: Array[PierKind] = [
+    PierKind.new(20.0, 2.6, 0.0, 0.0),
+    PierKind.new(20.0, 3.0, 0.0, 0.0),
+    PierKind.new(20.0, 3.4, 0.0, 0.0),
+    PierKind.new(16.0, 3.35, 0.0, 0.0),
+    PierKind.new(24.0, 3.35, 0.0, 0.0),
+    PierKind.new(20.0, 2.05, 6.0, 6.05),
+]
 ## Counting the costly questions (dev/missions/profile_step.gd): on, `calls`
 ## counts how often each is asked.
 static var profiling := false
 static var calls := {}
 ## No pier near (on_pier).
 static var _no_piers := PackedInt32Array()
+
+## For tools that build many worlds without playing them (play_mission.gd
+## --setup-only): each region is loaded once and shared.
+static var reuse := false
+static var _loaded := {}
 
 var id := ""
 var half_size := Vector2.ZERO
@@ -65,9 +101,9 @@ var island_names := PackedStringArray()
 ## The places of the missions: id -> Vector2.
 var places: Dictionary = {}
 ## The piers: where each starts (PIER_IN inland), the direction out to sea,
-## and its kind (of PIER_KINDS). They are land to the swimmers (is_land) but
+## and its kind (of pier_kinds). They are land to the swimmers (is_land) but
 ## not to the distances and the way by water, which go round the coasts only.
-var piers: Array[Dictionary] = []
+var piers: Array[Pier] = []
 ## The towns whose harbours have piers: [place, how many, within what reach].
 var pier_towns: Array[Array] = []
 
@@ -94,6 +130,15 @@ var _land_height := 0
 
 
 static func load_region(region_id: String) -> Region:
+    if reuse and _loaded.has(region_id):
+        return _loaded[region_id]
+    var region := _load_region(region_id)
+    if reuse:
+        _loaded[region_id] = region
+    return region
+
+
+static func _load_region(region_id: String) -> Region:
     var region := Region.new()
     region.id = region_id
     var text := FileAccess.get_file_as_string("%s/%s/coast.json" % [DIRECTORY, region_id])
@@ -114,12 +159,13 @@ static func load_region(region_id: String) -> Region:
         var at: Array = places_data[place]
         region.places[place] = Vector2(float(at[0]), float(at[1]))
     region._rasterize()
+    region._file_edges()
+    region._fill_thin_land()
     region._measure()
     region._build_nav()
     # A place deep in a narrow bay moves out to where the way by water reaches it.
     for place: String in region.places:
         region.places[place] = region.to_sea(region.places[place], NAV_CLEARANCE + GRID * 0.5)
-    region._file_edges()
     region.pier_towns = pier_towns_of(region_id)
     region._lay_piers()
     return region
@@ -156,6 +202,26 @@ func is_land(point: Vector2) -> bool:
         return false
     # (The land's bytes, not get_pixel: asked hundreds of times a frame.)
     return _land_bytes[pixel.y * _land_width + pixel.x] >= 128 or on_pier(point)
+
+
+## The nearest point of the coast as drawn, within NEAR_COAST; else INF.
+func coast_point(point: Vector2) -> Vector2:
+    var square := Vector2i(floori(point.x / GRID), floori(point.y / GRID))
+    var nearest := Vector2.INF
+    for key: int in _edges.get(square, PackedInt32Array()):
+        @warning_ignore("integer_division")
+        var ring := islands[key / EDGE_KEY]
+        var i := key % EDGE_KEY
+        var on := Geometry2D.get_closest_point_to_segment(
+            point, ring[i], ring[(i + 1) % ring.size()]
+        )
+        if nearest == Vector2.INF or point.distance_to(on) < point.distance_to(nearest):
+            nearest = on
+    return (
+        nearest
+        if nearest != Vector2.INF and point.distance_to(nearest) <= NEAR_COAST
+        else Vector2.INF
+    )
 
 
 ## The exact distance to the coast as drawn (the rings of the islands):
@@ -266,16 +332,18 @@ func on_pier(point: Vector2, margin: float = 0.0) -> bool:
         if point.distance_squared_to(_pier_roots[k]) > reach * reach:
             continue
         var pier := piers[k]
-        var kind: Array = PIER_KINDS[pier["kind"]]
-        var off: Vector2 = point - pier["root"]
-        var out: Vector2 = pier["out"]
-        var along := off.dot(out)
-        if along < -margin or along > float(kind[0]) + margin:
+        var kind := pier.shape()
+        var off := point - pier.root
+        var along := off.dot(pier.out)
+        if along < -margin or along > kind.length + margin:
             continue
-        var across := absf(off.cross(out))
-        if across <= float(kind[1]) + margin:
+        var across := absf(off.cross(pier.out))
+        if across <= kind.half_wide + margin:
             return true
-        if along >= float(kind[0]) - float(kind[2]) - margin and across <= float(kind[3]) + margin:
+        if (
+            along >= kind.length - kind.head_length - margin
+            and across <= kind.head_half_wide + margin
+        ):
             return true
     return false
 
@@ -288,9 +356,9 @@ func _measure_piers() -> void:
     _pier_reach.clear()
     _pier_cells.clear()
     for pier in piers:
-        var kind: Array = PIER_KINDS[pier["kind"]]
-        var root: Vector2 = pier["root"]
-        var reach := Vector2(float(kind[0]), maxf(float(kind[1]), float(kind[3]))).length()
+        var kind := pier.shape()
+        var root := pier.root
+        var reach := Vector2(kind.length, maxf(kind.half_wide, kind.head_half_wide)).length()
         _pier_roots.append(root)
         _pier_reach.append(reach)
         var out := reach + PIER_CELL_MARGIN
@@ -452,6 +520,17 @@ func way_length(a: Vector2, b: Vector2) -> float:
     return total
 
 
+## Whether there is a way by water from a to b at all (`way` falls back to a
+## partial way, then the straight line, when there is none: a lake, a bay
+## closed by a pier). For dev/missions/check_missions.gd.
+func reaches(a: Vector2, b: Vector2) -> bool:
+    if clear_line(a, b):
+        return true
+    var from := _nearest_open(_cell_of(a))
+    var to := _nearest_open(_cell_of(b))
+    return from == to or not _nav.get_id_path(from, to, false).is_empty()
+
+
 ## The nearest point at sea at least `clearance` from the coast.
 func to_sea(point: Vector2, clearance: float = NAV_CLEARANCE) -> Vector2:
     if distance(point) >= clearance:
@@ -500,10 +579,10 @@ func _lay_piers() -> void:
         for spot in spots:
             if laid >= count:
                 break
-            var kind := (absi(hash(town)) + laid) % PIER_KINDS.size()
+            var kind := (absi(hash(town)) + laid) % pier_kinds.size()
             var root: Vector2 = spot[0] - spot[1] * PIER_IN
             if _fits_pier(root, spot[1], kind):
-                piers.append({"root": root, "out": spot[1], "kind": kind})
+                piers.append(Pier.new(root, spot[1], kind))
                 laid += 1
 
 
@@ -511,11 +590,11 @@ func _lay_piers() -> void:
 ## (none of the land within some metres beside it and beyond its end), clear
 ## of the places and of the other piers.
 func _fits_pier(root: Vector2, out: Vector2, kind: int) -> bool:
-    var length := float(PIER_KINDS[kind][0])
-    var wide := maxf(float(PIER_KINDS[kind][1]), float(PIER_KINDS[kind][3])) + 8.0
+    var length := pier_kinds[kind].length
+    var wide := maxf(pier_kinds[kind].half_wide, pier_kinds[kind].head_half_wide) + 8.0
     var side := Vector2(-out.y, out.x)
     for pier in piers:
-        if (pier["root"] as Vector2).distance_to(root) < PIER_APART:
+        if pier.root.distance_to(root) < PIER_APART:
             return false
     for place: String in places:
         var p: Vector2 = places[place]
@@ -595,6 +674,49 @@ func _rasterize() -> void:
     _land_bytes = land.get_data()
     _land_width = width
     _land_height = height
+
+
+## Land drawn thinner than a pixel of the land image (a spit, a breakwater:
+## no pixel's middle on it) is no land to `is_land`, and Mira would swim
+## through what the coast shows (dev/rules/test_coast_holes.gd). Along every
+## edge of the coast, where no land is met going in before the land as drawn
+## ends, the pixel just inside is made land.
+func _fill_thin_land() -> void:
+    for ring in islands:
+        var area := 0.0
+        for i in ring.size():
+            area += ring[i].cross(ring[(i + 1) % ring.size()])
+        # Counter-clockwise (area > 0): the land on the left.
+        var winding := 1.0 if area > 0.0 else -1.0
+        for i in ring.size():
+            var a := ring[i]
+            var b := ring[(i + 1) % ring.size()]
+            var length := a.distance_to(b)
+            if length < 0.01:
+                continue
+            var inward := (b - a).orthogonal().normalized() * -winding
+            var samples := maxi(1, ceili(length / (CELL * 0.25)))
+            for k in samples:
+                var at := a.lerp(b, (k + 0.5) / samples)
+                var met := false
+                for depth in range(1, int(CELL * 1.5) + 1):
+                    var point := at + inward * depth
+                    if is_land(point):
+                        met = true
+                        break
+                    if coast_distance(point) > 0.0:
+                        # (Out of the drawn land again: it is thinner.)
+                        break
+                if not met:
+                    var pixel := _land_pixel(at + inward * 0.5)
+                    if (
+                        pixel.x >= 0
+                        and pixel.y >= 0
+                        and pixel.x < _land_width
+                        and pixel.y < _land_height
+                    ):
+                        _land_bytes[pixel.y * _land_width + pixel.x] = 255
+    land.set_data(_land_width, _land_height, false, Image.FORMAT_L8, _land_bytes)
 
 
 ## The distances to the coast on the grid: two passes of a chamfer transform,

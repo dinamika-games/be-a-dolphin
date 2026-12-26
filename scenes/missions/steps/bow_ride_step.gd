@@ -10,15 +10,27 @@ extends MissionStep
 @export var seconds := 12.0
 
 
+## What the step keeps while it runs.
+class State:
+    extends StepState
+
+    ## Seconds ridden so far.
+    var time := 0.0
+
+
+func new_state() -> StepState:
+    return State.new()
+
+
 func begin(world: World, run: MissionRun) -> void:
-    run.state["time"] = 0.0
+    _state(run).time = 0.0
     world.character(boat).set_meta("bow_ridden", true)
 
 
 func update(world: World, run: MissionRun, dt: float) -> bool:
     if Boats.in_bow_wave(world.character(boat), world.swimmer.position):
-        run.state["time"] = float(run.state["time"]) + dt
-    return float(run.state["time"]) >= seconds
+        _state(run).time += dt
+    return _state(run).time >= seconds
 
 
 ## Just ahead of the middle of the bow.
@@ -28,9 +40,13 @@ func target(world: World, _run: MissionRun) -> Vector2:
 
 
 func objective_text(_world: World, run: MissionRun) -> String:
-    var left := maxi(0, ceili(seconds - float(run.state.get("time", 0.0))))
+    var left := maxi(0, ceili(seconds - _state(run).time))
     return tr(objective).format({"seconds": left})
 
 
 func finish(world: World, _run: MissionRun) -> void:
     world.character(boat).remove_meta("bow_ridden")
+
+
+func _state(run: MissionRun) -> State:
+    return run.state as State

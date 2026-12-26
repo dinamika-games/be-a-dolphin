@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/find_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/guide_step.gd" id="4_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+character = "perla"
+place = "volme"
+spread = 30.0
+objective = "Find Perla in the bay of Volme: listen for her."
+speaker = "perla"
+done_lines = Array[String](["{mira}! So many boats here, and children swimming! But I swam round and round, and now I don't know the way out."])
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("4_s")
+companions = Array[String](["perla"])
+to_character = "turtle_hospital"
+speed = 2.5
+objective = "Lead Perla back to the turtle hospital. She is tired: go slowly."
+speaker = "turtle_hospital"
+done_lines = Array[String](["There she is! Not a scratch on her shell. Thank you, {mira}.", "The bay of Paltana is the harbour of two villages, Banjole and Volme. Perla wanted to see both!"])
+
+[resource]
+script = ExtResource("1_s")
+id = "perla_in_volme"
+title = "Perla in the bay of Volme"
+story = false
+giver = "turtle_hospital"
+reputation = 9
+after = "perlas_tag"
+again_after = 300.0
+offer = Array[String](["A lady from Volme called us: a young turtle with a radio on her shell swims round and round in their little harbour. That's Perla!", "Volme is the next bay past Banjole. Find her, and lead her back to us?"])
+xp = 35
+reputation_points = 8
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2")])

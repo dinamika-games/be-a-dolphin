@@ -8,7 +8,8 @@ extends RefCounted
 var mission: Mission = null
 var steps: Array[MissionStep] = []
 var index := 0
-var state: Dictionary = {}
+## What the current step keeps (its MissionStep.new_state).
+var state := StepState.new()
 var time := 0.0
 
 

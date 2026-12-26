@@ -112,6 +112,25 @@ func on_event(event: Dictionary) -> void:
             )
         "peace":
             _toast(tr("The three pods are one again!"), GOLD, 2.5)
+        "show":
+            if int(event["combo"]) >= 2:
+                _toast(
+                    tr("Show x{combo}: {score}").format(
+                        {"combo": event["combo"], "score": event["score"]}
+                    ),
+                    GOLD,
+                    1.0 + 0.15 * minf(float(event["combo"]), 5.0)
+                )
+        "show_over":
+            if event.get("record", false):
+                _toast(tr("Best show: {score}!").format({"score": event["score"]}), GOLD, 2.0)
+        "fond":
+            var group := (
+                tr("The fishermen") if event["group"] == Harbour.FISHERMEN else tr("The sailors")
+            )
+            _toast(tr("{group} like you!").format({"group": group}), SKY, 1.5)
+        "fish_tossed":
+            _toast(tr("A fish from the fishermen!"), SKY)
     if world == null:
         return
 
@@ -144,6 +163,7 @@ func _draw() -> void:
     _draw_arrow(world)
     _draw_portrait(world)
     _draw_map(world)
+    _draw_harbour(world.harbour)
     _draw_missions(world)
     _draw_panel()
     _draw_toasts()
@@ -258,7 +278,7 @@ func _draw_portrait(world: World) -> void:
     # Her standing with the other pods, once she has met them.
     var y := 196.0
     for pod: String in Pods.OTHERS:
-        if int(world.pods.points[pod]) <= 0:
+        if int(world.pods.points.get(pod, 0)) <= 0:
             continue
         var colour: Color = POD_COLOURS[pod]
         _text(
@@ -335,6 +355,76 @@ func _draw_map(world: World) -> void:
         Color.WHITE
     )
     _text(MAP.position + Vector2(8, MAP.size.y - 10), tr("N ↑"), 18, Color(1, 1, 1, 0.8))
+    _draw_sky(world.weather)
+
+
+## In the corner of the map: the sun or the moon, and the wind if it blows,
+## with an arrow where it blows to (north is up, as on the map).
+func _draw_sky(weather: Weather) -> void:
+    var at := MAP.position + Vector2(MAP.size.x - 24.0, MAP.size.y - 24.0)
+    draw_circle(at, 17.0, Color(0, 0, 0, 0.45))
+    if weather.is_day():
+        draw_circle(at, 10.0, GOLD)
+        for k in 8:
+            var ray := Vector2.from_angle(TAU * k / 8.0)
+            draw_line(at + ray * 12.0, at + ray * 15.0, GOLD, 2.0)
+    else:
+        # A crescent: the moon, with a bite of the night out of it.
+        draw_circle(at, 11.0, Color(0.92, 0.94, 1.0))
+        draw_circle(at + Vector2(5.0, -3.0), 9.5, Color(0.05, 0.08, 0.18))
+    if weather.kind == "calm" or weather.strength < 0.2:
+        return
+    var name := tr("Bura") if weather.kind == "bura" else tr("Jugo")
+    _text(at + Vector2(-110.0, 7.0), name, 20, Color.WHITE, 80.0, HORIZONTAL_ALIGNMENT_RIGHT)
+    var to: Vector2 = Weather.WINDS[weather.kind]
+    var arrow := Vector2(to.x, -to.y)
+    var from := at + Vector2(-56.0, -26.0)
+    draw_line(from - arrow * 12.0, from + arrow * 12.0, Color.WHITE, 3.0)
+    var side := Vector2(-arrow.y, arrow.x)
+    draw_colored_polygon(
+        PackedVector2Array(
+            [from + arrow * 18.0, from + arrow * 8.0 + side * 6.0, from + arrow * 8.0 - side * 6.0]
+        ),
+        Color.WHITE
+    )
+
+
+## Under the map: how cross the fishermen are (a red fish for each mark of
+## heat, fading), and the show going on, with its combo.
+func _draw_harbour(harbour: Harbour) -> void:
+    var y := MAP.end.y + 18.0
+    if harbour.heat > 0.0:
+        _text(Vector2(MAP.position.x, y + 8.0), tr("Fishermen"), 20, Color.WHITE, 110.0)
+        for k in int(Harbour.MOST_HEAT):
+            var lit := clampf(harbour.heat - k, 0.0, 1.0)
+            var at := Vector2(MAP.position.x + 140.0 + k * 40.0, y)
+            _fish_mark(at, Color(1.0, 0.35, 0.3, 0.25 + 0.75 * lit))
+        y += 34.0
+    if harbour.is_showing():
+        _text(
+            Vector2(MAP.position.x, y + 8.0),
+            tr("Show x{combo}   {score}").format(
+                {"combo": harbour.show_combo, "score": harbour.show_score}
+            ),
+            24,
+            GOLD,
+            MAP.size.x
+        )
+
+
+## A small fish facing right, its middle at `at`.
+func _fish_mark(at: Vector2, colour: Color) -> void:
+    var body := PackedVector2Array()
+    for k in 12:
+        var a := TAU * k / 12.0
+        body.append(at + Vector2(cos(a) * 13.0, sin(a) * 6.5))
+    draw_colored_polygon(body, colour)
+    draw_colored_polygon(
+        PackedVector2Array(
+            [at + Vector2(-10.0, 0.0), at + Vector2(-19.0, -7.0), at + Vector2(-19.0, 7.0)]
+        ),
+        colour
+    )
 
 
 func _on_map(point: Vector2, mira: Vector2, middle: Vector2, scale: float) -> Vector2:

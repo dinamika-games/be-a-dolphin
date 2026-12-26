@@ -49,6 +49,9 @@ const ESCORT_FROM_STEP := 10
 ## step, and keep clear only of each other's bodies, not of each other's ways.
 const OUT_OF_SIGHT := 400.0
 const OUT_OF_SIGHT_EVERY := 4
+## Fish are drawn only this near (FishViews.REACH, 160 m, and a margin):
+## farther they swim their circles in coarser steps, as the creatures do.
+const FISH_SEEN := 200.0
 ## Things lying in the sea are picked up this near.
 const PICK_NEAR := 3.5
 
@@ -83,9 +86,12 @@ var characters: Dictionary = {}  # id -> Creature
 var creatures: Array[Creature] = []
 var shoals: Array[Shoal] = []
 var fish: Array[Fish] = []
+## How many shoals the pod herded to a hungry Mira (or partner) are still
+## swimming: their fish never come back (`back` 1.0e9), and they go once eaten.
+var pod_shoals := 0
 ## Things in the sea: {"kind", "id", "position"}; "litter" or a treasure's id;
 ## with "stays", only to be counted, not taken (CollectStep.take).
-var things: Array[Dictionary] = []
+var things: Array[Thing] = []
 ## The jellyfish and the seahorses.
 var drifters: Drifters
 ## The treasure Mira carries in her beak ("" none).
@@ -105,6 +111,10 @@ var sharks: Sharks
 var boats: Boats
 ## The sea caves and the rock arches.
 var caves: Caves
+## The time of day and the weather.
+var weather := Weather.new()
+## What the people of the harbours think of Mira, and her shows by the boats.
+var harbour := Harbour.new()
 
 var _swum_for_xp := 0.0
 var _steps := 0
@@ -116,6 +126,7 @@ var _lap_at := 0
 func _init(region_data: RegionData, missions: Array[Mission], seed_value: int = 1) -> void:
     data = region_data
     rng.seed = seed_value
+    weather.seed_value = seed_value
     region = Region.load_region(data.id)
     runner = MissionRunner.new(missions)
     runner.region = data.id
@@ -134,9 +145,7 @@ func _init(region_data: RegionData, missions: Array[Mission], seed_value: int = 
     for ground in data.grounds:
         spawn_shoal(ground.fish, region.place(ground.place), ground.count, false, ground.radius)
     for treasure in data.treasures:
-        things.append(
-            {"kind": "treasure", "id": treasure.id, "position": region.place(treasure.place)}
-        )
+        things.append(Thing.new("treasure", treasure.id, region.place(treasure.place)))
     drifters = Drifters.new(region, data, rng)
     care = Care.new(region, data.vets)
     drifters.clear_weevers_near(region, care.spots(), Care.NO_WEEVERS)
@@ -164,7 +173,8 @@ func step(dt: float, supermans: int, player_bank: float, holding: bool) -> void:
     if update_reputation_ceiling() > 0:
         event("reputation_step", {"step": reputation.step(), "name": reputation.step_name()})
     remark_left = maxf(0.0, remark_left - dt)
-    _lap("reputation")
+    weather.step(self, dt)
+    _lap("reputation, weather")
     if talk.step(self, dt, supermans, player_bank):
         # While talking she glides on, straight.
         supermans = 0
@@ -213,6 +223,9 @@ func step(dt: float, supermans: int, player_bank: float, holding: bool) -> void:
         event("stroke", {"at": swimmer.position})
         _lunge()
     var was_leaping := swimmer.is_leaping()
+    swimmer.drift = (
+        weather.push(region, swimmer.position, time) if phase == Phase.SWIM else Vector2.ZERO
+    )
     swimmer.step(dt, caves.walls(), player_bank, holding)
     if phase == Phase.TREAT:
         # Held by the veterinarian.
@@ -240,7 +253,8 @@ func step(dt: float, supermans: int, player_bank: float, holding: bool) -> void:
     _step_things()
     _lap("tag, sharks, things")
     boats.step(self, dt)
-    _lap("boats")
+    harbour.step(self, dt)
+    _lap("boats, harbour")
     _find_places()
     runner.step(self, dt)
     _lap("missions")
@@ -365,9 +379,9 @@ func nearest_fish(kind: String, from: Vector2, within: float) -> Fish:
 func nearest_thing(kind: String, from: Vector2) -> Vector2:
     var best := Vector2.INF
     for thing in things:
-        var at: Vector2 = thing["position"]
+        var at := thing.position
         if (
-            thing["kind"] == kind
+            thing.kind == kind
             and (best == Vector2.INF or at.distance_to(from) < best.distance_to(from))
         ):
             best = at
@@ -450,7 +464,7 @@ func scatter(kind: String, around: Vector2, count: int, spread: float) -> void:
         var at := region.to_sea(
             around + Vector2.from_angle(rng.randf() * TAU) * spread * rng.randf_range(0.3, 1.0), 4.0
         )
-        things.append({"kind": kind, "id": kind, "position": at})
+        things.append(Thing.new(kind, kind, at))
 
 
 ## Mira whistles, and those who hear come (the sound and a ring on the screen).
@@ -497,20 +511,28 @@ func mission_done(mission: Mission) -> void:
 
 
 ## The way the arrow points now (Vector2.INF: none), and whether it is vague.
+## A child in the water first (they wait only so long); then the missions; a
+## treasure Mira carries only when no mission points anywhere. A treasure
+## picked up on the way of a step (the bell by Mali's rock) used to turn the
+## arrow away from the step, a kilometre off, and the step never ended.
 func target() -> Vector2:
     if phase != Phase.SWIM:
         return swimmer.autopilot_to if phase == Phase.FLEE else Vector2.INF
     if boats.target() != Vector2.INF:
         return boats.target()
-    if carrying != "":
+    var mission := runner.target(self)
+    if mission == Vector2.INF and carrying != "":
         var treasure := _treasure(carrying)
         return character(treasure.recipient).position
-    return runner.target(self)
+    return mission
 
 
 func is_target_vague() -> bool:
     return (
-        phase == Phase.SWIM and boats.castaway == null and carrying == "" and runner.is_vague(self)
+        phase == Phase.SWIM
+        and boats.castaway == null
+        and (carrying == "" or runner.target(self) != Vector2.INF)
+        and runner.is_vague(self)
     )
 
 
@@ -532,6 +554,7 @@ func count(counter: String, amount: int = 1) -> void:
 func event(kind: String, details: Dictionary = {}) -> void:
     details["kind"] = kind
     events.append(details)
+    harbour.notice(self, details)
 
 
 # --- Saving -----------------------------------------------------------------------
@@ -586,12 +609,12 @@ func _lunge() -> void:
 
 func _catch(one: Fish) -> void:
     one.catch()
-    var kind: Dictionary = Fish.KINDS[one.kind]
-    hunger.eat(float(kind["food"]))
+    var kind := Fish.kind_of(one.kind)
+    hunger.eat(kind.food)
     count("caught")
     count("caught:" + one.kind)
     event("caught", {"fish": one.kind, "at": one.position})
-    reward(int(kind["xp"]), 0, "Fish")
+    reward(kind.xp, 0, "Fish")
 
 
 func _fed_by_pod() -> void:
@@ -601,6 +624,7 @@ func _fed_by_pod() -> void:
     )
     for one in school.fish:
         one.back = 1.0e9
+    pod_shoals += 1
     remark("luna", tr("The pod herds a shoal to you. Eat, little one, but learn to hunt!"), 7.0)
     event("fed_by_pod", {"lost_steps": lost})
 
@@ -691,14 +715,31 @@ func _step_fish(dt: float) -> void:
     for shoal in shoals:
         shoal.step(dt, region, swimmer.position)
         shoal.school(dt, swimmer.position, swimmer.forward(), rng)
-    for one in fish:
-        one.step(dt, region, swimmer.position, rng)
-    # The shoals the pod herded to a hungry Mira do not come back.
+    # (Many grounds since the hunger walk, dev/missions/hunger_walk.gd: a
+    # few hundred fish in a region, most of them out of sight.)
+    var far := FISH_SEEN * FISH_SEEN
+    for k in fish.size():
+        var one := fish[k]
+        if one.position.distance_squared_to(swimmer.position) < far:
+            one.step(dt, region, swimmer.position, rng)
+        elif (_steps + k) % OUT_OF_SIGHT_EVERY == 0:
+            one.step(dt * OUT_OF_SIGHT_EVERY, region, swimmer.position, rng)
+    # The shoals the pod herded to a hungry Mira do not come back (looked for
+    # only while there are some: the filters ask every fish).
+    if pod_shoals == 0:
+        return
     shoals = shoals.filter(
         func(s: Shoal) -> bool:
             return s.fish.any(func(f: Fish) -> bool: return f.alive or f.back < 1.0e8)
     )
     fish = fish.filter(func(f: Fish) -> bool: return f.alive or f.back < 1.0e8)
+    pod_shoals = (
+        shoals
+        . filter(
+            func(s: Shoal) -> bool: return s.fish.any(func(f: Fish) -> bool: return f.back > 1.0e8)
+        )
+        . size()
+    )
 
 
 func _tag_over() -> void:
@@ -710,15 +751,15 @@ func _tag_over() -> void:
 
 
 func _step_things() -> void:
-    for thing: Dictionary in things.duplicate():
-        var at: Vector2 = thing["position"]
+    for thing: Thing in things.duplicate():
+        var at := thing.position
         if at.distance_to(swimmer.position) > PICK_NEAR or swimmer.is_leaping():
             continue
         # Only to be counted (CollectStep.take), not taken.
-        if thing.get("stays", false):
+        if thing.stays:
             continue
-        if thing["kind"] == "treasure":
-            var treasure := _treasure(str(thing["id"]))
+        if thing.kind == "treasure":
+            var treasure := _treasure(thing.id)
             if carrying != "" or reputation.step() < treasure.reputation:
                 continue
             carrying = treasure.id
@@ -732,8 +773,8 @@ func _step_things() -> void:
             )
         else:
             things.erase(thing)
-            count("picked:" + str(thing["kind"]))
-            event("picked", {"thing": thing["kind"]})
+            count("picked:" + thing.kind)
+            event("picked", {"thing": thing.kind})
             reward(2, 0, "Litter")
     if carrying != "":
         var treasure := _treasure(carrying)

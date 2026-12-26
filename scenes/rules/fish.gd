@@ -5,20 +5,39 @@ extends RefCounted
 ## shoal and flees when Mira comes near. A caught fish comes back after a while,
 ## where its shoal lives.
 
-## What each kind of fish is: its speed (metres per second), how much it fills
-## Mira, how much experience it gives, and how long until it comes back.
-const KINDS := {
-    "mullet": {"speed": 3.5, "food": 0.3, "xp": 3, "back": 50.0, "length": 0.35},
-    "sea_bream": {"speed": 3.8, "food": 0.3, "xp": 3, "back": 50.0, "length": 0.3},
-    "sardine": {"speed": 4.5, "food": 0.12, "xp": 1, "back": 25.0, "length": 0.15},
-    "garfish": {"speed": 5.0, "food": 0.25, "xp": 4, "back": 60.0, "length": 0.6},
-    "flatfish": {"speed": 2.5, "food": 0.3, "xp": 3, "back": 60.0, "length": 0.3},
-    "hake": {"speed": 3.5, "food": 0.4, "xp": 5, "back": 70.0, "length": 0.5},
-    # The dentex of the far islands (Vis): fast and clever, the hunters' fish.
-    "dentex": {"speed": 4.8, "food": 0.45, "xp": 6, "back": 80.0, "length": 0.6},
-}
 ## A fish notices Mira this near, and flees.
 const NOTICE := 8.0
+
+
+## What each kind of fish is: its speed (metres per second), how much it fills
+## Mira, how much experience it gives, how long until it comes back (seconds),
+## and how long it is (metres).
+class Kind:
+    var speed: float
+    var food: float
+    var xp: int
+    var back: float
+    var length: float
+
+    func _init(top: float, fills: float, experience: int, comes_back: float, long: float) -> void:
+        speed = top
+        food = fills
+        xp = experience
+        back = comes_back
+        length = long
+
+
+## Kind name -> Kind.
+static var kinds: Dictionary = {
+    "mullet": Kind.new(3.5, 0.3, 3, 50.0, 0.35),
+    "sea_bream": Kind.new(3.8, 0.3, 3, 50.0, 0.3),
+    "sardine": Kind.new(4.5, 0.12, 1, 25.0, 0.15),
+    "garfish": Kind.new(5.0, 0.25, 4, 60.0, 0.6),
+    "flatfish": Kind.new(2.5, 0.3, 3, 60.0, 0.3),
+    "hake": Kind.new(3.5, 0.4, 5, 70.0, 0.5),
+    # The dentex of the far islands (Vis): fast and clever, the hunters' fish.
+    "dentex": Kind.new(4.8, 0.45, 6, 80.0, 0.6),
+}
 
 var kind := "mullet"
 var position := Vector2.ZERO
@@ -48,7 +67,7 @@ func step(dt: float, region: Region, mira: Vector2, rng: RandomNumberGenerator) 
             )
         return
     phase += dt * 0.35
-    var fast: float = KINDS[kind]["speed"]
+    var fast := (kinds[kind] as Kind).speed
     var aim := anchor + Vector2(cos(phase), sin(phase * 1.3)) * radius
     var wanted := fast * 0.3
     var to_mira := position - mira
@@ -74,4 +93,12 @@ func step(dt: float, region: Region, mira: Vector2, rng: RandomNumberGenerator) 
 
 func catch() -> void:
     alive = false
-    back = KINDS[kind]["back"]
+    # (A fish of a shoal the pod herded to a hungry dolphin, `back` 1.0e9,
+    # never comes back: World._step_fish drops it.)
+    if back < 1.0e8:
+        back = (kinds[kind] as Kind).back
+
+
+## The kind of fish of that name, null if there is none.
+static func kind_of(name: String) -> Kind:
+    return kinds.get(name)

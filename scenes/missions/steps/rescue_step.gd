@@ -16,11 +16,26 @@ const TOWED := 5.0
 const SAFE_NEAR := 15.0
 ## Mira turns back for them when they are this far behind.
 const LEFT_BEHIND := 30.0
-## What each looks like and how long it is.
-const KINDS := {
-    "child": ["person", 1.2, "A child in the water"],
-    "adult": ["person", 1.8, "Somebody in the water"],
-    "vulture": ["vulture", 1.1, "A young vulture in the water"],
+
+
+## Who is in the water: what they look like (a kind of Creature), how long
+## they are, and what they are called.
+class Who:
+    var kind: String
+    var length: float
+    var name: String
+
+    func _init(looks: String, long: float, called: String) -> void:
+        kind = looks
+        length = long
+        name = called
+
+
+## Each `who`, by name.
+static var kinds: Dictionary = {
+    "child": Who.new("person", 1.2, "A child in the water"),
+    "adult": Who.new("person", 1.8, "Somebody in the water"),
+    "vulture": Who.new("vulture", 1.1, "A young vulture in the water"),
 }
 
 ## Who: "child" (the castaway), "adult" (a fisherman, a kayaker) or "vulture".
@@ -34,8 +49,21 @@ const KINDS := {
 @export var count := 1
 
 
+## What the step keeps while it runs.
+class State:
+    extends StepState
+
+    ## How many are safe, and who is in the water now (null between).
+    var saved := 0
+    var person: Creature = null
+
+
+func new_state() -> StepState:
+    return State.new()
+
+
 func begin(world: World, run: MissionRun) -> void:
-    run.state["saved"] = 0
+    _state(run).saved = 0
     if to_character != "":
         # The boat comes to the place by the way by water, and waits there.
         var boat := world.character(to_character)
@@ -44,7 +72,7 @@ func begin(world: World, run: MissionRun) -> void:
 
 
 func update(world: World, run: MissionRun, _dt: float) -> bool:
-    var person: Creature = run.state["person"]
+    var person: Creature = _state(run).person
     var held := person.has_meta("follows_mira")
     if not held and person.position.distance_to(world.swimmer.position) < HOLD_ON:
         world.follow_mira(person, 2.0, TOWED)
@@ -52,12 +80,12 @@ func update(world: World, run: MissionRun, _dt: float) -> bool:
         return false
     if held and person.position.distance_to(_destination(world)) < _safe_near(world):
         world.creatures.erase(person)
-        run.state.erase("person")
-        run.state["saved"] = int(run.state["saved"]) + 1
+        _state(run).person = null
+        _state(run).saved += 1
         world.count("rescues")
         world.event("rescued", {"at": person.position})
         world.remark("", tr("They're waving at you!"))
-        if int(run.state["saved"]) >= count:
+        if _state(run).saved >= count:
             return true
         _fall_in(world, run)
     return false
@@ -66,7 +94,7 @@ func update(world: World, run: MissionRun, _dt: float) -> bool:
 ## The person, until they hold on (or when they fell far behind); then where
 ## to take them.
 func target(world: World, run: MissionRun) -> Vector2:
-    var person: Creature = run.state.get("person")
+    var person: Creature = _state(run).person
     if person == null:
         return Vector2.INF
     if (
@@ -78,11 +106,11 @@ func target(world: World, run: MissionRun) -> Vector2:
 
 
 func objective_text(_world: World, run: MissionRun) -> String:
-    return tr(objective).format({"saved": int(run.state.get("saved", 0)), "count": count})
+    return tr(objective).format({"saved": _state(run).saved, "count": count})
 
 
 func finish(world: World, run: MissionRun) -> void:
-    var person: Creature = run.state.get("person")
+    var person: Creature = _state(run).person
     if person != null:
         world.creatures.erase(person)
     if to_character != "":
@@ -90,11 +118,11 @@ func finish(world: World, run: MissionRun) -> void:
 
 
 func _fall_in(world: World, run: MissionRun) -> void:
-    var kind: Array = KINDS.get(who, KINDS["child"])
+    var kind: Who = kinds.get(who, kinds["child"])
     var person := Creature.new()
-    person.kind = kind[0]
-    person.length = kind[1]
-    person.name = tr(kind[2])
+    person.kind = kind.kind
+    person.length = kind.length
+    person.name = tr(kind.name)
     var around := world.region.place(place)
     var offset := Vector2.from_angle(world.rng.randf() * TAU) * world.rng.randf_range(0.3, 1.0)
     person.position = world.region.to_sea(around + offset * spread, 4.0)
@@ -103,7 +131,7 @@ func _fall_in(world: World, run: MissionRun) -> void:
     person.cruise = 0.0
     person.temporary = true
     world.creatures.append(person)
-    run.state["person"] = person
+    _state(run).person = person
     world.event("cry", {"at": person.position})
 
 
@@ -117,3 +145,7 @@ func _safe_near(world: World) -> float:
     if to_character != "":
         return 10.0 + world.character(to_character).length * 0.5
     return SAFE_NEAR
+
+
+func _state(run: MissionRun) -> State:
+    return run.state as State

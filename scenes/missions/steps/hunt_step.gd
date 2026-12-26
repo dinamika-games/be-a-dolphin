@@ -9,8 +9,20 @@ extends MissionStep
 @export var place := ""
 
 
+## What the step keeps while it runs.
+class State:
+    extends StepState
+
+    ## How many fish Mira had caught when the step began.
+    var start := 0
+
+
+func new_state() -> StepState:
+    return State.new()
+
+
 func begin(world: World, run: MissionRun) -> void:
-    run.state["start"] = world.caught(fish)
+    _state(run).start = world.caught(fish)
 
 
 func update(world: World, run: MissionRun, _dt: float) -> bool:
@@ -31,4 +43,8 @@ func objective_text(world: World, run: MissionRun) -> String:
 
 
 func _caught(world: World, run: MissionRun) -> int:
-    return world.caught(fish) - int(run.state["start"])
+    return world.caught(fish) - _state(run).start
+
+
+func _state(run: MissionRun) -> State:
+    return run.state as State
