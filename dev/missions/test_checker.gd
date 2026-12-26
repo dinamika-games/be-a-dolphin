@@ -13,6 +13,13 @@ extends SceneTree
 ##   mouth of a harbour on the bot's grid): the checker must find the harbour
 ##   not reached from the open sea (_check_places, by MissionWalk._reach).
 ##
+## * The herd at the Srakane (hunt_at_the_srakane) under the rule it once
+##   had: the shoal pushed straight at the place, over the island; the herd
+##   walk (herd_walk.gd) must find it stuck, and under the rule as it is not.
+## * The free shark during the weevers of Susak: it circles the calves' home
+##   while Mira leads the calves to Susak; the guide check must say so, and
+##   not for a guide of a story mission.
+##
 ## Run with `godot --headless --path . --script dev/missions/test_checker.gd`.
 
 const MissionWalk := preload("res://dev/missions/mission_walk.gd")
@@ -26,6 +33,12 @@ const SOUTH := "nerezine"
 ## A harbour, and the ring round it the sliver of coast shuts (metres).
 const HARBOUR := "veli_losinj"
 const RING := Vector2(90.0, 130.0)
+## The herd: from the fishing ground off the Srakane to the Srakane.
+const HERD_FROM := "fish_21"
+const HERD_TO := "srakane"
+const HERD_RADIUS := 40.0
+const StepChecks := preload("res://dev/missions/step_checks.gd")
+const HerdWalk := preload("res://dev/missions/herd_walk.gd")
 
 var failures := 0
 var _map: MissionWalk = null
@@ -36,6 +49,8 @@ func _initialize() -> void:
     _map = MissionWalk.new(catalog)
     _canal(catalog[0])
     _harbour()
+    _herd()
+    _free_shark(catalog)
     if failures == 0:
         print("PASS test_checker")
     quit(1 if failures > 0 else 0)
@@ -116,6 +131,49 @@ func _open(region: Region, cells: Array[Vector2i]) -> void:
     var nav: AStarGrid2D = region._nav
     for cell in cells:
         nav.set_point_solid(cell, false)
+
+
+func _herd() -> void:
+    var region := _map.region_info("losinj").region
+    var from := region.place(HERD_FROM)
+    var to := region.place(HERD_TO)
+    # (A shoal that does not flee along a coast it is pressed against stuck
+    # under the bot, by how the bot came at it; this walk's Mira does not come
+    # at it so, and the walk cannot show that one.)
+    for one: Array in [["as it is", false, false], ["straight", true, true]]:
+        var problems: Array[String] = []
+        var notes: Array[String] = []
+        HerdWalk.walk(region, from, to, HERD_RADIUS, "herd", problems, notes, one[1])
+        var sticks := problems.any(func(p: String) -> bool: return "shoal" in p)
+        if sticks != one[2]:
+            _fail(
+                (
+                    (
+                        "the herd walk, pushed %s: %s"
+                        % [one[0], "sticks" if sticks else "does not stick"]
+                    )
+                    + " (%s)" % "; ".join(problems)
+                )
+            )
+
+
+func _free_shark(catalog: Array[Mission]) -> void:
+    for mission in catalog:
+        if mission.id not in ["the_weevers_of_susak", "the_ghost_net"]:
+            continue
+        var info := _map.region_info("losinj")
+        var walk := Records.Walk.new()
+        walk.mission = mission
+        walk.region = "losinj"
+        for step in mission.steps:
+            if step is GuideStep:
+                StepChecks.check(_map, walk, step, "guide")
+        var warned := walk.notes.any(func(n: String) -> bool: return "free shark" in n)
+        var wanted := not mission.story
+        if info != null and warned != wanted:
+            _fail(
+                "%s: the free shark %s" % [mission.id, "warned of" if warned else "not warned of"]
+            )
 
 
 func _fail(message: String) -> void:

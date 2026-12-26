@@ -11,6 +11,7 @@ extends SceneTree
 ## The bot answers first or second as told: run with
 ## `godot --headless --path . --script dev/rules/test_choices.gd`.
 
+const Invariants := preload("res://dev/rules/invariants.gd")
 const DT := 1.0 / 30.0
 
 var failures := 0
@@ -27,9 +28,15 @@ func _initialize() -> void:
         var bot := Bot.new("typical", "first" if answer == 0 else "second")
         var asked := false
         var ended_at := Vector2.INF
+        var invariants := Invariants.new()
+        invariants.begin(world)
         while world.time < 600.0 and not world.runner.is_done(mission.id):
             bot.decide(world, DT)
             world.step(DT, bot.supermans, bot.bank, bot.holding)
+            var broken := invariants.failure(world, DT, roundi(world.time / DT))
+            if broken != "":
+                _check(false, "answer %d" % answer + ": " + broken)
+                break
             for event: Dictionary in world.take_events():
                 if str(event["kind"]) == "asked":
                     asked = true

@@ -329,6 +329,132 @@ inland = -30.0
 size = 30.0
 sink = 1.5
 
+[sub_resource type="Resource" id="Resource_fish36"]
+script = ExtResource("3_s")
+fish = "mullet"
+place = "fish_36"
+count = 6
+radius = 18.0
+
+[sub_resource type="Resource" id="Resource_fish37"]
+script = ExtResource("3_s")
+fish = "sea_bream"
+place = "fish_37"
+count = 7
+radius = 18.0
+
+[sub_resource type="Resource" id="Resource_fish38"]
+script = ExtResource("3_s")
+fish = "sardine"
+place = "fish_38"
+count = 8
+radius = 18.0
+
+[sub_resource type="Resource" id="Resource_fish39"]
+script = ExtResource("3_s")
+fish = "mullet"
+place = "fish_39"
+count = 6
+radius = 18.0
+
+[sub_resource type="Resource" id="Resource_fish40"]
+script = ExtResource("3_s")
+fish = "sea_bream"
+place = "fish_40"
+count = 7
+radius = 18.0
+
+[sub_resource type="Resource" id="Resource_fish41"]
+script = ExtResource("3_s")
+fish = "sardine"
+place = "fish_41"
+count = 8
+radius = 18.0
+
+[sub_resource type="Resource" id="Resource_fish42"]
+script = ExtResource("3_s")
+fish = "mullet"
+place = "fish_42"
+count = 6
+radius = 18.0
+
+[sub_resource type="Resource" id="Resource_fish43"]
+script = ExtResource("3_s")
+fish = "sea_bream"
+place = "fish_43"
+count = 7
+radius = 18.0
+
+[sub_resource type="Resource" id="Resource_fish49"]
+script = ExtResource("3_s")
+fish = "mullet"
+place = "fish_49"
+count = 6
+radius = 18.0
+
+[sub_resource type="Resource" id="Resource_fish50"]
+script = ExtResource("3_s")
+fish = "sea_bream"
+place = "fish_50"
+count = 7
+radius = 18.0
+
+[sub_resource type="Resource" id="Resource_fish51"]
+script = ExtResource("3_s")
+fish = "sardine"
+place = "fish_51"
+count = 8
+radius = 18.0
+
+[sub_resource type="Resource" id="Resource_fish52"]
+script = ExtResource("3_s")
+fish = "mullet"
+place = "fish_52"
+count = 6
+radius = 18.0
+
+[sub_resource type="Resource" id="Resource_fish56"]
+script = ExtResource("3_s")
+fish = "mullet"
+place = "fish_56"
+count = 6
+radius = 18.0
+
+[sub_resource type="Resource" id="Resource_fish57"]
+script = ExtResource("3_s")
+fish = "sea_bream"
+place = "fish_57"
+count = 7
+radius = 18.0
+
+[sub_resource type="Resource" id="Resource_fish58"]
+script = ExtResource("3_s")
+fish = "sardine"
+place = "fish_58"
+count = 8
+radius = 18.0
+
+[sub_resource type="Resource" id="Resource_fish59"]
+script = ExtResource("3_s")
+fish = "mullet"
+place = "fish_59"
+count = 6
+radius = 18.0
+
+[sub_resource type="Resource" id="Resource_fish60"]
+script = ExtResource("3_s")
+fish = "sea_bream"
+place = "fish_60"
+count = 7
+radius = 18.0
+
+[sub_resource type="Resource" id="Resource_fish61"]
+script = ExtResource("3_s")
+fish = "mullet"
+place = "fish_61"
+count = 6
+radius = 18.0
+
 [resource]
 script = ExtResource("1_s")
 id = "dubrovnik"
@@ -356,10 +482,11 @@ gorgonians = Dictionary[String, int]({
 "lokrum": 6
 })
 exits = Dictionary[String, String]({
-"vis": "route_vis"
+"vis": "route_vis",
+"kornati": "route_kornati"
 })
 characters = Array[ExtResource("2_s")]([SubResource("Character_pero"), SubResource("Character_visitor_bonaca"), SubResource("Character_ston_turtle"), SubResource("Character_murina"), SubResource("Character_visitor_gull"), SubResource("Character_mljet_rangers"), SubResource("Character_ston_farmer"), SubResource("Character_carrack"), SubResource("Character_harbour_pilot"), SubResource("Character_cruise_ship"), SubResource("Character_kayak_group"), SubResource("Character_lopud_ferry"), SubResource("Character_sailing_dubrovnik"), SubResource("Character_dubrovnik_fishing")])
-grounds = Array[ExtResource("3_s")]([SubResource("Ground_0"), SubResource("Ground_1"), SubResource("Ground_2"), SubResource("Ground_3"), SubResource("Ground_4"), SubResource("Ground_5"), SubResource("Ground_6"), SubResource("Ground_7")])
+grounds = Array[ExtResource("3_s")]([SubResource("Ground_0"), SubResource("Ground_1"), SubResource("Ground_2"), SubResource("Ground_3"), SubResource("Ground_4"), SubResource("Ground_5"), SubResource("Ground_6"), SubResource("Ground_7"), SubResource("Resource_fish36"), SubResource("Resource_fish37"), SubResource("Resource_fish38"), SubResource("Resource_fish39"), SubResource("Resource_fish40"), SubResource("Resource_fish41"), SubResource("Resource_fish42"), SubResource("Resource_fish43"), SubResource("Resource_fish49"), SubResource("Resource_fish50"), SubResource("Resource_fish51"), SubResource("Resource_fish52"), SubResource("Resource_fish56"), SubResource("Resource_fish57"), SubResource("Resource_fish58"), SubResource("Resource_fish59"), SubResource("Resource_fish60"), SubResource("Resource_fish61")])
 treasures = Array[ExtResource("4_s")]([SubResource("Treasure_ragusa_coin")])
 towns = Array[ExtResource("5_s")]([SubResource("Town_pomena"), SubResource("Town_mali_ston_bay"), SubResource("Town_lopud"), SubResource("Town_dubrovnik_old_harbour"), SubResource("Town_gruz"), SubResource("Town_cavtat")])
 lighthouses = Array[ExtResource("6_s")]([SubResource("Light_0")])

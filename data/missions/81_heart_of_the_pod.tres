@@ -7,7 +7,7 @@
 
 [sub_resource type="Resource" id="Res_1"]
 script = ExtResource("3_s")
-places = Array[String](["cikat", "mali_losinj", "krivica", "south_cape"])
+places = Array[String](["cikat", "octopus_rocks", "krivica", "south_cape"])
 pods = Array[String](["cliff", "far", "island", "kornati"])
 group = 3
 home = "outer_coast"

@@ -99,6 +99,19 @@ REGIONS: Dict[str, dict] = {
         # The places of the missions (longitude, latitude); a place on land
         # is moved out to the sea in front of its coast.
         "places": {
+            # Fishing grounds where the hunger walk found Mira running empty.
+            "fish_64": (14.23822, 44.65982),
+            # Fishing grounds where the hunger walk found Mira running empty.
+            "fish_63": (14.24004, 44.64070),
+            # Fishing grounds where the hunger walk found Mira running empty.
+            "fish_62": (14.32334, 44.52838),
+            # Fishing grounds where the hunger walk found Mira running empty.
+            "fish_53": (14.42331, 44.55547),
+            # Fishing grounds where the hunger walk found Mira running empty.
+            "fish_44": (14.33456, 44.54634),
+            "fish_45": (14.36236, 44.57789),
+            "fish_46": (14.42281, 44.53908),
+            "fish_47": (14.22124, 44.53901),
             "veli_losinj": (14.5040, 44.5225),
             "rovenska": (14.5085, 44.5195),
             "veli_losinj_out": (14.5200, 44.5260),
@@ -322,6 +335,8 @@ REGIONS: Dict[str, dict] = {
             # To Vis (chapter 3): beside the route to Lošinj, on the open side,
             # so that a journey through the Kornati is a short swim.
             "route_vis": (15.2050, 43.8380),
+            # From Dubrovnik straight, past Vis (beside the route to Vis).
+            "route_dubrovnik": (15.2050, 43.8218),
             # Fishing grounds where the hunger walk found Mira running empty
             # (dev/missions/hunger_walk.gd): a shoal on the way.
             "fish_4": (15.20492, 43.86568),
@@ -429,6 +444,14 @@ REGIONS: Dict[str, dict] = {
             "Palagruža": [(16.159, 42.958)],
         },
         "places": {
+            # Fishing grounds where the hunger walk found Mira running empty.
+            "fish_54": (16.25931, 43.06983),
+            "fish_55": (16.20418, 42.99232),
+            # Fishing grounds where the hunger walk found Mira running empty.
+            "fish_48": (16.25931, 43.06983),
+            # Fishing grounds where the hunger walk found Mira running empty.
+            "fish_34": (16.02595, 42.98995),
+            "fish_35": (16.22599, 43.07737),
             # Before the harbour of Komiža and its Kaštel, and out of it.
             "komiza": (16.08408, 43.04342),
             "komiza_out": (16.0790, 43.0400),
@@ -512,6 +535,29 @@ REGIONS: Dict[str, dict] = {
             "Šipan": [(17.88, 42.725)],
         },
         "places": {
+            # Fishing grounds where the hunger walk found Mira running empty.
+            "fish_61": (17.77264, 42.71420),
+            # Fishing grounds where the hunger walk found Mira running empty.
+            "fish_59": (17.49654, 42.77748),
+            "fish_60": (17.81166, 42.70526),
+            # Fishing grounds where the hunger walk found Mira running empty.
+            "fish_56": (17.49977, 42.73415),
+            "fish_57": (17.53557, 42.76853),
+            "fish_58": (17.85069, 42.69631),
+            # Fishing grounds where the hunger walk found Mira running empty.
+            "fish_49": (17.46163, 42.73921),
+            "fish_50": (17.57474, 42.75959),
+            "fish_51": (17.88971, 42.68747),
+            "fish_52": (17.80858, 42.65578),
+            # Fishing grounds where the hunger walk found Mira running empty.
+            "fish_36": (17.67538, 42.69383),
+            "fish_37": (17.42173, 42.74622),
+            "fish_38": (18.06209, 42.64317),
+            "fish_39": (17.61376, 42.75064),
+            "fish_40": (17.92844, 42.67809),
+            "fish_41": (18.00179, 42.66020),
+            "fish_42": (17.77675, 42.67303),
+            "fish_43": (17.72599, 42.68305),
             "pomena": (17.3400, 42.7900),
             # At the mouth of the channel of Soline, in the great lake, and by
             # the islet of St Mary.
@@ -534,6 +580,9 @@ REGIONS: Dict[str, dict] = {
             # and the Elafiti, halfway between Pomena and Dubrovnik (at the
             # west end of Mljet, a journey from Dubrovnik is a swim of 5 km).
             "route_vis": (17.72599, 42.68305),
+            # Home to the north-west by the open sea, past Vis without swimming
+            # across it (to the Kornati, as the gull calls Mira home).
+            "route_kornati": (17.70400, 42.68305),
         },
     },
 }

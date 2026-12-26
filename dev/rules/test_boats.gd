@@ -6,6 +6,7 @@ extends SceneTree
 ## coming at her; and the bot gets out of the way of one: run with
 ## `godot --headless --path . --script dev/rules/test_boats.gd`.
 
+const Invariants := preload("res://dev/rules/invariants.gd")
 const DT := 1.0 / 15.0
 ## Every boat goes round its route within this long (seconds of the game) ...
 const ROUTE_TIME := 3600.0
@@ -147,9 +148,15 @@ func _check_bot(data: RegionData) -> void:
             ferry.position + ferry.forward() * (ferry.length * 0.5 + 30.0), 2.0
         )
         world.swimmer.heading = ferry.heading + PI * 0.5
+        var invariants := Invariants.new()
+        invariants.begin(world)
         for k in 60 * 15:
             bot.decide(world, DT)
             world.step(DT, bot.supermans, bot.bank, bot.holding)
+            var broken := invariants.failure(world, DT, roundi(world.time / DT))
+            if broken != "":
+                _check(false, "the ferry, seed %d" % seed_value + ": " + broken)
+                break
         hits += int(world.counters.get("boat_hits", 0))
     _check(hits == 0, "the bot was hit by the ferry %d times of 5" % hits)
 
@@ -157,11 +164,17 @@ func _check_bot(data: RegionData) -> void:
 ## Plays past the first offer (boats do not hurt her while she listens).
 func _past_offer(world: World) -> void:
     var bot := Bot.new("typical")
+    var invariants := Invariants.new()
+    invariants.begin(world)
     for k in 120 * 15:
         if world.conversation == null and k > 30:
             return
         bot.decide(world, DT)
         world.step(DT, bot.supermans, bot.bank, bot.holding)
+        var broken := invariants.failure(world, DT, roundi(world.time / DT))
+        if broken != "":
+            _check(false, "past the offer" + ": " + broken)
+            break
 
 
 func _check(ok: bool, message: String) -> void:

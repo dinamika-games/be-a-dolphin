@@ -7,13 +7,13 @@
 
 [sub_resource type="Resource" id="Res_1"]
 script = ExtResource("3_s")
-place = "outer_coast"
+place = "unije"
 radius = 40.0
-objective = "Swim out off the outer coast, where the two seas meet: Vela and Grom are on their way."
+objective = "Swim out to Unije, where the two seas meet: Vela and Grom are on their way."
 
 [sub_resource type="Resource" id="Res_2"]
 script = ExtResource("4_s")
-place = "outer_coast"
+place = "unije"
 sharks = 3
 between = 10.0
 objective = "Guard the calves of both pods with Vela and Grom: {chased} of {sharks} sharks chased off."

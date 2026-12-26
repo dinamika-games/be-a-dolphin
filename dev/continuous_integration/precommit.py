@@ -14,9 +14,12 @@ import concurrent.futures
 import os
 import pathlib
 import re
+import io
 import subprocess
 import sys
-from typing import Callable, Dict, List, Tuple
+import threading
+import time
+from typing import Callable, Dict, List, Optional, Tuple
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 SOLUTION = "BeADolphin.sln"
@@ -50,15 +53,39 @@ BINARY_SUFFIXES = {
 }
 
 
+# At most this many programs at once, whichever steps and shards start them
+# (set from --jobs in main): the steps run side by side, and some of them
+# fan out again, so the cores are shared here, not per step.
+_SLOTS = threading.BoundedSemaphore(os.cpu_count() or 2)
+
+
+class _StepOutput(io.TextIOBase):
+    """Stdout for the steps run side by side: what a step prints is kept, per
+    thread, and printed in one piece when the step is done."""
+
+    def __init__(self, real: io.TextIOBase) -> None:
+        self.real = real
+        self.local = threading.local()
+
+    def write(self, text: str) -> int:
+        buffer: Optional[io.StringIO] = getattr(self.local, "buffer", None)
+        return (buffer or self.real).write(text)
+
+    def flush(self) -> None:
+        if getattr(self.local, "buffer", None) is None:
+            self.real.flush()
+
+
 def run(cmd: List[str], timeout: float = 1800.0) -> Tuple[int, str]:
-    completed = subprocess.run(
-        cmd,
-        cwd=REPO_ROOT,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT,
-        text=True,
-        timeout=timeout,
-    )
+    with _SLOTS:
+        completed = subprocess.run(
+            cmd,
+            cwd=REPO_ROOT,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+            timeout=timeout,
+        )
     return completed.returncode, completed.stdout
 
 
@@ -145,8 +172,8 @@ def smoke_scenes(args: argparse.Namespace) -> bool:
     scenes = sorted(
         path.relative_to(REPO_ROOT) for path in (REPO_ROOT / "scenes" / "tests").glob("**/*.tscn")
     )
-    passed = True
-    for scene in scenes:
+
+    def one(scene: pathlib.Path) -> Tuple[str, bool, str]:
         frames = "1800" if scene.stem == "autopilot_test" else "150"
         code, output = run(
             [
@@ -164,12 +191,9 @@ def smoke_scenes(args: argparse.Namespace) -> bool:
             ],
             600,
         )
-        ok = not godot_failed(code, output)
-        print(f"{'PASS' if ok else 'FAIL'} {scene.as_posix()}", flush=True)
-        if not ok:
-            print(output)
-            passed = False
-    return passed
+        return scene.as_posix(), not godot_failed(code, output), output
+
+    return _parallel(one, scenes, args.jobs)
 
 
 def coast(args: argparse.Namespace) -> bool:
@@ -258,6 +282,22 @@ def properties(args: argparse.Namespace) -> bool:
     )
 
 
+def homes(args: argparse.Namespace) -> bool:
+    # Who a mission hid goes home after it; who it led to stay lives there.
+    return run_and_show(
+        [args.godot, "--headless", "--path", ".", "--script", "dev/rules/test_homes.gd"]
+    )
+
+
+def invariants(args: argparse.Namespace) -> bool:
+    # The invariants every bot and fuzz run checks at each step
+    # (dev/rules/invariants.gd) hold over random play in every region, and
+    # flag each rule broken on purpose (no bot).
+    return run_and_show(
+        [args.godot, "--headless", "--path", ".", "--script", "dev/rules/test_invariants.gd"]
+    )
+
+
 def checker_mutations(args: argparse.Namespace) -> bool:
     # The static checker flags the map broken the ways it once was.
     return run_and_show(
@@ -266,8 +306,32 @@ def checker_mutations(args: argparse.Namespace) -> bool:
 
 
 def mission_check(args: argparse.Namespace) -> bool:
-    # The static checker of the missions (seconds): references, ways by water,
-    # widths, the time estimate, the chain; it writes the spots to fuzz.
+    # The static checker of the missions (minutes): references, ways by water,
+    # widths, the time estimate, the chain; in shards side by side (shard n of
+    # n: what is of the whole catalog, the chain and the places).
+    shards = max(1, args.jobs - 1)
+
+    def one(shard: int) -> Tuple[str, bool, str]:
+        code, output = run(
+            [
+                args.godot,
+                "--headless",
+                "--path",
+                ".",
+                "--script",
+                "dev/missions/check_missions.gd",
+                "--",
+                f"--shard={shard}/{shards}",
+            ]
+        )
+        return f"missions checked, shard {shard}/{shards}", not godot_failed(code, output), output
+
+    return _parallel(one, list(range(shards + 1)), shards + 1)
+
+
+def write_spots(args: argparse.Namespace) -> bool:
+    # The whole checker in one run, which writes the spots to fuzz (one spot
+    # of each kind at each place, over all the missions).
     return run_and_show(
         [
             args.godot,
@@ -304,7 +368,7 @@ def mission_spots(args: argparse.Namespace) -> bool:
     # Directed fuzzing (minutes): the bot through each risky spot the checker
     # found (dev/missions/fuzz_spots.gd), in shards side by side.
     # (The spots of the missions as they are now: the checker takes seconds.)
-    if not mission_check(args):
+    if not write_spots(args):
         return False
     shards = max(1, args.jobs)
 
@@ -395,6 +459,8 @@ STEPS: Dict[str, Callable[[argparse.Namespace], bool]] = {
     "weather": weather,
     "harbour": harbour,
     "castaway": castaway,
+    "homes": homes,
+    "invariants": invariants,
     "properties": properties,
     "checker_mutations": checker_mutations,
     "mission_check": mission_check,
@@ -417,6 +483,10 @@ PROTOTYPE_STEPS = [
 # The steps which --overwrite fixes; every other step only checks.
 OVERWRITABLE = {"format"}
 
+# These run first, one after the other, and stop the run at the first failure:
+# a typo fails in seconds. Every step after them runs side by side.
+GATES = ["format", "lint", "lfs", "assets", "build", "import", "check_scripts"]
+
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
@@ -437,15 +507,50 @@ def main() -> int:
     parser.add_argument("--godot", default=os.environ.get("GODOT", "godot"))
     parser.add_argument("--jobs", type=int, default=os.cpu_count() or 2)
     args = parser.parse_args()
+    global _SLOTS
+    _SLOTS = threading.BoundedSemaphore(max(1, args.jobs))
     selected = args.select or (PROTOTYPE_STEPS if args.prototype else list(STEPS))
     # Always in the order of STEPS, whatever the order on the command line.
-    for name in [s for s in STEPS if s in selected and s not in args.skip]:
+    names = [s for s in STEPS if s in selected and s not in args.skip]
+    for name in [s for s in names if s in GATES]:
         print(f"=== {name}", flush=True)
         if not STEPS[name](args):
             fix = " Run again with --overwrite to fix it." if name in OVERWRITABLE else ""
             print(f"The step {name} failed.{fix}", file=sys.stderr)
             return 1
-    return 0
+    rest = [s for s in names if s not in GATES]
+    if not rest:
+        return 0
+    output = _StepOutput(sys.stdout)
+    sys.stdout = output
+
+    def one(name: str) -> Tuple[str, bool, str]:
+        output.local.buffer = io.StringIO()
+        started = time.monotonic()
+        try:
+            passed = STEPS[name](args)
+        except Exception as error:  # (A timeout, say: the other steps go on.)
+            print(f"{type(error).__name__}: {error}")
+            passed = False
+        text = output.local.buffer.getvalue()
+        output.local.buffer = None
+        return f"{name} ({time.monotonic() - started:.0f} s)", passed, text
+
+    failed = []
+    # (A thread per step: they wait for a slot only to start a program.)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=len(rest)) as executor:
+        for done in concurrent.futures.as_completed(
+            {executor.submit(one, name): name for name in rest}
+        ):
+            label, passed, text = done.result()
+            print(f"=== {label}: {'PASS' if passed else 'FAIL'}", flush=True)
+            if not passed:
+                print(text, flush=True)
+                failed.append(label)
+    sys.stdout = output.real
+    for label in failed:
+        print(f"The step {label} failed.", file=sys.stderr)
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":

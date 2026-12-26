@@ -283,9 +283,12 @@ static func _hunt(map: RefCounted, run: Run, region_id: String, at: Vector2) -> 
         run.full = minf(1.0, run.full + kind.food)
         run.eaten += 1
     by_ground[pick] = back
+    # Fed at the shoal, she stops hunting there, as the bot does (Bot._goal),
+    # until she is hungry again; not after the way back, which drained her
+    # below FED and sent her out again every 20 m for one more sardine.
+    run.hunting = run.full <= FED
     run.drain(way / speed, HUNT_SHARE)
     run.detour_m += way
-    run.hunting = run.full <= FED
     return true
 
 

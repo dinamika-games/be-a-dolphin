@@ -35,6 +35,7 @@ extends SceneTree
 ## for trials only: 0.1 was 1.5 times faster but not shown to keep the
 ## results (CONTRIBUTING.md, "Where the time of a run goes").
 const DT := 1.0 / 15.0
+const Invariants := preload("res://dev/rules/invariants.gd")
 const Witness := preload("res://dev/missions/witness.gd")
 const Provenance := preload("res://dev/missions/provenance.gd")
 ## As play_missions.gd: a mission may take this long, from its offer to its
@@ -175,9 +176,18 @@ func _play(mission: Mission, pace: String, seed_value: int, choices: String, sav
     var offered := -1.0
     var supermans := 0
     var fed := 0
+    # What must hold after every step (dev/rules/invariants.gd).
+    var invariants := Invariants.new()
+    invariants.begin(world)
+    var steps := 0
     while true:
         bot.decide(world, _dt)
         world.step(_dt, bot.supermans, bot.bank, bot.holding)
+        steps += 1
+        var broken := invariants.failure(world, _dt, steps)
+        if broken != "":
+            print("  FAIL: %s: %s" % [mission.id, broken])
+            return -1
         world.take_events()
         var journey_to := Journey.due(world)
         if journey_to != "":
@@ -407,9 +417,9 @@ func _build(world: World, mission: Mission, choices: String) -> void:
         )
 
 
-## The homes the missions done moved (a character found somewhere, or led to a
-## place to stay, lives there from then on: Vela and Grom by Lošinj after "The
-## elders' quarrel"), as they would be after playing them.
+## The homes the missions done moved (a character led to a place to stay
+## lives there from then on: Pero by Lokrum after "Pero in the harbour"), as
+## they would be after playing them; who was found hidden went home again.
 func _move_homes(world: World) -> void:
     for one in world.runner.catalog:
         if not world.runner.is_done(one.id):
@@ -417,10 +427,7 @@ func _move_homes(world: World) -> void:
         for step in one.steps:
             var who: Array[String] = []
             var place := ""
-            if step is FindStep and (step as FindStep).place != "":
-                who = [(step as FindStep).character]
-                place = (step as FindStep).place
-            elif step is GuideStep and (step as GuideStep).stay:
+            if step is GuideStep and (step as GuideStep).stay:
                 who = (step as GuideStep).companions
                 place = (step as GuideStep).place
             if place == "" or not world.region.has_place(place):

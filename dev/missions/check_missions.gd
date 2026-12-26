@@ -33,6 +33,7 @@ extends SceneTree
 ## Run:
 ##   $GODOT --headless --path . --script dev/missions/check_missions.gd -- \\
 ##     [--mission=<id>[,<id>...]] [--legs] [--spots=<file.json>] [--calibrate]
+##     [--shard=<i>/<n>]
 ## `--legs` prints each leg of each mission; `--spots` writes the spots to
 ## fuzz (tight legs and cave entries) as JSON; `--calibrate` fits the costs
 ## of estimate.json to the bot times of bot_times.json and writes them back.
@@ -120,6 +121,10 @@ func _initialize() -> void:
     var spots_path := ""
     var calibrate := false
     var legs := false
+    # (Side by side: shard i of n checks every n-th mission from the i-th, and
+    # shard n of n only what is of the whole catalog: the chain, the places.)
+    var shard := -1
+    var shards := 0
     for arg in OS.get_cmdline_user_args():
         if arg.begins_with("--mission="):
             only = arg.trim_prefix("--mission=").split(",")
@@ -129,6 +134,10 @@ func _initialize() -> void:
             spots_path = arg.trim_prefix("--spots=")
         elif arg == "--calibrate":
             calibrate = true
+        elif arg.begins_with("--shard="):
+            var parts := arg.trim_prefix("--shard=").split("/")
+            shard = int(parts[0])
+            shards = int(parts[1])
     var started := Time.get_ticks_msec()
     _catalog = MissionRunner.load_catalog()
     _map = MissionWalk.new(_catalog)
@@ -138,11 +147,14 @@ func _initialize() -> void:
     _read_costs()
     _map.costs = _costs
     var features := {}
-    for mission in _catalog:
+    for k in _catalog.size():
+        var mission := _catalog[k]
         if not only.is_empty() and not only.has(mission.id):
             continue
+        if shards > 0 and k % shards != shard:
+            continue
         features[mission.id] = _check_mission(mission)
-    if only.is_empty():
+    if only.is_empty() and (shards == 0 or shard == shards):
         _check_chain()
         _check_places()
         _check_bot_times()

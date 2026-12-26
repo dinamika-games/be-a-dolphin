@@ -16,7 +16,9 @@ extends RefCounted
 ##   their body.
 ## * Leap: room around the place to gather speed for a leap.
 ## * Herd and find: the radius and the reach are not finer than the rules
-##   steer to.
+##   steer to; the herd itself is played by its rules (herd_walk.gd).
+## * Guide, in an errand: no free shark circles the home of the companions
+##   while they are led away (_free_shark).
 ## * Tag: there are rivals, a time, and open water around the place to flee in.
 ## * Guard: the sharks can come from the open sea, circle the place in water,
 ##   and a bite leaves Mira a cove to rest in, reachable.
@@ -50,6 +52,7 @@ const SHARK_CIRCLE := Sharks.CIRCLE
 const SHARK_LENGTH := Sharks.LENGTH
 
 const Records := preload("res://dev/missions/walk_records.gd")
+const HerdWalk := preload("res://dev/missions/herd_walk.gd")
 
 
 ## Adds the problems and notes of one step (its legs already walked: the
@@ -81,6 +84,7 @@ static func check(map: RefCounted, walk: Records.Walk, step: MissionStep, where:
         if s.radius < trailing:
             var message := "%s: the radius %.0f m is less than how far the companions trail"
             notes.append(message % [where, s.radius] + " behind Mira (%.0f m)" % trailing)
+        _free_shark(info, walk.mission, s, where, notes)
     elif step is FollowStep:
         var s := step as FollowStep
         var spec: CharacterData = characters.get(s.leader)
@@ -127,6 +131,10 @@ static func check(map: RefCounted, walk: Records.Walk, step: MissionStep, where:
             notes.append(
                 "%s: the radius %.0f m is finer than a herded shoal is steered" % [where, s.radius]
             )
+        if region.has_place(s.from) and region.has_place(s.to):
+            HerdWalk.walk(
+                region, region.place(s.from), region.place(s.to), s.radius, where, problems, notes
+            )
     elif step is FindStep:
         var s := step as FindStep
         if s.found_within < Creature.REACHED:
@@ -150,6 +158,41 @@ static func check(map: RefCounted, walk: Records.Walk, step: MissionStep, where:
     elif step is CollectStep:
         if (step as CollectStep).count < 1:
             problems.append("%s: nothing to collect" % where)
+
+
+## During an errand from Sharks.FROM_STEP on, a free shark comes and circles
+## the home of the pod, "near the calves" (Sharks.step); while Mira leads the
+## calves of that home away, it circles nobody, and pulls her back to it from
+## wherever she leads them (the bot went back a kilometre and more for it in
+## the weevers of Susak, out past Susak and the cliff pod's hunt, until
+## Bot.SHARK_REACH). A warning: the errand works, but the shark makes no sense.
+static func _free_shark(
+    info: Records.RegionInfo, mission: Mission, s: GuideStep, where: String, notes: Array[String]
+) -> void:
+    if mission.story or mission.reputation < Sharks.FROM_STEP or s.to_character != "":
+        return
+    var region := info.region
+    var data := info.data
+    if not region.has_place(data.home) or not region.has_place(s.place):
+        return
+    var far := region.place(data.home).distance_to(region.place(s.place))
+    if far <= Bot.SHARK_REACH:
+        return
+    var from_home: Array[String] = []
+    for id in s.companions:
+        var spec: CharacterData = info.characters.get(id)
+        if spec != null and (spec.home == "" or spec.home == data.home):
+            from_home.append(id)
+    if not from_home.is_empty():
+        notes.append(
+            (
+                (
+                    "%s: a free shark may come and circle %s, the home of %s, while Mira leads them"
+                    % [where, data.home, ", ".join(from_home)]
+                )
+                + " to %s, %.0f m away" % [s.place, far]
+            )
+        )
 
 
 ## A companion or leader makes the turns of the water it swims: its turning

@@ -1320,16 +1320,16 @@ story #78 · ch 3 · losinj: cikat, krivica · giver `nona` · rep 14 · 170 xp 
 
 ### 182. Shared by days · `shared_by_days`
 story #79 · ch 3 · losinj: outer_coast → octopus_rocks → cikat · giver `grom` · rep 14, requires `elders_days` · 180 xp / 13
-> "Today is the far pod's day. Help us herd the shoal to the Srakane. And tomorrow, you'll help Vela the same way. That's fair, no?"
+> "Today is the far pod's day. Help us herd the shoal along the outer coast. And tomorrow, you'll help Vela the same way. That's fair, no?"
 1. `herd` fish=sardine, count=14, from=outer_coast, to=octopus_rocks, helper=grom: "The far pod's day: herd the sardines along the outer coast to the octopus rocks."
 2. `herd` fish=sardine, count=14, from=octopus_rocks, to=cikat, helper=vela: "The cliff pod's day: herd the sardines on, into the bay of Čikat." (Departure: the two days' hunts are on the outer coast of Lošinj, near each other: from the open sea to the Srakane and from the east to Osor, a shoal herded at about a metre a second takes a quarter of an hour.) → vela: "One day each, and both pods fed. The young ones of both pods already ask whose day it is, to visit."
 
 ### 183. Shared by places · `shared_by_places`
-story #80 · ch 3 · losinj: outer_coast · giver `vela` · rep 14, requires `elders_places` · 180 xp / 13
+story #80 · ch 3 · losinj: unije · giver `vela` · rep 14, requires `elders_places` · 180 xp / 13
 > "Each pod in its own sea, and the bays for all. But the sharks don't know our borders. At Unije, where the seas meet, they come for the calves of both pods."
 > "Guard them with Grom and me, side by side."
-1. `swim_to` place=outer_coast: "Swim out off the outer coast, where the two seas meet: Vela and Grom are on their way."
-2. `guard` place=outer_coast, sharks=3, between=10: "Guard the calves of both pods with Vela and Grom: {chased} of {sharks} sharks chased off." → grom: "The cliff pod and the far pod, ramming sharks side by side. Each in our own sea, and together when it counts."
+1. `swim_to` place=unije: "Swim out to Unije, where the two seas meet: Vela and Grom are on their way." (2026-12-26: at Unije, as Vela says, not off the outer coast, 4 km from her by water: the estimate was 1047 s.)
+2. `guard` place=unije, sharks=3, between=10: "Guard the calves of both pods with Vela and Grom: {chased} of {sharks} sharks chased off." → grom: "The cliff pod and the far pod, ramming sharks side by side. Each in our own sea, and together when it counts."
 
 ### 184. The cliff pod's gift · `the_cliff_pods_gift`
 pod `cliff` #7 · ch 3 · losinj: cikat, outer_coast · giver `vela` · rep 14, standing 4, after `the_elders_quarrel` · 120 xp / 35 · once
@@ -1345,10 +1345,10 @@ pod `far` #7 · ch 3 · losinj: srakane · giver `grom` · rep 14, standing 4, a
 2. NEW `leap` place=srakane, count=2: "Play Mali's game with Grom and the calves!" → grom: "Round and round. ...Thank you. Now Mali's game is played again, by the calves of two pods."
 
 ### 186. Heart of the pod · `heart_of_the_pod`
-story #81 · ch 3 · losinj: cikat, mali_losinj, krivica, south_cape → outer_coast → octopus_rocks · giver `nona` · rep 15 · 300 xp / 17
+story #81 · ch 3 · losinj: cikat, octopus_rocks, krivica, south_cape → outer_coast → octopus_rocks · giver `nona` · rep 15 · 300 xp / 17
 > "The great winter shoal has come at last, off the Srakane. Too big for any pod, too fast for any two."
 > "Call them all: the cliff pod, the far pod, our own, and the friends you made in the south, who came north to see you. Then lead the hunt. This one is yours, {mira}."
-1. `gather` places=[cikat, mali_losinj, krivica, south_cape], pods=[cliff, far, island, kornati], group=3, home=outer_coast: "Whistle all the pods together off the outer coast: {called} of {groups} called."
+1. `gather` places=[cikat, octopus_rocks, krivica, south_cape], pods=[cliff, far, island, kornati], group=3, home=outer_coast: "Whistle all the pods together off the outer coast: {called} of {groups} called." (2026-12-26: the octopus rocks instead of the harbour of Mali Lošinj, deep in its bay: 906 s estimated before.)
 2. `herd` fish=sardine, count=24, from=outer_coast, to=octopus_rocks, helper=grom: "Lead the great hunt: herd the winter shoal to the octopus rocks." → nona: "Four pods, one hunt, behind one young dolphin."
    "The summer I grew tired, I said the young ones would follow your whistle. Today the whole pod did, and the old ones too. You are the heart of the pod now, {mira}."
 

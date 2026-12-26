@@ -55,8 +55,9 @@ func _check_region(region: Region) -> int:
         var middle := pier.root + out * length * 0.6
         var side := Vector2(-out.y, out.x)
         for from: Vector2 in [middle + side * 20.0, middle - side * 20.0, middle + out * 25.0]:
-            # (In a narrow harbour, a side may be the shore.)
-            if not region.is_land(from):
+            # (In a narrow harbour, a side may be the shore, or so near it
+            # that she starts with her nose on it: not a run of the rules.)
+            if not region.is_land(from) and region.coast_distance(from) >= 4.0:
                 runs.append([from, middle])
     var thin := _thin_land(region)
     runs.append_array(thin)
@@ -163,7 +164,7 @@ func _thin_land(region: Region) -> Array[Array]:
     return result
 
 
-## A point at sea, 8 to 30 metres from a coast.
+## A point at sea, 8 to 30 metres from a coast (at least 6 from the coast as drawn).
 func _near_coast(region: Region, rng: RandomNumberGenerator) -> Vector2:
     while true:
         var p := Vector2(
@@ -171,6 +172,8 @@ func _near_coast(region: Region, rng: RandomNumberGenerator) -> Vector2:
             rng.randf_range(-region.half_size.y, region.half_size.y) * 0.8
         )
         var d := region.distance(p)
-        if d > 8.0 and d < 30.0 and not region.is_land(p):
+        # (And by the coast as drawn: the distance of the grid is coarse,
+        # and read 8 m a metre off the coast of Lopud.)
+        if d > 8.0 and d < 30.0 and not region.is_land(p) and region.coast_distance(p) > 6.0:
             return p
     return Vector2.ZERO

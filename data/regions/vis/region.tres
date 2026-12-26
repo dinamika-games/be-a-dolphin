@@ -350,6 +350,41 @@ inland = 14.0
 along = -10.0
 size = 16.0
 
+[sub_resource type="Resource" id="Resource_fish34"]
+script = ExtResource("3_s")
+fish = "dentex"
+place = "fish_34"
+count = 6
+radius = 18.0
+
+[sub_resource type="Resource" id="Resource_fish35"]
+script = ExtResource("3_s")
+fish = "mullet"
+place = "fish_35"
+count = 7
+radius = 18.0
+
+[sub_resource type="Resource" id="Resource_fish48"]
+script = ExtResource("3_s")
+fish = "dentex"
+place = "fish_48"
+count = 6
+radius = 18.0
+
+[sub_resource type="Resource" id="Resource_fish54"]
+script = ExtResource("3_s")
+fish = "dentex"
+place = "fish_54"
+count = 6
+radius = 18.0
+
+[sub_resource type="Resource" id="Resource_fish55"]
+script = ExtResource("3_s")
+fish = "mullet"
+place = "fish_55"
+count = 7
+radius = 18.0
+
 [resource]
 script = ExtResource("1_s")
 id = "vis"
@@ -384,7 +419,7 @@ exits = Dictionary[String, String]({
 "dubrovnik": "route_dubrovnik"
 })
 characters = Array[ExtResource("2_s")]([SubResource("Character_val"), SubResource("Character_val_pod"), SubResource("Character_bonaca"), SubResource("Character_pero"), SubResource("Character_vis_calf"), SubResource("Character_medi"), SubResource("Character_sokolica"), SubResource("Character_devil_ray"), SubResource("Character_sunfish"), SubResource("Character_fin_whale"), SubResource("Character_komiza_falkusa"), SubResource("Character_cave_boat"), SubResource("Character_vis_divers"), SubResource("Character_kayak_group"), SubResource("Character_tour_boat"), SubResource("Character_visitor_yellow_boat"), SubResource("Character_sailing_vis"), SubResource("Character_vis_ferry"), SubResource("Character_vis_fishing")])
-grounds = Array[ExtResource("3_s")]([SubResource("Ground_0"), SubResource("Ground_1"), SubResource("Ground_2"), SubResource("Ground_3"), SubResource("Ground_4"), SubResource("Ground_5"), SubResource("Ground_6"), SubResource("Ground_7"), SubResource("Ground_8")])
+grounds = Array[ExtResource("3_s")]([SubResource("Ground_0"), SubResource("Ground_1"), SubResource("Ground_2"), SubResource("Ground_3"), SubResource("Ground_4"), SubResource("Ground_5"), SubResource("Ground_6"), SubResource("Ground_7"), SubResource("Ground_8"), SubResource("Resource_fish34"), SubResource("Resource_fish35"), SubResource("Resource_fish48"), SubResource("Resource_fish54"), SubResource("Resource_fish55")])
 treasures = Array[ExtResource("4_s")]([SubResource("Treasure_issa_coin")])
 towns = Array[ExtResource("5_s")]([SubResource("Town_komiza"), SubResource("Town_vis_town")])
 lighthouses = Array[ExtResource("6_s")]([SubResource("Light_0"), SubResource("Light_1")])

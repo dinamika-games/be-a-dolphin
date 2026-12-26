@@ -8,7 +8,8 @@ extends SceneTree
 ##
 ## * Guard: a shark is sent to the place (Sharks.send); Mira swims to its
 ##   flank and lunges when beside it. Every shark must be chased off in time
-##   (a bite only costs time), and must not grind along the coast for long.
+##   (a bite costs time: the time allowed grows with the first two), and must
+##   not grind along the coast for long.
 ## * Tag: the rivals of the step play with her at the place (TagGame); she
 ##   chases the nearest when she is it, and flees when not. She must tag at
 ##   least once (a reward always: MISSIONS.md), and no rival may sit on the
@@ -17,8 +18,12 @@ extends SceneTree
 ## Run with `godot --headless --path . --script dev/rules/test_guard_and_tag.gd`.
 
 const DT := 1.0 / 15.0
-## A shark is chased off within this long, bites included (seconds).
+## A shark is chased off within this long (seconds), and this much longer for
+## each bite, up to the second (a bite sends Mira to rest in a cove and back:
+## two of them took 240 s at the crowns of Mana, just before the third ram).
 const GUARD_LONGEST := 240.0
+const BITE_COSTS := 120.0
+const MOST_BITES := 2
 ## Somebody this near the coast for this long in all is stuck on it.
 const ON_COAST := 1.5
 const ON_COAST_LONGEST := 15.0
@@ -73,7 +78,8 @@ func _guard(catalog: Array[Mission], mission: Mission, step: GuardStep) -> void:
         var time := 0.0
         var on_coast := 0.0
         var bites := int(world.counters.get("bites", 0))
-        while not shark.has_meta("chased") and time < GUARD_LONGEST:
+        var allowed := GUARD_LONGEST
+        while not shark.has_meta("chased") and time < allowed:
             world.hunger.full = 1.0
             var swimmer := world.swimmer
             # Beside the shark, on her side of it, a little ahead of its middle.
@@ -93,6 +99,8 @@ func _guard(catalog: Array[Mission], mission: Mission, step: GuardStep) -> void:
             time += DT
             if world.region.distance(shark.position) < ON_COAST:
                 on_coast += DT
+            var so_far := int(world.counters.get("bites", 0)) - bites
+            allowed = GUARD_LONGEST + BITE_COSTS * mini(so_far, MOST_BITES)
         var bitten := int(world.counters.get("bites", 0)) - bites
         if not shark.has_meta("chased"):
             _fail(
@@ -102,7 +110,7 @@ func _guard(catalog: Array[Mission], mission: Mission, step: GuardStep) -> void:
                         mission.id,
                         n + 1,
                         step.place,
-                        GUARD_LONGEST,
+                        allowed,
                         bitten,
                         shark.position.x,
                         shark.position.y

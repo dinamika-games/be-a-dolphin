@@ -10,6 +10,7 @@ extends SceneTree
 ## (a thing of a mission with a model, Models.MISSION_THINGS): run with
 ## `godot --headless --path . --script dev/rules/test_steps.gd`.
 
+const Invariants := preload("res://dev/rules/invariants.gd")
 const DT := 1.0 / 15.0
 const LONGEST := 900.0
 
@@ -133,9 +134,15 @@ func _play(data: RegionData, name: String, steps: Array[MissionStep], beside: St
     world.runner.catalog.append(mission)
     world.runner.accept(mission, world)
     var bot := Bot.new("typical", "first")
+    var invariants := Invariants.new()
+    invariants.begin(world)
     while world.time < LONGEST and not world.runner.is_done(mission.id):
         bot.decide(world, DT)
         world.step(DT, bot.supermans, bot.bank, bot.holding)
+        var broken := invariants.failure(world, DT, roundi(world.time / DT))
+        if broken != "":
+            _check(false, name + ": " + broken)
+            break
         world.take_events()
     _check(
         world.runner.is_done(mission.id),

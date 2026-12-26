@@ -12,6 +12,13 @@ static func to_dict(world: World) -> Dictionary:
     for id: String in world.characters:
         var creature: Creature = world.characters[id]
         homes[id] = [creature.home.x, creature.home.y]
+    # (Somebody hidden by a mission under way: their home, since the mission
+    # starts again from its first step when loaded.)
+    for run in world.runner.runs():
+        for id: String in run.found_homes:
+            if homes.has(id):
+                var before: Vector2 = run.found_homes[id][0]
+                homes[id] = [before.x, before.y]
     return {
         "region": world.data.id,
         "position": [world.swimmer.position.x, world.swimmer.position.y],

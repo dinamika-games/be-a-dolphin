@@ -41,6 +41,7 @@ const DETOUR := 1.6
 const StepChecks := preload("res://dev/missions/step_checks.gd")
 const HungerWalk := preload("res://dev/missions/hunger_walk.gd")
 const Records := preload("res://dev/missions/walk_records.gd")
+const EarlierHomes := preload("res://dev/missions/earlier_homes.gd")
 ## The features that are seconds spent where Mira is, not ways (their costs
 ## turn them into seconds for the hunger walk); she does not hunt in tag or
 ## in a cave.
@@ -82,6 +83,8 @@ var spots: Array[Records.Spot] = []
 var _regions := {}
 ## mission id -> the region it is offered in (start_region).
 var _starts := {}
+## mission id -> the homes the missions before it moved (EarlierHomes).
+var _homes_before := {}
 
 
 func _init(missions: Array[Mission]) -> void:
@@ -248,7 +251,8 @@ func _reach(info: Records.RegionInfo, a: Vector2, b: Vector2) -> String:
 
 ## The region a mission is offered in, where Mira starts (as play_mission.gd
 ## builds it): the giver's, for a giver of several regions the one the mission
-## names or of its first place, never one the giver only visits.
+## names (even one it only visits) or of its first place, never one the giver
+## only visits otherwise.
 func start_region(mission: Mission) -> String:
     if not _starts.has(mission.id):
         _starts[mission.id] = _find_start_region(mission)
@@ -256,6 +260,10 @@ func start_region(mission: Mission) -> String:
 
 
 func _find_start_region(mission: Mission) -> String:
+    # (As play_mission.gd builds it: the mission's region first, wherever the
+    # giver is there, if only visiting: Val, in Vis after "Val's family".)
+    if mission.region != "" and Regions.of_character(mission.giver).has(mission.region):
+        return mission.region
     var homes: Array[String] = []
     for region_id in Regions.of_character(mission.giver):
         var spec := region_info(region_id).character(mission.giver)
@@ -274,11 +282,35 @@ func _find_start_region(mission: Mission) -> String:
     return Regions.HOME if homes.has(Regions.HOME) else homes[0]
 
 
+## The homes the missions done before this one moved (EarlierHomes).
+func _earlier_homes(mission: Mission) -> Dictionary:
+    if not _homes_before.has(mission.id):
+        _homes_before[mission.id] = EarlierHomes.of(catalog, mission)
+    return _homes_before[mission.id]
+
+
+## Whether a step before this one of the mission sent the boat along a route
+## (StayNearStep.route: the carrack round Lokrum, then home with Mira at its bow).
+func _sent_on(walk: Records.Walk, boat: String) -> bool:
+    for k in walk.index:
+        var before := walk.mission.steps[k]
+        if (
+            before is StayNearStep
+            and (before as StayNearStep).character == boat
+            and not (before as StayNearStep).route.is_empty()
+        ):
+            return true
+    return false
+
+
 ## Where somebody is in a region (a moved home first), INF if not there.
 func _where(walk: Records.Walk, name: String) -> Vector2:
     if walk.moved.has(name):
         return walk.moved[name]
     var info := region_info(walk.region)
+    var earlier: Dictionary = _earlier_homes(walk.mission)
+    if earlier.has(name) and info.region.has_place(earlier[name]):
+        return info.region.place(earlier[name])
     var spec: CharacterData = info.character(name)
     if spec == null:
         return Vector2.INF
@@ -623,7 +655,10 @@ func _step(walk: Records.Walk, step: MissionStep) -> void:
     elif step is BowRideStep:
         var s := step as BowRideStep
         var spec: CharacterData = info.character(s.boat)
-        if spec != null and (spec.kind != "boat" or spec.route.is_empty()):
+        if (
+            spec != null
+            and (spec.kind != "boat" or (spec.route.is_empty() and not _sent_on(walk, s.boat)))
+        ):
             problems.append("%s: %s is no boat under way" % [where, s.boat])
         _leg(walk, _where(walk, s.boat), "mira", 0.0, where)
         _add(walk, "bow", 1.0)
