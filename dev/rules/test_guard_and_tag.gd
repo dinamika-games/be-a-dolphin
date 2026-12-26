@@ -50,6 +50,7 @@ func _initialize() -> void:
             else:
                 _tag(catalog, mission, step as TagStep)
     print("%d places in %.0f s" % [seen.size(), (Time.get_ticks_msec() - started) / 1000.0])
+    _free_shark_waits(catalog)
     if failures == 0:
         print("PASS test_guard_and_tag")
     quit(1 if failures > 0 else 0)
@@ -191,6 +192,49 @@ func _tag(catalog: Array[Mission], mission: Mission, step: TagStep) -> void:
                 % [step.place, world.tag.tags_by_mira, step.seconds, world.tag.times_mira_tagged]
             )
         )
+
+
+## While Mira leads someone (Grom's gift: Kiša and Pipo, from off Susak to
+## the Srakane), no free shark comes, though one is due; once the guide is
+## over, it comes (a shark at the calves' home while she has them with her,
+## or after them, would be too brutal for the children who play).
+func _free_shark_waits(catalog: Array[Mission]) -> void:
+    var world := World.new(Regions.data(Regions.HOME), catalog, 3)
+    world.begin()
+    world.runner.story = null
+    world.reputation.points = Reputation.STARTS[Sharks.FROM_STEP - 1]
+    # (The ceiling follows the story, each step: the floor holds.)
+    world.reputation.floor_step = Sharks.FROM_STEP
+    var guide := GuideStep.new()
+    guide.companions = ["kisa", "pipo"]
+    guide.gather_at = "susak_north"
+    guide.place = "srakane"
+    var mission := Mission.new()
+    mission.id = "test_free_shark"
+    mission.title = "test"
+    mission.story = false
+    mission.steps = [guide]
+    world.runner.catalog.append(mission)
+    world.runner.accept(mission, world)
+    world.sharks.next = 1.0
+    # (No story mission, which holds the sharks back too, starts meanwhile.)
+    for k in 60 * 15:
+        world.runner.story = null
+        world.step(DT, 0, 0.0, false)
+    if world.sharks.free != null:
+        _fail("a free shark came while Mira led Kiša and Pipo")
+        return
+    if not Sharks.is_leading(world):
+        _fail("the guide of the test ended before the shark was due")
+        return
+    world.runner.errands.clear()
+    for k in 5 * 15:
+        world.runner.story = null
+        world.step(DT, 0, 0.0, false)
+    if world.sharks.free == null:
+        _fail("no free shark came after the guide, though one was due")
+        return
+    print("  the free shark waits while Mira leads, and comes after")
 
 
 func _fail(message: String) -> void:

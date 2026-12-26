@@ -126,7 +126,7 @@ The screen shows Mira's standing with each pod she has met, under her reputation
 
 ### Sharks
 
-* **Blue sharks** come in from the open sea, towards the calves. (The blue shark is the most common large shark of the Adriatic. Bottlenose dolphins really defend their young against sharks, together, and are known to ram them.)
+* **Blue sharks** come in from the open sea, towards the calves. (The blue shark is the most common large shark of the Adriatic. Bottlenose dolphins really defend their young against sharks, together, and are known to ram them.) From the shark mission of chapter 1 on, one comes every so often towards the calves at home; never during a story mission, and never while Mira leads calves or anybody else somewhere: the little ones in her care are never in a shark's way, nor is their empty home.
 * **Ram them from the side.** A shark is chased off by hitting its flank: a lunge (a superman) when Mira is beside it. The flank shows a soft light when she is in the right place. **Three hits** (fewer with more experience) and the shark turns and swims back to the open sea.
 * **Its jaws are in front.** When Mira comes at the shark from the front, or stays in front of it, **it bites**. Never blood, never a wound that shows: a flash, a cry, and Mira flees.
 * **Then she must rest.** After a bite, Mira swims by herself to the nearest quiet cove (the player steers, but she will not go back to the shark), and there she **rests for about 30 seconds**: she floats at the surface, breathes slowly, and the pod comes to check on her. The player rests too: the game shows it, calmly ("Mira rests. You rest too."), with the breathing of the dolphin to follow. Then she is well again.

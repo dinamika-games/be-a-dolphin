@@ -2,7 +2,8 @@ class_name Sharks
 extends RefCounted
 
 ## The blue sharks (DESIGN.md, section 4): from a reputation step on, one comes
-## in from the open sea every so often and circles the calves at home; a
+## in from the open sea every so often (not during a story mission, nor while
+## Mira leads anyone) and circles the calves at home; a
 ## mission sends others. One bites when Mira is right in front of its jaws, and
 ## turns back after enough rams from the side. A bite hurts her (Care), and
 ## she flees to the nearest quiet cove to rest.
@@ -67,7 +68,12 @@ func send(world: World, around: Vector2) -> Creature:
 
 
 func step(world: World, dt: float) -> void:
-    if world.reputation.step() >= FROM_STEP and free == null and world.runner.story == null:
+    if (
+        world.reputation.step() >= FROM_STEP
+        and free == null
+        and world.runner.story == null
+        and not is_leading(world)
+    ):
         next -= dt
         if next <= 0.0:
             next = world.rng.randf_range(EVERY.x, EVERY.y)
@@ -90,6 +96,17 @@ func step(world: World, dt: float) -> void:
             and world.phase == World.Phase.SWIM
         ):
             bite(world, shark)
+
+
+## Whether Mira is leading someone (a guide step of an errand under way): then
+## no free shark comes, as none comes during a story mission. The calves she
+## leads are with her, and a shark "near the calves" would be one at their
+## empty home, or one after the little ones she has in her care.
+static func is_leading(world: World) -> bool:
+    for run in world.runner.runs():
+        if run.current() is GuideStep:
+            return true
+    return false
 
 
 ## Mira rams a shark: from the side it is stunned and, after enough, turns

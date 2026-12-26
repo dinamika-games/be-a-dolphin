@@ -16,9 +16,6 @@ extends SceneTree
 ## * The herd at the Srakane (hunt_at_the_srakane) under the rule it once
 ##   had: the shoal pushed straight at the place, over the island; the herd
 ##   walk (herd_walk.gd) must find it stuck, and under the rule as it is not.
-## * The free shark during the weevers of Susak: it circles the calves' home
-##   while Mira leads the calves to Susak; the guide check must say so, and
-##   not for a guide of a story mission.
 ##
 ## Run with `godot --headless --path . --script dev/missions/test_checker.gd`.
 
@@ -50,7 +47,6 @@ func _initialize() -> void:
     _canal(catalog[0])
     _harbour()
     _herd()
-    _free_shark(catalog)
     if failures == 0:
         print("PASS test_checker")
     quit(1 if failures > 0 else 0)
@@ -154,25 +150,6 @@ func _herd() -> void:
                     )
                     + " (%s)" % "; ".join(problems)
                 )
-            )
-
-
-func _free_shark(catalog: Array[Mission]) -> void:
-    for mission in catalog:
-        if mission.id not in ["the_weevers_of_susak", "the_ghost_net"]:
-            continue
-        var info := _map.region_info("losinj")
-        var walk := Records.Walk.new()
-        walk.mission = mission
-        walk.region = "losinj"
-        for step in mission.steps:
-            if step is GuideStep:
-                StepChecks.check(_map, walk, step, "guide")
-        var warned := walk.notes.any(func(n: String) -> bool: return "free shark" in n)
-        var wanted := not mission.story
-        if info != null and warned != wanted:
-            _fail(
-                "%s: the free shark %s" % [mission.id, "warned of" if warned else "not warned of"]
             )
 
 
