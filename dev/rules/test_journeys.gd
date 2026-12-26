@@ -35,7 +35,7 @@ func _initialize() -> void:
     runner.accept(friend, world)
     _check(Regions.open(runner).has("istria"), "Istria is not open once the mission is taken")
     var run := runner.errands[0]
-    _check(run.state.get("away", "") == "istria", "the step at the Brijuni is not away")
+    _check(run.state.away == "istria", "the step at the Brijuni is not away")
     var exit := world.region.place(world.data.exits["istria"])
     _check(world.target().distance_to(exit) < 1.0, "the arrow does not point to the route")
     _check(
@@ -68,7 +68,7 @@ func _initialize() -> void:
     _check(istria.time == world.time, "the time was not kept")
     _check(istria.runner.errands.size() == 1, "the mission was lost on the journey")
     var there := istria.runner.errands[0]
-    _check(not there.state.has("away"), "the step is still away in Istria")
+    _check(not there.state.is_away(), "the step is still away in Istria")
     _check(
         istria.target().distance_to(istria.region.place("brijuni")) < 1.0,
         "the arrow does not point to the Brijuni"
@@ -79,7 +79,7 @@ func _initialize() -> void:
 
     # The mission goes on at its second step after a journey (not from its first).
     there.index = 1
-    there.state = {}
+    there.state = there.current().new_state()
     var back := Journey.travel(istria, "losinj")
     _check(back.data.id == "losinj", "the way back did not reach Lošinj")
     _check(

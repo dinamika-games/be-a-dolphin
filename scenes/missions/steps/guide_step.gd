@@ -23,8 +23,20 @@ const GATHER_NEAR := 25.0
 @export var gather_at := ""
 
 
+## What the step keeps while it runs.
+class State:
+    extends StepState
+
+    ## Whether the companions follow Mira (with gather_at: once she came to them).
+    var gathered := true
+
+
+func new_state() -> StepState:
+    return State.new()
+
+
 func begin(world: World, run: MissionRun) -> void:
-    run.state["gathered"] = gather_at == ""
+    _state(run).gathered = gather_at == ""
     for k in companions.size():
         var who := world.character(companions[k])
         who.present = true
@@ -40,11 +52,11 @@ func begin(world: World, run: MissionRun) -> void:
 
 
 func update(world: World, run: MissionRun, _dt: float) -> bool:
-    if not bool(run.state.get("gathered", true)):
+    if not _state(run).gathered:
         for id in companions:
             if world.character(id).position.distance_to(world.swimmer.position) < GATHER_NEAR:
-                run.state["gathered"] = true
-        if not bool(run.state["gathered"]):
+                _state(run).gathered = true
+        if not _state(run).gathered:
             return false
         for id in companions:
             world.follow_mira(world.character(id), 6.0, speed)
@@ -64,7 +76,7 @@ func update(world: World, run: MissionRun, _dt: float) -> bool:
 
 func target(world: World, run: MissionRun) -> Vector2:
     # Out to the companions first, where they play.
-    if not bool(run.state.get("gathered", true)):
+    if not _state(run).gathered:
         return world.character(companions[0]).position
     # Back to a companion who fell far behind; else on to the place.
     for id in companions:
@@ -86,3 +98,7 @@ func _destination(world: World) -> Vector2:
     if to_character != "":
         return world.character(to_character).position
     return world.region.place(place)
+
+
+func _state(run: MissionRun) -> State:
+    return run.state as State

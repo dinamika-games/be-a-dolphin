@@ -11,17 +11,30 @@ extends MissionStep
 @export var within := 30.0
 
 
+## What the step keeps while it runs.
+class State:
+    extends StepState
+
+    ## The leaps that count so far, and Mira's leaps when last looked at.
+    var leaps := 0
+    var seen := 0
+
+
+func new_state() -> StepState:
+    return State.new()
+
+
 func begin(world: World, run: MissionRun) -> void:
-    run.state["leaps"] = 0
-    run.state["seen"] = world.swimmer.leaps
+    _state(run).leaps = 0
+    _state(run).seen = world.swimmer.leaps
 
 
 func update(world: World, run: MissionRun, _dt: float) -> bool:
-    if world.swimmer.leaps > int(run.state["seen"]):
-        run.state["seen"] = world.swimmer.leaps
+    if world.swimmer.leaps > _state(run).seen:
+        _state(run).seen = world.swimmer.leaps
         if world.swimmer.position.distance_to(target(world, run)) < within:
-            run.state["leaps"] = int(run.state["leaps"]) + 1
-    return int(run.state["leaps"]) >= count
+            _state(run).leaps += 1
+    return _state(run).leaps >= count
 
 
 func target(world: World, _run: MissionRun) -> Vector2:
@@ -36,4 +49,8 @@ func is_near(world: World, run: MissionRun) -> bool:
 
 
 func objective_text(_world: World, run: MissionRun) -> String:
-    return tr(objective).format({"leaps": int(run.state.get("leaps", 0)), "count": count})
+    return tr(objective).format({"leaps": _state(run).leaps, "count": count})
+
+
+func _state(run: MissionRun) -> State:
+    return run.state as State

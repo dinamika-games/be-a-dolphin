@@ -186,7 +186,7 @@ func _try(
     if index >= run.steps.size():
         return "FAIL: no step %d" % index
     world.runner.restart_at(run, index, world)
-    if run.state.has("away"):
+    if run.state.is_away():
         return "FAIL: step %d is not played in %s" % [index, region_id]
     var bot := Bot.new("typical", "first", seed_value)
     if setup_only:
@@ -365,11 +365,12 @@ func _try_passage(
 func _another_group(run: MissionRun, step: MissionStep, heading: Vector2) -> bool:
     if not step is GatherStep:
         return false
-    var groups: Array = run.state.get("groups", [])
-    var called: Array = run.state.get("called", [])
-    for g in groups.size():
-        var first: Creature = groups[g][0]
-        if not called.has(g) and first.position.distance_to(heading) < 5.0:
+    var gather := run.state as GatherStep.State
+    if gather == null:
+        return false
+    for g in gather.groups.size():
+        var first: Creature = gather.groups[g][0]
+        if not gather.called.has(g) and first.position.distance_to(heading) < 5.0:
             return true
     return false
 
@@ -458,7 +459,7 @@ func _place_movers(
         leader.position = world.region.to_sea(start + direction * 10.0, 3.0)
         movers.append(func() -> Vector2: return leader.position)
     elif step is HerdStep:
-        var shoal: Shoal = run.state["shoal"]
+        var shoal := (run.state as HerdStep.State).shoal
         var to := world.region.to_sea(start + direction * 20.0, 4.0)
         var shift := to - shoal.anchor
         shoal.anchor = to
@@ -486,10 +487,10 @@ func _check_setup(world: World, run: MissionRun, index: int, spot: Records.Spot)
         if not world.character(id).has_meta("follows_mira"):
             return "FAIL setup: %s does not follow Mira on the leg" % id
     if step is RescueStep:
-        var person: Creature = run.state.get("person")
+        var person := (run.state as RescueStep.State).person
         if person == null or not person.has_meta("follows_mira"):
             return "FAIL setup: nobody holds on to Mira on the leg"
-    if step is HerdStep and not run.state.get("shoal") is Shoal:
+    if step is HerdStep and (run.state as HerdStep.State).shoal == null:
         return "FAIL setup: no shoal to herd"
     return "pass (set up)"
 

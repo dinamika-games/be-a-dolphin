@@ -10,8 +10,20 @@ extends MissionStep
 @export var within := 14.0
 
 
+## What the step keeps while it runs.
+class State:
+    extends StepState
+
+    ## Seconds near so far.
+    var time := 0.0
+
+
+func new_state() -> StepState:
+    return State.new()
+
+
 func begin(world: World, run: MissionRun) -> void:
-    run.state["time"] = 0.0
+    _state(run).time = 0.0
     var who := world.character(character)
     if not route.is_empty():
         who.route = world.places_of(route)
@@ -22,10 +34,10 @@ func begin(world: World, run: MissionRun) -> void:
 func update(world: World, run: MissionRun, dt: float) -> bool:
     var who := world.character(character)
     var near := world.swimmer.position.distance_to(who.position) < within
-    who.waiting = not near and float(run.state["time"]) > 0.0
+    who.waiting = not near and _state(run).time > 0.0
     if near:
-        run.state["time"] = float(run.state["time"]) + dt
-    return float(run.state["time"]) >= seconds
+        _state(run).time += dt
+    return _state(run).time >= seconds
 
 
 func target(world: World, _run: MissionRun) -> Vector2:
@@ -33,7 +45,7 @@ func target(world: World, _run: MissionRun) -> Vector2:
 
 
 func objective_text(_world: World, run: MissionRun) -> String:
-    var left := maxi(0, ceili(seconds - float(run.state.get("time", 0.0))))
+    var left := maxi(0, ceili(seconds - _state(run).time))
     return tr(objective).format({"seconds": left})
 
 
@@ -41,3 +53,7 @@ func finish(world: World, _run: MissionRun) -> void:
     var who := world.character(character)
     who.waiting = false
     world.send_home(who)
+
+
+func _state(run: MissionRun) -> State:
+    return run.state as State

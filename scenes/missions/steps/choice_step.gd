@@ -17,26 +17,42 @@ extends MissionStep
 @export var options: Array[ChoiceOption] = []
 
 
+## What the step keeps while it runs.
+class State:
+    extends StepState
+
+    ## The answer picked (0 left, 1 right), -1 until then.
+    var chosen := -1
+    ## Whether its flag was set already (a mission begun again): it gives nothing again.
+    var again := false
+    ## Whether the speaker has asked.
+    var asked := false
+
+
+func new_state() -> StepState:
+    return State.new()
+
+
 func begin(world: World, run: MissionRun) -> void:
     for k in options.size():
         if options[k].flag != "" and world.runner.has_flag(options[k].flag):
-            run.state["chosen"] = k
-            run.state["again"] = true
+            _state(run).chosen = k
+            _state(run).again = true
             return
 
 
 func update(world: World, run: MissionRun, _dt: float) -> bool:
-    if run.state.has("chosen"):
+    if _state(run).chosen >= 0:
         return true
-    if not bool(run.state.get("asked", false)) and _can_ask(world):
-        run.state["asked"] = true
+    if not _state(run).asked and _can_ask(world):
+        _state(run).asked = true
         world.talk.ask(world, self, run)
     return false
 
 
 ## The speaker, until the answer is picked.
 func target(world: World, run: MissionRun) -> Vector2:
-    if run.state.has("chosen") or speaker == "":
+    if _state(run).chosen >= 0 or speaker == "":
         return Vector2.INF
     return world.character(speaker).position
 
@@ -51,16 +67,16 @@ func answers() -> PackedStringArray:
 
 ## Called when the conversation closes: the answer picked (0 left, 1 right).
 func picked(run: MissionRun, answer: int) -> void:
-    run.state["chosen"] = answer
+    _state(run).chosen = answer
 
 
 ## The answer picked: its flag, its points, the reply, and its steps next.
 func finish(world: World, run: MissionRun) -> void:
-    var k := int(run.state.get("chosen", -1))
+    var k := _state(run).chosen
     if k < 0 or k >= options.size():
         return
     var option := options[k]
-    if not bool(run.state.get("again", false)):
+    if not _state(run).again:
         var others: Array[String] = []
         for other in options:
             if other != option and other.flag != "":
@@ -94,3 +110,7 @@ func _can_ask(world: World) -> bool:
         and who.hiding <= 0.0
         and who.position.distance_to(world.swimmer.position) < Talk.TALK_NEAR
     )
+
+
+func _state(run: MissionRun) -> State:
+    return run.state as State

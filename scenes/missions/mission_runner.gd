@@ -187,7 +187,7 @@ func step(world: World, dt: float) -> void:
         run.time += dt
         var current := run.current()
         # A step of another region waits for the journey there (Journey).
-        if run.state.has("away"):
+        if run.state.is_away():
             continue
         while current != null and current.update(world, run, dt):
             current.finish(world, run)
@@ -197,7 +197,7 @@ func step(world: World, dt: float) -> void:
             current = run.current()
             if current != null:
                 _begin(run, world)
-                if run.state.has("away"):
+                if run.state.is_away():
                     break
         if run.is_done():
             _complete(run, world)
@@ -216,8 +216,8 @@ func weather() -> String:
 func target(world: World) -> Vector2:
     for run in runs():
         var point := Vector2.INF
-        if run.state.has("away"):
-            point = Journey.exit_toward(world, run.state["away"])
+        if run.state.is_away():
+            point = Journey.exit_toward(world, run.state.away)
         elif run.current() != null:
             point = run.current().target(world, run)
         if point != Vector2.INF:
@@ -227,7 +227,7 @@ func target(world: World) -> Vector2:
 
 func is_vague(world: World) -> bool:
     for run in runs():
-        if run.state.has("away"):
+        if run.state.is_away():
             return false
         if run.current() != null and run.current().target(world, run) != Vector2.INF:
             return run.current().is_vague(world, run)
@@ -238,8 +238,8 @@ func is_vague(world: World) -> bool:
 func objectives(world: World) -> Array[PackedStringArray]:
     var result: Array[PackedStringArray] = []
     for run in runs():
-        if run.state.has("away"):
-            var title := Regions.data(run.state["away"]).title
+        if run.state.is_away():
+            var title := Regions.data(run.state.away).title
             result.append(
                 PackedStringArray([tr(run.mission.title), tr(Journey.ROUTE_TITLE) % tr(title)])
             )
@@ -291,11 +291,11 @@ func _is_running(mission: Mission) -> bool:
 
 
 func _begin(run: MissionRun, world: World) -> void:
-    run.state = {}
+    run.state = run.current().new_state() if run.current() != null else StepState.new()
     # A step of another region begins there, after the journey (Journey).
     var away := Regions.of_step(world, run.current())
     if away != "":
-        run.state["away"] = away
+        run.state.away = away
         return
     run.current().begin(world, run)
 
@@ -303,7 +303,7 @@ func _begin(run: MissionRun, world: World) -> void:
 ## Go on with a mission under way from its step `index` (after a journey,
 ## Journey.arrive): the step it was begun at is put back first.
 func restart_at(run: MissionRun, index: int, world: World) -> void:
-    if not run.state.has("away") and run.current() != null:
+    if not run.state.is_away() and run.current() != null:
         run.current().finish(world, run)
     run.index = index
     _begin(run, world)

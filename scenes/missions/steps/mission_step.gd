@@ -4,13 +4,20 @@ extends Resource
 ## One step of a mission. Each kind of step is a subclass with exactly the
 ## fields its story needs; the runner calls `begin`, then `update` every step
 ## until it returns true, and `target` for the arrow on the screen. What a step
-## keeps while it runs goes into `run.state`, never into the resource.
+## keeps while it runs goes into `run.state` (its own StepState, new_state),
+## never into the resource.
 
 ## The line in the pod's book; `{name}` placeholders are filled by `objective`.
 @export var objective := ""
 ## Who speaks the lines when the step is done (a character id; empty: the narrator).
 @export var speaker := ""
 @export var done_lines: Array[String] = []
+
+
+## What the step keeps while it runs: a step that keeps something overrides
+## this with its own inner class State.
+func new_state() -> StepState:
+    return StepState.new()
 
 
 func begin(_world: World, _run: MissionRun) -> void:
