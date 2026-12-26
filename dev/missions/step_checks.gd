@@ -49,16 +49,18 @@ const OPEN_SHARE := 0.6
 const SHARK_CIRCLE := 28.0
 const SHARK_LENGTH := 2.6
 
+const Records := preload("res://dev/missions/walk_records.gd")
+
 
 ## Adds the problems and notes of one step (its legs already walked: the
-## narrowest water of its last leg in walk["narrowest"]).
-static func check(map: RefCounted, walk: Dictionary, step: MissionStep, where: String) -> void:
-    var info: Dictionary = map.call("region_info", walk["region"])
-    var region: Region = info["region"]
-    var characters: Dictionary = info["characters"]
-    var problems: Array[String] = walk["problems"]
-    var notes: Array[String] = walk["notes"]
-    var narrowest := float(walk.get("narrowest", INF))
+## narrowest water of its legs with others in Walk.narrowest).
+static func check(map: RefCounted, walk: Records.Walk, step: MissionStep, where: String) -> void:
+    var info: Records.RegionInfo = map.call("region_info", walk.region)
+    var region := info.region
+    var characters := info.characters
+    var problems := walk.problems
+    var notes := walk.notes
+    var narrowest := walk.narrowest
     if step is GuideStep:
         var s := step as GuideStep
         if s.speed <= 0.5:
@@ -197,14 +199,14 @@ static func _tag(
 
 static func _guard(
     map: RefCounted,
-    info: Dictionary,
+    info: Records.RegionInfo,
     s: GuardStep,
     where: String,
     problems: Array[String],
     notes: Array[String]
 ) -> void:
-    var region: Region = info["region"]
-    var data: RegionData = info["data"]
+    var region := info.region
+    var data := info.data
     if not region.has_place(s.place):
         return
     var at := region.place(s.place)

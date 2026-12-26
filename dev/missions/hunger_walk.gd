@@ -1,7 +1,7 @@
 extends RefCounted
 
 ## Mira's hunger through a mission, for check_missions.gd: mission_walk.gd
-## records every leg and every timed part on a Tape (walk["hunger"]), and
+## records every leg and every timed part on a Tape (Walk.hunger), and
 ## `finish` plays it. Fish never roam: each lives within 2.5 radii of its
 ## fishing ground (RegionData.grounds, Fish.step) and a caught one comes back
 ## there after Fish.KINDS["back"] seconds. So the food is known exactly: a
@@ -49,58 +49,7 @@ const ABOUT_SHARE := 0.5
 ## Hungry this many seconds in all on a mission is a warning.
 const HUNGRY_WARN := 90.0
 
-
-## A way swum: its points (from where she was), at `speed` metres a second.
-class Swim:
-    var points: PackedVector2Array
-    var region: String
-    var speed: float
-    var what: String
-
-
-## Seconds spent at a place (talk, a timed part, catches, a cave).
-class Stay:
-    var at: Vector2
-    var region: String
-    var seconds: float
-    var may_hunt: bool
-    var what: String
-
-
-## Food a step gives her (a hunt step's catches).
-class Meal:
-    var amount: float
-
-
-## What Mira does in a mission, as far as her hunger goes: Swim, Stay, Meal.
-class Tape:
-    var entries: Array[RefCounted] = []
-
-    func swim(region: String, points: PackedVector2Array, speed: float, what: String) -> void:
-        var entry := Swim.new()
-        entry.points = points
-        entry.region = region
-        entry.speed = speed
-        entry.what = what
-        entries.append(entry)
-
-    ## She swims about there at an even pace, and may hunt near (not in tag,
-    ## not in a cave).
-    func stay(region: String, at: Vector2, seconds: float, may_hunt: bool, what: String) -> void:
-        if at == Vector2.INF or seconds <= 0.0:
-            return
-        var entry := Stay.new()
-        entry.at = at
-        entry.region = region
-        entry.seconds = seconds
-        entry.may_hunt = may_hunt
-        entry.what = what
-        entries.append(entry)
-
-    func eat(amount: float) -> void:
-        var entry := Meal.new()
-        entry.amount = amount
-        entries.append(entry)
+const Records := preload("res://dev/missions/walk_records.gd")
 
 
 ## One play of a tape from a start.
@@ -144,8 +93,8 @@ class Run:
 
 
 ## Plays the tape of a walk from each start and reports the worst.
-static func finish(map: RefCounted, walk: Dictionary) -> void:
-    var tape: Tape = walk["hunger"]
+static func finish(map: RefCounted, walk: Records.Walk) -> void:
+    var tape := walk.hunger
     var worst: Run = null
     var hungry_worst: Run = null
     for from: float in STARTS:
@@ -159,35 +108,32 @@ static func finish(map: RefCounted, walk: Dictionary) -> void:
             print("      hunger, offered %.0f %% full:" % (run.start * 100.0))
             _play(map, tape, run.start, true)
     for problem in worst.empty:
-        (walk["problems"] as Array[String]).append(problem)
+        walk.problems.append(problem)
     if worst.empty.is_empty():
         for problem in hungry_worst.empty:
-            (walk["notes"] as Array[String]).append(
-                "offered %.0f %% full, %s" % [hungry_worst.start * 100.0, problem]
-            )
+            walk.notes.append("offered %.0f %% full, %s" % [hungry_worst.start * 100.0, problem])
     if worst.hungry_s > HUNGRY_WARN:
-        (walk["notes"] as Array[String]).append(
+        walk.notes.append(
             (
                 "hunger: Mira is hungry (%.0f %% slower) %.0f s of the mission"
                 % [(1.0 - Hunger.HUNGRY_SCALE) * 100.0, worst.hungry_s]
             )
         )
-    var features: Dictionary = walk["features"]
-    features["mira_m"] = float(features.get("mira_m", 0.0)) + worst.detour_m
-    features["catches"] = float(features.get("catches", 0.0)) + worst.eaten
+    walk.add("mira_m", worst.detour_m)
+    walk.add("catches", worst.eaten)
 
 
-static func _play(map: RefCounted, tape: Tape, from: float, trace := false) -> Run:
+static func _play(map: RefCounted, tape: Records.Tape, from: float, trace := false) -> Run:
     var run := Run.new(from)
     for entry in tape.entries:
         var eaten := run.eaten
         var empty := run.empty.size()
-        if entry is Meal:
-            run.full = minf(1.0, run.full + (entry as Meal).amount)
-        elif entry is Swim:
-            _swim(map, run, entry as Swim)
+        if entry is Records.Meal:
+            run.full = minf(1.0, run.full + (entry as Records.Meal).amount)
+        elif entry is Records.Swim:
+            _swim(map, run, entry as Records.Swim)
         else:
-            _stay(map, run, entry as Stay)
+            _stay(map, run, entry as Records.Stay)
         if trace:
             print(
                 (
@@ -205,19 +151,19 @@ static func _play(map: RefCounted, tape: Tape, from: float, trace := false) -> R
 
 
 static func _describe(entry: RefCounted) -> String:
-    if entry is Meal:
-        return "a meal of %.2f" % (entry as Meal).amount
-    if entry is Swim:
-        var swim := entry as Swim
+    if entry is Records.Meal:
+        return "a meal of %.2f" % (entry as Records.Meal).amount
+    if entry is Records.Swim:
+        var swim := entry as Records.Swim
         var length := 0.0
         for j in range(1, swim.points.size()):
             length += swim.points[j - 1].distance_to(swim.points[j])
         return "%s: %.0f m at %.1f m/s" % [swim.what, length, swim.speed]
-    var stay := entry as Stay
+    var stay := entry as Records.Stay
     return "%s: %.0f s there%s" % [stay.what, stay.seconds, "" if stay.may_hunt else ", no hunting"]
 
 
-static func _swim(map: RefCounted, run: Run, entry: Swim) -> void:
+static func _swim(map: RefCounted, run: Run, entry: Records.Swim) -> void:
     var share := clampf(entry.speed / Swimmer.TOP_SPEED, 0.0, 1.0)
     var since_food := 0.0
     for j in range(1, entry.points.size()):
@@ -235,7 +181,7 @@ static func _swim(map: RefCounted, run: Run, entry: Swim) -> void:
                 since_food = 0.0
 
 
-static func _stay(map: RefCounted, run: Run, entry: Stay) -> void:
+static func _stay(map: RefCounted, run: Run, entry: Records.Stay) -> void:
     var left := entry.seconds
     while left > 0.0:
         var dt := minf(left, 10.0)
@@ -249,9 +195,9 @@ static func _stay(map: RefCounted, run: Run, entry: Stay) -> void:
 static func _empty(
     map: RefCounted, run: Run, region_id: String, at: Vector2, without: float, what: String
 ) -> void:
-    var info: Dictionary = map.call("region_info", region_id)
-    var region: Region = info["region"]
-    var data: RegionData = info["data"]
+    var info: Records.RegionInfo = map.call("region_info", region_id)
+    var region := info.region
+    var data := info.data
     var nearest := "none"
     var best := INF
     for ground in data.grounds:
@@ -281,9 +227,9 @@ static func _hunt(map: RefCounted, run: Run, region_id: String, at: Vector2) -> 
         run.hunting = false
     if not run.hunting:
         return false
-    var info: Dictionary = map.call("region_info", region_id)
-    var region: Region = info["region"]
-    var data: RegionData = info["data"]
+    var info: Records.RegionInfo = map.call("region_info", region_id)
+    var region := info.region
+    var data := info.data
     if not run.caught.has(region_id):
         run.caught[region_id] = {}
     var by_ground: Dictionary = run.caught[region_id]

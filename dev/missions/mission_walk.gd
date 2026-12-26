@@ -38,6 +38,7 @@ const WATER := 1.0
 const DETOUR := 1.6
 const StepChecks := preload("res://dev/missions/step_checks.gd")
 const HungerWalk := preload("res://dev/missions/hunger_walk.gd")
+const Records := preload("res://dev/missions/walk_records.gd")
 ## The features that are seconds spent where Mira is, not ways (their costs
 ## turn them into seconds for the hunger walk); she does not hunt in tag or
 ## in a cave.
@@ -57,14 +58,25 @@ const SPENT := [
     "journeys",
 ]
 
+
+## The narrowest water along a way: how far to the coast, and where.
+class Narrowest:
+    var metres: float
+    var at: Vector2
+
+    func _init(how_far: float, where: Vector2) -> void:
+        metres = how_far
+        at = where
+
+
 var catalog: Array[Mission] = []
 ## The costs of the estimate (estimate.json), seconds per unit of each feature.
 var costs := {}
 ## Prints each leg (--legs).
 var legs := false
 ## The tight legs and the caves, for fuzz_spots.gd.
-var spots: Array[Dictionary] = []
-## region id -> what the checks need of it (region_info).
+var spots: Array[Records.Spot] = []
+## region id -> what the checks need of it (Records.RegionInfo).
 var _regions := {}
 ## mission id -> the region it is offered in (start_region).
 var _starts := {}
@@ -77,24 +89,20 @@ func _init(missions: Array[Mission]) -> void:
 # --- The regions -------------------------------------------------------
 
 
-func region_info(region_id: String) -> Dictionary:
+func region_info(region_id: String) -> Records.RegionInfo:
     if not _regions.has(region_id):
-        var data := Regions.data(region_id)
-        var region := Region.load_region(region_id)
-        var characters := {}
-        for spec in data.characters:
-            characters[spec.id] = spec
+        var info := Records.RegionInfo.new()
+        info.data = Regions.data(region_id)
+        info.region = Region.load_region(region_id)
+        for spec in info.data.characters:
+            info.characters[spec.id] = spec
         var rng := RandomNumberGenerator.new()
         rng.seed = 1
-        _regions[region_id] = {
-            "data": data,
-            "region": region,
-            "caves": Caves.new(region),
-            "characters": characters,
-            "drifters": Drifters.new(region, data, rng),
-            "water": _label_water(region),
-            "fine": _fine_nav(region),
-        }
+        info.caves = Caves.new(info.region)
+        info.drifters = Drifters.new(info.region, info.data, rng)
+        info.water = _label_water(info.region)
+        info.fine = _fine_nav(info.region)
+        _regions[region_id] = info
     return _regions[region_id]
 
 
@@ -159,7 +167,12 @@ func _fine_nav(region: Region) -> AStarGrid2D:
 ## may turn back hungry before it arrives. Such a strait is widened in
 ## dev/map/make_region.py ("open").
 func _detour(
-    walk: Dictionary, info: Dictionary, from: Vector2, to: Vector2, length: float, what: String
+    walk: Records.Walk,
+    info: Records.RegionInfo,
+    from: Vector2,
+    to: Vector2,
+    length: float,
+    what: String
 ) -> void:
     var fine := _fine_way(info, from, to)
     var short := 0.0
@@ -167,14 +180,14 @@ func _detour(
         short += fine[j - 1].distance_to(fine[j])
     if short < length * 0.7:
         var ways := "%.0f m round, %.0f m through narrow water" % [length, short]
-        (walk["notes"] as Array[String]).append(
+        walk.notes.append(
             "%s: from %s to %s, %s: a strait to widen" % [what, _fmt(from), _fmt(to), ways]
         )
 
 
-func _fine_way(info: Dictionary, a: Vector2, b: Vector2) -> PackedVector2Array:
-    var region: Region = info["region"]
-    var nav: AStarGrid2D = info["fine"]
+func _fine_way(info: Records.RegionInfo, a: Vector2, b: Vector2) -> PackedVector2Array:
+    var region: Region = info.region
+    var nav: AStarGrid2D = info.fine
     var result := PackedVector2Array([a])
     var from := _water_cell(info, a)
     var to := _water_cell(info, b)
@@ -190,17 +203,17 @@ func _fine_way(info: Dictionary, a: Vector2, b: Vector2) -> PackedVector2Array:
 
 
 ## The body of water of a point (the nearest cell at sea), -1 if none near.
-func _water_of(info: Dictionary, point: Vector2) -> int:
-    var region: Region = info["region"]
-    var labels: PackedInt32Array = info["water"]
+func _water_of(info: Records.RegionInfo, point: Vector2) -> int:
+    var region: Region = info.region
+    var labels: PackedInt32Array = info.water
     var cell := _water_cell(info, point)
     return labels[cell.y * region.grid_size.x + cell.x]
 
 
 ## The nearest cell of the grid at sea to a point (the point's own if none is near).
-func _water_cell(info: Dictionary, point: Vector2) -> Vector2i:
-    var region: Region = info["region"]
-    var labels: PackedInt32Array = info["water"]
+func _water_cell(info: Records.RegionInfo, point: Vector2) -> Vector2i:
+    var region: Region = info.region
+    var labels: PackedInt32Array = info.water
     var size := region.grid_size
     var g := (
         Vector2(
@@ -223,8 +236,8 @@ func _water_cell(info: Dictionary, point: Vector2) -> Vector2i:
 ## Whether Mira can swim from a to b: "yes", "narrow" (only through water too
 ## narrow for the bot's ways: the way falls back to a straight line, and she
 ## slides along the coast) or "no".
-func _reach(info: Dictionary, a: Vector2, b: Vector2) -> String:
-    var region: Region = info["region"]
+func _reach(info: Records.RegionInfo, a: Vector2, b: Vector2) -> String:
+    var region: Region = info.region
     if region.reaches(a, b):
         return "yes"
     var from := _water_of(info, a)
@@ -243,7 +256,7 @@ func start_region(mission: Mission) -> String:
 func _find_start_region(mission: Mission) -> String:
     var homes: Array[String] = []
     for region_id in Regions.of_character(mission.giver):
-        var spec: CharacterData = region_info(region_id)["characters"][mission.giver]
+        var spec := region_info(region_id).character(mission.giver)
         if spec.after == "":
             homes.append(region_id)
     if homes.size() > 1:
@@ -260,16 +273,15 @@ func _find_start_region(mission: Mission) -> String:
 
 
 ## Where somebody is in a region (a moved home first), INF if not there.
-func _where(walk: Dictionary, name: String) -> Vector2:
-    var moved: Dictionary = walk["moved"]
-    if moved.has(name):
-        return moved[name]
-    var info := region_info(walk["region"])
-    var spec: CharacterData = info["characters"].get(name)
+func _where(walk: Records.Walk, name: String) -> Vector2:
+    if walk.moved.has(name):
+        return walk.moved[name]
+    var info := region_info(walk.region)
+    var spec: CharacterData = info.character(name)
     if spec == null:
         return Vector2.INF
-    var region: Region = info["region"]
-    var data: RegionData = info["data"]
+    var region: Region = info.region
+    var data: RegionData = info.data
     if not spec.route.is_empty() and region.has_place(spec.route[0]):
         return region.place(spec.route[0])
     var home := spec.home if spec.home != "" else data.home
@@ -280,7 +292,7 @@ func _where(walk: Dictionary, name: String) -> Vector2:
 ## name of the step (a place or somebody) that this region does not have.
 func _step_region(region_id: String, step: MissionStep) -> String:
     var info := region_info(region_id)
-    var region: Region = info["region"]
+    var region: Region = info.region
     for property in step.get_property_list():
         if not property["usage"] & PROPERTY_USAGE_SCRIPT_VARIABLE:
             continue
@@ -293,7 +305,7 @@ func _step_region(region_id: String, step: MissionStep) -> String:
         for name: Variant in names:
             if not name is String or name == "" or " " in name:
                 continue
-            if region.has_place(name) or info["characters"].has(name):
+            if region.has_place(name) or info.characters.has(name):
                 continue
             var elsewhere := Regions.of_place(name)
             if elsewhere == "":
@@ -314,37 +326,30 @@ func walk(
     problems: Array[String],
     notes: Array[String],
     start: Vector2 = Vector2.INF
-) -> Dictionary:
+) -> Records.Walk:
     var region_id := start_region(mission)
-    var walk := {
-        "mission": mission,
-        "pick": pick,
-        "region": region_id,
-        "at": Vector2.INF,
-        "moved": {},
-        "features": {"intercept": 1.0},
-        "bura_s": 0.0,
-        "index": 0,
-        "problems": problems,
-        "notes": notes,
-    }
-    walk["hunger"] = HungerWalk.Tape.new()
+    var walk := Records.Walk.new()
+    walk.mission = mission
+    walk.pick = pick
+    walk.region = region_id
+    walk.problems = problems
+    walk.notes = notes
     var giver := start if start != Vector2.INF else _where(walk, mission.giver)
     if giver == Vector2.INF:
         problems.append("the giver %s is not in %s" % [mission.giver, region_id])
-        var data: RegionData = region_info(region_id)["data"]
-        giver = (region_info(region_id)["region"] as Region).place(data.home)
-    walk["at"] = giver
+        var data: RegionData = region_info(region_id).data
+        giver = region_info(region_id).region.place(data.home)
+    walk.at = giver
     var steps: Array[MissionStep] = mission.steps.duplicate()
     var k := 0
     while k < steps.size():
         var step := steps[k]
-        walk["index"] = k
-        _go_to_region(walk, _step_region(walk["region"], step))
+        walk.index = k
+        _go_to_region(walk, _step_region(walk.region, step))
         _check_names(walk, step)
         # (Where the step begins, for fuzz_spots.gd to replay it from there.)
-        walk["step_at"] = walk["at"]
-        walk["narrowest"] = INF
+        walk.step_at = walk.at
+        walk.narrowest = INF
         _step(walk, step)
         StepChecks.check(self, walk, step, "step %d (%s)" % [k, _kind(step)])
         _add(walk, "steps", 1.0)
@@ -360,64 +365,59 @@ func walk(
             if choice.options.size() == 2:
                 _add(walk, "lines", choice.options[pick].lines.size())
         k += 1
-    walk["steps_walked"] = steps
+    walk.steps_walked = steps
     HungerWalk.finish(self, walk)
     return walk
 
 
-func _add(walk: Dictionary, feature: String, amount: float) -> void:
-    var features: Dictionary = walk["features"]
-    features[feature] = float(features.get(feature, 0.0)) + amount
-    if feature in SPENT and walk.has("hunger"):
-        var may_hunt: bool = feature != "cave_m" and not walk.get("in_tag", false)
-        var where := "step %d" % walk["index"]
+func _add(walk: Records.Walk, feature: String, amount: float) -> void:
+    walk.add(feature, amount)
+    if feature in SPENT:
+        var may_hunt: bool = feature != "cave_m" and not walk.in_tag
+        var where := "step %d" % walk.index
         var seconds := amount * float(costs.get(feature, 0.0))
-        (walk["hunger"] as HungerWalk.Tape).stay(
-            walk["region"], walk["at"], seconds, may_hunt, where
-        )
+        walk.hunger.stay(walk.region, walk.at, seconds, may_hunt, where)
 
 
 ## The journeys to another region: out by the exits, by the regions between.
-func _go_to_region(walk: Dictionary, to_id: String) -> void:
+func _go_to_region(walk: Records.Walk, to_id: String) -> void:
     var guard := 0
-    while walk["region"] != to_id and guard < 8:
+    while walk.region != to_id and guard < 8:
         guard += 1
-        var from_id: String = walk["region"]
+        var from_id: String = walk.region
         var next := Regions.next_on_way(from_id, to_id, Regions.ids())
-        var data: RegionData = region_info(from_id)["data"]
+        var data: RegionData = region_info(from_id).data
         if next == "" or not data.exits.has(next):
-            (walk["problems"] as Array[String]).append(
-                "step %d: no route from %s to %s" % [walk["index"], from_id, to_id]
-            )
-            walk["region"] = to_id
-            walk["at"] = _home_of_region(to_id)
+            walk.problems.append("step %d: no route from %s to %s" % [walk.index, from_id, to_id])
+            walk.region = to_id
+            walk.at = _home_of_region(to_id)
             return
-        var region: Region = region_info(from_id)["region"]
+        var region: Region = region_info(from_id).region
         var exit_place: String = data.exits[next]
         if not region.has_place(exit_place):
-            (walk["problems"] as Array[String]).append(
+            walk.problems.append(
                 "%s: the exit to %s, %s, is no place" % [from_id, next, exit_place]
             )
         else:
             _leg(walk, region.place(exit_place), "mira", 0.0, "to the route to %s" % next)
         _add(walk, "journeys", 1.0)
         var arrival := Journey.arrival_of(next, from_id)
-        walk["region"] = next
-        walk["at"] = (region_info(next)["region"] as Region).to_sea(arrival)
-        walk["moved"] = {}
+        walk.region = next
+        walk.at = region_info(next).region.to_sea(arrival)
+        walk.moved = {}
 
 
 func _home_of_region(region_id: String) -> Vector2:
-    var data: RegionData = region_info(region_id)["data"]
-    return (region_info(region_id)["region"] as Region).place(data.home)
+    var data: RegionData = region_info(region_id).data
+    return region_info(region_id).region.place(data.home)
 
 
 ## Every place and somebody the step names is in the region it runs in.
-func _check_names(walk: Dictionary, step: MissionStep) -> void:
-    var info := region_info(walk["region"])
-    var region: Region = info["region"]
-    var problems: Array[String] = walk["problems"]
-    var where := "step %d (%s)" % [walk["index"], _kind(step)]
+func _check_names(walk: Records.Walk, step: MissionStep) -> void:
+    var info := region_info(walk.region)
+    var region: Region = info.region
+    var problems: Array[String] = walk.problems
+    var where := "step %d (%s)" % [walk.index, _kind(step)]
     for field: String in PLACE_FIELDS + PLACE_LISTS:
         if not field in step:
             continue
@@ -433,7 +433,7 @@ func _check_names(walk: Dictionary, step: MissionStep) -> void:
                             where,
                             field,
                             name,
-                            walk["region"],
+                            walk.region,
                             " (it is in %s)" % other if other != "" else " (nor anywhere)"
                         ]
                     )
@@ -444,13 +444,13 @@ func _check_names(walk: Dictionary, step: MissionStep) -> void:
         var value: Variant = step.get(field)
         var names: Array = value if value is Array else [value]
         for name: Variant in names:
-            if str(name) == "" or info["characters"].has(str(name)):
+            if str(name) == "" or info.characters.has(str(name)):
                 continue
             # A speaker may speak from anywhere only if they live somewhere.
             if field == "speaker" and not Regions.of_character(str(name)).is_empty():
-                problems.append("%s: the speaker %s is not in %s" % [where, name, walk["region"]])
+                problems.append("%s: the speaker %s is not in %s" % [where, name, walk.region])
                 continue
-            problems.append("%s: %s %s is not in %s" % [where, field, name, walk["region"]])
+            problems.append("%s: %s %s is not in %s" % [where, field, name, walk.region])
 
 
 func _kind(step: MissionStep) -> String:
@@ -459,8 +459,8 @@ func _kind(step: MissionStep) -> String:
 
 
 ## A place by name, or where somebody is; INF (and an error made already) if neither.
-func _point(walk: Dictionary, place: String, character: String = "") -> Vector2:
-    var region: Region = region_info(walk["region"])["region"]
+func _point(walk: Records.Walk, place: String, character: String = "") -> Vector2:
+    var region: Region = region_info(walk.region).region
     if place != "" and region.has_place(place):
         return region.place(place)
     if character != "":
@@ -469,12 +469,12 @@ func _point(walk: Dictionary, place: String, character: String = "") -> Vector2:
 
 
 ## One step: the legs Mira swims, the checks of the step's kind, its features.
-func _step(walk: Dictionary, step: MissionStep) -> void:
-    var info := region_info(walk["region"])
-    var region: Region = info["region"]
-    var problems: Array[String] = walk["problems"]
-    var notes: Array[String] = walk["notes"]
-    var where := "step %d (%s)" % [walk["index"], _kind(step)]
+func _step(walk: Records.Walk, step: MissionStep) -> void:
+    var info := region_info(walk.region)
+    var region: Region = info.region
+    var problems: Array[String] = walk.problems
+    var notes: Array[String] = walk.notes
+    var where := "step %d (%s)" % [walk.index, _kind(step)]
     if step is SwimToStep:
         var s := step as SwimToStep
         _leg(walk, _point(walk, s.place, s.character), "mira", 0.0, where)
@@ -502,10 +502,10 @@ func _step(walk: Dictionary, step: MissionStep) -> void:
         _add(walk, "find_m", s.spread)
         if at != Vector2.INF:
             _check_spread(walk, at, s.spread, 8.0, "%s: %s hiding" % [where, s.character])
-            walk["moved"][s.character] = at
+            walk.moved[s.character] = at
     elif step is FollowStep:
         var s := step as FollowStep
-        var spec: CharacterData = info["characters"].get(s.leader)
+        var spec: CharacterData = info.character(s.leader)
         var leader := _where(walk, s.leader)
         _leg(walk, leader, "mira", 0.0, where)
         var cruise := spec.cruise if spec != null else 5.0
@@ -518,7 +518,7 @@ func _step(walk: Dictionary, step: MissionStep) -> void:
                 "%s: following %s" % [where, s.leader]
             )
         if not s.route.is_empty():
-            walk["moved"][s.leader] = _point(walk, s.route[-1])
+            walk.moved[s.leader] = _point(walk, s.route[-1])
     elif step is GuideStep:
         var s := step as GuideStep
         if s.gather_at != "":
@@ -531,15 +531,15 @@ func _step(walk: Dictionary, step: MissionStep) -> void:
             # far behind: they meet on the way.
             for id in s.companions:
                 var them := _where(walk, id)
-                if them != Vector2.INF and them.distance_to(walk["at"]) > 60.0:
-                    var meet := _meeting(region, walk["at"], them, speed)
+                if them != Vector2.INF and them.distance_to(walk.at) > 60.0:
+                    var meet := _meeting(region, walk.at, them, speed)
                     _leg(walk, meet, "mira", 0.0, "%s: to meet %s" % [where, id])
                     break
         var to := _point(walk, s.place, s.to_character)
         _leg(walk, to, "companions", speed, "%s: leading %s" % [where, ", ".join(s.companions)])
         if to != Vector2.INF:
             for id in s.companions:
-                walk["moved"][id] = to
+                walk.moved[id] = to
     elif step is HerdStep:
         var s := step as HerdStep
         _leg(walk, _point(walk, s.from), "mira", 0.0, where)
@@ -556,7 +556,7 @@ func _step(walk: Dictionary, step: MissionStep) -> void:
         while not left.is_empty():
             var nearest := 0
             for j in left.size():
-                if left[j].distance_to(walk["at"]) < left[nearest].distance_to(walk["at"]):
+                if left[j].distance_to(walk.at) < left[nearest].distance_to(walk.at):
                     nearest = j
             var kind := "gathered" if gathered else "mira"
             _leg(walk, left[nearest], kind, 0.0, "%s: to a group" % where)
@@ -576,7 +576,7 @@ func _step(walk: Dictionary, step: MissionStep) -> void:
                 if j > 0:
                     _leg(walk, at, "mira", 0.0, "%s: back for the next" % where)
                 _leg(walk, to, "towed", RescueStep.TOWED, "%s: towing" % where)
-        elif not info["characters"].has(s.to_character):
+        elif not info.characters.has(s.to_character):
             pass  # (_check_names says so.)
     elif step is StayNearStep:
         var s := step as StayNearStep
@@ -584,14 +584,14 @@ func _step(walk: Dictionary, step: MissionStep) -> void:
         _leg(walk, at, "mira", 0.0, where)
         _add(walk, "timed_s", s.seconds)
         if not s.route.is_empty():
-            walk["moved"][s.character] = _point(walk, s.route[-1])
-            walk["at"] = walk["moved"][s.character]
+            walk.moved[s.character] = _point(walk, s.route[-1])
+            walk.at = walk.moved[s.character]
     elif step is TagStep:
         var s := step as TagStep
         _leg(walk, _point(walk, s.place), "mira", 0.0, where)
-        walk["in_tag"] = true
+        walk.in_tag = true
         _add(walk, "timed_s", s.seconds)
-        walk["in_tag"] = false
+        walk.in_tag = false
     elif step is LeapStep:
         var s := step as LeapStep
         _leg(walk, _point(walk, s.place, s.character), "mira", 0.0, where)
@@ -602,25 +602,25 @@ func _step(walk: Dictionary, step: MissionStep) -> void:
             problems.append("%s: no fish %s" % [where, s.fish])
         var at := _point(walk, s.place)
         if s.place == "":
-            at = _nearest_ground(info, s.fish, walk["at"])
+            at = _nearest_ground(info, s.fish, walk.at)
             if at == Vector2.INF:
-                problems.append("%s: no %s lives in %s" % [where, s.fish, walk["region"]])
+                problems.append("%s: no %s lives in %s" % [where, s.fish, walk.region])
         _leg(walk, at, "mira", 0.0, where)
         _add(walk, "catches", s.count)
         # (Any fish: the least filling but the sardine's, which comes in threes.)
         var food: float = Fish.KINDS[s.fish]["food"] if Fish.KINDS.has(s.fish) else 0.25
-        (walk["hunger"] as HungerWalk.Tape).eat(s.count * food)
+        walk.hunger.eat(s.count * food)
     elif step is GuardStep:
         var s := step as GuardStep
         _leg(walk, _point(walk, s.place), "mira", 0.0, where)
         _add(walk, "sharks", s.sharks)
         _add(walk, "timed_s", s.between * maxf(0.0, s.sharks - 1))
-        var data: RegionData = info["data"]
+        var data: RegionData = info.data
         if not region.has_place(data.open_sea):
-            problems.append("%s: %s has no open sea for the sharks" % [where, walk["region"]])
+            problems.append("%s: %s has no open sea for the sharks" % [where, walk.region])
     elif step is BowRideStep:
         var s := step as BowRideStep
-        var spec: CharacterData = info["characters"].get(s.boat)
+        var spec: CharacterData = info.character(s.boat)
         if spec != null and (spec.kind != "boat" or spec.route.is_empty()):
             problems.append("%s: %s is no boat under way" % [where, s.boat])
         _leg(walk, _where(walk, s.boat), "mira", 0.0, where)
@@ -637,18 +637,18 @@ func _step(walk: Dictionary, step: MissionStep) -> void:
 
 
 ## Into a cave, for its find: the mouth reachable, the find in it, the level.
-func _cave(walk: Dictionary, s: CaveStep, where: String) -> void:
-    var caves: Caves = region_info(walk["region"])["caves"]
-    var problems: Array[String] = walk["problems"]
+func _cave(walk: Records.Walk, s: CaveStep, where: String) -> void:
+    var caves: Caves = region_info(walk.region).caves
+    var problems: Array[String] = walk.problems
     var cave := caves.cave(s.cave)
     if cave == null:
-        problems.append("%s: no cave %s in %s" % [where, s.cave, walk["region"]])
+        problems.append("%s: no cave %s in %s" % [where, s.cave, walk.region])
         return
     var mouth := cave.nodes[cave.data.mouths[0]]
     var out := cave.outward[0]
     # Out in front of the mouth first, as Caves.approach sends her.
     _leg(walk, mouth + out * 25.0, "mira", 0.0, where)
-    walk["at"] = mouth
+    walk.at = mouth
     var find := -1
     for j in cave.data.find_kinds.size():
         if cave.data.find_kinds[j] == s.find:
@@ -666,29 +666,16 @@ func _cave(walk: Dictionary, s: CaveStep, where: String) -> void:
         problems.append("%s: no passage to the %s in %s" % [where, s.find, s.cave])
         return
     _add(walk, "cave_m", inside * 2.0)
-    var level := _level_before(walk["mission"])
+    var level := _level_before(walk.mission)
     if cave.data.level > level:
-        (walk["notes"] as Array[String]).append(
+        walk.notes.append(
             (
                 "%s: %s opens at level %d; the story before gives level %d"
                 % [where, s.cave, cave.data.level, level]
             )
         )
-    (
-        spots
-        . append(
-            {
-                "kind": "cave",
-                "mission": (walk["mission"] as Mission).id,
-                "pick": walk["pick"],
-                "step": walk["index"],
-                "region": walk["region"],
-                "at": [mouth.x, mouth.y],
-                "out": [out.x, out.y],
-                "step_at": [(walk["step_at"] as Vector2).x, (walk["step_at"] as Vector2).y],
-            }
-        )
-    )
+    var spot := _spot(walk, "cave", mouth)
+    spot.out = out
 
 
 ## The length of the passages from one node of a cave to another (Dijkstra).
@@ -726,9 +713,9 @@ func _level_before(mission: Mission) -> int:
     return experience.level
 
 
-func _nearest_ground(info: Dictionary, fish: String, from: Vector2) -> Vector2:
-    var data: RegionData = info["data"]
-    var region: Region = info["region"]
+func _nearest_ground(info: Records.RegionInfo, fish: String, from: Vector2) -> Vector2:
+    var data: RegionData = info.data
+    var region: Region = info.region
     var best := Vector2.INF
     for ground in data.grounds:
         if (fish == "" or ground.fish == fish) and region.has_place(ground.place):
@@ -738,8 +725,8 @@ func _nearest_ground(info: Dictionary, fish: String, from: Vector2) -> Vector2:
     return best
 
 
-func _drifters_near(info: Dictionary, kind: String, at: Vector2, spread: float) -> int:
-    var drifters: Drifters = info["drifters"]
+func _drifters_near(info: Records.RegionInfo, kind: String, at: Vector2, spread: float) -> int:
+    var drifters: Drifters = info.drifters
     var all: PackedVector2Array = {
         "seahorse": drifters.seahorses,
         "pen_shell": drifters.pen_shells,
@@ -756,9 +743,9 @@ func _drifters_near(info: Dictionary, kind: String, at: Vector2, spread: float) 
 ## What lies scattered around a place (to_sea with `clearance`, as the steps
 ## lay it) is at sea and can be reached from the place.
 func _check_spread(
-    walk: Dictionary, at: Vector2, spread: float, clearance: float, what: String
+    walk: Records.Walk, at: Vector2, spread: float, clearance: float, what: String
 ) -> void:
-    var region: Region = region_info(walk["region"])["region"]
+    var region: Region = region_info(walk.region).region
     var land := 0
     var unreachable := 0
     var samples := 16
@@ -769,17 +756,17 @@ func _check_spread(
             if region.is_land(point):
                 land += 1
             var laid := region.to_sea(point, clearance)
-            if _reach(region_info(walk["region"]), at, laid) == "no":
+            if _reach(region_info(walk.region), at, laid) == "no":
                 unreachable += 1
     if unreachable > 0:
-        (walk["problems"] as Array[String]).append(
+        walk.problems.append(
             (
                 "%s: %d of %d spots around cannot be reached by water"
                 % [what, unreachable, samples * 2]
             )
         )
     elif land > samples * 3 / 2:
-        (walk["notes"] as Array[String]).append(
+        walk.notes.append(
             (
                 "%s: %d of %d spots around are on land (laid along the coast)"
                 % [what, land, samples * 2]
@@ -790,47 +777,31 @@ func _check_spread(
 ## One leg of the way: from where Mira is to `to`, at Mira's speed or at
 ## `speed` (who she leads or follows). Checks the way and its width, adds
 ## its features, and leaves Mira at `to`.
-func _leg(walk: Dictionary, to: Vector2, kind: String, speed: float, what: String) -> void:
+func _leg(walk: Records.Walk, to: Vector2, kind: String, speed: float, what: String) -> void:
     if to == Vector2.INF:
         return
-    var info := region_info(walk["region"])
-    var region: Region = info["region"]
-    var from: Vector2 = walk["at"]
-    walk["at"] = to
+    var info := region_info(walk.region)
+    var region: Region = info.region
+    var from: Vector2 = walk.at
+    walk.at = to
     if from.distance_to(to) < 1.0:
         return
     var reach := _reach(info, from, to)
     if reach == "no":
-        (walk["problems"] as Array[String]).append(
-            "%s: no way by water from %s to %s" % [what, _fmt(from), _fmt(to)]
-        )
+        walk.problems.append("%s: no way by water from %s to %s" % [what, _fmt(from), _fmt(to)])
         return
     var points := PackedVector2Array([from])
     if reach == "narrow":
         points = _fine_way(info, from, to)
-        (walk["notes"] as Array[String]).append(
+        walk.notes.append(
             (
                 "%s: from %s to %s only through water narrower than the bot's ways (%.0f m)"
                 % [what, _fmt(from), _fmt(to), Region.NAV_CLEARANCE * 2.0]
             )
         )
-        (
-            spots
-            . append(
-                {
-                    "kind": "narrow_" + kind,
-                    "mission": (walk["mission"] as Mission).id,
-                    "pick": walk["pick"],
-                    "step": walk["index"],
-                    "region": walk["region"],
-                    "at": [to.x, to.y],
-                    "way": _flatten(points),
-                    "width": 0.0,
-                    "need": NEEDS[kind],
-                    "step_at": [(walk["step_at"] as Vector2).x, (walk["step_at"] as Vector2).y],
-                }
-            )
-        )
+        var spot := _spot(walk, "narrow_" + kind, to)
+        spot.way = points
+        spot.need = NEEDS[kind]
     else:
         points.append_array(region.way(from, to))
     var length := 0.0
@@ -842,52 +813,39 @@ func _leg(walk: Dictionary, to: Vector2, kind: String, speed: float, what: Strin
     # costs her less hunger the faster she swims, Hunger.step.)
     var alone := 1.0 / maxf(0.05, float(costs.get("mira_m", 1.0 / MIRA_CRUISE)))
     var pace := alone if kind == "mira" or kind == "gathered" else speed
-    (walk["hunger"] as HungerWalk.Tape).swim(walk["region"], points, pace, what)
+    walk.hunger.swim(walk.region, points, pace, what)
     if kind == "mira":
         _add(walk, "mira_m", length)
-        if (walk["mission"] as Mission).weather == "bura":
+        if walk.mission.weather == "bura":
             var extra := _bura_extra(region, points, MIRA_CRUISE)
             _add(walk, "mira_m", extra * MIRA_CRUISE)
-            walk["bura_s"] = float(walk["bura_s"]) + extra
+            walk.bura_s = walk.bura_s + extra
     elif kind == "gathered":
         _add(walk, "mira_m", length)
     else:
         _add(walk, "slow_s", length / maxf(0.5, speed))
-    var narrow := _narrowest(region, points, length) if reach == "yes" else [0.0, to]
+    var narrow := _narrowest(region, points, length) if reach == "yes" else Narrowest.new(0.0, to)
     if kind != "mira" and reach == "yes":
-        walk["narrowest"] = minf(float(walk.get("narrowest", INF)), float(narrow[0]))
+        walk.narrowest = minf(walk.narrowest, narrow.metres)
     var need: float = NEEDS[kind]
     if legs:
         print(
             (
                 "      %-40s %-10s %6.0f m  narrowest %4.0f m at %s"
-                % [what.left(40), kind, length, narrow[0], _fmt(narrow[1])]
+                % [what.left(40), kind, length, narrow.metres, _fmt(narrow.at)]
             )
         )
-    if reach == "yes" and kind != "mira" and float(narrow[0]) < need:
-        (walk["notes"] as Array[String]).append(
+    if reach == "yes" and kind != "mira" and narrow.metres < need:
+        walk.notes.append(
             (
                 "%s: tight, %.0f m of water to the coast at %s (needs %.0f)"
-                % [what, narrow[0], _fmt(narrow[1]), need]
+                % [what, narrow.metres, _fmt(narrow.at), need]
             )
         )
-        (
-            spots
-            . append(
-                {
-                    "kind": kind,
-                    "mission": (walk["mission"] as Mission).id,
-                    "pick": walk["pick"],
-                    "step": walk["index"],
-                    "region": walk["region"],
-                    "at": [narrow[1].x, narrow[1].y],
-                    "way": _flatten(points),
-                    "width": narrow[0],
-                    "need": need,
-                    "step_at": [(walk["step_at"] as Vector2).x, (walk["step_at"] as Vector2).y],
-                }
-            )
-        )
+        var spot := _spot(walk, kind, narrow.at)
+        spot.way = points
+        spot.width = narrow.metres
+        spot.need = need
 
 
 ## Where Mira, swimming from `from` to somebody at `to` who swims to her at
@@ -913,16 +871,23 @@ func _fmt(point: Vector2) -> String:
     return "(%.0f, %.0f)" % [point.x, point.y]
 
 
-func _flatten(points: PackedVector2Array) -> Array:
-    var result := []
-    for point in points:
-        result.append([snappedf(point.x, 0.1), snappedf(point.y, 0.1)])
-    return result
+## A spot to fuzz at `at`, of the step being walked (added to `spots`).
+func _spot(walk: Records.Walk, kind: String, at: Vector2) -> Records.Spot:
+    var spot := Records.Spot.new()
+    spot.kind = kind
+    spot.mission = walk.mission.id
+    spot.pick = walk.pick
+    spot.step = walk.index
+    spot.region = walk.region
+    spot.at = at
+    spot.step_at = walk.step_at
+    spots.append(spot)
+    return spot
 
 
 ## The least distance to the coast along a way (Region.distance, every 8 m),
-## away from its ends: [metres, where].
-func _narrowest(region: Region, points: PackedVector2Array, length: float) -> Array:
+## away from its ends.
+func _narrowest(region: Region, points: PackedVector2Array, length: float) -> Narrowest:
     var least := INF
     var where := points[0]
     var along := 0.0
@@ -942,7 +907,7 @@ func _narrowest(region: Region, points: PackedVector2Array, length: float) -> Ar
                 least = d
                 where = point
         along += piece
-    return [least, where]
+    return Narrowest.new(least, where)
 
 
 ## The seconds the bura's push adds to a way swum at `speed` (Weather.push,

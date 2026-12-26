@@ -66,7 +66,35 @@ const SPOT_APART := 60.0
 const WEATHERS := ["", "bura", "jugo", "night"]
 
 const MissionWalk := preload("res://dev/missions/mission_walk.gd")
+const Records := preload("res://dev/missions/walk_records.gd")
 const Provenance := preload("res://dev/missions/provenance.gd")
+
+
+## One path through the story (_check_path): the answers, and what is done
+## and gained on it so far.
+class Path:
+    ## Bit k: the second answer to choices[k].
+    var mask := 0
+    var choices: Array[String] = []
+    var flags: Array[String] = []
+    ## Mission id -> true.
+    var done := {}
+    var points := 0
+    ## Pod id -> standing.
+    var standing := {}
+    var opened: Array[String] = [Regions.HOME]
+
+    ## The answer of the path to the choice of a mission (0 or 1).
+    func pick(mission: Mission) -> int:
+        var k := choices.find(mission.id)
+        return (mask >> k) & 1 if k >= 0 else 0
+
+
+## A problem of the chain: on how many paths, and the first.
+class PathProblem:
+    var paths := 0
+    var first := ""
+
 
 var _catalog: Array[Mission] = []
 var _by_id := {}
@@ -76,7 +104,7 @@ var _map: MissionWalk = null
 var _costs := {}
 var _hunger_share := 0.0
 var _errors := 0
-## The problems of the paths of the chain: problem -> [on how many, the first path].
+## The problems of the paths of the chain: problem -> PathProblem.
 var _path_problems := {}
 var _warnings := 0
 
@@ -114,8 +142,11 @@ func _initialize() -> void:
         _check_bot_times()
     if spots_path != "":
         var spots := _distinct_spots()
+        var json := []
+        for spot in spots:
+            json.append(spot.to_json())
         var file := FileAccess.open(spots_path, FileAccess.WRITE)
-        file.store_string(JSON.stringify(spots, "  "))
+        file.store_string(JSON.stringify(json, "  "))
         print(
             (
                 "%d spots to fuzz (of %d legs and caves) written to %s"
@@ -136,17 +167,15 @@ func _initialize() -> void:
 ## One spot of each kind at each place (within SPOT_APART): the Ilovik
 ## channel is on the way of a dozen missions, and is fuzzed once for Mira
 ## alone, once for companions.
-func _distinct_spots() -> Array[Dictionary]:
-    var result: Array[Dictionary] = []
+func _distinct_spots() -> Array[Records.Spot]:
+    var result: Array[Records.Spot] = []
     for spot in _map.spots:
-        var at := Vector2(float(spot["at"][0]), float(spot["at"][1]))
         var seen := false
         for other in result:
-            var other_at := Vector2(float(other["at"][0]), float(other["at"][1]))
             if (
-                other["kind"] == spot["kind"]
-                and other["region"] == spot["region"]
-                and other_at.distance_to(at) < SPOT_APART
+                other.kind == spot.kind
+                and other.region == spot.region
+                and other.at.distance_to(spot.at) < SPOT_APART
             ):
                 seen = true
                 break
@@ -172,9 +201,9 @@ func _check_mission(mission: Mission) -> Dictionary:
     # over the places of its route.
     var starts: Array[Vector2] = [Vector2.INF]
     var start_region := _map.start_region(mission)
-    var giver_spec: CharacterData = _map.region_info(start_region)["characters"].get(mission.giver)
+    var giver_spec := _map.region_info(start_region).character(mission.giver)
     if giver_spec != null and not giver_spec.route.is_empty():
-        var region: Region = _map.region_info(start_region)["region"]
+        var region := _map.region_info(start_region).region
         starts.clear()
         for place in giver_spec.route:
             if region.has_place(place):
@@ -183,22 +212,27 @@ func _check_mission(mission: Mission) -> Dictionary:
     var times: Array[float] = []
     var bura := ""
     for pick: int in paths:
-        var walk := {}
+        var walk: Records.Walk = null
         var mean := {}
         for start in starts:
             walk = _map.walk(mission, pick, problems, notes, start)
-            var features: Dictionary = walk["features"]
+            if walk == null:
+                # (A script error, printed above: Godot goes on, the check must not pass.)
+                print("%s: the walk failed (a script error above)" % mission.id)
+                _errors += 1
+                return {}
+            var features := walk.features
             for feature: String in features:
                 mean[feature] = (
                     float(mean.get(feature, 0.0)) + float(features[feature]) / starts.size()
                 )
-        walk["features"] = mean
-        var seconds := _estimate(walk["features"])
+        walk.features = mean
+        var seconds := _estimate(walk.features)
         times.append(seconds)
         if slowest.is_empty() or seconds > _estimate(slowest):
-            slowest = walk["features"]
-        if float(walk["bura_s"]) > 0.5 and pick == 0:
-            bura = "    note: the bura adds %.0f s" % float(walk["bura_s"])
+            slowest = walk.features
+        if walk.bura_s > 0.5 and pick == 0:
+            bura = "    note: the bura adds %.0f s" % walk.bura_s
     var estimate := _estimate(slowest)
     var flag := ""
     if estimate < SHORTEST:
@@ -491,8 +525,8 @@ func _check_bot_times() -> void:
 func _check_places() -> void:
     for region_id in Regions.ids():
         var info := _map.region_info(region_id)
-        var region: Region = info["region"]
-        var data: RegionData = info["data"]
+        var region := info.region
+        var data := info.data
         if not region.has_place(data.open_sea):
             continue
         var sea := region.place(data.open_sea)
@@ -526,8 +560,8 @@ func _check_places() -> void:
 ## The open cells of the bot's ways (Region's grid, the diagonals only past no
 ## coast) not joined to the open sea's, in the same water as it (Mira can swim
 ## in): [where, area] of each larger than one cell.
-func _pockets(info: Dictionary, sea: Vector2) -> Array[Array]:
-    var region: Region = info["region"]
+func _pockets(info: Records.RegionInfo, sea: Vector2) -> Array[Array]:
+    var region := info.region
     var size := region.grid_size
     var nav: AStarGrid2D = region._nav
     var seen := PackedByteArray()
@@ -649,9 +683,9 @@ func _check_chain() -> void:
                 stories_done += 1
         played[stories_done] = int(played.get(stories_done, 0)) + 1
     for problem: String in _path_problems:
-        var seen: Array = _path_problems[problem]
+        var seen: PathProblem = _path_problems[problem]
         problems.append(
-            "%s (on %d of %d paths, first %s)" % [problem, seen[0], combinations, seen[1]]
+            "%s (on %d of %d paths, first %s)" % [problem, seen.paths, combinations, seen.first]
         )
     print(
         (
@@ -688,18 +722,12 @@ func _choice_missions() -> Array[String]:
 ## and the errands then open (their step, region, `after` and flags). Returns
 ## the missions done on the way, and the errands open after the story.
 func _check_path(mask: int, choices: Array[String], stories: Array[Mission]) -> Dictionary:
-    var state := {
-        "mask": mask,
-        "choices": choices,
-        "flags": [] as Array[String],
-        "done": {},
-        "points": 0,
-        "standing": {},
-        "opened": [Regions.HOME] as Array[String],
-    }
-    var done: Dictionary = state["done"]
-    var flags: Array[String] = state["flags"]
-    var opened: Array[String] = state["opened"]
+    var state := Path.new()
+    state.mask = mask
+    state.choices = choices
+    var done := state.done
+    var flags := state.flags
+    var opened := state.opened
     var answers: Array[String] = []
     for k in choices.size():
         answers.append("%s %s" % [choices[k], "second" if mask & (1 << k) else "first"])
@@ -712,11 +740,11 @@ func _check_path(mask: int, choices: Array[String], stories: Array[Mission]) -> 
             continue
         _open_errands(state, story.reputation)
         var needed := int(Reputation.STARTS[story.reputation - 1])
-        if int(state["points"]) < needed:
+        if state.points < needed:
             found.append(
                 (
                     "%s needs %d points (step %d); the story and the errands open give %d"
-                    % [story.id, needed, story.reputation, state["points"]]
+                    % [story.id, needed, story.reputation, state.points]
                 )
             )
         if story.after != "" and not done.has(story.after):
@@ -724,10 +752,10 @@ func _check_path(mask: int, choices: Array[String], stories: Array[Mission]) -> 
         done[story.id] = true
         played += 1
         last_chapter = maxi(last_chapter, story.chapter)
-        state["points"] = maxi(int(state["points"]), needed) + story.reputation_points
+        state.points = maxi(state.points, needed) + story.reputation_points
         if story.opens_region != "" and not opened.has(story.opens_region):
             opened.append(story.opens_region)
-        _choose(story, _pick(state, story), flags)
+        _choose(story, state.pick(story), flags)
     var before_end := done.size()
     _open_errands(state, int(Reputation.TOPS_AFTER.get(last_chapter, Reputation.STARTS.size())))
     if mask == 0:
@@ -744,19 +772,21 @@ func _check_path(mask: int, choices: Array[String], stories: Array[Mission]) -> 
     for problem in found:
         var key := problem
         if not _path_problems.has(key):
-            _path_problems[key] = [0, path]
-        _path_problems[key][0] = int(_path_problems[key][0]) + 1
+            var first := PathProblem.new()
+            first.first = path
+            _path_problems[key] = first
+        (_path_problems[key] as PathProblem).paths += 1
     return done
 
 
 ## Takes every errand open now on the path of `state` (_check_path), until no
 ## more open (their points open more), with the reputation step capped at
 ## `cap` (the step of the next story mission: the step Reputation shows).
-func _open_errands(state: Dictionary, cap: int) -> void:
-    var done: Dictionary = state["done"]
-    var flags: Array[String] = state["flags"]
-    var opened: Array[String] = state["opened"]
-    var standing: Dictionary = state["standing"]
+func _open_errands(state: Path, cap: int) -> void:
+    var done := state.done
+    var flags := state.flags
+    var opened := state.opened
+    var standing := state.standing
     var more := true
     while more:
         more = false
@@ -765,7 +795,7 @@ func _open_errands(state: Dictionary, cap: int) -> void:
                 continue
             if errand.pod != "" and not _pod_open(errand, standing, done, flags):
                 continue
-            var step := mini(_step_of(int(state["points"])), cap)
+            var step := mini(_step_of(state.points), cap)
             var region := errand.region if errand.region != "" else _map.start_region(errand)
             if (
                 errand.reputation <= step
@@ -777,10 +807,10 @@ func _open_errands(state: Dictionary, cap: int) -> void:
                 var gained := (
                     errand.reputation_points if errand.pod == "" else _pod_reward(errand, standing)
                 )
-                state["points"] = int(state["points"]) + gained
+                state.points += gained
                 if errand.opens_region != "" and not opened.has(errand.opens_region):
                     opened.append(errand.opens_region)
-                _choose(errand, _pick(state, errand), flags)
+                _choose(errand, state.pick(errand), flags)
                 more = true
 
 
@@ -840,12 +870,6 @@ func _allowed(mission: Mission, flags: Array[String]) -> bool:
         if flags.has(flag):
             return false
     return true
-
-
-## The answer of the path of `state` to the choice of a mission (0 or 1).
-func _pick(state: Dictionary, mission: Mission) -> int:
-    var k := (state["choices"] as Array[String]).find(mission.id)
-    return (int(state["mask"]) >> k) & 1 if k >= 0 else 0
 
 
 func _choose(mission: Mission, pick: int, flags: Array[String]) -> void:

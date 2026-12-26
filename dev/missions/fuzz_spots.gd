@@ -64,6 +64,8 @@ const HERD_TIME := 1.7
 ## carries her over the mouth instead of into it).
 const LEAP_NEAR := 12.0
 
+const Records := preload("res://dev/missions/walk_records.gd")
+
 var _trace := false
 
 
@@ -113,10 +115,10 @@ func _initialize() -> void:
     for n in spots.size():
         if n % shards != shard:
             continue
-        var spot: Dictionary = spots[n]
-        if not only.is_empty() and not only.has(str(spot["mission"])):
+        var spot := Records.Spot.from_json(spots[n])
+        if not only.is_empty() and not only.has(spot.mission):
             continue
-        if not kinds.is_empty() and not kinds.has(str(spot["kind"])):
+        if not kinds.is_empty() and not kinds.has(spot.kind):
             continue
         tried += 1
         var results: Array[String] = []
@@ -127,17 +129,16 @@ func _initialize() -> void:
             spot_ok = spot_ok and result.begins_with("pass")
         if not spot_ok:
             failed += 1
-        var at: Array = spot["at"]
         print(
             (
                 "%s %-28s step %d %-16s at (%.0f, %.0f): %s"
                 % [
                     "PASS" if spot_ok else "FAIL",
-                    spot["mission"],
-                    int(spot["step"]),
-                    spot["kind"],
-                    float(at[0]),
-                    float(at[1]),
+                    spot.mission,
+                    spot.step,
+                    spot.kind,
+                    spot.at.x,
+                    spot.at.y,
                     "; ".join(results)
                 ]
             )
@@ -157,7 +158,7 @@ func _initialize() -> void:
 ## One start at one spot: "pass in N s", or "FAIL ..." with where it stuck.
 func _try(
     catalog: Array[Mission],
-    spot: Dictionary,
+    spot: Records.Spot,
     k: int,
     seconds: float,
     seed_value: int,
@@ -165,13 +166,13 @@ func _try(
 ) -> String:
     var mission: Mission = null
     for one in catalog:
-        if one.id == str(spot["mission"]):
+        if one.id == spot.mission:
             mission = one
     if mission == null:
-        return "FAIL: no mission %s" % spot["mission"]
-    var region_id := str(spot["region"])
+        return "FAIL: no mission %s" % spot.mission
+    var region_id := spot.region
     var world := World.new(Regions.data(region_id), catalog, seed_value)
-    var pick := int(spot["pick"])
+    var pick := spot.pick
     _prepare(world, mission, pick)
     world.runner.accept(mission, world)
     var run: MissionRun = null
@@ -181,7 +182,7 @@ func _try(
     if run == null:
         return "FAIL: the mission could not be taken"
     run.steps = _steps_of(mission, pick)
-    var index := int(spot["step"])
+    var index := spot.step
     if index >= run.steps.size():
         return "FAIL: no step %d" % index
     world.runner.restart_at(run, index, world)
@@ -189,12 +190,8 @@ func _try(
         return "FAIL: step %d is not played in %s" % [index, region_id]
     var bot := Bot.new("typical", "first", seed_value)
     if setup_only:
-        return (
-            "pass (set up)"
-            if str(spot["kind"]) == "cave"
-            else _check_setup(world, run, index, spot)
-        )
-    if str(spot["kind"]) == "cave":
+        return "pass (set up)" if spot.is_cave() else _check_setup(world, run, index, spot)
+    if spot.is_cave():
         return _try_cave(world, bot, run, index, spot, k)
     return _try_passage(world, bot, run, index, spot, k, seconds)
 
@@ -250,9 +247,9 @@ func _steps_of(mission: Mission, pick: int) -> Array[MissionStep]:
 ## not make fails at once; a start that makes no progress, or whose step
 ## points elsewhere for long, stops early with where it points.
 func _try_passage(
-    world: World, bot: Bot, run: MissionRun, index: int, spot: Dictionary, k: int, seconds: float
+    world: World, bot: Bot, run: MissionRun, index: int, spot: Records.Spot, k: int, seconds: float
 ) -> String:
-    var way := _points(spot["way"])
+    var way := spot.way
     var end := way[way.size() - 1]
     var step := run.steps[index]
     var setup := _reach_leg(world, run, index, step, spot, end)
@@ -261,7 +258,7 @@ func _try_passage(
     if step is HerdStep:
         # (A shoal is herded at Shoal.HERD_SPEED, zig-zagging: slow.)
         seconds *= HERD_TIME
-    var at := _vector(spot["at"])
+    var at := spot.at
     var along := _along(way, at)
     var start := _point_at(way, maxf(0.0, along - BEFORE))
     var goal := _point_at(way, along + AFTER)
@@ -396,11 +393,11 @@ func _heading(world: World, _run: MissionRun, step: MissionStep) -> Vector2:
 ## on, the leader goes on along its route). Who follows her comes along.
 ## Returns "" when the step sends her to the end of the leg, else why not.
 func _reach_leg(
-    world: World, run: MissionRun, index: int, step: MissionStep, spot: Dictionary, end: Vector2
+    world: World, run: MissionRun, index: int, step: MissionStep, spot: Records.Spot, end: Vector2
 ) -> String:
     var swimmer := world.swimmer
-    if spot.has("step_at"):
-        swimmer.position = world.region.to_sea(_vector(spot["step_at"]), 3.0)
+    if spot.step_at != Vector2.INF:
+        swimmer.position = world.region.to_sea(spot.step_at, 3.0)
     var visited: Array[String] = []
     for attempt in WARPS:
         var heading := _heading(world, run, step)
@@ -475,8 +472,8 @@ func _place_movers(
 ## The harness itself, without simulating (`--setup-only`): each spot is set
 ## up, and what the game then says is checked: where the step sends Mira, and
 ## that who should follow her does.
-func _check_setup(world: World, run: MissionRun, index: int, spot: Dictionary) -> String:
-    var way := _points(spot["way"])
+func _check_setup(world: World, run: MissionRun, index: int, spot: Records.Spot) -> String:
+    var way := spot.way
     var end := way[way.size() - 1]
     var step := run.steps[index]
     var setup := _reach_leg(world, run, index, step, spot, end)
@@ -497,29 +494,16 @@ func _check_setup(world: World, run: MissionRun, index: int, spot: Dictionary) -
     return "pass (set up)"
 
 
-func _points(array: Array) -> PackedVector2Array:
-    var result := PackedVector2Array()
-    for point: Array in array:
-        result.append(Vector2(float(point[0]), float(point[1])))
-    return result
-
-
-func _vector(array: Array) -> Vector2:
-    return Vector2(float(array[0]), float(array[1]))
-
-
 func _fmt(point: Vector2) -> String:
     return "(%.0f, %.0f)" % [point.x, point.y]
 
 
 ## Into a cave from out at sea: the step must be done in time.
 func _try_cave(
-    world: World, bot: Bot, run: MissionRun, index: int, spot: Dictionary, k: int
+    world: World, bot: Bot, run: MissionRun, index: int, spot: Records.Spot, k: int
 ) -> String:
-    var mouth_array: Array = spot["at"]
-    var out_array: Array = spot["out"]
-    var mouth := Vector2(float(mouth_array[0]), float(mouth_array[1]))
-    var out := Vector2(float(out_array[0]), float(out_array[1]))
+    var mouth := spot.at
+    var out := spot.out
     var angle := deg_to_rad(float(CAVE_ANGLES[k % CAVE_ANGLES.size()]))
     var start := world.region.to_sea(mouth + out.rotated(angle) * CAVE_OUT, 6.0)
     # A start must be out before the mouth by water, not pushed to sea on the
