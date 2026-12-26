@@ -72,6 +72,9 @@ REGIONS: Dict[str, dict] = {
             "cres_cliffs": (14.3330, 44.8850),
             "susak": (14.3105, 44.5135),
             "susak_shelf": (14.2990, 44.5020),
+            # Open water between Susak and the Srakane, where the calves of
+            # "Grom's gift" play (chapter 3; the bay of Susak is a trap).
+            "susak_north": (14.31424, 44.52830),
             "srakane": (14.3200, 44.5750),
             "unije": (14.2430, 44.6370),
             "ilovik": (14.5560, 44.4610),
@@ -208,6 +211,9 @@ REGIONS: Dict[str, dict] = {
             "lavsa": (15.3694, 43.7560),
             "route_losinj": (15.1830, 43.8530),
             "route_sibenik": (15.4640, 43.6990),
+            # To Vis (chapter 3): beside the route to Lošinj, on the open side,
+            # so that a journey through the Kornati is a short swim.
+            "route_vis": (15.2050, 43.8380),
         },
     },
     # Šibenik and the Krka (MISSIONS.md, chapter 2, 90-101): the channel of
@@ -265,6 +271,146 @@ REGIONS: Dict[str, dict] = {
             "route_kornati": (15.7750, 43.6950),
         },
     },
+    # Vis and Biševo (MISSIONS.md, chapter 3, 124-158): Komiža and Vis town,
+    # Issa, the cove of Stiniva, Biševo with the Blue Cave and the Bear Cave,
+    # Ravnik with the Green Cave, the black islet of Brusnik and Svetac.
+    "vis": {
+        # Wide to either side of the middle (which stays where it was), so
+        # that the east end of Vis and Ravnik are not at the edge of the sea.
+        "box": (15.76, 42.92, 16.36, 43.10),
+        # The coastline is downloaded for this box (wider than the box: Svetac
+        # and Brusnik are moved into it, below).
+        "fetch_box": (15.70, 42.92, 16.36, 43.10),
+        "scale": 12.0,
+        "despike": True,
+        "pinch": 12.0,
+        # Svetac and Brusnik lie 2 to 2.3 km of the game west of Komiža at
+        # 1:12, a swim of minutes of open sea there and back: they are moved
+        # 0.14 degrees (11 km) east, nearer Biševo and Komiža (a point on
+        # each, and how far in longitude and latitude).
+        "move": [((15.7472, 43.0255), (0.14, 0.0)), ((15.8010, 43.0062), (0.14, 0.0))],
+        # Palagruža lies in the middle of the Adriatic, 60 km south of Vis:
+        # its coastline (downloaded for its own box) is set down south-east of
+        # Biševo, some 1.2 km of the game from Komiža.
+        "extra": {"palagruza": ((16.22, 42.37, 16.30, 42.42), (-0.10, 0.565))},
+        "names": {
+            "Vis": [(16.15, 43.05)],
+            "Biševo": [(16.0103, 42.9739)],
+            "Svetac": [(15.8872, 43.0255)],
+            "Brusnik": [(15.9410, 43.0062)],
+            "Ravnik": [(16.2265, 43.0180)],
+            "Budikovac": [(16.2443, 43.0259)],
+            "Host": [(16.2033, 43.0758)],
+            "Palagruža": [(16.159, 42.958)],
+        },
+        "places": {
+            # Before the harbour of Komiža and its Kaštel, and out of it.
+            "komiza": (16.08408, 43.04342),
+            "komiza_out": (16.0790, 43.0400),
+            "vis_town": (16.1925, 43.0655),
+            # Off Prirovo, where the Greek town of Issa stood.
+            "issa": (16.1835, 43.0668),
+            "stiniva": (16.1728, 43.0150),
+            "brusnik": (15.9410, 43.0020),
+            "bisevo_blue": (16.0245, 42.9802),
+            "bear_cave": (16.0163, 42.9570),
+            "svetac": (15.8900, 43.0190),
+            "ravnik": (16.2250, 43.0130),
+            "palagruza": (16.1590, 42.9520),
+            # The deep sea south-west of Vis (Val's family, the whale).
+            "vis_open_sea": (16.0600, 42.9750),
+            # Where the sardines are found for herding, out of Komiža and of
+            # Stiniva (a shoal is herded a few hundred metres, not a kilometre).
+            "komiza_shoal": (16.0720, 43.0300),
+            # Where the hunts of the pod start, in open water before Komiža and
+            # Stiniva (the shoal is herded straight from there).
+            "komiza_west": (16.01577, 43.02833),
+            "stiniva_sea": (16.12192, 42.98197),
+            "stiniva_shoal": (16.1500, 43.0000),
+            # Where the old routes start (RegionData.exits), off the ways of
+            # the missions: to the Kornati north-west of Komiža, to Dubrovnik
+            # south-east of Ravnik.
+            "route_kornati": (16.02757, 43.08438),
+            "route_dubrovnik": (16.30324, 42.98305),
+        },
+    },
+    # Dubrovnik and Mljet (MISSIONS.md, chapter 3, 159-176): Pomena and the
+    # lakes of Mljet, the cave of Odysseus, the channel of Ston, Lopud,
+    # Lokrum, the walls of Dubrovnik, Gruž and Cavtat.
+    "dubrovnik": {
+        "box": (17.30, 42.56, 18.24, 42.86),
+        "fetch_box": (17.30, 42.55, 18.26, 42.92),
+        "scale": 12.0,
+        "despike": True,
+        "pinch": 12.0,
+        "close": "box",
+        # The bay of Mali Ston opens to the north-west, out of the box: its
+        # coast, closed round the box, would cover the whole sea (a point of
+        # the open sea is in it). It is left out; the bay is land.
+        # The islet of St Mary, simplified, joins the shore of the lake: it is
+        # left out, and stands as a rock in the middle of the lake (below).
+        "drop": [(17.35, 42.60), (17.3602, 42.7687)],
+        "rocks": {"Sveta Marija": ((17.36363, 42.77198), 9.0)},
+        # Places in the lake, kept where they are (not moved out to sea).
+        "exact": ["veliko_jezero", "st_mary_islet"],
+        # The harbour of Gruž, some 40 m wide at 1:12: widened for the way by
+        # water (the pilot boat and Pero swim out of it).
+        "open": [
+            ((18.07368, 42.66796), 30.0),
+            ((18.07690, 42.66386), 30.0),
+            ((18.07984, 42.65987), 28.0),
+        ],
+        # The channel of Soline, some 3 m wide at 1:12, into the great lake of
+        # Mljet: cut from the sea to the lake (before the pinch), along its
+        # axis (longitude, latitude), this half width (metres) to each side:
+        # wide enough for the way by water, which keeps 14 m from the coast on
+        # a grid of 16 m.
+        "channels": [
+            (
+                [
+                    (17.39047, 42.76599),
+                    (17.38777, 42.76633),
+                    (17.38507, 42.76670),
+                    (17.38199, 42.76712),
+                    (17.37853, 42.76755),
+                    (17.37583, 42.76803),
+                    (17.37237, 42.76860),
+                ],
+                34.0,
+            )
+        ],
+        "names": {
+            "Mljet": [(17.5357, 42.7460)],
+            "Lopud": [(17.9494, 42.6859)],
+            "Koločep": [(18.0051, 42.6722)],
+            "Lokrum": [(18.1200, 42.6276)],
+            "Šipan": [(17.88, 42.725)],
+        },
+        "places": {
+            "pomena": (17.3400, 42.7900),
+            # At the mouth of the channel of Soline, in the great lake, and by
+            # the islet of St Mary.
+            "soline": (17.39077, 42.76605),
+            "veliko_jezero": (17.35850, 42.77382),
+            "st_mary_islet": (17.36510, 42.77037),
+            "odysseus_cave": (17.5439, 42.7270),
+            "mali_ston_bay": (17.7200, 42.8150),
+            "dubrovnik_open_sea": (17.7700, 42.7800),
+            "lopud": (17.9550, 42.6760),
+            "lopud_sand": (17.9650, 42.6700),
+            "lokrum": (18.1250, 42.6200),
+            "dubrovnik_old_harbour": (18.1140, 42.6390),
+            "lovrijenac": (18.1030, 42.6390),
+            "gruz": (18.0880, 42.6600),
+            "cavtat": (18.2150, 42.5830),
+            # The open sea south of Dubrovnik (the sharks, the ships' way).
+            "dubrovnik_sea": (18.0700, 42.6150),
+            # Where the old route to Vis starts: in the open sea between Mljet
+            # and the Elafiti, halfway between Pomena and Dubrovnik (at the
+            # west end of Mljet, a journey from Dubrovnik is a swim of 5 km).
+            "route_vis": (17.72599, 42.68305),
+        },
+    },
 }
 
 #: A place is this far out from the coast, at least (metres of the game).
@@ -305,6 +451,15 @@ def download(region: str, box: Sequence[float]) -> dict:
         else:
             raise SystemExit("Every Overpass server failed; try again later.")
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def ways_of(data: dict) -> List[List[Point]]:
+    """The ways of a download, as lists of (longitude, latitude)."""
+    return [
+        [(node["lon"], node["lat"]) for node in element["geometry"]]
+        for element in data["elements"]
+        if element.get("type") == "way" and element.get("geometry")
+    ]
 
 
 def chains(ways: List[List[Point]]) -> Tuple[List[List[Point]], List[List[Point]]]:
@@ -583,6 +738,48 @@ def open_up(points: List[Point], centre: Point, radius: float) -> List[Point]:
     return douglas_peucker(result + [result[0]], 0.8)[:-1]
 
 
+def channel(points: List[Point], axis: List[Point], half: float) -> List[Point]:
+    """Cut a channel along its axis (a line of points, metres of the game, from
+    the sea to the water behind it): the two banks of the coast between the
+    sea and the water behind are replaced by ragged lines `half` to either
+    side of the axis (Soline, a few metres wide at the scale, into the lakes of
+    Mljet; its banks cross each other once simplified). The coast runs in
+    along the bank on its left and out along the other."""
+    line: List[Point] = []
+    for a, b in zip(axis, axis[1:]):
+        pieces = max(1, int(math.dist(a, b) / 3.0))
+        line.extend(
+            (a[0] + (b[0] - a[0]) * i / pieces, a[1] + (b[1] - a[1]) * i / pieces)
+            for i in range(pieces)
+        )
+    line.append(axis[-1])
+    banks: Dict[int, List[Point]] = {1: [], -1: []}
+    for k, p in enumerate(line):
+        a, b = line[max(k - 1, 0)], line[min(k + 1, len(line) - 1)]
+        length = math.dist(a, b)
+        left = (-(b[1] - a[1]) / length, (b[0] - a[0]) / length)
+        for side in (1, -1):
+            # Ragged, as a bank is.
+            r = half * (1.0 + 0.12 * math.sin(k * 0.9 + side) + 0.07 * math.cos(k * 2.3))
+            banks[side].append(
+                (round(p[0] + left[0] * r * side, 2), round(p[1] + left[1] * r * side, 2))
+            )
+
+    def nearest(target: Point) -> int:
+        return min(range(len(points)), key=lambda i: math.dist(points[i], target))
+
+    start = nearest(banks[1][0])
+    ring = points[start:] + points[:start]
+    ends = [nearest(banks[1][-1]), nearest(banks[-1][-1]), nearest(banks[-1][0])]
+    inner, back, out = [(i - start) % len(points) for i in ends]
+    if not 0 < inner <= back < out:
+        raise SystemExit(
+            f"The channel along {axis[0]} does not cut the coast in order: "
+            f"{inner} {back} {out} of {len(points)}."
+        )
+    return banks[1] + ring[inner : back + 1] + list(reversed(banks[-1])) + ring[out + 1 :]
+
+
 def close_round_box(chain: List[Point], box: Sequence[float]) -> List[Point]:
     """Close a chain cut by the box along a rectangle around it, counter-clockwise
     from its end to its start, so that the land (on the left of the coastline)
@@ -651,17 +848,24 @@ def main() -> None:
             round((p[1] - middle[1]) * metres_per_degree / region["scale"], 2),
         )
 
-    data = download(args.region, box)
-    ways = [
-        [(node["lon"], node["lat"]) for node in element["geometry"]]
-        for element in data["elements"]
-        if element.get("type") == "way" and element.get("geometry")
-    ]
-    rings, open_chains = chains(ways)
+    data = download(args.region, region.get("fetch_box", box))
+    rings, open_chains = chains(ways_of(data))
+    # Far islets set down nearer (Svetac, Brusnik: "move"), and islands from
+    # boxes of their own ("extra": Palagruža), shifted by (longitude, latitude).
+    for at, (east_by, north_by) in region.get("move", []):
+        for k, ring in enumerate(rings):
+            if contains(ring, at):
+                rings[k] = [(p[0] + east_by, p[1] + north_by) for p in ring]
+    for name, (extra_box, (east_by, north_by)) in region.get("extra", {}).items():
+        extra_rings, _ = chains(ways_of(download(f"{args.region}_{name}", extra_box)))
+        for ring in extra_rings:
+            rings.append([(p[0] + east_by, p[1] + north_by) for p in ring])
     # A chain cut by the box (Cres, to the north) is closed straight across,
     # outside the box; clipping then runs the cut along the edge of the box.
     if region.get("close") == "box":
-        rings.extend(close_round_box(chain, box) for chain in open_chains)
+        # (Round the box downloaded, where the chains end.)
+        fetched = region.get("fetch_box", box)
+        rings.extend(close_round_box(chain, fetched) for chain in open_chains)
     else:
         rings.extend(chain + [chain[0]] for chain in open_chains)
 
@@ -672,6 +876,13 @@ def main() -> None:
             continue
         points = [project(p) for p in cut]
         points = douglas_peucker(points + [points[0]], SIMPLIFY)[:-1]
+        # A channel narrower than the pinch is widened first, or the pinch
+        # would close it and the lakes behind it (the lakes of Mljet).
+        for axis, half in region.get("channels", []):
+            # (On the coast whose banks the channel runs between.)
+            mouth = project(axis[len(axis) // 2])
+            if min(math.dist(mouth, p) for p in points) < 3.0 * half:
+                points = untangle(channel(points, [project(at) for at in axis], half), by_area=True)
         if region.get("despike"):
             points = despike(untangle(points))
         if region.get("pinch"):
@@ -709,6 +920,9 @@ def main() -> None:
 
     places = {}
     for place, at in region["places"].items():
+        if place in region.get("exact", []):
+            places[place] = list(project(at))
+            continue
         places[place] = list(to_sea(project(at), [island["points"] for island in islands]))
 
     width, height = project((east, north))

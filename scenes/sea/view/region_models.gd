@@ -1,9 +1,10 @@
 class_name RegionModels
 extends RefCounted
 
-## The models of the characters of the regions of chapter 2, the Kornati and
-## Šibenik and the Krka, by their ids: `Models.make` looks here for an id
-## that is not in `Models.FILES` (DESIGN.md, section 18).
+## The models of the characters of the regions of chapters 2 and 3 (the
+## Kornati, Šibenik and the Krka; Vis, Dubrovnik and Mljet), by their ids:
+## `Models.make` looks here for an id that is not in `Models.FILES` (DESIGN.md,
+## section 18).
 
 # PLACEHOLDER(mission-assets): Kirnja, Vranka, the tuna, the net, the green
 # boat, the mussel boat and the sponge divers' boat are draft models.
@@ -22,4 +23,31 @@ const FILES := {
     "krapanj_divers": "missions/sponge_boat",
     "sibenik_ferry": "boats/ferry_07_coastal_passenger_ferry",
     "sailing_sibenik": "boats/sailboat_01_cruising_sloop",
+    # Chapter 3: Vis and Biševo, Dubrovnik and Mljet.
+    # PLACEHOLDER(mission-assets): Medi, Sokolica, the devil ray, the sunfish,
+    # the fin whale, Murina, the falkuša, the kayaks, the carrack, the pilot
+    # boat and the cruise ship are draft models.
+    "medi": "missions/monk_seal",
+    "sokolica": "missions/eleonoras_falcon",
+    "devil_ray": "missions/devil_ray",
+    "sunfish": "missions/ocean_sunfish",
+    "fin_whale": "missions/fin_whale",
+    "murina": "missions/moray_eel",
+    "ston_turtle": "kora_turtle",
+    "komiza_falkusa": "missions/falkusa",
+    "cave_boat": "wooden_pasara_1",
+    "vis_divers": "research_boat",
+    "kayak_group": "missions/sea_kayak",
+    "tour_boat": "boats/ferry_10_dayliner_catamaran",
+    "sailing_vis": "boats/sailboat_03_blue_water_ketch",
+    "vis_ferry": "boats/ferry_07_coastal_passenger_ferry",
+    "vis_fishing": "fishing_boat",
+    "mljet_rangers": "missions/ranger_boat",
+    "ston_farmer": "missions/mussel_boat",
+    "carrack": "missions/carrack",
+    "harbour_pilot": "missions/pilot_boat",
+    "cruise_ship": "missions/cruise_ship",
+    "lopud_ferry": "boats/ferry_07_coastal_passenger_ferry",
+    "sailing_dubrovnik": "boats/sailboat_05_racing_sloop",
+    "dubrovnik_fishing": "fishing_boat",
 }

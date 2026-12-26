@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/find_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/guide_step.gd" id="4_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+character = "ston_turtle"
+place = "mali_ston_bay"
+spread = 100.0
+objective = "Find the young turtle among the oyster lines."
+speaker = "ston_turtle"
+done_lines = Array[String](["So many ropes, and they all look the same!"])
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("4_s")
+companions = Array[String](["ston_turtle"])
+place = "dubrovnik_open_sea"
+speed = 4.0
+stay = true
+objective = "Lead the turtle out to the open sea."
+speaker = "ston_farmer"
+done_lines = Array[String](["Out she goes. Above the bay there is a stone wall five kilometres long. It was built to guard the salt pans of Ston, long ago."])
+
+[resource]
+script = ExtResource("1_s")
+id = "the_oysters_of_ston"
+number = 68
+chapter = 3
+title = "The oysters of Ston"
+giver = "ston_farmer"
+reputation = 14
+offer = Array[String](["In the channel of Ston we have grown oysters for hundreds of years, where the fresh water and the sea mix.", "A young loggerhead got in between our lines and can't find the way out. Find her, and lead her out to sea?"])
+xp = 140
+reputation_points = 12
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2")])

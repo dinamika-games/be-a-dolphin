@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/collect_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="4_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+thing = "litter"
+place = "stiniva"
+count = 5
+spread = 22.0
+objective = "Pick up the litter in Stiniva: {picked} of {count}."
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("4_s")
+character = "cave_boat"
+objective = "Bring it to the boatmen."
+speaker = "cave_boat"
+done_lines = Array[String](["We'll take it to the port. The cove is clean again, dolphin."])
+
+[resource]
+script = ExtResource("1_s")
+id = "litter_of_stiniva"
+chapter = 3
+title = "Litter of Stiniva"
+story = false
+giver = "bonaca"
+reputation = 13
+after = "bonaca"
+region = "vis"
+offer = Array[String](["The waves carry the litter of the whole sea into our cove, and the cliffs keep it in. Help me clear it, so the calves can rest."])
+xp = 25
+reputation_points = 2
+again_after = 300.0
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2")])

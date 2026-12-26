@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/cave_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="4_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+cave = "bear_cave"
+find = "character"
+character = "medi"
+objective = "Swim into the Bear Cave and find who breathes in the dark. Click to hear the walls!"
+speaker = "medi"
+done_lines = Array[String](["Who's there? Go away! ...Oh. A dolphin. Dolphins don't hurt seals. Come in, but quietly."])
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("4_s")
+character = "val"
+objective = "Tell Val who it was."
+speaker = "val"
+done_lines = Array[String](["A seal! A real one! The fishermen say there used to be seals here, long ago, and they called the cave after them. 'Sea bears'!"])
+
+[resource]
+script = ExtResource("1_s")
+id = "the_bear_cave"
+number = 52
+chapter = 3
+title = "The Bear Cave"
+giver = "val"
+reputation = 13
+region = "vis"
+offer = Array[String](["{mira}! I heard something in the cave on the other side of Biševo. A breathing, like a huge animal. Not a dolphin. Let's look!"])
+xp = 140
+reputation_points = 12
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2")])

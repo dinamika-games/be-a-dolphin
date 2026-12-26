@@ -16,6 +16,9 @@ static var _places := {}
 ## The regions of each character id (a character may live in several).
 static var _characters := {}
 static var _ids := PackedStringArray()
+## The exits of each region, by region id (read once: the way between regions
+## is asked for every frame, and a region.tres not in use is loaded anew).
+static var _exits := {}
 
 
 ## The ids of the regions (the folders of data/regions with a region.tres).
@@ -36,6 +39,13 @@ static func path_of(region_id: String) -> String:
 
 static func data(region_id: String) -> RegionData:
     return load(path_of(region_id))
+
+
+## The exits of a region (RegionData.exits), read once.
+static func exits_of(region_id: String) -> Dictionary:
+    if not _exits.has(region_id):
+        _exits[region_id] = data(region_id).exits.duplicate()
+    return _exits[region_id]
 
 
 ## The places of a region as its coast.json has them (before the rules move a
@@ -63,14 +73,23 @@ static func of_place(place: String) -> String:
     return ""
 
 
-## The regions a character lives in.
+## The regions a character lives in: first those where it always is, then
+## those it only visits (CharacterData.after, until: the gull of Susak flies
+## to Dubrovnik once, but lives in Lošinj).
 static func of_character(id: String) -> PackedStringArray:
     if _characters.is_empty():
+        var visits := {}
         for region_id in ids():
             for character in data(region_id).characters:
-                var homes: PackedStringArray = _characters.get(character.id, PackedStringArray())
+                var visiting := character.after != "" or character.until != ""
+                var table: Dictionary = visits if visiting else _characters
+                var homes: PackedStringArray = table.get(character.id, PackedStringArray())
                 homes.append(region_id)
-                _characters[character.id] = homes
+                table[character.id] = homes
+        for character_id: String in visits:
+            var homes: PackedStringArray = _characters.get(character_id, PackedStringArray())
+            homes.append_array(visits[character_id])
+            _characters[character_id] = homes
     return _characters.get(id, PackedStringArray())
 
 
@@ -101,7 +120,7 @@ static func next_on_way(from_id: String, to_id: String, opened: PackedStringArra
     while not queue.is_empty():
         var at: String = queue.pop_front()
         for other in ids():
-            if reached.has(other) or not data(other).exits.has(at):
+            if reached.has(other) or not exits_of(other).has(at):
                 continue
             if other != from_id and not opened.has(other):
                 continue
@@ -114,8 +133,10 @@ static func next_on_way(from_id: String, to_id: String, opened: PackedStringArra
 
 ## The region a mission step is played in, if not this one: the region of a
 ## place or a character the step names that this region does not have; ""
-## when the step is played here (or names nothing of another region).
+## when the step is played here (or names nothing of another region). A place
+## comes first: Val, who visits two regions, is led to Komiža, in Vis.
 static func of_step(world: World, step: MissionStep) -> String:
+    var of_somebody := ""
     for property in step.get_property_list():
         if not property["usage"] & PROPERTY_USAGE_SCRIPT_VARIABLE:
             continue
@@ -129,10 +150,13 @@ static func of_step(world: World, step: MissionStep) -> String:
             # (The lines and the objective are text, not ids.)
             if not name is String or name == "" or " " in name:
                 continue
-            var elsewhere := _elsewhere(world, name)
-            if elsewhere != "":
-                return elsewhere
-    return ""
+            if world.region.has_place(name):
+                continue
+            if of_place(name) != "":
+                return of_place(name)
+            if of_somebody == "":
+                of_somebody = _elsewhere(world, name)
+    return of_somebody
 
 
 ## The region of a place or a character which is not in this world ("" if it

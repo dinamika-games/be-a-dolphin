@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="3_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+character = "gull"
+objective = "Ask the gull of the old harbour to carry Murina's message north."
+speaker = "gull"
+done_lines = Array[String](["To Lošinj? I'll be there before you, dolphin. Teeth, yes. Jegi will laugh."])
+
+[resource]
+script = ExtResource("1_s")
+id = "the_moray_of_the_walls"
+chapter = 3
+title = "The moray of the walls"
+story = false
+giver = "murina"
+reputation = 14
+after = "pero_in_the_harbour"
+offer = Array[String](["A dolphin from the north? Do you know Jegi, the old conger of Lošinj? We were young together, in the same wreck, long ago.", "The gull of the old harbour flies north. Ask her to tell Jegi: Murina of Dubrovnik still has all her teeth."])
+xp = 40
+reputation_points = 3
+steps = Array[ExtResource("2_s")]([SubResource("Res_1")])

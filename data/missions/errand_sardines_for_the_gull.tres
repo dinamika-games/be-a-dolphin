@@ -25,6 +25,7 @@ title = "Sardines for the gull"
 story = false
 giver = "gull"
 reputation = 3
+region = "losinj"
 offer = Array[String](["I saw a shoal of sardines by the Srakane! Bring me three, and I'll tell you where the next one is."])
 steps = Array[ExtResource("2_hcuyv")]([SubResource("Resource_81ay0"), SubResource("Resource_puoxo")])
 xp = 25

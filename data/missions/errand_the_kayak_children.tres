@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/guide_step.gd" id="3_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+companions = Array[String](["kayak_group"])
+place = "komiza"
+speed = 4.0
+objective = "Lead the kayak school from Stiniva to Komiža."
+speaker = "kayak_group"
+done_lines = Array[String](["Every one of them waved at you. Every single one."])
+
+[resource]
+script = ExtResource("1_s")
+id = "the_kayak_children"
+chapter = 3
+title = "The kayak children"
+story = false
+giver = "kayak_group"
+reputation = 14
+after = "jugo"
+region = "vis"
+requires_flags = Array[String](["storm_kayak_first"])
+offer = Array[String](["You came to us first in the storm. Today we paddle with the kayak school, all children. Will you swim with us to Komiža? They'll never forget it."])
+xp = 40
+reputation_points = 3
+steps = Array[ExtResource("2_s")]([SubResource("Res_1")])

@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/herd_step.gd" id="3_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+fish = "sardine"
+count = 18
+from = "komiza_west"
+to = "komiza_shoal"
+helper = "bonaca"
+objective = "Lead the hunt: herd the sardines into the bay of Komiža."
+speaker = "bonaca"
+done_lines = Array[String](["The whole pod followed you. They didn't even look at me. I'm not hurt, {mira}: I'm proud."])
+
+[resource]
+script = ExtResource("1_s")
+id = "bonacas_test"
+number = 63
+chapter = 3
+title = "Bonaca's test"
+giver = "bonaca"
+reputation = 14
+region = "vis"
+offer = Array[String](["In the far islands, the one who leads the hunt is the one the pod follows. Lead our hunt today, {mira}."])
+xp = 160
+reputation_points = 12
+steps = Array[ExtResource("2_s")]([SubResource("Res_1")])

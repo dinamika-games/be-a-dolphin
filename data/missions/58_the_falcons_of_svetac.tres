@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="3_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+place = "svetac"
+radius = 40.0
+objective = "Swim out to the far island of Svetac."
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("3_s")
+character = "sokolica"
+objective = "Ask the falcon Sokolica."
+speaker = "sokolica"
+done_lines = Array[String](["Striped ones? Out in the deep, south-west, a big family, leaping. They're coming closer every day.", "We falcons have our chicks at the end of summer, when the little birds fly over the sea. Good timing, no?"])
+
+[resource]
+script = ExtResource("1_s")
+id = "the_falcons_of_svetac"
+number = 58
+chapter = 3
+title = "The falcons of Svetac"
+giver = "bonaca"
+reputation = 13
+region = "vis"
+offer = Array[String](["If you want to know where the striped ones are, ask the falcons of Svetac. They nest on its cliffs, and from up there they see the whole sea."])
+xp = 130
+reputation_points = 10
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2")])

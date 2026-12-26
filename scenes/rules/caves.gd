@@ -26,6 +26,9 @@ const ENTER_NEAR := 7.0
 ## the cosine) and with a stroke at most this many seconds ago.
 const INTO := 0.6
 const DIVE_AFTER := 2.5
+## A stroke this near a mouth, swimming into it, dives her in at once (fast,
+## with more experience, the stroke would leap over the mouth).
+const STROKE_NEAR := 12.0
 ## ... but not again until she swam this far from the mouth she came out of.
 const AGAIN_FAR := 25.0
 ## In a cave she swims at this share of her speed (the passages are narrow).
@@ -53,6 +56,8 @@ const FIND_NEAR := 7.0
 const FINDS := {
     "conger": [25, 3],
     "jegi": [15, 2],
+    # Somebody who lives in the cave (CaveStep.character: Medi in the Bear Cave).
+    "character": [15, 2],
     "lobsters": [15, 1],
     "lost": [30, 4],
     "air": [10, 1],
@@ -122,7 +127,7 @@ func step(world: World, dt: float, supermans: int) -> void:
     if not _hid_treasures:
         _hide_treasures(world)
     if inside == null:
-        _maybe_enter(world)
+        _maybe_enter(world, supermans > 0)
         return
     var swimmer := world.swimmer
     if world.phase != World.Phase.SWIM:
@@ -154,6 +159,8 @@ func enter(world: World, id: String, mouth: int = 0) -> void:
     var inward := -into.outward[mouth]
     swimmer.heading = atan2(inward.x, inward.y)
     swimmer.autopilot_to = Vector2.INF
+    # (Nor does the stroke that dived her in leap, under the roof.)
+    swimmer.leap_scale = 0.01
     breath = 1.0
     turning_back = false
     clicks.clear()
@@ -312,7 +319,7 @@ func aim(world: World) -> Vector2:
     return _next(inside, swimmer.position, to)
 
 
-func _maybe_enter(world: World) -> void:
+func _maybe_enter(world: World, stroke: bool) -> void:
     var swimmer := world.swimmer
     if _left_at != Vector2.INF:
         if swimmer.position.distance_to(_left_at) < AGAIN_FAR:
@@ -330,9 +337,9 @@ func _maybe_enter(world: World) -> void:
             var mouth := one.nodes[one.data.mouths[k]]
             # Only into the mouth, with a stroke: never gliding past it.
             if (
-                swimmer.position.distance_to(mouth) > ENTER_NEAR
+                swimmer.position.distance_to(mouth) > (STROKE_NEAR if stroke else ENTER_NEAR)
                 or swimmer.forward().dot(-one.outward[k]) < INTO
-                or swimmer.since_kick > DIVE_AFTER
+                or (swimmer.since_kick > DIVE_AFTER and not stroke)
             ):
                 continue
             if world.experience.level < one.data.level:
@@ -421,6 +428,9 @@ func _find(world: World) -> void:
                     )
             "through":
                 world.remark("", tr("{mira} found the way through the cape!"), 6.0)
+            "character":
+                if calling_find != "character":
+                    world.remark("", tr("Somebody breathes in the dark of the cave."), 6.0)
 
 
 func _key(kind: String) -> String:

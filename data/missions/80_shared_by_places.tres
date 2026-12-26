@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/guard_step.gd" id="4_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+place = "outer_coast"
+radius = 40.0
+objective = "Swim out off the outer coast, where the two seas meet: Vela and Grom are on their way."
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("4_s")
+place = "outer_coast"
+sharks = 3
+between = 10.0
+objective = "Guard the calves of both pods with Vela and Grom: {chased} of {sharks} sharks chased off."
+speaker = "grom"
+done_lines = Array[String](["The cliff pod and the far pod, ramming sharks side by side. Each in our own sea, and together when it counts."])
+
+[resource]
+script = ExtResource("1_s")
+id = "shared_by_places"
+number = 80
+chapter = 3
+title = "Shared by places"
+giver = "vela"
+reputation = 14
+requires_flags = Array[String](["elders_places"])
+offer = Array[String](["Each pod in its own sea, and the bays for all. But the sharks don't know our borders. At Unije, where the seas meet, they come for the calves of both pods.", "Guard them with Grom and me, side by side."])
+xp = 180
+reputation_points = 13
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2")])

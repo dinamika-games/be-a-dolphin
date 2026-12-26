@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/follow_step.gd" id="3_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+leader = "bonaca"
+route = Array[String](["stiniva", "ravnik", "stiniva"])
+keep_within = 30.0
+objective = "Follow Bonaca out round the islets of Ravnik and back to Stiniva."
+speaker = "bonaca"
+done_lines = Array[String](["You keep up, and you don't show off. The pod of the far islands will answer your whistle."])
+
+[resource]
+script = ExtResource("1_s")
+id = "keep_up_with_bonaca"
+number = 1
+chapter = 3
+title = "Keep up with Bonaca"
+story = false
+giver = "bonaca"
+reputation = 13
+pod = "vis"
+standing = 1
+after = "bonaca"
+region = "vis"
+offer = Array[String](["I am old, but I am not slow. Swim out round Ravnik with me, and the pod will know you."])
+xp = 60
+reputation_points = 12
+steps = Array[ExtResource("2_s")]([SubResource("Res_1")])

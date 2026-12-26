@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/gather_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/herd_step.gd" id="4_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+places = Array[String](["cikat", "mali_losinj", "krivica", "south_cape"])
+pods = Array[String](["cliff", "far", "island", "kornati"])
+group = 3
+home = "outer_coast"
+objective = "Whistle all the pods together off the outer coast: {called} of {groups} called."
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("4_s")
+fish = "sardine"
+count = 24
+from = "outer_coast"
+to = "octopus_rocks"
+helper = "grom"
+objective = "Lead the great hunt: herd the winter shoal to the octopus rocks."
+speaker = "nona"
+done_lines = Array[String](["Four pods, one hunt, behind one young dolphin.", "The summer I grew tired, I said the young ones would follow your whistle. Today the whole pod did, and the old ones too. You are the heart of the pod now, {mira}."])
+
+[resource]
+script = ExtResource("1_s")
+id = "heart_of_the_pod"
+number = 81
+chapter = 3
+title = "Heart of the pod"
+giver = "nona"
+reputation = 15
+offer = Array[String](["The great winter shoal has come at last, off the Srakane. Too big for any pod, too fast for any two.", "Call them all: the cliff pod, the far pod, our own, and the friends you made in the south, who came north to see you. Then lead the hunt. This one is yours, {mira}."])
+xp = 300
+reputation_points = 17
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2")])

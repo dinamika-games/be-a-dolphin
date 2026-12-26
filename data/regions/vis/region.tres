@@ -1,0 +1,391 @@
+[gd_resource type="Resource" script_class="RegionData" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/region_data.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/data/character_data.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/data/ground.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/data/treasure.gd" id="4_s"]
+[ext_resource type="Script" path="res://scenes/missions/data/town_data.gd" id="5_s"]
+[ext_resource type="Script" path="res://scenes/missions/data/lighthouse_data.gd" id="6_s"]
+[ext_resource type="Script" path="res://scenes/missions/data/sight_data.gd" id="7_s"]
+
+[sub_resource type="Resource" id="Character_val"]
+script = ExtResource("2_s")
+id = "val"
+name = "Val"
+pod = "striped"
+home = "komiza"
+length = 2.0
+colour = Color(0.36, 0.42, 0.55, 1)
+nick = 1
+cruise = 5.5
+top = 11.5
+after = "the_way_south"
+greetings = Array[String](["The sea tastes of home here!", "{mira}! Race you round the harbour!"])
+greeting_steps = Array[int]([1, 13])
+
+[sub_resource type="Resource" id="Character_val_pod"]
+script = ExtResource("2_s")
+id = "val_pod"
+name = "Val's family"
+pod = "striped"
+home = "vis_open_sea"
+length = 2.3
+colour = Color(0.36, 0.42, 0.55, 1)
+cruise = 6.0
+top = 12.0
+after = "vals_family"
+
+[sub_resource type="Resource" id="Character_bonaca"]
+script = ExtResource("2_s")
+id = "bonaca"
+name = "Bonaca"
+pod = "vis"
+home = "stiniva"
+length = 2.9
+colour = Color(0.38, 0.44, 0.52, 1)
+nick = 2
+cruise = 5.5
+top = 10.5
+leads = true
+greetings = Array[String](["The sea is calm today. Like me.", "{mira}! The far islands are glad of you."])
+greeting_steps = Array[int]([1, 14])
+
+[sub_resource type="Resource" id="Character_pero"]
+script = ExtResource("2_s")
+id = "pero"
+name = "Pero"
+pod = "vis"
+home = "stiniva"
+length = 1.9
+colour = Color(0.46, 0.52, 0.6, 1)
+nick = 1
+cruise = 5.5
+top = 10.5
+greetings = Array[String](["Where are we going today? Anywhere far!"])
+greeting_steps = Array[int]([1])
+
+[sub_resource type="Resource" id="Character_vis_calf"]
+script = ExtResource("2_s")
+id = "vis_calf"
+name = "Galeb"
+pod = "vis"
+home = "stiniva"
+length = 1.4
+colour = Color(0.5, 0.56, 0.62, 1)
+cruise = 5.5
+top = 10.5
+calf = true
+greetings = Array[String](["Pero says you are from the north. Is it far?"])
+greeting_steps = Array[int]([1])
+
+[sub_resource type="Resource" id="Character_medi"]
+script = ExtResource("2_s")
+id = "medi"
+name = "Medi"
+kind = "fish"
+home = "bear_cave"
+length = 2.4
+colour = Color(0.28, 0.26, 0.24, 1)
+cruise = 0.8
+top = 3.0
+greetings = Array[String](["Shh. Not so loud, dolphin."])
+greeting_steps = Array[int]([1])
+
+[sub_resource type="Resource" id="Character_sokolica"]
+script = ExtResource("2_s")
+id = "sokolica"
+name = "Sokolica"
+kind = "gull"
+home = "svetac"
+length = 0.9
+colour = Color(0.25, 0.22, 0.2, 1)
+cruise = 3.0
+top = 9.0
+
+[sub_resource type="Resource" id="Character_devil_ray"]
+script = ExtResource("2_s")
+id = "devil_ray"
+name = "The devil ray"
+kind = "fish"
+home = "vis_open_sea"
+length = 4.0
+colour = Color(0.18, 0.2, 0.26, 1)
+cruise = 1.5
+top = 4.0
+
+[sub_resource type="Resource" id="Character_sunfish"]
+script = ExtResource("2_s")
+id = "sunfish"
+name = "The sunfish"
+kind = "fish"
+home = "vis_open_sea"
+length = 2.0
+colour = Color(0.6, 0.62, 0.64, 1)
+cruise = 0.6
+top = 2.0
+
+[sub_resource type="Resource" id="Character_fin_whale"]
+script = ExtResource("2_s")
+id = "fin_whale"
+name = "The fin whale"
+kind = "fish"
+home = "vis_open_sea"
+length = 20.0
+colour = Color(0.3, 0.33, 0.38, 1)
+cruise = 2.0
+top = 4.0
+
+[sub_resource type="Resource" id="Character_komiza_falkusa"]
+script = ExtResource("2_s")
+id = "komiza_falkusa"
+name = "The falkuša of Komiža"
+kind = "boat"
+home = "komiza_out"
+route = Array[String](["komiza_out", "komiza_shoal"])
+length = 8.0
+colour = Color(0.85, 0.78, 0.62, 1)
+cruise = 5.0
+top = 7.0
+
+[sub_resource type="Resource" id="Character_cave_boat"]
+script = ExtResource("2_s")
+id = "cave_boat"
+name = "The boatmen of the Blue Cave"
+kind = "boat"
+home = "bisevo_blue"
+length = 5.0
+colour = Color(0.9, 0.9, 0.85, 1)
+cruise = 4.5
+top = 7.0
+
+[sub_resource type="Resource" id="Character_vis_divers"]
+script = ExtResource("2_s")
+id = "vis_divers"
+name = "The divers of Vis"
+kind = "boat"
+home = "ravnik"
+length = 9.0
+colour = Color(0.95, 0.95, 0.92, 1)
+cruise = 4.5
+top = 7.0
+
+[sub_resource type="Resource" id="Character_kayak_group"]
+script = ExtResource("2_s")
+id = "kayak_group"
+name = "The kayaks"
+kind = "boat"
+home = "stiniva"
+length = 4.5
+colour = Color(0.95, 0.55, 0.15, 1)
+cruise = 1.8
+top = 3.0
+
+[sub_resource type="Resource" id="Character_tour_boat"]
+script = ExtResource("2_s")
+id = "tour_boat"
+name = "The tour boat"
+kind = "boat"
+home = "vis_open_sea"
+length = 16.0
+beam = 6.0
+colour = Color(0.95, 0.95, 0.92, 1)
+cruise = 4.0
+top = 6.0
+
+[sub_resource type="Resource" id="Character_visitor_yellow_boat"]
+script = ExtResource("2_s")
+id = "yellow_boat"
+name = "The yellow boat"
+kind = "boat"
+home = "komiza_out"
+length = 7.0
+colour = Color(0.95, 0.8, 0.15, 1)
+cruise = 4.5
+top = 7.0
+after = "medis_fish"
+
+[sub_resource type="Resource" id="Character_sailing_vis"]
+script = ExtResource("2_s")
+id = "sailing_vis"
+name = "A sailing boat"
+kind = "boat"
+home = "vis_open_sea"
+route = Array[String](["vis_open_sea", "komiza_out", "stiniva_shoal", "vis_open_sea", "brusnik"])
+length = 12.0
+beam = 3.8
+colour = Color(1, 1, 1, 1)
+cruise = 5.0
+top = 7.0
+
+[sub_resource type="Resource" id="Character_vis_ferry"]
+script = ExtResource("2_s")
+id = "vis_ferry"
+name = "The ferry of Vis"
+kind = "boat"
+home = "vis_town"
+route = Array[String](["vis_town", "route_kornati"])
+length = 40.0
+beam = 10.0
+colour = Color(0.95, 0.95, 0.92, 1)
+cruise = 5.0
+top = 6.0
+
+[sub_resource type="Resource" id="Character_vis_fishing"]
+script = ExtResource("2_s")
+id = "vis_fishing"
+name = "A fishing boat"
+kind = "boat"
+home = "komiza_out"
+route = Array[String](["komiza_out", "komiza_shoal", "brusnik", "vis_open_sea"])
+length = 8.0
+colour = Color(0.95, 0.95, 0.92, 1)
+cruise = 4.5
+top = 7.0
+
+[sub_resource type="Resource" id="Ground_0"]
+script = ExtResource("3_s")
+fish = "hake"
+place = "svetac"
+count = 6
+radius = 20.0
+
+[sub_resource type="Resource" id="Ground_1"]
+script = ExtResource("3_s")
+fish = "sardine"
+place = "vis_open_sea"
+count = 14
+radius = 24.0
+
+[sub_resource type="Resource" id="Ground_2"]
+script = ExtResource("3_s")
+fish = "sardine"
+place = "komiza_shoal"
+count = 12
+radius = 22.0
+
+[sub_resource type="Resource" id="Ground_3"]
+script = ExtResource("3_s")
+fish = "mullet"
+place = "komiza"
+count = 8
+radius = 18.0
+
+[sub_resource type="Resource" id="Ground_4"]
+script = ExtResource("3_s")
+fish = "sea_bream"
+place = "stiniva"
+count = 6
+radius = 16.0
+
+[sub_resource type="Resource" id="Ground_5"]
+script = ExtResource("3_s")
+fish = "dentex"
+place = "brusnik"
+count = 5
+radius = 20.0
+
+[sub_resource type="Resource" id="Ground_6"]
+script = ExtResource("3_s")
+fish = "garfish"
+place = "stiniva_shoal"
+count = 6
+radius = 18.0
+
+[sub_resource type="Resource" id="Ground_7"]
+script = ExtResource("3_s")
+fish = "sea_bream"
+place = "vis_town"
+count = 6
+radius = 18.0
+
+[sub_resource type="Resource" id="Ground_8"]
+script = ExtResource("3_s")
+fish = "flatfish"
+place = "issa"
+count = 5
+radius = 16.0
+
+[sub_resource type="Resource" id="Treasure_issa_coin"]
+script = ExtResource("4_s")
+id = "issa_coin"
+name = "a bronze coin of Issa"
+place = "issa"
+recipient = "vis_divers"
+reputation = 13
+xp = 20
+reputation_points = 2
+fact = "The Greeks of Issa made their own coins, with a goat or a dolphin on them, more than two thousand years ago."
+
+[sub_resource type="Resource" id="Town_komiza"]
+script = ExtResource("5_s")
+place = "komiza"
+houses = 45
+reach = 160.0
+piers = 2
+pier_reach = 110.0
+
+[sub_resource type="Resource" id="Town_vis_town"]
+script = ExtResource("5_s")
+place = "vis_town"
+houses = 50
+reach = 170.0
+piers = 2
+pier_reach = 120.0
+
+[sub_resource type="Resource" id="Light_0"]
+script = ExtResource("6_s")
+model = "lighthouse_5"
+near = Vector2(672.0, -538.0)
+
+[sub_resource type="Resource" id="Light_1"]
+script = ExtResource("6_s")
+model = "lighthouse_2"
+near = Vector2(-1118.0, 72.0)
+
+[sub_resource type="Resource" id="Sight_0"]
+script = ExtResource("7_s")
+model = "missions/komiza_kastel"
+place = "komiza"
+inland = 14.0
+along = -10.0
+size = 16.0
+
+[resource]
+script = ExtResource("1_s")
+id = "vis"
+title = "Vis and Biševo"
+home = "komiza"
+coves = Array[String](["komiza", "stiniva"])
+open_sea = "vis_open_sea"
+vets = Array[String](["komiza", "vis_town", "stiniva", "bisevo_blue", "brusnik", "ravnik"])
+pod_size = 3
+pod_homes = Dictionary[String, String]({
+"vis": "stiniva"
+})
+pod_titles = Dictionary[String, String]({
+"vis": "The pod of the far islands"
+})
+pod_members = 8
+seahorses = Dictionary[String, int]({
+"vis_town": 4
+})
+pen_shells = Dictionary[String, int]({
+"stiniva": 3
+})
+lobsters = Dictionary[String, int]({
+"brusnik": 3
+})
+gorgonians = Dictionary[String, int]({
+"bisevo_blue": 6,
+"svetac": 8
+})
+exits = Dictionary[String, String]({
+"kornati": "route_kornati",
+"dubrovnik": "route_dubrovnik"
+})
+characters = Array[ExtResource("2_s")]([SubResource("Character_val"), SubResource("Character_val_pod"), SubResource("Character_bonaca"), SubResource("Character_pero"), SubResource("Character_vis_calf"), SubResource("Character_medi"), SubResource("Character_sokolica"), SubResource("Character_devil_ray"), SubResource("Character_sunfish"), SubResource("Character_fin_whale"), SubResource("Character_komiza_falkusa"), SubResource("Character_cave_boat"), SubResource("Character_vis_divers"), SubResource("Character_kayak_group"), SubResource("Character_tour_boat"), SubResource("Character_visitor_yellow_boat"), SubResource("Character_sailing_vis"), SubResource("Character_vis_ferry"), SubResource("Character_vis_fishing")])
+grounds = Array[ExtResource("3_s")]([SubResource("Ground_0"), SubResource("Ground_1"), SubResource("Ground_2"), SubResource("Ground_3"), SubResource("Ground_4"), SubResource("Ground_5"), SubResource("Ground_6"), SubResource("Ground_7"), SubResource("Ground_8")])
+treasures = Array[ExtResource("4_s")]([SubResource("Treasure_issa_coin")])
+towns = Array[ExtResource("5_s")]([SubResource("Town_komiza"), SubResource("Town_vis_town")])
+lighthouses = Array[ExtResource("6_s")]([SubResource("Light_0"), SubResource("Light_1")])
+sights = Array[ExtResource("7_s")]([SubResource("Sight_0")])

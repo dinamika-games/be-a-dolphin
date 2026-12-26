@@ -69,6 +69,21 @@ const TESTS := [
     ["Mussel farm", "Šibenik: the mouth of the Krka", "tests/sea_test/sibenik_mussels_test.tscn"],
     ["Krapanj", "Šibenik: the sponge divers' island", "tests/sea_test/sibenik_krapanj_test.tscn"],
     ["Šibenik autopilot", "The bot plays by Šibenik", "tests/sea_test/sibenik_autopilot_test.tscn"],
+    ["Komiža", "Vis: the harbour and its tower", "tests/sea_test/vis_komiza_test.tscn"],
+    ["Blue Cave", "Vis: the Blue Cave of Biševo", "tests/sea_test/vis_blue_cave_test.tscn"],
+    ["Medi", "Vis: the seal of the Bear Cave", "tests/sea_test/vis_bear_cave_test.tscn"],
+    ["Stiniva", "Vis: the cove in the cliffs", "tests/sea_test/vis_stiniva_test.tscn"],
+    ["Palagruža", "Vis: the far rock", "tests/sea_test/vis_palagruza_test.tscn"],
+    ["Vis autopilot", "The bot plays by Vis", "tests/sea_test/vis_autopilot_test.tscn"],
+    ["Walls", "Dubrovnik: the walls and Lovrijenac", "tests/sea_test/dubrovnik_walls_test.tscn"],
+    ["Mljet lakes", "Dubrovnik: the lake of Mljet", "tests/sea_test/dubrovnik_lakes_test.tscn"],
+    ["Ston", "Dubrovnik: the oyster lines", "tests/sea_test/dubrovnik_ston_test.tscn"],
+    ["Gruž", "Dubrovnik: the cruise ships", "tests/sea_test/dubrovnik_gruz_test.tscn"],
+    [
+        "Dubrovnik autopilot",
+        "The bot plays by Dubrovnik",
+        "tests/sea_test/dubrovnik_autopilot_test.tscn"
+    ],
 ]
 
 const _COLUMNS := 5

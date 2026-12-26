@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/find_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="4_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+character = "sunfish"
+place = "vis_open_sea"
+spread = 160.0
+objective = "Find the strange round fish."
+speaker = "sunfish"
+done_lines = Array[String](["Sick? I'm warming up in the sun. I dive deep to eat jellyfish, and the deep is cold."])
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("4_s")
+character = "pero"
+objective = "Tell Pero."
+speaker = "pero"
+done_lines = Array[String](["A sunfish! The heaviest fish with bones in the whole sea, Mama says. And it eats jellyfish, like turtles!"])
+
+[resource]
+script = ExtResource("1_s")
+id = "the_sunfish"
+chapter = 3
+title = "The sunfish"
+story = false
+giver = "pero"
+reputation = 14
+after = "the_vis_calves"
+region = "vis"
+offer = Array[String](["There's a giant round fish lying on the surface out there! Flat, like a plate, with a fin on top. Is it sick? Come and see!"])
+xp = 30
+reputation_points = 3
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2")])

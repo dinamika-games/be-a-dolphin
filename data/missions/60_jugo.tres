@@ -1,0 +1,85 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/rescue_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/data/choice_option.gd" id="4_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/choice_step.gd" id="5_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="6_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+who = "adult"
+place = "komiza"
+spread = 60.0
+to_character = "komiza_falkusa"
+objective = "Bring the fisherman back to his falkuša."
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("3_s")
+who = "adult"
+place = "stiniva"
+spread = 50.0
+to_place = "stiniva"
+count = 2
+objective = "Now the kayakers: bring them to the beach of Stiniva."
+
+[sub_resource type="Resource" id="Res_3"]
+script = ExtResource("4_s")
+answer = "The fisherman!"
+flag = "storm_fisher_first"
+lines = Array[String](["Go! My pod holds the kayakers."])
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2")])
+
+[sub_resource type="Resource" id="Res_4"]
+script = ExtResource("3_s")
+who = "adult"
+place = "stiniva"
+spread = 50.0
+to_place = "stiniva"
+count = 2
+objective = "Bring the kayakers to the beach of Stiniva, one by one."
+
+[sub_resource type="Resource" id="Res_5"]
+script = ExtResource("3_s")
+who = "adult"
+place = "komiza"
+spread = 60.0
+to_character = "komiza_falkusa"
+objective = "Now the fisherman: bring him back to his falkuša."
+
+[sub_resource type="Resource" id="Res_6"]
+script = ExtResource("4_s")
+answer = "The kayakers!"
+flag = "storm_kayak_first"
+lines = Array[String](["Go! My pod holds the fisherman."])
+steps = Array[ExtResource("2_s")]([SubResource("Res_4"), SubResource("Res_5")])
+
+[sub_resource type="Resource" id="Res_7"]
+script = ExtResource("5_s")
+options = Array[ExtResource("4_s")]([SubResource("Res_3"), SubResource("Res_6")])
+lines = Array[String](["Who do you help first?"])
+objective = "Tell Bonaca whom you help first."
+speaker = "bonaca"
+
+[sub_resource type="Resource" id="Res_8"]
+script = ExtResource("6_s")
+character = "bonaca"
+objective = "Swim back to Bonaca."
+speaker = "bonaca"
+done_lines = Array[String](["Everybody is out of the water, wet and cold and safe. The whole island saw a dolphin in the storm, {mira}."])
+
+[resource]
+script = ExtResource("1_s")
+id = "jugo"
+number = 60
+chapter = 3
+title = "Jugo"
+giver = "bonaca"
+reputation = 14
+region = "vis"
+weather = "jugo"
+offer = Array[String](["A storm! The jugo came faster than anyone thought. Two calls at once: a fisherman of Komiža fell from his falkuša, and the kayaks by Stiniva turned over.", "My pod will hold whoever you don't reach first. Nobody sinks, {mira}: they all have their jackets. But who do you swim to first?"])
+xp = 180
+reputation_points = 13
+steps = Array[ExtResource("2_s")]([SubResource("Res_7"), SubResource("Res_8")])

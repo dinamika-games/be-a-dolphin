@@ -14,6 +14,8 @@ const KINDS := {
     "garfish": {"speed": 5.0, "food": 0.25, "xp": 4, "back": 60.0, "length": 0.6},
     "flatfish": {"speed": 2.5, "food": 0.3, "xp": 3, "back": 60.0, "length": 0.3},
     "hake": {"speed": 3.5, "food": 0.4, "xp": 5, "back": 70.0, "length": 0.5},
+    # The dentex of the far islands (Vis): fast and clever, the hunters' fish.
+    "dentex": {"speed": 4.8, "food": 0.45, "xp": 6, "back": 80.0, "length": 0.6},
 }
 ## A fish notices Mira this near, and flees.
 const NOTICE := 8.0

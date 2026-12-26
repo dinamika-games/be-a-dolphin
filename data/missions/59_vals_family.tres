@@ -1,0 +1,76 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/follow_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/find_step.gd" id="4_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/guide_step.gd" id="5_s"]
+[ext_resource type="Script" path="res://scenes/missions/data/choice_option.gd" id="6_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="7_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/choice_step.gd" id="8_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+leader = "val"
+route = Array[String](["brusnik", "vis_open_sea"])
+keep_within = 35.0
+objective = "Follow Val out into the deep sea."
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("4_s")
+character = "val_pod"
+place = "vis_open_sea"
+spread = 200.0
+objective = "Listen for Val's family in the deep sea."
+done_lines = Array[String](["Dozens of striped dolphins, leaping high out of the water. One of them whistles Val's name."])
+
+[sub_resource type="Resource" id="Res_3"]
+script = ExtResource("5_s")
+companions = Array[String](["val"])
+to_character = "val_pod"
+speed = 8.0
+objective = "Swim Val to his family."
+speaker = "val_pod"
+done_lines = Array[String](["Thank you, grey one. Striped dolphins do not forget."])
+
+[sub_resource type="Resource" id="Res_4"]
+script = ExtResource("6_s")
+answer = "Go with your family."
+flag = "val_goes"
+lines = Array[String](["You're right. But I'll come back, with all of them. You'll see!"])
+steps = Array[ExtResource("2_s")]([SubResource("Res_3")])
+
+[sub_resource type="Resource" id="Res_5"]
+script = ExtResource("7_s")
+character = "val_pod"
+objective = "Swim to Val's family and promise to bring him back."
+speaker = "val_pod"
+done_lines = Array[String](["Thank you, grey one. Striped dolphins do not forget."])
+
+[sub_resource type="Resource" id="Res_6"]
+script = ExtResource("6_s")
+answer = "Stay for the summer!"
+flag = "val_stays"
+lines = Array[String](["Mama says yes, for one summer! When the winter shoals come, they'll swim north and fetch me. Race you home!"])
+steps = Array[ExtResource("2_s")]([SubResource("Res_5")])
+
+[sub_resource type="Resource" id="Res_7"]
+script = ExtResource("8_s")
+options = Array[ExtResource("6_s")]([SubResource("Res_4"), SubResource("Res_6")])
+lines = Array[String](["They want me to come with them now. But I want to stay with you for the summer. What do you think?"])
+objective = "Tell Val what you think."
+speaker = "val"
+
+[resource]
+script = ExtResource("1_s")
+id = "vals_family"
+number = 59
+chapter = 3
+title = "Val's family"
+giver = "val"
+reputation = 13
+region = "vis"
+offer = Array[String](["The falcon said south-west! Come with me, {mira}, please!"])
+xp = 160
+reputation_points = 13
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2"), SubResource("Res_7")])

@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/find_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/stay_near_step.gd" id="4_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+character = "devil_ray"
+place = "vis_open_sea"
+spread = 180.0
+objective = "Find the devil ray in the open sea."
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("4_s")
+character = "devil_ray"
+seconds = 15.0
+within = 25.0
+objective = "Swim beside the devil ray: {seconds} s more."
+speaker = "vis_divers"
+done_lines = Array[String](["Wonderful photos! It eats only tiny plankton, and flies through the water like a bird."])
+
+[resource]
+script = ExtResource("1_s")
+id = "the_devil_ray"
+chapter = 3
+title = "The devil ray"
+story = false
+giver = "vis_divers"
+reputation = 13
+offer = Array[String](["A devil ray was seen in the open sea: a giant ray with wings as wide as a boat! It's very rare, and protected.", "Find it, and stay near it so we can photograph it. Gently: it's shy."])
+xp = 40
+reputation_points = 3
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2")])

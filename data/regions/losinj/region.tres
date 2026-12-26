@@ -781,6 +781,32 @@ top = 10.5
 after = "zora_goes_north"
 until = "zora_goes_north"
 
+[sub_resource type="Resource" id="Character_visitor_val"]
+script = ExtResource("1_hal8y")
+id = "val"
+name = "Val"
+pod = "striped"
+home = "south_cape"
+length = 2.0
+colour = Color(0.36, 0.42, 0.55, 1)
+nick = 1
+cruise = 5.5
+top = 11.5
+after = "a_stranger_in_the_bay"
+until = "the_way_south"
+
+[sub_resource type="Resource" id="Character_visitor_jadra"]
+script = ExtResource("1_hal8y")
+id = "jadra"
+name = "Jadra"
+home = "unije"
+length = 2.9
+colour = Color(0.38, 0.44, 0.5, 1)
+nick = 4
+cruise = 4.0
+top = 9.0
+after = "jadras_story"
+
 [sub_resource type="Resource" id="Character_visitor_stina"]
 script = ExtResource("1_hal8y")
 id = "stina"
@@ -837,7 +863,7 @@ pen_shells = Dictionary[String, int]({
 "cikat": 3,
 "ilovik_meadow": 5
 })
-characters = Array[ExtResource("1_hal8y")]([SubResource("Resource_qoa4e"), SubResource("Resource_vmoku"), SubResource("Resource_p6swm"), SubResource("Resource_5b7bo"), SubResource("Resource_gqmmc"), SubResource("Resource_juxn1"), SubResource("Resource_bc1p2"), SubResource("Resource_pn28q"), SubResource("Resource_k26bm"), SubResource("Resource_eyl6s"), SubResource("Resource_lpi5v"), SubResource("Resource_oki01"), SubResource("Resource_ss5gg"), SubResource("Resource_78ix7"), SubResource("Resource_oltij"), SubResource("Resource_t3tsq"), SubResource("Resource_og5vi"), SubResource("Resource_ljpgf"), SubResource("Resource_1re7x"), SubResource("Resource_ferry"), SubResource("Resource_boat_ferry_01"), SubResource("Resource_boat_ferry_02"), SubResource("Resource_boat_ferry_03"), SubResource("Resource_boat_ferry_04"), SubResource("Resource_boat_ferry_05"), SubResource("Resource_boat_ferry_06"), SubResource("Resource_boat_ferry_07"), SubResource("Resource_boat_ferry_08"), SubResource("Resource_boat_ferry_09"), SubResource("Resource_boat_ferry_10"), SubResource("Resource_boat_sailing_3"), SubResource("Resource_boat_sailing_4"), SubResource("Resource_boat_sailing_5"), SubResource("Resource_boat_sailing_6"), SubResource("Resource_boat_sailing_7"), SubResource("Resource_boat_sailing_8"), SubResource("Resource_boat_sailing_9"), SubResource("Resource_boat_sailing_10"), SubResource("Resource_boat_sailing_11"), SubResource("Resource_boat_sailing_12"), SubResource("Resource_vela"), SubResource("Resource_ruza"), SubResource("Resource_grom"), SubResource("Resource_kisa"), SubResource("Character_visitor_zora"), SubResource("Character_visitor_stina")])
+characters = Array[ExtResource("1_hal8y")]([SubResource("Resource_qoa4e"), SubResource("Resource_vmoku"), SubResource("Resource_p6swm"), SubResource("Resource_5b7bo"), SubResource("Resource_gqmmc"), SubResource("Resource_juxn1"), SubResource("Resource_bc1p2"), SubResource("Resource_pn28q"), SubResource("Resource_k26bm"), SubResource("Resource_eyl6s"), SubResource("Resource_lpi5v"), SubResource("Resource_oki01"), SubResource("Resource_ss5gg"), SubResource("Resource_78ix7"), SubResource("Resource_oltij"), SubResource("Resource_t3tsq"), SubResource("Resource_og5vi"), SubResource("Resource_ljpgf"), SubResource("Resource_1re7x"), SubResource("Resource_ferry"), SubResource("Resource_boat_ferry_01"), SubResource("Resource_boat_ferry_02"), SubResource("Resource_boat_ferry_03"), SubResource("Resource_boat_ferry_04"), SubResource("Resource_boat_ferry_05"), SubResource("Resource_boat_ferry_06"), SubResource("Resource_boat_ferry_07"), SubResource("Resource_boat_ferry_08"), SubResource("Resource_boat_ferry_09"), SubResource("Resource_boat_ferry_10"), SubResource("Resource_boat_sailing_3"), SubResource("Resource_boat_sailing_4"), SubResource("Resource_boat_sailing_5"), SubResource("Resource_boat_sailing_6"), SubResource("Resource_boat_sailing_7"), SubResource("Resource_boat_sailing_8"), SubResource("Resource_boat_sailing_9"), SubResource("Resource_boat_sailing_10"), SubResource("Resource_boat_sailing_11"), SubResource("Resource_boat_sailing_12"), SubResource("Resource_vela"), SubResource("Resource_ruza"), SubResource("Resource_grom"), SubResource("Resource_kisa"), SubResource("Character_visitor_zora"), SubResource("Character_visitor_stina"), SubResource("Character_visitor_val"), SubResource("Character_visitor_jadra")])
 grounds = Array[ExtResource("2_o8oro")]([SubResource("Resource_ebxmo"), SubResource("Resource_ey28q"), SubResource("Resource_itn6n"), SubResource("Resource_6rxbt"), SubResource("Resource_21jit"), SubResource("Resource_w7q3x"), SubResource("Resource_1622q"), SubResource("Resource_3xypc"), SubResource("Resource_nerez"), SubResource("Resource_osorf"), SubResource("Resource_crhak")])
 treasures = Array[ExtResource("4_ojvsi")]([SubResource("Resource_40mri"), SubResource("Resource_7dydg"), SubResource("Resource_3k5wy"), SubResource("Resource_lantern")])
 towns = Array[ExtResource("5_towns")]([SubResource("Town_veli_losinj"), SubResource("Town_mali_losinj"), SubResource("Town_nerezine"), SubResource("Town_osor"), SubResource("Town_susak"), SubResource("Town_ilovik"), SubResource("Town_unije")])

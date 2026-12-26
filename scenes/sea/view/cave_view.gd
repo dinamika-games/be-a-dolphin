@@ -24,7 +24,9 @@ const FADE_TIME := 0.8
 const TURN_RATE := 2.5
 ## As many capsules as the shader takes (sonar.gdshader).
 const CAPSULES := 40
-const FIND_KINDS := {"conger": 0.0, "jegi": 0.0, "lobsters": 1.0, "lost": 2.0, "air": 3.0}
+const FIND_KINDS := {
+    "conger": 0.0, "jegi": 0.0, "character": 0.0, "lobsters": 1.0, "lost": 2.0, "air": 3.0
+}
 
 var sea: Sea
 var arches: RockArchViews

@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/guide_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/leap_step.gd" id="4_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/hunt_step.gd" id="5_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+companions = Array[String](["pipo", "lina", "dino"])
+place = "ilovik_meadow"
+speed = 7.0
+objective = "Lead the calves to Kora's meadow by Ilovik."
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("4_s")
+place = "ilovik_meadow"
+count = 3
+objective = "Show the calves how to leap!"
+speaker = "pipo"
+done_lines = Array[String](["Again! Like that! Mama, look, I'm a big dolphin!"])
+
+[sub_resource type="Resource" id="Res_3"]
+script = ExtResource("5_s")
+count = 2
+place = "ilovik_meadow"
+objective = "Show them how to catch a fish: {caught} of {count}."
+speaker = "nona"
+done_lines = Array[String](["That is how it goes, {mira}: Luna taught you, you teach them, and one day they teach theirs."])
+
+[resource]
+script = ExtResource("1_s")
+id = "the_calves_follow"
+number = 76
+chapter = 3
+title = "The calves follow"
+giver = "nona"
+reputation = 14
+offer = Array[String](["The calves copy everything you do. Pipo leaps like you, Lina turns like you. Teach them properly, before you are busy with the old ones."])
+xp = 130
+reputation_points = 10
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2"), SubResource("Res_3")])

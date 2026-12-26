@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/rescue_step.gd" id="3_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+who = "child"
+place = "lopud"
+spread = 60.0
+to_place = "lopud"
+objective = "Bring the boy back to the beach of Lopud."
+speaker = "kayak_group"
+done_lines = Array[String](["He's on the sand, wrapped in a towel, waving at you. His mum too!"])
+
+[resource]
+script = ExtResource("1_s")
+id = "the_swimmer_of_lopud"
+chapter = 3
+title = "The swimmer of Lopud"
+story = false
+giver = "kayak_group"
+reputation = 14
+region = "dubrovnik"
+offer = Array[String](["A boy swam out from the sandy beach of Lopud, much too far. He's tired, and his mum is calling him from the beach!"])
+xp = 40
+reputation_points = 3
+steps = Array[ExtResource("2_s")]([SubResource("Res_1")])

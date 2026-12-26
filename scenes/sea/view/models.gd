@@ -183,6 +183,12 @@ const MISSION_THINGS := {
     "diving_helmet": ["missions/diving_helmet", 3.0],
     "diving_mask": ["missions/diving_mask", 4.0],
     "float": ["missions/farm_float", 2.0],
+    # PLACEHOLDER(mission-assets): the finds of chapter 3 (the buoy: the marker's).
+    "greek_amphora": ["missions/greek_amphora", 2.0],
+    "clay_lamp": ["missions/clay_lamp", 10.0],
+    "kayak_paddle": ["missions/kayak_paddle", 0.8],
+    "brass_compass": ["missions/brass_compass", 6.0],
+    "quiet_zone_buoy": ["marker_buoy", 1.5],
 }
 
 ## The kinds whose model has variants (assets/models/<folder>/<file>_02..06.glb,

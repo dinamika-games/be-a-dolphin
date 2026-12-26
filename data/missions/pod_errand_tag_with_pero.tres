@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/tag_step.gd" id="3_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+rivals = Array[String](["pero", "vis_calf"])
+place = "stiniva"
+seconds = 70.0
+objective = "Play tag with Pero and his little cousin in Stiniva."
+speaker = "pero"
+done_lines = Array[String](["Ha! In our cove I always win. Well. Almost always."])
+
+[resource]
+script = ExtResource("1_s")
+id = "tag_with_pero"
+chapter = 3
+title = "Tag with Pero"
+story = false
+giver = "pero"
+reputation = 14
+pod = "vis"
+standing = 2
+after = "the_vis_calves"
+region = "vis"
+offer = Array[String](["Tag in the cove! The cliffs bounce your clicks back, so you always know where everyone is. You're it!"])
+xp = 15
+reputation_points = 6
+again_after = 150.0
+steps = Array[ExtResource("2_s")]([SubResource("Res_1")])

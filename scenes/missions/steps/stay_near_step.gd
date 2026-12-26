@@ -17,6 +17,10 @@ func begin(world: World, run: MissionRun) -> void:
         who.route = world.places_of(route)
         who.route_next = 0
         who.mode = Creature.Mode.ROUTE
+        # A boat moored at home (no route of its own) casts off at its pace.
+        var spec := world.talk.character_data(world, character)
+        if who.cruise <= 0.0 and spec != null:
+            who.cruise = spec.cruise
 
 
 func update(world: World, run: MissionRun, dt: float) -> bool:

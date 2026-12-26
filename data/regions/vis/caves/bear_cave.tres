@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CaveData" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/cave_data.gd" id="1_cave"]
+
+[resource]
+script = ExtResource("1_cave")
+id = "bear_cave"
+name = "The Bear Cave of Biševo"
+mouth = Vector2(-282.7, -473.6)
+facing = -32.4
+level = 1
+nodes = PackedVector3Array(0, 0, 8, 0, 13, 7.5, -2, 25, 9.5, 3, 38, 7, 0, 51, 10, 7, 21, 6.5)
+links = PackedInt32Array(0, 1, 1, 2, 2, 3, 3, 4, 1, 5)
+mouths = PackedInt32Array(0)
+lights = PackedInt32Array(1)
+find_nodes = PackedInt32Array(2, 5)
+find_kinds = PackedStringArray("character", "air")

@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/collect_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/guide_step.gd" id="4_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+thing = "kayak_paddle"
+place = "lovrijenac"
+count = 1
+spread = 60.0
+objective = "Find the lost paddle under Lovrijenac."
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("4_s")
+companions = Array[String](["kayak_group"])
+place = "dubrovnik_old_harbour"
+speed = 4.0
+objective = "Bring the paddle, and swim with the kayaks to the old harbour."
+speaker = "kayak_group"
+done_lines = Array[String](["The walls go all the way round the old town, two kilometres of them. And today, a dolphin swam all the way round with us!"])
+
+[resource]
+script = ExtResource("1_s")
+id = "the_kayaks_under_the_walls"
+number = 70
+chapter = 3
+title = "Kayaks under the walls"
+giver = "kayak_group"
+reputation = 14
+region = "dubrovnik"
+offer = Array[String](["We paddle round the walls of Dubrovnik today. A paddle slipped out of a girl's hands under the fortress of Lovrijenac, and the current takes it away.", "Bring it back? Then swim with us under the walls!"])
+xp = 140
+reputation_points = 12
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2")])

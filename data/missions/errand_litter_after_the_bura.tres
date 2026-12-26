@@ -27,6 +27,7 @@ title = "After the bura"
 story = false
 giver = "yellow_boat"
 reputation = 6
+region = "losinj"
 after = "bura"
 offer = Array[String](["The bura blew a lot of plastic into the bay of Krivica. Will you help us clean it?"])
 xp = 20

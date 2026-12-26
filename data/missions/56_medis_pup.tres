@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/cave_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="4_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+cave = "bear_cave"
+find = "air"
+objective = "Swim to the end of the Bear Cave, where the beach is."
+done_lines = Array[String](["On the pebbles in the dark lies a pup: black and woolly, with a white patch on its belly, fast asleep."])
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("4_s")
+character = "medi"
+radius = 10.0
+objective = "Swim back out to Medi."
+speaker = "medi"
+done_lines = Array[String](["My daughter. Born here, in the dark, as seals were born here long ago. You are the only one who knows, {mira}."])
+
+[resource]
+script = ExtResource("1_s")
+id = "medis_pup"
+number = 56
+chapter = 3
+title = "Medi's pup"
+giver = "medi"
+reputation = 13
+requires_flags = Array[String](["seal_secret"])
+offer = Array[String](["You kept my secret. So I will show you my biggest one. Come in, to the beach at the end of the cave. Quietly!"])
+xp = 140
+reputation_points = 12
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2")])

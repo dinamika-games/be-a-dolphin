@@ -28,6 +28,7 @@ title = "The weevers of Susak"
 story = false
 giver = "gull"
 reputation = 8
+region = "losinj"
 after = "the_ghost_net"
 offer = Array[String](["The calves want to see the sandy shallows of Susak! But the weevers hide in the sand there, with their spines up.", "Lead them over the sand, and go round every weever."])
 xp = 30

@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/hunt_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="4_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+count = 1
+place = "bear_cave"
+objective = "Catch a fish near Biševo for Medi."
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("4_s")
+character = "medi"
+radius = 10.0
+objective = "Bring it to Medi. Slowly!"
+speaker = "medi"
+done_lines = Array[String](["She swam today, for the first time! Badly. Like you, at first, I bet."])
+
+[resource]
+script = ExtResource("1_s")
+id = "medis_beach"
+chapter = 3
+title = "Medi's beach"
+story = false
+giver = "medi"
+reputation = 14
+after = "medis_pup"
+requires_flags = Array[String](["seal_secret"])
+offer = Array[String](["My pup is growing, and I must stay with her. Would you bring me a fish? Just one. And don't tell!"])
+xp = 25
+reputation_points = 2
+again_after = 300.0
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2")])

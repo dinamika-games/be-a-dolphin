@@ -28,6 +28,7 @@ title = "Seahorse count"
 story = false
 giver = "yellow_boat"
 reputation = 4
+region = "losinj"
 after = "the_yellow_boat"
 offer = Array[String](["We count the seahorses of Čikat every summer. Will you help us?", "Swim slowly over the seagrass and find three. Gently: they hold on to the grass with their tails!"])
 xp = 20

@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/stay_near_step.gd" id="3_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+character = "komiza_falkusa"
+route = Array[String](["komiza_out", "vis_open_sea", "komiza_out"])
+seconds = 75.0
+within = 16.0
+objective = "Sail with the falkuša: {seconds} s more."
+speaker = "komiza_falkusa"
+done_lines = Array[String](["Our great-grandfathers sailed boats like this all the way to Palagruža, in the middle of the sea, to fish sardines.", "We saw striped dolphins by the black island, Brusnik, two days ago!"])
+
+[resource]
+script = ExtResource("1_s")
+id = "the_fishermen_of_komiza"
+number = 48
+chapter = 3
+title = "The fishermen of Komiža"
+giver = "komiza_falkusa"
+reputation = 13
+offer = Array[String](["A dolphin with a striped friend! We sail out on our falkuša, the old boat of Komiža. Swim with us, and we'll tell you what we saw at sea."])
+xp = 120
+reputation_points = 10
+steps = Array[ExtResource("2_s")]([SubResource("Res_1")])

@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/collect_step.gd" id="4_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+place = "issa"
+objective = "Swim to the old Greek town of Issa."
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("4_s")
+thing = "greek_amphora"
+place = "issa"
+count = 1
+spread = 60.0
+objective = "Find the Greek jar on the sea bed off Issa."
+
+[sub_resource type="Resource" id="Res_3"]
+script = ExtResource("3_s")
+character = "vis_divers"
+objective = "Bring it to the divers of Vis."
+speaker = "vis_divers"
+done_lines = Array[String](["Greek! Look at the shape: older than the Roman ones. It will stand in the museum of Vis, for everybody to see."])
+
+[resource]
+script = ExtResource("1_s")
+id = "the_old_wrecks_of_vis"
+number = 57
+chapter = 3
+title = "The old wrecks of Vis"
+giver = "vis_divers"
+reputation = 13
+offer = Array[String](["Two thousand four hundred years ago, Greek sailors founded a town here: Issa. Their ships sank in storms, with their jars of wine and oil.", "The storm last week uncovered an old Greek jar in the sand off Issa. Can you find it and bring it up, before the sand covers it again?"])
+xp = 140
+reputation_points = 12
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2"), SubResource("Res_3")])

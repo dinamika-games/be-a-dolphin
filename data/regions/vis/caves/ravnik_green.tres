@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CaveData" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/cave_data.gd" id="1_cave"]
+
+[resource]
+script = ExtResource("1_cave")
+id = "ravnik_green"
+name = "The Green Cave of Ravnik"
+mouth = Vector2(999.7, 58.4)
+facing = 2.9
+level = 1
+nodes = PackedVector3Array(0, 0, 7.5, 0, 13, 8, 1, 26, 9.5, 0, 38, 8)
+links = PackedInt32Array(0, 1, 1, 2, 2, 3)
+mouths = PackedInt32Array(0)
+lights = PackedInt32Array(2)
+find_nodes = PackedInt32Array(3)
+find_kinds = PackedStringArray("lobsters")

@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/guard_step.gd" id="3_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+place = "stiniva"
+sharks = 2
+between = 10.0
+objective = "Guard the calves of Vis: {chased} of {sharks} sharks chased off."
+speaker = "bonaca"
+done_lines = Array[String](["Pero swam to you as soon as the first shark came. He trusts you more than me, I think."])
+
+[resource]
+script = ExtResource("1_s")
+id = "the_vis_calves"
+number = 3
+chapter = 3
+title = "The calves of Vis"
+story = false
+giver = "bonaca"
+reputation = 14
+pod = "vis"
+standing = 3
+after = "fish_for_the_vis_old_ones"
+region = "vis"
+offer = Array[String](["Two sharks out by Stiniva, and my calves are playing at the mouth of the cove. Pero is with them."])
+xp = 90
+reputation_points = 25
+steps = Array[ExtResource("2_s")]([SubResource("Res_1")])

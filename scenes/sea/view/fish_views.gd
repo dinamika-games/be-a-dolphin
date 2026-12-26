@@ -18,6 +18,8 @@ const COLOURS := {
     "garfish": Color(0.4, 0.65, 0.55),
     "flatfish": Color(0.72, 0.65, 0.5),
     "hake": Color(0.55, 0.56, 0.6),
+    # PLACEHOLDER(mission-assets): the dentex is a tinted shape until it has a model.
+    "dentex": Color(0.62, 0.55, 0.6),
 }
 const SHADER := preload("res://scenes/sea/view/fish.gdshader")
 

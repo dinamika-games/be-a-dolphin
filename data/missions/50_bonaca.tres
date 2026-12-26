@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/find_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="4_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+character = "bonaca"
+place = "stiniva"
+spread = 100.0
+objective = "Find the leader of the pod of the far islands near Stiniva."
+speaker = "bonaca"
+done_lines = Array[String](["A grey one from the north, and a striped one from the deep. The sea is full of surprises this summer. I am Bonaca: it means a calm sea."])
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("4_s")
+character = "bonaca"
+objective = "Ask Bonaca about Val's family."
+speaker = "bonaca"
+done_lines = Array[String](["The striped ones pass here at the end of every summer, out in the deep. They will come. Stay with us until then, both of you."])
+
+[resource]
+script = ExtResource("1_s")
+id = "bonaca"
+number = 50
+chapter = 3
+title = "Bonaca"
+giver = "komiza_falkusa"
+reputation = 13
+offer = Array[String](["Your kind lives here too, dolphin: a pod of grey ones like you. They rest in the cove of Stiniva, behind the cliffs. Their leader is old and wise."])
+xp = 120
+reputation_points = 10
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2")])

@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/guide_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/stay_near_step.gd" id="4_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="5_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+companions = Array[String](["yellow_boat"])
+place = "bear_cave"
+speed = 6.0
+radius = 25.0
+objective = "Lead the yellow boat to the Bear Cave."
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("4_s")
+character = "yellow_boat"
+route = Array[String](["bear_cave"])
+seconds = 25.0
+within = 20.0
+objective = "Stay by the yellow boat while they lay the buoys: {seconds} s more."
+speaker = "yellow_boat"
+done_lines = Array[String](["Done. Twelve buoys, and a sign on the shore. Medi will have her quiet."])
+
+[sub_resource type="Resource" id="Res_3"]
+script = ExtResource("5_s")
+character = "medi"
+radius = 10.0
+objective = "Tell Medi."
+speaker = "medi"
+done_lines = Array[String](["No more engines in my cave? ...I'll sleep all day, then. Thank you, {mira}."])
+
+[resource]
+script = ExtResource("1_s")
+id = "the_quiet_line"
+number = 55
+chapter = 3
+title = "The quiet line"
+giver = "yellow_boat"
+reputation = 13
+region = "vis"
+requires_flags = Array[String](["seal_told"])
+offer = Array[String](["We have permission! A line of buoys in front of the Bear Cave: no boat may come closer. Lead us there, so we lay it in the right place, and not over Medi's door."])
+xp = 140
+reputation_points = 12
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2"), SubResource("Res_3")])

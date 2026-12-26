@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/hunt_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="4_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+fish = "dentex"
+count = 2
+place = "brusnik"
+objective = "Catch dentex by Brusnik: {caught} of {count}."
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("4_s")
+character = "bonaca"
+objective = "Bring them to Bonaca."
+speaker = "bonaca"
+done_lines = Array[String](["Two! The old ones will need a new story now."])
+
+[resource]
+script = ExtResource("1_s")
+id = "the_dentex_of_brusnik"
+number = 4
+chapter = 3
+title = "The dentex of Brusnik"
+story = false
+giver = "bonaca"
+reputation = 14
+pod = "vis"
+standing = 3
+after = "the_vis_calves"
+region = "vis"
+offer = Array[String](["The dentex is the hardest fish to catch in the far islands: fast, clever, with big teeth. Only a hunter catches one. Will you try, by Brusnik?"])
+xp = 90
+reputation_points = 25
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2")])

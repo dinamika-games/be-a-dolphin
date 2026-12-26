@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/cave_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="4_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+cave = "odysseus"
+find = "air"
+objective = "Swim into the cave of Odysseus."
+done_lines = Array[String](["Light falls in from the hole in the roof, onto a pool of blue. Pero whispers, as if someone might still live here."])
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("4_s")
+character = "mljet_rangers"
+objective = "Tell the rangers."
+speaker = "mljet_rangers"
+done_lines = Array[String](["Whether Odysseus was ever here, nobody knows. But it's a good story, and a good cave."])
+
+[resource]
+script = ExtResource("1_s")
+id = "odysseus_cave"
+number = 67
+chapter = 3
+title = "The cave of Odysseus"
+giver = "mljet_rangers"
+reputation = 14
+offer = Array[String](["There is an old story: the sailor Odysseus was shipwrecked on Mljet, and stayed here seven years. His cave is on the south side, with a hole in its roof.", "You can only swim in from the sea. Go and see!"])
+xp = 150
+reputation_points = 12
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2")])

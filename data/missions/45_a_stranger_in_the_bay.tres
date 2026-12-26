@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/find_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="4_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+character = "val"
+place = "south_cape"
+spread = 80.0
+objective = "Find the striped dolphin out past the south cape."
+speaker = "val"
+done_lines = Array[String](["Hello? You're not my family. You're... bigger. And grey. Where am I?"])
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("4_s")
+character = "nona"
+objective = "Bring Val's story to Nona."
+speaker = "nona"
+done_lines = Array[String](["A striped dolphin. They live far south, in the deep open sea. A storm must have carried him all the way here."])
+
+[resource]
+script = ExtResource("1_s")
+id = "a_stranger_in_the_bay"
+number = 45
+chapter = 3
+title = "A stranger in the bay"
+giver = "nona"
+reputation = 13
+region = "losinj"
+offer = Array[String](["{mira}, the gulls saw a dolphin out past the south cape, alone. Not one of ours, not of the cliff pod, not of the far pod. A small one, with stripes.", "Alone is no way for a young dolphin to be. Find him."])
+xp = 120
+reputation_points = 10
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2")])

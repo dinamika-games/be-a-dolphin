@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CaveData" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/cave_data.gd" id="1_cave"]
+
+[resource]
+script = ExtResource("1_cave")
+id = "bisevo_blue"
+name = "The Blue Cave of Biševo"
+mouth = Vector2(-254.0, -374.5)
+facing = -67.1
+level = 1
+nodes = PackedVector3Array(0, 0, 7.5, 0, 13, 7.5, 3, 25, 9.5, 16, 17, 7.5, 32.2, 3.2, 7.5)
+links = PackedInt32Array(0, 1, 1, 2, 2, 3, 3, 4)
+mouths = PackedInt32Array(0, 4)
+lights = PackedInt32Array(2)
+find_nodes = PackedInt32Array(4)
+find_kinds = PackedStringArray("through")

@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/guide_step.gd" id="3_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+companions = Array[String](["val"])
+place = "komiza"
+speed = 7.0
+radius = 35.0
+stay = true
+objective = "Lead Val south to the far islands, to Komiža."
+speaker = "val"
+done_lines = Array[String](["I know this water! It tastes like home!"])
+
+[resource]
+script = ExtResource("1_s")
+id = "the_way_south"
+number = 47
+chapter = 3
+title = "The way south"
+giver = "nona"
+reputation = 13
+opens_region = "vis"
+offer = Array[String](["Val's family lives in the deep sea around the far islands, past Vis. Take him there, {mira}. It is the longest swim you have ever made.", "Rest in the Kornati on the way. Stina will be glad to see you."])
+xp = 150
+reputation_points = 12
+steps = Array[ExtResource("2_s")]([SubResource("Res_1")])

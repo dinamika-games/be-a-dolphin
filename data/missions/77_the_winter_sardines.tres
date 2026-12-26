@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/follow_step.gd" id="4_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+character = "gull"
+objective = "Ask the gull of Susak."
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("4_s")
+leader = "gull"
+route = Array[String](["susak", "srakane"])
+keep_within = 45.0
+objective = "Follow the gull to where it dives."
+speaker = "gull"
+done_lines = Array[String](["There, by the Srakane, the gulls dive: a shoal, but small. Enough for one pod, not for three.", "Nona says: then the sardines must be shared, or the old quarrel comes back. Vela and Grom are both asking for you."])
+
+[resource]
+script = ExtResource("1_s")
+id = "the_winter_sardines"
+number = 77
+chapter = 3
+title = "The winter sardines"
+giver = "nona"
+reputation = 14
+offer = Array[String](["Before the pods can share the sardines, somebody must find them. Ask the gulls: they see the shoals from above."])
+xp = 150
+reputation_points = 12
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2")])

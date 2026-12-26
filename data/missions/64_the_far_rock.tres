@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/guide_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/leap_step.gd" id="4_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+companions = Array[String](["komiza_falkusa"])
+place = "palagruza"
+speed = 6.0
+radius = 30.0
+objective = "Lead the falkuša to Palagruža."
+speaker = "komiza_falkusa"
+done_lines = Array[String](["The lighthouse! It's the farthest light of our sea. Ships from both shores steer by it."])
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("4_s")
+character = "komiza_falkusa"
+count = 1
+objective = "Leap for the lighthouse keepers!"
+done_lines = Array[String](["On the rock, two small people wave with both arms."])
+
+[resource]
+script = ExtResource("1_s")
+id = "the_far_rock"
+number = 64
+chapter = 3
+title = "The far rock"
+giver = "komiza_falkusa"
+reputation = 14
+offer = Array[String](["Far out in the middle of the Adriatic is a rock with a lighthouse: Palagruža. From there you can see Italy on a clear day.", "The lighthouse keepers need a part we're bringing them. Swim ahead of us and keep watch for the big ships?"])
+xp = 160
+reputation_points = 12
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2")])

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CaveData" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/cave_data.gd" id="1_cave"]
+
+[resource]
+script = ExtResource("1_cave")
+id = "odysseus"
+name = "The cave of Odysseus"
+mouth = Vector2(-1527.6, 173.5)
+facing = 16.0
+level = 1
+nodes = PackedVector3Array(0, 0, 7.5, 0, 13, 8, 1, 26, 10, 0, 38, 8, 7, 21, 6.5)
+links = PackedInt32Array(0, 1, 1, 2, 2, 3, 1, 4)
+mouths = PackedInt32Array(0)
+lights = PackedInt32Array(4)
+find_nodes = PackedInt32Array(4)
+find_kinds = PackedStringArray("air")

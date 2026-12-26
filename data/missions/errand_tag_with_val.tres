@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/tag_step.gd" id="3_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+rivals = Array[String](["val", "pero"])
+place = "komiza"
+seconds = 70.0
+objective = "Play tag with Val and Pero."
+speaker = "val"
+done_lines = Array[String](["You almost caught me! Almost."])
+
+[resource]
+script = ExtResource("1_s")
+id = "tag_with_val"
+chapter = 3
+title = "Tag with Val"
+story = false
+giver = "val"
+reputation = 14
+after = "vals_family"
+region = "vis"
+requires_flags = Array[String](["val_stays"])
+offer = Array[String](["Tag! Striped dolphins are the fastest tag players in the sea. You're it!"])
+xp = 15
+reputation_points = 2
+again_after = 150.0
+steps = Array[ExtResource("2_s")]([SubResource("Res_1")])

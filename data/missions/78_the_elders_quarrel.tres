@@ -1,0 +1,75 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/find_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/data/choice_option.gd" id="4_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/choice_step.gd" id="5_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="6_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+character = "vela"
+place = "cikat"
+spread = 60.0
+objective = "Vela has come south to talk: find her by Čikat."
+speaker = "vela"
+done_lines = Array[String](["The far pod hunts the sardines before they reach the channel. It is the winter of the net all over again."])
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("3_s")
+character = "grom"
+place = "krivica"
+spread = 60.0
+objective = "Grom has come too: find him by Krivica."
+speaker = "grom"
+done_lines = Array[String](["The cliff pod wants the shoals to come to them. We hunt where the fish are. Is that wrong?"])
+
+[sub_resource type="Resource" id="Res_3"]
+script = ExtResource("4_s")
+answer = "Share by days: one day each."
+flag = "elders_days"
+pod_points = Dictionary[String, int]({
+"cliff": 5,
+"far": 5
+})
+lines = Array[String](["Taking turns. Calves do that with toys. Nona says maybe old dolphins can too."])
+steps = Array[ExtResource("2_s")]([])
+
+[sub_resource type="Resource" id="Res_4"]
+script = ExtResource("4_s")
+answer = "Share by places: each its own sea."
+flag = "elders_places"
+pod_points = Dictionary[String, int]({
+"cliff": 5,
+"far": 5
+})
+lines = Array[String](["The channel to the cliff pod, the open sea to the far pod, and the bays for everybody. Clear and fair."])
+steps = Array[ExtResource("2_s")]([])
+
+[sub_resource type="Resource" id="Res_5"]
+script = ExtResource("5_s")
+options = Array[ExtResource("4_s")]([SubResource("Res_3"), SubResource("Res_4")])
+lines = Array[String](["What do you tell us, {mira}?"])
+objective = "Tell the elders what you think."
+speaker = "grom"
+
+[sub_resource type="Resource" id="Res_6"]
+script = ExtResource("6_s")
+character = "grom"
+objective = "Tell Grom, and let him take it to Vela."
+speaker = "grom"
+done_lines = Array[String](["Agreed. Mali would have agreed too.", "And Vela sends word: from any other young one, she would not have taken it. From you, {mira}, she takes it."])
+
+[resource]
+script = ExtResource("1_s")
+id = "the_elders_quarrel"
+number = 78
+chapter = 3
+title = "The elders' quarrel"
+giver = "nona"
+reputation = 14
+offer = Array[String](["Once, the pods let you choose where they hunt. Now Vela and Grom ask your advice on the old quarrel itself, {mira}. No dolphin so young was ever asked that.", "Listen to both, then tell them what you think."])
+xp = 170
+reputation_points = 13
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2"), SubResource("Res_5"), SubResource("Res_6")])

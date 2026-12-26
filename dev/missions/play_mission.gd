@@ -10,8 +10,9 @@ extends SceneTree
 ## The world comes from a snapshot of play_missions.gd --snapshots
 ## (.cache/missions/<pace>_<seed>_<choices>/<id>.json); without one it is
 ## built: every story mission before it done, the reputation it needs and the
-## experience the story missions before it give. An errand is always built:
-## in the region of its giver, every other mission done (_build_errand).
+## experience the story missions before it give, and the characters where the
+## missions done moved them (_move_homes). An errand is always built: in the
+## region of its giver, every other mission done (_build_errand).
 ##
 ## Run:
 ##   $GODOT --headless --path . --script dev/missions/play_mission.gd -- \\
@@ -222,14 +223,19 @@ func _play(
 
 
 ## The region a built world starts in: the giver's (for a giver who lives in
-## several, the one of the first place the mission names, else the home
-## waters; never where the giver only visits).
+## several, the region of the mission if it has one, else the one of the
+## first place the mission names, else the home waters; never where the giver
+## only visits, unless the mission is played there or the giver only visits).
 func _home_of(mission: Mission) -> String:
+    if mission.region != "" and Regions.of_character(mission.giver).has(mission.region):
+        return mission.region
     var homes: Array[String] = []
     for region_id in Regions.of_character(mission.giver):
         for spec in Regions.data(region_id).characters:
             if spec.id == mission.giver and spec.after == "":
                 homes.append(region_id)
+    if homes.is_empty():
+        homes.append_array(Regions.of_character(mission.giver))
     # A mission that opens a region starts outside it.
     if homes.size() > 1:
         homes.erase(mission.opens_region)
@@ -254,6 +260,7 @@ func _build(world: World, mission: Mission, choices: String) -> void:
             if one.story:
                 world.experience.add(one.xp)
             _choose(world, one, choices)
+    _move_homes(world)
     world.reputation.points = int(Reputation.STARTS[mission.reputation - 1])
     world.update_reputation_ceiling()
     world.reputation.hold_floor()
@@ -263,6 +270,31 @@ func _build(world: World, mission: Mission, choices: String) -> void:
         world.swimmer.position = world.region.to_sea(
             giver.position + world.region.away_from_coast(giver.position) * 120.0, 6.0
         )
+
+
+## The homes the missions done moved (a character found somewhere, or led to a
+## place to stay, lives there from then on: Vela and Grom by Lošinj after "The
+## elders' quarrel"), as they would be after playing them.
+func _move_homes(world: World) -> void:
+    for one in world.runner.catalog:
+        if not world.runner.is_done(one.id):
+            continue
+        for step in one.steps:
+            var who: Array[String] = []
+            var place := ""
+            if step is FindStep and (step as FindStep).place != "":
+                who = [(step as FindStep).character]
+                place = (step as FindStep).place
+            elif step is GuideStep and (step as GuideStep).stay:
+                who = (step as GuideStep).companions
+                place = (step as GuideStep).place
+            if place == "" or not world.region.has_place(place):
+                continue
+            for id in who:
+                if world.characters.has(id):
+                    var character := world.character(id)
+                    character.position = world.region.to_sea(world.region.place(place), 4.0)
+                    character.home = character.position
 
 
 ## The answers of a mission's choices, as the bot gives them (`--choices`),
@@ -289,12 +321,18 @@ func _build_errand(world: World, mission: Mission, choices: String) -> void:
             runner.resting[one.id] = 1.0e9
         if one.story and one.reputation <= mission.reputation:
             world.experience.add(one.xp)
+    _move_homes(world)
     world.reputation.points = int(Reputation.STARTS[mission.reputation - 1])
     world.update_reputation_ceiling()
     world.reputation.hold_floor()
     # The standing a mission of a pod needs.
     if mission.pod != "" and mission.pod != "all":
         world.pods.points[mission.pod] = int(Pods.STARTS[mission.standing - 1])
+    elif mission.pod == "all" and mission.standing > 0:
+        for pod: String in world.pods.others:
+            world.pods.points[pod] = maxi(
+                int(world.pods.points.get(pod, 0)), int(Pods.STARTS[mission.standing - 1])
+            )
     # Mira starts near the giver, as a player who comes to take the errand.
     if world.characters.has(mission.giver):
         var giver := world.character(mission.giver)

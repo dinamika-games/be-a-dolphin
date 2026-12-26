@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/leap_step.gd" id="4_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+character = "val_pod"
+objective = "Swim to the striped dolphins by Brusnik."
+speaker = "val"
+done_lines = Array[String](["{mira}! Watch, I can leap higher than anyone now!"])
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("4_s")
+character = "val"
+count = 3
+objective = "Leap with Val's family!"
+speaker = "val_pod"
+done_lines = Array[String](["A grey one who leaps like a striped one. Come and leap with us whenever you like."])
+
+[resource]
+script = ExtResource("1_s")
+id = "the_striped_ones_visit"
+chapter = 3
+title = "The striped ones visit"
+story = false
+giver = "bonaca"
+reputation = 14
+after = "vals_family"
+region = "vis"
+requires_flags = Array[String](["val_goes"])
+offer = Array[String](["The striped ones are back, by Brusnik, and they ask for you. Val is with them, and very proud."])
+xp = 40
+reputation_points = 3
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2")])

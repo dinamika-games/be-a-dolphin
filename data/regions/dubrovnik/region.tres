@@ -1,0 +1,366 @@
+[gd_resource type="Resource" script_class="RegionData" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/region_data.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/data/character_data.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/data/ground.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/data/treasure.gd" id="4_s"]
+[ext_resource type="Script" path="res://scenes/missions/data/town_data.gd" id="5_s"]
+[ext_resource type="Script" path="res://scenes/missions/data/lighthouse_data.gd" id="6_s"]
+[ext_resource type="Script" path="res://scenes/missions/data/sight_data.gd" id="7_s"]
+
+[sub_resource type="Resource" id="Character_pero"]
+script = ExtResource("2_s")
+id = "pero"
+name = "Pero"
+pod = "vis"
+home = "pomena"
+length = 1.9
+colour = Color(0.46, 0.52, 0.6, 1)
+nick = 1
+cruise = 5.5
+top = 10.5
+greetings = Array[String](["Everything here is so big!"])
+greeting_steps = Array[int]([1])
+
+[sub_resource type="Resource" id="Character_visitor_bonaca"]
+script = ExtResource("2_s")
+id = "bonaca"
+name = "Bonaca"
+pod = "vis"
+home = "dubrovnik_old_harbour"
+length = 2.9
+colour = Color(0.38, 0.44, 0.52, 1)
+nick = 2
+cruise = 5.5
+top = 10.5
+leads = true
+after = "the_big_ship"
+
+[sub_resource type="Resource" id="Character_ston_turtle"]
+script = ExtResource("2_s")
+id = "ston_turtle"
+name = "A young loggerhead"
+kind = "turtle"
+home = "mali_ston_bay"
+length = 0.6
+colour = Color(0.68, 0.52, 0.32, 1)
+cruise = 2.0
+top = 4.0
+
+[sub_resource type="Resource" id="Character_murina"]
+script = ExtResource("2_s")
+id = "murina"
+name = "Murina"
+kind = "eel"
+home = "lovrijenac"
+length = 1.3
+colour = Color(0.45, 0.38, 0.2, 1)
+cruise = 0.0
+top = 0.0
+greetings = Array[String](["Hsss. Mind my teeth, young one."])
+greeting_steps = Array[int]([1])
+
+[sub_resource type="Resource" id="Character_visitor_gull"]
+script = ExtResource("2_s")
+id = "gull"
+name = "The gull of Susak"
+kind = "gull"
+home = "dubrovnik_old_harbour"
+length = 0.8
+colour = Color(0.95, 0.95, 0.95, 1)
+cruise = 3.0
+top = 8.0
+after = "pero_in_the_harbour"
+
+[sub_resource type="Resource" id="Character_mljet_rangers"]
+script = ExtResource("2_s")
+id = "mljet_rangers"
+name = "The rangers of Mljet"
+kind = "boat"
+home = "soline"
+length = 9.0
+colour = Color(0.2, 0.5, 0.3, 1)
+cruise = 4.5
+top = 7.0
+
+[sub_resource type="Resource" id="Character_ston_farmer"]
+script = ExtResource("2_s")
+id = "ston_farmer"
+name = "The oyster farmer of Ston"
+kind = "boat"
+home = "mali_ston_bay"
+length = 8.0
+colour = Color(0.8, 0.7, 0.5, 1)
+cruise = 4.5
+top = 7.0
+
+[sub_resource type="Resource" id="Character_carrack"]
+script = ExtResource("2_s")
+id = "carrack"
+name = "The carrack"
+kind = "boat"
+home = "dubrovnik_old_harbour"
+length = 24.0
+beam = 7.0
+colour = Color(0.55, 0.4, 0.25, 1)
+cruise = 3.5
+top = 6.0
+
+[sub_resource type="Resource" id="Character_harbour_pilot"]
+script = ExtResource("2_s")
+id = "harbour_pilot"
+name = "The harbour pilot"
+kind = "boat"
+home = "gruz"
+length = 10.0
+colour = Color(0.9, 0.5, 0.2, 1)
+cruise = 4.5
+top = 7.0
+
+[sub_resource type="Resource" id="Character_cruise_ship"]
+script = ExtResource("2_s")
+id = "cruise_ship"
+name = "The cruise ship"
+kind = "boat"
+home = "dubrovnik_sea"
+route = Array[String](["dubrovnik_sea", "lopud_sand", "dubrovnik_open_sea", "lopud_sand"])
+length = 70.0
+beam = 14.0
+colour = Color(0.95, 0.95, 0.92, 1)
+cruise = 4.0
+top = 5.0
+
+[sub_resource type="Resource" id="Character_kayak_group"]
+script = ExtResource("2_s")
+id = "kayak_group"
+name = "The kayaks"
+kind = "boat"
+home = "lokrum"
+length = 4.5
+colour = Color(0.95, 0.55, 0.15, 1)
+cruise = 1.8
+top = 3.0
+
+[sub_resource type="Resource" id="Character_lopud_ferry"]
+script = ExtResource("2_s")
+id = "lopud_ferry"
+name = "The ferry of the islands"
+kind = "boat"
+home = "dubrovnik_sea"
+route = Array[String](["dubrovnik_sea", "lopud", "dubrovnik_open_sea", "lopud"])
+length = 30.0
+beam = 8.0
+colour = Color(0.95, 0.95, 0.92, 1)
+cruise = 5.0
+top = 6.0
+
+[sub_resource type="Resource" id="Character_sailing_dubrovnik"]
+script = ExtResource("2_s")
+id = "sailing_dubrovnik"
+name = "A sailing boat"
+kind = "boat"
+home = "dubrovnik_open_sea"
+route = Array[String](["dubrovnik_open_sea", "lopud", "cavtat", "lokrum", "dubrovnik_open_sea"])
+length = 12.0
+beam = 3.8
+colour = Color(1, 1, 1, 1)
+cruise = 5.0
+top = 7.0
+
+[sub_resource type="Resource" id="Character_dubrovnik_fishing"]
+script = ExtResource("2_s")
+id = "dubrovnik_fishing"
+name = "A fishing boat"
+kind = "boat"
+home = "cavtat"
+route = Array[String](["cavtat", "dubrovnik_sea", "lokrum"])
+length = 8.0
+colour = Color(0.95, 0.95, 0.92, 1)
+cruise = 4.5
+top = 7.0
+
+[sub_resource type="Resource" id="Ground_0"]
+script = ExtResource("3_s")
+fish = "mullet"
+place = "pomena"
+count = 8
+radius = 18.0
+
+[sub_resource type="Resource" id="Ground_1"]
+script = ExtResource("3_s")
+fish = "sea_bream"
+place = "soline"
+count = 5
+radius = 14.0
+
+[sub_resource type="Resource" id="Ground_2"]
+script = ExtResource("3_s")
+fish = "sardine"
+place = "dubrovnik_open_sea"
+count = 14
+radius = 24.0
+
+[sub_resource type="Resource" id="Ground_3"]
+script = ExtResource("3_s")
+fish = "mullet"
+place = "lopud"
+count = 8
+radius = 18.0
+
+[sub_resource type="Resource" id="Ground_4"]
+script = ExtResource("3_s")
+fish = "sea_bream"
+place = "lokrum"
+count = 6
+radius = 18.0
+
+[sub_resource type="Resource" id="Ground_5"]
+script = ExtResource("3_s")
+fish = "garfish"
+place = "cavtat"
+count = 6
+radius = 18.0
+
+[sub_resource type="Resource" id="Ground_6"]
+script = ExtResource("3_s")
+fish = "flatfish"
+place = "lopud_sand"
+count = 5
+radius = 16.0
+
+[sub_resource type="Resource" id="Ground_7"]
+script = ExtResource("3_s")
+fish = "sardine"
+place = "dubrovnik_sea"
+count = 12
+radius = 22.0
+
+[sub_resource type="Resource" id="Treasure_ragusa_coin"]
+script = ExtResource("4_s")
+id = "ragusa_coin"
+name = "a silver coin of Ragusa"
+place = "lokrum"
+recipient = "carrack"
+reputation = 14
+xp = 20
+reputation_points = 2
+fact = "Dubrovnik was once a free republic called Ragusa, with its own ships, its own coins and the word Libertas on its flag."
+
+[sub_resource type="Resource" id="Town_pomena"]
+script = ExtResource("5_s")
+place = "pomena"
+houses = 14
+reach = 110.0
+piers = 1
+pier_reach = 80.0
+
+[sub_resource type="Resource" id="Town_mali_ston_bay"]
+script = ExtResource("5_s")
+place = "mali_ston_bay"
+houses = 10
+reach = 100.0
+piers = 1
+pier_reach = 70.0
+
+[sub_resource type="Resource" id="Town_lopud"]
+script = ExtResource("5_s")
+place = "lopud"
+houses = 30
+reach = 130.0
+piers = 1
+pier_reach = 90.0
+
+[sub_resource type="Resource" id="Town_dubrovnik_old_harbour"]
+script = ExtResource("5_s")
+place = "dubrovnik_old_harbour"
+houses = 77
+reach = 200.0
+piers = 2
+pier_reach = 130.0
+
+[sub_resource type="Resource" id="Town_gruz"]
+script = ExtResource("5_s")
+place = "gruz"
+houses = 50
+reach = 180.0
+piers = 2
+pier_reach = 120.0
+
+[sub_resource type="Resource" id="Town_cavtat"]
+script = ExtResource("5_s")
+place = "cavtat"
+houses = 40
+reach = 150.0
+piers = 1
+pier_reach = 100.0
+
+[sub_resource type="Resource" id="Light_0"]
+script = ExtResource("6_s")
+model = "lighthouse_2"
+near = Vector2(2422.0, -900.0)
+
+[sub_resource type="Resource" id="Sight_0"]
+script = ExtResource("7_s")
+model = "missions/dubrovnik_walls"
+place = "dubrovnik_old_harbour"
+inland = 40.0
+along = 20.0
+size = 120.0
+
+[sub_resource type="Resource" id="Sight_1"]
+script = ExtResource("7_s")
+model = "missions/lovrijenac_fortress"
+place = "lovrijenac"
+inland = 22.0
+size = 40.0
+
+[sub_resource type="Resource" id="Sight_2"]
+script = ExtResource("7_s")
+model = "missions/mljet_st_mary_monastery"
+place = "st_mary_islet"
+inland = 8.0
+size = 14.0
+
+[sub_resource type="Resource" id="Sight_3"]
+script = ExtResource("7_s")
+model = "missions/mussel_farm"
+place = "mali_ston_bay"
+inland = -30.0
+size = 30.0
+sink = 1.5
+
+[resource]
+script = ExtResource("1_s")
+id = "dubrovnik"
+title = "Dubrovnik and Mljet"
+home = "pomena"
+coves = Array[String](["pomena", "lopud"])
+open_sea = "dubrovnik_open_sea"
+vets = Array[String](["pomena", "mali_ston_bay", "lopud", "dubrovnik_old_harbour", "gruz", "cavtat", "lokrum"])
+pod_size = 3
+pod_homes = Dictionary[String, String]({})
+pod_titles = Dictionary[String, String]({})
+pod_members = 8
+seahorses = Dictionary[String, int]({
+"lopud_sand": 4
+})
+pen_shells = Dictionary[String, int]({
+"veliko_jezero": 4,
+"lopud_sand": 3
+})
+weevers = Dictionary[String, int]({
+"lopud": 3
+})
+gorgonians = Dictionary[String, int]({
+"odysseus_cave": 6,
+"lokrum": 6
+})
+exits = Dictionary[String, String]({
+"vis": "route_vis"
+})
+characters = Array[ExtResource("2_s")]([SubResource("Character_pero"), SubResource("Character_visitor_bonaca"), SubResource("Character_ston_turtle"), SubResource("Character_murina"), SubResource("Character_visitor_gull"), SubResource("Character_mljet_rangers"), SubResource("Character_ston_farmer"), SubResource("Character_carrack"), SubResource("Character_harbour_pilot"), SubResource("Character_cruise_ship"), SubResource("Character_kayak_group"), SubResource("Character_lopud_ferry"), SubResource("Character_sailing_dubrovnik"), SubResource("Character_dubrovnik_fishing")])
+grounds = Array[ExtResource("3_s")]([SubResource("Ground_0"), SubResource("Ground_1"), SubResource("Ground_2"), SubResource("Ground_3"), SubResource("Ground_4"), SubResource("Ground_5"), SubResource("Ground_6"), SubResource("Ground_7")])
+treasures = Array[ExtResource("4_s")]([SubResource("Treasure_ragusa_coin")])
+towns = Array[ExtResource("5_s")]([SubResource("Town_pomena"), SubResource("Town_mali_ston_bay"), SubResource("Town_lopud"), SubResource("Town_dubrovnik_old_harbour"), SubResource("Town_gruz"), SubResource("Town_cavtat")])
+lighthouses = Array[ExtResource("6_s")]([SubResource("Light_0")])
+sights = Array[ExtResource("7_s")]([SubResource("Sight_0"), SubResource("Sight_1"), SubResource("Sight_2"), SubResource("Sight_3")])

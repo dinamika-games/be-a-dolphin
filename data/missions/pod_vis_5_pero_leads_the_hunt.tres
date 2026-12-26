@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/herd_step.gd" id="3_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+fish = "sardine"
+count = 16
+from = "stiniva_sea"
+to = "stiniva"
+helper = "pero"
+objective = "Help Pero herd the sardines to Stiniva."
+speaker = "pero"
+done_lines = Array[String](["I led it! Well, we led it. Well, you mostly led it. But I led it too! Like you did, when you were small?", "Mama says the pod of the far islands is yours whenever you come, {mira}."])
+
+[resource]
+script = ExtResource("1_s")
+id = "pero_leads_the_hunt"
+number = 5
+chapter = 3
+title = "Pero leads the hunt"
+story = false
+giver = "bonaca"
+reputation = 14
+pod = "vis"
+standing = 4
+after = "the_dentex_of_brusnik"
+region = "vis"
+offer = Array[String](["Pero wants to lead a hunt, like you. He is young, but you were young too. Hunt beside him."])
+xp = 120
+reputation_points = 35
+steps = Array[ExtResource("2_s")]([SubResource("Res_1")])

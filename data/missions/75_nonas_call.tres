@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="3_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+character = "nona"
+objective = "Swim home to Nona."
+speaker = "nona"
+done_lines = Array[String](["You have grown, {mira}. The gulls say the whole south knows your whistle now.", "I am old. The sardines are few, and the old wound opens. The pods will listen to you sooner than to me."])
+
+[resource]
+script = ExtResource("1_s")
+id = "nonas_call"
+number = 75
+chapter = 3
+title = "Nona's call"
+giver = "gull"
+reputation = 14
+region = "dubrovnik"
+offer = Array[String](["Nona sent me all the way down here. She says: come home. The sardines are few again, like in the winter of the quarrel, and Vela and Grom have started to argue."])
+xp = 150
+reputation_points = 12
+steps = Array[ExtResource("2_s")]([SubResource("Res_1")])

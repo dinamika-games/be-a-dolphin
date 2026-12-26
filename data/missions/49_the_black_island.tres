@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/follow_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="4_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+leader = "val"
+route = Array[String](["komiza", "brusnik"])
+keep_within = 30.0
+objective = "Follow Val to the black island of Brusnik."
+done_lines = Array[String](["An island of black, rounded stones, not white like all the others. It was made by a volcano, long ago."])
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("4_s")
+place = "brusnik"
+radius = 40.0
+objective = "Listen for Val's family around Brusnik."
+speaker = "val"
+done_lines = Array[String](["Nothing. Only the waves on the black stones.", "They've gone. Maybe further out... Who lives here? Maybe somebody saw them."])
+
+[resource]
+script = ExtResource("1_s")
+id = "the_black_island"
+number = 49
+chapter = 3
+title = "The black island"
+giver = "val"
+reputation = 13
+region = "vis"
+offer = Array[String](["Brusnik! Let's go, let's go! Maybe they're still there!"])
+xp = 120
+reputation_points = 10
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2")])

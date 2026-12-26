@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/hunt_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="4_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+count = 2
+place = "komiza"
+objective = "Catch fish for Pero: {caught} of {count}."
+
+[sub_resource type="Resource" id="Res_2"]
+script = ExtResource("4_s")
+character = "pero"
+objective = "Bring them to Pero."
+speaker = "pero"
+done_lines = Array[String](["Mmm! One day I'll catch fish for you."])
+
+[resource]
+script = ExtResource("1_s")
+id = "fish_for_pero"
+chapter = 3
+title = "Fish for Pero"
+story = false
+giver = "pero"
+reputation = 14
+pod = "vis"
+standing = 2
+after = "the_vis_calves"
+region = "vis"
+offer = Array[String](["I'm always hungry since I started following you everywhere. Two fish?"])
+xp = 15
+reputation_points = 6
+again_after = 200.0
+steps = Array[ExtResource("2_s")]([SubResource("Res_1"), SubResource("Res_2")])

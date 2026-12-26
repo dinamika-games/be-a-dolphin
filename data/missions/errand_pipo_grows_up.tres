@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/tag_step.gd" id="3_s"]
+
+[sub_resource type="Resource" id="Res_1"]
+script = ExtResource("3_s")
+rivals = Array[String](["pipo", "lina", "dino"])
+place = "veli_losinj_out"
+seconds = 75.0
+objective = "Play tag with Pipo, Lina and Dino."
+speaker = "pipo"
+done_lines = Array[String](["I almost had you! Next summer I'll be faster than you, {mira}."])
+
+[resource]
+script = ExtResource("1_s")
+id = "pipo_grows_up"
+chapter = 3
+title = "Pipo grows up"
+story = false
+giver = "pipo"
+reputation = 14
+after = "the_calves_follow"
+offer = Array[String](["I'm not a calf anymore! Well, a bit. Tag, and this time I'm the one who catches you!"])
+xp = 15
+reputation_points = 2
+again_after = 150.0
+steps = Array[ExtResource("2_s")]([SubResource("Res_1")])
