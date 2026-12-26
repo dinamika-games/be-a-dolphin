@@ -8,7 +8,7 @@
 script = ExtResource("3_herd")
 fish = "sardine"
 count = 16
-from = "open_sea"
+from = "fish_21"
 to = "srakane"
 helper = "grom"
 objective = "Herd the sardines to the three pods at the Srakane."

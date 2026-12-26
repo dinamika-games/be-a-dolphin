@@ -90,7 +90,7 @@ func school(dt: float, mira: Vector2, mira_forward: Vector2, rng: RandomNumberGe
                 near_along += 1
                 if d2 < APART * APART and d2 > 1e-6:
                     apart -= d / d2
-        var fast: float = Fish.KINDS[one.kind]["speed"]
+        var fast := Fish.kind_of(one.kind).speed
         var cruise := fast * 0.3
         var wanted := (leader - at).limit_length(radius) / maxf(radius, 1.0) * cruise
         if near_middle > 0:
@@ -125,9 +125,19 @@ func step(dt: float, region: Region, mira: Vector2) -> void:
         return
     var away := anchor - mira
     if away.length() < HERD_REACH and away.length() > 0.1:
-        # Away from her; against a coast it slides along it (as Mira does),
-        # else a shoal pressed against a cape would never move again.
-        var step := away.normalized() * HERD_SPEED * dt
+        # Away from her; pressed against a coast it flees along it, as fast
+        # (pushed from the sea side, the shoal crept a metre in twenty seconds
+        # along the Srakane and the hunt there never ended).
+        var flee := away.normalized()
+        if region.distance(anchor) < radius:
+            var seaward := region.away_from_coast(anchor)
+            if flee.dot(seaward) < 0.0:
+                var along := flee - seaward * flee.dot(seaward)
+                if along.length() > 0.05:
+                    flee = along.normalized()
+        # Else against a coast it slides along it (as Mira does), or a shoal
+        # pressed against a cape would never move again.
+        var step := flee * HERD_SPEED * dt
         for angle: float in [0.0, 0.5, -0.5, 1.0, -1.0, 1.4, -1.4]:
             var next := anchor + step.rotated(angle) * cos(angle)
             if region.distance(next) > radius * 0.5:

@@ -118,9 +118,9 @@ func _lunge(world: World) -> void:
         var to := one.position - swimmer.position
         if to.length() < reach and forward.dot(to.normalized()) > 0.2:
             one.catch()
-            var kind: Dictionary = Fish.KINDS[one.kind]
-            hunger.eat(float(kind["food"]))
-            experience.add(int(kind["xp"]))
+            var kind := Fish.kind_of(one.kind)
+            hunger.eat(kind.food)
+            experience.add(kind.xp)
             world.count("caught")
             world.count("caught:" + one.kind)
             world.event("caught", {"fish": one.kind, "at": one.position, "partner": true})

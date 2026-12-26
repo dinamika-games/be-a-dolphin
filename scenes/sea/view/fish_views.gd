@@ -29,7 +29,7 @@ var _lengths := {}
 
 
 func build() -> void:
-    for kind: String in Fish.KINDS:
+    for kind: String in Fish.kinds:
         var own := Models.fish_mesh(kind)
         var meshes: Array[Mesh] = []
         if own != null:
@@ -63,7 +63,7 @@ func draw(fish: Array[Fish], at: Vector2) -> void:
         var count: int = counts.get(view, 0)
         if count >= multimesh.instance_count:
             continue
-        var size: float = Fish.KINDS[one.kind]["length"]
+        var size := Fish.kind_of(one.kind).length
         var flat := one.kind == "flatfish"
         var depth := -1.6 if flat else -0.5 - 0.3 * sin(one.phase * 3.0)
         var basis: Basis
@@ -72,7 +72,7 @@ func draw(fish: Array[Fish], at: Vector2) -> void:
             # give or take, and swimming with its body (fish.gdshader).
             var scale := size / maxf(float(_lengths[one.kind]), 0.01) * (0.85 + 0.3 * own)
             basis = Basis(Vector3.UP, PI - one.heading).scaled_local(Vector3.ONE * scale)
-            var top: float = Fish.KINDS[one.kind]["speed"]
+            var top := Fish.kind_of(one.kind).speed
             multimesh.set_instance_custom_data(count, Color(own, one.speed / top, 0, 0))
         else:
             basis = Basis(Vector3.UP, -one.heading).scaled_local(

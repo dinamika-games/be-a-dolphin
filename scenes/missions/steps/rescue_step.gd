@@ -16,11 +16,26 @@ const TOWED := 5.0
 const SAFE_NEAR := 15.0
 ## Mira turns back for them when they are this far behind.
 const LEFT_BEHIND := 30.0
-## What each looks like and how long it is.
-const KINDS := {
-    "child": ["person", 1.2, "A child in the water"],
-    "adult": ["person", 1.8, "Somebody in the water"],
-    "vulture": ["vulture", 1.1, "A young vulture in the water"],
+
+
+## Who is in the water: what they look like (a kind of Creature), how long
+## they are, and what they are called.
+class Who:
+    var kind: String
+    var length: float
+    var name: String
+
+    func _init(looks: String, long: float, called: String) -> void:
+        kind = looks
+        length = long
+        name = called
+
+
+## Each `who`, by name.
+static var kinds: Dictionary = {
+    "child": Who.new("person", 1.2, "A child in the water"),
+    "adult": Who.new("person", 1.8, "Somebody in the water"),
+    "vulture": Who.new("vulture", 1.1, "A young vulture in the water"),
 }
 
 ## Who: "child" (the castaway), "adult" (a fisherman, a kayaker) or "vulture".
@@ -103,11 +118,11 @@ func finish(world: World, run: MissionRun) -> void:
 
 
 func _fall_in(world: World, run: MissionRun) -> void:
-    var kind: Array = KINDS.get(who, KINDS["child"])
+    var kind: Who = kinds.get(who, kinds["child"])
     var person := Creature.new()
-    person.kind = kind[0]
-    person.length = kind[1]
-    person.name = tr(kind[2])
+    person.kind = kind.kind
+    person.length = kind.length
+    person.name = tr(kind.name)
     var around := world.region.place(place)
     var offset := Vector2.from_angle(world.rng.randf() * TAU) * world.rng.randf_range(0.3, 1.0)
     person.position = world.region.to_sea(around + offset * spread, 4.0)

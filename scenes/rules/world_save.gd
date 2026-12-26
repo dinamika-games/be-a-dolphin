@@ -65,7 +65,7 @@ static func from_dict(world: World, saved: Dictionary) -> void:
         world.found[str(place)] = true
     for page: Variant in saved.get("pages", []):
         world.pages[str(page)] = true
-        world.things = world.things.filter(func(t: Dictionary) -> bool: return t["id"] != str(page))
+        world.things = world.things.filter(func(t: Thing) -> bool: return t.id != str(page))
     var homes: Dictionary = saved.get("homes", {})
     for id: String in homes:
         if world.characters.has(id):

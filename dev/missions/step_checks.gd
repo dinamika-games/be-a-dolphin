@@ -46,8 +46,8 @@ const FLEE_ROOM := 35.0
 const OPEN_SHARE := 0.6
 ## The sharks circle this far from the place (Sharks.send: keep), are this
 ## long, and the arriving shark comes along the way from the open sea.
-const SHARK_CIRCLE := 28.0
-const SHARK_LENGTH := 2.6
+const SHARK_CIRCLE := Sharks.CIRCLE
+const SHARK_LENGTH := Sharks.LENGTH
 
 const Records := preload("res://dev/missions/walk_records.gd")
 
@@ -210,6 +210,8 @@ static func _guard(
     if not region.has_place(s.place):
         return
     var at := region.place(s.place)
+    # (The sharks circle round the nearest point whose circle is at sea.)
+    var centre := Sharks.circle_centre(region, at)
     if (
         region.has_place(data.open_sea)
         and map.call("_reach", info, at, region.place(data.open_sea)) == "no"
@@ -217,14 +219,17 @@ static func _guard(
         problems.append("%s: no way by water from the open sea for the sharks" % where)
     var ashore := 0
     for k in 24:
-        var point := at + Vector2.from_angle(k * TAU / 24.0) * SHARK_CIRCLE
+        var point := centre + Vector2.from_angle(k * TAU / 24.0) * SHARK_CIRCLE
         if region.distance(point) < SHARK_LENGTH:
             ashore += 1
     if ashore > 0:
         notes.append(
             (
-                "%s: the sharks' circle (%.0f m round %s) runs into the coast at %d of 24 points"
-                % [where, SHARK_CIRCLE, s.place, ashore]
+                (
+                    "%s: the sharks' circle (%.0f m round %s, %.0f m off it)"
+                    + " runs into the coast at %d of 24 points"
+                )
+                % [where, SHARK_CIRCLE, s.place, centre.distance_to(at), ashore]
             )
         )
     var cove_ok := false

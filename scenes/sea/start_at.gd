@@ -52,9 +52,9 @@ static func place(world: World, what: String, small_life: SmallLife) -> void:
     var away := 6.0
     # pier:<n>: off its side, looking at it and at the harbour behind.
     if what.begins_with("pier:") and int(what.substr(5)) < world.region.piers.size():
-        var pier: Dictionary = world.region.piers[int(what.substr(5))]
-        var out: Vector2 = pier["out"]
-        var middle: Vector2 = pier["root"] + out * 14.0
+        var pier := world.region.piers[int(what.substr(5))]
+        var out := pier.out
+        var middle := pier.root + out * 14.0
         var from := middle + Vector2(-out.y, out.x) * 24.0 + out * 10.0
         if world.region.is_land(from):
             from = middle - Vector2(-out.y, out.x) * 24.0 + out * 10.0
@@ -91,23 +91,23 @@ static func place(world: World, what: String, small_life: SmallLife) -> void:
         away = 4.0
     elif what == "litter":
         # The nearest piece of litter (strewn ahead of Mira when there is none).
-        if not world.things.any(func(thing: Dictionary) -> bool: return thing["kind"] == "litter"):
+        if not world.things.any(func(thing: Thing) -> bool: return thing.kind == "litter"):
             world.scatter(
                 "litter", world.swimmer.position + world.swimmer.forward() * 14.0, 14, 9.0
             )
         for thing in world.things:
-            var at: Vector2 = thing["position"]
+            var at := thing.position
             var nearer := (
                 at.distance_to(world.swimmer.position) < target.distance_to(world.swimmer.position)
             )
-            if thing["kind"] == "litter" and (target == Vector2.INF or nearer):
+            if thing.kind == "litter" and (target == Vector2.INF or nearer):
                 target = at
         away = 5.0
     elif Models.MISSION_THINGS.has(what):
         # A thing of a mission (the yellow duck), laid ahead of Mira: to look at
         # its model, a PLACEHOLDER(mission-assets) until the made one comes.
         target = world.region.to_sea(world.swimmer.position + world.swimmer.forward() * 14.0, 4.0)
-        world.things.append({"kind": what, "id": what, "position": target})
+        world.things.append(Thing.new(what, what, target))
         # Not so near that she picks it up at once.
         away = 9.0
     elif what in ["crevice", "octopus"]:

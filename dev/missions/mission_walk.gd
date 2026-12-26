@@ -33,6 +33,8 @@ const DRIFTER_KINDS := ["seahorse", "pen_shell", "lobster", "gorgonian"]
 ## about this much in its middle).
 const WATER := 1.0
 
+## Caves.approach sends Mira to these distances out in front of a mouth.
+const APPROACH := [12.0, 25.0, 40.0]
 ## A way by water this many times the straight line is asked whether water
 ## narrower than the bot's ways is much shorter (_detour).
 const DETOUR := 1.6
@@ -543,7 +545,7 @@ func _step(walk: Records.Walk, step: MissionStep) -> void:
     elif step is HerdStep:
         var s := step as HerdStep
         _leg(walk, _point(walk, s.from), "mira", 0.0, where)
-        if not Fish.KINDS.has(s.fish):
+        if not Fish.kinds.has(s.fish):
             problems.append("%s: no fish %s" % [where, s.fish])
         _leg(walk, _point(walk, s.to), "shoal", Shoal.HERD_SPEED, "%s: herding" % where)
     elif step is GatherStep:
@@ -598,7 +600,7 @@ func _step(walk: Records.Walk, step: MissionStep) -> void:
         _add(walk, "leaps", s.count)
     elif step is HuntStep:
         var s := step as HuntStep
-        if s.fish != "" and not Fish.KINDS.has(s.fish):
+        if s.fish != "" and not Fish.kinds.has(s.fish):
             problems.append("%s: no fish %s" % [where, s.fish])
         var at := _point(walk, s.place)
         if s.place == "":
@@ -608,7 +610,7 @@ func _step(walk: Records.Walk, step: MissionStep) -> void:
         _leg(walk, at, "mira", 0.0, where)
         _add(walk, "catches", s.count)
         # (Any fish: the least filling but the sardine's, which comes in threes.)
-        var food: float = Fish.KINDS[s.fish]["food"] if Fish.KINDS.has(s.fish) else 0.25
+        var food := Fish.kind_of(s.fish).food if Fish.kinds.has(s.fish) else 0.25
         walk.hunger.eat(s.count * food)
     elif step is GuardStep:
         var s := step as GuardStep
@@ -646,6 +648,7 @@ func _cave(walk: Records.Walk, s: CaveStep, where: String) -> void:
         return
     var mouth := cave.nodes[cave.data.mouths[0]]
     var out := cave.outward[0]
+    _check_approach(walk, mouth, out, "%s: the mouth of %s" % [where, s.cave])
     # Out in front of the mouth first, as Caves.approach sends her.
     _leg(walk, mouth + out * 25.0, "mira", 0.0, where)
     walk.at = mouth
@@ -676,6 +679,27 @@ func _cave(walk: Records.Walk, s: CaveStep, where: String) -> void:
         )
     var spot := _spot(walk, "cave", mouth)
     spot.out = out
+
+
+## The points Caves.approach sends Mira to before a mouth (out along its
+## line, up to 40 m) lie at sea, and straight before it by water: a point
+## ashore, or reached only round the cape, sends the bot along the coast or
+## round the island (a start at the cave of Zlarin went round it).
+func _check_approach(walk: Records.Walk, mouth: Vector2, out: Vector2, what: String) -> void:
+    var region: Region = region_info(walk.region).region
+    for metres: float in APPROACH:
+        var point := mouth + out * metres
+        if region.is_land(point):
+            walk.problems.append("%s: %.0f m out in front of it is ashore" % [what, metres])
+        elif not region.reaches(point, mouth):
+            walk.problems.append("%s: no way by water from %.0f m in front of it" % [what, metres])
+        elif region.way_length(point, mouth) > metres * 1.5 + 10.0:
+            walk.notes.append(
+                (
+                    "%s: from %.0f m in front of it the way is %.0f m (round the coast)"
+                    % [what, metres, region.way_length(point, mouth)]
+                )
+            )
 
 
 ## The length of the passages from one node of a cave to another (Dijkstra).

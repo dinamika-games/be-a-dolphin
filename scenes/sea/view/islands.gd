@@ -44,7 +44,7 @@ const QUAY_SHARE := 0.6
 const BELL_TOWERS := ["bell_tower", "bell_tower_2", "bell_tower_3", "bell_tower_4"]
 const TOWER_IN := 32.0
 ## The piers of the harbours, where the rules lay them (Region.piers), in the
-## order of Region.PIER_KINDS: the model and the height of its deck. The deck
+## order of Region.pier_kinds: the model and the height of its deck. The deck
 ## stands this high above the water, and the pier reaches this deep under it
 ## (to the sea bed; a low pier is stretched up to this much).
 const PIERS := [
@@ -675,16 +675,16 @@ func town_reaches() -> Array[Array]:
 ## its length out to sea, the deck DECK_UP above the water.
 func _build_piers() -> void:
     for pier in region.piers:
-        var made: Array = PIERS[pier["kind"]]
+        var made: Array = PIERS[pier.kind]
         var path := "%s/%s.glb" % [Models.DIRECTORY, made[0]]
         if not ResourceLoader.exists(path):
             continue
         var model: Node3D = (load(path) as PackedScene).instantiate()
         var deck := float(made[1])
         var stretch := clampf((DECK_UP + PIER_DOWN) / deck, 1.0, PIER_STRETCH)
-        var length := float(Region.PIER_KINDS[pier["kind"]][0])
-        var out: Vector2 = pier["out"]
-        var middle: Vector2 = pier["root"] + out * length * 0.5
+        var length := pier.shape().length
+        var out := pier.out
+        var middle := pier.root + out * length * 0.5
         model.basis = Basis(Vector3.UP, atan2(out.y, out.x)).scaled_local(
             Vector3(1.0, stretch, 1.0)
         )

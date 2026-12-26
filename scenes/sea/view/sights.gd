@@ -278,9 +278,9 @@ func _lay_ladders(around: Vector2, reach: float) -> void:
 ## Whether a pier is within `reach` of `at`.
 func _near_pier(at: Vector2, reach: float) -> bool:
     for pier in _region.piers:
-        var root: Vector2 = pier["root"]
-        var out: Vector2 = pier["out"]
-        var length := float(Region.PIER_KINDS[pier["kind"]][0])
+        var root := pier.root
+        var out := pier.out
+        var length := pier.shape().length
         var t := clampf((at - root).dot(out), 0.0, length)
         if at.distance_to(root + out * t) < reach:
             return true

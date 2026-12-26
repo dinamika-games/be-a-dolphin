@@ -26,6 +26,11 @@ const STARVING := 0.15
 ## points somewhere (metres).
 const HUNT_REACH := 2500.0
 const HUNT_ON_THE_WAY := 300.0
+## A shark this near is rammed before the mission goes on; one farther away
+## only when nothing else points (the free shark circling the calves' home
+## pulled the bot back a kilometre and more while it led those very calves
+## away: the_weevers_of_susak never ended). A guard step points to its sharks.
+const SHARK_REACH := 150.0
 
 var pace := "typical"
 var choices := "seeded"
@@ -199,6 +204,12 @@ func _goal(world: World) -> Vector2:
     if world.tag.running and not world.tag.mira_is_it and world.tag.it != null:
         return swimmer.position + (swimmer.position - world.tag.it.position).normalized() * 40.0
     var shark := _nearest_shark(world)
+    if (
+        shark != null
+        and world.target() != Vector2.INF
+        and shark.position.distance_to(swimmer.position) > SHARK_REACH
+    ):
+        shark = null
     if shark != null:
         # Beside the shark, on Mira's side of it, a little ahead of its middle.
         var to_mira := swimmer.position - shark.position

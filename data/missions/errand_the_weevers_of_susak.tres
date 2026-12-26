@@ -14,13 +14,6 @@ objective = "Lead the calves across the sand of Susak. Go round the weevers!"
 speaker = "gull"
 done_lines = Array[String](["Not one spine! The weever lies in the sand with only its eyes out. Go round it, or leap over it."])
 
-[sub_resource type="Resource" id="Resource_s02"]
-script = ExtResource("3_guide")
-companions = Array[String](["pipo", "lina", "dino"])
-to_character = "nona"
-speed = 7.0
-objective = "Lead the calves back to Nona."
-
 [resource]
 script = ExtResource("1_missi")
 id = "the_weevers_of_susak"
@@ -32,4 +25,4 @@ after = "the_ghost_net"
 offer = Array[String](["The calves want to see the sandy shallows of Susak! But the weevers hide in the sand there, with their spines up.", "Lead them over the sand, and go round every weever."])
 xp = 30
 reputation_points = 8
-steps = Array[ExtResource("2_step")]([SubResource("Resource_s01"), SubResource("Resource_s02")])
+steps = Array[ExtResource("2_step")]([SubResource("Resource_s01")])

@@ -50,9 +50,9 @@ func _check_region(region: Region) -> int:
         var start := _near_coast(region, rng)
         runs.append([start, start - region.away_from_coast(start)])
     for pier in region.piers:
-        var out: Vector2 = pier["out"]
-        var length := float(Region.PIER_KINDS[pier["kind"]][0])
-        var middle: Vector2 = pier["root"] + out * length * 0.6
+        var out := pier.out
+        var length := pier.shape().length
+        var middle := pier.root + out * length * 0.6
         var side := Vector2(-out.y, out.x)
         for from: Vector2 in [middle + side * 20.0, middle - side * 20.0, middle + out * 25.0]:
             # (In a narrow harbour, a side may be the shore.)

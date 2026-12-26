@@ -91,7 +91,7 @@ var fish: Array[Fish] = []
 var pod_shoals := 0
 ## Things in the sea: {"kind", "id", "position"}; "litter" or a treasure's id;
 ## with "stays", only to be counted, not taken (CollectStep.take).
-var things: Array[Dictionary] = []
+var things: Array[Thing] = []
 ## The jellyfish and the seahorses.
 var drifters: Drifters
 ## The treasure Mira carries in her beak ("" none).
@@ -145,9 +145,7 @@ func _init(region_data: RegionData, missions: Array[Mission], seed_value: int = 
     for ground in data.grounds:
         spawn_shoal(ground.fish, region.place(ground.place), ground.count, false, ground.radius)
     for treasure in data.treasures:
-        things.append(
-            {"kind": "treasure", "id": treasure.id, "position": region.place(treasure.place)}
-        )
+        things.append(Thing.new("treasure", treasure.id, region.place(treasure.place)))
     drifters = Drifters.new(region, data, rng)
     care = Care.new(region, data.vets)
     drifters.clear_weevers_near(region, care.spots(), Care.NO_WEEVERS)
@@ -381,9 +379,9 @@ func nearest_fish(kind: String, from: Vector2, within: float) -> Fish:
 func nearest_thing(kind: String, from: Vector2) -> Vector2:
     var best := Vector2.INF
     for thing in things:
-        var at: Vector2 = thing["position"]
+        var at := thing.position
         if (
-            thing["kind"] == kind
+            thing.kind == kind
             and (best == Vector2.INF or at.distance_to(from) < best.distance_to(from))
         ):
             best = at
@@ -466,7 +464,7 @@ func scatter(kind: String, around: Vector2, count: int, spread: float) -> void:
         var at := region.to_sea(
             around + Vector2.from_angle(rng.randf() * TAU) * spread * rng.randf_range(0.3, 1.0), 4.0
         )
-        things.append({"kind": kind, "id": kind, "position": at})
+        things.append(Thing.new(kind, kind, at))
 
 
 ## Mira whistles, and those who hear come (the sound and a ring on the screen).
@@ -513,20 +511,28 @@ func mission_done(mission: Mission) -> void:
 
 
 ## The way the arrow points now (Vector2.INF: none), and whether it is vague.
+## A child in the water first (they wait only so long); then the missions; a
+## treasure Mira carries only when no mission points anywhere. A treasure
+## picked up on the way of a step (the bell by Mali's rock) used to turn the
+## arrow away from the step, a kilometre off, and the step never ended.
 func target() -> Vector2:
     if phase != Phase.SWIM:
         return swimmer.autopilot_to if phase == Phase.FLEE else Vector2.INF
     if boats.target() != Vector2.INF:
         return boats.target()
-    if carrying != "":
+    var mission := runner.target(self)
+    if mission == Vector2.INF and carrying != "":
         var treasure := _treasure(carrying)
         return character(treasure.recipient).position
-    return runner.target(self)
+    return mission
 
 
 func is_target_vague() -> bool:
     return (
-        phase == Phase.SWIM and boats.castaway == null and carrying == "" and runner.is_vague(self)
+        phase == Phase.SWIM
+        and boats.castaway == null
+        and (carrying == "" or runner.target(self) != Vector2.INF)
+        and runner.is_vague(self)
     )
 
 
@@ -603,12 +609,12 @@ func _lunge() -> void:
 
 func _catch(one: Fish) -> void:
     one.catch()
-    var kind: Dictionary = Fish.KINDS[one.kind]
-    hunger.eat(float(kind["food"]))
+    var kind := Fish.kind_of(one.kind)
+    hunger.eat(kind.food)
     count("caught")
     count("caught:" + one.kind)
     event("caught", {"fish": one.kind, "at": one.position})
-    reward(int(kind["xp"]), 0, "Fish")
+    reward(kind.xp, 0, "Fish")
 
 
 func _fed_by_pod() -> void:
@@ -745,15 +751,15 @@ func _tag_over() -> void:
 
 
 func _step_things() -> void:
-    for thing: Dictionary in things.duplicate():
-        var at: Vector2 = thing["position"]
+    for thing: Thing in things.duplicate():
+        var at := thing.position
         if at.distance_to(swimmer.position) > PICK_NEAR or swimmer.is_leaping():
             continue
         # Only to be counted (CollectStep.take), not taken.
-        if thing.get("stays", false):
+        if thing.stays:
             continue
-        if thing["kind"] == "treasure":
-            var treasure := _treasure(str(thing["id"]))
+        if thing.kind == "treasure":
+            var treasure := _treasure(thing.id)
             if carrying != "" or reputation.step() < treasure.reputation:
                 continue
             carrying = treasure.id
@@ -767,8 +773,8 @@ func _step_things() -> void:
             )
         else:
             things.erase(thing)
-            count("picked:" + str(thing["kind"]))
-            event("picked", {"thing": thing["kind"]})
+            count("picked:" + thing.kind)
+            event("picked", {"thing": thing.kind})
             reward(2, 0, "Litter")
     if carrying != "":
         var treasure := _treasure(carrying)

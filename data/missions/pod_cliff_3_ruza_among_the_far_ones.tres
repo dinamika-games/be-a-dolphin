@@ -8,9 +8,9 @@
 [sub_resource type="Resource" id="Resource_step0"]
 script = ExtResource("3_find_")
 character = "ruza"
-place = "srakane"
+place = "fish_14"
 spread = 140.0
-objective = "Find Ruža near the Srakane: listen for her whistle."
+objective = "Find Ruža on her way to the Srakane: listen for her whistle."
 speaker = "ruza"
 done_lines = Array[String](["I only wanted to see the far ones! They're not monsters. One of them showed me where the flatfish hide."])
 
@@ -18,7 +18,7 @@ done_lines = Array[String](["I only wanted to see the far ones! They're not mons
 script = ExtResource("4_guide")
 companions = Array[String](["ruza"])
 place = "osor"
-speed = 5.0
+speed = 6.5
 stay = true
 objective = "Lead Ruža home to Osor."
 speaker = "vela"

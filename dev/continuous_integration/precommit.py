@@ -242,6 +242,29 @@ def harbour(args: argparse.Namespace) -> bool:
     )
 
 
+def castaway(args: argparse.Namespace) -> bool:
+    # A child fallen off each sailing boat, at stops all along its route, is
+    # rescued by the bot (the rescue counts only beside the boat).
+    return run_and_show(
+        [args.godot, "--headless", "--path", ".", "--script", "dev/rules/test_castaway.gd"]
+    )
+
+
+def properties(args: argparse.Namespace) -> bool:
+    # Invariants over random play, shrunk when broken; metamorphic relations
+    # of the swimmer (the mirror, half the step).
+    return run_and_show(
+        [args.godot, "--headless", "--path", ".", "--script", "dev/rules/test_properties.gd"]
+    )
+
+
+def checker_mutations(args: argparse.Namespace) -> bool:
+    # The static checker flags the map broken the ways it once was.
+    return run_and_show(
+        [args.godot, "--headless", "--path", ".", "--script", "dev/missions/test_checker.gd"]
+    )
+
+
 def mission_check(args: argparse.Namespace) -> bool:
     # The static checker of the missions (seconds): references, ways by water,
     # widths, the time estimate, the chain; it writes the spots to fuzz.
@@ -371,6 +394,9 @@ STEPS: Dict[str, Callable[[argparse.Namespace], bool]] = {
     "boats": boats,
     "weather": weather,
     "harbour": harbour,
+    "castaway": castaway,
+    "properties": properties,
+    "checker_mutations": checker_mutations,
     "mission_check": mission_check,
     "mission_setups": mission_setups,
     "mission_spots": mission_spots,
@@ -378,7 +404,15 @@ STEPS: Dict[str, Callable[[argparse.Namespace], bool]] = {
 }
 
 # While prototyping: only the formatting, lint and typing, to iterate fast (section 1).
-PROTOTYPE_STEPS = ["format", "lint", "build", "check_scripts", "mission_check", "mission_setups"]
+PROTOTYPE_STEPS = [
+    "format",
+    "lint",
+    "build",
+    "check_scripts",
+    "checker_mutations",
+    "mission_check",
+    "mission_setups",
+]
 
 # The steps which --overwrite fixes; every other step only checks.
 OVERWRITABLE = {"format"}

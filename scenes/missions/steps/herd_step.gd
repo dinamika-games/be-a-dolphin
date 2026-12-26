@@ -5,6 +5,14 @@ extends MissionStep
 ## Mira, so she swims around behind them and pushes them on (DESIGN.md,
 ## section 5). A helper swims along on the other side.
 
+## Mira pushes the shoal towards the next corner of its way by water (straight
+## at the place, a shoal in a bay behind a cape was pressed into the coast and
+## never came out: the hunts from the fishing grounds); the way is found anew
+## once the shoal moved this far.
+const WAY_AGAIN := 10.0
+## A corner of the way counts as passed this near.
+const CORNER_NEAR := 15.0
+
 @export var fish := "sardine"
 @export var count := 14
 @export var from := ""
@@ -19,6 +27,9 @@ class State:
 
     ## The shoal herded.
     var shoal: Shoal = null
+    ## The corner of the way it is pushed to, and where the shoal was then.
+    var corner := Vector2.INF
+    var corner_from := Vector2.INF
 
 
 func new_state() -> StepState:
@@ -37,13 +48,29 @@ func update(world: World, run: MissionRun, _dt: float) -> bool:
 
 
 func target(world: World, run: MissionRun) -> Vector2:
-    # Behind the shoal, as seen from where it must go.
+    # Behind the shoal, as seen from where it must go next.
     var shoal: Shoal = _state(run).shoal
-    var ahead := (world.region.place(to) - shoal.anchor).normalized()
+    var next := corner(world, run)
+    var ahead := (next - shoal.anchor).normalized()
     var behind := shoal.anchor - ahead * 18.0
     if world.swimmer.position.distance_to(behind) < 12.0:
-        return world.region.place(to)
+        return next
     return behind
+
+
+## The next corner of the shoal's way by water to the place (the place, when
+## the way is straight).
+func corner(world: World, run: MissionRun) -> Vector2:
+    var state := _state(run)
+    var anchor := state.shoal.anchor
+    if state.corner_from == Vector2.INF or anchor.distance_to(state.corner_from) > WAY_AGAIN:
+        state.corner_from = anchor
+        state.corner = world.region.place(to)
+        for point in world.region.way(anchor, state.corner):
+            if point.distance_to(anchor) > CORNER_NEAR:
+                state.corner = point
+                break
+    return state.corner
 
 
 func finish(world: World, run: MissionRun) -> void:

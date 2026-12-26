@@ -14,8 +14,9 @@ extends SceneTree
 ## 4. Time: an estimate of each mission, from the lengths of its ways and the
 ##    speeds (Mira's, the companions', the shoal's), the seconds the data fix
 ##    (tag, stay near, bow ride) and fixed costs per step; flagged outside
-##    3 to 8 minutes (DESIGN.md). The costs are calibrated against bot runs
-##    (`--calibrate`, from bot_times.json, into estimate.json).
+##    3 to 8 minutes (DESIGN.md), an error past TOO_LONG. The costs are
+##    calibrated against bot runs (`--calibrate`, from bot_times.json, into
+##    estimate.json).
 ## 5. Stuck spots: the things, the hidden, the people to rescue and the cave
 ##    mouths lie at sea and can be reached; the small life to count is there.
 ## 6. Weather: the time the bura's push adds to each leg (with the lee).
@@ -41,6 +42,11 @@ const BOT_TIMES := "res://dev/missions/bot_times.json"
 ## DESIGN.md: a mission takes three to eight minutes.
 const SHORTEST := 180.0
 const LONGEST := 480.0
+## The bot gives up a mission after 1200 s (play_mission.gd LONGEST_MISSION),
+## and the estimate errs by about a tenth: longer than this, story or
+## errand, is an error (hunt_in_the_channel, out_past_susak and four others
+## of 900 to 2300 s never finished under the bot).
+const TOO_LONG := 900.0
 ## The time estimate counts these (seconds per unit, estimate.json).
 const FEATURES := [
     "intercept",
@@ -255,6 +261,10 @@ func _check_mission(mission: Mission) -> Dictionary:
     )
     if bura != "":
         print(bura)
+    if estimate > TOO_LONG:
+        problems.append(
+            "the estimate, %.0f s, is longer than %.0f s: shorten its legs" % [estimate, TOO_LONG]
+        )
     if estimate > LONGEST or estimate < SHORTEST:
         # (Errands may be short: a quick favour; only the story missions warn.)
         if mission.story:

@@ -4,7 +4,7 @@ extends RefCounted
 ## records every leg and every timed part on a Tape (Walk.hunger), and
 ## `finish` plays it. Fish never roam: each lives within 2.5 radii of its
 ## fishing ground (RegionData.grounds, Fish.step) and a caught one comes back
-## there after Fish.KINDS["back"] seconds. So the food is known exactly: a
+## there after Fish.Kind.back seconds. So the food is known exactly: a
 ## few places with a stock each, like stations for fuel.
 ##
 ## A play carries how full she is from the offer to the end, draining it by
@@ -265,7 +265,7 @@ static func _hunt(map: RefCounted, run: Run, region_id: String, at: Vector2) -> 
     var speed := HUNT_SHARE * Swimmer.TOP_SPEED
     var costs: Dictionary = map.get("costs")
     var catch_s := float(costs.get("catches", 6.0))
-    var kind: Dictionary = Fish.KINDS[ground.fish]
+    var kind := Fish.kind_of(ground.fish)
     run.detour_m += way
     # (Too hungry to get there and catch one: she runs empty on the way, or
     # in the first lunges, and the pod feeds her.)
@@ -279,8 +279,8 @@ static func _hunt(map: RefCounted, run: Run, region_id: String, at: Vector2) -> 
         if not first:
             run.drain(catch_s, LUNGE_SHARE)
         first = false
-        back.append(run.clock + float(kind["back"]))
-        run.full = minf(1.0, run.full + float(kind["food"]))
+        back.append(run.clock + kind.back)
+        run.full = minf(1.0, run.full + kind.food)
         run.eaten += 1
     by_ground[pick] = back
     run.drain(way / speed, HUNT_SHARE)

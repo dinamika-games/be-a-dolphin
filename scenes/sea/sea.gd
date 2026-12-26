@@ -885,8 +885,8 @@ func _draw_things() -> void:
     while _thing_views.size() > things.size():
         _free_thing(_thing_views.pop_back())
     for k in things.size():
-        var kind := str(things[k]["kind"])
-        var id := str(things[k].get("id", ""))
+        var kind := things[k].kind
+        var id := things[k].id
         if kind == "litter":
             # Litter has no name of its own: which piece it is, by its place in the list.
             id = str(k)
@@ -899,10 +899,10 @@ func _draw_things() -> void:
                 _thing_views[k] = view
             else:
                 _thing_views.append(view)
-        var at: Vector2 = things[k]["position"]
+        var at := things[k].position
         var visible := true
         if kind == "treasure":
-            visible = world.reputation.step() >= _treasure_step(str(things[k]["id"]))
+            visible = world.reputation.step() >= _treasure_step(things[k].id)
         _thing_views[k].visible = visible
         _thing_views[k].position = Vector3(at.x, sin(world.time * 1.5 + k) * 0.08, -at.y)
 

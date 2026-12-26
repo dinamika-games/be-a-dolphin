@@ -453,8 +453,7 @@ func _hide_treasures(world: World) -> void:
         if one.data.treasure != "":
             in_caves.append(one.data.treasure)
     world.things = world.things.filter(
-        func(thing: Dictionary) -> bool:
-            return not (thing["kind"] == "treasure" and in_caves.has(str(thing["id"])))
+        func(thing: Thing) -> bool: return not (thing.kind == "treasure" and in_caves.has(thing.id))
     )
 
 

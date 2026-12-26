@@ -52,7 +52,7 @@ func begin(world: World, run: MissionRun) -> void:
                 around + Vector2.from_angle(world.rng.randf() * TAU) * spread * world.rng.randf(),
                 4.0
             )
-            world.things.append({"kind": thing, "id": thing, "position": at, "stays": true})
+            world.things.append(Thing.new(thing, thing, at, true))
         all = _sights(world)
         for k in all.size():
             left.append(k)
@@ -107,7 +107,7 @@ func objective_text(world: World, run: MissionRun) -> String:
 func finish(world: World, _run: MissionRun) -> void:
     if not take:
         world.things = world.things.filter(
-            func(t: Dictionary) -> bool: return not (t.get("stays", false) and t["kind"] == thing)
+            func(t: Thing) -> bool: return not (t.stays and t.kind == thing)
         )
 
 
@@ -125,8 +125,8 @@ func _sights(world: World) -> PackedVector2Array:
             return world.drifters.gorgonians
     var result := PackedVector2Array()
     for one in world.things:
-        if one.get("stays", false) and one["kind"] == thing:
-            result.append(one["position"])
+        if one.stays and one.kind == thing:
+            result.append(one.position)
     return result
 
 

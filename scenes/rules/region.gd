@@ -28,27 +28,58 @@ const SHELF := 260.0
 const COAST_HEIGHT := 2.5
 const SLOPE := 0.14
 const TOP := 55.0
-## The stone piers of the harbours are laid at the towns of the region's data
-## (RegionData.towns: TownData.piers along its coast within TownData.pier_reach),
-## ... each of one of these kinds (the models pier, pier_2 to pier_6 of the
-## view, in this order): how long, half as wide, and the head at the end
-## (how long, half as wide; a T for pier_6).
 ## The squares near a pier (_measure_piers) count a margin up to this.
 const PIER_CELL_MARGIN := 8.0
-const PIER_KINDS: Array[Array] = [
-    [20.0, 2.6, 0.0, 0.0],
-    [20.0, 3.0, 0.0, 0.0],
-    [20.0, 3.4, 0.0, 0.0],
-    [16.0, 3.35, 0.0, 0.0],
-    [24.0, 3.35, 0.0, 0.0],
-    [20.0, 2.05, 6.0, 6.05],
-]
 ## A pier starts this far inland of the coast, and keeps this far from the
 ## places (where the characters wait) and from the other piers.
 const PIER_IN := 4.0
 const PIER_CLEAR := 30.0
 const PIER_APART := 45.0
 
+
+## A kind of stone pier: how long, half as wide, and the head at the end (how
+## long, half as wide; a T for pier_6).
+class PierKind:
+    var length: float
+    var half_wide: float
+    var head_length: float
+    var head_half_wide: float
+
+    func _init(long: float, half: float, head_long: float, head_half: float) -> void:
+        length = long
+        half_wide = half
+        head_length = head_long
+        head_half_wide = head_half
+
+
+## A stone pier laid at a town (_lay_piers): from its root on the coast out
+## along `out`, of a kind (an index of pier_kinds, and of the view's models).
+class Pier:
+    var root: Vector2
+    var out: Vector2
+    var kind: int
+
+    func _init(from: Vector2, toward: Vector2, of_kind: int) -> void:
+        root = from
+        out = toward
+        kind = of_kind
+
+    func shape() -> PierKind:
+        return Region.pier_kinds[kind]
+
+
+## The stone piers of the harbours are laid at the towns of the region's data
+## (RegionData.towns: TownData.piers along its coast within TownData.pier_reach),
+## each of one of these kinds (the models pier, pier_2 to pier_6 of the view,
+## in this order).
+static var pier_kinds: Array[PierKind] = [
+    PierKind.new(20.0, 2.6, 0.0, 0.0),
+    PierKind.new(20.0, 3.0, 0.0, 0.0),
+    PierKind.new(20.0, 3.4, 0.0, 0.0),
+    PierKind.new(16.0, 3.35, 0.0, 0.0),
+    PierKind.new(24.0, 3.35, 0.0, 0.0),
+    PierKind.new(20.0, 2.05, 6.0, 6.05),
+]
 ## Counting the costly questions (dev/missions/profile_step.gd): on, `calls`
 ## counts how often each is asked.
 static var profiling := false
@@ -70,9 +101,9 @@ var island_names := PackedStringArray()
 ## The places of the missions: id -> Vector2.
 var places: Dictionary = {}
 ## The piers: where each starts (PIER_IN inland), the direction out to sea,
-## and its kind (of PIER_KINDS). They are land to the swimmers (is_land) but
+## and its kind (of pier_kinds). They are land to the swimmers (is_land) but
 ## not to the distances and the way by water, which go round the coasts only.
-var piers: Array[Dictionary] = []
+var piers: Array[Pier] = []
 ## The towns whose harbours have piers: [place, how many, within what reach].
 var pier_towns: Array[Array] = []
 
@@ -301,16 +332,18 @@ func on_pier(point: Vector2, margin: float = 0.0) -> bool:
         if point.distance_squared_to(_pier_roots[k]) > reach * reach:
             continue
         var pier := piers[k]
-        var kind: Array = PIER_KINDS[pier["kind"]]
-        var off: Vector2 = point - pier["root"]
-        var out: Vector2 = pier["out"]
-        var along := off.dot(out)
-        if along < -margin or along > float(kind[0]) + margin:
+        var kind := pier.shape()
+        var off := point - pier.root
+        var along := off.dot(pier.out)
+        if along < -margin or along > kind.length + margin:
             continue
-        var across := absf(off.cross(out))
-        if across <= float(kind[1]) + margin:
+        var across := absf(off.cross(pier.out))
+        if across <= kind.half_wide + margin:
             return true
-        if along >= float(kind[0]) - float(kind[2]) - margin and across <= float(kind[3]) + margin:
+        if (
+            along >= kind.length - kind.head_length - margin
+            and across <= kind.head_half_wide + margin
+        ):
             return true
     return false
 
@@ -323,9 +356,9 @@ func _measure_piers() -> void:
     _pier_reach.clear()
     _pier_cells.clear()
     for pier in piers:
-        var kind: Array = PIER_KINDS[pier["kind"]]
-        var root: Vector2 = pier["root"]
-        var reach := Vector2(float(kind[0]), maxf(float(kind[1]), float(kind[3]))).length()
+        var kind := pier.shape()
+        var root := pier.root
+        var reach := Vector2(kind.length, maxf(kind.half_wide, kind.head_half_wide)).length()
         _pier_roots.append(root)
         _pier_reach.append(reach)
         var out := reach + PIER_CELL_MARGIN
@@ -546,10 +579,10 @@ func _lay_piers() -> void:
         for spot in spots:
             if laid >= count:
                 break
-            var kind := (absi(hash(town)) + laid) % PIER_KINDS.size()
+            var kind := (absi(hash(town)) + laid) % pier_kinds.size()
             var root: Vector2 = spot[0] - spot[1] * PIER_IN
             if _fits_pier(root, spot[1], kind):
-                piers.append({"root": root, "out": spot[1], "kind": kind})
+                piers.append(Pier.new(root, spot[1], kind))
                 laid += 1
 
 
@@ -557,11 +590,11 @@ func _lay_piers() -> void:
 ## (none of the land within some metres beside it and beyond its end), clear
 ## of the places and of the other piers.
 func _fits_pier(root: Vector2, out: Vector2, kind: int) -> bool:
-    var length := float(PIER_KINDS[kind][0])
-    var wide := maxf(float(PIER_KINDS[kind][1]), float(PIER_KINDS[kind][3])) + 8.0
+    var length := pier_kinds[kind].length
+    var wide := maxf(pier_kinds[kind].half_wide, pier_kinds[kind].head_half_wide) + 8.0
     var side := Vector2(-out.y, out.x)
     for pier in piers:
-        if (pier["root"] as Vector2).distance_to(root) < PIER_APART:
+        if pier.root.distance_to(root) < PIER_APART:
             return false
     for place: String in places:
         var p: Vector2 = places[place]

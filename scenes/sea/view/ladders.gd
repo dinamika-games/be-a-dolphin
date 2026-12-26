@@ -18,7 +18,7 @@ const RAIL_RADIUS := 0.032
 const RUNG_RADIUS := 0.022
 ## The ladders this far from the end of a pier (metres).
 const FROM_PIER_END := 3.0
-## The kinds of pier (Region.PIER_KINDS) with a wall along one side, and
+## The kinds of pier (Region.pier_kinds) with a wall along one side, and
 ## which (+1: to the left of the way out, the model's -Z): no ladder there.
 const WALLED := {4: 1.0}
 ## Sides of each tube.
@@ -34,19 +34,19 @@ var spots: Array[Array] = []
 func build(region: Region, quays: Array[Array]) -> void:
     spots.clear()
     for pier in region.piers:
-        var kind: Array = Region.PIER_KINDS[pier["kind"]]
-        var length := float(kind[0])
-        var half := float(kind[1])
-        var out: Vector2 = pier["out"]
-        var root: Vector2 = pier["root"]
+        var kind := pier.shape()
+        var length := kind.length
+        var half := kind.half_wide
+        var out := pier.out
+        var root := pier.root
         # A pier with a head (the T): one ladder up the end of the head.
-        if float(kind[2]) > 0.0:
+        if kind.head_length > 0.0:
             spots.append([root + out * length, out, Islands.DECK_UP])
             continue
         var side := Vector2(-out.y, out.x)
         var near_end := root + out * (length - FROM_PIER_END)
         for sign: float in [-1.0, 1.0]:
-            if WALLED.get(int(pier["kind"]), 0.0) == sign:
+            if WALLED.get(pier.kind, 0.0) == sign:
                 continue
             spots.append([near_end + side * sign * half, side * sign, Islands.DECK_UP])
     spots.append_array(quays)

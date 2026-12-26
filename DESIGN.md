@@ -192,7 +192,7 @@ As in *Baldur's Gate* or *Privateer*: a story mission says what to do and where 
 * **Save:** bring up a thing from a wreck or a cave, to whoever lost it.
 * **Rescue:** a person in the water, back to their boat.
 * **Explore:** find the way through a cave, or to a place nobody of the pod has seen.
-* **Hunt:** catch a number of fish of a kind, or herd a shoal to the pod.
+* **Hunt:** catch a number of fish of a kind, or herd a shoal to the pod. The shoal flees from Mira; the arrow sends her behind it, as seen from the next bend of its way by water (not straight at the place, through a cape), and a shoal pressed against a coast flees along it.
 * **Guard:** keep the sharks away from the calves for a while.
 * **Show:** lead the yellow boat to a dolphin, a turtle or a ghost net.
 * **Tag and races:** win a game against a named rival.
