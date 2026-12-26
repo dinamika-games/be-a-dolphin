@@ -29,6 +29,8 @@ func _initialize() -> void:
         if mission.story:
             world.runner.done[mission.id] = 1
     world.runner.story = null
+    world.talk.queue.clear()
+    world.conversation = null
     world.update_reputation_ceiling()
     world.reputation.points = Reputation.STARTS[12]
     var step := world.reputation.step()

@@ -40,6 +40,7 @@ const MUTATIONS: Array[String] = [
     "a mission done without a reward",
     "a counter below zero",
     "fleeing longer than she may",
+    "an offer of a mission done",
 ]
 
 var failures := 0
@@ -102,6 +103,9 @@ func _mutations() -> void:
         world.runner.done[_catalog[0].id] = 1
         world.found["test"] = true
         world.counters["strokes_test"] = 3
+        # (begin() offered the first story, just marked done: not to be heard.)
+        world.talk.queue.clear()
+        world.conversation = null
         for n in 30:
             world.step(DT, 1 if n == 0 else 0, 0.0, false)
         var invariants := Invariants.new()
@@ -175,6 +179,8 @@ func _mutate(world: World, invariant: String) -> void:
         "fleeing longer than she may":
             world.phase = World.Phase.FLEE
             world.flee_time = World.FLEE_LONGEST + 30.0
+        "an offer of a mission done":
+            world.talk.offer(world, _catalog[0])
         _:
             push_error("no mutation for %s" % invariant)
 

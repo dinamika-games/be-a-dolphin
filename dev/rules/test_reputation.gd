@@ -42,6 +42,8 @@ func _initialize() -> void:
     while higher == ceiling and world.runner.next_story() != null:
         world.runner.done[world.runner.next_story().id] = 1
         world.runner.story = null
+        world.talk.queue.clear()
+        world.conversation = null
         world.step(1.0 / 15.0, 0, 0.0, false)
         higher = world.runner.reputation_ceiling()
     _check(higher > ceiling, "the next ceiling %d is not above %d" % [higher, ceiling])

@@ -217,6 +217,21 @@ func _check_missions(world: World) -> void:
     for run in runner.errands:
         if run.mission.story:
             _fail("a story mission run as an errand", run.mission.id)
+    # An offer waiting (or being heard) of a mission already done: once taken,
+    # it runs done ("a mission done and running"). The rules never offer one;
+    # a test that marks missions done after World.begin() (which offers the
+    # first story) does, unless it clears the talk (precommit's world_setups).
+    var offers: Array[Conversation] = world.talk.queue.duplicate()
+    if world.conversation != null:
+        offers.append(world.conversation)
+    for talk in offers:
+        if (
+            talk.purpose == "offer"
+            and talk.mission != null
+            and runner.done.has(talk.mission.id)
+            and talk.mission.again_after <= 0.0
+        ):
+            _fail("an offer of a mission done", talk.mission.id)
 
 
 func _check_creatures(world: World) -> void:

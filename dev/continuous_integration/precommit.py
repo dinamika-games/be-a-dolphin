@@ -111,7 +111,73 @@ def format_code(args: argparse.Namespace) -> bool:
 
 
 def lint(args: argparse.Namespace) -> bool:
-    return run_and_show([sys.executable, "-m", "gdtoolkit.linter", *GDSCRIPT_DIRECTORIES])
+    ok = run_and_show([sys.executable, "-m", "gdtoolkit.linter", *GDSCRIPT_DIRECTORIES])
+    return world_setups() and ok
+
+
+_FUNC_RE = re.compile(r"^\s*(?:static\s+)?func\s+(\w+)")
+_BEGIN_RE = re.compile(r"\b(\w+)\.begin\(\)")
+_DONE_RE = re.compile(r"\b(\w+)\.runner\.done\[.*\]\s*=(?!=)")
+_CLEAR_RE = re.compile(r"\b(\w+)\.talk\.queue\.clear\(\)")
+
+
+def world_setups() -> bool:
+    """A test that marks missions done after World.begin() clears the talk.
+
+    begin() offers the first story (the tutorial starts by itself); marked done
+    afterwards, the offer still waits, and once taken a mission runs done.
+    test_oki broke so ("a mission done and running (the_first_stroke)") only
+    15 s into its bot run. Read from the scripts alone: in each function, a
+    world that was begun (by `w.begin()`, or made by a function of the same
+    script that begins it) and then gets `w.runner.done[...] = ` must have
+    `w.talk.queue.clear()` after the last such line. The invariant "an offer of
+    a mission done" (dev/rules/invariants.gd) catches the rest at run time.
+    """
+    ok = True
+    for script in sorted((REPO_ROOT / "dev").rglob("*.gd")):
+        lines = script.read_text(encoding="utf-8").splitlines()
+        functions: List[Tuple[str, int, int]] = []
+        starts = [(k, m.group(1)) for k, line in enumerate(lines) if (m := _FUNC_RE.match(line))]
+        for n, (start, name) in enumerate(starts):
+            end = starts[n + 1][0] if n + 1 < len(starts) else len(lines)
+            functions.append((name, start, end))
+        # The functions that begin a world and return it (`_world()`).
+        beginners = {
+            name
+            for name, start, end in functions
+            if any(_BEGIN_RE.search(line) for line in lines[start:end])
+            and any(line.strip().startswith("return ") for line in lines[start:end])
+        }
+        made_by = (
+            re.compile(r"\b(\w+)\s*:?=\s*(?:" + "|".join(beginners) + r")\(") if beginners else None
+        )
+        for name, start, end in functions:
+            begun: Dict[str, int] = {}
+            last_done: Dict[str, int] = {}
+            last_clear: Dict[str, int] = {}
+            for k in range(start, end):
+                line = lines[k].split("#", 1)[0]
+                for m in _BEGIN_RE.finditer(line):
+                    begun.setdefault(m.group(1), k)
+                if made_by is not None:
+                    for m in made_by.finditer(line):
+                        begun.setdefault(m.group(1), k)
+                for m in _DONE_RE.finditer(line):
+                    if m.group(1) in begun and begun[m.group(1)] <= k:
+                        last_done[m.group(1)] = k
+                for m in _CLEAR_RE.finditer(line):
+                    last_clear[m.group(1)] = k
+            for world, k in last_done.items():
+                if last_clear.get(world, -1) < k:
+                    print(
+                        f"{script.relative_to(REPO_ROOT)}:{k + 1}: {name}() marks missions done "
+                        f"after {world}.begin(), which offered the first story: clear "
+                        f"{world}.talk.queue and {world}.conversation after it, or set up "
+                        f"before begin()",
+                        file=sys.stderr,
+                    )
+                    ok = False
+    return ok
 
 
 def lfs(args: argparse.Namespace) -> bool:

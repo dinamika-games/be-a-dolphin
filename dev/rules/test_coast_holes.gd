@@ -12,6 +12,11 @@ extends SceneTree
 ##   water lies inside the land. Mira moves under half a metre a frame; land
 ##   too thin for the image of 4 m would let her through.
 ## * Every place is inside the region and at sea.
+## * A long straight edge of a ring (the cut along the box) lies exactly on
+##   the box, not a little askew: the land's mesh cuts it into 2 m pieces, and
+##   thousands of points almost but not exactly in line make Godot's Delaunay
+##   degenerate (Dubrovnik's mainland, 2.3 m askew over 5 km: 60 triangles per
+##   point, and its scenes took over 15 minutes to build).
 ## * Water sealed off from the open sea (a pocket she could only reach through
 ##   a hole) is counted, for a look.
 ##
@@ -28,6 +33,11 @@ const WATER_RUN := 8.0
 const THINNEST := 1.5
 ## Water counts as inside the land this far in from the drawn coast.
 const INSIDE := 0.5
+## An edge this long with both ends this near one side of the box is the cut
+## along it, and must lie on it exactly (dev/map/make_region.py, onto_border).
+const BORDER_EDGE := 100.0
+const BORDER_NEAR := 8.0
+const ON_BORDER := 0.01
 
 var failures := 0
 
@@ -71,15 +81,46 @@ func _check_region(region: Region) -> void:
     var holes := _holes(region, segments, ring_of, cells)
     var places := _places(region)
     var pockets := _pockets(region)
+    var askew := _askew_cuts(region)
     print(
         (
             (
                 "%-8s %d rings, %d stretches of coast: %d crossings, %d holes, %d places off,"
                 % [region.id, region.islands.size(), segments.size(), crossings, holes, places]
             )
-            + " %d sealed pockets of water" % pockets
+            + " %d cuts askew, %d sealed pockets of water" % [askew, pockets]
         )
     )
+
+
+## The long edges along a side of the box that are not exactly on it.
+func _askew_cuts(region: Region) -> int:
+    var count := 0
+    for r in region.islands.size():
+        var ring := region.islands[r]
+        for i in ring.size():
+            var a := ring[i]
+            var b := ring[(i + 1) % ring.size()]
+            if a.distance_to(b) < BORDER_EDGE:
+                continue
+            for axis in 2:
+                var half := region.half_size[axis]
+                for side: float in [-half, half]:
+                    var off_a := absf(a[axis] - side)
+                    var off_b := absf(b[axis] - side)
+                    if (
+                        off_a < BORDER_NEAR
+                        and off_b < BORDER_NEAR
+                        and maxf(off_a, off_b) > ON_BORDER
+                    ):
+                        count += 1
+                        _fail(
+                            (
+                                "%s: ring %d, the cut along the box from %s to %s is %.2f m off it"
+                                % [region.id, r, _fmt(a), _fmt(b), maxf(off_a, off_b)]
+                            )
+                        )
+    return count
 
 
 ## Where a ring crosses itself or another.

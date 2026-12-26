@@ -20,6 +20,9 @@ func _initialize() -> void:
         elif mission.giver != "oki":
             world.runner.resting[mission.id] = 1.0e9
     world.runner.story = null
+    # begin() offered the first story, done now: Mira must not take it.
+    world.talk.queue.clear()
+    world.conversation = null
     world.reputation.points = Reputation.STARTS[6]
     var oki := world.character("oki")
     var bot := Bot.new("typical")
