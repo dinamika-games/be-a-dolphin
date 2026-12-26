@@ -13,6 +13,7 @@ extends SceneTree
 ##
 ## Run with `godot --headless --path . --script dev/rules/test_castaway.gd -- [--region=<id>]`.
 
+const Invariants := preload("res://dev/rules/invariants.gd")
 const DT := 1.0 / 15.0
 ## A rescue (to the child, then back to the boat) ends within this long.
 const RESCUE_LONGEST := 150.0
@@ -98,11 +99,17 @@ func _boat(catalog: Array[Mission], data: RegionData, spec: CharacterData) -> vo
         var bot := Bot.new("typical", "first", 5)
         var rescues := int(world.counters.get("rescues", 0))
         var time := 0.0
+        var invariants := Invariants.new()
+        invariants.begin(world)
         while world.boats.castaway != null and time < RESCUE_LONGEST:
             world.hunger.full = 1.0
             bot.decide(world, DT)
             world.step(DT, bot.supermans, bot.bank, bot.holding)
             time += DT
+            var broken := invariants.failure(world, DT, roundi(world.time / DT))
+            if broken != "":
+                _fail("%s %s" % [data.id, spec.id] + ": " + broken)
+                break
         var where := "%s %s at (%.0f, %.0f)" % [data.id, spec.id, stop[0].x, stop[0].y]
         if int(world.counters.get("rescues", 0)) > rescues:
             print("  %-48s rescued in %3.0f s" % [where, time])

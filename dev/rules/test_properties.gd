@@ -7,14 +7,13 @@ extends SceneTree
 ##
 ## * Invariants: random play (random strokes, banks and holds, with stretches
 ##   where the bot plays, so that missions are taken and steps run) checked
-##   after every step of the world: Mira's fullness between 0 and 1, Mira
-##   never ashore (outside a cave), nothing not a number, every mission run's
-##   step within its steps, the arrow on the missions' way whenever one points
-##   and no child is in the water, reputation never below zero, every reward given
-##   more than nothing, and a mission done always rewarded (MISSIONS.md: a
-##   reward always). A failing run is shrunk to the shortest that still fails
-##   the same way (by leaving out stretches of it, as delta debugging does),
-##   and printed with the step it fails at.
+##   after every step of the world, by the invariants every bot and fuzz run
+##   checks too (dev/rules/invariants.gd: Mira never ashore nor jumping,
+##   scores in their bounds and never falling, a mission done always
+##   rewarded, creatures never in the land, and the rest). A failing run is
+##   shrunk to the shortest that still fails the same way (by leaving out
+##   stretches of it, as delta debugging does), and printed with the step it
+##   fails at.
 ## * Metamorphic: banking the other way gives the mirror of the way she swims
 ##   (the same speed, the opposite turn); halving the step of the game keeps
 ##   where she gets to within a few metres, and how full she is within a
@@ -31,6 +30,8 @@ const BOT_SHARE := 0.5
 ## Shrinking replays at most this often.
 const REPLAYS := 60
 const REGION := "losinj"
+## The invariants, checked after each step (shared with the bot and fuzz runs).
+const Invariants := preload("res://dev/rules/invariants.gd")
 
 var failures := 0
 var _catalog: Array[Mission] = []
@@ -46,13 +47,6 @@ class Action:
         supermans = strokes
         bank = player_bank
         holding = holds
-
-
-## Where a play broke an invariant: which, at which step, and what was seen.
-class Broken:
-    var invariant := ""
-    var step := 0
-    var seen := ""
 
 
 func _initialize() -> void:
@@ -94,7 +88,8 @@ func _episode(seed_value: int, steps: int) -> void:
     rng.seed = seed_value * 7919
     var bot := Bot.new("typical", "seeded", seed_value)
     var actions: Array[Action] = []
-    var checker := Invariants.new(world)
+    var checker := Invariants.new()
+    checker.begin(world)
     var by_bot := false
     var choice := Action.new(0, 0.0, false)
     for n in steps:
@@ -112,8 +107,9 @@ func _episode(seed_value: int, steps: int) -> void:
             action = Action.new(0, choice.bank, choice.holding)
         actions.append(action)
         world.step(DT, action.supermans, action.bank, action.holding)
-        var broken := checker.check(world, n)
-        if broken != null:
+        var all_broken := checker.check(world, DT, n)
+        if not all_broken.is_empty():
+            var broken: Invariants.Broken = all_broken[0]
             var shortest := _shrink(seed_value, actions, broken)
             _fail(
                 (
@@ -143,21 +139,22 @@ func _episode(seed_value: int, steps: int) -> void:
 
 
 ## Plays `actions` from a new world; the first broken invariant, or null.
-func _replay(seed_value: int, actions: Array[Action]) -> Broken:
+func _replay(seed_value: int, actions: Array[Action]) -> Invariants.Broken:
     var world := _world(seed_value)
-    var checker := Invariants.new(world)
+    var checker := Invariants.new()
+    checker.begin(world)
     for n in actions.size():
         var action := actions[n]
         world.step(DT, action.supermans, action.bank, action.holding)
-        var broken := checker.check(world, n)
-        if broken != null:
-            return broken
+        var broken := checker.check(world, DT, n)
+        if not broken.is_empty():
+            return broken[0]
     return null
 
 
 ## Leaves out stretches of the play while it still breaks the same
 ## invariant, from halves down to single seconds: [steps, Broken].
-func _shrink(seed_value: int, actions: Array[Action], broken: Broken) -> Array:
+func _shrink(seed_value: int, actions: Array[Action], broken: Invariants.Broken) -> Array:
     var current := actions.duplicate()
     var last := broken
     var chunk := current.size() / 2
@@ -176,83 +173,6 @@ func _shrink(seed_value: int, actions: Array[Action], broken: Broken) -> Array:
                 start += chunk
         chunk /= 2
     return [last.step + 1, last]
-
-
-## The invariants, checked after each step of the world. It remembers what
-## it saw before (the events read so far).
-class Invariants:
-    ## The missions done and the rewards given so far.
-    var done := 0
-    var rewards := 0
-    var _events_read := 0
-
-    func _init(world: World) -> void:
-        _events_read = world.events.size()
-
-    # gdlint: disable=max-returns
-    func check(world: World, step: int) -> Broken:
-        var swimmer := world.swimmer
-        if not (is_finite(swimmer.position.x) and is_finite(swimmer.position.y)):
-            return _broken("Mira's position is not a number", step, str(swimmer.position))
-        if not is_finite(swimmer.speed):
-            return _broken("Mira's speed is not a number", step, str(swimmer.speed))
-        if world.hunger.full < 0.0 or world.hunger.full > 1.0:
-            return _broken("fullness outside 0 to 1", step, "%.3f" % world.hunger.full)
-        if (
-            world.caves.inside == null
-            and not swimmer.is_leaping()
-            and world.region.is_land(swimmer.position)
-        ):
-            return _broken("Mira ashore", step, _at(swimmer.position))
-        if world.reputation.points < 0:
-            return _broken("reputation below zero", step, str(world.reputation.points))
-        for run in world.runner.runs():
-            if run.index < 0 or run.index > run.steps.size():
-                return _broken(
-                    "a step out of its mission", step, "%s: %d" % [run.mission.id, run.index]
-                )
-        if (
-            world.phase == World.Phase.SWIM
-            and world.boats.castaway == null
-            and world.runner.target(world) != Vector2.INF
-            and world.target() != world.runner.target(world)
-        ):
-            return _broken("the arrow is not the missions' arrow", step, "%s" % world.target())
-        for creature in world.creatures:
-            if not (is_finite(creature.position.x) and is_finite(creature.position.y)):
-                return _broken("a creature is not anywhere", step, creature.id)
-        # (Something else may read and clear the events: then from the start.)
-        if world.events.size() < _events_read:
-            _events_read = 0
-        var finished := ""
-        var rewarded := false
-        for k in range(_events_read, world.events.size()):
-            var event: Dictionary = world.events[k]
-            var kind := str(event["kind"])
-            if kind in ["xp", "reputation"]:
-                if int(event.get("amount", 0)) <= 0:
-                    return _broken("a reward of nothing", step, str(event))
-                rewarded = true
-                rewards += 1
-            elif kind == "mission_done":
-                finished = str(event.get("title", ""))
-                done += 1
-        _events_read = world.events.size()
-        if finished != "" and not rewarded:
-            return _broken("a mission done without a reward", step, finished)
-        return null
-
-    # gdlint: enable=max-returns
-
-    func _broken(invariant: String, step: int, seen: String) -> Broken:
-        var result := Broken.new()
-        result.invariant = invariant
-        result.step = step
-        result.seen = seen
-        return result
-
-    func _at(point: Vector2) -> String:
-        return "(%.1f, %.1f)" % [point.x, point.y]
 
 
 # --- Metamorphic relations -------------------------------------------------

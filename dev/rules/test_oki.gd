@@ -4,6 +4,7 @@ extends SceneTree
 ## and the bot finishes the errand: run with
 ## `godot --headless --path . --script dev/rules/test_oki.gd`.
 
+const Invariants := preload("res://dev/rules/invariants.gd")
 const DT := 1.0 / 30.0
 
 
@@ -25,9 +26,16 @@ func _initialize() -> void:
     var hid := false
     var offered := false
     var finished := -1.0
+    var invariants := Invariants.new()
+    invariants.begin(world)
     while world.time < 1500.0 and finished < 0.0:
         bot.decide(world, DT)
         world.step(DT, bot.supermans, bot.bank, bot.holding)
+        var broken := invariants.failure(world, DT, roundi(world.time / DT))
+        if broken != "":
+            failures += 1
+            print("FAIL: oki: " + broken)
+            break
         for event: Dictionary in world.take_events():
             match str(event["kind"]):
                 "hid":

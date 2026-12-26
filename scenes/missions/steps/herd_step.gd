@@ -12,6 +12,8 @@ extends MissionStep
 const WAY_AGAIN := 10.0
 ## A corner of the way counts as passed this near.
 const CORNER_NEAR := 15.0
+## Mira pushes from this far behind the shoal.
+const BEHIND := 18.0
 
 @export var fish := "sardine"
 @export var count := 14
@@ -51,8 +53,7 @@ func target(world: World, run: MissionRun) -> Vector2:
     # Behind the shoal, as seen from where it must go next.
     var shoal: Shoal = _state(run).shoal
     var next := corner(world, run)
-    var ahead := (next - shoal.anchor).normalized()
-    var behind := shoal.anchor - ahead * 18.0
+    var behind := behind_of(shoal.anchor, next)
     if world.swimmer.position.distance_to(behind) < 12.0:
         return next
     return behind
@@ -65,12 +66,22 @@ func corner(world: World, run: MissionRun) -> Vector2:
     var anchor := state.shoal.anchor
     if state.corner_from == Vector2.INF or anchor.distance_to(state.corner_from) > WAY_AGAIN:
         state.corner_from = anchor
-        state.corner = world.region.place(to)
-        for point in world.region.way(anchor, state.corner):
-            if point.distance_to(anchor) > CORNER_NEAR:
-                state.corner = point
-                break
+        state.corner = next_corner(world.region, anchor, world.region.place(to))
     return state.corner
+
+
+## The next corner of the way by water from `anchor` to `place` (also for the
+## static herd walk of step_checks.gd).
+static func next_corner(region: Region, anchor: Vector2, place: Vector2) -> Vector2:
+    for point in region.way(anchor, place):
+        if point.distance_to(anchor) > CORNER_NEAR:
+            return point
+    return place
+
+
+## Where Mira pushes from: behind the shoal, as seen from the corner.
+static func behind_of(anchor: Vector2, next: Vector2) -> Vector2:
+    return anchor - (next - anchor).normalized() * BEHIND
 
 
 func finish(world: World, run: MissionRun) -> void:

@@ -27,6 +27,7 @@ extends SceneTree
 ## for trials only: 0.1 was 1.5 times faster but not shown to keep the
 ## results (CONTRIBUTING.md, "Where the time of a run goes").
 const DT := 1.0 / 15.0
+const Invariants := preload("res://dev/rules/invariants.gd")
 ## A story mission, from its offer to its end, may take this long at most (seconds of the game):
 ## DESIGN.md wants three to eight minutes; the bot's luck varies (a shark
 ## chased far off, a boat in the way, a faint), and "Two sharks" takes it up
@@ -148,9 +149,18 @@ func _play(pace: String, seed_value: int, choices: String, every: bool) -> bool:
     var current := ""
     var ok := true
     var started_wall := Time.get_ticks_msec()
+    # What must hold after every step (dev/rules/invariants.gd).
+    var invariants := Invariants.new()
+    invariants.begin(world)
+    var steps := 0
     while world.time < longest:
         bot.decide(world, _dt)
         world.step(_dt, bot.supermans, bot.bank, bot.holding)
+        steps += 1
+        var broken := invariants.failure(world, _dt, steps)
+        if broken != "":
+            print("  FAIL: %s: %s" % [current, broken])
+            return false
         var story := world.runner.story
         if story != null and story.mission.id != current:
             current = story.mission.id

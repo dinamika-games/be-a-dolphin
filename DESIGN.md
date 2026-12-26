@@ -186,7 +186,7 @@ As in *Baldur's Gate* or *Privateer*: a story mission says what to do and where 
 
 ### Kinds of missions
 
-* **Find:** someone lost or something hidden, by listening (an icon at the edge of the screen, bigger and faster as Mira comes nearer, and the sound from the same side).
+* **Find:** someone lost or something hidden, by listening (an icon at the edge of the screen, bigger and faster as Mira comes nearer, and the sound from the same side). Whoever was found goes home again when the mission is done; only being led to a place to stay (a guide's `stay`) gives somebody a new home.
 * **Guide:** someone slower follows Mira; keep close and wait for them.
 * **Fetch and deliver:** a fish, a shell, a piece of litter, a message.
 * **Save:** bring up a thing from a wreck or a cave, to whoever lost it.

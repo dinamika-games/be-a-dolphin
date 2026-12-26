@@ -12,12 +12,15 @@ extends MissionStep
 @export var found_within := 14.0
 
 
-func begin(world: World, _run: MissionRun) -> void:
+func begin(world: World, run: MissionRun) -> void:
     var who := world.character(character)
     var around := world.region.place(place)
     var offset := Vector2.from_angle(world.rng.randf() * TAU) * world.rng.randf_range(0.4, 1.0)
+    var before: Vector2 = (run.found_homes.get(character, [who.home]) as Array)[0]
     who.position = world.region.to_sea(around + offset * spread, 8.0)
+    # Hidden there while the mission runs; home again after it (MissionRun).
     who.home = who.position
+    run.found_homes[character] = [before, who.home]
     who.mode = Creature.Mode.IDLE
     who.present = true
 

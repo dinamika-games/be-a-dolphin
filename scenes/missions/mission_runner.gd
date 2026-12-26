@@ -311,6 +311,14 @@ func restart_at(run: MissionRun, index: int, world: World) -> void:
 
 func _complete(run: MissionRun, world: World) -> void:
     var mission := run.mission
+    # Who was found hidden goes home again, unless led on to stay elsewhere.
+    for id: String in run.found_homes:
+        if world.characters.has(id):
+            var who := world.character(id)
+            var homes: Array = run.found_homes[id]
+            if who.home == homes[1]:
+                who.home = homes[0]
+                world.send_home(who)
     done[mission.id] = int(done.get(mission.id, 0)) + 1
     if mission.story:
         story = null

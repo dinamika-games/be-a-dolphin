@@ -34,6 +34,7 @@ extends SceneTree
 ## for trials only: 0.1 was 1.5 times faster but not shown to keep the
 ## results (CONTRIBUTING.md, "Where the time of a run goes").
 const DT := 1.0 / 15.0
+const Invariants := preload("res://dev/rules/invariants.gd")
 const Witness := preload("res://dev/missions/witness.gd")
 const Provenance := preload("res://dev/missions/provenance.gd")
 ## As play_missions.gd: a mission may take this long, from its offer to its
@@ -174,9 +175,18 @@ func _play(mission: Mission, pace: String, seed_value: int, choices: String, sav
     var offered := -1.0
     var supermans := 0
     var fed := 0
+    # What must hold after every step (dev/rules/invariants.gd).
+    var invariants := Invariants.new()
+    invariants.begin(world)
+    var steps := 0
     while true:
         bot.decide(world, _dt)
         world.step(_dt, bot.supermans, bot.bank, bot.holding)
+        steps += 1
+        var broken := invariants.failure(world, _dt, steps)
+        if broken != "":
+            print("  FAIL: %s: %s" % [mission.id, broken])
+            return -1
         world.take_events()
         var journey_to := Journey.due(world)
         if journey_to != "":

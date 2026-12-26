@@ -161,6 +161,7 @@ static func _load_region(region_id: String) -> Region:
     region._rasterize()
     region._file_edges()
     region._fill_thin_land()
+    region._fill_dead_end_water()
     region._measure()
     region._build_nav()
     # A place deep in a narrow bay moves out to where the way by water reaches it.
@@ -717,6 +718,47 @@ func _fill_thin_land() -> void:
                     ):
                         _land_bytes[pixel.y * _land_width + pixel.x] = 255
     land.set_data(_land_width, _land_height, false, Image.FORMAT_L8, _land_bytes)
+
+
+## Water a pixel wide that ends in the land (a crack of the coastline, a
+## pixel of water with land on three sides) is land to the rules, from its tip
+## out to where it widens: Mira slid into such cracks along the coast and
+## wedged at their ends (the Kornati, Vis: dev/rules/test_coast.gd). It never
+## closes water that goes through, so no sea is cut off.
+func _fill_dead_end_water() -> void:
+    var w := _land_width
+    var h := _land_height
+    var queue := PackedInt32Array()
+    for y in range(1, h - 1):
+        for x in range(1, w - 1):
+            if _land_bytes[y * w + x] < 128 and _land_sides(x, y) >= 3:
+                queue.append(y * w + x)
+    var k := 0
+    while k < queue.size():
+        var at := queue[k]
+        k += 1
+        var x := at % w
+        var y := at / w
+        if _land_bytes[at] >= 128 or _land_sides(x, y) < 3:
+            continue
+        _land_bytes[at] = 255
+        for next: int in [at - 1, at + 1, at - w, at + w]:
+            var nx := next % w
+            var ny := next / w
+            if nx > 0 and ny > 0 and nx < w - 1 and ny < h - 1 and _land_bytes[next] < 128:
+                queue.append(next)
+    land.set_data(_land_width, _land_height, false, Image.FORMAT_L8, _land_bytes)
+
+
+## How many of the four sides of a pixel are land.
+func _land_sides(x: int, y: int) -> int:
+    var w := _land_width
+    var at := y * w + x
+    var sides := 0
+    for next: int in [at - 1, at + 1, at - w, at + w]:
+        if _land_bytes[next] >= 128:
+            sides += 1
+    return sides
 
 
 ## The distances to the coast on the grid: two passes of a chamfer transform,

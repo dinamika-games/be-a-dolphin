@@ -248,6 +248,9 @@ func _check_arches(data: RegionData) -> void:
     for creature in world.creatures:
         if creature.kind == "boat":
             creature.present = false
+    # Nor a weever lying in the sand of an arch's way through, which stings
+    # her and sends her to the vet (the weevers are tested in test_weever).
+    world.drifters.clear_weevers_near(world.region, Array(world.caves.arches.centres), 40.0)
     var arches := world.caves.arches
     for k in arches.centres.size():
         var centre := arches.centres[k]

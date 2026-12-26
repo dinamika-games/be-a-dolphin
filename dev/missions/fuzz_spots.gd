@@ -65,6 +65,7 @@ const HERD_TIME := 1.7
 const LEAP_NEAR := 12.0
 
 const Records := preload("res://dev/missions/walk_records.gd")
+const Invariants := preload("res://dev/rules/invariants.gd")
 
 var _trace := false
 
@@ -288,11 +289,17 @@ func _try_passage(
     var best := INF
     var best_at := 0.0
     var off_since := -1.0
+    # What must hold after every step (dev/rules/invariants.gd).
+    var invariants := Invariants.new()
+    invariants.begin(world)
     while time < seconds:
         world.hunger.full = 1.0
         bot.decide(world, DT)
         world.step(DT, bot.supermans, bot.bank, bot.holding)
         time += DT
+        var broken := invariants.failure(world, DT, roundi(time / DT))
+        if broken != "":
+            return "FAIL: " + broken
         if run.index != index or run.is_done():
             return "pass in %.0f s (step done)" % time
         if time < next_check:
@@ -400,6 +407,8 @@ func _reach_leg(
     if spot.step_at != Vector2.INF:
         swimmer.position = world.region.to_sea(spot.step_at, 3.0)
     var visited: Array[String] = []
+    var invariants := Invariants.new()
+    invariants.begin(world)
     for attempt in WARPS:
         var heading := _heading(world, run, step)
         if heading.distance_to(end) < ON_LEG:
@@ -413,8 +422,12 @@ func _reach_leg(
             to = leader.position
         swimmer.position = world.region.to_sea(to, 3.0)
         _bring_followers(world, swimmer.position)
+        invariants.placed(world)
         for frame in 15:
             world.step(DT, 0, 0.0, false)
+            var broken := invariants.failure(world, DT, attempt * 15 + frame)
+            if broken != "":
+                return "FAIL: " + broken
         if run.index != index or run.is_done():
             return (
                 "the step ended before its leg to %s (sent to %s)" % [_fmt(end), ", ".join(visited)]
@@ -527,11 +540,16 @@ func _try_cave(
     var entered := -1.0
     var leaps_near := 0
     var was_leaping := false
+    var invariants := Invariants.new()
+    invariants.begin(world)
     while time < CAVE_SECONDS:
         world.hunger.full = 1.0
         bot.decide(world, DT)
         world.step(DT, bot.supermans, bot.bank, bot.holding)
         time += DT
+        var broken := invariants.failure(world, DT, roundi(time / DT))
+        if broken != "":
+            return "FAIL: " + broken
         if world.caves.inside != null and entered < 0.0:
             entered = time
         var leaping := swimmer.is_leaping()
