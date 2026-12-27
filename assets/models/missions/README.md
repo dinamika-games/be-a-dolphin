@@ -1,16 +1,24 @@
-# Mission models (M1–M44): PLACEHOLDER(mission-assets)
+# Mission models (M1–M44 and after)
 
-These 44 models are **placeholders**: procedural low-poly drafts made from
-`MISSION_PROMPTS.md` on 2026-12-23 (`manifest.json` lists their triangles and
-named parts). The better models are expected around 2026-12-27.
+The made models of `MISSION_PROMPTS.md`, installed on 2026-12-27 (they replaced
+the procedural drafts of 2026-12-23 under the same names), and those of
+`NEXT_PROMPTS.md` (2026-12-27: the ghost net, the mussel farm, Medi's pup,
+Murina and the farm float made again; the windsurf school's boat of Viganj,
+the stone barge of Vrnik and the pier ladder new). Each has one texture atlas
+(`<name>_0.jpg` or `<name>_0.png`, extracted on import). None is a draft any more.
+
+`monk_seal_pup` is made but drawn nowhere yet: the Bear Cave, where it sleeps,
+is seen by sonar (`CaveView`), which draws no models.
 
 To replace one:
 
 1. Overwrite its `.glb` here under **the same file name** (the game refers to it by name).
-2. Look at it in its test scene (the toy duck: `scenes/tests/sea_test/toy_duck_test.tscn`)
-   for size, waterline and facing (+Y up, front to +Z).
-3. Search the code for `PLACEHOLDER(mission-assets)` and recheck the scale and offsets there.
-4. Take its name out of `Models.PLACEHOLDERS` (`scenes/sea/view/models.gd`).
+2. Look at it in a test scene for size, waterline and facing (+Y up, front to +Z).
+3. Recheck the scale and offsets where it is used (`Models`, `RegionModels`,
+   `RegionSights` and the regions' data).
 
-In use so far: `toy_duck` (mission 42, "The yellow duck"). The others wait
-for their regions (Istria, Kornati, Šibenik, Vis, Dubrovnik).
+The sights (`RegionSights`) are drawn at the size their region's data gives
+(the longest side); the Dubrovnik walls, made as the whole walled town,
+are drawn 70 m long to fit the land by the old harbour.
+
+`pier_ladder` is every steel ladder of the piers and the quays (`Ladders`).

@@ -12,7 +12,7 @@ const HEALTH := 100.0
 ## second) swimming, and resting.
 const BITE_HURTS := 40.0
 const STING_HURTS := 12.0
-## The spines of a weever, and a boat that runs into her: all of it,
+## The spines of a weever, and a boat's propeller that cuts her: all of it,
 ## straight to the veterinarian.
 const WEEVER_HURTS := HEALTH
 const BOAT_HURTS := HEALTH
@@ -20,6 +20,20 @@ const HEALS := 0.4
 const HEALS_RESTING := 3.0
 ## The screen goes dark this long as she faints; the veterinarian treats her this long.
 const FAINT_TIME := 1.6
+## What hurt her, when she faints of it: the screen goes dark slower, the hurt
+## shown and told over it (Hud, FaintCard), and the veterinarian says what to
+## do next time.
+const FAINT_TOLD_TIME := 4.5
+const CAUSES := {
+    "boat": ["A boat's propeller cut {mira}!", "Keep away from boats, or leap over them."],
+    "weever":
+    [
+        "The poisonous spines of a weever (riba pauk), hidden in the sand, stung {mira}!",
+        "Leap over the sand of the shallows.",
+    ],
+    "bite": ["A shark bit {mira} too badly!", "Swim away from the sharks."],
+    "sting": ["Too many jellyfish stung {mira}!", "Swim around the jellyfish, or leap over them."],
+}
 const TREAT_TIME := 9.0
 ## She floats this far out from the veterinarian's coast.
 const VET_OUT := 2.6
@@ -37,6 +51,9 @@ var vets: Array[Dictionary] = []
 var vet := -1
 ## The seconds she is still safe from every hurt (SAFE_AFTER).
 var safe_left := 0.0
+## What hurt her last (a key of CAUSES, or ""), and how long her faint lasts.
+var cause := ""
+var faint_time := FAINT_TIME
 
 
 ## The veterinarians on the coasts nearest `places` of `region`.
@@ -71,19 +88,30 @@ func _init(region: Region, places: Array[String]) -> void:
 
 ## A bite or a sting hurts her (in `world`): she loses `amount` of her
 ## health, and faints without it (never where there is no veterinarian).
-func hurt(world: World, amount: float) -> void:
+## `why` is what hurt her (a key of CAUSES), told as she faints.
+func hurt(world: World, amount: float, why: String = "") -> void:
     if world.phase == World.Phase.FAINT or world.phase == World.Phase.TREAT or is_safe():
         return
     health = maxf(0.0, health - amount)
     world.events.append({"kind": "hurt", "at": world.swimmer.position, "health": health})
     if health > 0.0 or vets.is_empty():
         health = maxf(health, 1.0)
+        if amount >= HEALTH and CAUSES.has(why):
+            world.remark("", told(why), 6.0)
         return
     world.phase = World.Phase.FAINT
-    world.rest_left = FAINT_TIME
+    cause = why if CAUSES.has(why) else ""
+    faint_time = FAINT_TOLD_TIME if cause != "" else FAINT_TIME
+    world.rest_left = faint_time
     world.swimmer.autopilot_to = Vector2.INF
     world.counters["faints"] = int(world.counters.get("faints", 0)) + 1
-    world.events.append({"kind": "faint", "at": world.swimmer.position})
+    world.events.append({"kind": "faint", "at": world.swimmer.position, "cause": cause})
+
+
+## What happened to her by `why` (a key of CAUSES), and what to do next time.
+func told(why: String) -> String:
+    var lines: Array = CAUSES[why]
+    return tr(lines[0]) + " " + tr(lines[1])
 
 
 ## Whether nothing can hurt her now (just after the veterinarian).
@@ -126,15 +154,22 @@ func step(world: World, dt: float) -> void:
         world.phase = World.Phase.TREAT
         world.rest_left = TREAT_TIME
         world.events.append({"kind": "treat", "vet": vet, "at": swimmer.position})
-        world.remark(
-            "", tr("{mira} was hurt too badly. The veterinarian looks after {her}."), TREAT_TIME
-        )
+        if cause != "":
+            var advice: String = CAUSES[cause][1]
+            world.remark(
+                "", tr("The veterinarian looks after {mira}.") + " " + tr(advice), TREAT_TIME
+            )
+        else:
+            world.remark(
+                "", tr("{mira} was hurt too badly. The veterinarian looks after {her}."), TREAT_TIME
+            )
         return
     health = HEALTH
     safe_left = SAFE_AFTER
     var away: Vector2 = vets[vet]["out"]
     swimmer.heading = atan2(away.x, away.y)
     world.phase = World.Phase.SWIM
+    cause = ""
     world.events.append({"kind": "treated", "vet": vet, "at": swimmer.position})
     world.remark("", tr("All better! Swim around the sharks and the jellyfish, {mira}."))
 

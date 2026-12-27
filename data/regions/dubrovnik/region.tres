@@ -303,9 +303,9 @@ near = Vector2(2422.0, -900.0)
 script = ExtResource("7_s")
 model = "missions/dubrovnik_walls"
 place = "dubrovnik_old_harbour"
-inland = 40.0
-along = 20.0
-size = 120.0
+inland = 33.0
+along = -13.0
+size = 70.0
 
 [sub_resource type="Resource" id="Sight_1"]
 script = ExtResource("7_s")

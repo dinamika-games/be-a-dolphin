@@ -50,7 +50,6 @@ const FILES := {
     "octopus": "octopus",
     "ghost_net": "ghost_net",
     # Istria and Brijuni.
-    # PLACEHOLDER(mission-assets): Perla and the mussel boat are draft models.
     "perla": "missions/young_loggerhead_tagged",
     "lim_farmer": "missions/mussel_boat",
     "turtle_hospital": "wooden_pasara_1",
@@ -119,74 +118,18 @@ const TREASURES := {
     "box": ["sailor_box", 2.0, false],
 }
 
-## The models of the missions 42 to 200 (MISSION_PROMPTS.md, M1 to M44) lie in
-## assets/models/missions/, under the names of the prompts.
-const MISSIONS := "missions/"
-## PLACEHOLDER(mission-assets): every model of assets/models/missions/ is a
-## procedural low-poly draft (2026-12-23), until the better ones are made
-## (expected 2026-12-27). To replace one: overwrite its .glb under the same
-## name, check its size, waterline and facing (+Z front) in its test scene,
-## tune its scale where it is used (search PLACEHOLDER(mission-assets)), and
-## take its name out of this list; when the list is empty, delete it.
-const PLACEHOLDERS: Array[String] = [
-    "bluefin_tuna",
-    "brass_compass",
-    "carrack",
-    "castaway_adult",
-    "clay_lamp",
-    "cruise_ship",
-    "dentex",
-    "devil_ray",
-    "dinosaur_footprints",
-    "diving_helmet",
-    "diving_mask",
-    "dubrovnik_walls",
-    "dusky_grouper",
-    "eleonoras_falcon",
-    "falkusa",
-    "farm_float",
-    "fin_whale",
-    "fishing_lamp",
-    "ghost_net_wall",
-    "greek_amphora",
-    "kayak_paddle",
-    "komiza_kastel",
-    "lovrijenac_fortress",
-    "mediterranean_shag",
-    "mljet_st_mary_monastery",
-    "monk_seal",
-    "monk_seal_pup",
-    "moray_eel",
-    "mussel_boat",
-    "mussel_farm",
-    "ocean_sunfish",
-    "pilot_boat",
-    # The draft Arena reads as a large dark box when seen up close (the Pula
-    # test scene): the one to make first.
-    "pula_arena",
-    "ranger_boat",
-    "red_coral",
-    "rovinj_st_euphemia",
-    "salema",
-    "sea_kayak",
-    "sibenik_st_james_cathedral",
-    "sponge_boat",
-    "st_nicholas_fortress",
-    "striped_dolphin",
-    "toy_duck",
-    "young_loggerhead_tagged",
-]
+## The models of the missions 42 to 200 (M1 to M44) and those asked after them
+## lie in assets/models/missions/ (its README.md), under the names of the prompts.
 ## The things of the missions which have a model (a CollectStep's `thing`):
 ## the file and its scale (the duck of 12 cm is drawn 1 m long, to be seen
 ## from afar). They float upright, their bottom at the water line.
 const MISSION_THINGS := {
-    # PLACEHOLDER(mission-assets): the draft duck; recheck the scale with the made one.
     "toy_duck": ["missions/toy_duck", 8.0],
-    # PLACEHOLDER(mission-assets): the draft helmet, mask and float of chapter 2.
+    # The helmet, the mask and the float of chapter 2.
     "diving_helmet": ["missions/diving_helmet", 3.0],
     "diving_mask": ["missions/diving_mask", 4.0],
     "float": ["missions/farm_float", 2.0],
-    # PLACEHOLDER(mission-assets): the finds of chapter 3 (the buoy: the marker's).
+    # The finds of chapter 3 (the buoy: the marker's).
     "greek_amphora": ["missions/greek_amphora", 2.0],
     "clay_lamp": ["missions/clay_lamp", 10.0],
     "kayak_paddle": ["missions/kayak_paddle", 0.8],
@@ -202,6 +145,8 @@ const VARIANT_COUNT := 5
 
 ## The fish which have a model of their own: assets/models/<kind>.glb, one mesh.
 const FISH_FILES := ["mullet", "sea_bream", "sardine", "garfish", "flatfish", "hake"]
+## The fish whose model is a mission's: the kind and its file.
+const FISH_ELSEWHERE := {"dentex": "missions/dentex"}
 
 ## The merged meshes (merged_mesh), by path.
 static var _merged := {}
@@ -209,7 +154,9 @@ static var _merged := {}
 
 ## The mesh of a kind of fish from its model, or null until it exists.
 static func fish_mesh(kind: String) -> Mesh:
-    return made_mesh(kind) if kind in FISH_FILES else null
+    if kind in FISH_FILES:
+        return made_mesh(kind)
+    return made_mesh(FISH_ELSEWHERE[kind]) if FISH_ELSEWHERE.has(kind) else null
 
 
 ## The texture of a made mesh (its colour atlas).
@@ -731,8 +678,8 @@ static func thing(kind: String, id := "") -> Node3D:
             var size: float = MISSION_THINGS[kind][1]
             model.scale = Vector3.ONE * size
             # Sitting a little in the water, turned a little, as a thing adrift.
-            # PLACEHOLDER(mission-assets): the sink (1 % of the size) suits the
-            # draft duck, whose bottom is at its origin; recheck with the made ones.
+            # The sink (1 % of the size): the made things have their bottom at
+            # their origin, as the duck.
             model.position = Vector3(0.0, -0.01 * size, 0.0)
             model.rotation = Vector3(0.0, float(absi(hash(id)) % 628) / 100.0, 0.0)
             root.add_child(model)

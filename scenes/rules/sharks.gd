@@ -135,7 +135,7 @@ func bite(world: World, shark: Creature) -> void:
     if world.phase != World.Phase.SWIM or world.care.is_safe():
         return
     shark.heading += PI * 0.5
-    world.care.hurt(world, Care.BITE_HURTS)
+    world.care.hurt(world, Care.BITE_HURTS, "bite")
     if world.phase == World.Phase.FAINT:
         world.count("bites")
         world.event("bite", {"at": world.swimmer.position})

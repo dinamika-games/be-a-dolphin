@@ -21,7 +21,7 @@ func _initialize() -> void:
         quit(1)
         return
     var kinds: Array[String] = []
-    for kind: String in Models.FISH_FILES:
+    for kind: String in Models.FISH_FILES + Models.FISH_ELSEWHERE.keys():
         if Models.fish_mesh(kind) != null:
             kinds.append(kind)
     var sheet := Image.create(CELL * 2, CELL * kinds.size() / 2, false, Image.FORMAT_RGBA8)

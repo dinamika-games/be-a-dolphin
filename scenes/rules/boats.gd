@@ -134,8 +134,7 @@ func _collide(world: World) -> void:
     if boat != null:
         world.count("boat_hits")
         world.event("boat_hit", {"at": at, "boat": boat.id})
-        world.remark("", tr("Bonk! A boat ran into {mira}. Keep away from the boats!"), 6.0)
-        world.care.hurt(world, Care.BOAT_HURTS)
+        world.care.hurt(world, Care.BOAT_HURTS, "boat")
         return
     var talked := world.talk.talked_to
     if world.time - float(talked.get("boat", -1000.0)) > WARN_EVERY:

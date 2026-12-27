@@ -39,6 +39,8 @@ var _picture := TextureRect.new()
 var _map := ImageTexture.new()
 ## The toasts: {"text", "colour", "age"}.
 var _toasts: Array[Dictionary] = []
+## What hurt Mira, shown as she faints.
+var _faint_card := FaintCard.new()
 
 
 func _ready() -> void:
@@ -52,6 +54,7 @@ func _ready() -> void:
     _picture.modulate = Color(1, 1, 1, 0.85)
     _picture.clip_contents = true
     add_child(_picture)
+    add_child(_faint_card)
     # The map: the land of the region, sand on blue.
     var land := sea.world.region.land.duplicate() as Image
     land.convert(Image.FORMAT_RGBA8)
@@ -151,6 +154,12 @@ func _process(delta: float) -> void:
     for toast in _toasts:
         toast["age"] = float(toast["age"]) + delta
     _toasts = _toasts.filter(func(t: Dictionary) -> bool: return float(t["age"]) < 4.0)
+    if sea != null and sea.world != null:
+        var world := sea.world
+        var light := 0.0
+        if world.phase == World.Phase.FAINT:
+            light = 1.0 - world.rest_left / world.care.faint_time
+        _faint_card.show_cause(world.care.cause, light, delta)
     queue_redraw()
 
 
@@ -295,15 +304,42 @@ func _draw_portrait(world: World) -> void:
         _text(Vector2(left, y + 4.0), tr("Carrying a treasure"), 22, GOLD)
 
 
-## The screen goes dark as Mira faints, and light again by the veterinarian.
+## The screen goes dark as Mira faints, and light again by the veterinarian;
+## what hurt her, if it is told, shown on a pool of light over the dark
+## (FaintCard, the remark says what happened).
 func _draw_faint(world: World) -> void:
     var dark := 0.0
     if world.phase == World.Phase.FAINT:
-        dark = 1.0 - world.rest_left / Care.FAINT_TIME
+        dark = 1.0 - world.rest_left / world.care.faint_time
     elif world.phase == World.Phase.TREAT:
         dark = 1.0 - (Care.TREAT_TIME - world.rest_left) / 1.4
     if dark > 0.0:
         draw_rect(get_viewport_rect(), Color(0.0, 0.03, 0.06, clampf(dark, 0.0, 1.0)))
+    if world.phase == World.Phase.FAINT and world.care.cause != "":
+        var light := clampf(dark * 1.6, 0.0, 1.0)
+        var middle := FaintCard.AT.get_center()
+        for k in 6:
+            var r := 240.0 - k * 30.0
+            draw_circle(middle, r, Color(0.16, 0.42, 0.58, 0.12 * light))
+        # What happened, under it, over everything said before.
+        var lines: Array = Care.CAUSES[world.care.cause]
+        var below := FaintCard.AT.end.y + 40.0
+        _text(
+            Vector2(0.0, below),
+            tr(lines[0]).format(Talk.names()),
+            40,
+            Color(1, 1, 1, light),
+            1920.0,
+            HORIZONTAL_ALIGNMENT_CENTER
+        )
+        _text(
+            Vector2(0.0, below + 56.0),
+            tr(lines[1]).format(Talk.names()),
+            30,
+            Color(GOLD, light),
+            1920.0,
+            HORIZONTAL_ALIGNMENT_CENTER
+        )
 
 
 func _bar(rect: Rect2, share: float, colour: Color) -> void:

@@ -92,6 +92,9 @@ var lighthouse_tops: Array[float] = []
 var more_stairs: Array[Array] = []
 ## The steel ladders of the piers and the quays.
 var ladders := Ladders.new()
+## Where else the trees must not grow: [point, radius] (the sights of the
+## region, RegionSights.clear_of), set before `build`.
+var more_clear: Array[Array] = []
 
 var _noise := FastNoiseLite.new()
 var _cliff_noise := FastNoiseLite.new()
@@ -560,7 +563,7 @@ func _plant_trees() -> void:
             middles.append(region.place(town.place))
     # Where the sights stand, by squares of 50 m, to keep the trees off them.
     var cleared := {}
-    for spot: Array in sights.clear + towns.clear:
+    for spot: Array in sights.clear + towns.clear + more_clear:
         var at: Vector2 = spot[0]
         var square := Vector2i(floori(at.x / 50.0), floori(at.y / 50.0))
         if not cleared.has(square):

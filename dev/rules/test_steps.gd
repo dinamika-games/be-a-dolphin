@@ -93,14 +93,6 @@ func _initialize() -> void:
     world = _play(data, "duck", duck.steps)
     _check(world.picked("toy_duck") == 1, "%d ducks found, not 1" % world.picked("toy_duck"))
 
-    # PLACEHOLDER(mission-assets): every draft still listed has its file (a
-    # made model replaces it under the same name).
-    for file in Models.PLACEHOLDERS:
-        _check(
-            ResourceLoader.exists("%s/%s%s.glb" % [Models.DIRECTORY, Models.MISSIONS, file]),
-            "no model %s%s.glb" % [Models.MISSIONS, file]
-        )
-
     print("steps: %d failures" % failures)
     quit(1 if failures > 0 else 0)
 

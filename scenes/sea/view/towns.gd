@@ -35,6 +35,10 @@ const DETAIL_FOLDER := "res://assets/textures/towns"
 ## The models whose box is not the shape of their walls (L-shaped, in rows,
 ## built onto others), which get no quoins (house.gdshader).
 const NOT_BOXES := ["corner", "pair", "row", "attached", "stair", "shed"]
+## The models whose atlas is painted as it is, not the grid of swatches of
+## Lošinj's (house.gdshader, `swatches`): the kits of Istria, Dalmatia and
+## Korčula and their landmarks.
+const PAINTED := ["istrian_", "dalmatian_", "korcula_"]
 ## The map of the towns seen from above (ground_map): metres a pixel, the
 ## room left around the houses of a town (metres), how wide the atlas of the
 ## towns may grow (pixels), and the height that fills its green channel.
@@ -422,6 +426,8 @@ static func _material(model: String, mesh: Mesh) -> ShaderMaterial:
     var mask := "%s/%s_plaster_mask.png" % [HOUSES, model]
     if ResourceLoader.exists(mask):
         material.set_shader_parameter("plaster", load(mask))
+    if PAINTED.any(func(kit: String) -> bool: return model.begins_with(kit)):
+        material.set_shader_parameter("swatches", false)
     var box := mesh.get_aabb()
     material.set_shader_parameter("low", box.position)
     material.set_shader_parameter("high", box.end)

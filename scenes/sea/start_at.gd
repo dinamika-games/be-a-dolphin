@@ -105,7 +105,7 @@ static func place(world: World, what: String, small_life: SmallLife) -> void:
         away = 5.0
     elif Models.MISSION_THINGS.has(what):
         # A thing of a mission (the yellow duck), laid ahead of Mira: to look at
-        # its model, a PLACEHOLDER(mission-assets) until the made one comes.
+        # its model.
         target = world.region.to_sea(world.swimmer.position + world.swimmer.forward() * 14.0, 4.0)
         world.things.append(Thing.new(what, what, target))
         # Not so near that she picks it up at once.

@@ -161,6 +161,7 @@ func _ready() -> void:
     _weather.draw(world.weather, 0.0)
     var islands := Islands.new()
     islands.more_stairs = Vets.stairs_of(world)
+    islands.more_clear = RegionSights.clear_of(world.data, world.region)
     add_child(islands)
     islands.build(world.region)
     add_child(_night)

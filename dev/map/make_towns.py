@@ -90,6 +90,92 @@ KITS: Dict[str, Dict[str, List[str]]] = {
             "village_house_w5_s1_shed",
         ],
     },
+    # The kits made for Istria, Dalmatia and Korčula (2026-12-27): one atlas
+    # for all three, the Istrian houses plastered, the others bare stone.
+    "istrian": {
+        "front": [
+            "istrian_house_w5_s3",
+            "istrian_house_w7_s4",
+            "istrian_house_w9_s3",
+            "istrian_house_w8_s2",
+            "istrian_house_w12_s3",
+            "istrian_house_corner_w8_s3",
+        ],
+        "back": [
+            "istrian_house_w5_s3",
+            "istrian_house_w7_s4",
+            "istrian_house_w9_s3",
+            "istrian_house_w8_s2",
+            "istrian_house_corner_w8_s3",
+            "village_house_w6_s1",
+        ],
+    },
+    "istrian_village": {
+        "front": [
+            "istrian_house_w8_s2",
+            "istrian_house_w9_s3",
+            "istrian_house_w5_s3",
+            "istrian_house_corner_w8_s3",
+            "village_house_w7_s2",
+            "village_house_w9_s2",
+        ],
+        "back": [
+            "istrian_house_w8_s2",
+            "village_house_w6_s1",
+            "village_house_w7_s2",
+            "village_house_w9_s2",
+            "village_house_w12_s2",
+            "village_house_w5_s1_shed",
+        ],
+    },
+    "dalmatian": {
+        "front": [
+            "dalmatian_house_w6_s2",
+            "dalmatian_house_w8_s2",
+            "dalmatian_house_w8_s3",
+            "dalmatian_house_w10_s3",
+            "dalmatian_house_corner_w9_s3",
+        ],
+        "back": [
+            "dalmatian_house_w5_s1",
+            "dalmatian_house_w6_s2",
+            "dalmatian_house_w8_s2",
+            "dalmatian_house_w8_s3",
+            "dalmatian_house_w10_s3",
+            "dalmatian_house_corner_w9_s3",
+        ],
+    },
+    "dalmatian_village": {
+        "front": [
+            "dalmatian_house_w6_s2",
+            "dalmatian_house_w8_s2",
+            "dalmatian_house_w8_s3",
+            "dalmatian_house_corner_w9_s3",
+            "dalmatian_house_w5_s1",
+        ],
+        "back": [
+            "dalmatian_house_w5_s1",
+            "dalmatian_house_w6_s2",
+            "dalmatian_house_w8_s2",
+            "dalmatian_house_w8_s3",
+        ],
+    },
+    "korcula": {
+        "front": [
+            "korcula_house_w6_s3",
+            "korcula_house_w7_s4",
+            "korcula_house_w10_s3",
+            "dalmatian_house_w8_s3",
+            "dalmatian_house_corner_w9_s3",
+        ],
+        "back": [
+            "korcula_house_w6_s3",
+            "korcula_house_w7_s4",
+            "korcula_house_w10_s3",
+            "dalmatian_house_w6_s2",
+            "dalmatian_house_w8_s3",
+        ],
+    },
     "susak": {
         "front": [
             "susak_house_w6_s2",
@@ -134,7 +220,31 @@ PALETTES: Dict[str, List[str]] = {
         "#d9c08c",  # ochre
     ],
     "susak": ["#ffffff"],
+    # Istria: warm ochre, terracotta red, pale pink, cream and faded green.
+    "istrian": [
+        "#d9a650",  # ochre
+        "#c9724f",  # terracotta red
+        "#e3b8a8",  # pale pink
+        "#ecdcb8",  # cream
+        "#b4bd96",  # faded green
+        "#e6c88a",  # straw
+    ],
+    "istrian_village": [
+        "#ecdcb8",  # cream
+        "#e3cfa2",  # pale ochre
+        "#e3b8a8",  # pale pink
+        "#f0ebe0",  # white
+        "#d9a650",  # ochre
+    ],
+    # Bare stone, the few plastered houses cream or white.
+    "dalmatian": ["#ece4d0", "#f0ebe0", "#e6dcc8"],
+    "dalmatian_village": ["#ece4d0", "#f0ebe0", "#e6dcc8"],
+    "korcula": ["#ece4d0", "#e6dcc8"],
 }
+
+#: The styles of the towns (tall houses, their storeys guessed as Lošinj's
+#: harbour houses); the others are villages.
+TOWN_STYLES = {"losinj", "istrian", "dalmatian", "korcula"}
 
 #: The towns: their middle (longitude, latitude), the style, the boxes of
 #: their buildings (south, west, north, east), how far around the middle they
@@ -144,9 +254,9 @@ PALETTES: Dict[str, List[str]] = {
 #: region they are in (without one: Lošinj). A town's name is the place of the
 #: region it stands by.
 #:
-#: PLACEHOLDER(town-houses): the towns of Istria (with Banjole and Volme),
-#: the Kornati and Šibenik (with Grebaštica) are built of the kits of Lošinj
-#: until their own kits exist (expected 2026-12-24).
+#: The towns of Istria are built of the Istrian kit (Rovinj and Pula of the
+#: town houses, the villages lower), those of Dalmatia of the Dalmatian, the
+#: old town of Korčula of its own.
 TOWNS: Dict[str, dict] = {
     "veli_losinj": {
         "middle": (14.5015, 44.5215),
@@ -216,13 +326,12 @@ TOWNS: Dict[str, dict] = {
         "houses": 45,
         "landmarks": [("unije_st_andrew", 712271205)],
     },
-    # Vis and Dubrovnik (chapter 3). PLACEHOLDER(town-houses): Lošinj's kits;
-    # Komiža's Kaštel, the walls of Dubrovnik, Lovrijenac and the monastery
+    # Vis and Dubrovnik (chapter 3), of the Dalmatian kit; Komiža's Kaštel, the walls of Dubrovnik, Lovrijenac and the monastery
     # of Mljet stand as sights of their regions (RegionSights).
     "komiza": {
         "region": "vis",
         "middle": (16.0920, 43.0440),
-        "style": "village",
+        "style": "dalmatian_village",
         "boxes": {"komiza": (43.038, 16.085, 43.050, 16.100)},
         "reach": 600.0,
         "houses": 70,
@@ -231,7 +340,7 @@ TOWNS: Dict[str, dict] = {
     "vis_town": {
         "region": "vis",
         "middle": (16.1880, 43.0610),
-        "style": "losinj",
+        "style": "dalmatian",
         "boxes": {"vis_town": (43.055, 16.178, 43.067, 16.200)},
         "reach": 800.0,
         "houses": 80,
@@ -240,7 +349,7 @@ TOWNS: Dict[str, dict] = {
     "pomena": {
         "region": "dubrovnik",
         "middle": (17.3445, 42.7870),
-        "style": "village",
+        "style": "dalmatian_village",
         "boxes": {"pomena": (42.784, 17.339, 42.790, 17.349)},
         "reach": 300.0,
         "houses": 15,
@@ -250,7 +359,7 @@ TOWNS: Dict[str, dict] = {
     "mali_ston_bay": {
         "region": "dubrovnik",
         "middle": (17.6963, 42.8383),
-        "style": "village",
+        "style": "dalmatian_village",
         "boxes": {"ston": (42.834, 17.690, 42.842, 17.702)},
         "reach": 450.0,
         "houses": 35,
@@ -259,7 +368,7 @@ TOWNS: Dict[str, dict] = {
     "lopud": {
         "region": "dubrovnik",
         "middle": (17.9420, 42.6880),
-        "style": "village",
+        "style": "dalmatian_village",
         "boxes": {"lopud": (42.684, 17.936, 42.692, 17.948)},
         "reach": 450.0,
         "houses": 30,
@@ -268,7 +377,7 @@ TOWNS: Dict[str, dict] = {
     "dubrovnik_old_harbour": {
         "region": "dubrovnik",
         "middle": (18.1100, 42.6405),
-        "style": "losinj",
+        "style": "dalmatian",
         "boxes": {"dubrovnik": (42.636, 18.104, 42.645, 18.118)},
         "reach": 500.0,
         "houses": 100,
@@ -277,7 +386,7 @@ TOWNS: Dict[str, dict] = {
     "gruz": {
         "region": "dubrovnik",
         "middle": (18.0880, 42.6600),
-        "style": "losinj",
+        "style": "dalmatian",
         "boxes": {"gruz": (42.655, 18.080, 42.665, 18.095)},
         "reach": 600.0,
         "houses": 50,
@@ -286,17 +395,17 @@ TOWNS: Dict[str, dict] = {
     "cavtat": {
         "region": "dubrovnik",
         "middle": (18.2185, 42.5820),
-        "style": "village",
+        "style": "dalmatian_village",
         "boxes": {"cavtat": (42.578, 18.212, 42.586, 18.225)},
         "reach": 450.0,
         "houses": 40,
         "landmarks": [],
     },
-    # Istria and Brijuni. PLACEHOLDER(town-houses): Lošinj's kits.
+    # Istria and Brijuni, of the Istrian kit.
     "fazana": {
         "region": "istria",
         "middle": (13.8030, 44.9275),
-        "style": "village",
+        "style": "istrian_village",
         "boxes": {"fazana": (44.921, 13.797, 44.933, 13.812)},
         "reach": 550.0,
         "houses": 45,
@@ -305,7 +414,7 @@ TOWNS: Dict[str, dict] = {
     "brijuni": {
         "region": "istria",
         "middle": (13.7640, 44.9145),
-        "style": "village",
+        "style": "istrian_village",
         "boxes": {"brijuni": (44.906, 13.760, 44.918, 13.778)},
         "reach": 900.0,
         "houses": 15,
@@ -314,7 +423,7 @@ TOWNS: Dict[str, dict] = {
     "pula": {
         "region": "istria",
         "middle": (13.8430, 44.8725),
-        "style": "losinj",
+        "style": "istrian",
         "boxes": {"pula": (44.862, 13.834, 44.882, 13.853)},
         "reach": 900.0,
         "houses": 100,
@@ -323,7 +432,7 @@ TOWNS: Dict[str, dict] = {
     "rovinj": {
         "region": "istria",
         "middle": (13.6330, 45.0820),
-        "style": "losinj",
+        "style": "istrian",
         "boxes": {"rovinj": (45.076, 13.627, 45.088, 13.645)},
         "reach": 650.0,
         "houses": 100,
@@ -332,7 +441,7 @@ TOWNS: Dict[str, dict] = {
     "medulin": {
         "region": "istria",
         "middle": (13.9320, 44.8190),
-        "style": "village",
+        "style": "istrian_village",
         "boxes": {"medulin": (44.812, 13.924, 44.826, 13.942)},
         "reach": 550.0,
         "houses": 40,
@@ -343,7 +452,7 @@ TOWNS: Dict[str, dict] = {
     "banjole": {
         "region": "istria",
         "middle": (13.8610, 44.8220),
-        "style": "village",
+        "style": "istrian_village",
         "boxes": {"banjole": (44.8185, 13.8500, 44.8320, 13.8715)},
         "reach": 650.0,
         "houses": 40,
@@ -352,19 +461,18 @@ TOWNS: Dict[str, dict] = {
     "volme": {
         "region": "istria",
         "middle": (13.8740, 44.8200),
-        "style": "village",
+        "style": "istrian_village",
         "boxes": {"volme": (44.8150, 13.8715, 44.8250, 13.8860)},
         "reach": 450.0,
         "houses": 25,
         "landmarks": [],
     },
-    # The Kornati, and Šibenik and the Krka. PLACEHOLDER(town-houses): Lošinj's
-    # kits; the fortress of St Nicholas and the cathedral of St James stand as
+    # The Kornati, and Šibenik and the Krka, of the Dalmatian kit; the fortress of St Nicholas and the cathedral of St James stand as
     # sights of the region (RegionSights).
     "sali": {
         "region": "kornati",
         "middle": (15.1650, 43.9375),
-        "style": "village",
+        "style": "dalmatian_village",
         "boxes": {"sali": (43.932, 15.156, 43.943, 15.172)},
         "reach": 700.0,
         "houses": 45,
@@ -373,7 +481,7 @@ TOWNS: Dict[str, dict] = {
     "sibenik": {
         "region": "sibenik",
         "middle": (15.8910, 43.7350),
-        "style": "losinj",
+        "style": "dalmatian",
         "boxes": {"sibenik": (43.728, 15.884, 43.742, 15.900)},
         "reach": 700.0,
         "houses": 100,
@@ -382,7 +490,7 @@ TOWNS: Dict[str, dict] = {
     "zlarin": {
         "region": "sibenik",
         "middle": (15.8365, 43.6975),
-        "style": "village",
+        "style": "dalmatian_village",
         "boxes": {"zlarin": (43.692, 15.830, 43.702, 15.843)},
         "reach": 500.0,
         "houses": 35,
@@ -391,7 +499,7 @@ TOWNS: Dict[str, dict] = {
     "prvic": {
         "region": "sibenik",
         "middle": (15.7995, 43.7250),
-        "style": "village",
+        "style": "dalmatian_village",
         "boxes": {"prvic": (43.720, 15.793, 43.729, 15.806)},
         "reach": 450.0,
         "houses": 30,
@@ -400,7 +508,7 @@ TOWNS: Dict[str, dict] = {
     "krapanj": {
         "region": "sibenik",
         "middle": (15.9165, 43.6730),
-        "style": "village",
+        "style": "dalmatian_village",
         "boxes": {"krapanj": (43.669, 15.911, 43.677, 15.922)},
         "reach": 350.0,
         "houses": 30,
@@ -410,27 +518,33 @@ TOWNS: Dict[str, dict] = {
     "grebastica": {
         "region": "sibenik",
         "middle": (15.9620, 43.6345),
-        "style": "village",
+        "style": "dalmatian_village",
         "boxes": {"grebastica": (43.6290, 15.9480, 43.6440, 15.9760)},
         "reach": 600.0,
         "houses": 40,
         "landmarks": [],
     },
-    # Korčula. PLACEHOLDER(town-houses): Lošinj's kits stand in for the dense
-    # old town of Korčula on its peninsula until its own houses exist.
+    # Korčula: its old town on its peninsula of its own kit, the villages of
+    # the Dalmatian.
     "korcula_town": {
         "region": "korcula",
         "middle": (17.1360, 42.9615),
-        "style": "losinj",
+        "style": "korcula",
         "boxes": {"korcula_town": (42.9560, 17.1270, 42.9660, 17.1450)},
         "reach": 600.0,
         "houses": 90,
-        "landmarks": [],
+        "landmarks": [
+            # Round towers of the walls: Kula Bokar and the Large Governor's
+            # Tower (not the tower of All Saints: St Mark's, a sight of the
+            # region, stands there in the game).
+            ("korcula_wall_tower", 189342375),
+            ("korcula_wall_tower", 583979912),
+        ],
     },
     "lumbarda": {
         "region": "korcula",
         "middle": (17.1700, 42.9250),
-        "style": "village",
+        "style": "dalmatian_village",
         "boxes": {"lumbarda": (42.9200, 17.1600, 42.9310, 17.1800)},
         "reach": 500.0,
         "houses": 35,
@@ -439,7 +553,7 @@ TOWNS: Dict[str, dict] = {
     "vela_luka": {
         "region": "korcula",
         "middle": (16.7140, 42.9620),
-        "style": "village",
+        "style": "dalmatian_village",
         "boxes": {"vela_luka": (42.9570, 16.7000, 42.9680, 16.7260)},
         "reach": 600.0,
         "houses": 45,
@@ -448,7 +562,7 @@ TOWNS: Dict[str, dict] = {
     "orebic": {
         "region": "korcula",
         "middle": (17.1780, 42.9745),
-        "style": "village",
+        "style": "dalmatian_village",
         "boxes": {"orebic": (42.9700, 17.1650, 42.9800, 17.1900)},
         "reach": 600.0,
         "houses": 40,
@@ -764,7 +878,7 @@ def storeys_of(tags: Dict[str, str], style: str, area: float, front: bool) -> in
     levels = tags.get("building:levels", "")
     if levels.isdigit() and int(levels) > 0:
         return min(int(levels), 5)
-    if style == "losinj":
+    if style in TOWN_STYLES:
         return 4 if area > 220 else 3 if (front or area > 110) else 2
     if style == "susak":
         return 1 if area < 35 else 2

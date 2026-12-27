@@ -292,7 +292,7 @@ func _step_drifters(dt: float) -> void:
     if drifters.step(dt, time, swimmer, region) and swimmer.wobble <= 0.0:
         swimmer.bump()
         event("stung", {"at": swimmer.position})
-        care.hurt(self, Care.STING_HURTS)
+        care.hurt(self, Care.STING_HURTS, "sting")
         if not talk.talked_to.has("stung"):
             talk.talked_to["stung"] = time
             remark("", tr("Ouch! A mauve stinger. Swim around the jellyfish, or leap over them."))
@@ -311,8 +311,7 @@ func _step_weevers() -> void:
     if not swimmer.is_leaping() and drifters.weever_near(at, Drifters.WEEVER_REACH) >= 0:
         count("weever_stings")
         event("weever", {"at": at})
-        remark("", tr("Ouch! The spines of a weever! {mira} is badly hurt."), 6.0)
-        care.hurt(self, Care.WEEVER_HURTS)
+        care.hurt(self, Care.WEEVER_HURTS, "weever")
     elif (
         drifters.weever_near(at, Drifters.WEEVER_WARNS) >= 0
         and time - float(talk.talked_to.get("weever", -1000.0)) > 60.0

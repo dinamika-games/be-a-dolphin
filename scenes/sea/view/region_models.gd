@@ -6,8 +6,6 @@ extends RefCounted
 ## `Models.make` looks here for an id that is not in `Models.FILES` (DESIGN.md,
 ## section 18).
 
-# PLACEHOLDER(mission-assets): Kirnja, Vranka, the tuna, the net, the green
-# boat, the mussel boat and the sponge divers' boat are draft models.
 const FILES := {
     "kirnja": "missions/dusky_grouper",
     "vranka": "missions/mediterranean_shag",
@@ -25,9 +23,6 @@ const FILES := {
     "sailing_sibenik": "boats/sailboat_01_cruising_sloop",
     "nina": "wooden_pasara_1",
     # Chapter 3: Vis and Biševo, Dubrovnik and Mljet.
-    # PLACEHOLDER(mission-assets): Medi, Sokolica, the devil ray, the sunfish,
-    # the fin whale, Murina, the falkuša, the kayaks, the carrack, the pilot
-    # boat and the cruise ship are draft models.
     "medi": "missions/monk_seal",
     "sokolica": "missions/eleonoras_falcon",
     "devil_ray": "missions/devil_ray",
@@ -51,13 +46,11 @@ const FILES := {
     "lopud_ferry": "boats/ferry_07_coastal_passenger_ferry",
     "sailing_dubrovnik": "boats/sailboat_05_racing_sloop",
     "dubrovnik_fishing": "fishing_boat",
-    # Korčula. PLACEHOLDER(mission-assets): the boat of the windsurf school
-    # (the pilot boat) and the stone barge of Vrnik (the mussel boat) are
-    # draft models.
+    # Korčula.
     "kate": "wooden_pasara_1",
     "korcula_ferry": "boats/ferry_07_coastal_passenger_ferry",
-    "viganj_boat": "missions/pilot_boat",
-    "vrnik_barge": "missions/mussel_boat",
+    "viganj_boat": "missions/windsurf_school_boat",
+    "vrnik_barge": "missions/stone_barge",
     "korcula_divers": "research_boat",
     "vela_luka_fisher": "wooden_gajeta_1",
     "vela_turtle": "kora_turtle",

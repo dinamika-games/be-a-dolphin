@@ -260,7 +260,7 @@ near = Vector2(1968.0, -202.0)
 
 [sub_resource type="Resource" id="Sight_0"]
 script = ExtResource("7_s")
-model = "landmarks/osor_cathedral_and_bell_tower"
+model = "landmarks/korcula_st_mark_cathedral"
 place = "korcula_town"
 inland = 22.0
 along = 0.0
@@ -268,7 +268,7 @@ size = 24.0
 
 [sub_resource type="Resource" id="Sight_1"]
 script = ExtResource("7_s")
-model = "landmarks/nerezine_franciscan_monastery"
+model = "landmarks/badija_franciscan_monastery"
 place = "badija"
 inland = 16.0
 along = 0.0

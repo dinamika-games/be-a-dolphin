@@ -225,7 +225,7 @@ errand · ch 1 · losinj: cikat · giver `sailing_3` · rep 4 · 20 xp / 6 · on
 1. `collect` thing=toy_duck, place=cikat, count=1, spread=70: "Find the yellow duck in the bay of Čikat."
 2. `swim_to` character=sailing_3: "Bring the duck to the sailing boat." → sailing_3: "Look who brought it back! She says thank you, and she will never drop it again. Well. Maybe again."
 
-New: `toy_duck` (`assets/models/missions/toy_duck.glb`, a placeholder draft for now: `PLACEHOLDER(mission-assets)`, see `assets/models/missions/README.md`). The giver is `sailing_3`, the sloop at home in Čikat (`sailing_5` sails far out, between the Susak shelf and Unije).
+New: `toy_duck` (`assets/models/missions/toy_duck.glb`, made; see `assets/models/missions/README.md`). The giver is `sailing_3`, the sloop at home in Čikat (`sailing_5` sails far out, between the Susak shelf and Unije).
 
 ### 43. The glowing sea · `the_glowing_sea`
 errand · ch 1 · losinj: veli_losinj_out, rovenska · giver `luna` · rep 6, weather night · 20 xp / 6 · once
@@ -1479,7 +1479,7 @@ errand · ch 2 · sibenik: grebastica · giver `nina` · rep 12, after `the_spon
 
 ## Korčula: beyond the plan
 
-Eight errands added after the plan (2026-12-26), numbered after it, in a region of their own between Vis and Dubrovnik: `korcula` (Korčula town on its peninsula, Badija and the islets before it, Lumbarda and the beach of Pržina, Vela Luka in its long bay, Proizd, and the channel to Orebić and Viganj on Pelješac). The routes start west of Proizd to Vis and south-east of Lumbarda to Dubrovnik; Vis has its route to Korčula east of Ravnik, Dubrovnik north-west of Pomena. Maestral, Kate and her grandmother, the school boat of Viganj, the stone barge of Vrnik, the divers of Lumbarda, old Ante of Vela Luka and a young loggerhead are new. The towns (Korčula, Lumbarda, Vela Luka, Orebić) are Lošinj's houses (PLACEHOLDER(town-houses)); Osor's cathedral stands in for St Mark's and Nerezine's monastery for Badija's (PLACEHOLDER(korcula-landmarks)).
+Eight errands added after the plan (2026-12-26), numbered after it, in a region of their own between Vis and Dubrovnik: `korcula` (Korčula town on its peninsula, Badija and the islets before it, Lumbarda and the beach of Pržina, Vela Luka in its long bay, Proizd, and the channel to Orebić and Viganj on Pelješac). The routes start west of Proizd to Vis and south-east of Lumbarda to Dubrovnik; Vis has its route to Korčula east of Ravnik, Dubrovnik north-west of Pomena. Maestral, Kate and her grandmother, the school boat of Viganj, the stone barge of Vrnik, the divers of Lumbarda, old Ante of Vela Luka and a young loggerhead are new. The towns are made houses (Korčula its own, Lumbarda, Vela Luka and Orebić the Dalmatian stone houses); St Mark's cathedral and Badija's monastery are made models.
 
 ### 204. The island between · `the_island_between`
 errand · ch 3 · dubrovnik → korcula: korcula_town, peljesac_channel · giver `mljet_rangers` · rep 14, after `pero_follows_the_ships` · opens `korcula` · 60 xp / 4 · once

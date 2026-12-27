@@ -9,7 +9,9 @@ shader_type spatial;
 // some, a little difference from house to house.
 // The plaster (white in the mask) is painted in the colour of the house, which
 // comes with each instance of the multimesh (its alpha: how much; 0 keeps the
-// atlas).
+// atlas). An atlas painted as it is (`swatches` off: the kits of Istria,
+// Dalmatia and Korčula) keeps its own colours, the plaster of its mask painted;
+// only the weather and the shade are laid on it.
 
 #include "res://scenes/sea/view/town_map.gdshaderinc"
 
@@ -35,6 +37,8 @@ const vec3 LUMA = vec3(0.2126, 0.7152, 0.0722);
 
 uniform sampler2D atlas : source_color, filter_linear_mipmap, repeat_disable;
 uniform sampler2D plaster : hint_default_black, filter_linear_mipmap, repeat_disable;
+// Whether the atlas is the grid of swatches (or painted as it is).
+uniform bool swatches = true;
 // The textures of the detail, their mean colour, and how many metres of a
 // wall or a roof each covers.
 uniform sampler2D plaster_detail : source_color, filter_linear_mipmap, repeat_enable;
@@ -97,6 +101,10 @@ void fragment() {
 	float cell = floor(float(textureSize(atlas, 0).x) / 5.0);
 	vec2 at = min(floor(UV * float(textureSize(atlas, 0).x) / cell), vec2(4.0));
 	int kind = int(at.x + at.y * 5.0);
+	if (!swatches) {
+		// The plaster, or what the atlas paints (none of the kinds below).
+		kind = texture(plaster, UV).r > 0.5 ? 0 : 99;
+	}
 
 	// Far off, where its detail would be a pixel or less, a house keeps only
 	// its colours (a weak card pays for every lookup of every pixel).

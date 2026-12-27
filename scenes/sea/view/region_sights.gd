@@ -5,12 +5,33 @@ extends Node3D
 ## the landmarks seen from the sea, the things on its shores and in its
 ## water. Each stands by the coast nearest its place, inland or out at sea,
 ## facing the sea, its longest side drawn as long as the data says.
-##
-## PLACEHOLDER(mission-assets): the models of assets/models/missions/ are
-## drafts (Models.PLACEHOLDERS); recheck the sizes in the data with the made ones.
 
 ## They are drawn this far (the haze hides them past Sea.FOG_END).
 const DRAWN_TO := 900.0
+
+
+## Where the sights of `data` stand, for the trees to keep off them
+## (Islands.more_clear): [where, how far around].
+static func clear_of(data: RegionData, region: Region) -> Array[Array]:
+    var spots: Array[Array] = []
+    for sight in data.sights:
+        if region.has_place(sight.place) and sight.inland > 0.0:
+            spots.append([spot_of(sight, region)[0], sight.size * 0.6 + 2.0])
+    return spots
+
+
+## Where a sight stands, and the way out to sea from it: [where, out].
+static func spot_of(sight: SightData, region: Region) -> Array:
+    var at := region.place(sight.place)
+    # Onto the coast nearest the place.
+    for step in 40:
+        var off := region.distance(at)
+        if absf(off) < 0.5:
+            break
+        at -= region.away_from_coast(at) * off
+    var out := region.away_from_coast(at)
+    at += Vector2(-out.y, out.x) * sight.along - out * sight.inland
+    return [at, out]
 
 
 func build(data: RegionData, islands: Islands) -> void:
@@ -19,15 +40,9 @@ func build(data: RegionData, islands: Islands) -> void:
         var path := "%s/%s.glb" % [Models.DIRECTORY, sight.model]
         if not region.has_place(sight.place) or not ResourceLoader.exists(path):
             continue
-        var at := region.place(sight.place)
-        # Onto the coast nearest the place.
-        for step in 40:
-            var off := region.distance(at)
-            if absf(off) < 0.5:
-                break
-            at -= region.away_from_coast(at) * off
-        var out := region.away_from_coast(at)
-        at += Vector2(-out.y, out.x) * sight.along - out * sight.inland
+        var spot := spot_of(sight, region)
+        var at: Vector2 = spot[0]
+        var out: Vector2 = spot[1]
         var model: Node3D = (load(path) as PackedScene).instantiate()
         var box := AABB()
         for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D"):
