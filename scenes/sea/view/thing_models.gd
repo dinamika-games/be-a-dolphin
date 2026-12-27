@@ -35,17 +35,19 @@ const FILM_SHADER := preload("res://scenes/sea/view/film.gdshader")
 const FLOATER_SHADER := preload("res://scenes/sea/view/floater.gdshader")
 
 ## The treasures which have a model of their own: the file, its scale (a bell
-## of 30 cm is made larger, so that it can be seen from afar) and whether it
-## lies on its side.
+## of 30 cm is made larger, so that it can be seen from afar), whether it
+## lies on its side and, for an upright one, how deep it sits (metres; else 8 %
+## of its scale, as the bell).
 const TREASURES := {
     "amphora": ["amphora", 1.0, true],
     "bell": ["ship_bell", 2.0, false],
     "anchor": ["anchor", 1.0, true],
     "box": ["sailor_box", 2.0, false],
-    # The coins of chapter 3 (2-3 cm), drawn as large as a plate.
-    "issa_coin": ["missions/issa_coin", 20.0, false],
-    "korkyra_coin": ["missions/korkyra_coin", 20.0, false],
-    "ragusa_coin": ["missions/ragusa_coin", 20.0, false],
+    # The coins of chapter 3 (2-3 cm), drawn as large as a plate, and only
+    # a few millimetres thick as made: just under the water, tilted out of it.
+    "issa_coin": ["missions/issa_coin", 20.0, false, 0.04],
+    "korkyra_coin": ["missions/korkyra_coin", 20.0, false, 0.04],
+    "ragusa_coin": ["missions/ragusa_coin", 20.0, false, 0.04],
 }
 
 ## The models of the missions 42 to 200 (M1 to M44) and those asked after them
@@ -92,7 +94,8 @@ static func thing(kind: String, id := "") -> Node3D:
             else:
                 # Upright and tilted, its top above the water.
                 model.rotation = Vector3(0.3, 0.6, 0.2)
-                model.position = Vector3(0.0, -0.08 * size, 0.0)
+                var sink: float = TREASURES[id][3] if TREASURES[id].size() > 3 else 0.08 * size
+                model.position = Vector3(0.0, -sink, 0.0)
             root.add_child(model)
             var glint := Models.shape_part(
                 Models.sphere_mesh(),
@@ -128,6 +131,17 @@ static func thing(kind: String, id := "") -> Node3D:
             found.position = Vector3(0.0, -0.6, 0.0)
             found.rotation.y = float(absi(hash(id)) % 628) / 100.0
             root.add_child(found)
+            # A glint on it, as on a treasure: under the water the metal shows
+            # little more than the sky it mirrors, and it must be found.
+            var sparkle := Models.shape_part(
+                Models.sphere_mesh(),
+                Color(1, 1, 0.95),
+                Vector3(0, -0.52, 0),
+                Vector3(0.08, 0.08, 0.08),
+                root
+            )
+            (sparkle.material_override as StandardMaterial3D).emission_enabled = true
+            (sparkle.material_override as StandardMaterial3D).emission = Color(1.0, 1.0, 0.9)
             return root
         # A lost spoon or ring on the sand, glinting.
         var glint := Models.shape_part(
