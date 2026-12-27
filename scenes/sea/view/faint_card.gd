@@ -19,6 +19,8 @@ const MODELS := {
     "sting": "jellyfish",
 }
 const BRONZE := Color(0.78, 0.55, 0.28)
+## The made propeller (assets/models/missions/), when it exists.
+const PROPELLER := "missions/propeller"
 
 var _viewport := SubViewport.new()
 var _stage := Node3D.new()
@@ -127,9 +129,19 @@ func _fit(model: Node3D) -> void:
     model.position = -box.get_center() * model.scale
 
 
-## A boat's three-bladed bronze propeller on its shaft, facing the camera.
+## A boat's three-bladed bronze propeller on its shaft, facing the camera:
+## the made one (its shaft along Z, its hub on the axis), else one built here.
 func _propeller() -> Node3D:
     var holder := Node3D.new()
+    var path := "%s/%s.glb" % [Models.DIRECTORY, PROPELLER]
+    if ResourceLoader.exists(path):
+        var model := (load(path) as PackedScene).instantiate() as Node3D
+        holder.add_child(model)
+        _fit(model)
+        # It spins about the hub: only centred along the shaft.
+        model.position.x = 0.0
+        model.position.y = 0.0
+        return holder
     var metal := StandardMaterial3D.new()
     metal.albedo_color = BRONZE
     metal.metallic = 0.85

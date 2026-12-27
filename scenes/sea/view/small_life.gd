@@ -276,7 +276,7 @@ func _build_weevers() -> void:
         if not ResourceLoader.exists(path):
             return
         var model: Node3D = (load(path) as PackedScene).instantiate()
-        Models.over_water(model, CREVICE_SHADER)
+        WaterModels.over_water(model, CREVICE_SHADER)
         var at := drifters.weevers[k]
         var low := 0.0
         var high := 0.0
@@ -326,7 +326,7 @@ func _build_crevices() -> void:
             if best == Vector2.INF:
                 continue
             var deep := region.depth(best)
-            var crevice := Models.sunken(file)
+            var crevice := WaterModels.sunken(file)
             var out := region.away_from_coast(best)
             crevice.position = Vector3(best.x, bed_y(best) - 0.1, -best.y)
             crevice.rotation.y = atan2(out.x, -out.y) + rng.randf_range(-0.6, 0.6)
@@ -353,7 +353,7 @@ func _build_homes() -> void:
         var cave := creature.kind == "eel"
         var file := CAVE if cave else ROCK
         var made := Models.made_mesh(file)
-        var home := Models.sunken(file)
+        var home := WaterModels.sunken(file)
         if made == null or home == null:
             continue
         var size := CAVE_SIZE if cave else ROCK_SIZE

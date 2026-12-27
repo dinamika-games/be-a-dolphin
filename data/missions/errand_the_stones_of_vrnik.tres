@@ -7,7 +7,7 @@
 
 [sub_resource type="Resource" id="Res_1"]
 script = ExtResource("3_s")
-thing = "crate"
+thing = "chisel_box"
 place = "vrnik"
 count = 3
 spread = 55.0

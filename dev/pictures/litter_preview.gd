@@ -1,6 +1,6 @@
 extends SceneTree
 
-## Look at every piece of litter (Models.LITTERS) close up, to judge how it
+## Look at every piece of litter (ThingModels.LITTERS) close up, to judge how it
 ## moves with the water: a sheet of frames, a row for each, seen from low
 ## over a plain, half clear sea surface.
 ##
@@ -21,7 +21,7 @@ func _initialize() -> void:
         quit(1)
         return
     var viewports: Array[SubViewport] = []
-    for k in Models.LITTERS.size():
+    for k in ThingModels.LITTERS.size():
         viewports.append(_stage(k))
     var every := float(args[1]) if args.size() > 1 else 0.3
     var sheet := Image.create(CELL * COLUMNS, CELL * viewports.size(), false, Image.FORMAT_RGBA8)
@@ -69,14 +69,14 @@ func _stage(k: int) -> SubViewport:
     # Litter is picked by a hash of its id: find an id for each.
     var id := ""
     for attempt in 10000:
-        if hash(str(attempt)) % Models.LITTERS.size() == k:
+        if hash(str(attempt)) % ThingModels.LITTERS.size() == k:
             id = str(attempt)
             break
-    var piece := Models.thing("litter", id)
+    var piece := ThingModels.thing("litter", id)
     viewport.add_child(piece)
     var camera := Camera3D.new()
     camera.fov = 40.0
-    var size: float = Models.LITTERS[k][2]
+    var size: float = ThingModels.LITTERS[k][2]
     viewport.add_child(camera)
     camera.look_at_from_position(Vector3(0.0, size * 0.9, size * 1.9), Vector3.ZERO)
     return viewport

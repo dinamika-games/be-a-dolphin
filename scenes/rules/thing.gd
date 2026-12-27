@@ -5,7 +5,7 @@ extends RefCounted
 ## to bring to somebody, a thing of a mission, or small life laid only to be
 ## counted (CollectStep, `stays`).
 
-## "litter", "treasure", or a thing of a mission (Models.MISSION_THINGS).
+## "litter", "treasure", or a thing of a mission (ThingModels.MISSION_THINGS).
 var kind := ""
 ## The treasure's id; for the others their kind.
 var id := ""

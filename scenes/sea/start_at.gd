@@ -10,7 +10,7 @@ extends RefCounted
 ## weever ("weever"),
 ## lobster ("lobster") or sea fan ("gorgonian"), or a child just fallen off a
 ## sailing boat ("castaway"), a thing of a mission ("toy_duck",
-## Models.MISSION_THINGS), facing it; or fainted ("vet"); or swimming towards
+## ThingModels.MISSION_THINGS), facing it; or fainted ("vet"); or swimming towards
 ## the start of the migration route to a region, which is open ("route:<region>",
 ## Journey).
 static func place(world: World, what: String, small_life: SmallLife) -> void:
@@ -103,7 +103,7 @@ static func place(world: World, what: String, small_life: SmallLife) -> void:
             if thing.kind == "litter" and (target == Vector2.INF or nearer):
                 target = at
         away = 5.0
-    elif Models.MISSION_THINGS.has(what):
+    elif ThingModels.MISSION_THINGS.has(what):
         # A thing of a mission (the yellow duck), laid ahead of Mira: to look at
         # its model.
         target = world.region.to_sea(world.swimmer.position + world.swimmer.forward() * 14.0, 4.0)

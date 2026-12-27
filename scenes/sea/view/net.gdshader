@@ -19,8 +19,10 @@ uniform float alpha_cut = 0.0;
 // The netting lets light through (the models give it as emission).
 uniform float glow = 0.0;
 uniform bool hanging = true;
-// The top of the net (the floats) and its half length, in the model's metres.
+// The top of the net (the floats), its bottom and its half length, in the
+// model's metres.
 uniform float top = 4.3;
+uniform float bottom = 0.0;
 uniform float half_length = 10.0;
 // How far the netting flutters and bellies out, at its most (metres).
 uniform float flutter = 0.6;
@@ -35,7 +37,7 @@ void vertex() {
 	// Each net its own time, by where it is.
 	float own = MODEL_MATRIX[3].x * 0.37 + MODEL_MATRIX[3].z * 0.23;
 	if (hanging) {
-		float down = clamp((top - v.y) / top, 0.0, 1.0);
+		float down = clamp((top - v.y) / max(top - bottom, 0.01), 0.0, 1.0);
 		float weight = down * (1.0 - 0.3 * down);
 		float along = clamp(v.x / half_length, -1.0, 1.0);
 		float tied = 0.35 + 0.65 * (1.0 - along * along);

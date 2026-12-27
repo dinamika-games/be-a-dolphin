@@ -68,7 +68,7 @@ func _render(path: String) -> void:
         viewport.add_child(person)
         var speed := 2.5 if row == 3 else 0.0
         for frame in COLUMNS:
-            Models.swim(person, "person", 3.0 + frame * STEP, speed)
+            CreatureMotion.swim(person, "person", 3.0 + frame * STEP, speed)
             await process_frame
             await process_frame
             await RenderingServer.frame_post_draw

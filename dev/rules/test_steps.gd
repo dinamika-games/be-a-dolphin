@@ -7,7 +7,7 @@ extends SceneTree
 ## it), and things only counted, not taken (CollectStep.take: the seahorses
 ## and the pen shells of the meadow stay, things laid to be counted go when
 ## the step ends), and the yellow duck found and brought to its sailing boat
-## (a thing of a mission with a model, Models.MISSION_THINGS): run with
+## (a thing of a mission with a model, ThingModels.MISSION_THINGS): run with
 ## `godot --headless --path . --script dev/rules/test_steps.gd`.
 
 const Invariants := preload("res://dev/rules/invariants.gd")

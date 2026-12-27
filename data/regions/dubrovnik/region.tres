@@ -327,7 +327,7 @@ model = "missions/mussel_farm"
 place = "mali_ston_bay"
 inland = -30.0
 size = 30.0
-sink = 1.5
+sink = 0.1
 
 [sub_resource type="Resource" id="Resource_fish36"]
 script = ExtResource("3_s")

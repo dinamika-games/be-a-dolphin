@@ -8,6 +8,10 @@ extends Node3D
 
 ## They are drawn this far (the haze hides them past Sea.FOG_END).
 const DRAWN_TO := 900.0
+## The sights that hang in the water from a line of floats and move with it
+## (net.gdshader, as a fishing net): how far they flutter and belly out (in
+## the metres of the model; the socks of mussels are heavy).
+const HANGING := {"missions/mussel_farm": {"flutter": 0.2, "belly": 0.35}}
 
 
 ## Where the sights of `data` stand, for the trees to keep off them
@@ -55,7 +59,12 @@ func build(data: RegionData, islands: Islands) -> void:
         # The made models face +Z: their front to the sea.
         holder.rotation.y = atan2(out.x, -out.y) + sight.turn
         model.scale = Vector3.ONE * scale
-        model.position.y = -box.position.y * scale
+        # On land it stands on its bottom; afloat (out at sea), the made
+        # models have their waterline at their origin, what hangs under it
+        # in the water.
+        model.position.y = -box.position.y * scale if sight.inland >= 0.0 else 0.0
+        if HANGING.has(sight.model):
+            WaterModels.moving_net(model, true, HANGING[sight.model])
         holder.add_child(model)
         for mesh: GeometryInstance3D in model.find_children("*", "GeometryInstance3D"):
             mesh.visibility_range_end = DRAWN_TO

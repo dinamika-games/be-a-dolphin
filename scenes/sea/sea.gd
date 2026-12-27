@@ -559,7 +559,7 @@ func _build_nets() -> void:
                 break
             at += world.region.away_from_coast(at) * 5.0
         var out := world.region.away_from_coast(at)
-        var net := Models.fishing_net()
+        var net := WaterModels.fishing_net()
         if net == null:
             return
         net.position = Vector3(at.x, 0.0, -at.y)
@@ -569,7 +569,7 @@ func _build_nets() -> void:
         # A marker buoy at each end, as the fishermen mark their nets.
         var along := Vector2(-out.y, out.x) * (NET_LENGTH * 0.5 + 1.0)
         for end: Vector2 in [at + along, at - along]:
-            var buoy := Models.marker_buoy()
+            var buoy := WaterModels.marker_buoy()
             if buoy != null:
                 buoy.position += Vector3(end.x, 0.0, -end.y)
                 add_child(buoy)
@@ -583,7 +583,7 @@ func _build_wrecks() -> void:
         # (The place first: a wreck made and not added would never be freed.)
         if not world.region.has_place(place):
             continue
-        var wreck := Models.sunken(wreck_of[0])
+        var wreck := WaterModels.sunken(wreck_of[0])
         if wreck == null:
             continue
         var at := world.region.place(place)
@@ -607,13 +607,13 @@ func _build_wrecks() -> void:
         wreck.rotation.y = atan2(out.x, -out.y) + float(wreck_of[3])
         add_child(wreck)
         for beside: Array in BESIDE_WRECKS.get(wreck_of[0], []):
-            var thing := Models.sunken(beside[0])
+            var thing := WaterModels.sunken(beside[0])
             if thing != null:
                 thing.position = beside[1]
                 thing.scale = Vector3.ONE * float(beside[2])
                 thing.rotation = beside[3]
                 wreck.add_child(thing)
-        var buoy := Models.marker_buoy()
+        var buoy := WaterModels.marker_buoy()
         if buoy != null:
             buoy.position += Vector3(at.x + 4.0, 0.0, -at.y)
             add_child(buoy)
@@ -652,7 +652,7 @@ func _circle_vultures(dt: float) -> void:
         # Along the circle, leaning into it.
         vulture.look_at(vulture.position + Vector3(-sin(angle), 0.0, cos(angle)), Vector3.UP)
         vulture.rotate_object_local(Vector3.FORWARD, -0.35)
-        Models.swim(vulture, "vulture", time, 0.0)
+        CreatureMotion.swim(vulture, "vulture", time, 0.0)
 
 
 func _draw_mira(dt: float) -> void:
@@ -716,7 +716,7 @@ func _make_view(creature: Creature) -> Node3D:
         if creature.kind == "eel":
             # On the bottom: drawn over the water, veiled by it, as the crevices
             # are, and larger, as the small life is.
-            Models.over_water(model, SmallLife.CREVICE_SHADER)
+            WaterModels.over_water(model, SmallLife.CREVICE_SHADER)
             model.scale *= EEL_SIZE
     view.set_meta("close", creature.kind != "dolphin" or _is_close(creature))
     model.name = "Model"
@@ -815,12 +815,12 @@ func _pose_view(creature: Creature, view: Node3D, dt: float) -> void:
     if _octopuses.has(creature):
         var near := creature.position.distance_to(world.swimmer.position) < 40.0
         (_octopuses[creature] as OctopusMotion).follow(creature.hiding > 0.0, near, _frame, dt)
-    elif creature.kind in ["turtle", "eel", "shark", "gull", "octopus", "person"]:
-        Models.swim(model, creature.kind, Time.get_ticks_msec() / 1000.0, creature.speed)
+    elif creature.kind in ["turtle", "eel", "shark", "gull", "octopus", "person", "fish"]:
+        CreatureMotion.swim(model, creature.kind, Time.get_ticks_msec() / 1000.0, creature.speed)
     if creature.kind == "boat":
-        Models.rock(view, creature, world.time)
+        CreatureMotion.rock(view, creature, world.time)
         if creature.id.begins_with("sailing"):
-            Models.swim(model, "boat", Time.get_ticks_msec() / 1000.0, creature.speed)
+            CreatureMotion.swim(model, "boat", Time.get_ticks_msec() / 1000.0, creature.speed)
     var shell := view.get_node("Shell") as Node3D
     var errand := view.get_node("Errand") as Node3D
     for marker: Node3D in [shell, errand]:
@@ -892,7 +892,7 @@ func _draw_things() -> void:
             # Litter has no name of its own: which piece it is, by its place in the list.
             id = str(k)
         if k >= _thing_views.size() or str(_thing_views[k].get_meta("kind", "")) != kind + id:
-            var view := Models.thing(kind, id)
+            var view := ThingModels.thing(kind, id)
             view.set_meta("kind", kind + id)
             add_child(view)
             if k < _thing_views.size():
