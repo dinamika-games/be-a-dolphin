@@ -3,7 +3,8 @@ extends SceneTree
 ## The boats (Boats): every boat goes round its route, none stuck on a coast;
 ## a boat under way that runs into Mira sends her to the veterinarian; a
 ## boat at rest does not, nor one she leaps over; she is warned of a boat
-## coming at her; and the bot gets out of the way of one: run with
+## coming at her; the ski boats tow on open water clear of the missions'
+## places; and the bot gets out of the way of one: run with
 ## `godot --headless --path . --script dev/rules/test_boats.gd`.
 
 const Invariants := preload("res://dev/rules/invariants.gd")
@@ -13,18 +14,65 @@ const ROUTE_TIME := 3600.0
 ## ... and moves this far (metres) in this long, at least.
 const STALL_DISTANCE := 30.0
 const STALL_TIME := 180.0
+## A ski boat's lane (the line between the places of its route) keeps this far
+## from the coast, and this far from every other place of its region (where
+## the missions send Mira: a fast boat there would cut her while she waits).
+const TOW_LANE_CLEAR := 25.0
+const TOW_LANE_AWAY := 60.0
 
 var failures := 0
 
 
 func _initialize() -> void:
     var data: RegionData = load("res://data/regions/losinj/region.tres")
+    _check_tow_lanes()
     _check_routes(data)
     _check_hit(data)
     _check_rest_and_leap(data)
     _check_bot(data)
     print("boats: %d failures" % failures)
     quit(1 if failures > 0 else 0)
+
+
+## Each ski boat (Watersports) tows on open water, along a straight lane clear
+## of the coast, far from every other place of its region.
+func _check_tow_lanes() -> void:
+    var lanes := 0
+    for region_id in Regions.ids():
+        var data := Regions.data(region_id)
+        var region: Region = null
+        for spec in data.characters:
+            if not (spec.id.begins_with("ski_boat") or spec.id.begins_with("wakeboard_boat")):
+                continue
+            lanes += 1
+            if region == null:
+                region = Region.load_region(region_id)
+            _check(
+                spec.kind == "boat" and spec.route.size() == 2,
+                "%s: a boat with two places" % spec.id
+            )
+            if spec.route.size() != 2:
+                continue
+            var a := region.place(spec.route[0])
+            var b := region.place(spec.route[1])
+            _check(
+                (
+                    region.clear_line(a, b, TOW_LANE_CLEAR)
+                    and region.distance(a) >= TOW_LANE_CLEAR
+                    and region.distance(b) >= TOW_LANE_CLEAR
+                ),
+                "%s: its lane comes nearer the coast than %.0f m" % [spec.id, TOW_LANE_CLEAR]
+            )
+            for place: String in region.places:
+                if place in spec.route or place.begins_with("fish_"):
+                    continue
+                var at := region.place(place)
+                var near := Geometry2D.get_closest_point_to_segment(at, a, b).distance_to(at)
+                _check(
+                    near >= TOW_LANE_AWAY,
+                    "%s: its lane passes %.0f m from %s" % [spec.id, near, place]
+                )
+    _check(lanes >= 5, "only %d ski boats" % lanes)
 
 
 ## Each boat goes round its route and never sticks on a coast (it sails

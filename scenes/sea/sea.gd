@@ -134,6 +134,7 @@ var _vultures: Array[Node3D] = []
 var _vulture_centre := Vector3.ZERO
 ## The fish (FishViews).
 var _fish := FishViews.new()
+var _watersports := Watersports.new()
 var _small_life: SmallLife
 ## The rigged octopuses among the characters (Oki), by creature.
 var _octopuses: Dictionary = {}
@@ -200,6 +201,8 @@ func _ready() -> void:
     _small_life.build(world)
     for id: String in _small_life.homes:
         seagrass.clear.append(_small_life.homes[id]["at"])
+    add_child(_watersports)
+    _watersports.build(world)
     var vets := Vets.new()
     add_child(vets)
     vets.build(world, islands, camera)
@@ -380,6 +383,7 @@ func _process(delta: float) -> void:
     if split != null:
         split.draw(dt)
     _draw_creatures(dt)
+    _watersports.draw(dt, _views, camera)
     _fish.draw(world.fish, world.swimmer.position)
     _small_life.draw(dt)
     _draw_things()

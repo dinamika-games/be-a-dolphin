@@ -386,6 +386,19 @@ place = "fish_33"
 count = 6
 radius = 18.0
 
+[sub_resource type="Resource" id="Character_wakeboard_boat_istria"]
+script = ExtResource("2_s")
+id = "wakeboard_boat_istria"
+name = "A wakeboard boat"
+kind = "boat"
+home = "medulin_ski_west"
+route = Array[String](["medulin_ski_west", "medulin_ski_east"])
+length = 6.5
+beam = 2.4
+colour = Color(1, 1, 1, 1)
+cruise = 9.0
+top = 11.0
+
 [resource]
 script = ExtResource("1_s")
 id = "istria"
@@ -414,7 +427,7 @@ gorgonians = Dictionary[String, int]({
 "kamenjak": 8,
 "porer": 5
 })
-characters = Array[ExtResource("2_s")]([SubResource("Character_jadra"), SubResource("Character_perla"), SubResource("Character_turtle_hospital"), SubResource("Character_istria_divers"), SubResource("Character_lim_farmer"), SubResource("Character_brijuni_boat"), SubResource("Character_istria_fishing"), SubResource("Character_sailing_istria_1"), SubResource("Character_sailing_istria_2"), SubResource("Character_istria_ferry"), SubResource("Character_bepo")])
+characters = Array[ExtResource("2_s")]([SubResource("Character_jadra"), SubResource("Character_perla"), SubResource("Character_turtle_hospital"), SubResource("Character_istria_divers"), SubResource("Character_lim_farmer"), SubResource("Character_brijuni_boat"), SubResource("Character_istria_fishing"), SubResource("Character_sailing_istria_1"), SubResource("Character_sailing_istria_2"), SubResource("Character_istria_ferry"), SubResource("Character_bepo"), SubResource("Character_wakeboard_boat_istria")])
 grounds = Array[ExtResource("3_s")]([SubResource("Res_11"), SubResource("Res_12"), SubResource("Res_13"), SubResource("Res_14"), SubResource("Res_15"), SubResource("Res_16"), SubResource("Res_17"), SubResource("Res_18"), SubResource("Res_19"), SubResource("Res_20"), SubResource("Resource_fish11"), SubResource("Resource_fish16"), SubResource("Resource_fish26"), SubResource("Resource_fish31"), SubResource("Resource_fish33")])
 treasures = Array[ExtResource("4_s")]([SubResource("Res_21"), SubResource("Res_22")])
 towns = Array[ExtResource("5_s")]([SubResource("Town_pula"), SubResource("Town_rovinj"), SubResource("Town_fazana"), SubResource("Town_medulin"), SubResource("Town_brijuni"), SubResource("Town_banjole"), SubResource("Town_volme")])

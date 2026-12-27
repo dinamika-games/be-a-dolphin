@@ -65,6 +65,12 @@ const FILES := {
     "bepo": "wooden_pasara_2",
     # The divers of the museum of Lošinj (Čikat).
     "divers": "wooden_gajeta_1",
+    # The ski boats, which tow a water skier or a wakeboarder (Watersports).
+    "ski_boat_losinj": "watersports/watersports_towboat",
+    "ski_boat_korcula": "watersports/watersports_towboat",
+    "ski_boat_sibenik": "watersports/watersports_towboat",
+    "wakeboard_boat_istria": "watersports/watersports_towboat",
+    "wakeboard_boat_dubrovnik": "watersports/watersports_towboat",
 }
 
 ## The height of the waterline above the origin of a made model (in the

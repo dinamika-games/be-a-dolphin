@@ -274,6 +274,19 @@ inland = 16.0
 along = 0.0
 size = 26.0
 
+[sub_resource type="Resource" id="Character_ski_boat_korcula"]
+script = ExtResource("2_s")
+id = "ski_boat_korcula"
+name = "A ski boat"
+kind = "boat"
+home = "przina_ski_west"
+route = Array[String](["przina_ski_west", "przina_ski_east"])
+length = 6.5
+beam = 2.4
+colour = Color(1, 1, 1, 1)
+cruise = 10.0
+top = 12.0
+
 [resource]
 script = ExtResource("1_s")
 id = "korcula"
@@ -302,7 +315,7 @@ exits = Dictionary[String, String]({
 "vis": "route_vis",
 "dubrovnik": "route_dubrovnik"
 })
-characters = Array[ExtResource("2_s")]([SubResource("Character_maestral"), SubResource("Character_kate"), SubResource("Character_korcula_ferry"), SubResource("Character_viganj_boat"), SubResource("Character_vrnik_barge"), SubResource("Character_korcula_divers"), SubResource("Character_vela_luka_fisher"), SubResource("Character_vela_turtle"), SubResource("Character_sailing_korcula"), SubResource("Character_korcula_fishing")])
+characters = Array[ExtResource("2_s")]([SubResource("Character_maestral"), SubResource("Character_kate"), SubResource("Character_korcula_ferry"), SubResource("Character_viganj_boat"), SubResource("Character_vrnik_barge"), SubResource("Character_korcula_divers"), SubResource("Character_vela_luka_fisher"), SubResource("Character_vela_turtle"), SubResource("Character_sailing_korcula"), SubResource("Character_korcula_fishing"), SubResource("Character_ski_boat_korcula")])
 grounds = Array[ExtResource("3_s")]([SubResource("Ground_0"), SubResource("Ground_1"), SubResource("Ground_2"), SubResource("Ground_3"), SubResource("Ground_4"), SubResource("Ground_5"), SubResource("Ground_6"), SubResource("Ground_7"), SubResource("Ground_8"), SubResource("Ground_9")])
 treasures = Array[ExtResource("4_s")]([SubResource("Treasure_korkyra_coin")])
 towns = Array[ExtResource("5_s")]([SubResource("Town_korcula_town"), SubResource("Town_lumbarda"), SubResource("Town_vela_luka"), SubResource("Town_orebic")])

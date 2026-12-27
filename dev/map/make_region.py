@@ -99,6 +99,12 @@ REGIONS: Dict[str, dict] = {
         # The places of the missions (longitude, latitude); a place on land
         # is moved out to the sea in front of its coast.
         "places": {
+            # The water sports (Models.WATERSPORTS): the stretch the ski boat tows
+            # its skier or wakeboarder up and down, clear of the missions' places,
+            # and where the windsurfers sail.
+            "cikat_ski_south": (14.42143, 44.52491),
+            "cikat_ski_north": (14.43457, 44.54109),
+            "cikat_windsurf": (14.43992, 44.53600),
             # Fishing grounds where the hunger walk found Mira running empty.
             "fish_64": (14.23822, 44.65982),
             # Fishing grounds where the hunger walk found Mira running empty.
@@ -222,6 +228,12 @@ REGIONS: Dict[str, dict] = {
             ((13.86300, 44.81252), 16.0),
         ],
         "places": {
+            # The water sports (Models.WATERSPORTS): the stretch the ski boat tows
+            # its skier or wakeboarder up and down, clear of the missions' places,
+            # and where the windsurfers sail.
+            "medulin_ski_west": (13.92672, 44.79883),
+            "medulin_ski_east": (13.96632, 44.79883),
+            "premantura_windsurf": (13.89739, 44.79961),
             "brijuni": (13.7730, 44.9100),
             # The footprints on the south shore of Veli Brijun, near the harbour.
             "brijuni_footprints": (13.7770, 44.9015),
@@ -380,6 +392,12 @@ REGIONS: Dict[str, dict] = {
             "Krapanj": [(15.9139, 43.6734)],
         },
         "places": {
+            # The water sports (Models.WATERSPORTS): the stretch the ski boat tows
+            # its skier or wakeboarder up and down, clear of the missions' places,
+            # and where the windsurfers sail.
+            "solaris_ski_south": (15.90646, 43.67900),
+            "solaris_ski_north": (15.89354, 43.69519),
+            "jadrija_windsurf": (15.85000, 43.72351),
             # Before the fortress, at the sea end of the channel.
             "st_nicholas_fortress": (15.8500, 43.7190),
             "st_anthony_channel": (15.8660, 43.7262),
@@ -537,6 +555,11 @@ REGIONS: Dict[str, dict] = {
             "Šipan": [(17.88, 42.725)],
         },
         "places": {
+            # The water sports (Models.WATERSPORTS): the stretch the ski boat tows
+            # its skier or wakeboarder up and down, clear of the missions' places,
+            # and where the windsurfers sail.
+            "lapad_ski_south": (18.05673, 42.64631),
+            "lapad_ski_north": (18.04686, 42.67338),
             # Fishing grounds where the hunger walk found Mira running empty.
             "fish_61": (17.77264, 42.71420),
             # Fishing grounds where the hunger walk found Mira running empty.
@@ -609,6 +632,12 @@ REGIONS: Dict[str, dict] = {
             "Ošjak": [(16.6880, 42.9690)],
         },
         "places": {
+            # The water sports (Models.WATERSPORTS): the stretch the ski boat tows
+            # its skier or wakeboarder up and down, clear of the missions' places,
+            # and where the windsurfers sail.
+            "przina_ski_west": (17.15586, 42.90500),
+            "przina_ski_east": (17.19414, 42.90500),
+            "viganj_windsurf": (17.09117, 42.97961),
             # Before the old town on its peninsula, and its harbours.
             "korcula_town": (17.1355, 42.9640),
             "korcula_east_harbour": (17.1420, 42.9600),

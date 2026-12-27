@@ -311,6 +311,19 @@ along = 30.0
 size = 24.0
 sink = 0.1
 
+[sub_resource type="Resource" id="Character_ski_boat_sibenik"]
+script = ExtResource("2_s")
+id = "ski_boat_sibenik"
+name = "A ski boat"
+kind = "boat"
+home = "solaris_ski_south"
+route = Array[String](["solaris_ski_south", "solaris_ski_north"])
+length = 6.5
+beam = 2.4
+colour = Color(1, 1, 1, 1)
+cruise = 10.0
+top = 12.0
+
 [resource]
 script = ExtResource("1_s")
 id = "sibenik"
@@ -346,7 +359,7 @@ gorgonians = Dictionary[String, int]({
 exits = Dictionary[String, String]({
 "kornati": "route_kornati"
 })
-characters = Array[ExtResource("2_s")]([SubResource("Character_stina"), SubResource("Character_zora"), SubResource("Character_bodo"), SubResource("Character_vranka"), SubResource("Character_lada"), SubResource("Character_mussel_farmer"), SubResource("Character_krapanj_divers"), SubResource("Character_sibenik_ferry"), SubResource("Character_sailing_sibenik"), SubResource("Character_nina")])
+characters = Array[ExtResource("2_s")]([SubResource("Character_stina"), SubResource("Character_zora"), SubResource("Character_bodo"), SubResource("Character_vranka"), SubResource("Character_lada"), SubResource("Character_mussel_farmer"), SubResource("Character_krapanj_divers"), SubResource("Character_sibenik_ferry"), SubResource("Character_sailing_sibenik"), SubResource("Character_nina"), SubResource("Character_ski_boat_sibenik")])
 grounds = Array[ExtResource("3_s")]([SubResource("Res_10"), SubResource("Res_11"), SubResource("Res_12"), SubResource("Res_13"), SubResource("Res_14"), SubResource("Res_15"), SubResource("Res_16"), SubResource("Res_17"), SubResource("Res_18"), SubResource("Res_19"), SubResource("Res_19b"), SubResource("Res_19c")])
 treasures = Array[ExtResource("4_s")]([SubResource("Res_20")])
 towns = Array[ExtResource("5_s")]([SubResource("Town_sibenik"), SubResource("Town_zlarin"), SubResource("Town_prvic"), SubResource("Town_krapanj"), SubResource("Town_grebastica")])
