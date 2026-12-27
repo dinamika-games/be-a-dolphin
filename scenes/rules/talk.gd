@@ -90,6 +90,38 @@ func update_shells(world: World) -> void:
         creature.shell = world.runner.shell_of(id, step)
 
 
+## Every offer open now, by whom it is given (TODO.md, item 8: the job
+## board): [{"giver", "title", "group", "story", "distance"}], the nearest
+## first. It reads the shells the world set this step (Talk.update_shells).
+func open_offers(world: World) -> Array[Dictionary]:
+    var result: Array[Dictionary] = []
+    var step := world.reputation.step()
+    for id: String in world.characters:
+        var creature: Creature = world.characters[id]
+        if creature.shell == "" or not creature.present:
+            continue
+        var mission := world.runner.offer_from(id, step)
+        if mission == null:
+            continue
+        (
+            result
+            . append(
+                {
+                    "giver": id,
+                    "title": mission.title,
+                    "group": mission.group,
+                    "story": mission.story,
+                    "distance": creature.position.distance_to(world.swimmer.position),
+                }
+            )
+        )
+    result.sort_custom(
+        func(a: Dictionary, b: Dictionary) -> bool:
+            return float(a["distance"]) < float(b["distance"])
+    )
+    return result
+
+
 ## Stopping near somebody with a shell, or somebody who greets, starts a conversation.
 func maybe_talk(world: World) -> void:
     # Not while somebody is talking, nor with a conversation waiting its turn

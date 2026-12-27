@@ -332,6 +332,25 @@ def harbour(args: argparse.Namespace) -> bool:
     )
 
 
+# The systems of TODO.md (closer to GTA2), each with its rule test: they
+# react to each other, set off chains, keep scores and lay things to find.
+SYSTEM_TESTS = [
+    "dev/rules/test_reactions.gd",
+    "dev/rules/test_chains.gd",
+    "dev/rules/test_activities.gd",
+    "dev/rules/test_finds.gd",
+    "dev/rules/test_traffic.gd",
+    "dev/rules/test_groups.gd",
+]
+
+
+def systems(args: argparse.Namespace) -> bool:
+    ok = True
+    for script in SYSTEM_TESTS:
+        ok &= run_and_show([args.godot, "--headless", "--path", ".", "--script", script])
+    return ok
+
+
 def castaway(args: argparse.Namespace) -> bool:
     # A child fallen off each sailing boat, at stops all along its route, is
     # rescued by the bot (the rescue counts only beside the boat).
@@ -524,6 +543,7 @@ STEPS: Dict[str, Callable[[argparse.Namespace], bool]] = {
     "boats": boats,
     "weather": weather,
     "harbour": harbour,
+    "systems": systems,
     "castaway": castaway,
     "homes": homes,
     "invariants": invariants,

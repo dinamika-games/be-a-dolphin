@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_m"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_m"]
+[ext_resource type="Script" path="res://scenes/missions/steps/leap_step.gd" id="s_leap"]
+
+[sub_resource type="Resource" id="Step_0"]
+script = ExtResource("s_leap")
+place = "rovenska"
+count = 4
+within = 40.0
+objective = "Leap for the people of Veli Lošinj in the bay of Rovenska: {count} leaps."
+speaker = "yellow_boat"
+done_lines = Array[String](["The old harbour cheered! Veli Lošinj says you are its dolphin now."])
+
+[resource]
+script = ExtResource("1_m")
+id = "a_show_for_veli_losinj"
+title = "A show for Veli Lošinj"
+story = false
+giver = "yellow_boat"
+reputation = 3
+region = "losinj"
+group = "veli_losinj"
+requires_liking = 1
+rival = "a_show_for_mali_losinj"
+offer = Array[String](["Tonight is the feast of Veli Lošinj, by the bay of Rovenska.", "Will you leap for the people there? Mali Lošinj wants you too: you can only be at one!"])
+xp = 22
+reputation_points = 3
+again_after = 400.0
+steps = Array[ExtResource("2_m")]([SubResource("Step_0")])

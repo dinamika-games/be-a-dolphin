@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_m"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_m"]
+[ext_resource type="Script" path="res://scenes/missions/steps/herd_step.gd" id="s_herd"]
+
+[sub_resource type="Resource" id="Step_0"]
+script = ExtResource("s_herd")
+fish = "sardine"
+count = 10
+from = "fish_23"
+to = "east_sea"
+objective = "Herd the sardines to the fishermen's nets in the channel."
+speaker = "fishing_boat"
+done_lines = Array[String](["Our nets are full, and we only took what we need. Thank you, {mira}!"])
+
+[resource]
+script = ExtResource("1_m")
+id = "sardines_for_the_nets"
+title = "Sardines for the nets"
+story = false
+giver = "fishing_boat"
+reputation = 3
+region = "losinj"
+group = "fishermen"
+requires_liking = 1
+rival = "sardines_for_the_reserve"
+offer = Array[String](["A big shoal of sardines swims between the islands, and our nets are empty.", "Herd it to our nets in the channel! But the rangers want that shoal too: whom will you help?"])
+xp = 24
+reputation_points = 4
+again_after = 400.0
+steps = Array[ExtResource("2_m")]([SubResource("Step_0")])

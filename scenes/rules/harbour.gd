@@ -80,7 +80,8 @@ func is_showing() -> bool:
 
 func step(world: World, dt: float) -> void:
     var was := marks()
-    heat = maxf(0.0, heat - dt / COOLS)
+    # The rangers near the fishermen's boat calm them twice as fast (Rangers).
+    heat = maxf(0.0, heat - dt / COOLS * (2.0 if world.rangers.calms(world) else 1.0))
     if was > 0 and marks() == 0:
         _grumbled = false
         world.event("harbour_calm", {})
@@ -115,6 +116,15 @@ func notice(world: World, happened: Dictionary) -> void:
         "rescued":
             _like(world, SAILORS, 3)
             _like(world, FISHERMEN, 2)
+        "mission_done":
+            # Work done for the fishermen or the sailors (Mission.group).
+            var group := str(happened.get("group", ""))
+            if fondness.has(group):
+                _like(world, group, 3)
+        "pod_leap":
+            # A dolphin of a glad pod leaps beside her show (PodMood).
+            if is_showing():
+                show_score += SHOW_POINTS
         "bow_ride":
             _like(world, SAILORS, 1)
             _show_deed(world)

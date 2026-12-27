@@ -65,6 +65,15 @@ const FILES := {
     "bepo": "wooden_pasara_2",
     # The divers of the museum of Lošinj (Čikat).
     "divers": "wooden_gajeta_1",
+    # The traffic (Traffic): kayaks, divers, and its boats.
+    "kayak": "missions/sea_kayak",
+    "diver": "castaway",
+    "bather": "castaway",
+    "traffic_dive_boat": "wooden_gajeta_1",
+    "traffic_motor_boat": "missions/pilot_boat",
+    "traffic_lampara": "fishing_boat",
+    # The patrol boat of the marine park's rangers (Rangers).
+    "rangers": "missions/ranger_boat",
     # The ski boats, which tow a water skier or a wakeboarder (Watersports).
     "ski_boat_losinj": "watersports/watersports_towboat",
     "ski_boat_korcula": "watersports/watersports_towboat",

@@ -19,6 +19,17 @@ extends Resource
 ## other pod). The missions of a pod come in the order of their numbers.
 @export var pod := ""
 @export var standing := 1
+## A group that gives the errand (TODO.md, item 8): "fishermen", "sailors",
+## "rangers" or a town (its place); done, the group likes Mira more.
+@export var group := ""
+## The group must like her this much first (World.liking: 0 not at all, 1
+## fond, 2 more, 3 most).
+@export var requires_liking := 0
+## A mission (by its id) that asks for the opposite (the fishermen want the
+## shoal by their nets, the rangers want it in the reserve): taking one closes
+## the other for MissionRunner.RIVAL_REST seconds; each names the other, or
+## one names the other and the runner pairs them.
+@export var rival := ""
 ## A mission (by its id) that must be done before this one is offered; for a
 ## story mission too (it waits for it).
 @export var after := ""

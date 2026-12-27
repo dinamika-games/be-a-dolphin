@@ -121,10 +121,12 @@ static func boat_coming(world: World, seconds: float) -> Creature:
 ## A boat under way runs into Mira: she is hurt badly, and goes to the
 ## veterinarian; she is warned before.
 func _collide(world: World) -> void:
-    # Not while she listens to somebody (she cannot swim away then).
+    # Not while she listens to somebody (she cannot swim away then), nor
+    # deep under the keels at a wreck (Dives).
     if (
         world.phase != World.Phase.SWIM
         or world.swimmer.is_leaping()
+        or world.dives.depth > Dives.DEPTH * 0.5
         or world.conversation != null
         or world.care.is_safe()
     ):

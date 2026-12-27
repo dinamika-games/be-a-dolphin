@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_m"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_m"]
+[ext_resource type="Script" path="res://scenes/missions/steps/leap_step.gd" id="s_leap"]
+
+[sub_resource type="Resource" id="Step_0"]
+script = ExtResource("s_leap")
+place = "cikat"
+count = 4
+within = 40.0
+objective = "Leap for the people on the beach of Čikat: {count} leaps."
+speaker = "divers"
+done_lines = Array[String](["The whole beach clapped! Mali Lošinj will talk about you all summer."])
+
+[resource]
+script = ExtResource("1_m")
+id = "a_show_for_mali_losinj"
+title = "A show for Mali Lošinj"
+story = false
+giver = "divers"
+reputation = 3
+region = "losinj"
+group = "mali_losinj"
+requires_liking = 1
+rival = "a_show_for_veli_losinj"
+offer = Array[String](["Tonight is the feast of Mali Lošinj, and everybody is on the beach of Čikat.", "Will you leap for them? Veli Lošinj wants you for its feast too: you can only be at one!"])
+xp = 22
+reputation_points = 3
+again_after = 400.0
+steps = Array[ExtResource("2_m")]([SubResource("Step_0")])

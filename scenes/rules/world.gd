@@ -115,21 +115,40 @@ var caves: Caves
 var weather := Weather.new()
 ## What the people of the harbours think of Mira, and her shows by the boats.
 var harbour := Harbour.new()
+## How Mira's own pod feels, the rangers of the marine park, and what each
+## town thinks of her (TODO.md, item 1).
+var pod_mood := PodMood.new()
+var rangers := Rangers.new()
+var townsfolk := Townsfolk.new()
+## One event setting off the next (TODO.md, item 2).
+var chains := Chains.new()
+## The races, the herding, the frenzies and the wave riding (TODO.md, item 3).
+var activities := Activities.new()
+## The things hidden all over the map, and the dives to the wrecks (TODO.md,
+## item 4).
+var secrets := Secrets.new()
+var dives := Dives.new()
+## The people with routines of their own, by the time of day (TODO.md, item 5).
+var traffic := Traffic.new()
 
 var _swum_for_xp := 0.0
 var _steps := 0
 ## The way by water to the cove, while she swims there by herself.
 var _flee_way := PackedVector2Array()
 var _lap_at := 0
+## How deep the events raised while others are noticed go (World.event).
+var _noticing := 0
 
 
 func _init(region_data: RegionData, missions: Array[Mission], seed_value: int = 1) -> void:
     data = region_data
     rng.seed = seed_value
     weather.seed_value = seed_value
+    chains = Chains.new(seed_value)
     region = Region.load_region(data.id)
     runner = MissionRunner.new(missions)
     runner.region = data.id
+    runner.liking = liking
     var home := region.place(data.home)
     swimmer.position = home
     swimmer.heading = PI
@@ -142,6 +161,12 @@ func _init(region_data: RegionData, missions: Array[Mission], seed_value: int = 
         dolphin.home = home
     runner.pods = pods
     pods.populate(self)
+    rangers.populate(self)
+    townsfolk.populate(self)
+    activities.populate(self)
+    secrets.populate(self)
+    dives.populate(self)
+    traffic.populate(self)
     for ground in data.grounds:
         spawn_shoal(ground.fish, region.place(ground.place), ground.count, false, ground.radius)
     for treasure in data.treasures:
@@ -253,8 +278,19 @@ func step(dt: float, supermans: int, player_bank: float, holding: bool) -> void:
     _step_things()
     _lap("tag, sharks, things")
     boats.step(self, dt)
+    _lap("boats")
     harbour.step(self, dt)
-    _lap("boats, harbour")
+    pod_mood.step(self, dt)
+    rangers.step(self, dt)
+    townsfolk.step(self, dt)
+    _lap("harbour, pod, rangers, towns")
+    chains.step(self, dt)
+    _lap("chains")
+    activities.step(self, dt)
+    secrets.step(self, dt)
+    dives.step(self, dt)
+    traffic.step(self, dt)
+    _lap("activities, finds")
     _find_places()
     runner.step(self, dt)
     _lap("missions")
@@ -336,6 +372,28 @@ func take_events() -> Array[Dictionary]:
 func character(id: String) -> Creature:
     assert(characters.has(id), "no character %s in the region %s" % [id, data.id])
     return characters[id]
+
+
+## How much a group that gives work (Mission.group) likes Mira: 0 not at
+## all, 1 fond, 2 more, 3 most. The fishermen and the sailors by Harbour, the
+## rangers by Rangers, a town (its place) by Townsfolk.
+func liking(group: String) -> int:
+    var have := 0
+    var starts: Array = []
+    match group:
+        Harbour.FISHERMEN, Harbour.SAILORS:
+            have = int(harbour.fondness.get(group, 0))
+            starts = [Harbour.FOND, 10, 20]
+        Rangers.ID:
+            have = rangers.points
+            starts = [Rangers.FOND, 15, 30]
+        _:
+            return townsfolk.step_of(group) if townsfolk.towns.has(group) else 0
+    var result := 0
+    for start: int in starts:
+        if have >= start:
+            result += 1
+    return result
 
 
 ## Whether Mira picked this answer of a choice (ChoiceStep, MissionRunner.flags).
@@ -506,7 +564,7 @@ func update_reputation_ceiling() -> int:
 
 
 func mission_done(mission: Mission) -> void:
-    event("mission_done", {"title": mission.title, "story": mission.story})
+    event("mission_done", {"title": mission.title, "story": mission.story, "group": mission.group})
 
 
 ## The way the arrow points now (Vector2.INF: none), and whether it is vague.
@@ -553,7 +611,19 @@ func count(counter: String, amount: int = 1) -> void:
 func event(kind: String, details: Dictionary = {}) -> void:
     details["kind"] = kind
     events.append(details)
+    # The systems hear each other's events too (a chain: TODO.md, item 2),
+    # but no chain goes on for ever.
+    if _noticing > 4:
+        return
+    _noticing += 1
     harbour.notice(self, details)
+    pod_mood.notice(self, details)
+    rangers.notice(self, details)
+    townsfolk.notice(self, details)
+    chains.notice(self, details)
+    activities.notice(self, details)
+    traffic.notice(self, details)
+    _noticing -= 1
 
 
 # --- Saving -----------------------------------------------------------------------
@@ -653,7 +723,7 @@ func _step_creatures(dt: float) -> void:
         if creature.has_meta("follows_mira"):
             creature.target = swimmer.position - swimmer.forward() * creature.keep
         elif (
-            reputation.step() >= ESCORT_FROM_STEP
+            reputation.step() >= pod_mood.escort_from()
             and creature.kind == "dolphin"
             and creature.id == ""
             and creature.pod == "island"

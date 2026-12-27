@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_m"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_m"]
+[ext_resource type="Script" path="res://scenes/missions/steps/bow_ride_step.gd" id="s_bow_ride"]
+
+[sub_resource type="Resource" id="Step_0"]
+script = ExtResource("s_bow_ride")
+boat = "sailing_1"
+seconds = 10.0
+objective = "Ride the sailing boat's bow wave."
+speaker = "sailing_1"
+done_lines = Array[String](["What a ride! The children on board will talk of nothing else."])
+
+[resource]
+script = ExtResource("1_m")
+id = "ride_with_the_sailors"
+title = "Ride with the sailors"
+story = false
+giver = "sailing_1"
+reputation = 3
+region = "losinj"
+group = "sailors"
+requires_liking = 1
+offer = Array[String](["Our children want to see a dolphin ride our bow wave, just in front of the boat!", "Will you ride with us for a while?"])
+xp = 20
+reputation_points = 3
+again_after = 300.0
+steps = Array[ExtResource("2_m")]([SubResource("Step_0")])

@@ -11,6 +11,8 @@ extends RefCounted
 
 const DIRECTORY := "res://data/missions"
 const MOST_ERRANDS := 2
+## Taking one of two rival errands (Mission.rival) closes the other this long.
+const RIVAL_REST := 300.0
 
 ## Every mission, the story ones by number, then the errands.
 var catalog: Array[Mission] = []
@@ -26,6 +28,11 @@ var flags := PackedStringArray()
 var pods: Pods = null
 ## The region of the world (Mission.region).
 var region := ""
+## How much a group likes Mira (World.liking), set by the world; without it
+## (a runner alone) every group likes her not at all.
+var liking := func(_group: String) -> int: return 0
+## The rivals of each mission (Mission.rival, both ways): id -> [ids].
+var _rivals: Dictionary = {}
 ## The missions that are not stories, by giver: the missions of the pods in
 ## their order, then the errands.
 var _offered_by: Dictionary = {}
@@ -50,6 +57,13 @@ static func load_catalog() -> Array[Mission]:
 
 func _init(missions: Array[Mission]) -> void:
     catalog = missions
+    for mission in catalog:
+        if mission.rival != "":
+            for pair: Array in [[mission.id, mission.rival], [mission.rival, mission.id]]:
+                if not _rivals.has(pair[0]):
+                    _rivals[pair[0]] = []
+                if not (_rivals[pair[0]] as Array).has(pair[1]):
+                    (_rivals[pair[0]] as Array).append(pair[1])
     for numbered: bool in [true, false]:
         for mission in catalog:
             if not mission.story and (mission.number > 0) == numbered:
@@ -165,6 +179,8 @@ func accept(mission: Mission, world: World) -> void:
     if _is_running(mission):
         return
     var run := MissionRun.new(mission)
+    for other: String in _rivals.get(mission.id, []):
+        resting[other] = maxf(float(resting.get(other, 0.0)), RIVAL_REST)
     if mission.story:
         story = run
     else:
@@ -257,7 +273,7 @@ func _is_open(mission: Mission, reputation_step: int) -> bool:
     var elsewhere := mission.region != "" and region != "" and mission.region != region
     if elsewhere or (mission.after != "" and not is_done(mission.after)):
         return false
-    if not is_allowed(mission):
+    if not is_allowed(mission) or not _groups_allow(mission):
         return false
     if mission.pod == "" or pods == null:
         return true
@@ -280,6 +296,17 @@ func _is_open(mission: Mission, reputation_step: int) -> bool:
                 and is_allowed(other)
             ):
                 return false
+    return true
+
+
+## Whether its group likes Mira enough (Mission.requires_liking), and no
+## rival of it (Mission.rival) is running.
+func _groups_allow(mission: Mission) -> bool:
+    if mission.group != "" and int(liking.call(mission.group)) < mission.requires_liking:
+        return false
+    for other: String in _rivals.get(mission.id, []):
+        if _is_running(by_id(other)):
+            return false
     return true
 
 

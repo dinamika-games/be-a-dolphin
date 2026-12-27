@@ -39,6 +39,10 @@ var _picture := TextureRect.new()
 var _map := ImageTexture.new()
 ## The toasts: {"text", "colour", "age"}.
 var _toasts: Array[Dictionary] = []
+## The leaderboard of the last activity run (its "activity_over" event), and
+## how long it has shown.
+var _board := {}
+var _board_age := 0.0
 ## What hurt Mira, shown as she faints.
 var _faint_card := FaintCard.new()
 
@@ -128,12 +132,82 @@ func on_event(event: Dictionary) -> void:
             if event.get("record", false):
                 _toast(tr("Best show: {score}!").format({"score": event["score"]}), GOLD, 2.0)
         "fond":
-            var group := (
-                tr("The fishermen") if event["group"] == Harbour.FISHERMEN else tr("The sailors")
-            )
+            var group := tr("The sailors")
+            if event["group"] == Harbour.FISHERMEN:
+                group = tr("The fishermen")
+            elif event["group"] == Rangers.ID:
+                group = tr("The rangers")
             _toast(tr("{group} like you!").format({"group": group}), SKY, 1.5)
         "fish_tossed":
             _toast(tr("A fish from the fishermen!"), SKY)
+        "secret":
+            _toast(
+                tr("A secret! {found} / {total}").format(
+                    {"found": event["found"], "total": event["total"]}
+                ),
+                GOLD
+            )
+        "bathers_leave":
+            _toast(tr("A shark! The swimmers get out of the water."), Color(1.0, 0.6, 0.5))
+        "secret_bonus":
+            _toast(tr("Explorer bonus!"), GOLD, 2.0)
+        "dive":
+            _toast(tr("Down to the wreck!"), SKY)
+        "dive_find":
+            _toast(tr("A find in the wreck!"), GOLD, 1.5)
+        "activity_ready":
+            _toast(
+                tr("{title}: stay in the ring to start!").format(
+                    {"title": tr(str(event["title"]))}
+                ),
+                GOLD
+            )
+        "activity_start":
+            _toast(tr("Go!"), GOLD, 2.0)
+        "activity_over":
+            _board = event
+            _board_age = 0.0
+            if event.get("record", false):
+                _toast(tr("A new record!"), GOLD, 2.0)
+        "activity_given_up":
+            _toast(tr("The race is over. Try again!"), SKY)
+        "ring":
+            if int(event["left"]) > 0:
+                _toast(tr("{left} rings to go").format({"left": event["left"]}), SKY)
+        "frenzy_catch":
+            if int(event["combo"]) >= 2:
+                _toast(tr("Combo x{combo}!").format({"combo": event["combo"]}), GOLD)
+        "pod_mood":
+            if int(event["face"]) > 0:
+                _toast(tr("The pod is glad!"), SKY, 1.5)
+            elif int(event["face"]) < 0:
+                _toast(tr("The pod is sad."), Color(1.0, 0.6, 0.5))
+        "pod_leap":
+            _toast(tr("The pod leaps with you!"), GOLD)
+        "gulls_gather":
+            _toast(tr("Gulls! They saw the fish."), SKY)
+        "boat_to_gulls":
+            _toast(tr("A fishing boat follows the gulls."), SKY)
+        "pod_scattered":
+            _toast(tr("A fast boat scared the pod!"), Color(1.0, 0.6, 0.5))
+        "storm_litter":
+            _toast(tr("The bura blew litter into the sea."), SKY)
+        "ranger_badge":
+            _toast(tr("A badge from the rangers!"), SKY)
+        "rangers_slow":
+            _toast(tr("The rangers slow the boat down."), SKY)
+        "town_step":
+            _toast(
+                tr("{town}: {name}!").format(
+                    {"town": Townsfolk.title_of(str(event["town"])), "name": tr(str(event["name"]))}
+                ),
+                GOLD,
+                1.5
+            )
+        "town_cheer":
+            _toast(
+                tr("{town} cheers!").format({"town": Townsfolk.title_of(str(event["town"]))}), SKY
+            )
     if world == null:
         return
 
@@ -151,6 +225,7 @@ func _process(delta: float) -> void:
         _picture.visible = true
     else:
         _picture.visible = false
+    _board_age += delta
     for toast in _toasts:
         toast["age"] = float(toast["age"]) + delta
     _toasts = _toasts.filter(func(t: Dictionary) -> bool: return float(t["age"]) < 4.0)
@@ -171,8 +246,12 @@ func _draw() -> void:
     _draw_faint(world)
     _draw_arrow(world)
     _draw_portrait(world)
+    HudSystems.draw_pod_mood(self, world.pod_mood)
     _draw_map(world)
     _draw_harbour(world.harbour)
+    HudSystems.draw_activity(self, world.activities)
+    HudSystems.draw_finds(self, world)
+    HudSystems.draw_job_board(self, world)
     _draw_missions(world)
     _draw_panel()
     _draw_toasts()
@@ -187,7 +266,7 @@ func _draw() -> void:
 # --- Text ------------------------------------------------------------------------
 
 
-func _text(
+func write(
     at: Vector2,
     text: String,
     size: int,
@@ -256,7 +335,7 @@ func _draw_portrait(world: World) -> void:
         )
     # The experience and the reputation, as bars.
     var left := 190.0
-    _text(
+    write(
         Vector2(left, 58.0),
         tr("{name}, level {level}").format(
             {"name": Talk.names()["mira"], "level": world.experience.level}
@@ -265,9 +344,9 @@ func _draw_portrait(world: World) -> void:
         Color.WHITE
     )
     _bar(Rect2(left, 68.0, 300.0, 16.0), world.experience.bar(), SKY)
-    _text(Vector2(left, 122.0), tr(world.reputation.step_name()), 30, GOLD)
+    write(Vector2(left, 122.0), tr(world.reputation.step_name()), 30, GOLD)
     _bar(Rect2(left, 132.0, 300.0, 16.0), world.reputation.bar(), GOLD)
-    _text(
+    write(
         Vector2(left + 310.0, 147.0),
         tr("{step} of 15").format({"step": world.reputation.step()}),
         20,
@@ -275,7 +354,7 @@ func _draw_portrait(world: World) -> void:
     )
     # The points kept for when the story goes on: nothing she earns is lost.
     if world.reputation.saved() > 0:
-        _text(
+        write(
             Vector2(left + 310.0, 126.0),
             tr("+{points} kept").format({"points": world.reputation.saved()}),
             20,
@@ -290,7 +369,7 @@ func _draw_portrait(world: World) -> void:
         if int(world.pods.points.get(pod, 0)) <= 0:
             continue
         var colour: Color = POD_COLOURS[pod]
-        _text(
+        write(
             Vector2(left, y),
             tr("{pod}: {name}").format(
                 {"pod": tr(Pods.TITLES[pod]), "name": tr(world.pods.step_name(pod))}
@@ -301,7 +380,7 @@ func _draw_portrait(world: World) -> void:
         _bar(Rect2(left, y + 6.0, 300.0, 8.0), world.pods.bar(pod), colour)
         y += 36.0
     if world.carrying != "":
-        _text(Vector2(left, y + 4.0), tr("Carrying a treasure"), 22, GOLD)
+        write(Vector2(left, y + 4.0), tr("Carrying a treasure"), 22, GOLD)
 
 
 ## The screen goes dark as Mira faints, and light again by the veterinarian;
@@ -324,7 +403,7 @@ func _draw_faint(world: World) -> void:
         # What happened, under it, over everything said before.
         var lines: Array = Care.CAUSES[world.care.cause]
         var below := FaintCard.AT.end.y + 40.0
-        _text(
+        write(
             Vector2(0.0, below),
             tr(lines[0]).format(Talk.names()),
             40,
@@ -332,7 +411,7 @@ func _draw_faint(world: World) -> void:
             1920.0,
             HORIZONTAL_ALIGNMENT_CENTER
         )
-        _text(
+        write(
             Vector2(0.0, below + 56.0),
             tr(lines[1]).format(Talk.names()),
             30,
@@ -390,7 +469,7 @@ func _draw_map(world: World) -> void:
         ),
         Color.WHITE
     )
-    _text(MAP.position + Vector2(8, MAP.size.y - 10), tr("N ↑"), 18, Color(1, 1, 1, 0.8))
+    write(MAP.position + Vector2(8, MAP.size.y - 10), tr("N ↑"), 18, Color(1, 1, 1, 0.8))
     _draw_sky(world.weather)
 
 
@@ -411,7 +490,7 @@ func _draw_sky(weather: Weather) -> void:
     if weather.kind == "calm" or weather.strength < 0.2:
         return
     var name := tr("Bura") if weather.kind == "bura" else tr("Jugo")
-    _text(at + Vector2(-110.0, 7.0), name, 20, Color.WHITE, 80.0, HORIZONTAL_ALIGNMENT_RIGHT)
+    write(at + Vector2(-110.0, 7.0), name, 20, Color.WHITE, 80.0, HORIZONTAL_ALIGNMENT_RIGHT)
     var to: Vector2 = Weather.WINDS[weather.kind]
     var arrow := Vector2(to.x, -to.y)
     var from := at + Vector2(-56.0, -26.0)
@@ -430,14 +509,14 @@ func _draw_sky(weather: Weather) -> void:
 func _draw_harbour(harbour: Harbour) -> void:
     var y := MAP.end.y + 18.0
     if harbour.heat > 0.0:
-        _text(Vector2(MAP.position.x, y + 8.0), tr("Fishermen"), 20, Color.WHITE, 110.0)
+        write(Vector2(MAP.position.x, y + 8.0), tr("Fishermen"), 20, Color.WHITE, 110.0)
         for k in int(Harbour.MOST_HEAT):
             var lit := clampf(harbour.heat - k, 0.0, 1.0)
             var at := Vector2(MAP.position.x + 140.0 + k * 40.0, y)
             _fish_mark(at, Color(1.0, 0.35, 0.3, 0.25 + 0.75 * lit))
         y += 34.0
     if harbour.is_showing():
-        _text(
+        write(
             Vector2(MAP.position.x, y + 8.0),
             tr("Show x{combo}   {score}").format(
                 {"combo": harbour.show_combo, "score": harbour.show_score}
@@ -479,8 +558,8 @@ func _draw_missions(world: World) -> void:
             if tag.mira_is_it
             else tr("Run! {who} is it!").format({"who": tr(tag.it.name)})
         )
-        _text(Vector2(560, y), line, 34, GOLD, 800, HORIZONTAL_ALIGNMENT_CENTER)
-        _text(
+        write(Vector2(560, y), line, 34, GOLD, 800, HORIZONTAL_ALIGNMENT_CENTER)
+        write(
             Vector2(560, y + 38),
             tr("{seconds} s, your tags: {tags}").format(
                 {"seconds": ceili(tag.time_left), "tags": tag.tags_by_mira}
@@ -492,8 +571,8 @@ func _draw_missions(world: World) -> void:
         )
         return
     for lines in world.runner.objectives(world):
-        _text(Vector2(560, y), lines[0], 28, GOLD, 800, HORIZONTAL_ALIGNMENT_CENTER)
-        _text(Vector2(560, y + 32), lines[1], 24, Color.WHITE, 800, HORIZONTAL_ALIGNMENT_CENTER)
+        write(Vector2(560, y), lines[0], 28, GOLD, 800, HORIZONTAL_ALIGNMENT_CENTER)
+        write(Vector2(560, y + 32), lines[1], 24, Color.WHITE, 800, HORIZONTAL_ALIGNMENT_CENTER)
         y += 74.0
         if y > 200.0:
             break
@@ -566,7 +645,7 @@ func _draw_arrow(world: World) -> void:
         Color.WHITE,
         3.0
     )
-    _text(
+    write(
         at - dir * 40.0 + Vector2(-60, 10),
         tr("{metres} m").format({"metres": snappedi(int(distance), 10)}),
         24,
@@ -590,7 +669,7 @@ func _draw_conversation(talk: Conversation) -> void:
         draw_rect(rect, PAPER)
         draw_rect(rect, INK, false, 4.0)
         if talk.speaker_name != "":
-            _text(rect.position + Vector2(24, 40), talk.speaker_name, 28, Color(0.15, 0.35, 0.6))
+            write(rect.position + Vector2(24, 40), talk.speaker_name, 28, Color(0.15, 0.35, 0.6))
         _paragraph(
             Rect2(rect.position + Vector2(24, 50), rect.size - Vector2(48, 60)),
             talk.line(),
@@ -607,7 +686,7 @@ func _draw_conversation(talk: Conversation) -> void:
             Color.WHITE
         )
     elif talk.mission != null:
-        _text(
+        write(
             rect.position + Vector2(0, 60),
             tr(talk.mission.title),
             40,
@@ -625,7 +704,7 @@ func _draw_conversation(talk: Conversation) -> void:
         _paragraph(
             Rect2(card.position + Vector2(20, 18), card.size - Vector2(40, 30)), text, 30, INK
         )
-        _text(
+        write(
             card.position + Vector2(0, card.size.y + 36),
             tr("← lift your right elbow") if k == 0 else tr("lift your left elbow →"),
             22,
@@ -633,7 +712,7 @@ func _draw_conversation(talk: Conversation) -> void:
             card.size.x,
             HORIZONTAL_ALIGNMENT_CENTER
         )
-    _text(
+    write(
         rect.position + Vector2(0, 360),
         tr("A superman says yes."),
         28,
@@ -649,7 +728,7 @@ func _draw_remark(world: World) -> void:
     draw_rect(rect, INK, false, 3.0)
     var top := 0.0
     if world.remark_who != "":
-        _text(rect.position + Vector2(18, 30), world.remark_who, 22, Color(0.15, 0.35, 0.6))
+        write(rect.position + Vector2(18, 30), world.remark_who, 22, Color(0.15, 0.35, 0.6))
         top = 22.0
     _paragraph(
         Rect2(rect.position + Vector2(18, 8 + top), rect.size - Vector2(36, 16)),
@@ -665,7 +744,7 @@ func _draw_toasts() -> void:
         var age := float(toast["age"])
         var colour: Color = toast["colour"]
         colour.a = clampf(4.0 - age, 0.0, 1.0)
-        _text(
+        write(
             Vector2(PANEL.position.x, y - age * 10.0),
             str(toast["text"]),
             int(26 * float(toast["size"]) ** 0.5),
@@ -683,7 +762,7 @@ func _draw_rest(world: World) -> void:
     var at := Vector2(960, 330)
     draw_circle(at, 50.0 + 60.0 * breath, Color(0.6, 0.85, 1.0, 0.35))
     draw_arc(at, 50.0 + 60.0 * breath, 0, TAU, 48, Color.WHITE, 3.0)
-    _text(
+    write(
         at + Vector2(-300, 10),
         tr("Breathe in") if cycle < 4.0 else tr("Breathe out"),
         34,
@@ -691,7 +770,7 @@ func _draw_rest(world: World) -> void:
         600,
         HORIZONTAL_ALIGNMENT_CENTER
     )
-    _text(
+    write(
         at + Vector2(-300, 170),
         tr("{seconds} s").format({"seconds": ceili(world.rest_left)}),
         26,
@@ -720,14 +799,14 @@ func _draw_panel() -> void:
         draw_rect(PANEL, Color(0.05, 0.1, 0.15, 0.7))
         var service := get_node_or_null("/root/Vision/Service")
         var status := tr("No camera.") if service == null else str(service.call("GetStatusMessage"))
-        _text(PANEL.position + Vector2(20.0, 50.0), status, 22, Color.WHITE, PANEL.size.x - 40.0)
-        _text(PANEL.position + Vector2(20.0, 110.0), tr("Space: a superman"), 26, Color.WHITE)
-        _text(PANEL.position + Vector2(20.0, 150.0), tr("Left and Right: bank"), 26, Color.WHITE)
+        write(PANEL.position + Vector2(20.0, 50.0), status, 22, Color.WHITE, PANEL.size.x - 40.0)
+        write(PANEL.position + Vector2(20.0, 110.0), tr("Space: a superman"), 26, Color.WHITE)
+        write(PANEL.position + Vector2(20.0, 150.0), tr("Left and Right: bank"), 26, Color.WHITE)
         return
     var service := get_node("/root/Vision/Service")
     var frame: Vector2 = service.call("GetPictureSize")
     if not controls.sees_player():
-        _text(
+        write(
             PANEL.position + Vector2(20.0, PANEL.size.y - 24.0),
             tr("Lie down in front of the camera."),
             26,

@@ -31,14 +31,7 @@ const NETS := ["south_cape", "krivica"]
 const NETS_OUT := 45.0
 ## The length of a set net (net.glb), with a marker buoy at each end.
 const NET_LENGTH := 20.0
-## The wrecks: the model, off which place, how far from the coast (so deep
-## that the wreck stays under the water), and turned how much from along it.
-const WRECKS := [
-    ["roman_wreck", "outer_coast", 75.0, 0.5],
-    ["steamship_wreck", "srakane", 110.0, -0.4],
-    # The Baron Gautsch, out at sea off the Brijuni (Istria), at its place (-1).
-    ["steamship_wreck", "baron_gautsch", -1.0, 0.3],
-]
+## (The wrecks lie where Dives.spots puts them: divers go to them.)
 ## What lies beside a wreck on the bed: the model, where (in the wreck's own
 ## metres), its size and how it lies (its turn about x, y and z).
 const BESIDE_WRECKS := {
@@ -108,6 +101,10 @@ var split: SplitScreen = null
 
 var _views: Dictionary = {}  # Creature -> Node3D
 var _thing_views: Array[Node3D] = []
+## The rings of the activities (TODO.md, item 3).
+var _activity_rings := ActivityRings.new()
+## The secrets on the water and the finds of the wrecks (TODO.md, item 4).
+var _finds := FindViews.new()
 var _water := MeshInstance3D.new()
 var _sea_bed := MeshInstance3D.new()
 ## Where the camera is (ChaseCamera: kept out of the land and the cliffs).
@@ -202,6 +199,8 @@ func _ready() -> void:
     for id: String in _small_life.homes:
         seagrass.clear.append(_small_life.homes[id]["at"])
     add_child(_watersports)
+    add_child(_activity_rings)
+    add_child(_finds)
     _watersports.build(world)
     var vets := Vets.new()
     add_child(vets)
@@ -387,6 +386,8 @@ func _process(delta: float) -> void:
     _fish.draw(world.fish, world.swimmer.position)
     _small_life.draw(dt)
     _draw_things()
+    _activity_rings.draw(world)
+    _finds.draw(world)
     _draw_splashes(dt)
     _draw_wakes()
     _follow(dt)
@@ -582,35 +583,15 @@ func _build_nets() -> void:
 ## The wrecks lie on the sea bed off their places (WRECKS), each where the
 ## water is deep enough for it, under a marker buoy for divers.
 func _build_wrecks() -> void:
-    for wreck_of: Array in WRECKS:
-        var place: String = wreck_of[1]
-        # (The place first: a wreck made and not added would never be freed.)
-        if not world.region.has_place(place):
-            continue
-        var wreck := WaterModels.sunken(wreck_of[0])
+    for spot in Dives.spots(world.region):
+        var wreck := WaterModels.sunken(spot["model"])
         if wreck == null:
             continue
-        var at := world.region.place(place)
-        var off_coast: float = wreck_of[2]
-        # In from the open sea or out from the shore, to its distance.
-        for step in 20 if off_coast >= 0.0 else 0:
-            var off := world.region.distance(at) - off_coast
-            if absf(off) < 2.0:
-                break
-            at -= world.region.away_from_coast(at) * off
-        var out := world.region.away_from_coast(at)
-        # The depth of the bed there, as sea_bed.gdshader has it (without its
-        # small noise, which the sand that half buries the wreck covers).
-        var depth := lerpf(
-            Region.COAST_DEPTH,
-            Region.OPEN_DEPTH,
-            smoothstep(0.0, Region.SHELF, world.region.distance(at))
-        )
-        wreck.position = Vector3(at.x, -depth - WRECK_SUNK, -at.y)
-        # Along the coast, askew, as it came to rest.
-        wreck.rotation.y = atan2(out.x, -out.y) + float(wreck_of[3])
+        var at: Vector2 = spot["at"]
+        wreck.position = Vector3(at.x, -_bed_depth(at) - WRECK_SUNK, -at.y)
+        wreck.rotation.y = float(spot["turn"])
         add_child(wreck)
-        for beside: Array in BESIDE_WRECKS.get(wreck_of[0], []):
+        for beside: Array in BESIDE_WRECKS.get(spot["model"], []):
             var thing := WaterModels.sunken(beside[0])
             if thing != null:
                 thing.position = beside[1]
@@ -621,6 +602,16 @@ func _build_wrecks() -> void:
         if buoy != null:
             buoy.position += Vector3(at.x + 4.0, 0.0, -at.y)
             add_child(buoy)
+
+
+## The depth of the bed at `at`, as sea_bed.gdshader has it (without its
+## small noise, which the sand that half buries a wreck covers).
+func _bed_depth(at: Vector2) -> float:
+    return lerpf(
+        Region.COAST_DEPTH,
+        Region.OPEN_DEPTH,
+        smoothstep(0.0, Region.SHELF, world.region.distance(at))
+    )
 
 
 ## The griffon vultures circle over the cliffs of Cres (see VULTURES).
@@ -662,13 +653,17 @@ func _circle_vultures(dt: float) -> void:
 func _draw_mira(dt: float) -> void:
     var swimmer := world.swimmer
     mira.scale = Vector3.ONE * world.experience.growth()
-    mira.pose(
-        swimmer.position,
-        swimmer.heading,
-        swimmer.bank,
-        swimmer.height,
-        swimmer.metres_per_second(),
-        dt
+    (
+        mira
+        . pose(
+            swimmer.position,
+            swimmer.heading,
+            swimmer.bank,
+            # Down at a wreck (Dives).
+            swimmer.height - world.dives.depth,
+            swimmer.metres_per_second(),
+            dt
+        )
     )
 
 

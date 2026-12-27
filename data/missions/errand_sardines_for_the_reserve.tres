@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="Mission" format=3]
+
+[ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_m"]
+[ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_m"]
+[ext_resource type="Script" path="res://scenes/missions/steps/herd_step.gd" id="s_herd"]
+
+[sub_resource type="Resource" id="Step_0"]
+script = ExtResource("s_herd")
+fish = "sardine"
+count = 10
+from = "fish_23"
+to = "veli_losinj_out"
+objective = "Herd the sardines into the quiet waters off Veli Lošinj."
+speaker = "rangers"
+done_lines = Array[String](["In the reserve no net may go. The sardines will grow and have many young: next year there are more for everybody."])
+
+[resource]
+script = ExtResource("1_m")
+id = "sardines_for_the_reserve"
+title = "Sardines for the reserve"
+story = false
+giver = "rangers"
+reputation = 3
+region = "losinj"
+group = "rangers"
+requires_liking = 1
+rival = "sardines_for_the_nets"
+offer = Array[String](["The fishermen would like that big shoal of sardines. But there are fewer every year!", "Herd it into the quiet waters off Veli Lošinj, where no net may go. Whom will you help?"])
+xp = 24
+reputation_points = 4
+again_after = 400.0
+steps = Array[ExtResource("2_m")]([SubResource("Step_0")])

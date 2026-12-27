@@ -104,6 +104,9 @@ func _check_routes(data: RegionData) -> void:
         t += DT
         since_look += DT
         for creature in boats:
+            # A boat out of the sea (out of its hours: Traffic) is not stuck.
+            if not creature.present:
+                sailed[creature] = STALL_DISTANCE
             sailed[creature] = (
                 float(sailed[creature]) + creature.position.distance_to(was[creature])
             )
