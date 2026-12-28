@@ -34,6 +34,8 @@ extends Node3D
 ## takes a breath and duck-dives to look at the bottom, and comes up again.
 ## The divers breathe out every few seconds: a burst of bubbles rises to the
 ## surface (real divers breathe 12 to 20 times a minute).
+##
+## The swimmers are bathers too (Swimmers: who, and how they swim).
 
 const DIRECTORY := "res://assets/models/divers"
 const SCUBA := [
@@ -46,22 +48,54 @@ const SCUBA := [
 const SNORKEL := ["diver_snorkel_red", "diver_snorkel_striped", "diver_snorkel_naturalist"]
 const CHILDREN := ["diver_snorkel_child_yellow", "diver_snorkel_child_turquoise"]
 const SHADER := preload("res://scenes/sea/view/diver.gdshader")
-const BUBBLE_SHADER := preload("res://scenes/sea/view/bubble.gdshader")
 
 ## The gaits of each kind (DiverMotion poses: gait_pose).
 const GAITS_OF := {
     "scuba": ["hover", "frog", "flutter"],
     "snorkel": ["float", "swim", "crawl", "tread", "duck", "under", "surface"],
     "child": ["float", "paddle", "tread"],
+    "swimmer": ["breast", "freestyle", "back", "float_back", "tread"],
+    "kid": ["dog_paddle", "breast", "float_back", "tread"],
+    "armbands": ["tread", "kick", "splash"],
+    "mattress": ["mattress_relax", "mattress_paddle", "mattress_wave"],
+    "carer": ["baby_hold", "baby_bounce", "baby_wade"],
 }
-
 ## How near Mira may come before they dodge (metres), and how far they watch
 ## her; how fast they cruise and dart off (metres per second; with fins a
 ## grown-up sprints at about 1.5); how quickly they speed up, calm and alarmed.
-const KEEP := {"scuba": 5.5, "snorkel": 6.0, "child": 5.0}
+const KEEP := {
+    "scuba": 5.5,
+    "snorkel": 6.0,
+    "child": 5.0,
+    "swimmer": 6.0,
+    "kid": 5.0,
+    "armbands": 4.5,
+    "mattress": 6.0,
+    "carer": 6.0,
+}
 const WATCH := 28.0
-const CRUISE := {"scuba": 0.35, "snorkel": 0.45, "child": 0.3}
-const BURST := {"scuba": 1.2, "snorkel": 1.5, "child": 0.75}
+const CRUISE := {
+    "scuba": 0.35,
+    "snorkel": 0.45,
+    "child": 0.3,
+    "swimmer": 0.45,
+    "kid": 0.3,
+    "armbands": 0.2,
+    "mattress": 0.15,
+    "carer": 0.2,
+}
+## (A grown-up crawls off at about 1.3 m/s without fins; one wading with a baby
+## in waist-deep water, or paddling a mattress, hardly half a metre a second.)
+const BURST := {
+    "scuba": 1.2,
+    "snorkel": 1.5,
+    "child": 0.75,
+    "swimmer": 1.3,
+    "kid": 0.7,
+    "armbands": 0.45,
+    "mattress": 0.5,
+    "carer": 0.55,
+}
 const SPEED_UP := 0.5
 const ALARMED_SPEED_UP := 2.8
 ## They foresee where Mira goes this many seconds ahead.
@@ -94,19 +128,16 @@ const FLOAT_DEPTH := 0.12
 ## Turn rates (radians per second), calm and dodging.
 const TURN := 1.2
 const DODGE_TURN := 3.5
-## A breath of a diver (seconds) and the share of it breathing out.
-const BREATH := 4.5
-const EXHALE := 0.35
 
 ## The flutter kick with fins is this much wider than the capture's.
 const FIN_KICK := 2.0
-
 ## Drawn this near the camera; posed every frame this near, else every third.
 const DRAWN_TO := 220.0
 const POSED_CLOSE := 60.0
 
 var world: World
-## Creature (bather or diver of the traffic) -> its Person.
+## Creature (bather or diver of the traffic) -> its group: Array of Person,
+## the grown-up first.
 var _people := {}
 var _mira_last := Vector3.INF
 var _mira_velocity := Vector3.ZERO
@@ -152,13 +183,43 @@ class Person:
     ## The nearest shark within SHARK_FLEE (Vector3.INF: none).
     var shark := Vector3.INF
     var breath := 0.0
+    ## A child's parent (null for one on their own or the parent), and where
+    ## beside them it keeps (world metres).
+    var lead: Person
+    var slot := Vector3.ZERO
+    ## Moved from the creature's place to the shallows (Divers.shallow_spot).
+    var shift := Vector2.ZERO
+    var shallow := false
+    ## The figure's own player, for the kinds of Swimmers.CLIP_KINDS.
+    var player: AnimationPlayer
+    ## Out of the water and no longer drawn (its group stays till all are).
+    var out := false
+    ## How far turned onto the back (0 to 1; the body turns about as it rolls).
+    var flip := 0.0
 
 
-## The kind of a figure of the pack: "scuba", "snorkel" or "child".
+## The kind of a figure of the packs: "scuba", "snorkel" or "child" (a
+## snorkeller in a vest), or a kind of Swimmers.SWIMMERS.
 static func kind_of(file: String) -> String:
     if file.begins_with("diver_scuba"):
         return "scuba"
-    return "child" if file.contains("child") else "snorkel"
+    if file.begins_with("diver_"):
+        return "child" if file.contains("child") else "snorkel"
+    for kind: String in Swimmers.SWIMMERS:
+        if file in Swimmers.SWIMMERS[kind]:
+            return kind
+    return "swimmer"
+
+
+## Where a figure's model is.
+static func path_of(file: String) -> String:
+    var directory := DIRECTORY if file.begins_with("diver_") else Swimmers.DIRECTORY
+    return "%s/%s.glb" % [directory, file]
+
+
+## Whether a kind wears fins (the ankles stretched, the blades in line).
+static func has_fins(kind: String) -> bool:
+    return kind in ["scuba", "snorkel"]
 
 
 ## Whether Divers draws this creature (else Sea's own views do).
@@ -171,10 +232,17 @@ static func installed() -> bool:
     return ResourceLoader.exists("%s/%s.glb" % [DIRECTORY, SCUBA[0]])
 
 
+## A number of a creature of the traffic to choose its figures by: its looks
+## (the hash of its id: alike for bather_0_0 and bather_0_1, and in every
+## region) mixed with its home.
+static func looks_of(creature: Creature) -> int:
+    return absi(hash([creature.looks, Vector2i(creature.home.round())]))
+
+
 ## The figure of a creature of the traffic: a diver one of the scuba divers,
 ## a bather a grown-up snorkeller or (two in five) a child.
 static func figure_of(creature: Creature) -> String:
-    var looks := absi(creature.looks)
+    var looks := looks_of(creature)
     if creature.kind == "diver":
         return SCUBA[looks % SCUBA.size()]
     if looks % 5 < 2:
@@ -197,6 +265,8 @@ static func hips(pitch: float, roll: float) -> Quaternion:
 
 ## How far each gait lays the body down.
 static func pitch_of(gait: String) -> float:
+    if Swimmers.PITCH.has(gait):
+        return Swimmers.PITCH[gait]
     match gait:
         "hover":
             return 1.35
@@ -276,14 +346,21 @@ static func gait_pose(gait: String, phase: float, t: float, rig: Dictionary) -> 
         "surface":
             pose["clip"] = "return_to_surface"
             pose.merge({"legs": "flutter", "legs_phase": phase})
+        _:
+            Swimmers.pose(gait, phase, pose)
     if not DiverMotion.has_clip(rig, pose.get("clip", "")):
-        pose["clip"] = "swim" if DiverMotion.has_clip(rig, "swim") else "surface_swim"
+        for fallback: String in ["swim", "surface_swim", "tread_water"]:
+            if DiverMotion.has_clip(rig, fallback):
+                pose["clip"] = fallback
+                break
     return pose
 
 
 ## The stroke whose period sets the pace of a gait, and how much slower it is
 ## swum here than the capture (fins, and a leisurely pace).
 static func stroke_of(gait: String) -> Array:
+    if Swimmers.STROKE.has(gait):
+        return Swimmers.STROKE[gait]
     match gait:
         "hover":
             return ["breast", 2.2]
@@ -299,7 +376,7 @@ static func stroke_of(gait: String) -> Array:
             return ["crawl", 0.75]
         "tread":
             return ["breast", 1.3]
-        "paddle":
+        "paddle", "breast":
             return ["breast", 1.0]
     return ["flutter", 2.0]
 
@@ -314,7 +391,8 @@ static func steer(
     wander: Vector3,
     mira: Vector3,
     mira_velocity: Vector3,
-    side: float
+    side: float,
+    leash: float = LEASH
 ) -> Dictionary:
     var keep: float = KEEP[kind]
     var rel := at - mira
@@ -359,7 +437,7 @@ static func steer(
         calm = to_goal.normalized() * minf(cruise, to_goal.length() * 0.25)
     var off_anchor := at - anchor
     off_anchor.y = 0.0
-    if off_anchor.length() > LEASH:
+    if off_anchor.length() > leash:
         calm += -off_anchor.normalized() * cruise
     var want := calm.lerp(escape * float(BURST[kind]), threat)
     return {"want": want, "threat": threat, "away": away}
@@ -463,31 +541,42 @@ func draw(dt: float, camera: Camera3D) -> void:
             boat = Vector3(creature.position.x, 0.0, -creature.position.y)
     _boat = boat
     for creature: Creature in _people.keys():
-        var person: Person = _people[creature]
+        var group: Array = _people[creature]
         # Sent out of the water by a shark: they swim out first.
         var scared := world.time < float(creature.get_meta("away_until", -1.0))
-        if not creature.present and scared and not person.leaving:
-            person.leaving = true
-            person.leave_t = 0.0
-            person.dive = "surface" if person.dive != "" else ""
+        var all_out := true
+        for person: Person in group:
+            if not creature.present and scared and not person.leaving:
+                person.leaving = true
+                person.leave_t = 0.0
+                person.dive = "surface" if person.dive != "" else ""
+            if person.leaving and not person.out and _out(person):
+                person.out = true
+                person.node.visible = false
+            all_out = all_out and person.out
         var gone: bool = (
             not world.creatures.has(creature)
-            or (not creature.present and not person.leaving)
-            or (person.leaving and _out(person))
+            or (not creature.present and not (group[0] as Person).leaving)
+            or all_out
             or creature.position.distance_to(from) > DRAWN_TO + 20.0
         )
         if gone:
-            (_people[creature] as Person).node.queue_free()
+            for person: Person in group:
+                person.node.queue_free()
             _people.erase(creature)
     for creature in world.creatures:
         if creature.kind not in ["bather", "diver"] or not creature.present:
             continue
         if _people.has(creature) or creature.position.distance_to(from) > DRAWN_TO:
             continue
-        var person := _make(creature)
-        if person != null:
-            _people[creature] = person
-    var people: Array = _people.values()
+        var group := _make_group(creature)
+        if not group.is_empty():
+            _people[creature] = group
+    var people: Array[Person] = []
+    for group: Array in _people.values():
+        for person: Person in group:
+            if not person.out:
+                people.append(person)
     for person: Person in people:
         person.shark = Vector3.INF
         for shark in sharks:
@@ -526,12 +615,24 @@ func _out(person: Person) -> bool:
     return world.region.distance(Vector2(person.at.x, -person.at.z)) < OUT_AT_SHORE
 
 
-func _make(creature: Creature) -> Person:
+## The figures of a creature (Swimmers.group_of), placed (Swimmers.arrange).
+func _make_group(creature: Creature) -> Array:
+    var files := Swimmers.group_of(creature)
+    var group: Array = []
+    for k in files.size():
+        var person := _make(creature, files[k], k)
+        if person != null:
+            group.append(person)
+    Swimmers.arrange(group, creature, world.region)
+    return group
+
+
+func _make(creature: Creature, file: String, index: int) -> Person:
     var person := Person.new()
     person.creature = creature
-    person.file = figure_of(creature)
-    person.kind = kind_of(person.file)
-    var path := "%s/%s.glb" % [DIRECTORY, person.file]
+    person.file = file
+    person.kind = kind_of(file)
+    var path := path_of(file)
     if not ResourceLoader.exists(path):
         return null
     var model := (load(path) as PackedScene).instantiate() as Node3D
@@ -539,14 +640,17 @@ func _make(creature: Creature) -> Person:
     holder.add_child(model)
     add_child(holder)
     person.node = holder
-    person.rig = DiverMotion.rig(model)
-    dress(model)
-    person.own = float(absi(creature.looks) % 1000) / 1000.0
+    person.own = float((looks_of(creature) + index * 377) % 1000) / 1000.0
     person.heading = creature.heading
-    var head_rest: Transform3D = (person.rig["skeleton"] as Skeleton3D).get_bone_global_rest(
-        person.rig["index"]["head"]
-    )
-    person.head_high = head_rest.origin.y
+    var skeleton := model.find_child("Skeleton3D", true, false) as Skeleton3D
+    if person.kind in Swimmers.CLIP_KINDS:
+        person.player = model.find_child("AnimationPlayer", true, false) as AnimationPlayer
+        for clip in person.player.get_animation_list():
+            person.player.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
+    else:
+        person.rig = DiverMotion.rig(model)
+    dress(model)
+    person.head_high = skeleton.get_bone_global_rest(skeleton.find_bone("head")).origin.y
     var spot := creature.position
     var bed := bed_depth(world.region, spot)
     if person.kind == "scuba":
@@ -555,12 +659,18 @@ func _make(creature: Creature) -> Person:
         )
         person.at = Vector3(spot.x, -person.home_depth, -spot.y)
         person.gait = "hover"
-        person.bubbles = _bubbles(model)
-        person.breath = person.own * BREATH
+        person.bubbles = DiverBubbles.make(model)
+        person.breath = person.own * DiverBubbles.BREATH
     else:
         person.at = Vector3(spot.x, -FLOAT_DEPTH, -spot.y)
-        person.gait = "float"
+        person.gait = (GAITS_OF[person.kind] as Array)[0]
         person.next_dive = 10.0 + person.own * 30.0
+        person.at.y = Swimmers.float_height(person)
+    if person.player != null:
+        person.player.play(person.gait)
+        person.player.seek(person.own * person.player.current_animation_length, true)
+    person.pitch = pitch_of(person.gait)
+    person.flip = 1.0 if person.gait in Swimmers.SUPINE else 0.0
     person.gesture_cool = 3.0 + person.own * 6.0
     person.phase = person.own
     return person
@@ -583,51 +693,22 @@ static func dress(model: Node3D) -> void:
         part.visibility_range_end = DRAWN_TO
 
 
-## The bubbles a diver breathes out, from the regulator (the pack's
-## `bubble_emitter`): they rise, widening, to the surface.
-func _bubbles(model: Node3D) -> CPUParticles3D:
-    var emitter := model.find_child("bubble_emitter", true, false) as Node3D
-    var particles := CPUParticles3D.new()
-    particles.amount = 24
-    particles.lifetime = 6.0
-    particles.local_coords = false
-    particles.emitting = false
-    particles.direction = Vector3.UP
-    particles.spread = 25.0
-    particles.initial_velocity_min = 0.25
-    particles.initial_velocity_max = 0.5
-    # Bubbles rise at about 0.3 to 1 m/s, the bigger the faster.
-    particles.gravity = Vector3(0.0, 0.9, 0.0)
-    particles.damping_min = 0.6
-    particles.damping_max = 1.0
-    particles.scale_amount_min = 0.5
-    particles.scale_amount_max = 1.4
-    var curve := Curve.new()
-    curve.add_point(Vector2(0.0, 0.6))
-    curve.add_point(Vector2(1.0, 1.6))
-    particles.scale_amount_curve = curve
-    var mesh := SphereMesh.new()
-    mesh.radius = 0.035
-    mesh.height = 0.07
-    mesh.radial_segments = 6
-    mesh.rings = 3
-    var material := ShaderMaterial.new()
-    material.shader = BUBBLE_SHADER
-    material.render_priority = 2
-    mesh.material = material
-    particles.mesh = mesh
-    particles.visibility_aabb = AABB(Vector3(-2.0, -1.0, -2.0), Vector3(4.0, 14.0, 4.0))
-    if emitter != null:
-        emitter.add_child(particles)
-    else:
-        model.add_child(particles)
-    return particles
-
-
 ## Where each person swims this frame.
 func _move(person: Person, people: Array, mira: Vector3, dt: float) -> void:
     var creature := person.creature
-    var anchor := Vector3(creature.position.x, person.at.y, -creature.position.y)
+    var base := creature.position + person.shift
+    var anchor := Vector3(base.x, person.at.y, -base.y)
+    var leash := LEASH
+    var roam := WANDER
+    if person.lead != null:
+        # A child beside its parent.
+        anchor = Vector3(
+            person.lead.at.x + person.slot.x, person.at.y, person.lead.at.z + person.slot.z
+        )
+        leash = Swimmers.BESIDE
+        roam = Swimmers.BESIDE_WANDER
+    elif person.shallow:
+        roam = 2.5
     var t := world.time
     # A slow drift about the anchor, its own for each.
     var o := person.own * TAU
@@ -639,7 +720,7 @@ func _move(person: Person, people: Array, mira: Vector3, dt: float) -> void:
                 0.0,
                 cos(t * 0.027 + o * 1.3) + 0.5 * cos(t * 0.069 + o)
             )
-            * WANDER
+            * roam
         )
     )
     var bed := bed_depth(world.region, Vector2(person.at.x, -person.at.z))
@@ -649,7 +730,7 @@ func _move(person: Person, people: Array, mira: Vector3, dt: float) -> void:
             person.home_depth + sin(t * 0.05 + o) * 1.0, UNDER_SURFACE, maxf(deepest, UNDER_SURFACE)
         )
     var side := 1.0 if person.own < 0.5 else -1.0
-    var steering := steer(person.kind, person.at, anchor, wander, mira, _mira_velocity, side)
+    var steering := steer(person.kind, person.at, anchor, wander, mira, _mira_velocity, side, leash)
     var want: Vector3 = steering["want"]
     person.threat = steering["threat"]
     # Room between them.
@@ -664,12 +745,19 @@ func _move(person: Person, people: Array, mira: Vector3, dt: float) -> void:
         if person.shark != Vector3.INF and person.dive in ["duck", "under"]:
             person.dive = "surface"
         want.y = _dive(person, bed, dt)
-    elif person.kind == "child":
+    elif person.kind != "scuba":
         want.y = 0.0
+    var shore := -world.region.away_from_coast(Vector2(person.at.x, -person.at.z))
+    # The little ones and the babies back into the shallows.
+    if person.shallow and not person.leaving:
+        var off_coast := world.region.distance(Vector2(person.at.x, -person.at.z))
+        if off_coast > Swimmers.SHALLOW:
+            want += (
+                Vector3(shore.x, 0.0, -shore.y) * minf(0.5, (off_coast - Swimmers.SHALLOW) * 0.25)
+            )
     # From a shark, or out of the water: everything else gives way.
     if person.leaving:
         person.leave_t += dt
-    var shore := -world.region.away_from_coast(Vector2(person.at.x, -person.at.z))
     var fleeing := flee(
         person.kind, person.at, person.shark, person.leaving, Vector3(shore.x, 0.0, -shore.y), _boat
     )
@@ -692,8 +780,7 @@ func _move(person: Person, people: Array, mira: Vector3, dt: float) -> void:
         var highest := -UNDER_SURFACE * 0.75 if not person.leaving else -0.4
         person.at.y = clampf(person.at.y, -maxf(deepest, UNDER_SURFACE), highest)
     elif person.dive == "":
-        var high := -FLOAT_DEPTH if person.gait != "tread" else -person.head_high * 0.85
-        person.at.y = move_toward(person.at.y, high, dt * 0.8)
+        person.at.y = move_toward(person.at.y, Swimmers.float_height(person), dt * 0.8)
 
 
 ## The duck dive of a grown-up snorkeller: the vertical speed it asks for.
@@ -763,6 +850,8 @@ func _animate(person: Person, mira: Vector3, dt: float, due: bool) -> void:
                 gait = "tread"
             else:
                 gait = "float"
+        _:
+            gait = Swimmers.gait(person, speed, mira_near and to_mira.length() < 15.0, world.time)
     if gait != person.gait:
         person.fade_from = person.turns.duplicate()
         person.fade = 0.0
@@ -770,6 +859,8 @@ func _animate(person: Person, mira: Vector3, dt: float, due: bool) -> void:
         person.gait_time = 0.0
         if gait in ["duck", "surface"]:
             person.phase = 0.0
+        if person.player != null:
+            person.player.play(gait, 0.5)
     person.gait_time += dt
     person.fade = minf(1.0, person.fade + dt / 0.4)
     # The pace: quicker the faster they swim (or the more alarmed).
@@ -789,7 +880,7 @@ func _animate(person: Person, mira: Vector3, dt: float, due: bool) -> void:
     elif mira_near:
         facing = Vector2(to_mira.x, -to_mira.z).angle()
     var rate := lerpf(TURN, DODGE_TURN, person.threat)
-    if person.gait == "float":
+    if person.gait in ["float", "float_back", "mattress_relax", "baby_hold", "baby_bounce"]:
         rate *= 0.4
     var turn := clampf(angle_difference(person.heading, facing), -rate * dt, rate * dt)
     person.heading = wrapf(person.heading + turn, -PI, PI)
@@ -802,25 +893,34 @@ func _animate(person: Person, mira: Vector3, dt: float, due: bool) -> void:
         pitch -= clampf(atan2(person.velocity.y, maxf(speed, 0.2)), -0.7, 0.7) * 0.8
     person.pitch = lerp_angle(person.pitch, pitch, clampf(dt * 2.5, 0.0, 1.0))
     var node := person.node
-    var forward := Vector2.from_angle(person.heading)
+    # On the back the head leads: the body turns about as it rolls over.
+    person.flip = move_toward(person.flip, 1.0 if gait in Swimmers.SUPINE else 0.0, dt * 2.0)
+    var forward := Vector2.from_angle(person.heading + PI * person.flip)
     var bob := 0.0
     if person.kind != "scuba" and person.dive == "":
         bob = sin(world.time * 1.3 + person.own * 9.0) * 0.05
+        if person.kind == "carer":
+            # Standing: only the water moves.
+            bob *= 0.3
     node.position = Vector3(person.at.x, person.at.y + bob, person.at.z)
     node.basis = Watersports._facing(forward)
-    _breathe(person, dt)
+    DiverBubbles.breathe(person, dt)
+    if person.player != null:
+        # The pack's own clip: quicker when they hurry.
+        person.player.speed_scale = 1.0 + person.threat * 0.6
+        return
     if not due:
         return
     var pose := gait_pose(gait, person.phase, person.gait_time, person.rig)
     if person.gesture != "":
         pose["gesture"] = person.gesture
         pose["gesture_t"] = person.gesture_t
-        var length := DiverMotion.clip_length(person.rig, person.gesture)
+        var length := clip_length(person, person.gesture)
         pose["gesture_weight"] = (
             smoothstep(0.0, 0.3, person.gesture_t)
             * (1.0 - smoothstep(length - 0.3, length, person.gesture_t))
         )
-    var turns := DiverMotion.compute(person.rig, pose, person.kind != "child")
+    var turns := DiverMotion.compute(person.rig, pose, has_fins(person.kind))
     # The head follows Mira while she is near; fleeing, it looks back at the shark.
     var watched := to_mira
     var share := 1.0 - smoothstep(WATCH * 0.6, WATCH, to_mira.length())
@@ -841,13 +941,22 @@ func _animate(person: Person, mira: Vector3, dt: float, due: bool) -> void:
     )
 
 
+## How long a clip of a person lasts (seconds).
+static func clip_length(person: Person, clip: String) -> float:
+    if person.player != null:
+        return (
+            person.player.get_animation(clip).length if person.player.has_animation(clip) else 0.0
+        )
+    return DiverMotion.clip_length(person.rig, clip)
+
+
 ## A gesture to Mira now and then, when she keeps a calm distance and they
 ## are still: the divers show the OK sign, point her out, look round, take a
 ## photograph; the snorkellers and the children stop and wave.
 func _gesture(person: Person, to_mira: Vector3, calm: bool, speed: float, dt: float) -> void:
     if person.gesture != "":
         person.gesture_t += dt
-        var length := DiverMotion.clip_length(person.rig, person.gesture)
+        var length := clip_length(person, person.gesture)
         if person.gesture_t >= length or not calm:
             person.gesture = ""
             person.gesture_cool = 8.0 + person.own * 10.0
@@ -862,7 +971,9 @@ func _gesture(person: Person, to_mira: Vector3, calm: bool, speed: float, dt: fl
         ]:
             if DiverMotion.has_clip(person.rig, clip):
                 choices.append(clip)
-    elif person.dive == "":
+    elif person.kind == "mattress":
+        choices.append("mattress_wave")
+    elif person.dive == "" and person.player == null:
         choices.append("wave")
         if DiverMotion.has_clip(person.rig, "inspect_camera"):
             choices.append("inspect_camera")
@@ -876,16 +987,3 @@ func _gesture(person: Person, to_mira: Vector3, calm: bool, speed: float, dt: fl
         pick = choices[0]
     person.gesture = pick
     person.gesture_t = 0.0
-
-
-## A diver breathes out every few seconds: bubbles, and the chest sinks a little.
-func _breathe(person: Person, dt: float) -> void:
-    if person.bubbles == null:
-        return
-    person.breath = fmod(person.breath + dt * (1.0 + person.threat * 0.8), BREATH)
-    person.bubbles.emitting = person.breath < BREATH * EXHALE
-    # They rise until they reach the surface (a new lifetime restarts them:
-    # only when the depth has changed much).
-    var lifetime := clampf(-person.at.y / 0.9, 1.0, 10.0)
-    if absf(lifetime - person.bubbles.lifetime) > 1.0 and not person.bubbles.emitting:
-        person.bubbles.lifetime = lifetime

@@ -5,7 +5,9 @@ extends SceneTree
 ## somebody, then swims Mira straight at the nearest at 4 m/s and takes a
 ## picture every `every` seconds of game time from a camera of its own, beside
 ## and above them, looking at the place. With --shark, Mira stays and a shark
-## is sent to them instead: they flee and swim out of the water.
+## is sent to them instead: they flee and swim out of the water. With
+## --kind=<kind> (Divers.KEEP: swimmer, mattress, carer...), at the nearest of
+## that kind.
 ##
 ## Run (a window opens; the sea takes minutes to load when the machine is busy):
 ##   $GODOT --path . --windowed --display-driver x11 --resolution 1280x720 \
@@ -22,6 +24,7 @@ var _next := 0.0
 var _started := false
 var _from := Vector3.ZERO
 var _shark := false
+var _kind := ""
 
 
 func _initialize() -> void:
@@ -33,6 +36,9 @@ func _initialize() -> void:
     if args.size() > 3 and args[3].is_valid_float():
         every = float(args[3])
     _shark = "--shark" in args
+    for arg in args:
+        if arg.begins_with("--kind="):
+            _kind = arg.substr(7)
     sea = (load("res://scenes/tests/sea_test/%s.tscn" % scene) as PackedScene).instantiate()
     root.add_child(sea)
     current_scene = sea
@@ -48,6 +54,8 @@ func _process(_dt: float) -> bool:
             return false
         _start(world, divers)
         return false
+    if _camera != null:
+        _camera.make_current()
     if _shark:
         world.swimmer.speed = 0.0
         if world.time >= _next:
@@ -68,7 +76,17 @@ func _process(_dt: float) -> bool:
 
 func _start(world: World, divers: Divers) -> void:
     var at := world.swimmer.position
-    for person: Divers.Person in divers._people.values():
+    var people: Array[Divers.Person] = []
+    for group: Array in divers._people.values():
+        for person: Divers.Person in group:
+            if _kind == "" or person.kind == _kind:
+                people.append(person)
+    if people.is_empty():
+        print("Nobody of kind ", _kind, " here; the nearest instead")
+        for group: Array in divers._people.values():
+            for person: Divers.Person in group:
+                people.append(person)
+    for person in people:
         if (
             _target == null
             or (

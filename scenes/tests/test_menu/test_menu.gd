@@ -36,7 +36,11 @@ const TESTS := [
     ["Ferry", "Between the islands", "tests/sea_test/ferry_test.tscn"],
     ["Ski boat", "Towing a water skier off Čikat", "tests/sea_test/watersports_test.tscn"],
     ["Windsurfers", "At Viganj, in the maestral", "tests/sea_test/windsurf_test.tscn"],
-    ["Snorkellers", "By Veli Lošinj; they keep their distance", "tests/sea_test/snorkel_test.tscn"],
+    [
+        "Bathers",
+        "Snorkellers and swimmers by Veli Lošinj; they keep their distance",
+        "tests/sea_test/snorkel_test.tscn"
+    ],
     [
         "Scuba divers",
         "At the Roman wreck; they keep their distance",

@@ -7,7 +7,8 @@ extends SceneTree
 ## Run (a window opens for a moment):
 ##   $GODOT --path . --windowed --display-driver x11 \
 ##       --script dev/pictures/divers_preview.gd -- <out.png> [figure] [gaits]
-## figure: a file of assets/models/divers/ without .glb (diver_scuba_blue);
+## figure: a file of assets/models/divers/ or swimmers/ without .glb
+## (diver_scuba_blue, swimmer_woman_02);
 ## gaits: comma-separated (Divers.GAITS_OF), else all of the figure's kind;
 ## --dressed: in the game's shader.
 
@@ -43,7 +44,7 @@ func _run() -> void:
     var camera := Camera3D.new()
     camera.projection = Camera3D.PROJECTION_ORTHOGONAL
     world.add_child(camera)
-    var scene: PackedScene = load("%s/%s.glb" % [Divers.DIRECTORY, figure])
+    var scene: PackedScene = load(Divers.path_of(figure))
     var models: Array[Node3D] = []
     var rigs: Array[Dictionary] = []
     var count := gaits.size() * PHASES.size()
@@ -55,7 +56,7 @@ func _run() -> void:
             Divers.dress(model)
         world.add_child(model)
         models.append(model)
-        rigs.append(DiverMotion.rig(model))
+        rigs.append({} if kind in Swimmers.CLIP_KINDS else DiverMotion.rig(model))
     camera.size = spacing * PHASES.size() * 0.75
     var pictures: Array[Image] = []
     for g in gaits.size():
@@ -65,15 +66,23 @@ func _run() -> void:
                     var k := g * PHASES.size() + p
                     var model := models[k]
                     var gait: String = gaits[g]
-                    var pose := Divers.gait_pose(gait, PHASES[p], PHASES[p] * 2.0, rigs[k])
-                    var turns := DiverMotion.compute(rigs[k], pose, kind != "child")
-                    DiverMotion.apply(
-                        rigs[k],
-                        turns,
-                        {},
-                        1.0,
-                        Divers.hips(Divers.pitch_of(gait), pose.get("roll", 0.0))
-                    )
+                    if kind in Swimmers.CLIP_KINDS:
+                        # The pack's own clip, at four moments.
+                        var player := model.find_child("AnimationPlayer", true, false)
+                        (player as AnimationPlayer).play(gait)
+                        (player as AnimationPlayer).seek(
+                            PHASES[p] * (player as AnimationPlayer).current_animation_length, true
+                        )
+                    else:
+                        var pose := Divers.gait_pose(gait, PHASES[p], PHASES[p] * 2.0, rigs[k])
+                        var turns := DiverMotion.compute(rigs[k], pose, Divers.has_fins(kind))
+                        DiverMotion.apply(
+                            rigs[k],
+                            turns,
+                            {},
+                            1.0,
+                            Divers.hips(Divers.pitch_of(gait), pose.get("roll", 0.0))
+                        )
                     model.visible = true
                     model.position = Vector3((p - (PHASES.size() - 1) * 0.5) * spacing, 0.0, 0.0)
                     # Facing +X (the camera looks at their left side), or from above.

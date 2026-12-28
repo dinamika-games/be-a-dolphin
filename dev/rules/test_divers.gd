@@ -10,19 +10,32 @@ extends SceneTree
 ## alarms nobody; and none is ever pushed onto the land, in any region, even
 ## when it wants to swim straight at the coast. The figures of the traffic
 ## are of the right kind, and every gait poses (the strokes of the capture
-## load, with their periods).
+## load, with their periods). The swimmers too: a child in armbands is never
+## without a grown-up, and with a baby or armbands a group keeps to the
+## shallows of every region; a child keeps beside its parent.
 ## Run with `godot --headless --path . --script dev/rules/test_divers.gd`.
 
 const DT := 1.0 / 30.0
 const REGIONS := ["losinj", "istria", "kornati", "sibenik", "korcula", "vis", "dubrovnik"]
-## How much wider than straight through she must pass each kind (metres).
-const WIDER := {"scuba": 2.0, "snorkel": 2.0, "child": 1.2}
+## How much wider than straight through she must pass each kind (metres; one
+## in armbands, on a mattress or wading with a baby is slow: Divers.keep_clear
+## keeps her off them).
+const WIDER := {
+    "scuba": 2.0,
+    "snorkel": 2.0,
+    "child": 1.2,
+    "swimmer": 2.0,
+    "kid": 1.2,
+    "armbands": 0.9,
+    "mattress": 0.9,
+    "carer": 0.9,
+}
 
 var failures := 0
 
 
 func _initialize() -> void:
-    for kind: String in ["scuba", "snorkel", "child"]:
+    for kind: String in Divers.KEEP:
         _check_dodge(kind)
         _check_resting(kind)
         _check_calm(kind)
@@ -35,6 +48,9 @@ func _initialize() -> void:
     _check_coasts()
     _check_figures()
     _check_strokes()
+    _check_groups()
+    _check_shallows()
+    _check_beside()
     if failures == 0:
         print("PASS test_divers")
     quit(1 if failures > 0 else 0)
@@ -123,7 +139,7 @@ func _check_depth_dodge() -> void:
 ## A shark near: each flees straight away from it, as fast as it swims (a
 ## diver rising); nothing near, nobody flees.
 func _check_shark() -> void:
-    for kind: String in ["scuba", "snorkel", "child"]:
+    for kind: String in Divers.KEEP:
         var at := Vector3(0.0, -5.0 if kind == "scuba" else 0.0, 0.0)
         var shark := Vector3(10.0, -0.35, 4.0)
         var want := Divers.flee(kind, at, shark, false, Vector3.ZERO, Vector3.INF)
@@ -158,7 +174,8 @@ func _check_swim_out() -> void:
             var creature: Creature = member["creature"]
             if creature.kind not in ["bather", "diver"]:
                 continue
-            var kind := "scuba" if creature.kind == "diver" else "child"
+            # (A bather as the slowest of those out at sea: on a mattress.)
+            var kind := "scuba" if creature.kind == "diver" else "mattress"
             var at := Vector3(
                 creature.position.x, -5.0 if kind == "scuba" else 0.0, -creature.position.y
             )
@@ -198,7 +215,7 @@ func _check_touch() -> void:
     var world := World.new(data, MissionRunner.load_catalog(), 1)
     var spot := world.region.to_sea(world.region.place(world.data.home), 40.0)
     var mira := Vector3(spot.x, 0.0, -spot.y)
-    for kind: String in ["scuba", "snorkel", "child"]:
+    for kind: String in Divers.KEEP:
         for offset: Vector3 in [Vector3.ZERO, Vector3(0.5, 0.0, 0.2), Vector3(-1.0, 0.0, 0.9)]:
             var at := Divers.keep_clear(world.region, mira + offset, mira, kind)
             var flat := Vector3(at.x - mira.x, 0.0, at.z - mira.z)
@@ -260,7 +277,7 @@ func _check_figures() -> void:
 
 
 func _check_strokes() -> void:
-    for stroke: String in ["breast", "crawl", "flutter"]:
+    for stroke: String in ["breast", "crawl", "flutter", "back"]:
         var period := DiverMotion.period(stroke)
         _check(period > 0.2 and period < 4.0, "the %s's period %.2f s" % [stroke, period])
     # People swim the breast stroke at about 0.5 to 0.9 cycles a second.
@@ -271,6 +288,81 @@ func _check_strokes() -> void:
     for kind: String in Divers.GAITS_OF:
         for gait: String in Divers.GAITS_OF[kind]:
             _check(Divers.stroke_of(gait).size() == 2, "%s has no stroke" % gait)
+
+
+## Every group of a bather: no scuba diver, a child never alone (with armbands
+## or not), every figure installed; all the kinds come up.
+func _check_groups() -> void:
+    var creature := Creature.new()
+    creature.kind = "bather"
+    var seen := {}
+    for looks in 400:
+        creature.looks = looks * 7919 + 13
+        var files := Swimmers.group_of(creature)
+        var kinds: Array[String] = []
+        for file in files:
+            kinds.append(Divers.kind_of(file))
+            seen[Divers.kind_of(file)] = true
+            _check(ResourceLoader.exists(Divers.path_of(file)), "%s is not installed" % file)
+        _check("scuba" not in kinds, "a bather drawn as a scuba diver")
+        if "armbands" in kinds or "kid" in kinds:
+            _check(kinds[0] == "swimmer", "a child without a grown-up: %s" % [files])
+        for k in range(1, kinds.size()):
+            _check(kinds[k] in ["kid", "armbands"], "a grown-up as a companion: %s" % [files])
+    for kind: String in Swimmers.SWIMMERS:
+        _check(seen.has(kind), "no bather is ever a %s" % kind)
+    for kind: String in Swimmers.SWIMMERS:
+        for file: String in Swimmers.SWIMMERS[kind]:
+            _check(Divers.kind_of(file) == kind, "%s is not of kind %s" % [file, kind])
+
+
+## A group with a child in armbands or a baby starts in the shallows of
+## every region's bathing places, at sea.
+func _check_shallows() -> void:
+    for id: String in REGIONS:
+        var data: RegionData = load("res://data/regions/%s/region.tres" % id)
+        var world := World.new(data, MissionRunner.load_catalog(), 1)
+        var region := world.region
+        for member in world.traffic.members:
+            var creature: Creature = member["creature"]
+            if creature.kind != "bather":
+                continue
+            var spot := Swimmers.shallow_spot(region, creature.position)
+            var d := region.distance(spot)
+            _check(
+                d <= Swimmers.SHALLOW and d >= Divers.CLEAR,
+                "%s: %s's shallows %.1f m off the coast" % [id, creature.get_meta("traffic"), d]
+            )
+
+
+## A child beside its parent who swims off steadily: it keeps up, within the
+## leash and a little.
+func _check_beside() -> void:
+    for kind: String in ["kid", "armbands"]:
+        var parent := Vector3.ZERO
+        var at := Vector3(1.9, 0.0, 0.0)
+        var velocity := Vector3.ZERO
+        var farthest := 0.0
+        for k in 60 * 30:
+            parent += Vector3(0.0, 0.0, -0.2) * DT
+            var slot := parent + Vector3(1.9, 0.0, 0.0)
+            var steering := Divers.steer(
+                kind,
+                at,
+                slot,
+                slot,
+                parent + Vector3(80.0, 0.0, 0.0),
+                Vector3.ZERO,
+                1.0,
+                Swimmers.BESIDE
+            )
+            velocity = Divers.accelerate(velocity, steering["want"], steering["threat"], DT)
+            at += velocity * DT
+            farthest = maxf(farthest, at.distance_to(slot))
+        _check(
+            farthest < Swimmers.BESIDE + 1.0,
+            "a %s fell %.1f m behind its parent" % [kind, farthest]
+        )
 
 
 func _check(ok: bool, what: String) -> void:
