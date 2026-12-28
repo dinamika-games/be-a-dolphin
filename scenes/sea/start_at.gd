@@ -118,6 +118,14 @@ static func place(world: World, what: String, small_life: SmallLife) -> void:
         target = world.fall_overboard(world.character("sailing_1")).position
         # Not so near that she takes hold of Mira at once.
         away = 8.0
+    elif what in ["bather", "diver"]:
+        # The first of the traffic's bathers (the snorkellers) or divers
+        # (Divers), watched from a distance they keep.
+        for creature in world.creatures:
+            if creature.kind == what and creature.has_meta("traffic"):
+                target = creature.position
+                break
+        away = 14.0
     elif world.characters.has(what):
         target = world.character(what).position
         away = maxf(away, world.character(what).length * 0.8)

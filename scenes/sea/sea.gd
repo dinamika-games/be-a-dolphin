@@ -132,6 +132,7 @@ var _vulture_centre := Vector3.ZERO
 ## The fish (FishViews).
 var _fish := FishViews.new()
 var _watersports := Watersports.new()
+var _divers := Divers.new()
 var _small_life: SmallLife
 ## The rigged octopuses among the characters (Oki), by creature.
 var _octopuses: Dictionary = {}
@@ -199,9 +200,11 @@ func _ready() -> void:
     for id: String in _small_life.homes:
         seagrass.clear.append(_small_life.homes[id]["at"])
     add_child(_watersports)
+    add_child(_divers)
     add_child(_activity_rings)
     add_child(_finds)
     _watersports.build(world)
+    _divers.build(world)
     var vets := Vets.new()
     add_child(vets)
     vets.build(world, islands, camera)
@@ -383,6 +386,7 @@ func _process(delta: float) -> void:
         split.draw(dt)
     _draw_creatures(dt)
     _watersports.draw(dt, _views, camera)
+    _divers.draw(dt, camera)
     _fish.draw(world.fish, world.swimmer.position)
     _small_life.draw(dt)
     _draw_things()
@@ -670,7 +674,12 @@ func _draw_mira(dt: float) -> void:
 func _draw_creatures(dt: float) -> void:
     var at := world.swimmer.position
     for creature in world.creatures:
-        var near := creature.present and creature.position.distance_to(at) < DRAW_REACH
+        # (The bathers and the divers of the traffic are Divers' to draw.)
+        var near := (
+            creature.present
+            and creature.position.distance_to(at) < DRAW_REACH
+            and not Divers.draws(creature)
+        )
         if near and not _views.has(creature):
             _views[creature] = _make_view(creature)
         elif not near and _views.has(creature):

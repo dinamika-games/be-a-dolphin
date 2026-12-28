@@ -340,6 +340,7 @@ SYSTEM_TESTS = [
     "dev/rules/test_activities.gd",
     "dev/rules/test_finds.gd",
     "dev/rules/test_traffic.gd",
+    "dev/rules/test_divers.gd",
     "dev/rules/test_groups.gd",
 ]
 
