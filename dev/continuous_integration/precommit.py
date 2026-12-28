@@ -333,6 +333,15 @@ def harbour(args: argparse.Namespace) -> bool:
     )
 
 
+def sounds(args: argparse.Namespace) -> bool:
+    # Every sound file the code names exists, every song is in a mood, every
+    # event the rules raise has an effect or is silent on purpose, and the
+    # beds and the music follow the place, the time and the weather.
+    return run_and_show(
+        [args.godot, "--headless", "--path", ".", "--script", "dev/rules/test_sounds.gd"]
+    )
+
+
 # The systems of TODO.md (closer to GTA2), each with its rule test: they
 # react to each other, set off chains, keep scores and lay things to find.
 SYSTEM_TESTS = [
@@ -554,6 +563,7 @@ STEPS: Dict[str, Callable[[argparse.Namespace], bool]] = {
     "boats": boats,
     "weather": weather,
     "harbour": harbour,
+    "sounds": sounds,
     "systems": systems,
     "players": players,
     "castaway": castaway,

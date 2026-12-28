@@ -124,6 +124,8 @@ var _weather := WeatherView.new()
 var _night := NightLights.new()
 ## The birds' shadows on the water, the swimmers' on the sea bed.
 var _shadows := Shadows.new()
+## What the sea sounds like (the beds, the effects of the events, the music).
+var _sounds := SeaSounds.new()
 
 var _noises := {}
 
@@ -228,6 +230,8 @@ func _ready() -> void:
     _hud.visible = shows_hud
     if split != null and shows_hud:
         split.show_overlay(layer)
+    add_child(_sounds)
+    _sounds.build(self)
     if not arriving.is_empty():
         var journey := JourneyView.new()
         journey.clear(tr(world.data.title))
@@ -396,10 +400,12 @@ func _process(delta: float) -> void:
     _follow(dt)
     _circle_vultures(dt)
     _shadows.draw(world, mira, _views, _vultures)
+    _sounds.draw(dt)
 
 
 func _on_event(event: Dictionary) -> void:
     _hud.on_event(event)
+    _sounds.on_event(event)
     match str(event["kind"]):
         "stroke":
             mira.stroke()

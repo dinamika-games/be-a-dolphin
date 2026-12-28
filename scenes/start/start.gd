@@ -39,6 +39,7 @@ var _bubble_layer := Control.new()
 
 func _ready() -> void:
     opened = true
+    Sounds.set_mood("menu", true)
     if directory != "":
         Session.directory = directory
     theme = StartStyle.theme()

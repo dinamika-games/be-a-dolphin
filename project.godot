@@ -19,6 +19,7 @@ config/icon="res://icon.png"
 [autoload]
 
 Vision="*res://scenes/vision/vision.tscn"
+Audio="*res://scenes/sound/sounds.gd"
 
 [audio]
 
