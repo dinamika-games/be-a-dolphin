@@ -36,6 +36,17 @@ Run:
 (the folder holds the trials 125_01, 125_02, 125_06, 126_03, 126_04,
 126_05, 126_10, 126_11 and 126_12 as BVH, named so: 126_03.bvh...; two
 swimmers, so that the loops are not one person's habits)
+
+The trials in dev/rig/source/cmu_swim/ are cut to what this script uses:
+the frames from half a second before the first cycle to half a second after
+the last (the calibration pose and the subject lying down left out: frames
+281-4071 of 125_01, 271-4249 of 125_02, 120-4885 of 125_06, 280-2504 of
+126_03, 120-1592 of 126_04, 121-1499 of 126_05, 120-1254 of 126_10, 120-1799
+of 126_11, 120-2376 of 126_12, counted from 0 in the full trials); the toes,
+the index fingers and the thumbs, whose turns nothing here reads, made end
+sites (so the feet end at LeftFoot_end, the hands at LeftFingerBase_end); and
+the channels that are 0 in every frame (the hip joints, one axis of each
+forearm and hand) left out. The loops are the same as from the full trials.
 """
 
 import argparse
@@ -58,25 +69,23 @@ BONES = {
     "clavicle_L": ("Spine1", "LeftArm"),
     "upper_arm_L": ("LeftArm", "LeftForeArm"),
     "forearm_L": ("LeftForeArm", "LeftHand"),
-    "hand_L": ("LeftHand", "LeftHandIndex1"),
+    "hand_L": ("LeftHand", "LeftFingerBase_end"),
     "clavicle_R": ("Spine1", "RightArm"),
     "upper_arm_R": ("RightArm", "RightForeArm"),
     "forearm_R": ("RightForeArm", "RightHand"),
-    "hand_R": ("RightHand", "RightHandIndex1"),
+    "hand_R": ("RightHand", "RightFingerBase_end"),
     "thigh_L": ("LeftUpLeg", "LeftLeg"),
     "shin_L": ("LeftLeg", "LeftFoot"),
-    "foot_L": ("LeftFoot", "LeftToeBase"),
+    "foot_L": ("LeftFoot", "LeftFoot_end"),
     "thigh_R": ("RightUpLeg", "RightLeg"),
     "shin_R": ("RightLeg", "RightFoot"),
-    "foot_R": ("RightFoot", "RightToeBase"),
+    "foot_R": ("RightFoot", "RightFoot_end"),
 }
 LEGS = [b for b in BONES if b.split("_")[0] in ("thigh", "shin", "foot")]
 
-# The trials of each stroke (the first half second of each is the calibration
-# pose and the subject lying down: left out).
+# The trials of each stroke.
 BREAST = ["125_01", "125_02", "126_03", "126_04", "126_05"]
 CRAWL = ["125_06", "126_10", "126_11", "126_12"]
-SKIP = 1.0
 # Frames of a cycle.
 PHASES = 32
 # The shortest cycle of each stroke (seconds), to tell its beats from noise,
@@ -142,8 +151,7 @@ def cycles(
     periods: List[float] = []
     for path in trials:
         joints, data, frame_time = mocap.parse(path)
-        start = int(SKIP / frame_time)
-        frames = [mocap.positions(joints, row) for row in data[start:]]
+        frames = [mocap.positions(joints, row) for row in data]
         samples = [sample(p) for p in frames]
         marks = smooth([marker(p) for p in frames], max(1, int(0.04 / frame_time)))
         found = peaks(marks, frame_time, shortest)
