@@ -10,12 +10,20 @@ extends RefCounted
 ## The start screen (scenes/start/) lists the sessions, makes new ones and
 ## deletes them; the sea plays `Session.current` and saves into it. Without a
 ## current session (the test scenes) the texts name Mira and call her "she".
+##
+## Two players play a game of their own (DESIGN.md, section 10; TwoPlayerGame),
+## not a voyage: their session (`pair`) keeps only their two dolphins, in a
+## file of its own (PAIR_FILE, not listed with the voyages), and the game they
+## chose (`game`); none of the sea is ever saved into it.
 
 const DIRECTORY := "user://sessions"
 ## The one save of the game before the sessions; taken over as a session once.
 const OLD_SAVE := "user://voyage.json"
 ## The format of the files; bump it and convert the old ones on load.
 const FORMAT := 1
+## The file of the two players' dolphins, in the sessions' directory (not a
+## .json: `all` lists only the voyages).
+const PAIR_FILE := "two_players.pair"
 ## The longest name of a dolphin.
 const MAX_NAME := 16
 ## The default names of the two players (DESIGN.md, section 3).
@@ -41,6 +49,10 @@ var partner: Dictionary = {}
 ## start screen; 0: all of them). A session of two may swim with the first
 ## player alone: the second dolphin waits, kept as it was, for the next time.
 var swimming := 0
+## The two players' game (`pair`): their dolphins only, never the sea.
+var two_players := false
+## The game the two players chose (TwoPlayerGame: "kind", "region", "mission").
+var game := {}
 
 
 ## A player's dolphin: its name, whether female, the nick in its fin (0 to 4),
@@ -64,6 +76,29 @@ static func make(dolphins: Array[Dictionary]) -> Session:
     for player in dolphins:
         session.players.append(player.duplicate(true))
     session.swimming = session.players.size()
+    return session
+
+
+## The session of the two players' game: their two dolphins as they made them
+## last time (or the default ones), and no game chosen yet.
+static func pair() -> Session:
+    var session := Session.new()
+    session.two_players = true
+    session.id = "two_players"
+    var path := "%s/%s" % [directory, PAIR_FILE]
+    var saved: Variant = (
+        JSON.parse_string(FileAccess.get_file_as_string(path))
+        if FileAccess.file_exists(path)
+        else null
+    )
+    if saved is Dictionary:
+        session.players = from_dict(saved).players
+    while session.players.size() < 2:
+        var player := new_player(session.players.size())
+        player["look"] = DolphinLook.starting(session.players.size())
+        session.players.append(player)
+    session.players.resize(2)
+    session.swimming = 2
     return session
 
 
@@ -159,6 +194,8 @@ func player_count() -> int:
 
 ## How many swim this time: 1, or 2 if the session has a second dolphin.
 func swimming_count() -> int:
+    if two_players:
+        return 2
     if swimming <= 0:
         return players.size()
     return clampi(swimming, 1, players.size())
@@ -191,6 +228,15 @@ func save() -> bool:
     DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(directory))
     played = Time.get_unix_time_from_system()
     var path := "%s/%s.json" % [directory, id]
+    if two_players:
+        # Only the two dolphins: the game is played, never saved.
+        path = "%s/%s" % [directory, PAIR_FILE]
+        var file := FileAccess.open(path, FileAccess.WRITE)
+        if file == null:
+            return false
+        file.store_string(JSON.stringify({"format": FORMAT, "players": players}, "  "))
+        file.close()
+        return true
     var temporary := path + ".new"
     var file := FileAccess.open(temporary, FileAccess.WRITE)
     if file == null:

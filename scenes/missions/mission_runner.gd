@@ -31,6 +31,8 @@ var region := ""
 ## How much a group likes Mira (World.liking), set by the world; without it
 ## (a runner alone) every group likes her not at all.
 var liking := func(_group: String) -> int: return 0
+## Nobody offers a mission (two players play the one they chose: TwoPlayerGame).
+var closed := false
 ## The rivals of each mission (Mission.rival, both ways): id -> [ids].
 var _rivals: Dictionary = {}
 ## The missions that are not stories, by giver: the missions of the pods in
@@ -143,6 +145,8 @@ func choice_asked() -> ChoiceStep:
 
 ## The mission a character offers now, or null.
 func offer_from(character: String, reputation_step: int) -> Mission:
+    if closed:
+        return null
     if story == null:
         var next := next_story()
         if (
@@ -353,7 +357,10 @@ func _complete(run: MissionRun, world: World) -> void:
         errands.erase(run)
         if mission.again_after > 0.0:
             resting[mission.id] = mission.again_after
-    if mission.pod != "" and pods != null:
+    if world.game != null:
+        # Two players earn nothing but the mission done together (TwoPlayerGame).
+        pass
+    elif mission.pod != "" and pods != null:
         pods.reward(world, mission)
     else:
         world.reward(mission.xp, mission.reputation_points, mission.title)

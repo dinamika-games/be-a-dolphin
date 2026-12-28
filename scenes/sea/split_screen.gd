@@ -31,7 +31,7 @@ var _overlay := Control.new()
 ## the screen (call after the sea and Mira's view are built).
 func build(sea: Sea, player: Dictionary, cliffs: Cliffs, vision: Node) -> void:
     _sea = sea
-    partner = Partner.new(sea.world)
+    partner = sea.world.join_partner()
     controls = SwimControls.new(vision, 1, 2)
     model = DolphinLook.model(player, Swimmer.LENGTH)
     sea.add_child(model)
@@ -118,6 +118,10 @@ func _draw_overlay() -> void:
     var font := ThemeDB.fallback_font
     var who: String = Talk.names()["niko"]
     var text := tr("{name}, level {level}").format({"name": who, "level": partner.experience.level})
+    # (Two players' own game has no levels: TwoPlayerGame.)
+    var game := _sea.world.game != null
+    if game:
+        text = who
     var at := Vector2(STRIP.x, middle + STRIP.y - size.y * 0.5)
     _overlay.draw_string_outline(
         font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, 30, 8, Color(0, 0, 0, 0.6)
@@ -129,7 +133,10 @@ func _draw_overlay() -> void:
         partner.hunger.full,
         Color(1.0, 0.55, 0.4) if hungry else Color(0.95, 0.92, 0.8)
     )
-    _bar(Rect2(at + Vector2(0.0, 36.0), Vector2(BAR, 14.0)), partner.experience.bar(), Hud.SKY)
+    if not game:
+        _bar(Rect2(at + Vector2(0.0, 36.0), Vector2(BAR, 14.0)), partner.experience.bar(), Hud.SKY)
+    else:
+        HudGame.draw_partner_arrow(_overlay, _sea)
 
 
 func _bar(rect: Rect2, share: float, colour: Color) -> void:

@@ -130,6 +130,18 @@ var secrets := Secrets.new()
 var dives := Dives.new()
 ## The people with routines of their own, by the time of day (TODO.md, item 5).
 var traffic := Traffic.new()
+## The second player's dolphin (DESIGN.md, section 10), null for one player,
+## and what the two do together.
+var partner: Partner = null
+var together := Together.new()
+## The pod sleeping in its bay at night, and the break suggested there.
+var pod_sleep := PodSleep.new()
+## The currents to ride and the boosts to pick up (TODO.md, item 9).
+var currents := Currents.new()
+var boosts := Boosts.new()
+## Two players playing a game of their own (TwoPlayerGame: a race or a
+## mission together, no experience, nothing saved), or null for a voyage.
+var game: TwoPlayerGame = null
 
 var _swum_for_xp := 0.0
 var _steps := 0
@@ -167,6 +179,8 @@ func _init(region_data: RegionData, missions: Array[Mission], seed_value: int = 
     secrets.populate(self)
     dives.populate(self)
     traffic.populate(self)
+    currents.populate(self)
+    boosts.populate(self)
     for ground in data.grounds:
         spawn_shoal(ground.fish, region.place(ground.place), ground.count, false, ground.radius)
     for treasure in data.treasures:
@@ -182,6 +196,10 @@ func _init(region_data: RegionData, missions: Array[Mission], seed_value: int = 
 
 ## Start the first mission by itself, if it is one that does (the tutorial).
 func begin() -> void:
+    if game != null:
+        # Two players: their game sets the sea up, and nobody offers a mission.
+        game.begin(self)
+        return
     update_reputation_ceiling()
     var first := runner.next_story()
     if first != null and first.starts_by_itself and not runner.is_done(first.id):
@@ -247,9 +265,15 @@ func step(dt: float, supermans: int, player_bank: float, holding: bool) -> void:
         swimmer.kick()
         event("stroke", {"at": swimmer.position})
         _lunge()
+        together.stroked(self, false)
     var was_leaping := swimmer.is_leaping()
     swimmer.drift = (
-        weather.push(region, swimmer.position, time) if phase == Phase.SWIM else Vector2.ZERO
+        (
+            weather.push(region, swimmer.position, time)
+            + currents.push(swimmer.position, swimmer.forward())
+        )
+        if phase == Phase.SWIM
+        else Vector2.ZERO
     )
     swimmer.step(dt, caves.walls(), player_bank, holding)
     if phase == Phase.TREAT:
@@ -290,9 +314,14 @@ func step(dt: float, supermans: int, player_bank: float, holding: bool) -> void:
     secrets.step(self, dt)
     dives.step(self, dt)
     traffic.step(self, dt)
+    pod_sleep.step(self, dt)
+    currents.step(self, dt)
+    boosts.step(self, dt)
     _lap("activities, finds")
     _find_places()
     runner.step(self, dt)
+    if game != null:
+        game.step(self, dt)
     _lap("missions")
     talk.update_shells(self)
     talk.maybe_talk(self)
@@ -399,6 +428,42 @@ func liking(group: String) -> int:
 ## Whether Mira picked this answer of a choice (ChoiceStep, MissionRunner.flags).
 func has_flag(flag: String) -> bool:
     return runner.has_flag(flag)
+
+
+## The players' dolphins: Mira's swimmer, and the partner's with two players.
+func dolphins() -> Array[Swimmer]:
+    var result: Array[Swimmer] = [swimmer]
+    if partner != null:
+        result.append(partner.swimmer)
+    return result
+
+
+## How far the nearer of the players' dolphins is from a point (the missions'
+## "near"-steps count either dolphin: DESIGN.md, section 10).
+func dolphin_distance(point: Vector2) -> float:
+    var result := swimmer.position.distance_to(point)
+    if partner != null:
+        result = minf(result, partner.swimmer.position.distance_to(point))
+    return result
+
+
+## The players' dolphin nearer to a point.
+func nearer_dolphin(point: Vector2) -> Swimmer:
+    if (
+        partner != null
+        and partner.swimmer.position.distance_to(point) < swimmer.position.distance_to(point)
+    ):
+        return partner.swimmer
+    return swimmer
+
+
+## The second player joins (DESIGN.md, section 10): their dolphin beside Mira.
+func join_partner() -> Partner:
+    if partner == null:
+        partner = Partner.new(self)
+        if game != null:
+            game.joined(self, partner)
+    return partner
 
 
 func has_creature(creature: Creature) -> bool:
@@ -541,7 +606,22 @@ func remark(speaker: String, text: String, seconds: float = 5.0) -> void:
     remark_left = seconds
 
 
+## A reward for what one of the players' dolphins did: the experience is its
+## own, the reputation the pair's.
+func reward_dolphin(by: Swimmer, xp: int, reputation_points: int, why: String) -> void:
+    if partner != null and by == partner.swimmer:
+        if xp > 0:
+            partner.experience.add(xp)
+            event("xp", {"amount": xp, "why": why, "partner": true})
+        reward(0, reputation_points, why)
+    else:
+        reward(xp, reputation_points, why)
+
+
 func reward(xp: int, reputation_points: int, why: String) -> void:
+    if game != null:
+        # Two players play a game of their own: no experience, no reputation.
+        return
     if xp > 0:
         var levels := experience.add(xp)
         event("xp", {"amount": xp, "why": why})
@@ -575,6 +655,8 @@ func mission_done(mission: Mission) -> void:
 func target() -> Vector2:
     if phase != Phase.SWIM:
         return swimmer.autopilot_to if phase == Phase.FLEE else Vector2.INF
+    if game != null and game.target(self, swimmer) != Vector2.INF:
+        return game.target(self, swimmer)
     if boats.target() != Vector2.INF:
         return boats.target()
     var mission := runner.target(self)
@@ -595,9 +677,9 @@ func is_target_vague() -> bool:
 
 ## Mira's body as her experience and her hunger make it.
 func apply_body() -> void:
-    swimmer.speed_scale = experience.speed_scale()
+    swimmer.speed_scale = experience.speed_scale() * boosts.speed_scale()
     swimmer.agility = experience.agility() * hunger.scale()
-    swimmer.glide_scale = experience.glide_scale()
+    swimmer.glide_scale = experience.glide_scale() * boosts.glide_scale()
     swimmer.leap_scale = experience.leap_scale()
     swimmer.hunger_scale = hunger.scale()
 
@@ -660,7 +742,7 @@ func _lunge() -> void:
             creature.kind == "shark"
             and creature.position.distance_to(swimmer.position) < reach + 2.5
         ):
-            sharks.ram(self, creature)
+            sharks.ram(self, creature, swimmer)
             return
     var forward := swimmer.forward()
     var take := 1
@@ -731,6 +813,7 @@ func _step_creatures(dt: float) -> void:
             and escorts < 3
             and creature.position.distance_to(swimmer.position) < 120.0
             and phase == Phase.SWIM
+            and not creature.has_meta(PodSleep.ASLEEP)
         ):
             # The young of the pod swim beside the dolphin they follow.
             escorts += 1
@@ -781,8 +864,9 @@ func _step_shy(dt: float) -> void:
 
 
 func _step_fish(dt: float) -> void:
+    var other := partner.swimmer.position if partner != null else Vector2.INF
     for shoal in shoals:
-        shoal.step(dt, region, swimmer.position)
+        shoal.step(dt, region, swimmer.position, other)
         shoal.school(dt, swimmer.position, swimmer.forward(), rng)
     # (Many grounds since the hunger walk, dev/missions/hunger_walk.gd: a
     # few hundred fish in a region, most of them out of sight.)

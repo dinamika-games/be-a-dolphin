@@ -28,7 +28,9 @@ func begin(world: World, run: MissionRun) -> void:
 
 
 func update(world: World, run: MissionRun, dt: float) -> bool:
-    if Boats.in_bow_wave(world.character(boat), world.swimmer.position):
+    # Either dolphin of two players riding it counts (DESIGN.md, section 10).
+    var who := world.character(boat)
+    if world.dolphins().any(func(s: Swimmer) -> bool: return Boats.in_bow_wave(who, s.position)):
         _state(run).time += dt
     return _state(run).time >= seconds
 

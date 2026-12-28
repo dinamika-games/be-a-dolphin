@@ -31,7 +31,7 @@ func begin(world: World, run: MissionRun) -> void:
 func update(world: World, run: MissionRun, _dt: float) -> bool:
     var who := world.character(leader)
     var next := _state(run).next
-    var gap := world.swimmer.position.distance_to(who.position)
+    var gap := world.dolphin_distance(who.position)
     who.waiting = gap > keep_within
     if who.has_arrived():
         if next >= route.size() - 1:

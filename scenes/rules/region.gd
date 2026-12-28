@@ -87,8 +87,11 @@ static var calls := {}
 ## No pier near (on_pier).
 static var _no_piers := PackedInt32Array()
 
-## For tools that build many worlds without playing them (play_mission.gd
-## --setup-only): each region is loaded once and shared.
+## For tools and tests that build many worlds (play_mission.gd --setup-only,
+## test_caves, test_guard_and_tag): each region is loaded once and shared. A
+## region is read only once loaded (nothing but _load_region writes it, and
+## on_pier's cache of the piers), so the worlds play the same as with a region
+## of their own.
 static var reuse := false
 static var _loaded := {}
 

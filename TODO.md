@@ -80,9 +80,11 @@ Done items are marked [x].
   colour with its name and skeleton, as in Bird Dog and Steppe Rescue.
 - [x] **The camera panel never covers a dolphin** (`PanelPlace`), as in
   Steppe Rescue and Baugenossen.
-- [ ] The rest of DESIGN.md section 10: level cards, rams and tags by the
-  second player, "near"-steps for either dolphin, the leap together, the bot
-  as a second player.
+- [x] **The rest of DESIGN.md section 10** (`Together`, `World.partner`):
+  the second player's own level cards, rams and tags by the second player,
+  the missions' "near"-steps counting either dolphin, the leap together,
+  two rams from both sides chasing a shark off at once, two dolphins herding
+  faster. (No bot as a second player: not wanted.)
 
 ## 8. Missions that branch more
 
@@ -96,3 +98,65 @@ Done items are marked [x].
   either way the work pays.
 - [x] **The job board**: the screen lists every open offer of every group at
   once, with who gives it and where, so the players pick whom to work for.
+
+## 9. Things to switch between and the night
+
+- [x] **Currents** (`Currents`): lanes of fast water in every region to ride
+  along (hardly pushing against), drawn as streaming chevrons and foam on the
+  water and arrows on the map.
+- [x] **Boosts** (`Boosts`): glowing bubbles to pick up, swift (gold: faster,
+  longer glides) and sonar (violet: the secrets seen from far, beams over
+  them), a minute each, coming back after a while; icons with draining rings.
+- [x] **The pod sleeps at night** (`PodSleep`): in its bay from late evening;
+  by it, Luna asks Mira to sleep too: the night passes, everyone wakes fed,
+  and a card suggests a break. Swimming on is always allowed.
+
+## 10. Two players as a game of its own, and loose ends (2026-12-28)
+
+- [x] **Two-player mode as a different game on the same engine**: at the
+  start the players choose one player (then new / load a session, as now)
+  or two players. Two players have no experience points, nothing is saved
+  as progress, and they pick one of two games:
+  1. a **race** between the two dolphins;
+  2. a **mission together**: they choose a mission and both work toward
+     its goal.
+  The two players stay in the region of the chosen race or mission: when a
+  dolphin hits the region's edge it is turned back, and a text says that
+  she should not swim too far away from the region.
+  Built (`TwoPlayerGame`, `Session.pair`, `HudGame`; `test_two_players`):
+  the start screen asks how many play first; the old choice of who swims
+  before each dive is gone (a voyage is one player's). The race runs on the
+  region's race courses, again and again, the wins counted; 172 missions
+  can be played together, each in its region.
+- [x] **Slow precommit steps**: `guard_and_tag` and `caves` time out inside
+  the full parallel precommit run but pass on their own; `caves` alone took
+  1869 s, over its 1800 s limit. (The new systems of item 9 measured at
+  0.6 % of a game step, so they are not the cause.) Find why they are slow
+  and make them fit, without changing their results.
+  Done. The cause: every world the tests build loaded its region's coast
+  anew (`Region.load_region` rasterizes it, 8 to 13 s for Lošinj): a third
+  of `test_caves` (73 worlds, 416 s of 1178 s) and a quarter of
+  `test_guard_and_tag` (19 worlds); the rest is the whole world stepping
+  (creatures and their crowding over half, fish, boats; the systems of item
+  9 some 3 %). Both are one program each, and in the full run every step
+  shares 6 cores of 2 threads, each at about half its speed alone. The
+  timeout counts from the program's start, not its wait for a slot. Now
+  both set `Region.reuse` (the region is read only once loaded) and run in
+  3 shards side by side (`-- --shard=i/n`; the caves' share of frames
+  touching a wall summed in `precommit.py`). Timed side by side under the
+  same load: `caves` 1178 s → at most 432 s a shard, `guard_and_tag`
+  687 s → 286 s. Results the same: all 73 + 19 worlds end at the same
+  time, place, heading, random state and counters, every printed line the
+  same, the share 23 % either way.
+- [x] **Failed load of `satie_gymnopedie_2.ogg`**: the logs show the music
+  file failing to load. Find out why and fix it. *Done:* the Ogg itself was
+  fine (it decodes whole with ffmpeg; 3:15, Vorbis 48 kHz). The editor had
+  imported it while it was still being written (the cached `source_md5`
+  was that of an empty file), so its `.import` read `valid=false` with no
+  `path`, and it went into 09833c6 that way. `ResourceLoader.exists()`
+  still says yes, so `test_sounds` missed it, but `load()` fails. A plain
+  `--import` doesn't redo a failed import, so the `.import` was rewritten
+  like its siblings (same uid) and imported again; now it loads.
+  `test_sounds` checks that every `.ogg` under `assets/audio/` has an
+  import without `valid=false` and loads as an `AudioStream`. No other
+  sound or other `.import` in the repo had the fault.

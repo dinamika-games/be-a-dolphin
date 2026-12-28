@@ -44,6 +44,8 @@ var floor_step := 1
 ## kept up to date by World.update_reputation_ceiling); the points above it are
 ## kept, not lost.
 var ceiling_step := 15
+## Two players play a game of their own (TwoPlayerGame): it neither rises nor sinks.
+var locked := false
 
 
 func step() -> int:
@@ -83,6 +85,8 @@ func bar() -> float:
 
 ## Add points, all of them (above the ceiling they are saved); returns the steps gained.
 func add(amount: int) -> int:
+    if locked:
+        return 0
     var before := step()
     points += amount
     return step() - before
@@ -98,6 +102,8 @@ func raise_ceiling(to: int) -> int:
 
 ## Lose points (the saved ones first), never below the floor; returns the steps lost.
 func lose(amount: int) -> int:
+    if locked:
+        return 0
     var before := step()
     points = maxi(int(STARTS[floor_step - 1]), points - amount)
     return before - step()

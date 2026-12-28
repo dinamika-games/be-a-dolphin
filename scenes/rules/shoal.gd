@@ -18,6 +18,9 @@ extends RefCounted
 ## A herded shoal drifts this fast (metres per second) away from Mira within this distance.
 const HERD_SPEED := 3.2
 const HERD_REACH := 30.0
+## Two dolphins herd much better than one (DESIGN.md, section 10): pushed by
+## both, the shoal goes this much faster.
+const HERD_BY_TWO := 1.6
 ## The fish school this near Mira; farther, each swims its own circle.
 const SCHOOLS_WITHIN := 170.0
 ## The reach of a fish's neighbours: it keeps apart within the first, swims
@@ -120,15 +123,26 @@ func school(dt: float, mira: Vector2, mira_forward: Vector2, rng: RandomNumberGe
         one.fright = fright
 
 
-func step(dt: float, region: Region, mira: Vector2) -> void:
+## Moves a herded shoal away from Mira (and from the partner at `other`: INF
+## without one).
+func step(dt: float, region: Region, mira: Vector2, other := Vector2.INF) -> void:
     if not herded:
         return
-    var away := anchor - mira
-    if away.length() < HERD_REACH and away.length() > 0.1:
+    var flee := Vector2.ZERO
+    var pushers := 0
+    for from: Vector2 in [mira, other]:
+        var away := anchor - from
+        if from != Vector2.INF and away.length() < HERD_REACH and away.length() > 0.1:
+            flee += away.normalized()
+            pushers += 1
+    if pushers > 0:
+        if flee.length() < 0.1:
+            # Pushed from opposite sides: squeezed, it slips out sideways.
+            flee = (anchor - mira).orthogonal()
         # Away from her; pressed against a coast it flees along it, as fast
         # (pushed from the sea side, the shoal crept a metre in twenty seconds
         # along the Srakane and the hunt there never ended).
-        var flee := away.normalized()
+        flee = flee.normalized()
         if region.distance(anchor) < radius:
             var seaward := region.away_from_coast(anchor)
             if flee.dot(seaward) < 0.0:
@@ -137,7 +151,7 @@ func step(dt: float, region: Region, mira: Vector2) -> void:
                     flee = along.normalized()
         # Else against a coast it slides along it (as Mira does), or a shoal
         # pressed against a cape would never move again.
-        var step := flee * HERD_SPEED * dt
+        var step := flee * HERD_SPEED * (HERD_BY_TWO if pushers > 1 else 1.0) * dt
         for angle: float in [0.0, 0.5, -0.5, 1.0, -1.0, 1.4, -1.4]:
             var next := anchor + step.rotated(angle) * cos(angle)
             if region.distance(next) > radius * 0.5:

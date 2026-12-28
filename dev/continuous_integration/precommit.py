@@ -281,13 +281,51 @@ def coast_holes(args: argparse.Namespace) -> bool:
     )
 
 
+def _shards(args: argparse.Namespace, script: str, shards: int) -> List[Tuple[str, bool, str]]:
+    """The rule test in shards side by side (`-- --shard=i/n`, i from 0): a
+    name, whether it passed and the output of each, in order."""
+
+    def one(shard: int) -> Tuple[str, bool, str]:
+        code, output = run(
+            [
+                args.godot,
+                "--headless",
+                "--path",
+                ".",
+                "--script",
+                script,
+                "--",
+                f"--shard={shard}/{shards}",
+            ]
+        )
+        return f"{script}, shard {shard}/{shards}", not godot_failed(code, output), output
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=shards) as executor:
+        return list(executor.map(one, range(shards)))
+
+
+def _report_shards(results: List[Tuple[str, bool, str]]) -> bool:
+    ok = True
+    for name, passed, output in results:
+        print(f"{'PASS' if passed else 'FAIL'} {name}", flush=True)
+        if not passed:
+            print(output)
+            ok = False
+    return ok
+
+
+# The slow rule tests run in shards side by side: each takes the cores' time
+# of ten to twenty minutes in one piece, and over half an hour while all the
+# other steps share the cores (six, with two threads each), past the timeout.
+GUARD_AND_TAG_SHARDS = 3
+CAVES_SHARDS = 3
+
+
 def guard_and_tag(args: argparse.Namespace) -> bool:
     # At every place a mission guards or plays tag, a scripted Mira against the
     # rule alone (no bot, no mission): every shark is chased off in time, she
     # tags at least once, nobody grinds along the coast.
-    return run_and_show(
-        [args.godot, "--headless", "--path", ".", "--script", "dev/rules/test_guard_and_tag.gd"]
-    )
+    return _report_shards(_shards(args, "dev/rules/test_guard_and_tag.gd", GUARD_AND_TAG_SHARDS))
 
 
 def shy(args: argparse.Namespace) -> bool:
@@ -298,12 +336,34 @@ def shy(args: argparse.Namespace) -> bool:
     )
 
 
+_TOUCHING_RE = re.compile(r"touching a wall in (\d+) of (\d+) frames")
+
+# As TOUCHING_AT_MOST in dev/rules/test_caves.gd, which checks it unsharded.
+CAVES_TOUCHING_AT_MOST = 0.3
+
+
 def caves(args: argparse.Namespace) -> bool:
     # Every cave can be found through and swum out of on one breath, its walls
     # are never passed, and Mira swims under the arches, not through them.
-    return run_and_show(
-        [args.godot, "--headless", "--path", ".", "--script", "dev/rules/test_caves.gd"]
-    )
+    # The players who steer anyhow touch a wall less than a third of the time
+    # over all the caves: summed over the shards.
+    results = _shards(args, "dev/rules/test_caves.gd", CAVES_SHARDS)
+    ok = _report_shards(results)
+    touching = 0
+    frames = 0
+    for name, _, output in results:
+        found = _TOUCHING_RE.search(output)
+        if found is None:
+            print(f"{name}: no count of the frames touching a wall")
+            return False
+        touching += int(found.group(1))
+        frames += int(found.group(2))
+    share = touching / max(1, frames)
+    print(f"steering anyhow, touching a wall {share * 100:.0f} % of the time")
+    if share >= CAVES_TOUCHING_AT_MOST:
+        print("FAIL: the players touch the walls too often")
+        ok = False
+    return ok
 
 
 def boats(args: argparse.Namespace) -> bool:
@@ -352,6 +412,8 @@ SYSTEM_TESTS = [
     "dev/rules/test_traffic.gd",
     "dev/rules/test_divers.gd",
     "dev/rules/test_groups.gd",
+    "dev/rules/test_together.gd",
+    "dev/rules/test_night_and_boosts.gd",
 ]
 
 
@@ -363,10 +425,15 @@ def systems(args: argparse.Namespace) -> bool:
 
 
 def players(args: argparse.Namespace) -> bool:
-    # The sessions (saved, opened, changed, deleted; who swims this time, a
-    # friend joining) and the camera panel, which never covers a dolphin.
+    # The sessions (saved, opened, changed, deleted; the second dolphin), the
+    # camera panel, which never covers a dolphin, and the two players' own
+    # game (the race, the mission together, the edge of the region).
     ok = True
-    for script in ["dev/rules/test_sessions.gd", "dev/rules/test_panel_place.gd"]:
+    for script in [
+        "dev/rules/test_sessions.gd",
+        "dev/rules/test_panel_place.gd",
+        "dev/rules/test_two_players.gd",
+    ]:
         ok &= run_and_show([args.godot, "--headless", "--path", ".", "--script", script])
     return ok
 

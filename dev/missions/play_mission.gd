@@ -409,6 +409,7 @@ func _build(world: World, mission: Mission, choices: String) -> void:
     world.reputation.points = int(Reputation.STARTS[mission.reputation - 1])
     world.update_reputation_ceiling()
     world.reputation.hold_floor()
+    _raise_liking(world, mission)
     # Mira starts near the giver, as a player who comes to take the errand.
     if world.characters.has(mission.giver):
         var giver := world.character(mission.giver)
@@ -455,6 +456,22 @@ func _choose(world: World, mission: Mission, choices: String) -> void:
 ## An errand, built: every other mission done (the errands that come again
 ## resting), so that the giver offers only this one; the reputation it needs
 ## and the experience of the story missions that open by then.
+## The liking a group's errand needs (Mission.requires_liking, World.liking):
+## the fishermen's or the sailors' fondness, the rangers' points, a town's.
+func _raise_liking(world: World, mission: Mission) -> void:
+    var needed := mission.requires_liking
+    if mission.group == "" or needed <= 0:
+        return
+    match mission.group:
+        Harbour.FISHERMEN, Harbour.SAILORS:
+            var starts := [Harbour.FOND, 10, 20]
+            world.harbour.fondness[mission.group] = starts[needed - 1]
+        Rangers.ID:
+            world.rangers.points = [Rangers.FOND, 15, 30][needed - 1]
+        _:
+            world.townsfolk.points[mission.group] = Townsfolk.STARTS[needed]
+
+
 func _build_errand(world: World, mission: Mission, choices: String) -> void:
     var runner := world.runner
     for one in runner.catalog:
@@ -482,6 +499,7 @@ func _build_errand(world: World, mission: Mission, choices: String) -> void:
             world.pods.points[pod] = maxi(
                 int(world.pods.points.get(pod, 0)), int(Pods.STARTS[mission.standing - 1])
             )
+    _raise_liking(world, mission)
     # Mira starts near the giver, as a player who comes to take the errand.
     if world.characters.has(mission.giver):
         var giver := world.character(mission.giver)

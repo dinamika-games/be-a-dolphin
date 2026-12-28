@@ -161,12 +161,22 @@ func _near_shy(world: World) -> bool:
 func _talk(world: World, dt: float) -> void:
     var talk := world.conversation
     bank = 0.0
-    if not talk.is_at_answers():
-        return
     _answer_wait += dt
+    # A line that waits for a superman (the break after a night: PodSleep).
+    if talk.waits and not talk.is_at_answers():
+        if _answer_wait > 1.5:
+            supermans = 1
+            _answer_wait = 0.0
+        return
+    if not talk.is_at_answers():
+        _answer_wait = 0.0
+        return
     # Accept every offer (the right answer); pick the steps in turn; answer a
-    # choice as told.
+    # choice as told; swim on past the sleeping pod (the night would pass at
+    # once, and the bot's times would not compare with those before).
     var wanted := 1 if talk.purpose == "offer" else world.experience.level % 2
+    if talk.purpose == "sleep":
+        wanted = 0
     if talk.purpose == "choice":
         if not talk.has_meta("bot_answer"):
             var answer := 0 if choices == "first" else 1

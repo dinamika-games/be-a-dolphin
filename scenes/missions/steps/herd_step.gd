@@ -54,7 +54,7 @@ func target(world: World, run: MissionRun) -> Vector2:
     var shoal: Shoal = _state(run).shoal
     var next := corner(world, run)
     var behind := behind_of(shoal.anchor, next)
-    if world.swimmer.position.distance_to(behind) < 12.0:
+    if world.dolphin_distance(behind) < 12.0:
         return next
     return behind
 

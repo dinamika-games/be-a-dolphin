@@ -37,7 +37,7 @@ func begin(world: World, run: MissionRun) -> void:
 
 func update(world: World, run: MissionRun, dt: float) -> bool:
     var who := world.character(character)
-    var near := world.swimmer.position.distance_to(who.position) < within
+    var near := world.dolphin_distance(who.position) < within
     who.waiting = not near and _state(run).time > 0.0
     if near:
         _state(run).time += dt

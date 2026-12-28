@@ -30,10 +30,20 @@ func step(world: World, dt: float, supermans: int, player_bank: float) -> bool:
         and world.phase == World.Phase.SWIM
         and not world.tag.running
     ):
-        _offer_pick(world)
+        _offer_pick(world, world.experience)
+    if (
+        world.conversation == null
+        and world.partner != null
+        and world.partner.experience.to_pick > 0
+        and world.phase == World.Phase.SWIM
+        and not world.tag.running
+    ):
+        _offer_pick(world, world.partner.experience, true)
     if world.conversation == null:
         return false
-    world.conversation.step(dt, supermans, player_bank)
+    # The partner's cards are the second player's (answer_partner).
+    if not world.conversation.for_partner:
+        world.conversation.step(dt, supermans, player_bank)
     if world.conversation.is_over():
         _close(world)
     return true
@@ -180,22 +190,36 @@ static func names() -> Dictionary:
     return Session.words()
 
 
-## A new level: two of the four steps, on cards, each with who teaches it.
-func _offer_pick(world: World) -> void:
+## The second player's strokes and bank answer the cards of the partner's
+## new level (Partner.step calls this every step while somebody talks).
+func answer_partner(world: World, dt: float, supermans: int, bank: float) -> void:
+    var talk := world.conversation
+    if talk == null or not talk.for_partner:
+        return
+    talk.step(dt, supermans, bank)
+    if talk.is_over():
+        _close(world)
+
+
+## A new level of `experience` (Mira's, or the partner's: `for_partner`): two
+## of the four steps, on cards, each with who teaches it.
+func _offer_pick(world: World, experience: Experience, for_partner := false) -> void:
     var talk := Conversation.new()
     talk.purpose = "pick"
+    talk.for_partner = for_partner
     talk.speaker = ""
     talk.speaker_name = ""
-    talk.lines.append(
-        tr("Level {level}! {mira} is faster and more agile. Pick what to learn:").format(
-            names().merged({"level": world.experience.level})
-        )
+    var line := (
+        tr("Level {level}! {niko} is faster and more agile. Pick what to learn:")
+        if for_partner
+        else tr("Level {level}! {mira} is faster and more agile. Pick what to learn:")
     )
+    talk.lines.append(line.format(names().merged({"level": experience.level})))
     var options: Array = Experience.STEPS.duplicate()
     # The two least picked, so that every step comes round.
     options.sort_custom(
         func(a: String, b: String) -> bool:
-            return int(world.experience.picks[a]) < int(world.experience.picks[b])
+            return int(experience.picks[a]) < int(experience.picks[b])
     )
     var first := str(options[world.rng.randi_range(0, 1)])
     var second := str(options[2 if first == str(options[0]) else 0])
@@ -214,7 +238,16 @@ func _close(world: World) -> void:
                 world.event("accepted", {"title": talk.mission.title})
         "choice":
             talk.choice.picked(talk.run, talk.chosen)
+        "sleep":
+            if talk.chosen == 1:
+                world.pod_sleep.sleep(world)
         "pick":
-            world.experience.pick(talk.answers[talk.chosen])
-            world.apply_body()
-            world.event("picked_step", {"step": talk.answers[talk.chosen]})
+            if talk.for_partner and world.partner != null:
+                world.partner.experience.pick(talk.answers[talk.chosen])
+                world.partner.apply_body()
+            else:
+                world.experience.pick(talk.answers[talk.chosen])
+                world.apply_body()
+            world.event(
+                "picked_step", {"step": talk.answers[talk.chosen], "partner": talk.for_partner}
+            )

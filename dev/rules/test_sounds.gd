@@ -7,7 +7,11 @@ extends SceneTree
 ## music follows the mood; an effect is louder the nearer.
 ## Run with `godot --headless --path . --script dev/rules/test_sounds.gd`.
 
-const SOURCES := ["res://scenes/sound/sea_sounds.gd", "res://scenes/sound/sounds.gd"]
+const SOURCES := [
+    "res://scenes/sound/sea_sounds.gd",
+    "res://scenes/sound/sounds.gd",
+    "res://scenes/sound/whistles.gd",
+]
 
 var failures := 0
 
@@ -15,6 +19,7 @@ var failures := 0
 func _initialize() -> void:
     _check_files()
     _check_songs()
+    _check_imports()
     _check_events()
     var data: RegionData = load("res://data/regions/losinj/region.tres")
     _check_beds(data)
@@ -28,7 +33,7 @@ func _initialize() -> void:
 
 ## Every "group/name" the code names is a file in assets/audio/sfx/.
 func _check_files() -> void:
-    var named := RegEx.create_from_string('"([a-z_]+/[a-z0-9_]+)"')
+    var named := RegEx.create_from_string('"([a-z_]+(?:/[a-z0-9_]+)+)"')
     var count := 0
     for source: String in SOURCES:
         var text := FileAccess.get_file_as_string(source)
@@ -37,6 +42,12 @@ func _check_files() -> void:
             count += 1
             _check(ResourceLoader.exists(path), "%s names a missing file: %s" % [source, path])
     _check(count > 50, "only %d files named in the sound code" % count)
+    # Each dolphin's whistle (Whistles): every one there is, Nona's call.
+    for k in range(1, Whistles.WHISTLES + 1):
+        var whistle := "%s/%s.ogg" % [Sounds.SFX_DIR, Whistles.file(k)]
+        _check(ResourceLoader.exists(whistle), "no whistle " + whistle)
+    _check(Whistles.of("nona") == Whistles.NONA, "Nona has no four-note call")
+    _check(Whistles.of("iva") != Whistles.of("brko"), "Iva and Brko whistle alike")
 
 
 ## Every song of a mood exists, and every song is in a mood.
@@ -52,6 +63,24 @@ func _check_songs() -> void:
             _check(in_moods.has(file.get_basename()), "the song %s is in no mood" % file)
     for mood: String in ["menu", "day", "town", "evening", "night", "lively"]:
         _check(Sounds.MOODS.has(mood), "no mood " + mood)
+
+
+## Every sound file under assets/audio/ is imported and loads: an import
+## made while the file was still being written is kept as `valid=false`,
+## and then the file "exists" but fails to load (it happened to
+## satie_gymnopedie_2.ogg; the cure is to import it again).
+func _check_imports() -> void:
+    var count := 0
+    for path in _files("res://assets/audio", ".ogg"):
+        count += 1
+        var remap := ConfigFile.new()
+        _check(remap.load(path + ".import") == OK, "no import of " + path)
+        _check(
+            remap.get_value("remap", "valid", true),
+            "the import of %s failed (valid=false); import it again" % path
+        )
+        _check(load(path) is AudioStream, "%s does not load as a sound" % path)
+    _check(count > 100, "only %d sound files in assets/audio" % count)
 
 
 ## Every kind raised by `event("kind"` under scenes/ is in EVENTS or SILENT
@@ -205,12 +234,16 @@ func _near_coast(world: World, gap: float) -> Vector2:
 
 
 func _scripts(directory: String) -> Array[String]:
+    return _files(directory, ".gd")
+
+
+func _files(directory: String, suffix: String) -> Array[String]:
     var found: Array[String] = []
     for file in DirAccess.get_files_at(directory):
-        if file.ends_with(".gd"):
+        if file.ends_with(suffix):
             found.append(directory.path_join(file))
     for sub in DirAccess.get_directories_at(directory):
-        found.append_array(_scripts(directory.path_join(sub)))
+        found.append_array(_files(directory.path_join(sub), suffix))
     return found
 
 

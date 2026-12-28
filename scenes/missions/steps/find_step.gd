@@ -26,7 +26,7 @@ func begin(world: World, run: MissionRun) -> void:
 
 
 func update(world: World, _run: MissionRun, _dt: float) -> bool:
-    return world.swimmer.position.distance_to(world.character(character).position) < found_within
+    return world.dolphin_distance(world.character(character).position) < found_within
 
 
 func target(world: World, _run: MissionRun) -> Vector2:

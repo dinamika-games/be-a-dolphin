@@ -9,7 +9,8 @@ extends MissionStep
 
 
 func update(world: World, run: MissionRun, _dt: float) -> bool:
-    if world.swimmer.position.distance_to(target(world, run)) >= radius:
+    # Either dolphin of two players counts (DESIGN.md, section 10).
+    if world.dolphin_distance(target(world, run)) >= radius:
         return false
     # Somebody shy (Oki) takes nothing while hiding in the rocks.
     return character == "" or world.character(character).hiding <= 0.0

@@ -15,9 +15,9 @@ extends MissionStep
 class State:
     extends StepState
 
-    ## The leaps that count so far, and Mira's leaps when last looked at.
+    ## The leaps that count so far, and each dolphin's leaps when last looked at.
     var leaps := 0
-    var seen := 0
+    var seen := PackedInt32Array()
 
 
 func new_state() -> StepState:
@@ -26,15 +26,29 @@ func new_state() -> StepState:
 
 func begin(world: World, run: MissionRun) -> void:
     _state(run).leaps = 0
-    _state(run).seen = world.swimmer.leaps
+    _state(run).seen = _leaps_of(world)
 
 
+## The leaps of each of the players' dolphins (either one's count: DESIGN.md,
+## section 10).
 func update(world: World, run: MissionRun, _dt: float) -> bool:
-    if world.swimmer.leaps > _state(run).seen:
-        _state(run).seen = world.swimmer.leaps
-        if world.swimmer.position.distance_to(target(world, run)) < within:
-            _state(run).leaps += 1
-    return _state(run).leaps >= count
+    var state := _state(run)
+    var now := _leaps_of(world)
+    var dolphins := world.dolphins()
+    for k in dolphins.size():
+        var seen := state.seen[k] if k < state.seen.size() else dolphins[k].leaps
+        var near := dolphins[k].position.distance_to(target(world, run)) < within
+        if dolphins[k].leaps > seen and near:
+            state.leaps += 1
+    state.seen = now
+    return state.leaps >= count
+
+
+static func _leaps_of(world: World) -> PackedInt32Array:
+    var result := PackedInt32Array()
+    for swimmer: Swimmer in world.dolphins():
+        result.append(swimmer.leaps)
+    return result
 
 
 func target(world: World, _run: MissionRun) -> Vector2:
@@ -45,7 +59,7 @@ func target(world: World, _run: MissionRun) -> Vector2:
 
 ## Whether Mira is near enough for her leaps to count.
 func is_near(world: World, run: MissionRun) -> bool:
-    return world.swimmer.position.distance_to(target(world, run)) < within
+    return world.dolphin_distance(target(world, run)) < within
 
 
 func objective_text(_world: World, run: MissionRun) -> String:

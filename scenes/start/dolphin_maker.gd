@@ -2,7 +2,8 @@ class_name DolphinMaker
 extends Control
 
 ## Making the dolphins of a new session (DESIGN.md, sections 8 and 13): how
-## many swim (one, or two side by side), and for each player their dolphin:
+## many swim (one, or two side by side; a voyage is one player's, `make_alone`,
+## and the two players' game edits its pair, `edit`), and for each player their dolphin:
 ## its name, she or he (♀ or ♂), its body (one of the young of the pods), the
 ## look of its skin (light or dark, warm or cool, its cape, its speckles, its
 ## scars, a pink belly), the nick in its dorsal fin, or all of it by chance.
@@ -28,10 +29,8 @@ const STAGE := Rect2(990.0, 140.0, 880.0, 760.0)
 var players: Array[Dictionary] = []
 ## Changing the dolphins of a saved session (`edit`) rather than making new ones.
 var editing := false
-## The first page shown (`join`: the new second player's, after the first's).
-var _first := 0
-## A second player joins a session of one (`join`): the last page dives in.
-var _joining := false
+## Making the one dolphin of a voyage (`make_alone`): no question how many.
+var _alone := false
 
 ## Which player is being made (-1: choosing how many).
 var _player := -1
@@ -54,8 +53,8 @@ func _ready() -> void:
     _stage = DolphinStage.new(Vector2i(STAGE.size))
     _stage.position = STAGE.position
     add_child(_stage)
-    if editing:
-        _show_player(_first)
+    if editing or _alone:
+        _show_player(0)
     else:
         _show_count()
 
@@ -75,18 +74,14 @@ func edit(dolphins: Array[Dictionary]) -> void:
         players.append(player)
 
 
-## A second player joins the dolphins of a session of one: only the new
-## dolphin's page shows, and its last button dives in (call before adding the
-## maker to the tree; `finished` gives both dolphins).
-func join(dolphins: Array[Dictionary]) -> void:
-    var both := dolphins.duplicate(true)
-    both.resize(1)
-    var second := Session.new_player(1)
-    second["look"] = DolphinLook.starting(1)
-    both.append(second)
-    edit(both)
-    _first = 1
-    _joining = true
+## Make the one dolphin of a new voyage (one player: DESIGN.md, section 10),
+## without asking how many (call before adding the maker to the tree).
+func make_alone() -> void:
+    _alone = true
+    players.clear()
+    var player := Session.new_player(0)
+    player["look"] = DolphinLook.starting(0)
+    players.append(player)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -243,7 +238,7 @@ func _show_player(index: int) -> void:
 
     var last := index == players.size() - 1
     var go_text := tr("Dive in!") if last else tr("Next dolphin")
-    if last and editing and not _joining:
+    if last and editing:
         go_text = tr("Done")
     var go := StartStyle.button(go_text, "play", Vector2(420, 110))
     go.add_theme_stylebox_override("normal", _coral_box())
@@ -349,9 +344,9 @@ func _done_with_player() -> void:
 
 
 func _back() -> void:
-    if _player > _first:
+    if _player > 0:
         _show_player(_player - 1)
-    elif _player == 0 and not editing:
+    elif _player == 0 and not editing and not _alone:
         _show_count()
     else:
         cancelled.emit()

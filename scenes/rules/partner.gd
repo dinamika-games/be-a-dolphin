@@ -20,11 +20,19 @@ const BESIDE := 6.0
 var swimmer := Swimmer.new()
 var hunger := Hunger.new()
 var experience := Experience.new()
+## The pair's boosts (the World's).
+var boosts: Boosts = null
+## How far it may stray from Mira before it is carried back (TETHER; in the
+## race of two players, TwoPlayerGame, never: each swims her own race).
+var tether := TETHER
+## The level last told (a new one is an event).
+var _level_seen := 1
 
 
 ## Beside Mira, facing as she faces.
 func _init(world: World) -> void:
     var mira := world.swimmer
+    boosts = world.boosts
     var side := Vector2(mira.forward().y, -mira.forward().x)
     swimmer.position = world.region.to_sea(mira.position + side * BESIDE, 4.0)
     swimmer.heading = mira.heading
@@ -34,12 +42,14 @@ func _init(world: World) -> void:
 ## Step by dt seconds with the second player's strokes, bank and hold.
 func step(world: World, dt: float, supermans: int, bank: float, holding: bool) -> void:
     if world.conversation != null:
-        # While Mira listens, both glide on, straight.
+        # The cards of the partner's new level are the second player's to
+        # pick (Talk.answer_partner); while Mira listens, both glide on, straight.
+        world.talk.answer_partner(world, dt, supermans, bank)
         supermans = 0
         bank = 0.0
         holding = false
     var away := swimmer.position.distance_to(world.swimmer.position)
-    if away > TETHER:
+    if away > tether:
         swimmer.autopilot_to = world.swimmer.position
     elif swimmer.autopilot_to != Vector2.INF and away < COME_BACK:
         swimmer.autopilot_to = Vector2.INF
@@ -50,8 +60,12 @@ func step(world: World, dt: float, supermans: int, bank: float, holding: bool) -
         swimmer.kick()
         world.event("partner_stroke", {"at": swimmer.position})
         _lunge(world)
+        world.together.stroked(world, true)
     var was_leaping := swimmer.is_leaping()
-    swimmer.drift = world.weather.push(world.region, swimmer.position, world.time)
+    swimmer.drift = (
+        world.weather.push(world.region, swimmer.position, world.time)
+        + world.currents.push(swimmer.position, swimmer.forward())
+    )
     swimmer.step(dt, world.region, bank, holding)
     if swimmer.is_leaping() and not was_leaping:
         world.count("leaps")
@@ -60,19 +74,18 @@ func step(world: World, dt: float, supermans: int, bank: float, holding: bool) -
         world.event("splash", {"at": swimmer.position})
     if hunger.step(dt, swimmer.speed):
         _fed_by_pod(world)
-    # The levels the partner gains pick their steps by themselves, in turn.
-    while experience.to_pick > 0:
-        var least := str(Experience.STEPS[0])
-        for step_name: String in Experience.STEPS:
-            if int(experience.picks[step_name]) < int(experience.picks[least]):
-                least = step_name
-        experience.pick(least)
+    # A new level: its cards come when nobody talks (Talk.step).
+    if experience.level > _level_seen:
+        _level_seen = experience.level
+        world.event("level", {"level": experience.level, "partner": true})
 
 
 func apply_body() -> void:
-    swimmer.speed_scale = experience.speed_scale()
+    var swift := boosts.speed_scale() if boosts != null else 1.0
+    var glide := boosts.glide_scale() if boosts != null else 1.0
+    swimmer.speed_scale = experience.speed_scale() * swift
     swimmer.agility = experience.agility() * hunger.scale()
-    swimmer.glide_scale = experience.glide_scale()
+    swimmer.glide_scale = experience.glide_scale() * glide
     swimmer.leap_scale = experience.leap_scale()
     swimmer.hunger_scale = hunger.scale()
 
@@ -85,6 +98,7 @@ func to_dict() -> Dictionary:
         "xp": experience.points,
         "level": experience.level,
         "picks": experience.picks.duplicate(),
+        "to_pick": experience.to_pick,
     }
 
 
@@ -103,13 +117,28 @@ func from_dict(world: World, saved: Dictionary) -> void:
     var picks: Dictionary = saved.get("picks", {})
     for step_name: String in Experience.STEPS:
         experience.picks[step_name] = int(picks.get(step_name, 0))
+    experience.to_pick = int(saved.get("to_pick", 0))
+    _level_seen = experience.level
     apply_body()
 
 
-## A superman near fish catches one ahead (a few of a shoal of sardines); the
-## catch counts for the shared missions and feeds and teaches the partner.
+## A superman near somebody is a lunge, as Mira's (World._lunge): it tags a
+## player of a game of tag while the pair is it, rams a shark, or catches a
+## fish ahead (a few of a shoal of sardines); the catch counts for the shared
+## missions and feeds and teaches the partner.
 func _lunge(world: World) -> void:
     var reach := World.LUNGE_REACH + experience.lunge_reach()
+    if world.tag.lunge(swimmer, reach):
+        world.event("tagged", {"at": swimmer.position, "partner": true})
+        world.reward_dolphin(swimmer, 4, 1, "Tag")
+        return
+    for creature in world.creatures:
+        if (
+            creature.kind == "shark"
+            and creature.position.distance_to(swimmer.position) < reach + 2.5
+        ):
+            world.sharks.ram(world, creature, swimmer)
+            return
     var forward := swimmer.forward()
     var take := 1
     for one in world.fish:

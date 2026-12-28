@@ -14,6 +14,10 @@ const COLOURS := {
     "next": Color(1.0, 0.95, 0.7),
     "later": Color(1.0, 0.95, 0.7, 0.35),
     "goal": Color(0.45, 0.95, 0.5),
+    # The race of two players (TwoPlayerGame): each one's next ring in the
+    # player's colour (StartStyle.PLAYER_COLOURS).
+    "next_0": StartStyle.PLAYER_COLOURS[0],
+    "next_1": StartStyle.PLAYER_COLOURS[1],
 }
 ## A ring's size: its middle (Activities.RING), the post's height.
 const POST := 7.0
@@ -24,7 +28,7 @@ var _rings: Array[Node3D] = []
 
 
 func draw(world: World) -> void:
-    var wanted := world.activities.rings()
+    var wanted := world.game.rings(world) if world.game != null else world.activities.rings()
     while _rings.size() < wanted.size():
         _rings.append(_ring())
     for k in _rings.size():
@@ -39,7 +43,7 @@ func draw(world: World) -> void:
         var torus := ring.get_node("Torus") as MeshInstance3D
         (torus.material_override as StandardMaterial3D).albedo_color = colour
         var post := ring.get_node("Post") as MeshInstance3D
-        post.visible = which in ["race", "herd", "frenzy", "next", "goal"]
+        post.visible = which in ["race", "herd", "frenzy", "next", "goal", "next_0", "next_1"]
         (post.material_override as StandardMaterial3D).albedo_color = Color(colour, 0.45)
         # The start being counted down in pulses.
         var pulse := 1.0

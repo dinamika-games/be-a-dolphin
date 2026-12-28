@@ -86,6 +86,9 @@ var hunger_scale := 1.0
 var autopilot_to := Vector2.INF
 ## The next point of the way by water to it (the game sets it; INF: straight).
 var autopilot_via := Vector2.INF
+## Turned back towards this point, whatever the player banks (two players at
+## the edge of their game's region: TwoPlayerGame), or Vector2.INF.
+var turn_back_to := Vector2.INF
 ## The side to which she slid along the coast last (1 right, -1 left).
 var _slide_side := 1.0
 
@@ -121,6 +124,16 @@ func kick() -> void:
 ## Whether a superman now would be a leap (she is fast enough, not leaping).
 func would_leap() -> bool:
     return leap_time < 0.0 and speed >= LEAP_FROM / leap_scale
+
+
+## A leap however fast she swims (the leap together: Together), unless she
+## is in the air already.
+func leap_now() -> void:
+    if leap_time >= 0.0:
+        return
+    leap_time = 0.0
+    leap_length = LEAP_TIME * leap_scale
+    leaps += 1
 
 
 func add_boost(amount: float) -> void:
@@ -159,12 +172,14 @@ func step(dt: float, region: Region, player_bank: float, holding: bool) -> void:
         boost *= pow(0.5, dt / (GLIDE_HALF_LIFE * glide_scale))
     lunge = maxf(0.0, lunge - dt)
     var target := maxf(boost, DRIFT) + (LUNGE_SPEED if lunge > 0.0 else 0.0)
-    if autopilot_to != Vector2.INF:
+    if autopilot_to != Vector2.INF or turn_back_to != Vector2.INF:
         target = maxf(target, 0.45)
     speed += (target - speed) * (1.0 - exp(-dt / SPEED_TAU))
 
     # The bank and the turn; the coast and the edge of the region turn her too.
     var wanted_bank := player_bank
+    if turn_back_to != Vector2.INF:
+        wanted_bank = steer_towards(turn_back_to)
     if autopilot_to != Vector2.INF:
         wanted_bank = steer_towards(autopilot_via if autopilot_via != Vector2.INF else autopilot_to)
     wanted_bank = clampf(wanted_bank + _avoidance(region), -1.0, 1.0)

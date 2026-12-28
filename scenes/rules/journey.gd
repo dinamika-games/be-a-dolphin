@@ -29,6 +29,9 @@ static var pending := {}
 ## The region whose route Mira has reached, if it is open and she is free to
 ## go (swimming, not talking, carrying nothing, nobody to rescue); else "".
 static func due(world: World) -> String:
+    # Two players stay in the region of their game (TwoPlayerGame).
+    if world.game != null:
+        return ""
     if world.phase != World.Phase.SWIM or world.conversation != null or world.carrying != "":
         return ""
     if world.boats.target() != Vector2.INF or world.tag.running:

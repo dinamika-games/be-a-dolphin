@@ -52,7 +52,7 @@ func update(world: World, run: MissionRun, _dt: float) -> bool:
             continue
         var members: Array = groups[k]
         var first: Creature = members[0]
-        if world.swimmer.position.distance_to(first.position) < 30.0:
+        if world.dolphin_distance(first.position) < 30.0:
             called.append(k)
             for member: Creature in members:
                 world.follow_mira(member, 8.0 + world.rng.randf() * 10.0, 9.0)

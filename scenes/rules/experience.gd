@@ -25,6 +25,8 @@ var level := 1
 var picks := {"glide": 0, "leap": 0, "breath": 0, "lunge": 0}
 ## The levels gained whose step is not picked yet.
 var to_pick := 0
+## Two players play a game of their own (TwoPlayerGame): no points at all.
+var locked := false
 
 
 ## The points from the start of `at_level` to the next level.
@@ -34,6 +36,8 @@ static func needed(at_level: int) -> int:
 
 ## Add points; returns the levels gained.
 func add(amount: int) -> int:
+    if locked:
+        return 0
     points += amount
     var gained := 0
     while level < LEVELS and points >= needed(level):

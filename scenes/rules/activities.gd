@@ -80,6 +80,9 @@ var held := 0.0
 var best := {}
 ## The ride on a bow wave going on (seconds).
 var riding := 0.0
+## No activity starts, and none is shown (two players play a game of their
+## own, TwoPlayerGame, which takes the races' courses from `starts`).
+var closed := false
 ## A start whose ring waits until she has left it.
 var _left := -1
 var _region := ""
@@ -145,6 +148,8 @@ func start_at(at: Vector2) -> int:
 
 
 func step(world: World, dt: float) -> void:
+    if closed:
+        return
     _ride(world, dt)
     if is_running():
         run["time"] = float(run["time"]) + dt
@@ -206,6 +211,8 @@ func time_left() -> float:
 ## The rings to show: [position, which] ("start", "next", "later", "goal").
 func rings() -> Array:
     var result := []
+    if closed:
+        return result
     if is_running():
         var start: Dictionary = starts[int(run["start"])]
         if str(run["kind"]) == RACE:

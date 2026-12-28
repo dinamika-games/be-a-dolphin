@@ -11,15 +11,23 @@ const ON_BED := 0.4
 
 ## Each secret's or find's id -> its view.
 var _views := {}
+## How far the secrets are seen now (farther with the sonar boost: Boosts).
+var _seen := Secrets.SEEN
 
 
 func draw(world: World) -> void:
     var wanted := {}
+    var seen := world.boosts.seen_from(Secrets.SEEN)
+    if seen != _seen:
+        _seen = seen
+        for secret in world.secrets.hidden:
+            if _views.has(secret["id"]):
+                _limit(_views[secret["id"]], seen)
     for secret in world.secrets.hidden:
         wanted[secret["id"]] = true
         if not _views.has(secret["id"]):
             var view := ThingModels.thing("treasure", secret["look"])
-            _limit(view, Secrets.SEEN)
+            _limit(view, _seen)
             add_child(view)
             _views[secret["id"]] = view
         var at: Vector2 = secret["at"]

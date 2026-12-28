@@ -116,6 +116,15 @@ func push(region: Region, at: Vector2, time: float) -> Vector2:
     return wind * BURA_PUSH * strength * gust * lee
 
 
+## Morning comes at once (Mira slept with the pod: PodSleep): the clock
+## jumps to just after sunrise, the next day if it was evening.
+func wake() -> void:
+    if clock >= SUNRISE:
+        day += 1
+    clock = SUNRISE + 0.01
+    _news.clear()
+
+
 ## Where the wind blows to now (zero in the calm), scaled by its strength.
 func wind() -> Vector2:
     return (WINDS.get(kind, Vector2.ZERO) as Vector2) * strength

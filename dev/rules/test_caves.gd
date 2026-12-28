@@ -14,6 +14,10 @@ extends SceneTree
 ## * Mira swims through every arch, and never through its legs.
 ##
 ## Run: $GODOT --headless --path . --script dev/rules/test_caves.gd
+##   [-- --shard=<i>/<n>]: shard i of n (from 0) checks every n-th cave from
+##   the i-th (the last also the arches) and prints how often its players
+##   touched a wall; precommit.py runs the shards side by side and checks the
+##   share over them all.
 
 const DT := 1.0 / 30.0
 ## A child's pace in a cave: the speed (share of the full one) she keeps.
@@ -29,37 +33,58 @@ var frames := 0
 
 
 func _initialize() -> void:
+    # Every check builds a world of its own; the coast of a region (read only
+    # once loaded) is loaded once and shared, not for each (13 s for Lošinj).
+    Region.reuse = true
+    var shard := 0
+    var shards := 1
+    for arg in OS.get_cmdline_user_args():
+        if arg.begins_with("--shard="):
+            var parts := arg.trim_prefix("--shard=").split("/")
+            shard = int(parts[0])
+            shards = int(parts[1])
     var data: RegionData = load("res://data/regions/losinj/region.tres")
     var region := Region.load_region("losinj")
     var caves := Caves.new(region)
     _check(caves.caves.size() >= 3, "only %d caves" % caves.caves.size())
     _check(caves.arches.centres.size() >= 3, "only %d arches" % caves.arches.centres.size())
-    for cave in caves.caves:
-        _check_layout(cave, region, caves.arches)
-    for cave in caves.caves:
-        _check_entering(data, cave)
-        _check_exploring(data, cave)
-        _check_lingering(data, cave)
-        for k in 4:
-            _check_anyhow(data, cave, 100 + k)
-    _check_arches(data)
-    # The caves of the other regions (the Kornati, Šibenik), as Lošinj's.
+    # Lošinj's caves, then those of the other regions (the Kornati, Šibenik,
+    # ...), the n-th of them all in shard n % shards; each checked by worlds
+    # of its own, so the same in any shard. A region is loaded only for a
+    # shard with a cave in it.
+    var ids := PackedStringArray([Regions.HOME])
     for region_id in Regions.ids():
-        if region_id == Regions.HOME:
+        if region_id != Regions.HOME:
+            ids.append(region_id)
+    var n := 0
+    for region_id in ids:
+        var count := _cave_count(region_id)
+        var mine: Array[int] = []
+        for k in count:
+            if (n + k) % shards == shard:
+                mine.append(k)
+        n += count
+        if mine.is_empty():
             continue
-        var other := Regions.data(region_id)
+        var other := data if region_id == Regions.HOME else Regions.data(region_id)
         var other_region := Region.load_region(region_id)
-        var other_caves := Caves.new(other_region)
-        for cave in other_caves.caves:
+        var other_caves := caves if region_id == Regions.HOME else Caves.new(other_region)
+        for k in mine:
+            var cave := other_caves.caves[k]
             _check_layout(cave, other_region, other_caves.arches)
             _check_entering(other, cave)
             _check_exploring(other, cave)
             _check_lingering(other, cave)
-            for k in 4:
-                _check_anyhow(other, cave, 100 + k)
-    var share := float(touching) / maxf(1.0, float(frames))
-    print("  steering anyhow, touching a wall %.0f %% of the time" % (share * 100.0))
-    _check(share < TOUCHING_AT_MOST, "the players touch the walls too often")
+            for j in 4:
+                _check_anyhow(other, cave, 100 + j)
+    if shard == shards - 1:
+        _check_arches(data)
+    # (precommit.py sums this line over the shards.)
+    print("  steering anyhow, touching a wall in %d of %d frames" % [touching, frames])
+    if shards == 1:
+        var share := float(touching) / maxf(1.0, float(frames))
+        print("  steering anyhow, touching a wall %.0f %% of the time" % (share * 100.0))
+        _check(share < TOUCHING_AT_MOST, "the players touch the walls too often")
     print(
         (
             "caves: %d caves, %d arches, %d failures"
@@ -67,6 +92,18 @@ func _initialize() -> void:
         )
     )
     quit(1 if failures > 0 else 0)
+
+
+## How many caves the region has, as Caves lists them (without loading it).
+func _cave_count(region_id: String) -> int:
+    var folder := (Caves.DIRECTORY % region_id) + "/caves"
+    if not DirAccess.dir_exists_absolute(folder):
+        return 0
+    var count := 0
+    for file in DirAccess.get_files_at(folder):
+        if file.trim_suffix(".remap").ends_with(".tres"):
+            count += 1
+    return count
 
 
 func _check_layout(cave: Cave, region: Region, arches: RockArches) -> void:

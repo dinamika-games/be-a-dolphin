@@ -92,11 +92,27 @@ const EVENTS := {
     "activity_over": ["ui/reward_jingle", -2.0, 0.0, 0.0],
     "ring": ["ui/select", -2.0, 0.0, 0.0],
     "weather": ["weather/thunder_distant", -10.0, 0.0, 6.0],
+    "leap_together": ["ui/reward_chime", -2.0, 0.0, 0.0],
+    "bumped": ["splash/splash_small_hand", -6.0, 0.1, 0.0],
+    "current": ["ui/swoosh_up", -6.0, 0.1, 0.0],
+    "boost": ["ui/pickup_jingle", -2.0, 0.0, 0.0],
+    "boost_over": ["ui/back", -8.0, 0.0, 0.0],
+    "asked_to_sleep": ["ui/open", -6.0, 0.0, 0.0],
+    "slept": ["ui/jingle_steel_03", -4.0, 0.0, 0.0],
+    "race_count": ["ui/select", -2.0, 0.0, 0.0],
+    "race_go": ["ui/swoosh_up", -2.0, 0.0, 0.0],
+    "race_ring": ["ui/select", -4.0, 0.0, 0.0],
+    "race_finish": ["ui/reward_jingle", -2.0, 0.0, 0.0],
+    "race_over": ["ui/mission_done", 0.0, 0.0, 0.0],
+    "together_done": ["ui/level_up", 0.0, 0.0, 0.0],
+    "turned_back": ["ui/back", -4.0, 0.0, 0.0],
 }
 
 ## The kinds that play nothing, on purpose: the beds or the music already
 ## say it (rest, a chain's boats and gulls), or nobody near would hear it.
 const SILENT := [
+    "pod_sleeps",
+    "pod_wakes",
     "rest",
     "rested",
     "cry",
@@ -117,7 +133,16 @@ const SILENT := [
 ]
 
 ## These kinds lower the music for a moment (a jingle over it).
-const DUCKING := ["mission_done", "level", "reputation_step", "standing_step", "peace", "arrived"]
+const DUCKING := [
+    "mission_done",
+    "level",
+    "reputation_step",
+    "standing_step",
+    "peace",
+    "arrived",
+    "race_over",
+    "together_done",
+]
 
 ## The beds: their files (in turn) and their decibels at the level 1.
 const BEDS := {
@@ -134,7 +159,8 @@ const BEDS := {
     ],
     "bura": [["weather/wind_bura"], -8.0],
     "jugo": [["weather/wind_howl"], -14.0],
-    "rain": [["weather/rain_light", "weather/rain_light_rural"], -10.0],
+    "rain": [["weather/rain_light", "weather/rain_on_sea", "weather/rain_light_rural"], -10.0],
+    "breeze": [["weather/wind_light"], -20.0],
     "town":
     [
         [
@@ -202,6 +228,10 @@ const FIND_HEARD := 400.0
 ## The pod calls now and then, when one of it swims within this.
 const POD_CALL_REACH := 45.0
 const POD_CALL_EVERY := Vector2(14.0, 30.0)
+## A player's dolphin blows at most this often; one of the pod this near
+## blows instead of calling, now and then.
+const BLOW_EVERY := 6.0
+const POD_BLOW_NEAR := 25.0
 
 var _world: World = null
 var _sea: Sea = null
@@ -215,6 +245,8 @@ var _towns: Array[Dictionary] = []  # {"at", "reach", "bell"}
 var _last_clock := -1.0
 var _find_wait := 0.0
 var _pod_wait := 10.0
+## When each player's dolphin last blew (world time).
+var _blown := [-100.0, -100.0]
 var _gull_wait := 6.0
 var _choose_engines := 0.0
 ## The mood of the music asked for last ("" before the first frame).
@@ -295,6 +327,8 @@ static func bed_levels(world: World, towns: Array[Dictionary]) -> Dictionary:
     levels["bura"] = bura
     levels["jugo"] = jugo
     levels["rain"] = smoothstep(0.02, 0.5, jugo)
+    # A light breeze out at sea when no wind blows hard, fading as one comes.
+    levels["breeze"] = (1.0 - near_coast) * (1.0 - maxf(bura, jugo))
     var night := WeatherView.darkness(weather.clock)
     var land := 1.0 - smoothstep(8.0, INSECTS_REACH, coast)
     # The wind and the rain drown the insects.
@@ -371,12 +405,28 @@ func on_event(event: Dictionary) -> void:
             pitch = 1.0 + 0.05 * maxf(0.0, 8.0 - float(event.get("left", 8)))
     if kind == "activity_over" and event.get("record", false):
         file = "ui/level_up"
+    if kind == "whistle":
+        # Mira's own whistle (by her name).
+        file = Whistles.of(str(Talk.names()["mira"]))
+        length = 0.0
+    if kind in ["stroke", "partner_stroke"]:
+        _maybe_blow(1 if kind == "partner_stroke" else 0, event)
     if kind in DUCKING:
         Sounds.duck()
     if event.has("at") and event["at"] is Vector2:
         play_at(file, event["at"], volume, pitch, length)
     else:
         Sounds.play(file, volume, pitch)
+
+
+## A player's dolphin blows now and then as it strokes at the surface (each
+## breath at most every BLOW_EVERY seconds; not under the water).
+func _maybe_blow(player: int, event: Dictionary) -> void:
+    if is_under(_world) or _world.time - float(_blown[player]) < BLOW_EVERY:
+        return
+    _blown[player] = _world.time
+    var at: Vector2 = event.get("at", _world.swimmer.position)
+    play_at(Whistles.blow(true), at, -10.0, randf_range(0.92, 1.08))
 
 
 ## Play an effect at a place of the world, louder the nearer to a player's
@@ -561,14 +611,17 @@ func _whistle_from_afar(dt: float) -> void:
     var loud := clampf(1.0 - to.length() / FIND_HEARD, 0.2, 1.0)
     # Heard from its side, at the loudness of its distance (not `heard`'s).
     var place := at + to.limit_length(NEAR)
-    play_at(
-        "dolphin/striped_dolphin_calls_noaa",
-        place,
-        -2.0 + linear_to_db(loud),
-        1.0,
-        1.8,
-        randf() * 10.0
-    )
+    play_at(_whistle_at(target), place, -2.0 + linear_to_db(loud))
+
+
+## The whistle of whoever is at a target (a character: their own; else one
+## of the pod's).
+func _whistle_at(target: Vector2) -> String:
+    for id: String in _world.characters:
+        var creature: Creature = _world.characters[id]
+        if creature.position.distance_to(target) < 2.0:
+            return Whistles.of(id, creature.looks)
+    return Whistles.of("", int(target.x))
 
 
 ## Now and then one of the pod near Mira calls.
@@ -584,13 +637,19 @@ func _pod_calls(dt: float) -> void:
             and creature.present
             and at.distance_to(creature.position) < POD_CALL_REACH
         ):
+            var near := at.distance_to(creature.position) < POD_BLOW_NEAR
+            if near and randf() < 0.4:
+                play_at(Whistles.blow(true), creature.position, -12.0, randf_range(0.9, 1.1))
+                return
+            # Each its own whistle (Whistles); a sleeping pod only breathes.
+            if creature.has_meta(PodSleep.ASLEEP):
+                play_at(Whistles.blow(near), creature.position, -16.0, randf_range(0.9, 1.1))
+                return
             play_at(
-                "dolphin/dolphin_calls_underwater",
+                Whistles.of(creature.id, creature.looks),
                 creature.position,
-                -10.0,
-                randf_range(0.95, 1.08),
-                2.0,
-                randf() * 40.0
+                -8.0,
+                randf_range(0.97, 1.03)
             )
             return
 

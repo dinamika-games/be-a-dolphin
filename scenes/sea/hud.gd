@@ -49,6 +49,8 @@ var _faint_card := FaintCard.new()
 ## Where the camera panel is now: it glides out of the dolphins' way.
 var _place := PanelPlace.new()
 var _panel := PANEL
+## Seconds since Mira slept with the pod (the night passing: HudBoosts).
+var _since_slept := 1.0e9
 
 
 func _ready() -> void:
@@ -91,15 +93,78 @@ func on_event(event: Dictionary) -> void:
                 tr("The pod calls you {name}!").format({"name": tr(str(event["name"]))}), GOLD, 2.0
             )
         "level":
-            _toast(tr("Level {level}!").format({"level": event["level"]}), SKY, 2.0)
+            if event.get("partner", false):
+                _toast(
+                    tr("{name}: level {level}!").format(
+                        {"name": _name_of(1), "level": event["level"]}
+                    ),
+                    StartStyle.PLAYER_COLOURS[1],
+                    2.0
+                )
+            else:
+                _toast(tr("Level {level}!").format({"level": event["level"]}), SKY, 2.0)
+        "leap_together":
+            _toast(tr("Together!"), GOLD, 2.5)
+        "boost":
+            var swift: bool = event["boost"] == "swift"
+            _toast(
+                tr("Swift for a minute!") if swift else tr("Sonar for a minute!"),
+                HudBoosts.COLOURS[event["boost"]],
+                1.8
+            )
+        "boost_over":
+            _toast(
+                (
+                    tr("The swift stream is gone.")
+                    if event["boost"] == "swift"
+                    else tr("The sonar is back to normal.")
+                ),
+                Color(1, 1, 1, 0.8)
+            )
+        "current":
+            _toast(tr("A current!"), HudBoosts.CURRENT)
+        "pod_sleeps":
+            _toast(tr("The pod goes to sleep in its bay."), Color(0.85, 0.9, 1.0))
+        "slept":
+            _since_slept = 0.0
         "mission_done":
             _toast(tr("Done: {title}").format({"title": tr(str(event["title"]))}), GOLD, 2.0)
         "fed_by_pod":
-            _toast(tr("The pod fed you. Reputation sinks."), Color(1.0, 0.6, 0.5))
+            if world.game != null:
+                _toast(tr("The pod fed you."), Color(1.0, 0.6, 0.5))
+            else:
+                _toast(tr("The pod fed you. Reputation sinks."), Color(1.0, 0.6, 0.5))
+        "race_ring":
+            var colour: Color = StartStyle.PLAYER_COLOURS[int(event["who"])]
+            if int(event["left"]) > 0:
+                _toast(
+                    tr("{name}: {left} rings to go").format(
+                        {"name": _name_of(int(event["who"])), "left": event["left"]}
+                    ),
+                    colour
+                )
+        "race_finish":
+            _toast(
+                (
+                    (
+                        tr("{name} is in first!")
+                        if event["first"]
+                        else tr("{name} is in too! Well done!")
+                    )
+                    . format({"name": _name_of(int(event["who"]))})
+                ),
+                StartStyle.PLAYER_COLOURS[int(event["who"])],
+                2.0
+            )
+        "together_done":
+            _toast(tr("Together!"), GOLD, 2.5)
         "found":
             _toast(tr("A new place!"), SKY)
         "chased":
-            _toast(tr("The shark turns back to the open sea!"), GOLD)
+            if event.get("together", false):
+                _toast(tr("Together you chased the shark off!"), GOLD, 2.0)
+            else:
+                _toast(tr("The shark turns back to the open sea!"), GOLD)
         "standing":
             _toast(
                 tr("+{points} with {pod}").format(
@@ -229,6 +294,7 @@ func _process(delta: float) -> void:
         _camera_panel.names = [_name_of(0), _name_of(1)]
     _camera_panel.refresh(delta, get_node_or_null("/root/Vision/Service"), swimming)
     _board_age += delta
+    _since_slept += delta
     for toast in _toasts:
         toast["age"] = float(toast["age"]) + delta
     _toasts = _toasts.filter(func(t: Dictionary) -> bool: return float(t["age"]) < 4.0)
@@ -247,8 +313,10 @@ func _draw() -> void:
     var world := sea.world
     # (Under the rest of the HUD: the dark covers the sea, not what is said.)
     _draw_faint(world)
+    HudBoosts.draw_night(self, world, sea.camera, _since_slept)
     _draw_arrow(world)
     _draw_portrait(world)
+    HudBoosts.draw_icons(self, world)
     HudSystems.draw_pod_mood(self, world.pod_mood)
     _draw_map(world)
     _draw_harbour(world.harbour)
@@ -256,6 +324,7 @@ func _draw() -> void:
     HudSystems.draw_finds(self, world)
     HudSystems.draw_job_board(self, world)
     _draw_missions(world)
+    HudGame.draw(self, world)
     _draw_toasts()
     if world.phase == World.Phase.REST:
         _draw_rest(world)
@@ -335,6 +404,10 @@ func _draw_portrait(world: World) -> void:
             ),
             colour
         )
+    if world.game != null:
+        # Two players' own game: no level, no reputation; their names and game.
+        HudGame.draw_header(self, world)
+        return
     # The experience and the reputation, as bars.
     var left := 190.0
     write(
@@ -462,6 +535,7 @@ func _draw_map(world: World) -> void:
             MAP.position + Vector2(6, 6), MAP.end - Vector2(6, 6)
         )
         draw_arc(p, 9.0, 0, TAU, 16, Color(1.0, 0.35, 0.3), 3.0)
+    HudBoosts.draw_map(self, world, middle, scale)
     # Mira, pointing where she swims (north is up).
     var f := Vector2(sin(world.swimmer.heading), -cos(world.swimmer.heading))
     var side := Vector2(-f.y, f.x)
@@ -667,9 +741,26 @@ func _camera_heading() -> float:
 
 func _draw_conversation(talk: Conversation) -> void:
     var rect := TALK
+    # The partner's cards in the second player's colour, with their name.
+    var frame := INK
+    if talk.for_partner:
+        frame = StartStyle.PLAYER_COLOURS[1]
+        var tag := Rect2(rect.position + Vector2(0.0, -46.0), Vector2(rect.size.x, 40.0))
+        draw_rect(tag, Color(frame, 0.9))
+        write(
+            tag.position + Vector2(0.0, 30.0),
+            tr("For {name}: the second player picks").format({"name": _name_of(1)}),
+            26,
+            INK,
+            tag.size.x,
+            HORIZONTAL_ALIGNMENT_CENTER
+        )
     if talk.index < talk.lines.size() or talk.answers.is_empty():
+        if talk.purpose == "break":
+            _draw_break(talk, rect)
+            return
         draw_rect(rect, PAPER)
-        draw_rect(rect, INK, false, 4.0)
+        draw_rect(rect, frame, false, 4.0)
         if talk.speaker_name != "":
             write(rect.position + Vector2(24, 40), talk.speaker_name, 28, Color(0.15, 0.35, 0.6))
         _paragraph(
@@ -700,7 +791,7 @@ func _draw_conversation(talk: Conversation) -> void:
         var card := Rect2(rect.position.x + k * 460.0, rect.position.y + 100.0, 420.0, 170.0)
         var chosen := talk.selected == k
         draw_rect(card, PAPER if chosen else Color(0.85, 0.85, 0.82, 0.8))
-        draw_rect(card, GOLD if chosen else INK, false, 8.0 if chosen else 3.0)
+        draw_rect(card, GOLD if chosen else frame, false, 8.0 if chosen else 3.0)
         var answer := talk.answers[k]
         var text := tr(STEP_LINES.get(answer, answer))
         _paragraph(
@@ -720,6 +811,38 @@ func _draw_conversation(talk: Conversation) -> void:
         28,
         GOLD,
         rect.size.x,
+        HORIZONTAL_ALIGNMENT_CENTER
+    )
+
+
+## The break suggested after a night with the pod: a bigger card, the sun
+## rising over a mat, and what to do; it waits for a superman.
+func _draw_break(talk: Conversation, rect: Rect2) -> void:
+    var card := Rect2(rect.position - Vector2(0.0, 20.0), rect.size + Vector2(0.0, 150.0))
+    draw_rect(card, PAPER)
+    draw_rect(card, Color(0.98, 0.7, 0.3), false, 6.0)
+    var sun := card.position + Vector2(90.0, 110.0)
+    draw_circle(sun, 34.0, Color(0.99, 0.78, 0.3))
+    for k in 8:
+        var a := k * TAU / 8.0
+        draw_line(
+            sun + Vector2.from_angle(a) * 42.0,
+            sun + Vector2.from_angle(a) * 56.0,
+            Color(0.99, 0.78, 0.3),
+            5.0
+        )
+    if talk.speaker_name != "":
+        write(card.position + Vector2(170, 44), talk.speaker_name, 28, Color(0.15, 0.35, 0.6))
+    _paragraph(
+        Rect2(card.position + Vector2(170, 56), card.size - Vector2(200, 100)), talk.line(), 32, INK
+    )
+    var pulse := 0.6 + 0.4 * sin(Time.get_ticks_msec() / 300.0)
+    write(
+        card.position + Vector2(0, card.size.y - 22.0),
+        tr("A superman swims on."),
+        28,
+        Color(GOLD, pulse),
+        card.size.x,
         HORIZONTAL_ALIGNMENT_CENTER
     )
 

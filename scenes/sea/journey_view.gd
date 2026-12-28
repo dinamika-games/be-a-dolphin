@@ -24,6 +24,11 @@ var _coming := false
 ## region of what a test scene starts in front of, Sea.start_at).
 static func make_world(sea: Sea, arriving: Dictionary) -> World:
     var catalog := MissionRunner.load_catalog()
+    if sea.session.two_players:
+        # Two players' own game, in the region they chose (no journeys).
+        return TwoPlayerGame.make_world(
+            sea.session.game, catalog, int(Time.get_unix_time_from_system())
+        )
     if not arriving.is_empty():
         return Journey.arrive(arriving, catalog)
     var saved := sea.session.world if not sea.new_voyage else {}

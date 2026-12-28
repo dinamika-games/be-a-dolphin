@@ -49,6 +49,10 @@ static func to_dict(world: World) -> Dictionary:
         "activities": world.activities.to_dict(),
         "secrets": world.secrets.to_dict(),
         "dives": world.dives.to_dict(),
+        "pod_sleep": world.pod_sleep.to_dict(),
+        "boosts": world.boosts.to_dict(),
+        "together": world.together.leaps,
+        "currents": world.currents.rides,
     }
 
 
@@ -66,6 +70,10 @@ static func from_dict(world: World, saved: Dictionary) -> void:
     world.activities.from_dict(saved.get("activities", {}))
     world.secrets.from_dict(saved.get("secrets", {}), world)
     world.dives.from_dict(saved.get("dives", {}), world)
+    world.pod_sleep.from_dict(saved.get("pod_sleep", {}))
+    world.boosts.from_dict(saved.get("boosts", {}))
+    world.together.leaps = int(saved.get("together", 0))
+    world.currents.rides = int(saved.get("currents", 0))
     world.care.health = maxf(1.0, float(saved.get("health", Care.HEALTH)))
     world.hunger.full = float(saved.get("full", 1.0))
     world.hunger.fed_by_pod = int(saved.get("fed_by_pod", 0))

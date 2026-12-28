@@ -15,7 +15,10 @@ extends SceneTree
 ##   least once (a reward always: MISSIONS.md), and no rival may sit on the
 ##   coast for long.
 ##
-## Run with `godot --headless --path . --script dev/rules/test_guard_and_tag.gd`.
+## Run with `godot --headless --path . --script dev/rules/test_guard_and_tag.gd`
+## [-- --shard=<i>/<n>]: shard i of n (from 0) plays every n-th place from the
+## i-th, the last also the free shark; each place plays the same either way (a
+## world of its own), so the shards side by side (precommit.py) are the whole.
 
 const DT := 1.0 / 15.0
 ## A shark is chased off within this long (seconds), and this much longer for
@@ -32,8 +35,19 @@ var failures := 0
 
 
 func _initialize() -> void:
+    # A world for each place; the coast of a region (read only once loaded)
+    # is loaded once and shared, not for each (13 s for Lošinj).
+    Region.reuse = true
+    var shard := 0
+    var shards := 1
+    for arg in OS.get_cmdline_user_args():
+        if arg.begins_with("--shard="):
+            var parts := arg.trim_prefix("--shard=").split("/")
+            shard = int(parts[0])
+            shards = int(parts[1])
     var catalog := MissionRunner.load_catalog()
     var seen := {}
+    var played := 0
     var started := Time.get_ticks_msec()
     for mission in catalog:
         for step in mission.steps:
@@ -45,12 +59,21 @@ func _initialize() -> void:
             if key == "" or seen.has(key):
                 continue
             seen[key] = true
+            if (seen.size() - 1) % shards != shard:
+                continue
+            played += 1
             if step is GuardStep:
                 _guard(catalog, mission, step as GuardStep)
             else:
                 _tag(catalog, mission, step as TagStep)
-    print("%d places in %.0f s" % [seen.size(), (Time.get_ticks_msec() - started) / 1000.0])
-    _free_shark_waits(catalog)
+    print(
+        (
+            "%d places of %d in %.0f s"
+            % [played, seen.size(), (Time.get_ticks_msec() - started) / 1000.0]
+        )
+    )
+    if shard == shards - 1:
+        _free_shark_waits(catalog)
     if failures == 0:
         print("PASS test_guard_and_tag")
     quit(1 if failures > 0 else 0)

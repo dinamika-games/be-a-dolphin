@@ -1,18 +1,21 @@
 class_name StartScreen
 extends Control
 
-## The start of the game (DESIGN.md, section 13, screen 3): the sessions,
-## each a voyage of one or two children with their dolphins (Session), the
-## last played first. Go on with one, start a new one (and make its dolphins,
-## DolphinMaker), change the dolphins of one (their names and looks), or
-## delete one (after asking). Before each dive the children choose who swims
-## this time (DESIGN.md, section 10): the first player alone, or both, with
-## the screen and the camera picture split; a session of one can take a
-## second player then, who makes a dolphin first. The chosen session is
-## played in the sea (Sea), and Esc there comes back here.
+## The start of the game (DESIGN.md, section 13, screen 3). First the children
+## choose how many play (DESIGN.md, section 10):
 ##
-## Driven by the mouse, a finger or the keys (the arrows, Enter, Esc); the
-## buttons are big, for children.
+## * **One player**: the voyages (sessions), each of one child with a dolphin
+##   (Session), the last played first. Go on with one, start a new one (and
+##   make its dolphin, DolphinMaker), change the dolphin of one (its name and
+##   look), or delete one (after asking).
+## * **Two players**: a game of their own on the same sea (TwoPlayerGame), no
+##   experience, nothing saved but their two dolphins (Session.pair): a race,
+##   or a mission together; then where (a region) and, for a mission, which.
+##
+## The chosen session is played in the sea (Sea), and Esc there comes back here.
+##
+## Driven by the mouse, a finger or the keys (the arrows, Enter, Esc, and 1
+## and 2 for how many play); the buttons are big, for children.
 
 const SEA := "res://scenes/sea/sea.tscn"
 const LIST := Rect2(90.0, 200.0, 900.0, 700.0)
@@ -21,6 +24,8 @@ const SHOWN := 5
 
 ## Whether the game started here (so that the sea comes back here on Esc).
 static var opened := false
+## How many played last (1 or 2): the screen opens on that choice again.
+static var last_players := 1
 
 ## For the test scene: keep the sessions in this directory ("" the game's own).
 @export var directory := ""
@@ -30,9 +35,16 @@ var _list := VBoxContainer.new()
 var _stage: DolphinStage = null
 var _maker: DolphinMaker = null
 var _home := Control.new()
+## The page shown under the title: how many play, the voyages, or a step of
+## choosing the two players' game.
+var _page := Control.new()
 var _ask: Control = null
-## The session whose swimmers are being chosen (`_ask_swimmers`), or null.
-var _choosing: Session = null
+## What Esc does on the page shown (back a page, or quit on the first).
+var _back := Callable()
+## Whether the page shown is the choice of how many play (the keys 1 and 2).
+var _choosing_players := false
+## The two players' dolphins and the game they are choosing (Session.pair).
+var _pair: Session = null
 var _bubbles: Array[Vector3] = []
 var _bubble_layer := Control.new()
 
@@ -55,10 +67,12 @@ func _ready() -> void:
     title.position = Vector2(0, 40)
     title.size = Vector2(1920, 130)
     _home.add_child(title)
+    _home.add_child(_page)
+    _page.set_anchors_preset(Control.PRESET_FULL_RECT)
+    _page.mouse_filter = Control.MOUSE_FILTER_IGNORE
     _list.position = LIST.position
     _list.size = LIST.size
     _list.add_theme_constant_override("separation", 18)
-    _home.add_child(_list)
     _stage = DolphinStage.new(Vector2i(820, 700))
     _stage.position = Vector2(1030, 210)
     _home.add_child(_stage)
@@ -66,15 +80,18 @@ func _ready() -> void:
     quit.position = Vector2(1920 - 90 - 260, 950)
     quit.pressed.connect(get_tree().quit)
     _home.add_child(quit)
-    _fill_list()
+    _show_players()
 
 
 func _unhandled_input(event: InputEvent) -> void:
-    if _choosing != null and event is InputEventKey and event.is_pressed():
+    if _choosing_players and _ask == null and event is InputEventKey and event.is_pressed():
         var key := (event as InputEventKey).keycode
         if key in [KEY_1, KEY_KP_1, KEY_2, KEY_KP_2]:
             get_viewport().set_input_as_handled()
-            _swim(_choosing, 1 if key in [KEY_1, KEY_KP_1] else 2)
+            if key in [KEY_1, KEY_KP_1]:
+                _show_voyages()
+            else:
+                _show_pair()
             return
     if not event.is_action_pressed("ui_cancel"):
         return
@@ -82,7 +99,10 @@ func _unhandled_input(event: InputEvent) -> void:
     if _ask != null:
         _close_ask()
     elif _maker == null:
-        get_tree().quit()
+        if _back.is_valid():
+            _back.call()
+        else:
+            get_tree().quit()
 
 
 func _process(delta: float) -> void:
@@ -139,7 +159,117 @@ func _build_background() -> void:
         _bubbles.append(Vector3(randf() * 1920.0, randf() * 1080.0, randf_range(2.0, 9.0)))
 
 
-# --- The sessions ------------------------------------------------------------------------
+# --- The pages ------------------------------------------------------------------------
+
+
+## Clear the page under the title for a new one; Esc on it calls `back`
+## (an invalid Callable: Esc quits).
+func _new_page(back: Callable) -> void:
+    _close_ask()
+    for child in _page.get_children():
+        _page.remove_child(child)
+        if child != _list:
+            child.queue_free()
+    _back = back
+    _choosing_players = false
+    _stage.visible = true
+
+
+## A heading of a page, under the title.
+func _page_heading(text: String, at := Vector2(LIST.position.x, LIST.position.y)) -> void:
+    var heading := Label.new()
+    heading.text = text
+    heading.add_theme_font_size_override("font_size", 48)
+    heading.position = at
+    heading.size = Vector2(LIST.size.x, 70.0)
+    _page.add_child(heading)
+
+
+func _page_back(back: Callable) -> Button:
+    var button := StartStyle.button(tr("Back"), "left", Vector2(300, 100))
+    button.position = Vector2(1920 - 90 - 260 - 40 - 300, 950)
+    button.pressed.connect(back)
+    _page.add_child(button)
+    return button
+
+
+# --- How many play ---------------------------------------------------------------------
+
+
+## One player (the voyages) or two players (a game together): two big cards,
+## the keys 1 and 2 choose too.
+func _show_players() -> void:
+    _new_page(Callable())
+    _choosing_players = true
+    _stage.visible = false
+    var question := Label.new()
+    question.text = tr("How many play?")
+    question.add_theme_font_size_override("font_size", 56)
+    question.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    question.position = Vector2(0, 190)
+    question.size = Vector2(1920, 80)
+    _page.add_child(question)
+    var chosen: Button = null
+    for count: int in [1, 2]:
+        var card := StartStyle.button("", "", Vector2(620, 560))
+        card.position = Vector2(960 - 660 + (count - 1) * 700, 300)
+        card.draw.connect(_draw_players_card.bind(card, count))
+        card.pressed.connect(_show_voyages if count == 1 else _show_pair)
+        _page.add_child(card)
+        if count == last_players or chosen == null:
+            chosen = card
+    chosen.grab_focus.call_deferred()
+
+
+func _draw_players_card(card: Button, count: int) -> void:
+    var font := card.get_theme_font("font")
+    var middle := card.size * Vector2(0.5, 0.36)
+    for k in count:
+        var x := middle.x + (k - (count - 1) * 0.5) * 210.0
+        card.draw_circle(Vector2(x, middle.y), 90.0, StartStyle.PLAYER_COLOURS[k])
+        card.draw_string(
+            font,
+            Vector2(x - 40.0, middle.y + 45.0),
+            str(k + 1),
+            HORIZONTAL_ALIGNMENT_CENTER,
+            80.0,
+            120,
+            StartStyle.INK
+        )
+    var lines := (
+        [tr("One player"), tr("A voyage: new or go on")]
+        if count == 1
+        else [tr("Two players"), tr("A race or a mission together")]
+    )
+    card.draw_string(
+        font,
+        Vector2(0.0, card.size.y - 130.0),
+        lines[0],
+        HORIZONTAL_ALIGNMENT_CENTER,
+        card.size.x,
+        48,
+        StartStyle.INK
+    )
+    card.draw_string(
+        font,
+        Vector2(0.0, card.size.y - 60.0),
+        lines[1],
+        HORIZONTAL_ALIGNMENT_CENTER,
+        card.size.x,
+        32,
+        Color(StartStyle.INK, 0.7)
+    )
+
+
+# --- One player: the voyages -----------------------------------------------------------
+
+
+func _show_voyages() -> void:
+    last_players = 1
+    _new_page(_show_players)
+    _page.add_child(_list)
+    _page_back(_show_players)
+    _fill_list()
 
 
 func _fill_list() -> void:
@@ -157,10 +287,10 @@ func _fill_list() -> void:
         var card := _session_card(_sessions[k])
         card.focus_entered.connect(_preview.bind(_sessions[k]))
         card.mouse_entered.connect(_preview.bind(_sessions[k]))
-        card.pressed.connect(_ask_swimmers.bind(_sessions[k]))
+        card.pressed.connect(_play_alone.bind(_sessions[k]))
         row.add_child(card)
         var change := StartStyle.button("", "pencil", Vector2(96, 96))
-        change.tooltip_text = tr("Change the dolphins")
+        change.tooltip_text = tr("Change the dolphin")
         change.pressed.connect(_change_dolphins.bind(_sessions[k]))
         change.focus_entered.connect(_preview.bind(_sessions[k]))
         row.add_child(change)
@@ -185,13 +315,15 @@ func _fill_list() -> void:
         _preview(_sessions[0])
 
 
-## A card of a session: the names with ♀ or ♂; below, the level and when swum last.
+## A card of a session: the name with ♀ or ♂; below, the level and when swum last.
 func _session_card(session: Session) -> Button:
     var card := StartStyle.button("", "", Vector2(660, 96))
     card.draw.connect(_draw_card.bind(card, session))
     return card
 
 
+## (A voyage of two from before the two players' own game shows both names;
+## only the first swims it now.)
 func _draw_card(card: Button, session: Session) -> void:
     var font := card.get_theme_font("font")
     var x := 30.0
@@ -244,6 +376,13 @@ func _preview(session: Session) -> void:
     _stage.show_players(shown)
 
 
+## A voyage is one player's: the first dolphin swims (a second one of an old
+## voyage of two waits, kept as it was).
+func _play_alone(session: Session) -> void:
+    session.swim(1)
+    _play(session)
+
+
 func _play(session: Session) -> void:
     Session.current = session
     session.save()
@@ -264,9 +403,11 @@ func _play(session: Session) -> void:
     get_tree().change_scene_to_file(SEA)
 
 
+## A new voyage: one player makes a dolphin.
 func _new_session() -> void:
     _home.visible = false
     _maker = DolphinMaker.new()
+    _maker.make_alone()
     add_child(_maker)
     _maker.finished.connect(_made)
     _maker.cancelled.connect(_unmade)
@@ -298,110 +439,145 @@ func _unmade() -> void:
     _maker.queue_free()
     _maker = null
     _home.visible = true
-    _fill_list()
+    if _pair != null and last_players == 2:
+        _show_pair()
+    else:
+        _fill_list()
 
 
-# --- Who swims this time ---------------------------------------------------------------
+# --- Two players: their own game -------------------------------------------------------
 
 
-## Ask who swims this time: the first player alone (1) or both (2), each a big
-## card with the dolphins' colours and names; the keys 1 and 2 choose too.
-func _ask_swimmers(session: Session) -> void:
-    _choosing = session
-    var rows := _open_ask(Rect2(260, 180, 1400, 720))
-    var question := Label.new()
-    question.text = tr("Who swims today?")
-    question.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    question.add_theme_font_size_override("font_size", 56)
-    rows.add_child(question)
-    var cards := HBoxContainer.new()
-    cards.alignment = BoxContainer.ALIGNMENT_CENTER
-    cards.add_theme_constant_override("separation", 60)
-    rows.add_child(cards)
-    var chosen: Button = null
-    for count: int in [1, 2]:
-        var card := StartStyle.button("", "", Vector2(560, 420))
-        card.draw.connect(_draw_swimmers_card.bind(card, session, count))
-        card.pressed.connect(_swim.bind(session, count))
-        cards.add_child(card)
-        if count == session.swimming_count() or chosen == null:
-            chosen = card
-    var back := StartStyle.button(tr("Back"), "left", Vector2(300, 96))
-    back.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-    back.pressed.connect(_close_ask)
-    rows.add_child(back)
-    chosen.grab_focus.call_deferred()
+## The two players' dolphins (changed with the pencil), and their game: a
+## race, or a mission together.
+func _show_pair() -> void:
+    last_players = 2
+    _new_page(_show_players)
+    _pair = Session.pair()
+    _pair.game = {}
+    _preview(_pair)
+    _page_heading(tr("Two players: what do you play?"))
+    var first: Button = null
+    var y := LIST.position.y + 100.0
+    for kind: String in [TwoPlayerGame.RACE, TwoPlayerGame.MISSION]:
+        var race := kind == TwoPlayerGame.RACE
+        var card := StartStyle.button(
+            tr("A race") if race else tr("A mission together"),
+            "play" if race else "plus",
+            Vector2(760, 150)
+        )
+        card.position = Vector2(LIST.position.x, y)
+        card.pressed.connect(_choose_region.bind(kind))
+        _page.add_child(card)
+        var about := Label.new()
+        about.text = (
+            tr("Through the rings: who is first?")
+            if race
+            else tr("Choose a mission and do it together.")
+        )
+        about.add_theme_font_size_override("font_size", 30)
+        about.position = Vector2(LIST.position.x + 20.0, y + 156.0)
+        _page.add_child(about)
+        y += 250.0
+        if first == null:
+            first = card
+    var change := StartStyle.button(tr("Change the dolphins"), "pencil", Vector2(760, 100))
+    change.position = Vector2(LIST.position.x, y)
+    change.pressed.connect(_change_pair)
+    _page.add_child(change)
+    _page_back(_show_players)
+    first.grab_focus.call_deferred()
 
 
-func _draw_swimmers_card(card: Button, session: Session, count: int) -> void:
-    var font := card.get_theme_font("font")
-    var middle := card.size * Vector2(0.5, 0.36)
-    for k in count:
-        var x := middle.x + (k - (count - 1) * 0.5) * 210.0
-        var colour: Color = StartStyle.PLAYER_COLOURS[k]
-        card.draw_circle(Vector2(x, middle.y), 86.0, colour)
-        if k < session.player_count():
-            StartStyle.draw_symbol(
-                card,
-                "female" if session.is_female(k) else "male",
-                Vector2(x, middle.y),
-                44.0,
-                StartStyle.INK
-            )
-        else:
-            # A second player without a dolphin yet: one is made first.
-            StartStyle.draw_symbol(card, "plus", Vector2(x, middle.y), 44.0, StartStyle.INK)
-    card.draw_string(
-        font,
-        Vector2(0.0, card.size.y - 120.0),
-        str(count),
-        HORIZONTAL_ALIGNMENT_CENTER,
-        card.size.x,
-        48,
-        Color(StartStyle.INK, 0.6)
+func _change_pair() -> void:
+    _home.visible = false
+    _maker = DolphinMaker.new()
+    _maker.edit(_pair.players)
+    add_child(_maker)
+    _maker.finished.connect(_pair_changed)
+    _maker.cancelled.connect(_unmade)
+
+
+func _pair_changed(players: Array[Dictionary]) -> void:
+    _pair.change_players(players)
+    _pair.save()
+    _unmade()
+
+
+## Where: the regions of the sea, as big buttons in two columns.
+func _choose_region(kind: String) -> void:
+    _new_page(_show_pair)
+    _pair.game = {"kind": kind}
+    _page_heading(
+        tr("Where do you race?") if kind == TwoPlayerGame.RACE else tr("Where is the mission?")
     )
-    card.draw_string(
-        font,
-        Vector2(0.0, card.size.y - 56.0),
-        _swimmers_text(session, count),
-        HORIZONTAL_ALIGNMENT_CENTER,
-        card.size.x,
-        36,
-        StartStyle.INK
-    )
+    var first: Button = null
+    var ids := Regions.ids()
+    # The home waters first.
+    var order := PackedStringArray([Regions.HOME])
+    for id in ids:
+        if id != Regions.HOME:
+            order.append(id)
+    for k in order.size():
+        var button := StartStyle.button(tr(Regions.data(order[k]).title), "", Vector2(440, 100))
+        button.position = LIST.position + Vector2(460.0 * (k % 2), 100.0 + 120.0 * (k / 2))
+        button.pressed.connect(_region_chosen.bind(order[k]))
+        _page.add_child(button)
+        if first == null:
+            first = button
+    _page_back(_show_pair)
+    first.grab_focus.call_deferred()
 
 
-## "Mira alone", "Mira and Niko", or "Mira and a friend" (who has no dolphin yet).
-func _swimmers_text(session: Session, count: int) -> String:
-    if count == 1:
-        return tr("{name} alone").format({"name": session.name_of(0)})
-    if session.player_count() < 2:
-        return tr("{name} and a friend").format({"name": session.name_of(0)})
-    return tr("{first} and {second}").format(
-        {"first": session.name_of(0), "second": session.name_of(1)}
-    )
+func _region_chosen(region: String) -> void:
+    _pair.game["region"] = region
+    if str(_pair.game["kind"]) == TwoPlayerGame.RACE:
+        _play(_pair)
+    else:
+        _choose_mission(region)
 
 
-## Swim with `count` players; a friend without a dolphin makes one first.
-func _swim(session: Session, count: int) -> void:
-    _close_ask()
-    if count > 1 and session.player_count() < 2:
-        _home.visible = false
-        _maker = DolphinMaker.new()
-        _maker.join(session.players)
-        add_child(_maker)
-        _maker.finished.connect(_joined.bind(session))
-        _maker.cancelled.connect(_unmade)
-        return
-    session.swim(count)
-    _play(session)
+## Which mission: those two players can play in the region (TwoPlayerGame.
+## missions_of), the story ones first (a gold dot), in a list that scrolls.
+func _choose_mission(region: String) -> void:
+    _new_page(_choose_region.bind(TwoPlayerGame.MISSION))
+    _page_heading(tr("A mission in {region}").format({"region": tr(Regions.data(region).title)}))
+    var scroll := ScrollContainer.new()
+    scroll.position = LIST.position + Vector2(0.0, 90.0)
+    scroll.size = Vector2(LIST.size.x, 640.0)
+    scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+    scroll.follow_focus = true
+    _page.add_child(scroll)
+    var rows := VBoxContainer.new()
+    rows.add_theme_constant_override("separation", 14)
+    rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    scroll.add_child(rows)
+    var first: Button = null
+    for mission in TwoPlayerGame.missions_of(region, MissionRunner.load_catalog()):
+        var button := StartStyle.button(tr(mission.title), "", Vector2(LIST.size.x - 40.0, 90))
+        button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+        button.clip_text = true
+        button.set_meta("story", mission.story)
+        button.draw.connect(_draw_mission_dot.bind(button))
+        button.pressed.connect(_mission_chosen.bind(mission.id))
+        rows.add_child(button)
+        if first == null:
+            first = button
+    var back := _page_back(_choose_region.bind(TwoPlayerGame.MISSION))
+    (first if first != null else back).grab_focus.call_deferred()
 
 
-## The friend's dolphin is made: it joins the session, and both dive in.
-func _joined(players: Array[Dictionary], session: Session) -> void:
-    session.swim(2)
-    session.change_players(players)
-    _play(session)
+## A gold dot on a story mission's button, a white one on an errand's.
+func _draw_mission_dot(button: Button) -> void:
+    var colour := StartStyle.GOLD if button.get_meta("story", false) else Color.WHITE
+    var at := Vector2(button.size.x - 40.0, button.size.y * 0.5)
+    button.draw_circle(at, 16.0, StartStyle.INK)
+    button.draw_circle(at, 12.0, colour)
+
+
+func _mission_chosen(mission_id: String) -> void:
+    _pair.game["mission"] = mission_id
+    _play(_pair)
 
 
 # --- Deleting, after asking ------------------------------------------------------------
@@ -465,7 +641,6 @@ func _delete(session: Session) -> void:
 
 
 func _close_ask() -> void:
-    _choosing = null
     if _ask != null:
         _ask.queue_free()
         _ask = null

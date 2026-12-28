@@ -9,7 +9,9 @@ extends Node3D
 ## It plays the session chosen on the start screen (Session.current, scenes/
 ## start/): its dolphins, their names and looks, one player or two (then the
 ## screen is split, SplitScreen), and it saves into it. Run on its own, it
-## goes on with the session played last.
+## goes on with the session played last. Two players' game (Session.pair,
+## TwoPlayerGame: a race or a mission together) is played in the same sea,
+## and nothing of it is saved.
 ##
 ## Run with `-- --no-camera` to swim with the keyboard. The test scenes
 ## (scenes/tests/) instance this scene with the settings below: a new voyage,
@@ -105,6 +107,9 @@ var _thing_views: Array[Node3D] = []
 var _activity_rings := ActivityRings.new()
 ## The secrets on the water and the finds of the wrecks (TODO.md, item 4).
 var _finds := FindViews.new()
+## The currents to ride and the boosts to pick up (TODO.md, item 9).
+var _currents := CurrentViews.new()
+var _boosts := BoostViews.new()
 var _water := MeshInstance3D.new()
 var _sea_bed := MeshInstance3D.new()
 ## Where the camera is (ChaseCamera: kept out of the land and the cliffs).
@@ -205,6 +210,10 @@ func _ready() -> void:
     add_child(_divers)
     add_child(_activity_rings)
     add_child(_finds)
+    add_child(_currents)
+    add_child(_boosts)
+    _currents.build(world)
+    _boosts.build(world)
     _watersports.build(world)
     _divers.build(world)
     var vets := Vets.new()
@@ -395,6 +404,8 @@ func _process(delta: float) -> void:
     _draw_things()
     _activity_rings.draw(world)
     _finds.draw(world)
+    _currents.draw(world)
+    _boosts.draw(world)
     _draw_splashes(dt)
     _draw_wakes()
     _follow(dt)
@@ -425,7 +436,8 @@ func _on_event(event: Dictionary) -> void:
 
 
 func _save() -> void:
-    if not saves or autopilot:
+    # (Two players play a game of their own: nothing of it is kept.)
+    if not saves or autopilot or session.two_players:
         return
     session.world = world.to_dict()
     if split != null:

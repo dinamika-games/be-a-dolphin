@@ -27,6 +27,12 @@ var mission: Mission = null
 ## The choice asked, and the run of its mission.
 var choice: ChoiceStep = null
 var run: MissionRun = null
+## The cards of the partner's new level: answered by the second player
+## (Talk.answer_partner).
+var for_partner := false
+## A line that waits for a superman, however long it takes (the break
+## suggested when the pod sleeps: PodSleep).
+var waits := false
 var time := 0.0
 
 
@@ -46,7 +52,7 @@ func step(dt: float, supermans: int, bank: float) -> void:
     time += dt
     if index < lines.size():
         var reading := READ_BASE + READ_PER_CHARACTER * lines[index].length()
-        if (supermans > 0 and time > SETTLE) or time > reading:
+        if (supermans > 0 and time > SETTLE) or (time > reading and not waits):
             index += 1
             time = 0.0
         return

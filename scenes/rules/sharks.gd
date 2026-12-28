@@ -111,24 +111,46 @@ static func is_leading(world: World) -> bool:
 
 ## Mira rams a shark: from the side it is stunned and, after enough, turns
 ## back to the open sea; from the front it bites.
-func ram(world: World, shark: Creature) -> void:
-    var to_mira := (world.swimmer.position - shark.position).normalized()
-    if shark.forward().dot(to_mira) > 0.7:
-        bite(world, shark)
+## A ram by one of the players' dolphins (`by`: Mira's swimmer or the
+## partner's). Rammed head-on, the shark bites Mira (and only bumps the
+## partner, who has no health of their own). Enough rams, or two from both
+## sides at once (Together.pincer), chase it off.
+func ram(world: World, shark: Creature, by: Swimmer = null) -> void:
+    if by == null:
+        by = world.swimmer
+    var to_dolphin := (by.position - shark.position).normalized()
+    if shark.forward().dot(to_dolphin) > 0.7:
+        if by == world.swimmer:
+            bite(world, shark)
+        else:
+            shark.heading += PI * 0.5
+            by.bump()
+            world.event("bumped", {"at": by.position, "partner": true})
         return
     shark.hits += 1
     # Stunned for a moment, it turns away slowly.
     shark.speed = 1.0
-    shark.heading += 0.6 * signf(shark.forward().cross(to_mira))
-    world.event("ram", {"at": shark.position, "hits": shark.hits})
-    if shark.hits >= maxi(2, HITS - int(world.experience.picks["lunge"]) / 2):
+    shark.heading += 0.6 * signf(shark.forward().cross(to_dolphin))
+    var pincer := Together.pincer(world, shark, by)
+    world.event("ram", {"at": shark.position, "hits": shark.hits, "pincer": pincer})
+    var skill := world.experience
+    if world.partner != null and by == world.partner.swimmer:
+        skill = world.partner.experience
+    if pincer or shark.hits >= maxi(2, HITS - int(skill.picks["lunge"]) / 2):
         shark.go_to(world.region.place(world.data.open_sea))
         shark.set_meta("chased", true)
         shark.top = 10.0
         shark.cruise = 10.0
         world.count("sharks")
-        world.event("chased", {"at": shark.position})
-        world.reward(20, 5, "Shark")
+        if pincer:
+            world.count("sharks_together")
+        world.event("chased", {"at": shark.position, "together": pincer})
+        world.reward_dolphin(by, 20, 5, "Shark")
+        if pincer:
+            # The other one rammed too.
+            for other: Swimmer in world.dolphins():
+                if other != by:
+                    world.reward_dolphin(other, 20, 0, "Shark")
 
 
 func bite(world: World, shark: Creature) -> void:
