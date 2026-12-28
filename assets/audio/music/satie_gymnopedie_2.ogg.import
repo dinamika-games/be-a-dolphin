@@ -3,11 +3,12 @@
 importer="oggvorbisstr"
 type="AudioStreamOggVorbis"
 uid="uid://dnu2ftd8u5u4k"
-valid=false
+path="res://.godot/imported/satie_gymnopedie_2.ogg-d36f5f6bc2ba04402c175d800b91e807.oggvorbisstr"
 
 [deps]
 
 source_file="res://assets/audio/music/satie_gymnopedie_2.ogg"
+dest_files=["res://.godot/imported/satie_gymnopedie_2.ogg-d36f5f6bc2ba04402c175d800b91e807.oggvorbisstr"]
 
 [params]
 
