@@ -37,6 +37,10 @@ var players: Array[Dictionary] = []
 var world: Dictionary = {}
 ## The second dolphin as it was left (Partner), empty for one player.
 var partner: Dictionary = {}
+## How many of the players swim this time (chosen before each dive on the
+## start screen; 0: all of them). A session of two may swim with the first
+## player alone: the second dolphin waits, kept as it was, for the next time.
+var swimming := 0
 
 
 ## A player's dolphin: its name, whether female, the nick in its fin (0 to 4),
@@ -59,6 +63,7 @@ static func make(dolphins: Array[Dictionary]) -> Session:
     session.id = "%d_%04d" % [int(session.created * 1000.0), randi() % 10000]
     for player in dolphins:
         session.players.append(player.duplicate(true))
+    session.swimming = session.players.size()
     return session
 
 
@@ -108,6 +113,7 @@ static func from_dict(saved: Dictionary) -> Session:
         session.players.append(new_player(0))
     session.world = saved.get("world", {})
     session.partner = saved.get("partner", {})
+    session.swimming = int(saved.get("swimming", 0))
     return session
 
 
@@ -119,6 +125,7 @@ func to_dict() -> Dictionary:
         "players": players,
         "world": world,
         "partner": partner,
+        "swimming": swimming,
     }
 
 
@@ -148,6 +155,23 @@ func flags() -> PackedStringArray:
 
 func player_count() -> int:
     return players.size()
+
+
+## How many swim this time: 1, or 2 if the session has a second dolphin.
+func swimming_count() -> int:
+    if swimming <= 0:
+        return players.size()
+    return clampi(swimming, 1, players.size())
+
+
+## Let `count` players swim this time; a second player who has no dolphin yet
+## gets the default one (the start screen lets them make it first).
+func swim(count: int) -> void:
+    while players.size() < count:
+        var player := new_player(players.size())
+        player["look"] = DolphinLook.starting(players.size())
+        players.append(player)
+    swimming = clampi(count, 1, players.size())
 
 
 ## The name of a player ("Mira" if it was left empty).

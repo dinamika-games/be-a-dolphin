@@ -42,6 +42,7 @@ BINARY_SUFFIXES = {
     ".gif",
     ".ogg",
     ".wav",
+    ".mid",
     ".mp3",
     ".glb",
     ".blend",
@@ -352,6 +353,15 @@ def systems(args: argparse.Namespace) -> bool:
     return ok
 
 
+def players(args: argparse.Namespace) -> bool:
+    # The sessions (saved, opened, changed, deleted; who swims this time, a
+    # friend joining) and the camera panel, which never covers a dolphin.
+    ok = True
+    for script in ["dev/rules/test_sessions.gd", "dev/rules/test_panel_place.gd"]:
+        ok &= run_and_show([args.godot, "--headless", "--path", ".", "--script", script])
+    return ok
+
+
 def castaway(args: argparse.Namespace) -> bool:
     # A child fallen off each sailing boat, at stops all along its route, is
     # rescued by the bot (the rescue counts only beside the boat).
@@ -545,6 +555,7 @@ STEPS: Dict[str, Callable[[argparse.Namespace], bool]] = {
     "weather": weather,
     "harbour": harbour,
     "systems": systems,
+    "players": players,
     "castaway": castaway,
     "homes": homes,
     "invariants": invariants,

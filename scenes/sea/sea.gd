@@ -64,7 +64,7 @@ const WAKE_SHADER := preload("res://scenes/sea/view/wake.gdshader")
 @export var new_voyage := false
 ## Save into the session (the test scenes leave the sessions alone).
 @export var saves := true
-## How many play: 1 or 2, or 0 for as many as the session has.
+## How many play: 1 or 2, or 0 for as many as chose to swim on the start screen.
 @export_range(0, 2) var players := 0
 ## The bot plays by itself (and never saves), at this pace: few, typical or
 ## many supermans.
@@ -152,8 +152,8 @@ func _ready() -> void:
         bot = Bot.new(pace)
     var vision := get_node_or_null("/root/Vision/Service")
     if vision != null:
-        vision.call("SetPlayerCount", session.player_count())
-    controls = SwimControls.new(vision, 0, session.player_count())
+        vision.call("SetPlayerCount", session.swimming_count())
+    controls = SwimControls.new(vision, 0, session.swimming_count())
 
     add_child(_weather)
     _hold_weather()
@@ -249,14 +249,13 @@ func _take_session() -> void:
             var mira_alone: Array[Dictionary] = [Session.new_player(0)]
             session = Session.make(mira_alone)
         Session.current = session
-    while players > session.player_count():
-        session.players.append(Session.new_player(session.player_count()))
-    if players == 1:
-        session.players.resize(1)
+    # A test scene's `players`: as many swim (a second dolphin is kept, not dropped).
+    if players > 0:
+        session.swim(players)
     for k in session.player_count():
         if (session.players[k]["look"] as Dictionary).is_empty():
             session.players[k]["look"] = DolphinLook.starting(k)
-    if session.player_count() > 1:
+    if session.swimming_count() > 1:
         split = SplitScreen.new()
 
 

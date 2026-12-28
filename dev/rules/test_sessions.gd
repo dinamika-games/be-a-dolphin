@@ -145,6 +145,35 @@ func _initialize() -> void:
         Session.current = reopened
         _check(Talk.names()["mira"] == "Bura", "the texts do not take the changed name")
 
+    # Who swims this time: the first alone keeps the second dolphin as it was.
+    if opened != null:
+        var reopened := Session.open(session.id)
+        _check(reopened.swimming_count() == 2, "both do not swim by default")
+        reopened.swim(1)
+        _check(reopened.swimming_count() == 1, "the first does not swim alone")
+        _check(reopened.player_count() == 2, "swimming alone drops the second dolphin")
+        _check(reopened.save(), "the session of one swimmer is not saved")
+        var alone := Session.open(session.id)
+        _check(alone.swimming_count() == 1, "who swims is not kept")
+        _check(alone.partner == reopened.partner, "the waiting partner changed")
+        alone.swim(2)
+        _check(alone.swimming_count() == 2, "both do not swim again")
+
+    # A session of one takes a friend: a second dolphin is added.
+    var lone: Array[Dictionary] = [Session.new_player(0)]
+    var solo := Session.make(lone)
+    _check(solo.swimming_count() == 1, "a session of one swims with %d" % solo.swimming_count())
+    solo.swim(2)
+    _check(
+        solo.player_count() == 2 and solo.swimming_count() == 2 and solo.name_of(1) == "Niko",
+        "the friend does not join"
+    )
+    _check(
+        not (solo.players[1]["look"] as Dictionary).is_empty(), "the friend's dolphin has no look"
+    )
+    # An old file without the choice: everyone swims.
+    _check(Session.from_dict({"players": players}).swimming_count() == 2, "old files swim alone")
+
     # Deleted for good.
     Session.remove(session.id)
     _check(Session.all().is_empty(), "the session is not deleted")

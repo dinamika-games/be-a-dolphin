@@ -9,7 +9,8 @@ extends Control
 ## rest. The HUD never covers Mira (the lower middle), and the lower corners
 ## stay free (the guidelines 10).
 
-const PANEL := Rect2(1920.0 - 512.0 - 24.0, 24.0, 512.0, 384.0)
+## The camera panel's home (PanelPlace moves it out of the dolphins' way).
+const PANEL := Rect2(PanelPlace.SPOTS[0], PanelPlace.SIZE)
 const PORTRAIT := Vector2(96.0, 96.0)
 const MAP := Rect2(24.0, 200.0, 280.0, 280.0)
 ## The map shows this many metres across.
@@ -35,7 +36,7 @@ const STEP_LINES := {
 var sea: Sea = null
 
 var _font: Font = ThemeDB.fallback_font
-var _picture := TextureRect.new()
+var _camera_panel := CameraPanel.new()
 var _map := ImageTexture.new()
 ## The toasts: {"text", "colour", "age"}.
 var _toasts: Array[Dictionary] = []
@@ -45,19 +46,16 @@ var _board := {}
 var _board_age := 0.0
 ## What hurt Mira, shown as she faints.
 var _faint_card := FaintCard.new()
+## Where the camera panel is now: it glides out of the dolphins' way.
+var _place := PanelPlace.new()
+var _panel := PANEL
 
 
 func _ready() -> void:
     set_anchors_preset(Control.PRESET_FULL_RECT)
     mouse_filter = Control.MOUSE_FILTER_IGNORE
-    _picture.position = PANEL.position
-    _picture.size = PANEL.size
-    _picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-    _picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-    _picture.flip_h = true
-    _picture.modulate = Color(1, 1, 1, 0.85)
-    _picture.clip_contents = true
-    add_child(_picture)
+    _camera_panel.position = PANEL.position
+    add_child(_camera_panel)
     add_child(_faint_card)
     # The map: the land of the region, sand on blue.
     var land := sea.world.region.land.duplicate() as Image
@@ -220,11 +218,16 @@ func _toast(text: String, colour: Color, size: float = 1.0) -> void:
 
 func _process(delta: float) -> void:
     var controls := sea.controls
-    if controls != null and controls.vision_running():
-        _picture.texture = get_node("/root/Vision/Service").call("GetCameraTexture")
-        _picture.visible = true
-    else:
-        _picture.visible = false
+    _place.step(delta, _dolphin_boxes())
+    _panel = _place.rect()
+    _camera_panel.position = _panel.position.round()
+    var swimming: Array[SwimControls] = []
+    if controls != null:
+        swimming.append(controls)
+    if sea.split != null and controls != null:
+        swimming.append(sea.split.controls)
+        _camera_panel.names = [_name_of(0), _name_of(1)]
+    _camera_panel.refresh(delta, get_node_or_null("/root/Vision/Service"), swimming)
     _board_age += delta
     for toast in _toasts:
         toast["age"] = float(toast["age"]) + delta
@@ -253,7 +256,6 @@ func _draw() -> void:
     HudSystems.draw_finds(self, world)
     HudSystems.draw_job_board(self, world)
     _draw_missions(world)
-    _draw_panel()
     _draw_toasts()
     if world.phase == World.Phase.REST:
         _draw_rest(world)
@@ -782,74 +784,38 @@ func _draw_rest(world: World) -> void:
 
 # --- The camera panel -------------------------------------------------------------------
 
-
-## Map a normalized, mirrored camera position onto the panel, as the cover-cropped picture shows it.
-func _to_panel(position: Vector2, frame: Vector2) -> Vector2:
-    var pixel := position * frame
-    var scale := maxf(PANEL.size.x / frame.x, PANEL.size.y / frame.y)
-    var visible_size := PANEL.size / scale
-    var crop := (frame - visible_size) * 0.5
-    return (PANEL.position + (pixel - crop) * scale).clamp(PANEL.position, PANEL.end)
+## The camera panel itself is CameraPanel; the Hud only places it.
 
 
-func _draw_panel() -> void:
-    draw_rect(PANEL.grow(4.0), Color(0, 0, 0, 0.5), false, 8.0)
-    var controls := sea.controls
-    if not controls.vision_running():
-        draw_rect(PANEL, Color(0.05, 0.1, 0.15, 0.7))
-        var service := get_node_or_null("/root/Vision/Service")
-        var status := tr("No camera.") if service == null else str(service.call("GetStatusMessage"))
-        write(PANEL.position + Vector2(20.0, 50.0), status, 22, Color.WHITE, PANEL.size.x - 40.0)
-        write(PANEL.position + Vector2(20.0, 110.0), tr("Space: a superman"), 26, Color.WHITE)
-        write(PANEL.position + Vector2(20.0, 150.0), tr("Left and Right: bank"), 26, Color.WHITE)
-        return
-    var service := get_node("/root/Vision/Service")
-    var frame: Vector2 = service.call("GetPictureSize")
-    if not controls.sees_player():
-        write(
-            PANEL.position + Vector2(20.0, PANEL.size.y - 24.0),
-            tr("Lie down in front of the camera."),
-            26,
-            GOLD
-        )
-        return
-    # The lines: where the shoulder rests, and where to lift it for a superman.
-    var lines: Vector2 = service.call("GetLiftLines", 0)
-    if not is_nan(lines.x):
-        var rest := _to_panel(Vector2(0.5, lines.x), frame).y
-        var line := _to_panel(Vector2(0.5, lines.y), frame).y
-        draw_line(
-            Vector2(PANEL.position.x, rest), Vector2(PANEL.end.x, rest), Color(1, 1, 1, 0.4), 2.0
-        )
-        var up := bool(service.call("IsUp", 0))
-        draw_line(
-            Vector2(PANEL.position.x, line),
-            Vector2(PANEL.end.x, line),
-            Color(0.4, 1.0, 0.5) if up else GOLD,
-            4.0
-        )
-    var points: PackedVector2Array = service.call("GetKeypoints", 0)
-    if points.size() < 17:
-        return
-    var scores: PackedFloat32Array = service.call("GetKeypointScores", 0)
-    for bone: Array in BONES:
-        var a := int(bone[0])
-        var b := int(bone[1])
-        if scores[a] >= 0.3 and scores[b] >= 0.3:
-            draw_line(
-                _to_panel(points[a], frame), _to_panel(points[b], frame), Color(1, 1, 1, 0.8), 3.0
-            )
-    # A fin on each elbow, so the player sees which elbow is up.
-    var bank := float(service.call("GetBank", 0))
-    for index: int in [LEFT_ELBOW, RIGHT_ELBOW]:
-        if scores[index] < 0.3:
-            continue
-        var p := _to_panel(points[index], frame)
-        var high: bool = (
-            (bank > 0.0 and index == LEFT_ELBOW) or (bank < 0.0 and index == RIGHT_ELBOW)
-        )
-        var fin := PackedVector2Array(
-            [p + Vector2(-14, 0), p + Vector2(14, 0), p + Vector2(0, -30)]
-        )
-        draw_colored_polygon(fin, GOLD if high else Color(0.55, 0.62, 0.7))
-        draw_polyline(fin, Color.WHITE, 2.0)
+## The boxes of the players' dolphins on the screen (what the panel must not cover).
+func _dolphin_boxes() -> Array[Rect2]:
+    var boxes: Array[Rect2] = []
+    if sea == null or sea.world == null:
+        return boxes
+    boxes.append(_box_of(sea.world.swimmer, sea.world.experience.growth(), sea.camera, false))
+    if sea.split != null:
+        var partner := sea.split.partner
+        boxes.append(_box_of(partner.swimmer, partner.experience.growth(), sea.split.camera, true))
+    return boxes.filter(func(box: Rect2) -> bool: return box.has_area())
+
+
+## A dolphin's box on the screen: its nose, tail and back, a little grown
+## (empty if it is behind its camera).
+func _box_of(swimmer: Swimmer, growth: float, camera: Camera3D, lower: bool) -> Rect2:
+    var half := swimmer.forward() * Swimmer.LENGTH * growth * 0.6
+    var box := Rect2()
+    var first := true
+    for along: Vector2 in [half, -half]:
+        for up: float in [-0.4, 0.6]:
+            var at := swimmer.position + along
+            var point := Vector3(at.x, swimmer.height + up * growth, -at.y)
+            if camera.is_position_behind(point):
+                return Rect2()
+            var screen := sea.to_screen(point) if not lower else sea.split.to_screen(point)
+            box = Rect2(screen, Vector2.ZERO) if first else box.expand(screen)
+            first = false
+    return box.grow(30.0)
+
+
+func _name_of(player: int) -> String:
+    return str(Talk.names()["mira" if player == 0 else "niko"])

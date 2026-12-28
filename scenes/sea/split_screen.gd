@@ -70,6 +70,13 @@ func show_overlay(layer: CanvasLayer) -> void:
     layer.add_child(_overlay)
 
 
+## Where a point of the world shows on the screen in the lower half.
+func to_screen(point: Vector3) -> Vector2:
+    var screen := _sea.get_viewport().get_visible_rect().size
+    var half := Vector2(screen.x, screen.y * 0.5)
+    return camera.unproject_position(point) * half / Vector2(view.size) + Vector2(0.0, half.y)
+
+
 func on_input(event: InputEvent) -> void:
     controls.on_input(event)
 
@@ -123,21 +130,6 @@ func _draw_overlay() -> void:
         Color(1.0, 0.55, 0.4) if hungry else Color(0.95, 0.92, 0.8)
     )
     _bar(Rect2(at + Vector2(0.0, 36.0), Vector2(BAR, 14.0)), partner.experience.bar(), Hud.SKY)
-    # The camera panel: which half of the picture is whose.
-    var panel := Hud.PANEL
-    _overlay.draw_line(
-        Vector2(panel.get_center().x, panel.position.y),
-        Vector2(panel.get_center().x, panel.end.y),
-        Color(1, 1, 1, 0.7),
-        3.0
-    )
-    for k in 2:
-        var label: String = Talk.names()["mira" if k == 0 else "niko"]
-        var where := panel.position + Vector2(12.0 + k * panel.size.x * 0.5, panel.size.y - 14.0)
-        _overlay.draw_string_outline(
-            font, where, label, HORIZONTAL_ALIGNMENT_LEFT, -1, 24, 6, Color(0, 0, 0, 0.7)
-        )
-        _overlay.draw_string(font, where, label, HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Color.WHITE)
 
 
 func _bar(rect: Rect2, share: float, colour: Color) -> void:

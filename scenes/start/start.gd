@@ -5,8 +5,11 @@ extends Control
 ## each a voyage of one or two children with their dolphins (Session), the
 ## last played first. Go on with one, start a new one (and make its dolphins,
 ## DolphinMaker), change the dolphins of one (their names and looks), or
-## delete one (after asking). The chosen session is played
-## in the sea (Sea), and Esc there comes back here.
+## delete one (after asking). Before each dive the children choose who swims
+## this time (DESIGN.md, section 10): the first player alone, or both, with
+## the screen and the camera picture split; a session of one can take a
+## second player then, who makes a dolphin first. The chosen session is
+## played in the sea (Sea), and Esc there comes back here.
 ##
 ## Driven by the mouse, a finger or the keys (the arrows, Enter, Esc); the
 ## buttons are big, for children.
@@ -28,6 +31,8 @@ var _stage: DolphinStage = null
 var _maker: DolphinMaker = null
 var _home := Control.new()
 var _ask: Control = null
+## The session whose swimmers are being chosen (`_ask_swimmers`), or null.
+var _choosing: Session = null
 var _bubbles: Array[Vector3] = []
 var _bubble_layer := Control.new()
 
@@ -64,6 +69,12 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+    if _choosing != null and event is InputEventKey and event.is_pressed():
+        var key := (event as InputEventKey).keycode
+        if key in [KEY_1, KEY_KP_1, KEY_2, KEY_KP_2]:
+            get_viewport().set_input_as_handled()
+            _swim(_choosing, 1 if key in [KEY_1, KEY_KP_1] else 2)
+            return
     if not event.is_action_pressed("ui_cancel"):
         return
     get_viewport().set_input_as_handled()
@@ -145,7 +156,7 @@ func _fill_list() -> void:
         var card := _session_card(_sessions[k])
         card.focus_entered.connect(_preview.bind(_sessions[k]))
         card.mouse_entered.connect(_preview.bind(_sessions[k]))
-        card.pressed.connect(_play.bind(_sessions[k]))
+        card.pressed.connect(_ask_swimmers.bind(_sessions[k]))
         row.add_child(card)
         var change := StartStyle.button("", "pencil", Vector2(96, 96))
         change.tooltip_text = tr("Change the dolphins")
@@ -289,10 +300,115 @@ func _unmade() -> void:
     _fill_list()
 
 
+# --- Who swims this time ---------------------------------------------------------------
+
+
+## Ask who swims this time: the first player alone (1) or both (2), each a big
+## card with the dolphins' colours and names; the keys 1 and 2 choose too.
+func _ask_swimmers(session: Session) -> void:
+    _choosing = session
+    var rows := _open_ask(Rect2(260, 180, 1400, 720))
+    var question := Label.new()
+    question.text = tr("Who swims today?")
+    question.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    question.add_theme_font_size_override("font_size", 56)
+    rows.add_child(question)
+    var cards := HBoxContainer.new()
+    cards.alignment = BoxContainer.ALIGNMENT_CENTER
+    cards.add_theme_constant_override("separation", 60)
+    rows.add_child(cards)
+    var chosen: Button = null
+    for count: int in [1, 2]:
+        var card := StartStyle.button("", "", Vector2(560, 420))
+        card.draw.connect(_draw_swimmers_card.bind(card, session, count))
+        card.pressed.connect(_swim.bind(session, count))
+        cards.add_child(card)
+        if count == session.swimming_count() or chosen == null:
+            chosen = card
+    var back := StartStyle.button(tr("Back"), "left", Vector2(300, 96))
+    back.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+    back.pressed.connect(_close_ask)
+    rows.add_child(back)
+    chosen.grab_focus.call_deferred()
+
+
+func _draw_swimmers_card(card: Button, session: Session, count: int) -> void:
+    var font := card.get_theme_font("font")
+    var middle := card.size * Vector2(0.5, 0.36)
+    for k in count:
+        var x := middle.x + (k - (count - 1) * 0.5) * 210.0
+        var colour: Color = StartStyle.PLAYER_COLOURS[k]
+        card.draw_circle(Vector2(x, middle.y), 86.0, colour)
+        if k < session.player_count():
+            StartStyle.draw_symbol(
+                card,
+                "female" if session.is_female(k) else "male",
+                Vector2(x, middle.y),
+                44.0,
+                StartStyle.INK
+            )
+        else:
+            # A second player without a dolphin yet: one is made first.
+            StartStyle.draw_symbol(card, "plus", Vector2(x, middle.y), 44.0, StartStyle.INK)
+    card.draw_string(
+        font,
+        Vector2(0.0, card.size.y - 120.0),
+        str(count),
+        HORIZONTAL_ALIGNMENT_CENTER,
+        card.size.x,
+        48,
+        Color(StartStyle.INK, 0.6)
+    )
+    card.draw_string(
+        font,
+        Vector2(0.0, card.size.y - 56.0),
+        _swimmers_text(session, count),
+        HORIZONTAL_ALIGNMENT_CENTER,
+        card.size.x,
+        36,
+        StartStyle.INK
+    )
+
+
+## "Mira alone", "Mira and Niko", or "Mira and a friend" (who has no dolphin yet).
+func _swimmers_text(session: Session, count: int) -> String:
+    if count == 1:
+        return tr("{name} alone").format({"name": session.name_of(0)})
+    if session.player_count() < 2:
+        return tr("{name} and a friend").format({"name": session.name_of(0)})
+    return tr("{first} and {second}").format(
+        {"first": session.name_of(0), "second": session.name_of(1)}
+    )
+
+
+## Swim with `count` players; a friend without a dolphin makes one first.
+func _swim(session: Session, count: int) -> void:
+    _close_ask()
+    if count > 1 and session.player_count() < 2:
+        _home.visible = false
+        _maker = DolphinMaker.new()
+        _maker.join(session.players)
+        add_child(_maker)
+        _maker.finished.connect(_joined.bind(session))
+        _maker.cancelled.connect(_unmade)
+        return
+    session.swim(count)
+    _play(session)
+
+
+## The friend's dolphin is made: it joins the session, and both dive in.
+func _joined(players: Array[Dictionary], session: Session) -> void:
+    session.swim(2)
+    session.change_players(players)
+    _play(session)
+
+
 # --- Deleting, after asking ------------------------------------------------------------
 
 
-func _ask_delete(session: Session) -> void:
+## A question over the dimmed screen: its panel's rows, to fill.
+func _open_ask(rect: Rect2) -> VBoxContainer:
+    _close_ask()
     _ask = ColorRect.new()
     (_ask as ColorRect).color = Color(0, 0, 0, 0.55)
     _ask.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -303,13 +419,18 @@ func _ask_delete(session: Session) -> void:
     )
     box.bg_color = Color(StartStyle.DEEP, 0.97)
     panel.add_theme_stylebox_override("panel", box)
-    panel.position = Vector2(460, 330)
-    panel.size = Vector2(1000, 400)
+    panel.position = rect.position
+    panel.size = rect.size
     _ask.add_child(panel)
     var rows := VBoxContainer.new()
     rows.add_theme_constant_override("separation", 30)
     rows.alignment = BoxContainer.ALIGNMENT_CENTER
     panel.add_child(rows)
+    return rows
+
+
+func _ask_delete(session: Session) -> void:
+    var rows := _open_ask(Rect2(460, 330, 1000, 400))
     var names := session.name_of(0)
     if session.player_count() > 1:
         names = tr("{first} and {second}").format(
@@ -343,6 +464,7 @@ func _delete(session: Session) -> void:
 
 
 func _close_ask() -> void:
+    _choosing = null
     if _ask != null:
         _ask.queue_free()
         _ask = null

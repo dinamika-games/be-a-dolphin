@@ -28,6 +28,10 @@ const STAGE := Rect2(990.0, 140.0, 880.0, 760.0)
 var players: Array[Dictionary] = []
 ## Changing the dolphins of a saved session (`edit`) rather than making new ones.
 var editing := false
+## The first page shown (`join`: the new second player's, after the first's).
+var _first := 0
+## A second player joins a session of one (`join`): the last page dives in.
+var _joining := false
 
 ## Which player is being made (-1: choosing how many).
 var _player := -1
@@ -51,7 +55,7 @@ func _ready() -> void:
     _stage.position = STAGE.position
     add_child(_stage)
     if editing:
-        _show_player(0)
+        _show_player(_first)
     else:
         _show_count()
 
@@ -69,6 +73,20 @@ func edit(dolphins: Array[Dictionary]) -> void:
         look.merge(player["look"] as Dictionary, true)
         player["look"] = look
         players.append(player)
+
+
+## A second player joins the dolphins of a session of one: only the new
+## dolphin's page shows, and its last button dives in (call before adding the
+## maker to the tree; `finished` gives both dolphins).
+func join(dolphins: Array[Dictionary]) -> void:
+    var both := dolphins.duplicate(true)
+    both.resize(1)
+    var second := Session.new_player(1)
+    second["look"] = DolphinLook.starting(1)
+    both.append(second)
+    edit(both)
+    _first = 1
+    _joining = true
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -225,7 +243,7 @@ func _show_player(index: int) -> void:
 
     var last := index == players.size() - 1
     var go_text := tr("Dive in!") if last else tr("Next dolphin")
-    if last and editing:
+    if last and editing and not _joining:
         go_text = tr("Done")
     var go := StartStyle.button(go_text, "play", Vector2(420, 110))
     go.add_theme_stylebox_override("normal", _coral_box())
@@ -331,7 +349,7 @@ func _done_with_player() -> void:
 
 
 func _back() -> void:
-    if _player > 0:
+    if _player > _first:
         _show_player(_player - 1)
     elif _player == 0 and not editing:
         _show_count()

@@ -71,6 +71,19 @@ Done items are marked [x].
   boats with divers at the dive spots and motor boats between the towns by
   day; fishing boats with their lamps going out at dusk, and night divers.
 
+## 7. Two players
+
+- [x] **Who swims, before each dive**: one or two, on the start screen; a
+  voyage of one takes a friend (who makes a dolphin first), a voyage of two
+  may swim alone, the second dolphin kept.
+- [x] **The camera panel split** with a line, each half in its player's
+  colour with its name and skeleton, as in Bird Dog and Steppe Rescue.
+- [x] **The camera panel never covers a dolphin** (`PanelPlace`), as in
+  Steppe Rescue and Baugenossen.
+- [ ] The rest of DESIGN.md section 10: level cards, rams and tags by the
+  second player, "near"-steps for either dolphin, the leap together, the bot
+  as a second player.
+
 ## 8. Missions that branch more
 
 - [x] **Groups give work** (`Mission.group`, `requires_liking`): the

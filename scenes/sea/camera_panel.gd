@@ -1,0 +1,506 @@
+class_name CameraPanel
+extends Control
+
+## The camera panel of the HUD (DESIGN.md, sections 10 and 11): the players
+## see themselves, mirrored, with rounded corners and a soft shadow; the
+## picture itself is drawn by a shader (camera_panel.gdshader: graded like
+## the sea, light rippling over it, each player's half glowing at its rim in
+## their colour, parted by a rippling line of light with bubbles).
+##
+## Over it, each player's skeleton glows in their colour (soft strokes added
+## onto the picture, crisp cores on top), a fin rises on the higher elbow
+## (gold, and larger), the line to lift the shoulders to marches upwards and
+## turns green during a superman, which also sets off a burst of rings and
+## sparkles. Each half carries its dolphin's name on a tag; a half nobody
+## lies in shows a lying figure, bobbing, and asks them to lie down there.
+## Without a camera, keycaps show each player's keys.
+##
+## The Hud places it (PanelPlace) and calls `refresh` every frame.
+
+const RADIUS := 22.0
+## How quickly "seen" and "up" fade in and out (per second).
+const FADE := 6.0
+## A burst lasts this long (seconds).
+const BURST := 0.8
+const AQUA := Color(0.7, 0.95, 1.0)
+const DARK := Color(0.02, 0.07, 0.12)
+
+## How many swim (1 or 2), their names and colours.
+var count := 1
+var names: Array[String] = ["Mira", "Niko"]
+var colours: Array[Color] = [Color(0.98, 0.62, 0.3), Color(0.45, 0.82, 0.62)]
+
+var _screen := ColorRect.new()
+var _material := ShaderMaterial.new()
+var _glow := Control.new()
+var _ink := Control.new()
+var _font: Font = ThemeDB.fallback_font
+var _service: Node = null
+var _controls: Array[SwimControls] = []
+var _running := false
+var _status := ""
+var _frame := Vector2(640, 480)
+## Per player: seen and up, smoothed; up last frame; how high each elbow's fin stands.
+var _seen := Vector2.ZERO
+var _up := Vector2.ZERO
+var _was_up: Array[bool] = [false, false]
+var _fins: Array[Vector2] = [Vector2.ZERO, Vector2.ZERO]
+## The bursts of a superman: {"player", "at", "age"}.
+var _bursts: Array[Dictionary] = []
+var _time := 0.0
+
+
+func _init() -> void:
+    size = PanelPlace.SIZE
+    mouse_filter = Control.MOUSE_FILTER_IGNORE
+    _material.shader = preload("res://scenes/sea/view/camera_panel.gdshader")
+    _material.set_shader_parameter("size", size)
+    _material.set_shader_parameter("radius", RADIUS)
+    _screen.material = _material
+    _screen.size = size
+    _screen.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    add_child(_screen)
+    # The glow is added onto the picture: light, never a dark smear.
+    var add := CanvasItemMaterial.new()
+    add.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+    for layer: Control in [_glow, _ink]:
+        layer.size = size
+        layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        add_child(layer)
+    _glow.material = add
+    _glow.draw.connect(_draw_glow)
+    _ink.draw.connect(_draw_ink)
+
+
+## Take the state of this frame: the vision (or null), each swimmer's controls.
+func refresh(dt: float, service: Node, controls: Array[SwimControls]) -> void:
+    _time += dt
+    _service = service
+    _controls = controls
+    count = clampi(controls.size(), 1, 2)
+    _running = not controls.is_empty() and controls[0].vision_running()
+    if _running:
+        _frame = service.call("GetPictureSize")
+        _material.set_shader_parameter("camera", service.call("GetCameraTexture"))
+    elif service != null:
+        _status = str(service.call("GetStatusMessage"))
+    else:
+        _status = tr("No camera.")
+    var fade := 1.0 - exp(-dt * FADE)
+    for k in 2:
+        var seen := 0.0
+        var up := false
+        if k < count and _running and controls[k].sees_player():
+            seen = 1.0
+            up = bool(service.call("IsUp", k))
+        _seen[k] = lerpf(_seen[k], seen, fade)
+        _up[k] = lerpf(_up[k], 1.0 if up else 0.0, fade)
+        if up and not _was_up[k]:
+            _bursts.append({"player": k, "at": _shoulders(k), "age": 0.0})
+        _was_up[k] = up
+        var bank := float(service.call("GetBank", k)) if seen > 0.0 else 0.0
+        _fins[k] = _fins[k].lerp(
+            Vector2(1.0 if bank > 0.0 else 0.0, 1.0 if bank < 0.0 else 0.0), fade
+        )
+    for burst in _bursts:
+        burst["age"] = float(burst["age"]) + dt
+    _bursts = _bursts.filter(func(b: Dictionary) -> bool: return float(b["age"]) < BURST)
+    _material.set_shader_parameter("has_camera", _running)
+    _material.set_shader_parameter("frame", _frame)
+    _material.set_shader_parameter("players", count)
+    _material.set_shader_parameter("colour_a", colours[0])
+    _material.set_shader_parameter("colour_b", colours[1])
+    _material.set_shader_parameter("seen", _seen if _running else Vector2.ONE)
+    _material.set_shader_parameter("up", _up)
+    _glow.queue_redraw()
+    _ink.queue_redraw()
+
+
+func _draw() -> void:
+    # A soft shadow under the panel.
+    var box := StyleBoxFlat.new()
+    box.bg_color = Color(DARK, 0.6)
+    box.set_corner_radius_all(int(RADIUS))
+    box.shadow_color = Color(0, 0, 0, 0.45)
+    box.shadow_size = 18
+    box.shadow_offset = Vector2(0, 6)
+    draw_style_box(box, Rect2(Vector2.ZERO, size))
+
+
+## The part of the panel of `player`: the whole, or their half.
+func part(player: int) -> Rect2:
+    if count < 2:
+        return Rect2(Vector2.ZERO, size)
+    var half := size.x * 0.5
+    return Rect2(Vector2(half * player, 0.0), Vector2(half, size.y))
+
+
+func _colour(player: int) -> Color:
+    return AQUA if count < 2 else colours[player]
+
+
+## A normalized, mirrored camera position on the panel, as the cropped picture shows it.
+func to_panel(position: Vector2) -> Vector2:
+    var scale := maxf(size.x / _frame.x, size.y / _frame.y)
+    var crop := (_frame - size / scale) * 0.5
+    return (position * _frame - crop) * scale
+
+
+func _points(player: int) -> PackedVector2Array:
+    if not _running or _seen[player] < 0.05:
+        return PackedVector2Array()
+    var points: PackedVector2Array = _service.call("GetKeypoints", player)
+    return points if points.size() >= 17 else PackedVector2Array()
+
+
+func _scores(player: int) -> PackedFloat32Array:
+    return _service.call("GetKeypointScores", player)
+
+
+func _shoulders(player: int) -> Vector2:
+    var points := _points(player)
+    if points.is_empty():
+        return part(player).get_center()
+    return to_panel((points[5] + points[6]) * 0.5)
+
+
+# --- The glow (added onto the picture) ---------------------------------------------------
+
+
+func _draw_glow() -> void:
+    for k in count:
+        var points := _points(k)
+        if points.is_empty():
+            continue
+        var scores := _scores(k)
+        var colour := _colour(k)
+        var alpha := _seen[k]
+        var clip := part(k)
+        for bone: Array in Hud.BONES:
+            var a := int(bone[0])
+            var b := int(bone[1])
+            if scores[a] < 0.3 or scores[b] < 0.3:
+                continue
+            var from := to_panel(points[a]).clamp(clip.position, clip.end)
+            var to := to_panel(points[b]).clamp(clip.position, clip.end)
+            for pass_of: Vector2 in [Vector2(22, 0.08), Vector2(12, 0.16), Vector2(6, 0.3)]:
+                _glow.draw_line(from, to, Color(colour, pass_of.y * alpha), pass_of.x, true)
+        for index in range(5, 11):
+            if scores[index] >= 0.3:
+                var at := to_panel(points[index]).clamp(clip.position, clip.end)
+                _glow.draw_circle(at, 9.0, Color(colour, 0.25 * alpha))
+        # A halo round the head, brighter in a superman.
+        if scores[0] >= 0.3:
+            var head := to_panel(points[0]).clamp(clip.position, clip.end)
+            var head_size := _head_radius(points, scores, clip)
+            for ring in 3:
+                _glow.draw_circle(
+                    head,
+                    head_size + 6.0 + ring * 7.0,
+                    Color(colour, (0.05 + 0.08 * _up[k]) * alpha)
+                )
+        for side in 2:
+            if _fins[k][side] > 0.05:
+                var elbow := Hud.LEFT_ELBOW if side == 0 else Hud.RIGHT_ELBOW
+                if scores[elbow] >= 0.3:
+                    var at := to_panel(points[elbow]).clamp(clip.position, clip.end)
+                    _glow.draw_circle(
+                        at + Vector2(0, -16), 30.0, Color(Hud.GOLD, 0.25 * _fins[k][side])
+                    )
+    for burst in _bursts:
+        var age := float(burst["age"]) / BURST
+        var colour := _colour(int(burst["player"]))
+        var at: Vector2 = burst["at"]
+        var fade := 1.0 - age
+        _glow.draw_arc(at, 20.0 + age * 90.0, 0.0, TAU, 48, Color(colour, 0.6 * fade), 6.0, true)
+        _glow.draw_arc(
+            at, 10.0 + age * 60.0, 0.0, TAU, 40, Color(Color.WHITE, 0.4 * fade), 3.0, true
+        )
+        for spark in 10:
+            var direction := Vector2.from_angle(spark * TAU / 10.0 + float(burst["player"]))
+            var tip := at + direction * (24.0 + age * 110.0)
+            _glow.draw_circle(tip, 4.0 * fade + 1.0, Color(Hud.GOLD, fade))
+
+
+# --- The crisp layer --------------------------------------------------------------------
+
+
+func _draw_ink() -> void:
+    if not _running:
+        _draw_keys()
+    else:
+        for k in count:
+            if _seen[k] < 0.5:
+                _draw_lie_down(k)
+            _draw_lines(k)
+            _draw_skeleton(k)
+    if count > 1:
+        for k in 2:
+            _draw_tag(k)
+
+
+## The lines of the superman: where the shoulders rest (faint), and where to
+## lift them (dashes marching upwards with chevrons; green while up).
+func _draw_lines(player: int) -> void:
+    if _seen[player] < 0.05:
+        return
+    var lines: Vector2 = _service.call("GetLiftLines", player)
+    if is_nan(lines.x):
+        return
+    var clip := part(player)
+    var rest := to_panel(Vector2(0.5, lines.x)).y
+    var lift := to_panel(Vector2(0.5, lines.y)).y
+    var alpha := _seen[player]
+    var x := clip.position.x + 14.0
+    while x < clip.end.x - 14.0:
+        _ink.draw_line(Vector2(x, rest), Vector2(x + 4.0, rest), Color(1, 1, 1, 0.35 * alpha), 2.0)
+        x += 12.0
+    var up := _up[player]
+    var colour := Hud.GOLD.lerp(Color(0.45, 1.0, 0.55), up)
+    if up > 0.5:
+        _ink.draw_line(
+            Vector2(clip.position.x + 10.0, lift),
+            Vector2(clip.end.x - 10.0, lift),
+            Color(colour, alpha),
+            5.0,
+            true
+        )
+    else:
+        var shift := fmod(_time * 40.0, 24.0)
+        x = clip.position.x + 10.0 - 24.0 + shift
+        while x < clip.end.x - 10.0:
+            var from := maxf(x, clip.position.x + 10.0)
+            var to := minf(x + 14.0, clip.end.x - 10.0)
+            if to > from:
+                _ink.draw_line(
+                    Vector2(from, lift), Vector2(to, lift), Color(colour, alpha), 4.0, true
+                )
+            x += 24.0
+    # Chevrons rising towards the line, in the middle of the half.
+    var middle := clip.get_center().x
+    for k in 3:
+        var phase := fmod(_time * 0.9 + k / 3.0, 1.0)
+        var y := lerpf(rest, lift, phase) if rest > lift else lift
+        var fade := sin(phase * PI) * alpha * (1.0 - up)
+        _ink.draw_polyline(
+            PackedVector2Array(
+                [Vector2(middle - 12, y + 8), Vector2(middle, y - 2), Vector2(middle + 12, y + 8)]
+            ),
+            Color(colour, fade),
+            4.0,
+            true
+        )
+
+
+## The crisp skeleton over its glow: light cores, joints as white pearls
+## ringed in the player's colour, and a fin on each elbow.
+func _draw_skeleton(player: int) -> void:
+    var points := _points(player)
+    if points.is_empty():
+        return
+    var scores := _scores(player)
+    var colour := _colour(player)
+    var core := colour.lerp(Color.WHITE, 0.55)
+    var alpha := _seen[player]
+    var clip := part(player)
+    for bone: Array in Hud.BONES:
+        var a := int(bone[0])
+        var b := int(bone[1])
+        # The face is drawn as the head's ring, not as lines.
+        if a < 5 and b < 5:
+            continue
+        if scores[a] >= 0.3 and scores[b] >= 0.3:
+            _ink.draw_line(
+                to_panel(points[a]).clamp(clip.position, clip.end),
+                to_panel(points[b]).clamp(clip.position, clip.end),
+                Color(core, alpha),
+                3.0,
+                true
+            )
+    if scores[0] >= 0.3:
+        var head := to_panel(points[0]).clamp(clip.position, clip.end)
+        var radius := _head_radius(points, scores, clip)
+        _ink.draw_arc(head, radius, 0.0, TAU, 40, Color(colour, alpha), 4.0, true)
+        _ink.draw_arc(head, radius - 3.0, 0.0, TAU, 40, Color(core, 0.6 * alpha), 1.5, true)
+        # The neck: from the head's ring to between the shoulders.
+        if scores[5] >= 0.3 and scores[6] >= 0.3:
+            var neck := to_panel((points[5] + points[6]) * 0.5).clamp(clip.position, clip.end)
+            var down := (neck - head).normalized()
+            _ink.draw_line(head + down * radius, neck, Color(core, alpha), 3.0, true)
+    for index in range(5, 11):
+        if scores[index] >= 0.3:
+            var at := to_panel(points[index]).clamp(clip.position, clip.end)
+            _ink.draw_circle(at, 5.0, Color(colour, alpha))
+            _ink.draw_circle(at, 2.5, Color(1, 1, 1, alpha))
+    for side in 2:
+        var elbow := Hud.LEFT_ELBOW if side == 0 else Hud.RIGHT_ELBOW
+        if scores[elbow] >= 0.3:
+            var at := to_panel(points[elbow]).clamp(clip.position, clip.end)
+            _draw_fin(at, _fins[player][side], side == 0, colour, alpha)
+
+
+## The head's ring: as wide as the ears are apart (or the eyes), at least 12 px.
+func _head_radius(points: PackedVector2Array, scores: PackedFloat32Array, clip: Rect2) -> float:
+    for pair: Vector2i in [Vector2i(3, 4), Vector2i(1, 2)]:
+        if scores[pair.x] >= 0.3 and scores[pair.y] >= 0.3:
+            var a := to_panel(points[pair.x]).clamp(clip.position, clip.end)
+            var b := to_panel(points[pair.y]).clamp(clip.position, clip.end)
+            return clampf(a.distance_to(b) * (0.75 if pair.x == 3 else 1.4), 12.0, 70.0)
+    return 18.0
+
+
+## A dolphin's dorsal fin standing on `at`: swept back, shaded from its root
+## to its tip; it grows and turns gold as `high` goes from 0 to 1.
+func _draw_fin(at: Vector2, high: float, left: bool, colour: Color, alpha: float) -> void:
+    var scale := 0.8 + 0.45 * high
+    var sweep := -1.0 if left else 1.0
+    var outline := PackedVector2Array()
+    var shades := PackedColorArray()
+    var root := Color(0.32, 0.4, 0.5).lerp(Hud.GOLD.darkened(0.25), high)
+    var tip := Color(0.7, 0.78, 0.86).lerp(Hud.GOLD.lightened(0.35), high)
+    # The leading edge curves up and back to the tip, the trailing edge comes back in.
+    for k in 9:
+        var t := k / 8.0
+        var p := Vector2(lerpf(-16.0, 10.0, t * t), -34.0 * sin(t * PI * 0.5))
+        outline.append(at + Vector2(p.x * sweep, p.y) * scale)
+        shades.append(Color(root.lerp(tip, t), alpha))
+    for k in 6:
+        var t := k / 5.0
+        var p := Vector2(lerpf(10.0, 16.0, t) - 7.0 * sin(t * PI), lerpf(-34.0, 0.0, t))
+        outline.append(at + Vector2(p.x * sweep, p.y) * scale)
+        shades.append(Color(tip.lerp(root, t), alpha))
+    _ink.draw_polygon(outline, shades)
+    var edge := outline.duplicate()
+    edge.append(outline[0])
+    _ink.draw_polyline(edge, Color(colour.lerp(Color.WHITE, 0.5), alpha), 2.0, true)
+
+
+## A half nobody lies in: a lying figure, bobbing as it lifts its chest, and
+## the words, fading in and out.
+func _draw_lie_down(player: int) -> void:
+    var clip := part(player)
+    var middle := clip.get_center() + Vector2(0, -24)
+    var colour := _colour(player)
+    var gone := 1.0 - _seen[player]
+    var lift := (sin(_time * 2.4) * 0.5 + 0.5) * 12.0
+    var ink := Color(colour.lerp(Color.WHITE, 0.45), 0.95 * gone)
+    # The mat, in the player's colour, seen a little from above.
+    var mat := PackedVector2Array(
+        [
+            middle + Vector2(-86, 22),
+            middle + Vector2(86, 22),
+            middle + Vector2(70, 40),
+            middle + Vector2(-102, 40),
+        ]
+    )
+    _ink.draw_colored_polygon(mat, Color(colour, 0.45 * gone))
+    var mat_edge := mat.duplicate()
+    mat_edge.append(mat[0])
+    _ink.draw_polyline(mat_edge, Color(colour.lerp(Color.WHITE, 0.3), 0.8 * gone), 2.0, true)
+    # The child, lying on the tummy, lifting chest and arms: a superman.
+    var floor_y := middle.y + 28.0
+    var hips := Vector2(middle.x + 14, floor_y - 6)
+    var feet := Vector2(middle.x + 72, floor_y - 4 - lift * 0.3)
+    var chest := Vector2(middle.x - 28, floor_y - 10 - lift)
+    var hands := chest + Vector2(-44, -6 - lift * 0.8)
+    _ink.draw_line(hips, feet, ink, 8.0, true)
+    _ink.draw_line(chest, hips, ink, 11.0, true)
+    _ink.draw_line(chest + Vector2(-4, -2), hands, ink, 6.0, true)
+    _ink.draw_circle(chest + Vector2(-14, -18 - lift * 0.4), 11.0, ink)
+    var words := (
+        tr("Lie down in front of the camera.")
+        if count < 2
+        else tr("{name}: lie down here.").format({"name": names[player]})
+    )
+    var pulse := 0.6 + 0.4 * sin(_time * 2.4)
+    _write(
+        Vector2(clip.position.x, middle.y + 74.0),
+        words,
+        22,
+        Color(Hud.GOLD, pulse * (1.0 - _seen[player])),
+        clip.size.x,
+        HORIZONTAL_ALIGNMENT_CENTER
+    )
+
+
+## The name of a half's dolphin on a tag: left in the left half, right in the right.
+func _draw_tag(player: int) -> void:
+    var clip := part(player)
+    var colour := colours[player]
+    var width := _font.get_string_size(names[player], HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x
+    var tag_size := Vector2(width + 50.0, 36.0)
+    var x := clip.position.x + 12.0 if player == 0 else clip.end.x - 12.0 - tag_size.x
+    var tag := Rect2(Vector2(x, 12.0), tag_size)
+    var box := StyleBoxFlat.new()
+    box.bg_color = Color(DARK, 0.72)
+    box.set_corner_radius_all(18)
+    box.border_color = Color(colour, 0.9)
+    box.set_border_width_all(2)
+    box.shadow_color = Color(colour, 0.35 + 0.4 * _up[player])
+    box.shadow_size = 6 + int(8.0 * _up[player])
+    _ink.draw_style_box(box, tag)
+    var dot := tag.position + Vector2(19.0, 18.0)
+    _ink.draw_circle(dot, 8.0, colour)
+    _ink.draw_circle(dot + Vector2(-2.5, -2.5), 2.5, Color(1, 1, 1, 0.8))
+    _write(tag.position + Vector2(34.0, 26.0), names[player], 22, Color.WHITE)
+
+
+## Without a camera: each player's keys as keycaps, and the camera's word below.
+func _draw_keys() -> void:
+    for k in count:
+        var clip := part(k)
+        var keys: Array = (
+            [["Space"], ["←", "→"]]
+            if count < 2
+            else ([["W"], ["A", "D"]] if k == 0 else [["↑"], ["←", "→"]])
+        )
+        var words := [tr("a superman"), tr("bank")]
+        var y := clip.position.y + (90.0 if count > 1 else 70.0)
+        for row in 2:
+            var x := clip.position.x + 24.0
+            for key: String in keys[row]:
+                x += _keycap(Vector2(x, y), key, _colour(k)) + 8.0
+            _write(Vector2(x + 6.0, y + 34.0), words[row], 24, Color.WHITE)
+            y += 72.0
+    var caption := Rect2(0.0, size.y - 46.0, size.x, 46.0)
+    var box := StyleBoxFlat.new()
+    box.bg_color = Color(DARK, 0.85)
+    box.corner_radius_bottom_left = int(RADIUS)
+    box.corner_radius_bottom_right = int(RADIUS)
+    _ink.draw_style_box(box, caption)
+    _write(caption.position + Vector2(18.0, 31.0), _status, 20, Color(1, 1, 1, 0.9), size.x - 36.0)
+
+
+## A keycap with its key on it; returns its width.
+func _keycap(at: Vector2, key: String, colour: Color) -> float:
+    var width := maxf(52.0, _font.get_string_size(key, HORIZONTAL_ALIGNMENT_LEFT, -1, 26).x + 28.0)
+    var cap := Rect2(at, Vector2(width, 50.0))
+    var box := StyleBoxFlat.new()
+    box.bg_color = Color(0.95, 0.95, 0.9)
+    box.set_corner_radius_all(10)
+    box.border_color = colour.darkened(0.2)
+    box.border_width_bottom = 6
+    box.set_border_width(SIDE_LEFT, 1)
+    box.set_border_width(SIDE_RIGHT, 1)
+    box.set_border_width(SIDE_TOP, 1)
+    box.shadow_color = Color(colour, 0.5)
+    box.shadow_size = 6
+    _ink.draw_style_box(box, cap)
+    _ink.draw_string(
+        _font, cap.position + Vector2(0, 34), key, HORIZONTAL_ALIGNMENT_CENTER, width, 26, DARK
+    )
+    return width
+
+
+func _write(
+    at: Vector2,
+    text: String,
+    font_size: int,
+    colour: Color,
+    width: float = -1.0,
+    align: HorizontalAlignment = HORIZONTAL_ALIGNMENT_LEFT
+) -> void:
+    _ink.draw_string_outline(
+        _font, at, text, align, width, font_size, 6, Color(0, 0, 0, 0.55 * colour.a)
+    )
+    _ink.draw_string(_font, at, text, align, width, font_size, colour)
