@@ -20,7 +20,7 @@ character = "pero"
 route = Array[String](["lokrum"])
 seconds = 25.0
 within = 15.0
-objective = "Rest with Pero: {seconds} s more."
+objective = "Stay beside Pero and rest: {seconds} s more."
 speaker = "pero"
 done_lines = Array[String](["On the shore, a peacock spreads its tail of a hundred eyes and screams.", "Peacocks! On an island! Who brought them here?", "People did, more than a hundred and fifty years ago. They liked it, and stayed."])
 

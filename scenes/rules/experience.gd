@@ -10,9 +10,19 @@ const LEVELS := 20
 ## The steps to pick, and who teaches each.
 const STEPS := ["glide", "leap", "breath", "lunge"]
 const TEACHERS := {"glide": "Luna", "leap": "Iva", "breath": "Jegi", "lunge": "Brko"}
-## Each level adds this much speed and agility.
+## Her speed (Swimmer.speed_scale): slow at first, so that a new player finds
+## the way (TODO.md, item 11.5): SPEED_FIRST at the first level, SPEED_EARLY
+## more with each level, until SPEED_PER_LEVEL from full speed at the first
+## level is reached (at level 6); from there on SPEED_PER_LEVEL a level.
+const SPEED_FIRST := 0.6
+const SPEED_EARLY := 0.1
 const SPEED_PER_LEVEL := 0.02
+## Each level adds this much agility.
 const AGILITY_PER_LEVEL := 0.03
+## Two players (`locked`) swim as at this level, the same for both, so that a
+## race is fair: at full speed (Swimmer.TOP_SPEED), as a player's Mira swims
+## by the end of the first chapter.
+const TWO_PLAYERS_LEVEL := 5
 ## Each pick of a step adds this much.
 const GLIDE_PER_STEP := 0.12
 const LEAP_PER_STEP := 0.15
@@ -64,7 +74,13 @@ func pick(step_name: String) -> void:
 
 
 func speed_scale() -> float:
-    return 1.0 + SPEED_PER_LEVEL * (level - 1)
+    return speed_at(TWO_PLAYERS_LEVEL if locked else level)
+
+
+## Mira's speed scale at `at_level`.
+static func speed_at(at_level: int) -> float:
+    var above := clampi(at_level, 1, LEVELS) - 1
+    return minf(SPEED_FIRST + SPEED_EARLY * above, 1.0 + SPEED_PER_LEVEL * above)
 
 
 func agility() -> float:

@@ -113,7 +113,7 @@ func _check_texts_fit() -> void:
             Grammar.format(TranslationServer.translate("{step} of 15"), {"step": 15}),
             Grammar.format(TranslationServer.translate("+{points} kept"), {"points": 88}),
         ]:
-            var size := HudLayout.fit(font, text, 20, width)
+            var size := TextFit.line(font, text, TextFit.STEP_COLUMN)
             var wide := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
             _check(wide <= width, "%s: %s is wider than its column" % [locale, text])
             _check(size >= 14, "%s: %s is drawn too small (%d)" % [locale, text, size])

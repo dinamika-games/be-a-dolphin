@@ -10,14 +10,14 @@ script = ExtResource("4_cave")
 cave = "jegi"
 find = "jegi"
 character = "jegi"
-objective = "Swim into Jegi's cave and find her in the dark. Click to hear the walls!"
+objective = "Swim into Jegi's cave and find her at its end, in the dark."
 speaker = "jegi"
 done_lines = Array[String](["Who clicks so loudly in my cave? Ah, {mira}! You found me in the dark.", "Kora worries about me? Tell her I am well, only lazy.", "And tell her the hake are back in the deep water. She will understand."])
 
 [sub_resource type="Resource" id="Resource_iuouo"]
 script = ExtResource("3_cwwor")
 character = "kora"
-objective = "Bring Jegi's news to Kora."
+objective = "Swim back to Kora and tell her Jegi's news."
 speaker = "kora"
 done_lines = Array[String](["The hake are back! Then the sea is healthy again. Thank you, {mira}."])
 
@@ -28,7 +28,7 @@ number = 10
 title = "Jegi's cave"
 giver = "kora"
 reputation = 7
-offer = Array[String](["My old friend Jegi the conger lives in a cave of the outer coast.", "She has not sent me a word all spring. Will you find her and bring me her news?"])
+offer = Array[String](["My old friend Jegi the conger lives in a cave of the outer coast.", "She has not sent me a word all spring. Will you find her and bring me her news?", "Her cave is dark inside. Lift both hands over the Swim line, and you click: the echoes light up the walls."])
 steps = Array[ExtResource("2_hsrv6")]([SubResource("Resource_lkjnq"), SubResource("Resource_iuouo")])
 xp = 70
 reputation_points = 43

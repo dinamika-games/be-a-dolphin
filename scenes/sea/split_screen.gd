@@ -83,7 +83,14 @@ func on_input(event: InputEvent) -> void:
 
 ## Step the partner by what the second player did.
 func step(dt: float) -> void:
-    partner.step(_sea.world, dt, controls.take_supermans(), controls.bank(), controls.holding())
+    partner.step(
+        _sea.world,
+        dt,
+        controls.take_supermans(),
+        controls.bank(),
+        controls.holding(),
+        controls.take_jumps()
+    )
 
 
 ## Draw the partner and follow it with the lower camera.

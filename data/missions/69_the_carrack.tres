@@ -11,7 +11,7 @@ character = "carrack"
 route = Array[String](["dubrovnik_old_harbour", "lokrum", "dubrovnik_old_harbour"])
 seconds = 20.0
 within = 16.0
-objective = "Sail round Lokrum with the carrack: {seconds} s more."
+objective = "Swim beside the carrack round Lokrum: {seconds} s more."
 
 [sub_resource type="Resource" id="Res_2"]
 script = ExtResource("4_s")

@@ -15,7 +15,7 @@ done_lines = Array[String](["Light falls in from the hole in the roof, onto a po
 [sub_resource type="Resource" id="Res_2"]
 script = ExtResource("4_s")
 character = "mljet_rangers"
-objective = "Tell the rangers."
+objective = "Swim to the rangers and tell them."
 speaker = "mljet_rangers"
 done_lines = Array[String](["Whether Odysseus was ever here, nobody knows. But it's a good story, and a good cave."])
 

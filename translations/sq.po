@@ -22,6 +22,76 @@ msgstr "Po e bëj!"
 msgid "Not now."
 msgstr "Jo tani."
 
+#. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
+#: scenes/missions/steps/bow_ride_step.gd
+msgid "Swim just in front of the boat's bow. Its wave pushes you along: stay in it."
+msgstr "Noto pikërisht para hundës së varkës. Vala e saj të shtyn përpara: qëndro në të."
+
+#. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
+#: scenes/missions/steps/cave_step.gd
+msgid "In the dark cave, lift both hands over the Swim line: you click, and the walls light up."
+msgstr "Në shpellën e errët, ngri të dyja duart mbi vijën «Noto»: ti klikon dhe muret ndriçohen."
+
+#. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
+#: scenes/missions/steps/choice_step.gd
+msgid "Swim to them and stop. Lift one elbow to pick an answer, then lift both hands to say it."
+msgstr "Afrohu dhe ndalo. Ngri një bërryl për të zgjedhur një përgjigje, pastaj të dyja duart për ta thënë."
+
+#. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
+#: scenes/missions/steps/collect_step.gd
+msgid "Swim right over each one to pick it up. The arrow shows the nearest one."
+msgstr "Noto pikërisht mbi secilin që ta marrësh. Shigjeta tregon më të afërtin."
+
+#. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
+#: scenes/missions/steps/collect_step.gd
+msgid "Swim right over each one to count it. The arrow shows the nearest one."
+msgstr "Noto pikërisht mbi secilin që ta numërosh. Shigjeta tregon më të afërtin."
+
+#. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
+#: scenes/missions/steps/find_step.gd
+msgid "You cannot see them yet. Swim towards the rings: they grow bigger when you are close."
+msgstr "Ende nuk i sheh. Noto drejt rrathëve: ata rriten kur je afër."
+
+#. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
+#: scenes/missions/steps/follow_step.gd
+msgid "Stay close. To turn left, lift your right elbow. To turn right, lift your left elbow."
+msgstr "Rri afër. Për t'u kthyer majtas, ngri bërrylin e djathtë. Për t'u kthyer djathtas, ngri bërrylin e majtë."
+
+#. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
+#: scenes/missions/steps/gather_step.gd
+msgid "Swim to each group: when you are close, they follow you. Then lead them all home."
+msgstr "Noto te çdo grup: kur je afër, të ndjekin. Pastaj çoji të gjithë në shtëpi."
+
+#. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
+#: scenes/missions/steps/guard_step.gd
+msgid "Swim at the shark's side. Close to it, lift both hands over the Swim line: you ram it."
+msgstr "Noto drejt anës së peshkaqenit. Pranë tij, ngri të dyja duart mbi vijën «Noto»: e godet."
+
+#. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
+#: scenes/missions/steps/guide_step.gd
+msgid "They swim slower than you. Glide, and wait for them when they fall behind."
+msgstr "Ata notojnë më ngadalë se ti. Rrëshqit dhe prit kur mbeten pas."
+
+#. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
+#: scenes/missions/steps/guide_step.gd
+msgid "Swim to them first. When you are close, they follow you."
+msgstr "Fillimisht noto deri tek ata. Kur je afër, të ndjekin."
+
+#. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
+#: scenes/missions/steps/herd_step.gd
+msgid "The fish flee from you. Follow the arrow round behind them, and push them to the place."
+msgstr "Peshqit ikin prej teje. Ndiq shigjetën që të dalësh pas tyre, dhe shtyji drejt vendit."
+
+#. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
+#: scenes/missions/steps/hunt_step.gd
+msgid "Swim behind a fish. Close to it, lift both hands over the Swim line, and you catch it."
+msgstr "Noto pas një peshku. Pranë tij, ngri të dyja duart mbi vijën «Noto» dhe e kap."
+
+#. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
+#: scenes/missions/steps/leap_step.gd
+msgid "Swim close, then lift both hands high, over the Jump line: you leap out of the water!"
+msgstr "Afrohu, pastaj ngri të dyja duart lart, mbi vijën «Kërce»: kërcen jashtë ujit!"
+
 #. the name of who is rescued, over them in the water
 #: scenes/missions/steps/rescue_step.gd scenes/rules/boats.gd
 msgid "A child in the water"
@@ -45,9 +115,29 @@ msgstr "Mbahu! Tani çoje mbrapsht, ngadalë."
 msgid "They're waving at you!"
 msgstr "Po të përshëndesin me dorë!"
 
+#. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
+#: scenes/missions/steps/rescue_step.gd
+msgid "Swim to them: they hold on to you. Then swim slowly to the arrow, so they keep up."
+msgstr "Noto deri tek ata: ata kapen pas teje. Pastaj noto ngadalë drejt shigjetës, që të të ndjekin."
+
+#. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
+#: scenes/missions/steps/stay_near_step.gd
+msgid "Stay right beside them. The seconds count down only while you are close."
+msgstr "Rri pikërisht pranë tyre. Sekondat ulen vetëm kur je afër."
+
+#. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
+#: scenes/missions/steps/swim_to_step.gd
+msgid "Follow the arrow. Lift both hands over the Swim line to swim, and lift one elbow to turn."
+msgstr "Ndiq shigjetën. Ngri të dyja duart mbi vijën «Noto» që të notosh, dhe një bërryl që të kthehesh."
+
 #: scenes/missions/steps/tag_step.gd
 msgid "Tag! Tags: {tags}"
 msgstr "Të kapa! Kapje: {tags}"
+
+#. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
+#: scenes/missions/steps/tag_step.gd
+msgid "The game starts at the arrow. Lift both hands over the Swim line to tag someone near you."
+msgstr "Loja fillon te shigjeta. Ngri të dyja duart mbi vijën «Noto» për të kapur dikë pranë teje."
 
 #. the name of a scored game at sea (a race is shown as "Race from {town}")
 #: scenes/rules/activities.gd
@@ -934,6 +1024,16 @@ msgstr "{mira} gjeti {thing}! Çoje te {who}."
 msgid "No camera."
 msgstr "Nuk ka kamerë."
 
+#. a word beside a line over the camera picture, with a swimming dolphin: lifting both hands above the line makes the dolphin swim (keep it short)
+#: scenes/sea/camera_panel.gd
+msgid "Swim"
+msgstr "Noto"
+
+#. a word beside a higher line over the camera picture, with a leaping dolphin: lifting both hands above it makes the dolphin jump out of the water (keep it short)
+#: scenes/sea/camera_panel.gd
+msgid "Jump"
+msgstr "Kërce"
+
 #: scenes/sea/camera_panel.gd
 msgid "Lie down in front of the camera."
 msgstr "Shtrihu para kamerës."
@@ -1252,29 +1352,19 @@ msgstr "Ik! {who} kap!"
 msgid "{seconds} s, your tags: {tags}"
 msgstr "{seconds} s, kapjet e tua: {tags}"
 
+#. How to do it now, in a game of tag: the body's moves ("the Swim line": the line over the camera picture with the word "Swim")
+#: scenes/sea/hud.gd
+msgid "Swim close to someone, then lift both hands over the Swim line to tag them."
+msgstr "Afrohu dikujt, pastaj ngri të dyja duart mbi vijën «Noto» për ta kapur."
+
+#. How to do it now, in a game of tag: the body's moves ("the Swim line": the line over the camera picture with the word "Swim")
+#: scenes/sea/hud.gd
+msgid "Swim away from them! Lift one elbow to turn, and both hands to swim fast."
+msgstr "Ik prej tyre! Ngri një bërryl që të kthehesh, dhe të dyja duart që të notosh shpejt."
+
 #: scenes/sea/hud.gd
 msgid "{metres} m"
 msgstr "{metres} m"
-
-#: scenes/sea/hud.gd
-msgid "For {name}: the second player picks"
-msgstr "Për {name}: zgjedh lojtari i dytë"
-
-#: scenes/sea/hud.gd
-msgid "← lift your right elbow"
-msgstr "← ngri bërrylin e djathtë"
-
-#: scenes/sea/hud.gd
-msgid "lift your left elbow →"
-msgstr "ngri bërrylin e majtë →"
-
-#: scenes/sea/hud.gd
-msgid "A superman says yes."
-msgstr "Një superman do të thotë po."
-
-#: scenes/sea/hud.gd
-msgid "A superman swims on."
-msgstr "Një superman dhe vazhdon të notosh."
 
 #: scenes/sea/hud.gd
 msgid "Breathe in"
@@ -1344,6 +1434,26 @@ msgstr "Një mision për ty"
 #: scenes/sea/hud_systems.gd
 msgid "Wave ride {seconds} s"
 msgstr "Mbi dallgë {seconds} s"
+
+#: scenes/sea/hud_talk.gd
+msgid "For {name}: the second player picks"
+msgstr "Për {name}: zgjedh lojtari i dytë"
+
+#: scenes/sea/hud_talk.gd
+msgid "← lift your right elbow"
+msgstr "← ngri bërrylin e djathtë"
+
+#: scenes/sea/hud_talk.gd
+msgid "lift your left elbow →"
+msgstr "ngri bërrylin e majtë →"
+
+#: scenes/sea/hud_talk.gd
+msgid "A superman says yes."
+msgstr "Një superman do të thotë po."
+
+#: scenes/sea/hud_talk.gd
+msgid "A superman swims on."
+msgstr "Një superman dhe vazhdon të notosh."
 
 #. the words at the two ends of a slider that changes how the player's dolphin looks
 #: scenes/start/dolphin_maker.gd
@@ -1602,8 +1712,8 @@ msgstr "Po ngarkoj modelet..."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/01_the_first_stroke.tres
-msgid "Swim out to Nona."
-msgstr "Noto deri te Nona."
+msgid "Swim out to Nona. The arrow shows where she is."
+msgstr "Noto deri te Nona. Shigjeta tregon ku është."
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother) when this part of the mission is done.
 #: data/missions/01_the_first_stroke.tres
@@ -1622,18 +1732,28 @@ msgstr "Mirëmëngjes, {mira}! Sot noton vetë."
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/01_the_first_stroke.tres
-msgid "Lift your chest, and your tail beats. Lift it once, and glide."
-msgstr "Ngri gjoksin dhe bishti godet. Ngrije një herë dhe rrëshqit."
+msgid "See the line with the word Swim on the camera picture? Lift your chest and both hands over it, then down again: that is one stroke."
+msgstr "E sheh vijën me fjalën «Noto» në pamjen e kamerës? Ngri gjoksin dhe të dyja duart mbi të, pastaj uli sërish: kjo është një goditje."
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/01_the_first_stroke.tres
-msgid "Lift one elbow higher, and you turn. Swim out to Nona!"
-msgstr "Ngri një bërryl më lart dhe kthehesh. Noto deri te Nona!"
+msgid "After a stroke you glide. One stroke every few seconds keeps you swimming."
+msgstr "Pas një goditjeje rrëshqet. Një goditje çdo disa sekonda të mban duke notuar."
+
+#. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
+#: data/missions/01_the_first_stroke.tres
+msgid "To turn, lift one elbow higher than the other. Now swim out to Nona: the arrow shows you where she is!"
+msgstr "Për t'u kthyer, ngri një bërryl më lart se tjetri. Tani noto deri te Nona: shigjeta të tregon ku është!"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/02_left_fin_right_fin.tres
-msgid "Follow Nona around the harbour."
-msgstr "Ndiq Nonën rreth portit."
+msgid "Swim right behind Nona around the harbour. Turn when she turns."
+msgstr "Noto pikërisht pas Nonës rreth portit. Kthehu kur kthehet ajo."
+
+#. How to do it now, shown under what to do: the body's moves ("the Swim line", "the Jump line": the lines over the camera picture).
+#: data/missions/02_left_fin_right_fin.tres
+msgid "When Nona turns right, lift your left elbow. When she turns left, lift your right elbow."
+msgstr "Kur Nona kthehet djathtas, ngri bërrylin e majtë. Kur kthehet majtas, ngri bërrylin e djathtë."
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother) when this part of the mission is done.
 #: data/missions/02_left_fin_right_fin.tres
@@ -1647,18 +1767,28 @@ msgstr "Pendën e majtë, pendën e djathtë"
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother), offering the mission.
 #: data/missions/02_left_fin_right_fin.tres
-msgid "A dolphin must turn as well as she swims."
-msgstr "Një delfin duhet të kthehet po aq mirë sa noton."
+msgid "A good dolphin can turn, not only swim fast. Left fin, right fin!"
+msgstr "Një delfin i mirë di të kthehet, jo vetëm të notojë shpejt. Pendën e majtë, pendën e djathtë!"
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother), offering the mission.
 #: data/missions/02_left_fin_right_fin.tres
-msgid "Follow me around the harbour, and keep close!"
-msgstr "Më ndiq rreth portit dhe rri afër!"
+msgid "Your elbows are your fins. Lift your left elbow, and you turn right. Lift your right elbow, and you turn left."
+msgstr "Bërrylat janë pendët e tua. Ngri bërrylin e majtë dhe kthehesh djathtas. Ngri bërrylin e djathtë dhe kthehesh majtas."
+
+#. Said by nona (Nona, a female dolphin, Mira's grandmother), offering the mission.
+#: data/missions/02_left_fin_right_fin.tres
+msgid "Now follow me once around the harbour. Stay right behind me, and turn when I turn!"
+msgstr "Tani më ndiq një herë rreth portit. Rri pikërisht pas meje dhe kthehu kur kthehem unë!"
+
+#. Said by nona (Nona, a female dolphin, Mira's grandmother), offering the mission.
+#: data/missions/02_left_fin_right_fin.tres
+msgid "If you fall behind, I wait for you. When we are round, you are done."
+msgstr "Nëse mbetesh pas, të pres. Kur të bëjmë gjithë rrethin, ke mbaruar."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/03_your_first_fish.tres
-msgid "Catch mullets in Rovenska: {caught} of {count}."
-msgstr "Kap qefuj në Rovenska: {caught} nga {count}."
+msgid "Catch mullets in the bay of Rovenska: {caught} of {count}."
+msgstr "Kap qefuj në gjirin e Rovenskës: {caught} nga {count}."
 
 #. Said by luna (Luna, a female dolphin, Mira's mother) when this part of the mission is done.
 #: data/missions/03_your_first_fish.tres
@@ -1667,8 +1797,8 @@ msgstr "Tre qefuj! Uria nuk do të të zërë kurrë, {mira}."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/03_your_first_fish.tres
-msgid "Bring the news to Luna."
-msgstr "Çoja lajmin Lunës."
+msgid "Swim back to Luna and tell her."
+msgstr "Kthehu te Luna dhe tregoji."
 
 #. The title of a mission.
 #: data/missions/03_your_first_fish.tres
@@ -1682,13 +1812,23 @@ msgstr "Po të merr uria, e shoh."
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/03_your_first_fish.tres
-msgid "The mullets graze in the bay of Rovenska. Swim behind one and lunge: lift your chest when you are close!"
-msgstr "Qefujt kullosin në gjirin e Rovenskës. Noto pas njërit dhe hidhu: ngri gjoksin kur je afër!"
+msgid "The mullets graze in the bay of Rovenska. Follow the arrow there."
+msgstr "Qefujt kullosin në gjirin e Rovenskës. Ndiq shigjetën deri atje."
+
+#. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
+#: data/missions/03_your_first_fish.tres
+msgid "Swim right behind a mullet. When you are close, lift both hands over the Swim line: you lunge and catch it!"
+msgstr "Noto pikërisht pas një qefulli. Kur je afër, ngri të dyja duart mbi vijën «Noto»: hidhesh dhe e kap!"
+
+#. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
+#: data/missions/03_your_first_fish.tres
+msgid "Catch three, then come back and tell me."
+msgstr "Kap tre, pastaj kthehu dhe më trego."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/04_youre_it.tres
-msgid "Meet Iva and Toni in front of the harbour."
-msgstr "Takoji Ivën dhe Tonin përpara portit."
+msgid "Swim to Iva and Toni in front of the harbour. The game starts there."
+msgstr "Noto te Iva dhe Toni përpara portit. Loja fillon atje."
 
 #. Said by toni (Toni, a young male dolphin) when this part of the mission is done.
 #: data/missions/04_youre_it.tres
@@ -1702,18 +1842,23 @@ msgstr "Ti kap!"
 
 #. Said by iva (Iva, a young female dolphin), offering the mission.
 #: data/missions/04_youre_it.tres
-msgid "Hey, {mira}! We're playing tag in front of the harbour."
-msgstr "Hej, {mira}! Po luajmë kapje përpara portit."
+msgid "Hey, {mira}! We're playing tag in front of the harbour. Come and play!"
+msgstr "Hej, {mira}! Po luajmë kapje përpara portit. Eja të luash!"
 
 #. Said by iva (Iva, a young female dolphin), offering the mission.
 #: data/missions/04_youre_it.tres
-msgid "Whoever is it chases the others. Lunge close to someone to tag them!"
-msgstr "Kush kap, ndjek të tjerët. Hidhu afër dikujt për ta kapur!"
+msgid "Whoever is it chases the others. Swim close to someone and lunge: lift both hands over the Swim line. Then they are it!"
+msgstr "Kush kap, ndjek të tjerët. Afrohu dikujt dhe hidhu: ngri të dyja duart mbi vijën «Noto». Pastaj kap tjetri!"
+
+#. Said by iva (Iva, a young female dolphin), offering the mission.
+#: data/missions/04_youre_it.tres
+msgid "When you are not it, swim away fast and turn a lot!"
+msgstr "Kur nuk kap ti, ik shpejt dhe kthehu shumë!"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/05_koras_meadow.tres
-msgid "Lead Kora to the seagrass near Ilovik. Wait for her!"
-msgstr "Çoje Korën te bari i detit pranë Ilovikut. Prite!"
+msgid "Lead Kora to the seagrass near Ilovik. She is slow: wait for her!"
+msgstr "Çoje Korën te bari i detit pranë Ilovikut. Ajo është e ngadaltë: prite!"
 
 #. Said by kora (Kora, an old female loggerhead turtle) when this part of the mission is done.
 #: data/missions/05_koras_meadow.tres
@@ -1742,13 +1887,13 @@ msgstr "Çdo verë kullos në një livadh me bar deti pranë Ilovikut, por kët�
 
 #. Said by kora (Kora, an old female loggerhead turtle), offering the mission.
 #: data/missions/05_koras_meadow.tres
-msgid "Will you lead me there? Slowly, please."
-msgstr "A më çon atje? Ngadalë, të lutem."
+msgid "Will you lead me there? Swim ahead of me, slowly, and wait when I fall behind."
+msgstr "A më çon atje? Noto para meje, ngadalë, dhe prit kur mbetem pas."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/06_where_is_pipo.tres
-msgid "Find Pipo out in the channel: listen for his whistle."
-msgstr "Gjeje Pipon larg në kanal: dëgjo fishkëllimën e tij."
+msgid "Find Pipo out in the channel: swim towards his whistle."
+msgstr "Gjeje Pipon larg në kanal: noto drejt fishkëllimës së tij."
 
 #. Said by pipo (Pipo, a male calf) when this part of the mission is done.
 #: data/missions/06_where_is_pipo.tres
@@ -1756,9 +1901,9 @@ msgid "I was only chasing the little fish!"
 msgstr "Unë thjesht po ndiqja peshqit e vegjël!"
 
 #. What to do now (shown on the screen during the mission).
-#: data/missions/06_where_is_pipo.tres data/missions/errand_pipo_and_the_seahorse.tres
-msgid "Bring Pipo back to Mara."
-msgstr "Ktheje Pipon te Mara."
+#: data/missions/06_where_is_pipo.tres
+msgid "Bring Pipo back to Mara. He follows you: wait for him."
+msgstr "Ktheje Pipon te Mara. Ai të ndjek: prite."
 
 #. Said by mara (Mara, a female dolphin, Pipo's mother) when this part of the mission is done.
 #: data/missions/06_where_is_pipo.tres
@@ -1777,8 +1922,13 @@ msgstr "{mira}, Pipo im u largua prapë! Dikush e pa larg në kanal, duke ndjeku
 
 #. Said by mara (Mara, a female dolphin, Pipo's mother), offering the mission.
 #: data/missions/06_where_is_pipo.tres
-msgid "Listen for his whistle, and bring him home!"
-msgstr "Dëgjo fishkëllimën e tij dhe ktheje në shtëpi!"
+msgid "You cannot see him from far away. Listen for his whistle: the rings on the screen show where it comes from."
+msgstr "Nga larg nuk mund ta shohësh. Dëgjo fishkëllimën e tij: rrathët në ekran tregojnë nga vjen."
+
+#. Said by mara (Mara, a female dolphin, Pipo's mother), offering the mission.
+#: data/missions/06_where_is_pipo.tres
+msgid "Find him, and bring him home to me!"
+msgstr "Gjeje dhe ma sill në shtëpi!"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/07_the_yellow_boat.tres
@@ -1787,8 +1937,8 @@ msgstr "Noto te varka e verdhë."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/07_the_yellow_boat.tres
-msgid "Swim beside the yellow boat: {seconds} s more."
-msgstr "Noto pranë varkës së verdhë: edhe {seconds} s."
+msgid "Stay right beside the yellow boat: {seconds} s more."
+msgstr "Rri pikërisht pranë varkës së verdhë: edhe {seconds} s."
 
 #. Said by yellow_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/07_the_yellow_boat.tres
@@ -1808,13 +1958,13 @@ msgstr "Përshëndetje, delfin i vogël! Ne numërojmë delfinët e Lošinjit dh
 
 #. Said by yellow_boat (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
 #: data/missions/07_the_yellow_boat.tres
-msgid "Every fin has its own nicks. Swim beside us for a while, so we can photograph yours!"
-msgstr "Çdo pendë ka të çarat e veta. Noto pranë nesh për pak kohë, që të fotografojmë tënden!"
+msgid "Every fin has its own nicks. Swim right beside our boat for a while, so we can photograph yours!"
+msgstr "Çdo pendë ka të çarat e veta. Noto pikërisht pranë varkës sonë për pak kohë, që të fotografojmë tënden!"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/08_bura.tres
-msgid "Find the calves out in the channel and lead them behind the breakwater of Rovenska."
-msgstr "Gjeji këlyshët larg në kanal dhe çoji pas dallgëthyesit të Rovenskës."
+msgid "Swim to the calves in the channel, then lead them behind the breakwater of Rovenska."
+msgstr "Noto te këlyshët në kanal, pastaj çoji pas dallgëthyesit të Rovenskës."
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother) when this part of the mission is done.
 #: data/missions/08_bura.tres
@@ -1828,8 +1978,13 @@ msgstr "E ndien sa i ftohtë është ajri? Murlani po vjen nga malet."
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother), offering the mission.
 #: data/missions/08_bura.tres
-msgid "The calves are playing out in the channel! Bring them behind the breakwater of Rovenska, where the wind cannot reach. Quickly, but keep them together!"
-msgstr "Këlyshët po luajnë larg në kanal! Çoji pas dallgëthyesit të Rovenskës, ku era nuk arrin. Shpejt, por mbaji bashkë!"
+msgid "The calves are playing out in the channel! Swim to them: when you are close, they follow you."
+msgstr "Këlyshët po luajnë larg në kanal! Noto deri tek ata: kur je afër, të ndjekin."
+
+#. Said by nona (Nona, a female dolphin, Mira's grandmother), offering the mission.
+#: data/missions/08_bura.tres
+msgid "Then lead them behind the breakwater of Rovenska, where the wind cannot reach. Quickly, but keep them together!"
+msgstr "Pastaj çoji pas dallgëthyesit të Rovenskës, ku era nuk arrin. Shpejt, por mbaji bashkë!"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/09_the_first_shark.tres
@@ -1853,13 +2008,18 @@ msgstr "Një peshkaqen blu erdhi nga deti i hapur. Po sillet rreth këlyshëve l
 
 #. Said by brko (Brko, a male dolphin), offering the mission.
 #: data/missions/09_the_first_shark.tres
-msgid "Never go at its jaws! Ram it from the side, where the light shows. Three times, and it leaves."
-msgstr "Mos shko kurrë drejt nofullave të tij! Godite anash, aty ku duket drita. Tri herë, dhe ai ikën."
+msgid "Never go at its jaws! Swim at its side, and when you are close, lift both hands over the Swim line: you ram it."
+msgstr "Mos shko kurrë drejt nofullave të tij! Noto drejt anës së tij, dhe kur je afër, ngri të dyja duart mbi vijën «Noto»: e godet."
+
+#. Said by brko (Brko, a male dolphin), offering the mission.
+#: data/missions/09_the_first_shark.tres
+msgid "Ram it three times, and it swims away."
+msgstr "Godite tri herë, dhe ai ikën."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/10_jegis_cave.tres
-msgid "Swim into Jegi's cave and find her in the dark. Click to hear the walls!"
-msgstr "Hyr në shpellën e Jegit dhe gjeje në errësirë. Kliko që të dëgjosh muret!"
+msgid "Swim into Jegi's cave and find her at its end, in the dark."
+msgstr "Hyr në shpellën e Jegit dhe gjeje në fund të saj, në errësirë."
 
 #. Said by jegi (Jegi, an old female conger eel) when this part of the mission is done.
 #: data/missions/10_jegis_cave.tres
@@ -1878,8 +2038,8 @@ msgstr "Dhe thuaji që merlucët u kthyen në ujërat e thella. Ajo do ta kuptoj
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/10_jegis_cave.tres
-msgid "Bring Jegi's news to Kora."
-msgstr "Çoja Korës lajmin e Jegit."
+msgid "Swim back to Kora and tell her Jegi's news."
+msgstr "Kthehu te Kora dhe tregoji lajmin e Jegit."
 
 #. Said by kora (Kora, an old female loggerhead turtle) when this part of the mission is done.
 #: data/missions/10_jegis_cave.tres
@@ -1901,10 +2061,15 @@ msgstr "Mikja ime e vjetër, ngjala Jegi, jeton në një shpellë të bregut të
 msgid "She has not sent me a word all spring. Will you find her and bring me her news?"
 msgstr "Nuk më ka dërguar asnjë fjalë gjithë pranverën. A e gjen dhe më sjell lajme prej saj?"
 
+#. Said by kora (Kora, an old female loggerhead turtle), offering the mission.
+#: data/missions/10_jegis_cave.tres
+msgid "Her cave is dark inside. Lift both hands over the Swim line, and you click: the echoes light up the walls."
+msgstr "Shpella e saj është e errët brenda. Ngri të dyja duart mbi vijën «Noto» dhe ti klikon: jehona ndriçon muret."
+
 #. What to do now (shown on the screen during the mission).
 #: data/missions/11_the_ghost_net.tres
-msgid "Find the lost net drifting off the south cape."
-msgstr "Gjeje rrjetën e humbur që lëviz pranë kepit jugor."
+msgid "Find the lost net off the south cape: swim towards the rings."
+msgstr "Gjeje rrjetën e humbur pranë kepit jugor: noto drejt rrathëve."
 
 #. Said by the narrator (nobody) when this part of the mission is done.
 #: data/missions/11_the_ghost_net.tres
@@ -1913,8 +2078,8 @@ msgstr "Ja ku është: një rrjetë e humbur, që lëviz me ujin. Një breshkë 
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/11_the_ghost_net.tres
-msgid "Lead the yellow boat to the net."
-msgstr "Çoje varkën e verdhë te rrjeta."
+msgid "Lead the yellow boat to the net. Wait when it falls behind."
+msgstr "Çoje varkën e verdhë te rrjeta. Prit kur ajo mbetet pas."
 
 #. Said by yellow_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/11_the_ghost_net.tres
@@ -1938,8 +2103,8 @@ msgstr "Gjeje dhe na ço te ajo, që ta nxjerrim!"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/12_the_great_shoal.tres
-msgid "Herd the sardines to the pod, at the mouth of the harbour of Veli Lošinj."
-msgstr "Shtyji sardelet drejt tufës, në hyrje të portit të Veli Lošinjit."
+msgid "Swim behind the sardines and push them to the pod, at the mouth of the harbour of Veli Lošinj."
+msgstr "Noto pas sardeleve dhe shtyji drejt tufës, në hyrje të portit të Veli Lošinjit."
 
 #. Said by brko (Brko, a male dolphin) when this part of the mission is done.
 #: data/missions/12_the_great_shoal.tres
@@ -1963,8 +2128,8 @@ msgstr "E shtyjmë drejt tufës bashkë: noto rreth tij nga pas dhe shtyje drejt
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/13_two_sharks.tres
-msgid "Guard the calves: {chased} of {sharks} sharks chased off."
-msgstr "Ruaji këlyshët: {chased} nga {sharks} {sharks|peshkaqen|peshkaqenë} {chased|u përzu|u përzunë}."
+msgid "Guard the calves: ram each shark from the side. {chased} of {sharks} chased off."
+msgstr "Ruaji këlyshët: godite çdo peshkaqen anash. {chased} nga {sharks} {chased|u përzu|u përzunë}."
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother) when this part of the mission is done.
 #: data/missions/13_two_sharks.tres
@@ -1988,8 +2153,8 @@ msgstr "Ruaji këlyshët përpara portit!"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/14_nonas_whistle.tres
-msgid "Whistle the pod together: {called} of {groups} bays."
-msgstr "Mblidhe tufën me fishkëllimë: {called} nga {groups} gjire."
+msgid "Swim to every bay and call the dolphins there: {called} of {groups} bays."
+msgstr "Noto në çdo gji dhe thirr delfinët atje: {called} nga {groups} gjire."
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother) when this part of the mission is done.
 #: data/missions/14_nonas_whistle.tres
@@ -2018,8 +2183,8 @@ msgstr "Noto në çdo gji dhe mblidhi me fishkëllimë, pastaj çoji në shtëpi
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/15_news_from_the_south.tres
-msgid "Ask the gull of Susak about the Kornati."
-msgstr "Pyet pulëbardhën e Susakut për Kornatet."
+msgid "Swim to the gull of Susak and ask her about the Kornati."
+msgstr "Noto te pulëbardha e Susakut dhe pyete për Kornatet."
 
 #. Said by gull (the gull, a female gull) when this part of the mission is done.
 #: data/missions/15_news_from_the_south.tres
@@ -2113,8 +2278,8 @@ msgstr "Pas një kurrizi të ngushtë guri shtrihet një liqen më i kripur se d
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/17_empty_telascica.tres data/missions/33_the_hungry_ones.tres data/missions/37_the_net_in_the_passage.tres
-msgid "Tell Stina."
-msgstr "Tregoji Stinës."
+msgid "Swim back to Stina and tell her."
+msgstr "Kthehu te Stina dhe tregoji."
 
 #. Said by stina (Stina, a female dolphin who leads the Kornati pod) when this part of the mission is done.
 #: data/missions/17_empty_telascica.tres
@@ -2198,8 +2363,8 @@ msgstr "Ja ku është e çara jote! Varka e verdhë e ka edhe ajo në librin e s
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/19_the_green_boat.tres
-msgid "Tell them about the empty bay."
-msgstr "Tregoju për gjirin bosh."
+msgid "Swim to the green boat and tell the rangers about the empty bay."
+msgstr "Noto te varka e gjelbër dhe tregoju rojeve të parkut për gjirin bosh."
 
 #. Said by ranger_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/19_the_green_boat.tres
@@ -2229,8 +2394,8 @@ msgstr "Kap koca pranë Levrnakës: {caught} nga {count}."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/20_the_shags_of_the_kornati.tres
-msgid "Show Vranka."
-msgstr "Tregoja Vrankës."
+msgid "Swim to Vranka and show her your catch."
+msgstr "Noto te Vranka dhe tregoji gjahun tënd."
 
 #. Said by vranka (Vranka, a female shag) when this part of the mission is done.
 #: data/missions/20_the_shags_of_the_kornati.tres
@@ -2374,8 +2539,8 @@ msgstr "Nga do t'i çosh këlyshët?"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/24_the_bura_of_the_kornati.tres
-msgid "Tell Stina the calves are safe."
-msgstr "Thuaji Stinës që këlyshët janë të sigurt."
+msgid "Swim to Stina and tell her the calves are safe."
+msgstr "Noto te Stina dhe thuaji që këlyshët janë të sigurt."
 
 #. Said by stina (Stina, a female dolphin who leads the Kornati pod) when this part of the mission is done.
 #: data/missions/24_the_bura_of_the_kornati.tres
@@ -2515,8 +2680,8 @@ msgstr "Tonët kthehen në lindje, mes ishujve, dhe zhduken drejt bregut."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/28_the_tuna_pass.tres
-msgid "Tell Stina where the tuna went."
-msgstr "Thuaji Stinës nga shkuan tonët."
+msgid "Swim back to Stina and tell her where the tuna went."
+msgstr "Kthehu te Stina dhe thuaji nga shkuan tonët."
 
 #. Said by stina (Stina, a female dolphin who leads the Kornati pod) when this part of the mission is done.
 #: data/missions/28_the_tuna_pass.tres
@@ -2640,8 +2805,8 @@ msgstr "Ikni, koca, ikni! Provo ujin këtu: lumi i ëmbël qëndron sipër detit
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/31_the_mussel_farmers.tres
-msgid "Ask the farmer why so many fish came this year."
-msgstr "Pyet fermerin pse erdhën kaq shumë peshq këtë vit."
+msgid "Swim to the farmer and ask why so many fish came this year."
+msgstr "Noto te fermeri dhe pyete pse erdhën kaq shumë peshq këtë vit."
 
 #. Said by mussel_farmer (the mussel farmer, a person (gender not given: avoid gendered forms, else masculine)) when this part of the mission is done.
 #: data/missions/31_the_mussel_farmers.tres
@@ -2825,8 +2990,8 @@ msgstr "Menjëherë pas teje!"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/35_bodo_up_the_river.tres
-msgid "Wait with Bodo until evening: {seconds} s more."
-msgstr "Prit me Bodon deri në mbrëmje: edhe {seconds} s."
+msgid "Stay beside Bodo until evening: {seconds} s more."
+msgstr "Rri pranë Bodos deri në mbrëmje: edhe {seconds} s."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/35_bodo_up_the_river.tres
@@ -2890,8 +3055,8 @@ msgstr "Një kalim i ngushtë mes dy ishujve. Pranë bregut janë gurët e një 
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/36_what_the_fish_say.tres
-msgid "Tell Kirnja."
-msgstr "Tregoji Kirnjës."
+msgid "Swim to Kirnja and tell him."
+msgstr "Noto te Kirnja dhe tregoji."
 
 #. Said by kirnja (Kirnja, an old male grouper) when this part of the mission is done.
 #: data/missions/36_what_the_fish_say.tres
@@ -3005,8 +3170,8 @@ msgstr "Por kandili i detit ishte menjëherë aty... oh. Oh! Një rrjetë! Do t�
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/40_the_shags_watch.tres
-msgid "Tell Vranka that Lada is safe."
-msgstr "Thuaji Vrankës që Lada është e sigurt."
+msgid "Swim to Vranka and tell her that Lada is safe."
+msgstr "Noto te Vranka dhe thuaji që Lada është e sigurt."
 
 #. Said by vranka (Vranka, a female shag) when this part of the mission is done.
 #: data/missions/40_the_shags_watch.tres
@@ -3240,8 +3405,8 @@ msgstr "Pusho në Kornate gjatë rrugës. Stina do të gëzohet të të shohë."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/48_the_fishermen_of_komiza.tres
-msgid "Sail with the falkuša: {seconds} s more."
-msgstr "Lundro me falkušën: edhe {seconds} s."
+msgid "Swim beside the falkuša: {seconds} s more."
+msgstr "Noto pranë falkušës: edhe {seconds} s."
 
 #. Said by komiza_falkusa (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/48_the_fishermen_of_komiza.tres
@@ -3275,8 +3440,8 @@ msgstr "Një ishull me gurë të zinj e të rrumbullakët, jo të bardhë si të
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/49_the_black_island.tres
-msgid "Listen for Val's family around Brusnik."
-msgstr "Dëgjo për familjen e Valit rreth Brusnikut."
+msgid "Swim to Brusnik and listen for Val's family."
+msgstr "Noto deri në Brusnik dhe dëgjo për familjen e Valit."
 
 #. Said by val (Val, a young male striped dolphin) when this part of the mission is done.
 #: data/missions/49_the_black_island.tres
@@ -3310,8 +3475,8 @@ msgstr "Një gri nga veriu, dhe një me vija nga thellësia. Deti është plot s
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/50_bonaca.tres
-msgid "Ask Bonaca about Val's family."
-msgstr "Pyete Bonacën për familjen e Valit."
+msgid "Swim to Bonaca and ask her about Val's family."
+msgstr "Noto te Bonaca dhe pyete për familjen e Valit."
 
 #. Said by bonaca (Bonaca, a female dolphin who leads the pod of the far islands) when this part of the mission is done.
 #: data/missions/50_bonaca.tres
@@ -3366,8 +3531,8 @@ msgstr "Njerëzit vijnë nga e gjithë bota për ta parë. Ti mund të hysh nga 
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/52_the_bear_cave.tres
-msgid "Swim into the Bear Cave and find who breathes in the dark. Click to hear the walls!"
-msgstr "Hyr në Shpellën e Ariut dhe gjej kush merr frymë në errësirë. Kliko që të dëgjosh muret!"
+msgid "Swim into the Bear Cave and find who breathes in the dark."
+msgstr "Hyr në Shpellën e Ariut dhe gjej kush merr frymë në errësirë."
 
 #. Said by medi (Medi, a female Mediterranean monk seal (not a fish)) when this part of the mission is done.
 #: data/missions/52_the_bear_cave.tres
@@ -3376,8 +3541,8 @@ msgstr "Kush është aty? Ik! ...Oh. Një delfin. Delfinët nuk u bëjnë keq fo
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/52_the_bear_cave.tres
-msgid "Tell Val who it was."
-msgstr "Tregoji Valit kush ishte."
+msgid "Swim to Val and tell him who it was."
+msgstr "Noto te Vali dhe tregoji kush ishte."
 
 #. Said by val (Val, a young male striped dolphin) when this part of the mission is done.
 #: data/missions/52_the_bear_cave.tres
@@ -3426,8 +3591,8 @@ msgstr "Kam uri dhe nuk më pëlqen të dal ditën. A më sjell dy merluca nga u
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/54_the_secret_of_the_bear_cave.tres
-msgid "Swim to Medi and think."
-msgstr "Noto te Medi dhe mendohu."
+msgid "Swim to Medi, and think about what is best for her."
+msgstr "Noto te Medi dhe mendo çfarë është më mirë për të."
 
 #. Said by medi (Medi, a female Mediterranean monk seal (not a fish)) when this part of the mission is done.
 #: data/missions/54_the_secret_of_the_bear_cave.tres
@@ -3496,8 +3661,8 @@ msgstr "Gati. Dymbëdhjetë bova, dhe një tabelë në breg. Medi do ta ketë qe
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/55_the_quiet_line.tres
-msgid "Tell Medi."
-msgstr "Tregoji Medit."
+msgid "Swim to Medi and tell her."
+msgstr "Noto te Medi dhe tregoji."
 
 #. Said by medi (Medi, a female Mediterranean monk seal (not a fish)) when this part of the mission is done.
 #: data/missions/55_the_quiet_line.tres
@@ -3586,8 +3751,8 @@ msgstr "Noto deri në ishullin e largët të Svetacit."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/58_the_falcons_of_svetac.tres
-msgid "Ask the falcon Sokolica."
-msgstr "Pyete skifteren Sokolica."
+msgid "Swim to the falcon Sokolica and ask her."
+msgstr "Noto te skifterja Sokolica dhe pyete."
 
 #. Said by sokolica (Sokolica, a female falcon) when this part of the mission is done.
 #: data/missions/58_the_falcons_of_svetac.tres
@@ -3616,8 +3781,8 @@ msgstr "Ndiqe Valin në detin e thellë."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/59_vals_family.tres
-msgid "Listen for Val's family in the deep sea."
-msgstr "Dëgjo për familjen e Valit në detin e thellë."
+msgid "Find Val's family in the deep sea: swim towards their whistles."
+msgstr "Gjeje familjen e Valit në detin e thellë: noto drejt fishkëllimave të tyre."
 
 #. Said by the narrator (nobody) when this part of the mission is done.
 #: data/missions/59_vals_family.tres
@@ -3626,7 +3791,7 @@ msgstr "Dhjetëra delfinë me vija, që kërcejnë lart mbi ujë. Njëri prej ty
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/59_vals_family.tres
-msgid "Swim Val to his family."
+msgid "Lead Val to his family."
 msgstr "Çoje Valin te familja e tij."
 
 #. Said by val_pod (Val's family, striped dolphins (several; we)) when this part of the mission is done.
@@ -3939,8 +4104,8 @@ msgstr "Drita bie brenda nga vrima në tavan, mbi një pellg të kaltër. Pero p
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/67_odysseus_cave.tres
-msgid "Tell the rangers."
-msgstr "Tregoju rojeve të parkut."
+msgid "Swim to the rangers and tell them."
+msgstr "Noto te rojet e parkut dhe tregoju."
 
 #. Said by mljet_rangers (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/67_odysseus_cave.tres
@@ -4000,8 +4165,8 @@ msgstr "Një breshkë e vogël kokëmadhe hyri mes vijave tona dhe nuk e gjen do
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/69_the_carrack.tres
-msgid "Sail round Lokrum with the carrack: {seconds} s more."
-msgstr "Lundro rreth Lokrumit me karakën: edhe {seconds} s."
+msgid "Swim beside the carrack round Lokrum: {seconds} s more."
+msgstr "Noto pranë karakës rreth Lokrumit: edhe {seconds} s."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/69_the_carrack.tres
@@ -4101,8 +4266,8 @@ msgstr "Noto me Peron nga porti i vjetër deri në anën e qetë të Lokrumit."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/72_lokrum.tres
-msgid "Rest with Pero: {seconds} s more."
-msgstr "Pusho me Peron: edhe {seconds} s."
+msgid "Stay beside Pero and rest: {seconds} s more."
+msgstr "Rri pranë Peros dhe pusho: edhe {seconds} s."
 
 #. Said by pero (Pero, a young male dolphin, Bonaca's son) when this part of the mission is done.
 #: data/missions/72_lokrum.tres
@@ -4251,8 +4416,8 @@ msgstr "Këlyshët kopjojnë gjithçka që bën ti. Pipo kërcen si ti, Lina kth
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/77_the_winter_sardines.tres
-msgid "Ask the gull of Susak."
-msgstr "Pyet pulëbardhën e Susakut."
+msgid "Swim to the gull of Susak and ask her."
+msgstr "Noto te pulëbardha e Susakut dhe pyete."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/77_the_winter_sardines.tres
@@ -4331,8 +4496,8 @@ msgstr "Çfarë na thua, {mira}?"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/78_the_elders_quarrel.tres
-msgid "Tell Grom, and let him take it to Vela."
-msgstr "Thuaji Gromit, dhe le t'ia çojë ai Velës."
+msgid "Swim to Grom and tell him, so that he can take it to Vela."
+msgstr "Noto te Gromi dhe thuaji, që t'ia çojë ai Velës."
 
 #. Said by grom (Grom, a male dolphin who leads the far pod) when this part of the mission is done.
 #: data/missions/78_the_elders_quarrel.tres
@@ -4476,8 +4641,8 @@ msgstr "Ku do ta kalojë verën tufa?"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/82_the_summer_route.tres
-msgid "Tell your mother."
-msgstr "Thuaji nënës tënde."
+msgid "Swim to your mother and tell her."
+msgstr "Noto te nëna jote dhe thuaji."
 
 #. Said by luna (Luna, a female dolphin, Mira's mother) when this part of the mission is done.
 #: data/missions/82_the_summer_route.tres
@@ -4701,8 +4866,8 @@ msgstr "Gjej pina të gjalla në Telašćica: {picked} nga {count}."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_count_the_pen_shells.tres
-msgid "Tell the green boat where they are."
-msgstr "Thuaji varkës së gjelbër ku janë."
+msgid "Swim to the green boat and tell the rangers where they are."
+msgstr "Noto te varka e gjelbër dhe thuaju rojeve të parkut ku janë."
 
 #. Said by ranger_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_count_the_pen_shells.tres
@@ -4981,8 +5146,8 @@ msgstr "Karavidhe! Një familje e tërë, që ecin me dhjetë këmbët e tyre."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_jegis_new_neighbour.tres
-msgid "Tell Jegi."
-msgstr "Tregoji Jegit."
+msgid "Swim to Jegi and tell her."
+msgstr "Noto te Jegi dhe tregoji."
 
 #. Said by jegi (Jegi, an old female conger eel) when this part of the mission is done.
 #: data/missions/errand_jegis_new_neighbour.tres
@@ -5091,8 +5256,8 @@ msgstr "Një prijës gjahu duhet të jetë i shpejtë. Le të shohim nëse ma mb
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_kirnjas_cave.tres
-msgid "Find the old lamp in the cave under the cliffs. Click to hear the walls!"
-msgstr "Gjej llambën e vjetër në shpellën poshtë shkëmbinjve. Kliko që të dëgjosh muret!"
+msgid "Find the old lamp in the dark cave under the cliffs."
+msgstr "Gjej llambën e vjetër në shpellën e errët poshtë shkëmbinjve."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_kirnjas_cave.tres
@@ -5151,8 +5316,8 @@ msgstr "Nuk prekëm asnjë! Kalon rreth tyre, jo përmes. Do ta mbaj mend."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_lina_through_the_jellies.tres
-msgid "Tell Iva Lina is home."
-msgstr "Thuaji Ivës që Lina është në shtëpi."
+msgid "Swim to Iva and tell her that Lina is home."
+msgstr "Noto te Iva dhe thuaji që Lina është në shtëpi."
 
 #. Said by iva (Iva, a young female dolphin) when this part of the mission is done.
 #: data/missions/errand_lina_through_the_jellies.tres
@@ -5366,8 +5531,8 @@ msgstr "Noto deri në Ilovik dhe shiko kush është në kanal."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_news_from_ilovik.tres
-msgid "Tell Kora the news."
-msgstr "Tregoji Korës lajmet."
+msgid "Swim to Kora and tell her the news."
+msgstr "Noto te Kora dhe tregoji lajmet."
 
 #. Said by kora (Kora, an old female loggerhead turtle) when this part of the mission is done.
 #: data/missions/errand_news_from_ilovik.tres
@@ -5461,8 +5626,8 @@ msgstr "Gjeje pinën e madhe në livadhin e Čikatit."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_okis_pen_shell.tres
-msgid "Tell Oki you found it."
-msgstr "Thuaji Okit që e gjete."
+msgid "Swim to Oki and tell her you found it."
+msgstr "Noto te Oki dhe thuaji që e gjete."
 
 #. Said by oki (Oki, a female octopus) when this part of the mission is done.
 #: data/missions/errand_okis_pen_shell.tres
@@ -5568,6 +5733,11 @@ msgstr "Çoje Pipon te livadhi pranë Ilovikut."
 #: data/missions/errand_pipo_and_the_seahorse.tres
 msgid "There it is! It's holding on with its tail, like I hold on to Mama."
 msgstr "Ja ku është! Mbahet me bisht, siç mbahem unë pas mamit."
+
+#. What to do now (shown on the screen during the mission).
+#: data/missions/errand_pipo_and_the_seahorse.tres
+msgid "Bring Pipo back to Mara."
+msgstr "Ktheje Pipon te Mara."
 
 #. Said by mara (Mara, a female dolphin, Pipo's mother) when this part of the mission is done.
 #: data/missions/errand_pipo_and_the_seahorse.tres
@@ -5751,8 +5921,8 @@ msgstr "Gjej kuaj deti në livadhin e Čikatit: {picked} nga {count}."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_seahorse_count.tres data/missions/errand_the_buoy_line_holds.tres
-msgid "Tell the yellow boat."
-msgstr "Tregoji varkës së verdhë."
+msgid "Swim to the yellow boat and tell them."
+msgstr "Noto te varka e verdhë dhe tregoju."
 
 #. Said by yellow_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_seahorse_count.tres
@@ -6051,8 +6221,8 @@ msgstr "Aty ku ishte një enë, ka edhe të tjera. Zhytësit panë një llambë 
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_the_coral_of_zlarin.tres
-msgid "Swim through the coral cave of Zlarin. Click to see!"
-msgstr "Noto nëpër shpellën e koraleve të Zlarinit. Kliko që të shohësh!"
+msgid "Swim through the dark coral cave of Zlarin, to its end."
+msgstr "Noto nëpër shpellën e errët të koraleve të Zlarinit, deri në fund."
 
 #. Said by the narrator (nobody) when this part of the mission is done.
 #: data/missions/errand_the_coral_of_zlarin.tres
@@ -6463,8 +6633,8 @@ msgstr "Maska ime e zhytjes u fundos aty ku hodhëm spirancën mbrëmë, pranë 
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_the_moray_of_the_walls.tres
-msgid "Ask the gull of the old harbour to carry Murina's message north."
-msgstr "Kërkoji pulëbardhës së portit të vjetër ta çojë mesazhin e Murinës në veri."
+msgid "Swim to the gull of the old harbour and ask her to carry Murina's message north."
+msgstr "Noto te pulëbardha e portit të vjetër dhe kërkoji ta çojë mesazhin e Murinës në veri."
 
 #. Said by gull (the gull, a female gull) when this part of the mission is done.
 #: data/missions/errand_the_moray_of_the_walls.tres
@@ -6563,8 +6733,8 @@ msgstr "Noto te bova e dëgjimit në kanalin e Kornatit."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_the_sea_microphone.tres
-msgid "Whistle by the buoy: {seconds} s more."
-msgstr "Fishkëllej pranë bovës: edhe {seconds} s."
+msgid "Stay by the buoy and whistle: {seconds} s more."
+msgstr "Rri pranë bovës dhe fishkëllej: edhe {seconds} s."
 
 #. Said by ranger_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_the_sea_microphone.tres
@@ -6678,8 +6848,8 @@ msgstr "I sëmurë? Po ngrohem në diell. Zhytem thellë për të ngrënë kandi
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_the_sunfish.tres
-msgid "Tell Pero."
-msgstr "Tregoji Peros."
+msgid "Swim to Pero and tell him."
+msgstr "Noto te Pero dhe tregoji."
 
 #. Said by pero (Pero, a young male dolphin, Bonaca's son) when this part of the mission is done.
 #: data/missions/errand_the_sunfish.tres
@@ -6729,8 +6899,8 @@ msgstr "Deti i hapur! Mban erë kandila deti dhe liri. Faleminderit, {mira}."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_the_turtle_hospital.tres
-msgid "Tell the turtle hospital."
-msgstr "Tregoji spitalit të breshkave."
+msgid "Swim to the turtle hospital and tell them."
+msgstr "Noto te spitali i breshkave dhe tregoju."
 
 #. Said by turtle_hospital (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_the_turtle_hospital.tres
@@ -6995,8 +7165,8 @@ msgstr "Ku do të gjuajnë herën tjetër të tri tufat?"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/pod_all_2_the_next_hunt.tres
-msgid "Tell Vela."
-msgstr "Tregoji Velës."
+msgid "Swim to Vela and tell her."
+msgstr "Noto te Vela dhe tregoji."
 
 #. Said by vela (Vela, a female dolphin who leads the cliff pod) when this part of the mission is done.
 #: data/missions/pod_all_2_the_next_hunt.tres
@@ -7270,8 +7440,8 @@ msgstr "Ndiqe Ružën në lojën e vjetër të tufës së shkëmbinjve."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/pod_cliff_6_games_at_osor.tres
-msgid "Then tag, with Ruža and Toni."
-msgstr "Pastaj kapje, me Ružën dhe Tonin."
+msgid "Then play tag with Ruža and Toni."
+msgstr "Pastaj luaj kapje me Ružën dhe Tonin."
 
 #. Said by vela (Vela, a female dolphin who leads the cliff pod) when this part of the mission is done.
 #: data/missions/pod_cliff_6_games_at_osor.tres
@@ -7290,8 +7460,8 @@ msgstr "Ti gjuajte në detin e Gromit. Tani eja në tonin: tufa e shkëmbinjve k
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/pod_cliff_7_the_cliff_pods_gift.tres
-msgid "Meet Vela by Čikat."
-msgstr "Takoje Velën pranë Čikatit."
+msgid "Find Vela by Čikat: swim towards her whistle."
+msgstr "Gjeje Velën pranë Čikatit: noto drejt fishkëllimës së saj."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/pod_cliff_7_the_cliff_pods_gift.tres
@@ -7550,8 +7720,8 @@ msgstr "Nxirr copat e rrjetës së vjetër pranë Unijes: {picked} nga {count}."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/pod_far_3_the_net_that_took_mali.tres
-msgid "Tell Grom the net is gone."
-msgstr "Thuaji Gromit që rrjeta nuk është më."
+msgid "Swim to Grom and tell him the net is gone."
+msgstr "Noto te Gromi dhe thuaji që rrjeta nuk është më."
 
 #. Said by grom (Grom, a male dolphin who leads the far pod) when this part of the mission is done.
 #: data/missions/pod_far_3_the_net_that_took_mali.tres
@@ -7655,8 +7825,8 @@ msgstr "Çoji Kišën dhe Pipon nga Susaku te shkëmbi i Malit."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/pod_far_7_groms_gift.tres
-msgid "Play Mali's game with Grom and the calves!"
-msgstr "Luaj lojën e Malit me Gromin dhe këlyshët!"
+msgid "Play Mali's game: leap with Grom and the calves!"
+msgstr "Luaj lojën e Malit: kërce me Gromin dhe këlyshët!"
 
 #. Said by grom (Grom, a male dolphin who leads the far pod) when this part of the mission is done.
 #: data/missions/pod_far_7_groms_gift.tres
@@ -8907,3 +9077,240 @@ msgstr "Visi dhe Biševo"
 #: data/regions/vis/region.tres
 msgid "The pod of the far islands"
 msgstr "Tufa e ishujve të largët"
+
+#~ msgid "Swim into the dark mouth of the cave. Inside, lift both hands over the Swim line: you click, and the walls light up."
+#~ msgstr "Noto në grykën e errët të shpellës. Brenda, ngri të dyja duart mbi vijën «Noto»: ti klikon dhe muret ndriçohen."
+
+#~ msgid "Stay close behind. To turn left, lift your right elbow. To turn right, lift your left elbow."
+#~ msgstr "Rri pas, shumë afër. Për t'u kthyer majtas, ngri bërrylin e djathtë. Për t'u kthyer djathtas, ngri bërrylin e majtë."
+
+#~ msgid "Swim to each group of dolphins: when you are close, they follow you. Then lead them all home."
+#~ msgstr "Noto te çdo grup delfinësh: kur je afër, të ndjekin. Pastaj çoji të gjithë në shtëpi."
+
+#~ msgid "Swim at the shark from the side. When you are close, lift both hands over the Swim line: you ram it."
+#~ msgstr "Noto drejt peshkaqenit nga anash. Kur je afër, ngri të dyja duart mbi vijën «Noto»: e godet."
+
+#~ msgid "The fish swim away from you. Follow the arrow round behind them, and they swim on to the place."
+#~ msgstr "Peshqit largohen prej teje. Ndiq shigjetën që të dalësh pas tyre, dhe ata notojnë drejt vendit."
+
+#~ msgid "Swim behind a fish. When you are close, lift both hands over the Swim line: you lunge and catch it."
+#~ msgstr "Noto pas një peshku. Kur je afër, ngri të dyja duart mbi vijën «Noto»: hidhesh dhe e kap."
+
+#~ msgid "Swim to them, and they hold on to you. Then swim slowly where the arrow points: they must keep up."
+#~ msgstr "Noto deri tek ata dhe ata kapen pas teje. Pastaj noto ngadalë nga tregon shigjeta: ata duhet të të ndjekin."
+
+#~ msgid "Swim to the arrow: the game starts there. Lift both hands over the Swim line near someone to tag them."
+#~ msgstr "Noto te shigjeta: loja fillon atje. Ngri të dyja duart mbi vijën «Noto» pranë dikujt për ta kapur."
+
+#~ msgid "Swim out to Nona."
+#~ msgstr "Noto deri te Nona."
+
+#~ msgid "Lift your chest, and your tail beats. Lift it once, and glide."
+#~ msgstr "Ngri gjoksin dhe bishti godet. Ngrije një herë dhe rrëshqit."
+
+#~ msgid "Lift one elbow higher, and you turn. Swim out to Nona!"
+#~ msgstr "Ngri një bërryl më lart dhe kthehesh. Noto deri te Nona!"
+
+#~ msgid "Follow Nona around the harbour."
+#~ msgstr "Ndiq Nonën rreth portit."
+
+#~ msgid "A dolphin must turn as well as she swims."
+#~ msgstr "Një delfin duhet të kthehet po aq mirë sa noton."
+
+#~ msgid "Follow me around the harbour, and keep close!"
+#~ msgstr "Më ndiq rreth portit dhe rri afër!"
+
+#~ msgid "Catch mullets in Rovenska: {caught} of {count}."
+#~ msgstr "Kap qefuj në Rovenska: {caught} nga {count}."
+
+#~ msgid "Bring the news to Luna."
+#~ msgstr "Çoja lajmin Lunës."
+
+#~ msgid "The mullets graze in the bay of Rovenska. Swim behind one and lunge: lift your chest when you are close!"
+#~ msgstr "Qefujt kullosin në gjirin e Rovenskës. Noto pas njërit dhe hidhu: ngri gjoksin kur je afër!"
+
+#~ msgid "Meet Iva and Toni in front of the harbour."
+#~ msgstr "Takoji Ivën dhe Tonin përpara portit."
+
+#~ msgid "Hey, {mira}! We're playing tag in front of the harbour."
+#~ msgstr "Hej, {mira}! Po luajmë kapje përpara portit."
+
+#~ msgid "Whoever is it chases the others. Lunge close to someone to tag them!"
+#~ msgstr "Kush kap, ndjek të tjerët. Hidhu afër dikujt për ta kapur!"
+
+#~ msgid "Lead Kora to the seagrass near Ilovik. Wait for her!"
+#~ msgstr "Çoje Korën te bari i detit pranë Ilovikut. Prite!"
+
+#~ msgid "Will you lead me there? Slowly, please."
+#~ msgstr "A më çon atje? Ngadalë, të lutem."
+
+#~ msgid "Find Pipo out in the channel: listen for his whistle."
+#~ msgstr "Gjeje Pipon larg në kanal: dëgjo fishkëllimën e tij."
+
+#~ msgid "Listen for his whistle, and bring him home!"
+#~ msgstr "Dëgjo fishkëllimën e tij dhe ktheje në shtëpi!"
+
+#~ msgid "Swim beside the yellow boat: {seconds} s more."
+#~ msgstr "Noto pranë varkës së verdhë: edhe {seconds} s."
+
+#~ msgid "Every fin has its own nicks. Swim beside us for a while, so we can photograph yours!"
+#~ msgstr "Çdo pendë ka të çarat e veta. Noto pranë nesh për pak kohë, që të fotografojmë tënden!"
+
+#~ msgid "Find the calves out in the channel and lead them behind the breakwater of Rovenska."
+#~ msgstr "Gjeji këlyshët larg në kanal dhe çoji pas dallgëthyesit të Rovenskës."
+
+#~ msgid "The calves are playing out in the channel! Bring them behind the breakwater of Rovenska, where the wind cannot reach. Quickly, but keep them together!"
+#~ msgstr "Këlyshët po luajnë larg në kanal! Çoji pas dallgëthyesit të Rovenskës, ku era nuk arrin. Shpejt, por mbaji bashkë!"
+
+#~ msgid "Never go at its jaws! Ram it from the side, where the light shows. Three times, and it leaves."
+#~ msgstr "Mos shko kurrë drejt nofullave të tij! Godite anash, aty ku duket drita. Tri herë, dhe ai ikën."
+
+#~ msgid "Swim into Jegi's cave and find her in the dark. Click to hear the walls!"
+#~ msgstr "Hyr në shpellën e Jegit dhe gjeje në errësirë. Kliko që të dëgjosh muret!"
+
+#~ msgid "Bring Jegi's news to Kora."
+#~ msgstr "Çoja Korës lajmin e Jegit."
+
+#~ msgid "Find the lost net drifting off the south cape."
+#~ msgstr "Gjeje rrjetën e humbur që lëviz pranë kepit jugor."
+
+#~ msgid "Lead the yellow boat to the net."
+#~ msgstr "Çoje varkën e verdhë te rrjeta."
+
+#~ msgid "Herd the sardines to the pod, at the mouth of the harbour of Veli Lošinj."
+#~ msgstr "Shtyji sardelet drejt tufës, në hyrje të portit të Veli Lošinjit."
+
+#~ msgid "Guard the calves: {chased} of {sharks} sharks chased off."
+#~ msgstr "Ruaji këlyshët: {chased} nga {sharks} {sharks|peshkaqen|peshkaqenë} {chased|u përzu|u përzunë}."
+
+#~ msgid "Whistle the pod together: {called} of {groups} bays."
+#~ msgstr "Mblidhe tufën me fishkëllimë: {called} nga {groups} gjire."
+
+#~ msgid "Ask the gull of Susak about the Kornati."
+#~ msgstr "Pyet pulëbardhën e Susakut për Kornatet."
+
+#~ msgid "Tell Stina."
+#~ msgstr "Tregoji Stinës."
+
+#~ msgid "Tell them about the empty bay."
+#~ msgstr "Tregoju për gjirin bosh."
+
+#~ msgid "Show Vranka."
+#~ msgstr "Tregoja Vrankës."
+
+#~ msgid "Tell Stina the calves are safe."
+#~ msgstr "Thuaji Stinës që këlyshët janë të sigurt."
+
+#~ msgid "Tell Stina where the tuna went."
+#~ msgstr "Thuaji Stinës nga shkuan tonët."
+
+#~ msgid "Ask the farmer why so many fish came this year."
+#~ msgstr "Pyet fermerin pse erdhën kaq shumë peshq këtë vit."
+
+#~ msgid "Wait with Bodo until evening: {seconds} s more."
+#~ msgstr "Prit me Bodon deri në mbrëmje: edhe {seconds} s."
+
+#~ msgid "Tell Kirnja."
+#~ msgstr "Tregoji Kirnjës."
+
+#~ msgid "Tell Vranka that Lada is safe."
+#~ msgstr "Thuaji Vrankës që Lada është e sigurt."
+
+#~ msgid "Sail with the falkuša: {seconds} s more."
+#~ msgstr "Lundro me falkušën: edhe {seconds} s."
+
+#~ msgid "Listen for Val's family around Brusnik."
+#~ msgstr "Dëgjo për familjen e Valit rreth Brusnikut."
+
+#~ msgid "Ask Bonaca about Val's family."
+#~ msgstr "Pyete Bonacën për familjen e Valit."
+
+#~ msgid "Swim into the Bear Cave and find who breathes in the dark. Click to hear the walls!"
+#~ msgstr "Hyr në Shpellën e Ariut dhe gjej kush merr frymë në errësirë. Kliko që të dëgjosh muret!"
+
+#~ msgid "Tell Val who it was."
+#~ msgstr "Tregoji Valit kush ishte."
+
+#~ msgid "Swim to Medi and think."
+#~ msgstr "Noto te Medi dhe mendohu."
+
+#~ msgid "Tell Medi."
+#~ msgstr "Tregoji Medit."
+
+#~ msgid "Ask the falcon Sokolica."
+#~ msgstr "Pyete skifteren Sokolica."
+
+#~ msgid "Listen for Val's family in the deep sea."
+#~ msgstr "Dëgjo për familjen e Valit në detin e thellë."
+
+#~ msgid "Swim Val to his family."
+#~ msgstr "Çoje Valin te familja e tij."
+
+#~ msgid "Tell the rangers."
+#~ msgstr "Tregoju rojeve të parkut."
+
+#~ msgid "Sail round Lokrum with the carrack: {seconds} s more."
+#~ msgstr "Lundro rreth Lokrumit me karakën: edhe {seconds} s."
+
+#~ msgid "Rest with Pero: {seconds} s more."
+#~ msgstr "Pusho me Peron: edhe {seconds} s."
+
+#~ msgid "Ask the gull of Susak."
+#~ msgstr "Pyet pulëbardhën e Susakut."
+
+#~ msgid "Tell Grom, and let him take it to Vela."
+#~ msgstr "Thuaji Gromit, dhe le t'ia çojë ai Velës."
+
+#~ msgid "Tell your mother."
+#~ msgstr "Thuaji nënës tënde."
+
+#~ msgid "Tell the green boat where they are."
+#~ msgstr "Thuaji varkës së gjelbër ku janë."
+
+#~ msgid "Tell Jegi."
+#~ msgstr "Tregoji Jegit."
+
+#~ msgid "Find the old lamp in the cave under the cliffs. Click to hear the walls!"
+#~ msgstr "Gjej llambën e vjetër në shpellën poshtë shkëmbinjve. Kliko që të dëgjosh muret!"
+
+#~ msgid "Tell Iva Lina is home."
+#~ msgstr "Thuaji Ivës që Lina është në shtëpi."
+
+#~ msgid "Tell Kora the news."
+#~ msgstr "Tregoji Korës lajmet."
+
+#~ msgid "Tell Oki you found it."
+#~ msgstr "Thuaji Okit që e gjete."
+
+#~ msgid "Tell the yellow boat."
+#~ msgstr "Tregoji varkës së verdhë."
+
+#~ msgid "Swim through the coral cave of Zlarin. Click to see!"
+#~ msgstr "Noto nëpër shpellën e koraleve të Zlarinit. Kliko që të shohësh!"
+
+#~ msgid "Ask the gull of the old harbour to carry Murina's message north."
+#~ msgstr "Kërkoji pulëbardhës së portit të vjetër ta çojë mesazhin e Murinës në veri."
+
+#~ msgid "Whistle by the buoy: {seconds} s more."
+#~ msgstr "Fishkëllej pranë bovës: edhe {seconds} s."
+
+#~ msgid "Tell Pero."
+#~ msgstr "Tregoji Peros."
+
+#~ msgid "Tell the turtle hospital."
+#~ msgstr "Tregoji spitalit të breshkave."
+
+#~ msgid "Tell Vela."
+#~ msgstr "Tregoji Velës."
+
+#~ msgid "Then tag, with Ruža and Toni."
+#~ msgstr "Pastaj kapje, me Ružën dhe Tonin."
+
+#~ msgid "Meet Vela by Čikat."
+#~ msgstr "Takoje Velën pranë Čikatit."
+
+#~ msgid "Tell Grom the net is gone."
+#~ msgstr "Thuaji Gromit që rrjeta nuk është më."
+
+#~ msgid "Play Mali's game with Grom and the calves!"
+#~ msgstr "Luaj lojën e Malit me Gromin dhe këlyshët!"

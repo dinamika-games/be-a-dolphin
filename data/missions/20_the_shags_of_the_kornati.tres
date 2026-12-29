@@ -15,7 +15,7 @@ objective = "Catch sea bream by Levrnaka: {caught} of {count}."
 [sub_resource type="Resource" id="Res_2"]
 script = ExtResource("4_s")
 character = "vranka"
-objective = "Show Vranka."
+objective = "Swim to Vranka and show her your catch."
 speaker = "vranka"
 done_lines = Array[String](["Good. The big shoals went south-east, along the islands, towards the river where the fresh water comes in. I have seen them from above."])
 

@@ -39,9 +39,13 @@ func _init(world: World) -> void:
     apply_body()
 
 
-## Step by dt seconds with the second player's strokes, bank and hold.
-func step(world: World, dt: float, supermans: int, bank: float, holding: bool) -> void:
+## Step by dt seconds with the second player's strokes, bank and hold, and
+## jumps (a leap however fast, as World.step).
+func step(
+    world: World, dt: float, supermans: int, bank: float, holding: bool, jumps: int = 0
+) -> void:
     if world.conversation != null:
+        jumps = 0
         # The cards of the partner's new level are the second player's to
         # pick (Talk.answer_partner); while Mira listens, both glide on, straight.
         world.talk.answer_partner(world, dt, supermans, bank)
@@ -62,6 +66,8 @@ func step(world: World, dt: float, supermans: int, bank: float, holding: bool) -
         _lunge(world)
         world.together.stroked(world, true)
     var was_leaping := swimmer.is_leaping()
+    if jumps > 0:
+        swimmer.leap_now()
     swimmer.drift = (
         world.weather.push(world.region, swimmer.position, world.time)
         + world.currents.push(swimmer.position, swimmer.forward())

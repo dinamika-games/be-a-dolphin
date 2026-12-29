@@ -37,7 +37,7 @@ character = "bodo"
 route = Array[String](["prukljan"])
 seconds = 30.0
 within = 20.0
-objective = "Wait with Bodo until evening: {seconds} s more."
+objective = "Stay beside Bodo until evening: {seconds} s more."
 
 [sub_resource type="Resource" id="Res_5"]
 script = ExtResource("4_s")

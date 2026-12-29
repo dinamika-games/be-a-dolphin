@@ -162,3 +162,67 @@ Done items are marked [x].
   `test_sounds` checks that every `.ogg` under `assets/audio/` has an
   import without `valid=false` and loads as an `AudioStream`. No other
   sound or other `.import` in the repo had the fault.
+
+## 11. From playing it (2026-12-29)
+
+- [x] **"Diving in..." needs a spinner or a progress bar**: while the sea
+  loads, show that something is happening, e.g. a dolphin swimming from
+  left to right across the loading screen.
+  *Done:* the sea was made in one blocking `Sea._ready` (~20 s, 13 s of it
+  the land of Lošinj), so no frame was drawn. Now a `LoadingCover`
+  (scenes/start/loading_cover.gd) stays over the scene change: shader waves
+  (loading_waves.gdshader), the dolphin of the sprite sheet swimming across
+  and leaping with splashes, shader air bubbles and a wake behind it
+  (loading_bubbles.gdshader), and 20 glassy pearls of progress
+  (loading_pearls.gdshader; the time against the last load of the region). The long loops call `LoadingCover.tick()`,
+  which draws a frame by hand (`RenderingServer.force_draw`) at most 20 times
+  a second. The region and the big triangulation run on a worker thread
+  meanwhile. It is also shown on a journey to the next region.
+- [x] **Hand and head detection with YOLOX**: the webcam overlay looks
+  cool, but the body pose is not reliable enough. Detect the hands and the
+  head with a YOLOX detector instead and drive the controls from them.
+  Also: show two lines, one for swimming (both hands above it), one higher
+  for jumping, with an icon at both ends and the words "Swim" and "Jump".
+  *Done (2026-12-29):* the controls come from the head and hand boxes of
+  YOLOX (`HandMeter`); the pose models no longer run. Both hands above the
+  swim line are a superman, above the jump line a leap (`World.step` jumps);
+  the hands' tilt banks; a missed hand counts for 0.4 s, then the head lifts.
+  The camera panel draws the head, the hands and the two lines (the same
+  numbers as the decision) with dolphins and words, per player. Tested on
+  made-up boxes (tests/BeADolphin.Tests, the precommit step `vision`); the
+  thresholds are first guesses to tune in front of the camera.
+- [x] **"Keep the sea clean" overflows its text box**: make sure every text
+  is fully visible in its box, in every language, and make that a contract
+  (a check that fails when a text does not fit).
+  *Done:* the remark's card did not grow by its speaker's name, so a
+  two-line remark ran out under it. Now every HUD text is laid out by
+  TextFit (scenes/sea/text_fit.gd): a line shrinks, a paragraph wraps,
+  shrinks a little, then its card grows (remarks, conversations, the
+  question pushing the answer cards down, the break, two-line toasts and
+  objectives). dev/rules/test_text_fit.gd (in the translations step)
+  measures every text of the template in all 15 languages, longest forms,
+  long names, wide numbers, in the boxes it is drawn in, by the same
+  function.
+- [x] **The missions are not clear**: the left fin / right fin mission is
+  super confusing: what are we supposed to do? Explain more: what to do,
+  how, and why, in more text.
+  *Done:* under the first objective, a hint on a dark band says how to do
+  it with the body (`MissionStep.hint_text`: each kind of step has its own,
+  e.g. a follow: "Stay close. To turn left, lift your right elbow…"; a
+  step's `hint` overrides it; under the game of tag too; TextFit.HINT, in
+  test_text_fit). Missions 1–14 offer what to do, where and how (mission 2:
+  the elbows are the fins, which one turns where); the vague objectives of
+  the rest say where to swim ("Swim back to Stina and tell her."). All in
+  the 14 languages.
+- [x] **The dolphin goes too fast**: a new player was totally lost at the
+  beginning. Slow the dolphin down at the start (the first levels), so a
+  child can find the way, and let it grow faster with the levels.
+  *Done (2026-12-29):* Mira's top speed is 60 % of the old 14 m/s at level 1
+  (8.4 m/s), 10 % more a level up to 110 % at level 6, then 2 % a level as
+  before, up to 138 % at level 20 (`Experience.speed_at`); two players race
+  at 100 %. In a cave she swims as fast as at level 5 at the least, so that a
+  breath reaches the finds. The static checker now walks each mission at the
+  level the story before gives (errands: the story they wait for, their pod
+  chain and their reputation step) and fails a stay-near or bow ride whose
+  boat is faster than Mira can follow there (a mutation in test_checker).
+  bot_times.json is stale for the first chapter (bots not run).

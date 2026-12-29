@@ -11,7 +11,7 @@ character = "ghost_net"
 place = "south_cape"
 spread = 150.0
 found_within = 16.0
-objective = "Find the lost net drifting off the south cape."
+objective = "Find the lost net off the south cape: swim towards the rings."
 done_lines = Array[String](["There it is: a lost net, drifting. A turtle could swim into it!"])
 
 [sub_resource type="Resource" id="Resource_k8lo4"]
@@ -20,7 +20,7 @@ companions = Array[String](["yellow_boat"])
 to_character = "ghost_net"
 speed = 6.5
 radius = 22.0
-objective = "Lead the yellow boat to the net."
+objective = "Lead the yellow boat to the net. Wait when it falls behind."
 speaker = "yellow_boat"
 done_lines = Array[String](["We've got it! This net will never catch anybody again. Thank you, {mira}!"])
 

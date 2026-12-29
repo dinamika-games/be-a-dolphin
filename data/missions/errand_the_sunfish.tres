@@ -17,7 +17,7 @@ done_lines = Array[String](["Sick? I'm warming up in the sun. I dive deep to eat
 [sub_resource type="Resource" id="Res_2"]
 script = ExtResource("4_s")
 character = "pero"
-objective = "Tell Pero."
+objective = "Swim to Pero and tell him."
 speaker = "pero"
 done_lines = Array[String](["A sunfish! The heaviest fish with bones in the whole sea, Mama says. And it eats jellyfish, like turtles!"])
 

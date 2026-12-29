@@ -15,7 +15,7 @@ done_lines = Array[String](["Lobsters! A whole family of them, walking on their 
 [sub_resource type="Resource" id="Resource_s02"]
 script = ExtResource("4_swim_")
 character = "jegi"
-objective = "Tell Jegi."
+objective = "Swim to Jegi and tell her."
 speaker = "jegi"
 done_lines = Array[String](["Lobsters. They click their feelers when they are cross. Well, I can sleep with that."])
 

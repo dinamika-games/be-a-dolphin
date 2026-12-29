@@ -10,7 +10,7 @@ script = ExtResource("3_s")
 character = "vela"
 place = "cikat"
 spread = 40.0
-objective = "Meet Vela by Čikat."
+objective = "Find Vela by Čikat: swim towards her whistle."
 
 [sub_resource type="Resource" id="Res_2"]
 script = ExtResource("4_s")

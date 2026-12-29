@@ -10,7 +10,7 @@ character = "komiza_falkusa"
 route = Array[String](["komiza_out", "vis_open_sea", "komiza_out"])
 seconds = 75.0
 within = 16.0
-objective = "Sail with the falkuša: {seconds} s more."
+objective = "Swim beside the falkuša: {seconds} s more."
 speaker = "komiza_falkusa"
 done_lines = Array[String](["Our great-grandfathers sailed boats like this all the way to Palagruža, in the middle of the sea, to fish sardines.", "We saw striped dolphins by the black island, Brusnik, two days ago!"])
 

@@ -8,7 +8,7 @@
 [sub_resource type="Resource" id="Res_1"]
 script = ExtResource("3_s")
 character = "gull"
-objective = "Ask the gull of Susak."
+objective = "Swim to the gull of Susak and ask her."
 
 [sub_resource type="Resource" id="Res_2"]
 script = ExtResource("4_s")

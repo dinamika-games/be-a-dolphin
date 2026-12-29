@@ -7,7 +7,8 @@ extends RefCounted
 ##
 ## The heading is in radians from the north, clockwise (0 north, PI/2 east).
 
-## Her full speed, in metres per second, before experience.
+## Her full speed, in metres per second, at speed_scale 1 (by the end of the
+## first chapter; slower before it, faster after it: Experience.speed_at).
 const TOP_SPEED := 14.0
 ## A superman raises the speed by this much of the full speed...
 const KICK := 0.5

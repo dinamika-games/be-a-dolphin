@@ -129,13 +129,13 @@ func _find(world: World, secret: Dictionary) -> void:
         world.event("secret_bonus", {"found": here, "total": total})
         world.remark(
             "",
-            (
+            Grammar.format(
                 tr_n(
                     "{found} secret of {total} found! What an explorer.",
                     "{found} secrets of {total} found! What an explorer.",
                     here
-                )
-                . format({"found": here, "total": total})
+                ),
+                {"found": here, "total": total}
             )
         )
 

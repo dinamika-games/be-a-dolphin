@@ -8,7 +8,7 @@
 script = ExtResource("3_s")
 cave = "zlarin"
 find = "through"
-objective = "Swim through the coral cave of Zlarin. Click to see!"
+objective = "Swim through the dark coral cave of Zlarin, to its end."
 done_lines = Array[String](["The red coral is still growing! It grows only a few millimetres a year, in the dark: this coral is older than all the divers of Krapanj. They will be so glad to hear it."])
 
 [resource]

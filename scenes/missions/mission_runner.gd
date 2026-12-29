@@ -46,6 +46,7 @@ static func load_catalog() -> Array[Mission]:
         # Exported games list the resources with their remapped names.
         var name := file.trim_suffix(".remap")
         if name.ends_with(".tres"):
+            LoadingCover.tick()
             var mission: Mission = load(DIRECTORY + "/" + name)
             result.append(mission)
     result.sort_custom(

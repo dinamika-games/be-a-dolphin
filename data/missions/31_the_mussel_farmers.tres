@@ -18,7 +18,7 @@ done_lines = Array[String](["Shoo, bream, shoo! Taste the water here: the fresh 
 [sub_resource type="Resource" id="Res_2"]
 script = ExtResource("4_s")
 character = "mussel_farmer"
-objective = "Ask the farmer why so many fish came this year."
+objective = "Swim to the farmer and ask why so many fish came this year."
 speaker = "mussel_farmer"
 done_lines = Array[String](["Usually half of them stay out in the Kornati. Something there must be scaring them off. Ask the rangers?"])
 

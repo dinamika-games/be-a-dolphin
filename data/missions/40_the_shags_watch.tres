@@ -17,7 +17,7 @@ done_lines = Array[String](["But the jellyfish was right there... oh. Oh! A net!
 [sub_resource type="Resource" id="Res_2"]
 script = ExtResource("4_s")
 character = "vranka"
-objective = "Tell Vranka that Lada is safe."
+objective = "Swim to Vranka and tell her that Lada is safe."
 speaker = "vranka"
 done_lines = Array[String](["Safe! The shags see everything, little dolphin. Now we watch the net until it's gone."])
 

@@ -6,6 +6,42 @@ extends RefCounted
 ## script loads, not a null at run time. Only what really is a map (an id to
 ## somebody, a feature to its amount) stays a Dictionary.
 
+## The speed scale (Swimmer.speed_scale) of the bot runs the costs of the
+## estimate were fitted to (estimate.json): their mean over bot_times.json, at
+## 2 % a level from full speed then (Walk.pace).
+const CALIBRATED_SPEED := 1.06
+
+
+## The level the story missions before `mission` give at the least (no
+## errands, no swimming): those of the chapters before and numbered before it,
+## and those that open its reputation step (it rises only to the step of the
+## next story mission: MissionRunner.reputation_ceiling); and so for each
+## mission it waits for (`after`) and of its pod's before it (the pod's chain).
+static func level_before(catalog: Array[Mission], mission: Mission) -> int:
+    var needed := {mission: true}
+    var left: Array[Mission] = [mission]
+    while not left.is_empty():
+        var at: Mission = left.pop_back()
+        for one in catalog:
+            var chain := at.pod != "" and one.pod == at.pod and one.number < at.number
+            if (one.id == at.after or chain) and not needed.has(one):
+                needed[one] = true
+                left.append(one)
+    var experience := Experience.new()
+    for one in catalog:
+        if not one.story or one == mission:
+            continue
+        for wants: Mission in needed:
+            if (
+                one.chapter < wants.chapter
+                or one.number < wants.number
+                or (one.chapter == wants.chapter and one.reputation < wants.reputation)
+                or one == wants
+            ):
+                experience.add(one.xp)
+                break
+    return experience.level
+
 
 ## What the checks need of a region (MissionWalk.region_info).
 class RegionInfo:
@@ -106,9 +142,21 @@ class Walk:
     var hunger := Tape.new()
     ## The steps walked, the chosen answers spliced in.
     var steps_walked: Array[MissionStep] = []
+    ## The level the story before gives (level_before), Mira's
+    ## top speed there (m/s, Experience.speed_at), and her speed as a share of
+    ## the speed scale the costs were fitted at (CALIBRATED_SPEED): mira_m
+    ## counts her metres divided by it.
+    var level := 1
+    var top := Swimmer.TOP_SPEED * Experience.SPEED_FIRST
+    var pace := Experience.SPEED_FIRST / CALIBRATED_SPEED
 
     func add(feature: String, amount: float) -> void:
         features[feature] = float(features.get(feature, 0.0)) + amount
+
+    func at_level(at: int) -> void:
+        level = at
+        top = Swimmer.TOP_SPEED * Experience.speed_at(at)
+        pace = Experience.speed_at(at) / CALIBRATED_SPEED
 
 
 ## A risky spot for fuzz_spots.gd: a leg tighter than who swims it needs

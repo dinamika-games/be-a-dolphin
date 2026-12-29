@@ -15,7 +15,7 @@ script = ExtResource("4_s")
 character = "listening_buoy"
 seconds = 15.0
 within = 20.0
-objective = "Whistle by the buoy: {seconds} s more."
+objective = "Stay by the buoy and whistle: {seconds} s more."
 speaker = "ranger_boat"
 done_lines = Array[String](["We heard you! Your whistle is in our library now, next to Stina's and Zora's."])
 

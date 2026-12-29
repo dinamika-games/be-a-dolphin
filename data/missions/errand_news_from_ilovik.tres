@@ -12,7 +12,7 @@ objective = "Swim to Ilovik and see who is in the channel."
 [sub_resource type="Resource" id="Resource_f3ff5"]
 script = ExtResource("3_ofbr6")
 character = "kora"
-objective = "Tell Kora the news."
+objective = "Swim to Kora and tell her the news."
 speaker = "kora"
 done_lines = Array[String](["Boats and more boats! Summer is here, then."])
 

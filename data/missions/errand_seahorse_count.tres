@@ -17,7 +17,7 @@ objective = "Find seahorses in the meadow of Čikat: {picked} of {count}."
 [sub_resource type="Resource" id="Resource_s02"]
 script = ExtResource("4_swim_")
 character = "yellow_boat"
-objective = "Tell the yellow boat."
+objective = "Swim to the yellow boat and tell them."
 speaker = "yellow_boat"
 done_lines = Array[String](["Three! Did you know? A seahorse father carries the eggs in his pouch until they hatch."])
 

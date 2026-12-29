@@ -168,6 +168,7 @@ func build(of: Region) -> void:
     ladders.build(region, sights.ladders)
     var stairs := sights.stairs + more_stairs
     for shore: Array in shores:
+        LoadingCover.tick()
         var cliff := _shore_mesh(shore[0], shore[1], stairs)
         if cliff != null and cliff.get_surface_count() > 0:
             var tiles: Array[Array] = []
@@ -241,6 +242,7 @@ func _tiles(mesh: ArrayMesh) -> Array[ArrayMesh]:
     var tile_of := PackedInt32Array()
     var keys := {}
     for k in range(0, vertices.size(), 3):
+        LoadingCover.tick()
         var middle := (vertices[k] + vertices[k + 1] + vertices[k + 2]) / 3.0
         var key := Vector2i(floori(middle.x / TILE), floori(middle.z / TILE))
         if not keys.has(key):
@@ -262,6 +264,7 @@ func _tiles(mesh: ArrayMesh) -> Array[ArrayMesh]:
         filled[tile_of[triangle]] += 1
     var tiles: Array[ArrayMesh] = []
     for tile in keys.size():
+        LoadingCover.tick()
         var tile_vertices := PackedVector3Array()
         var tile_normals := PackedVector3Array()
         var tile_colours := PackedColorArray()
@@ -327,6 +330,8 @@ func _island_mesh(ring: PackedVector2Array, shrink: float) -> ArrayMesh:
     while x < box.end.x:
         var y := box.position.y + SPACING * 0.5
         while y < box.end.y:
+            # (The longest loops of making the sea: the loading screen moves on.)
+            LoadingCover.tick()
             var jitter := (
                 Vector2(_noise.get_noise_2d(x, y), _noise.get_noise_2d(y, x)) * SPACING * 0.4
             )
@@ -338,7 +343,9 @@ func _island_mesh(ring: PackedVector2Array, shrink: float) -> ArrayMesh:
                 points.append(point)
             y += SPACING
         x += SPACING
-    var triangles := Geometry2D.triangulate_delaunay(points)
+    var triangles: PackedInt32Array = LoadingCover.while_ticking(
+        Geometry2D.triangulate_delaunay.bind(points)
+    )
     if triangles.is_empty():
         points = points.slice(0, coast_count)
         triangles = Geometry2D.triangulate_polygon(points)
@@ -352,6 +359,7 @@ func _island_mesh(ring: PackedVector2Array, shrink: float) -> ArrayMesh:
     for k in points.size():
         heights[k] = height_at(points[k]) if k >= coast_count else coast_heights[k]
     for t in range(0, triangles.size(), 3):
+        LoadingCover.tick()
         var a := triangles[t]
         var b := triangles[t + 1]
         var c := triangles[t + 2]
@@ -466,6 +474,7 @@ func _shore_mesh(ring: PackedVector2Array, shrink: float, stairs: Array[Array]) 
     edges.resize(n)
     rims.resize(n)
     for k in n:
+        LoadingCover.tick()
         var wander := _edge_noise.get_noise_1d(along[k]) * 2.2
         wander += _cliff_noise.get_noise_2d(along[k] * 1.7, 40.0) * 1.2
         edges[k] = shrink + clampf(wander * 1.4, -minf(RAGGED_IN, shrink - 0.5), RAGGED_OUT)
@@ -519,6 +528,7 @@ func _shore_mesh(ring: PackedVector2Array, shrink: float, stairs: Array[Array]) 
         var upper := rows[row]
         var lower := rows[row + 1]
         for k in n:
+            LoadingCover.tick()
             var next := (k + 1) % n
             # Out to sea and up: the shore faces up, the cliff out.
             var facing := Vector3(smooth[k].x, 1.0, -smooth[k].y)

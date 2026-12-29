@@ -153,17 +153,23 @@ func _check_entering(data: RegionData, cave: Cave) -> void:
         t += DT
     _check(world.caves.inside == cave_of(world, cave.id), "%s: she does not dive in" % cave.id)
 
-    # Gliding past the mouth along the coast, she does not.
+    # Gliding past the mouth along the coast, she does not dive in there.
+    # (Into another mouth she may: the second mouth of the Blue Cave lies
+    # where she starts, and a stroke there is a dive.)
     var past := World.new(data, [], 4)
     past.experience.level = cave.data.level
     var along := Vector2(out.y, -out.x)
     past.swimmer.position = past.region.to_sea(mouth - along * 30.0, 2.0)
+    var dived_here := false
     for k in 30 * 12:
         var aim := mouth + along * 40.0
+        var outside := past.caves.inside == null
         past.step(
             DT, 1 if past.swimmer.since_kick > 3.0 else 0, past.swimmer.steer_towards(aim), false
         )
-    _check(past.caves.inside == null, "%s: she dives in gliding past" % cave.id)
+        if outside and past.caves.inside != null:
+            dived_here = dived_here or past.swimmer.position.distance_to(mouth) < 0.5
+    _check(not dived_here, "%s: she dives in gliding past" % cave.id)
 
 
 ## A player who goes for what the cave holds (as the bot does) finds all of

@@ -19,7 +19,8 @@ const END_ROOM := 40.0
 const MEAN_GUST := 0.75
 ## How fast Mira swims on a long way under the bot, for what depends on her
 ## speed itself (the bura's share, where she meets who comes to her), not on
-## the cost of a metre fitted with the bot's detours (metres per second).
+## the cost of a metre fitted with the bot's detours (metres per second), at
+## the speed scale of the bot runs the costs were fitted to (Walk.pace).
 const MIRA_CRUISE := 9.0
 ## The places of the step fields, and the characters.
 const PLACE_FIELDS := ["place", "from", "to", "home", "gather_at", "to_place"]
@@ -368,6 +369,7 @@ func walk(
     walk.region = region_id
     walk.problems = problems
     walk.notes = notes
+    walk.at_level(_level_before(mission))
     var giver := start if start != Vector2.INF else _where(walk, mission.giver)
     if giver == Vector2.INF:
         problems.append("the giver %s is not in %s" % [mission.giver, region_id])
@@ -566,7 +568,7 @@ func _step(walk: Records.Walk, step: MissionStep) -> void:
             for id in s.companions:
                 var them := _where(walk, id)
                 if them != Vector2.INF and them.distance_to(walk.at) > 60.0:
-                    var meet := _meeting(region, walk.at, them, speed)
+                    var meet := _meeting(region, walk.at, them, speed, walk.pace)
                     _leg(walk, meet, "mira", 0.0, "%s: to meet %s" % [where, id])
                     break
         var to := _point(walk, s.place, s.to_character)
@@ -759,17 +761,9 @@ func _cave_way(cave: Cave, from: int, to: int) -> float:
     return INF
 
 
-## The level the story missions before give at the least (no errands, no swimming).
+## The level the story missions before give at the least (Records.level_before).
 func _level_before(mission: Mission) -> int:
-    var experience := Experience.new()
-    for one in catalog:
-        if (
-            one.story
-            and (one.chapter < mission.chapter or one.number < mission.number)
-            and one != mission
-        ):
-            experience.add(one.xp)
-    return experience.level
+    return Records.level_before(catalog, mission)
 
 
 func _nearest_ground(info: Records.RegionInfo, fish: String, from: Vector2) -> Vector2:
@@ -871,16 +865,16 @@ func _leg(walk: Records.Walk, to: Vector2, kind: String, speed: float, what: Str
     # (Alone she swims at the speed the estimate fitted to the bot: a metre
     # costs her less hunger the faster she swims, Hunger.step.)
     var alone := 1.0 / maxf(0.05, float(costs.get("mira_m", 1.0 / MIRA_CRUISE)))
-    var pace := alone if kind == "mira" or kind == "gathered" else speed
+    var pace := alone * walk.pace if kind == "mira" or kind == "gathered" else speed
     walk.hunger.swim(walk.region, points, pace, what)
     if kind == "mira":
-        _add(walk, "mira_m", length)
+        _add(walk, "mira_m", length / walk.pace)
         if walk.mission.weather == "bura":
-            var extra := _bura_extra(region, points, MIRA_CRUISE)
+            var extra := _bura_extra(region, points, MIRA_CRUISE * walk.pace)
             _add(walk, "mira_m", extra * MIRA_CRUISE)
             walk.bura_s = walk.bura_s + extra
     elif kind == "gathered":
-        _add(walk, "mira_m", length)
+        _add(walk, "mira_m", length / walk.pace)
     else:
         _add(walk, "slow_s", length / maxf(0.5, speed))
     var narrow := _narrowest(region, points, length) if reach == "yes" else Narrowest.new(0.0, to)
@@ -909,7 +903,7 @@ func _leg(walk: Records.Walk, to: Vector2, kind: String, speed: float, what: Str
 
 ## Where Mira, swimming from `from` to somebody at `to` who swims to her at
 ## `speed`, meets them: along the way by water, at her share of the speeds.
-func _meeting(region: Region, from: Vector2, to: Vector2, speed: float) -> Vector2:
+func _meeting(region: Region, from: Vector2, to: Vector2, speed: float, pace: float) -> Vector2:
     if not region.reaches(from, to):
         return to
     var points := PackedVector2Array([from])
@@ -917,7 +911,7 @@ func _meeting(region: Region, from: Vector2, to: Vector2, speed: float) -> Vecto
     var length := 0.0
     for j in range(1, points.size()):
         length += points[j - 1].distance_to(points[j])
-    var left := length * MIRA_CRUISE / (MIRA_CRUISE + speed)
+    var left := length * MIRA_CRUISE * pace / (MIRA_CRUISE * pace + speed)
     for j in range(1, points.size()):
         var piece := points[j - 1].distance_to(points[j])
         if piece >= left:

@@ -28,7 +28,7 @@ done_lines = Array[String](["Done. Twelve buoys, and a sign on the shore. Medi w
 script = ExtResource("5_s")
 character = "medi"
 radius = 10.0
-objective = "Tell Medi."
+objective = "Swim to Medi and tell her."
 speaker = "medi"
 done_lines = Array[String](["No more engines in my cave? ...I'll sleep all day, then. Thank you, {mira}."])
 

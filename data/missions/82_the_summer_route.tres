@@ -30,7 +30,7 @@ speaker = "nona"
 [sub_resource type="Resource" id="Res_4"]
 script = ExtResource("5_s")
 character = "luna"
-objective = "Tell your mother."
+objective = "Swim to your mother and tell her."
 speaker = "luna"
 done_lines = Array[String](["I taught you your first stroke, and now you lead the pod. Whatever you chose, {mira}, it is right."])
 

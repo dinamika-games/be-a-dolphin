@@ -184,6 +184,10 @@ def _who(character: str) -> str:
 # about them ({speaker} and {giver}: the field of the same resource).
 STEP_FIELDS = {
     "objective": "What to do now (shown on the screen during the mission).",
+    "hint": (
+        "How to do it now, shown under what to do: the body's moves "
+        '("the Swim line", "the Jump line": the lines over the camera picture).'
+    ),
     "done_lines": "Said by {speaker} when this part of the mission is done.",
 }
 FIELDS: Dict[str, Dict[str, str]] = {
@@ -280,7 +284,7 @@ EXONYM_RE = re.compile(
 # Where the texts are filled in: every text of the game goes through
 # Grammar.format, which picks the forms of the numbers (String.format would leave
 # the choices standing).
-FORMAT_RE = re.compile(r"(?<![A-Za-z_])(?:Grammar)?\.format\(")
+FORMAT_RE = re.compile(r"(?<![A-Za-z_])(?:Grammar)?\.\s*format\(")
 
 TEMPLATE_NOTE = (
     "Be a Dolphin: the texts of the game, for children 7 to 10.\n"

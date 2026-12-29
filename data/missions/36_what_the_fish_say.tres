@@ -14,7 +14,7 @@ done_lines = Array[String](["A narrow passage between two islands. By the shore 
 [sub_resource type="Resource" id="Res_2"]
 script = ExtResource("3_s")
 character = "kirnja"
-objective = "Tell Kirnja."
+objective = "Swim to Kirnja and tell him."
 speaker = "kirnja"
 done_lines = Array[String](["Quiet, you say. The fish feel what you do not see. Go back with your clicks, little one."])
 

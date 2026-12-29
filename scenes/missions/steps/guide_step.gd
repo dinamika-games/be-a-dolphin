@@ -102,3 +102,14 @@ func _destination(world: World) -> Vector2:
 
 func _state(run: MissionRun) -> State:
     return run.state as State
+
+
+func kind_hint(_world: World, run: MissionRun) -> String:
+    # TRANSLATORS: How to do it now, shown under what to do: the body's moves.
+    # "The Swim line", "the Jump line": the lines over the camera picture
+    # with the words "Swim" and "Jump" (use the same words).
+    return (
+        tr("They swim slower than you. Glide, and wait for them when they fall behind.")
+        if _state(run).gathered
+        else tr("Swim to them first. When you are close, they follow you.")
+    )

@@ -4,6 +4,9 @@ extends RefCounted
 ## What a player does, from the camera (the Vision autoload) and the
 ## keyboard together: the keyboard always works (the guidelines 20).
 ##
+## The camera (DESIGN.md, section 11): both hands above the swim line are a
+## superman, above the jump line a leap; the tilt of the hands banks.
+##
 ## Keyboard: Space (or Up) is a superman, held down it holds the superman at
 ## the top; Left and Right bank. With two players (DESIGN.md, section 10) the
 ## player on the left (player 0: the left half of the mirrored camera picture,
@@ -16,8 +19,9 @@ extends RefCounted
 const ALONE := ["", "left_"]
 const OF_TWO := [["left_"], [""]]
 
-## The supermans since the last call of `take_supermans`.
+## The supermans since the last call of `take_supermans`, the jumps since `take_jumps`.
 var _vision_strokes := -1
+var _vision_jumps := -1
 var _key_supermans := 0
 var _vision: Node = null
 ## Which player of the camera (0 or 1), and the prefixes of their keys.
@@ -56,6 +60,17 @@ func take_supermans() -> int:
         if _vision_strokes >= 0:
             count += maxi(0, strokes - _vision_strokes)
         _vision_strokes = strokes
+    return count
+
+
+## How many jumps (both hands above the jump line of the camera panel) came
+## since the last call; the keyboard has none: a superman leaps when fast.
+func take_jumps() -> int:
+    if not vision_running():
+        return 0
+    var jumps := int(_vision.call("GetJumps", _player))
+    var count := maxi(0, jumps - _vision_jumps) if _vision_jumps >= 0 else 0
+    _vision_jumps = jumps
     return count
 
 

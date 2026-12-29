@@ -208,6 +208,12 @@ def build(args: argparse.Namespace) -> bool:
     return run_and_show(["dotnet", "build", SOLUTION, "--nologo"])
 
 
+def vision(args: argparse.Namespace) -> bool:
+    # The meter of the strokes, jumps and banks on made-up heads and hands
+    # (tests/BeADolphin.Tests): the camera is never opened.
+    return run_and_show(["dotnet", "run", "--project", "tests/BeADolphin.Tests", "--nologo"])
+
+
 def godot_import(args: argparse.Namespace) -> bool:
     code, output = run([args.godot, "--headless", "--path", ".", "--import"])
     if godot_failed(code, output):
@@ -408,14 +414,15 @@ def translations(args: argparse.Namespace) -> bool:
     # parses, is merged and keeps the placeholders and the plural forms
     # (translations.py check: COMPLETE_LOCALES holds a language to being
     # complete); the game loads every .po, reads its plurals as gettext does,
-    # and its fonts draw every character (test_translations.gd).
+    # and its fonts draw every character (test_translations.gd); every text
+    # of the template, in every language, is seen whole in the boxes it is
+    # drawn in (test_text_fit.gd, by TextFit, by which the Hud draws).
     ok = run_and_show([sys.executable, "dev/translations/translations.py", "check"])
-    code, output = run(
-        [args.godot, "--headless", "--path", ".", "--script", "dev/rules/test_translations.gd"]
-    )
-    if godot_failed(code, output):
-        print(output)
-        ok = False
+    for script in ["dev/rules/test_translations.gd", "dev/rules/test_text_fit.gd"]:
+        code, output = run([args.godot, "--headless", "--path", ".", "--script", script])
+        if godot_failed(code, output):
+            print(output)
+            ok = False
     return ok
 
 
@@ -636,6 +643,7 @@ STEPS: Dict[str, Callable[[argparse.Namespace], bool]] = {
     "lfs": lfs,
     "assets": assets,
     "build": build,
+    "vision": vision,
     "import": godot_import,
     "check_scripts": check_scripts,
     "smoke_scenes": smoke_scenes,
@@ -667,6 +675,7 @@ PROTOTYPE_STEPS = [
     "format",
     "lint",
     "build",
+    "vision",
     "check_scripts",
     "translations",
     "checker_mutations",

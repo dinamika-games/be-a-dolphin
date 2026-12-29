@@ -7,7 +7,7 @@
 [sub_resource type="Resource" id="Res_1"]
 script = ExtResource("3_s")
 character = "gull"
-objective = "Ask the gull of Susak about the Kornati."
+objective = "Swim to the gull of Susak and ask her about the Kornati."
 speaker = "gull"
 done_lines = Array[String](["Empty! A whole bay, and not a sardine in it. The gulls of the Kornati fly all the way to Šibenik to eat. Something is wrong down there.", "Tell your grandmother. A hungry pod is a quarrel waiting to happen."])
 

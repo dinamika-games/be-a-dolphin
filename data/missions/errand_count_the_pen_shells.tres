@@ -17,7 +17,7 @@ objective = "Find living pen shells in Telašćica: {picked} of {count}."
 [sub_resource type="Resource" id="Res_2"]
 script = ExtResource("4_s")
 character = "ranger_boat"
-objective = "Tell the green boat where they are."
+objective = "Swim to the green boat and tell the rangers where they are."
 speaker = "ranger_boat"
 done_lines = Array[String](["Two! Alive and open! These ones might be strong against the sickness. Their young could bring the meadows back, here and up in Lošinj too."])
 

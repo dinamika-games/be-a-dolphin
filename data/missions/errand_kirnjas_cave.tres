@@ -9,7 +9,7 @@
 script = ExtResource("3_s")
 cave = "telascica_cave"
 find = "lost"
-objective = "Find the old lamp in the cave under the cliffs. Click to hear the walls!"
+objective = "Find the old lamp in the dark cave under the cliffs."
 
 [sub_resource type="Resource" id="Res_2"]
 script = ExtResource("4_s")

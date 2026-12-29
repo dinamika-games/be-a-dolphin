@@ -47,7 +47,7 @@ speaker = "stina"
 [sub_resource type="Resource" id="Res_6"]
 script = ExtResource("6_s")
 character = "stina"
-objective = "Tell Stina the calves are safe."
+objective = "Swim to Stina and tell her the calves are safe."
 speaker = "stina"
 done_lines = Array[String](["All of them, in Sali, out of the wind. Not one calf lost. Hm. I could not have done it better, {mira}."])
 

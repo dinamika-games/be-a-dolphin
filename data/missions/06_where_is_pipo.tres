@@ -11,7 +11,7 @@ character = "pipo"
 place = "east_sea"
 spread = 70.0
 found_within = 20.0
-objective = "Find Pipo out in the channel: listen for his whistle."
+objective = "Find Pipo out in the channel: swim towards his whistle."
 speaker = "pipo"
 done_lines = Array[String](["I was only chasing the little fish!"])
 
@@ -20,7 +20,7 @@ script = ExtResource("4_kva7i")
 companions = Array[String](["pipo"])
 to_character = "mara"
 speed = 8.0
-objective = "Bring Pipo back to Mara."
+objective = "Bring Pipo back to Mara. He follows you: wait for him."
 speaker = "mara"
 done_lines = Array[String](["Pipo! Never swim off like that again! Thank you, {mira}."])
 
@@ -31,7 +31,7 @@ number = 6
 title = "Where is Pipo?"
 giver = "mara"
 reputation = 4
-offer = Array[String](["{mira}, my Pipo swam off again! Someone saw him out in the channel, chasing little fish.", "Listen for his whistle, and bring him home!"])
+offer = Array[String](["{mira}, my Pipo swam off again! Someone saw him out in the channel, chasing little fish.", "You cannot see him from far away. Listen for his whistle: the rings on the screen show where it comes from.", "Find him, and bring him home to me!"])
 steps = Array[ExtResource("2_phkwt")]([SubResource("Resource_67bsw"), SubResource("Resource_1vjga")])
 xp = 55
 reputation_points = 20

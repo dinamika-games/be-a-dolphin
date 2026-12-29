@@ -57,6 +57,8 @@ class Run:
     var start: float
     var full: float
     var hunting: bool
+    ## Her top speed at the mission's level (Walk.top), in m/s.
+    var top := Swimmer.TOP_SPEED
     ## Seconds since the offer.
     var clock := 0.0
     var hungry_s := 0.0
@@ -98,7 +100,7 @@ static func finish(map: RefCounted, walk: Records.Walk) -> void:
     var worst: Run = null
     var hungry_worst: Run = null
     for from: float in STARTS:
-        var run := _play(map, tape, from)
+        var run := _play(map, tape, from, walk.top)
         if from >= WELL_FED and run.worse_than(worst):
             worst = run
         if from < WELL_FED and run.worse_than(hungry_worst):
@@ -106,7 +108,7 @@ static func finish(map: RefCounted, walk: Records.Walk) -> void:
     if map.get("legs"):
         for run: Run in [hungry_worst, worst]:
             print("      hunger, offered %.0f %% full:" % (run.start * 100.0))
-            _play(map, tape, run.start, true)
+            _play(map, tape, run.start, walk.top, true)
     for problem in worst.empty:
         walk.problems.append(problem)
     if worst.empty.is_empty():
@@ -119,12 +121,15 @@ static func finish(map: RefCounted, walk: Records.Walk) -> void:
                 % [(1.0 - Hunger.HUNGRY_SCALE) * 100.0, worst.hungry_s]
             )
         )
-    walk.add("mira_m", worst.detour_m)
+    walk.add("mira_m", worst.detour_m / walk.pace)
     walk.add("catches", worst.eaten)
 
 
-static func _play(map: RefCounted, tape: Records.Tape, from: float, trace := false) -> Run:
+static func _play(
+    map: RefCounted, tape: Records.Tape, from: float, top: float, trace := false
+) -> Run:
     var run := Run.new(from)
+    run.top = top
     for entry in tape.entries:
         var eaten := run.eaten
         var empty := run.empty.size()
@@ -164,7 +169,7 @@ static func _describe(entry: RefCounted) -> String:
 
 
 static func _swim(map: RefCounted, run: Run, entry: Records.Swim) -> void:
-    var share := clampf(entry.speed / Swimmer.TOP_SPEED, 0.0, 1.0)
+    var share := clampf(entry.speed / run.top, 0.0, 1.0)
     var since_food := 0.0
     for j in range(1, entry.points.size()):
         var a := entry.points[j - 1]
@@ -262,7 +267,7 @@ static func _hunt(map: RefCounted, run: Run, region_id: String, at: Vector2) -> 
         return false
     var ground: Ground = data.grounds[pick]
     var way := maxf(0.0, pick_way - ground.radius)
-    var speed := HUNT_SHARE * Swimmer.TOP_SPEED
+    var speed := HUNT_SHARE * run.top
     var costs: Dictionary = map.get("costs")
     var catch_s := float(costs.get("catches", 6.0))
     var kind := Fish.kind_of(ground.fish)

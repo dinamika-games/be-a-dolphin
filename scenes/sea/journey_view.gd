@@ -54,10 +54,14 @@ static func depart(sea: Sea, to_id: String) -> void:
             sea.session.partner = journey["partner"]
         sea.session.save()
     var view := JourneyView.new()
-    view.cover(sea.tr(Journey.ROUTE_TITLE) % sea.tr(Regions.data(to_id).title))
+    var title := sea.tr(Journey.ROUTE_TITLE) % sea.tr(Regions.data(to_id).title)
+    view.cover(title)
     sea.add_child(view)
+    # Then the dolphin of the loading cover swims while the next region is made.
     sea.get_tree().create_timer(COME).timeout.connect(
-        func() -> void: sea.get_tree().reload_current_scene()
+        func() -> void:
+            LoadingCover.open(sea.get_tree(), title, to_id)
+            sea.get_tree().create_timer(0.05).timeout.connect(sea.get_tree().reload_current_scene)
     )
 
 

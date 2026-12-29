@@ -8,7 +8,7 @@
 script = ExtResource("3_7kk0i")
 rivals = Array[String](["iva", "toni"])
 place = "veli_losinj_out"
-objective = "Meet Iva and Toni in front of the harbour."
+objective = "Swim to Iva and Toni in front of the harbour. The game starts there."
 speaker = "toni"
 done_lines = Array[String](["Again tomorrow!"])
 
@@ -19,6 +19,6 @@ number = 4
 title = "You're it!"
 giver = "iva"
 reputation = 2
-offer = Array[String](["Hey, {mira}! We're playing tag in front of the harbour.", "Whoever is it chases the others. Lunge close to someone to tag them!"])
+offer = Array[String](["Hey, {mira}! We're playing tag in front of the harbour. Come and play!", "Whoever is it chases the others. Swim close to someone and lunge: lift both hands over the Swim line. Then they are it!", "When you are not it, swim away fast and turn a lot!"])
 steps = Array[ExtResource("2_md02r")]([SubResource("Resource_hq2il")])
 reputation_points = 12

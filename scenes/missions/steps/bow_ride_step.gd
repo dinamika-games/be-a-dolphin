@@ -52,3 +52,10 @@ func finish(world: World, _run: MissionRun) -> void:
 
 func _state(run: MissionRun) -> State:
     return run.state as State
+
+
+func kind_hint(_world: World, _run: MissionRun) -> String:
+    # TRANSLATORS: How to do it now, shown under what to do: the body's moves.
+    # "The Swim line", "the Jump line": the lines over the camera picture
+    # with the words "Swim" and "Jump" (use the same words).
+    return tr("Swim just in front of the boat's bow. Its wave pushes you along: stay in it.")

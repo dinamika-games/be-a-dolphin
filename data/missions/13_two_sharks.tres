@@ -9,7 +9,7 @@ script = ExtResource("3_c8duo")
 place = "veli_losinj_out"
 sharks = 2
 between = 10.0
-objective = "Guard the calves: {chased} of {sharks} sharks chased off."
+objective = "Guard the calves: ram each shark from the side. {chased} of {sharks} chased off."
 speaker = "nona"
 done_lines = Array[String](["Two sharks, and not a calf touched. The pod saw it, {mira}."])
 

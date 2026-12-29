@@ -18,7 +18,7 @@ objective = "Find the great pen shell in the meadow of Čikat."
 script = ExtResource("4_swim_")
 character = "oki"
 radius = 10.0
-objective = "Tell Oki you found it."
+objective = "Swim to Oki and tell her you found it."
 speaker = "oki"
 done_lines = Array[String](["The noble pen shell. It is the biggest shell of our sea, and it lives for many years. Now you know my secret."])
 

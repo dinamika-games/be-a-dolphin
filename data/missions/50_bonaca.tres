@@ -17,7 +17,7 @@ done_lines = Array[String](["A grey one from the north, and a striped one from t
 [sub_resource type="Resource" id="Res_2"]
 script = ExtResource("4_s")
 character = "bonaca"
-objective = "Ask Bonaca about Val's family."
+objective = "Swim to Bonaca and ask her about Val's family."
 speaker = "bonaca"
 done_lines = Array[String](["The striped ones pass here at the end of every summer, out in the deep. They will come. Stay with us until then, both of you."])
 

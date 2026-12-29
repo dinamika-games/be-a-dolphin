@@ -19,6 +19,10 @@ const TALK := HudLayout.TALK
 const INK := Color(0.05, 0.12, 0.2)
 const PAPER := Color(0.97, 0.95, 0.88, 0.95)
 const GOLD := Color(0.98, 0.76, 0.18)
+## How to do the mission's step, under its objective (light blue).
+const HINT_COLOUR := Color(0.72, 0.93, 1.0)
+## The outline of a text over the sea (as `write` draws it).
+const SHADE := Color(0, 0, 0, 0.55)
 ## The colours of the cliff pod and the far pod.
 const POD_COLOURS := {"cliff": Color(0.96, 0.84, 0.62), "far": Color(0.55, 0.8, 1.0)}
 const SKY := Color(0.55, 0.85, 1.0)
@@ -52,6 +56,8 @@ var _place := PanelPlace.new()
 var _panel := PANEL
 ## Seconds since Mira slept with the pod (the night passing: HudBoosts).
 var _since_slept := 1.0e9
+## The dark band under a hint (`_draw_hint`).
+var _hint_band := _band()
 
 
 func _ready() -> void:
@@ -95,7 +101,7 @@ func on_event(event: Dictionary) -> void:
             if event.get("partner", false):
                 _toast_of(
                     tr("{name}: level {level}!"),
-                    {"name": _name_of(1), "level": event["level"]},
+                    {"name": name_of(1), "level": event["level"]},
                     StartStyle.PLAYER_COLOURS[1],
                     2.0
                 )
@@ -136,25 +142,25 @@ func on_event(event: Dictionary) -> void:
             var colour: Color = StartStyle.PLAYER_COLOURS[int(event["who"])]
             if int(event["left"]) > 0:
                 _toast(
-                    (
+                    Grammar.format(
                         tr_n(
                             "{name}: {left} ring to go",
                             "{name}: {left} rings to go",
                             int(event["left"])
-                        )
-                        . format({"name": _name_of(int(event["who"])), "left": event["left"]})
+                        ),
+                        {"name": name_of(int(event["who"])), "left": event["left"]}
                     ),
                     colour
                 )
         "race_finish":
             _toast(
-                (
+                Grammar.format(
                     (
                         tr("{name} is in first!")
                         if event["first"]
                         else tr("{name} is in too! Well done!")
-                    )
-                    . format({"name": _name_of(int(event["who"]))})
+                    ),
+                    {"name": name_of(int(event["who"]))}
                 ),
                 StartStyle.PLAYER_COLOURS[int(event["who"])],
                 2.0
@@ -308,7 +314,7 @@ func _process(delta: float) -> void:
         swimming.append(controls)
     if sea.split != null and controls != null:
         swimming.append(sea.split.controls)
-        _camera_panel.names = [_name_of(0), _name_of(1)]
+        _camera_panel.names = [name_of(0), name_of(1)]
     _camera_panel.refresh(delta, get_node_or_null("/root/Vision/Service"), swimming)
     _board_age += delta
     _since_slept += delta
@@ -342,13 +348,13 @@ func _draw() -> void:
     HudSystems.draw_job_board(self, world)
     _draw_missions(world)
     HudGame.draw(self, world)
-    _draw_toasts()
+    HudTalk.draw_toasts(self, _toasts)
     if world.phase == World.Phase.REST:
         _draw_rest(world)
     if world.conversation != null:
-        _draw_conversation(world.conversation)
+        HudTalk.draw_conversation(self, world.conversation)
     elif world.remark_left > 0.0:
-        _draw_remark(world)
+        HudTalk.draw_remark(self, world)
 
 
 # --- Text ------------------------------------------------------------------------
@@ -370,20 +376,37 @@ func write(
     draw_string(_font, at, text, align, width, size, colour)
 
 
-## The text in the rectangle, wrapped, and smaller if it would not fit.
-func _paragraph(rect: Rect2, text: String, size: int, colour: Color) -> void:
-    var rtl := Languages.is_right_to_left()
-    text = Languages.directed(text)
-    size = HudLayout.fit_lines(_font, text, size, rect.size)
-    draw_multiline_string(
-        _font,
-        rect.position + Vector2(0.0, size),
-        text,
-        HORIZONTAL_ALIGNMENT_RIGHT if rtl else HORIZONTAL_ALIGNMENT_LEFT,
-        rect.size.x,
-        size,
-        -1,
-        colour
+## A line in its box (TextFit), smaller if it would not fit (`size`: bigger
+## than the box's, e.g. a big toast).
+func write_fit(
+    at: Vector2,
+    text: String,
+    box: Dictionary,
+    colour: Color,
+    align: HorizontalAlignment = HORIZONTAL_ALIGNMENT_LEFT,
+    size: int = 0
+) -> void:
+    var fitted := TextFit.line(_font, TextFit.shown(text), box, size)
+    write(at, text, fitted, colour, float(box["width"]), align)
+
+
+## A paragraph laid out in its box (TextFit): its size and height.
+func lay(text: String, box: Dictionary, size: int = 0) -> TextFit.Laid:
+    return TextFit.paragraph(_font, TextFit.shown(text), box, size)
+
+
+## A paragraph laid out by `lay`, its top at `top_left`.
+func draw_laid(
+    top_left: Vector2,
+    text: String,
+    box: Dictionary,
+    laid: TextFit.Laid,
+    colour: Color,
+    align: HorizontalAlignment = HORIZONTAL_ALIGNMENT_LEFT,
+    outline := Color.TRANSPARENT
+) -> void:
+    TextFit.draw_paragraph(
+        self, _font, top_left, TextFit.shown(text), box, laid, colour, align, outline
     )
 
 
@@ -435,36 +458,26 @@ func _draw_portrait(world: World) -> void:
         return
     # The experience and the reputation, as bars.
     var left := HudLayout.BARS.position.x
-    write(
+    write_fit(
         Vector2(left, 58.0),
         Grammar.format(
             tr("{name}, level {level}"),
             {"name": Talk.names()["mira"], "level": world.experience.level}
         ),
-        30,
+        TextFit.HEADER_NAME,
         Color.WHITE
     )
     _bar(Rect2(left, 68.0, 300.0, 16.0), world.experience.bar(), SKY)
-    write(Vector2(left, 122.0), tr(world.reputation.step_name()), 30, GOLD)
+    write_fit(Vector2(left, 122.0), tr(world.reputation.step_name()), TextFit.HEADER_STEP, GOLD)
     _bar(Rect2(left, 132.0, 300.0, 16.0), world.reputation.bar(), GOLD)
     # Beside the bar, clear of it (and smaller if a language needs it).
     var step := Grammar.format(tr("{step} of 15"), {"step": world.reputation.step()})
     var column := HudLayout.STEP_COLUMN.position.x
-    write(
-        Vector2(column, 147.0),
-        step,
-        HudLayout.fit(_font, step, 20, HudLayout.STEP_COLUMN.size.x),
-        Color(1, 1, 1, 0.8)
-    )
+    write_fit(Vector2(column, 147.0), step, TextFit.STEP_COLUMN, Color(1, 1, 1, 0.8))
     # The points kept for when the story goes on: nothing she earns is lost.
     if world.reputation.saved() > 0:
         var kept := Grammar.format(tr("+{points} kept"), {"points": world.reputation.saved()})
-        write(
-            Vector2(column, 124.0),
-            kept,
-            HudLayout.fit(_font, kept, 20, HudLayout.STEP_COLUMN.size.x),
-            GOLD
-        )
+        write_fit(Vector2(column, 124.0), kept, TextFit.STEP_COLUMN, GOLD)
     # Her health: red when low.
     var share := world.care.health / Care.HEALTH
     _bar(Rect2(left, 160.0, 300.0, 10.0), share, Color(1.0, 0.35, 0.3) if share < 0.35 else HEALTHY)
@@ -474,19 +487,19 @@ func _draw_portrait(world: World) -> void:
         if int(world.pods.points.get(pod, 0)) <= 0:
             continue
         var colour: Color = POD_COLOURS[pod]
-        write(
+        write_fit(
             Vector2(left, y),
             Grammar.format(
                 tr("{pod}: {name}"),
                 {"pod": tr(Pods.TITLES[pod]), "name": tr(world.pods.step_name(pod), "pod")}
             ),
-            20,
+            TextFit.HEADER_POD,
             colour
         )
         _bar(Rect2(left, y + 6.0, 300.0, 8.0), world.pods.bar(pod), colour)
         y += 36.0
     if world.carrying != "":
-        write(Vector2(left, y + 4.0), tr("Carrying a treasure"), 22, GOLD)
+        write_fit(Vector2(left, y + 4.0), tr("Carrying a treasure"), TextFit.HEADER_CARRYING, GOLD)
 
 
 ## The screen goes dark as Mira faints, and light again by the veterinarian;
@@ -509,20 +522,18 @@ func _draw_faint(world: World) -> void:
         # What happened, under it, over everything said before.
         var lines: Array = Care.CAUSES[world.care.cause]
         var below := FaintCard.AT.end.y + 40.0
-        write(
-            Vector2(0.0, below),
+        write_fit(
+            Vector2(60.0, below),
             Grammar.format(tr(lines[0]), Talk.names()),
-            40,
+            TextFit.FAINT_CAUSE,
             Color(1, 1, 1, light),
-            1920.0,
             HORIZONTAL_ALIGNMENT_CENTER
         )
-        write(
-            Vector2(0.0, below + 56.0),
+        write_fit(
+            Vector2(60.0, below + 56.0),
             Grammar.format(tr(lines[1]), Talk.names()),
-            30,
+            TextFit.FAINT_WHAT,
             Color(GOLD, light),
-            1920.0,
             HORIZONTAL_ALIGNMENT_CENTER
         )
 
@@ -597,7 +608,9 @@ func _draw_sky(weather: Weather) -> void:
     if weather.kind == "calm" or weather.strength < 0.2:
         return
     var name := tr("Bura") if weather.kind == "bura" else tr("Jugo")
-    write(at + Vector2(-110.0, 7.0), name, 20, Color.WHITE, 80.0, HORIZONTAL_ALIGNMENT_RIGHT)
+    write_fit(
+        at + Vector2(-110.0, 7.0), name, TextFit.WIND, Color.WHITE, HORIZONTAL_ALIGNMENT_RIGHT
+    )
     var to: Vector2 = Weather.WINDS[weather.kind]
     var arrow := Vector2(to.x, -to.y)
     var from := at + Vector2(-56.0, -26.0)
@@ -616,22 +629,21 @@ func _draw_sky(weather: Weather) -> void:
 func _draw_harbour(harbour: Harbour) -> void:
     var y := MAP.end.y + 18.0
     if harbour.heat > 0.0:
-        write(Vector2(MAP.position.x, y + 8.0), tr("Fishermen"), 20, Color.WHITE, 110.0)
+        write_fit(Vector2(MAP.position.x, y + 8.0), tr("Fishermen"), TextFit.FISHERMEN, Color.WHITE)
         for k in int(Harbour.MOST_HEAT):
             var lit := clampf(harbour.heat - k, 0.0, 1.0)
             var at := Vector2(MAP.position.x + 140.0 + k * 40.0, y)
             _fish_mark(at, Color(1.0, 0.35, 0.3, 0.25 + 0.75 * lit))
         y += 34.0
     if harbour.is_showing():
-        write(
+        write_fit(
             Vector2(MAP.position.x, y + 8.0),
             Grammar.format(
                 tr("Show x{combo}   {score}"),
                 {"combo": harbour.show_combo, "score": harbour.show_score}
             ),
-            24,
-            GOLD,
-            MAP.size.x
+            TextFit.SHOW,
+            GOLD
         )
 
 
@@ -666,25 +678,94 @@ func _draw_missions(world: World) -> void:
             if tag.mira_is_it
             else Grammar.format(tr("Run! {who} is it!"), {"who": tr(tag.it.name)})
         )
-        write(Vector2(560, y), line, 34, GOLD, 800, HORIZONTAL_ALIGNMENT_CENTER)
-        write(
+        write_fit(Vector2(560, y), line, TextFit.TAG_LINE, GOLD, HORIZONTAL_ALIGNMENT_CENTER)
+        write_fit(
             Vector2(560, y + 38),
             Grammar.format(
                 tr("{seconds} s, your tags: {tags}"),
                 {"seconds": ceili(tag.time_left), "tags": tag.tags_by_mira}
             ),
-            24,
+            TextFit.TAG_SCORE,
             Color.WHITE,
-            800,
             HORIZONTAL_ALIGNMENT_CENTER
         )
+        # TRANSLATORS: How to do it now, in a game of tag: the body's moves ("the Swim
+        # line": the line over the camera picture with the word "Swim")
+        _draw_hint(
+            y + 50.0,
+            (
+                tr("Swim close to someone, then lift both hands over the Swim line to tag them.")
+                if tag.mira_is_it
+                else tr("Swim away from them! Lift one elbow to turn, and both hands to swim fast.")
+            )
+        )
         return
+    # The title, and what to do under it (on two lines if it needs them); under
+    # the first, how to do it (TODO.md, section 11), but not over a conversation.
+    var hint := _first_hint(world) if world.conversation == null else ""
     for lines in world.runner.objectives(world):
-        write(Vector2(560, y), lines[0], 28, GOLD, 800, HORIZONTAL_ALIGNMENT_CENTER)
-        write(Vector2(560, y + 32), lines[1], 24, Color.WHITE, 800, HORIZONTAL_ALIGNMENT_CENTER)
-        y += 74.0
+        write_fit(
+            Vector2(560, y), lines[0], TextFit.OBJECTIVE_TITLE, GOLD, HORIZONTAL_ALIGNMENT_CENTER
+        )
+        var laid := lay(lines[1], TextFit.OBJECTIVE)
+        draw_laid(
+            Vector2(560, y + 8),
+            lines[1],
+            TextFit.OBJECTIVE,
+            laid,
+            Color.WHITE,
+            HORIZONTAL_ALIGNMENT_CENTER,
+            SHADE
+        )
+        y += 40.0 + laid.height
+        if hint != "":
+            y += _draw_hint(y - 22.0, hint) + 6.0
+            hint = ""
         if y > 200.0:
             break
+
+
+## How to do the first mission's step now (a mission away on a journey has
+## none), or "".
+func _first_hint(world: World) -> String:
+    for run in world.runner.runs():
+        if run.state.is_away():
+            return ""
+        if run.current() != null:
+            return run.current().hint_text(world, run)
+    return ""
+
+
+static func _band() -> StyleBoxFlat:
+    var band := StyleBoxFlat.new()
+    band.bg_color = Color(0.02, 0.1, 0.18, 0.6)
+    band.set_corner_radius_all(12)
+    return band
+
+
+## A hint (TextFit.HINT) with its top at `top`, in the middle, on a dark
+## band as wide as its lines: its height.
+func _draw_hint(top: float, text: String) -> float:
+    var laid := lay(text, TextFit.HINT)
+    var wide := (
+        _font
+        . get_multiline_string_size(
+            TextFit.shown(text),
+            HORIZONTAL_ALIGNMENT_LEFT,
+            float(TextFit.HINT["width"]),
+            laid.size,
+            -1,
+            TextFit.BREAKS
+        )
+        . x
+    )
+    var band := Rect2(960.0 - wide * 0.5 - 14.0, top - 3.0, wide + 28.0, laid.height + 8.0)
+    draw_style_box(_hint_band, band)
+    var left := 960.0 - float(TextFit.HINT["width"]) * 0.5
+    draw_laid(
+        Vector2(left, top), text, TextFit.HINT, laid, HINT_COLOUR, HORIZONTAL_ALIGNMENT_CENTER
+    )
+    return laid.height + 8.0
 
 
 func _draw_arrow(world: World) -> void:
@@ -754,12 +835,11 @@ func _draw_arrow(world: World) -> void:
         Color.WHITE,
         3.0
     )
-    write(
+    write_fit(
         at - dir * 40.0 + Vector2(-60, 10),
         Grammar.format(tr("{metres} m"), {"metres": snappedi(int(distance), 10)}),
-        24,
+        TextFit.DISTANCE,
         Color.WHITE,
-        120,
         HORIZONTAL_ALIGNMENT_CENTER
     )
 
@@ -772,161 +852,6 @@ func _camera_heading() -> float:
 # --- Conversations, remarks, toasts, the rest ---------------------------------------------
 
 
-func _draw_conversation(talk: Conversation) -> void:
-    var rect := TALK
-    # The partner's cards in the second player's colour, with their name.
-    var frame := INK
-    if talk.for_partner:
-        frame = StartStyle.PLAYER_COLOURS[1]
-        var tag := Rect2(rect.position + Vector2(0.0, -46.0), Vector2(rect.size.x, 40.0))
-        draw_rect(tag, Color(frame, 0.9))
-        write(
-            tag.position + Vector2(0.0, 30.0),
-            Grammar.format(tr("For {name}: the second player picks"), {"name": _name_of(1)}),
-            26,
-            INK,
-            tag.size.x,
-            HORIZONTAL_ALIGNMENT_CENTER
-        )
-    if talk.index < talk.lines.size() or talk.answers.is_empty():
-        if talk.purpose == "break":
-            _draw_break(talk, rect)
-            return
-        draw_rect(rect, PAPER)
-        draw_rect(rect, frame, false, 4.0)
-        if talk.speaker_name != "":
-            # (With its width, so that it starts at the right in Arabic.)
-            write(
-                rect.position + Vector2(24, 40),
-                talk.speaker_name,
-                28,
-                Color(0.15, 0.35, 0.6),
-                rect.size.x - 48.0
-            )
-        _paragraph(
-            Rect2(rect.position + Vector2(24, 50), rect.size - Vector2(48, 60)),
-            talk.line(),
-            30,
-            INK
-        )
-        return
-    # The answers: bank to pick, a superman to confirm.
-    if talk.purpose == "pick":
-        _paragraph(
-            Rect2(rect.position + Vector2(24, 0), rect.size - Vector2(48, 20)),
-            talk.lines[talk.lines.size() - 1],
-            32,
-            Color.WHITE
-        )
-    elif talk.mission != null:
-        write(
-            rect.position + Vector2(0, 60),
-            tr(talk.mission.title),
-            40,
-            GOLD,
-            rect.size.x,
-            HORIZONTAL_ALIGNMENT_CENTER
-        )
-    var cards := HudLayout.answer_cards()
-    for k in 2:
-        var card := cards[k]
-        var chosen := talk.selected == k
-        draw_rect(card, PAPER if chosen else Color(0.85, 0.85, 0.82, 0.8))
-        draw_rect(card, GOLD if chosen else frame, false, 8.0 if chosen else 3.0)
-        var answer := talk.answers[k]
-        var text := tr(STEP_LINES.get(answer, answer))
-        _paragraph(
-            Rect2(card.position + Vector2(20, 18), card.size - Vector2(40, 30)), text, 30, INK
-        )
-        write(
-            card.position + Vector2(0, card.size.y + 36),
-            tr("← lift your right elbow") if k == 0 else tr("lift your left elbow →"),
-            22,
-            Color.WHITE,
-            card.size.x,
-            HORIZONTAL_ALIGNMENT_CENTER
-        )
-    write(
-        rect.position + Vector2(0, 360),
-        tr("A superman says yes."),
-        28,
-        GOLD,
-        rect.size.x,
-        HORIZONTAL_ALIGNMENT_CENTER
-    )
-
-
-## The break suggested after a night with the pod: a bigger card, the sun
-## rising over a mat, and what to do; it waits for a superman.
-func _draw_break(talk: Conversation, rect: Rect2) -> void:
-    var card := Rect2(rect.position - Vector2(0.0, 20.0), rect.size + Vector2(0.0, 150.0))
-    draw_rect(card, PAPER)
-    draw_rect(card, Color(0.98, 0.7, 0.3), false, 6.0)
-    var sun := card.position + Vector2(90.0, 110.0)
-    draw_circle(sun, 34.0, Color(0.99, 0.78, 0.3))
-    for k in 8:
-        var a := k * TAU / 8.0
-        draw_line(
-            sun + Vector2.from_angle(a) * 42.0,
-            sun + Vector2.from_angle(a) * 56.0,
-            Color(0.99, 0.78, 0.3),
-            5.0
-        )
-    if talk.speaker_name != "":
-        write(
-            card.position + Vector2(170, 44),
-            talk.speaker_name,
-            28,
-            Color(0.15, 0.35, 0.6),
-            card.size.x - 200.0
-        )
-    _paragraph(
-        Rect2(card.position + Vector2(170, 56), card.size - Vector2(200, 100)), talk.line(), 32, INK
-    )
-    var pulse := 0.6 + 0.4 * sin(Time.get_ticks_msec() / 300.0)
-    write(
-        card.position + Vector2(0, card.size.y - 22.0),
-        tr("A superman swims on."),
-        28,
-        Color(GOLD, pulse),
-        card.size.x,
-        HORIZONTAL_ALIGNMENT_CENTER
-    )
-
-
-func _draw_remark(world: World) -> void:
-    var rect := Rect2(TALK.position + Vector2(80, 60), Vector2(TALK.size.x - 160, 90))
-    draw_rect(rect, Color(PAPER, 0.88))
-    draw_rect(rect, INK, false, 3.0)
-    var top := 0.0
-    if world.remark_who != "":
-        write(rect.position + Vector2(18, 30), world.remark_who, 22, Color(0.15, 0.35, 0.6))
-        top = 22.0
-    _paragraph(
-        Rect2(rect.position + Vector2(18, 8 + top), rect.size - Vector2(36, 16)),
-        world.remark_text,
-        26,
-        INK
-    )
-
-
-func _draw_toasts() -> void:
-    var y := PANEL.end.y + 60.0
-    for toast in _toasts:
-        var age := float(toast["age"])
-        var colour: Color = toast["colour"]
-        colour.a = clampf(4.0 - age, 0.0, 1.0)
-        write(
-            Vector2(PANEL.position.x, y - age * 10.0),
-            str(toast["text"]),
-            int(26 * float(toast["size"]) ** 0.5),
-            colour,
-            PANEL.size.x,
-            HORIZONTAL_ALIGNMENT_RIGHT
-        )
-        y += 40.0
-
-
 func _draw_rest(world: World) -> void:
     # Breathe with the dolphin: in for four seconds, out for six.
     var cycle := fmod(world.time, 10.0)
@@ -934,20 +859,18 @@ func _draw_rest(world: World) -> void:
     var at := Vector2(960, 330)
     draw_circle(at, 50.0 + 60.0 * breath, Color(0.6, 0.85, 1.0, 0.35))
     draw_arc(at, 50.0 + 60.0 * breath, 0, TAU, 48, Color.WHITE, 3.0)
-    write(
+    write_fit(
         at + Vector2(-300, 10),
         tr("Breathe in") if cycle < 4.0 else tr("Breathe out"),
-        34,
+        TextFit.BREATHE,
         Color.WHITE,
-        600,
         HORIZONTAL_ALIGNMENT_CENTER
     )
-    write(
+    write_fit(
         at + Vector2(-300, 170),
         Grammar.format(tr("{seconds} s"), {"seconds": ceili(world.rest_left)}),
-        26,
+        TextFit.REST_LEFT,
         Color.WHITE,
-        600,
         HORIZONTAL_ALIGNMENT_CENTER
     )
 
@@ -987,5 +910,5 @@ func _box_of(swimmer: Swimmer, growth: float, camera: Camera3D, lower: bool) -> 
     return box.grow(30.0)
 
 
-func _name_of(player: int) -> String:
+func name_of(player: int) -> String:
     return str(Talk.names()["mira" if player == 0 else "niko"])

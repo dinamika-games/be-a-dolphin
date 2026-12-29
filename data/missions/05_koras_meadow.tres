@@ -10,7 +10,7 @@ companions = Array[String](["kora"])
 place = "ilovik_meadow"
 speed = 3.5
 stay = true
-objective = "Lead Kora to the seagrass near Ilovik. Wait for her!"
+objective = "Lead Kora to the seagrass near Ilovik. She is slow: wait for her!"
 speaker = "kora"
 done_lines = Array[String](["My meadow! The seagrass is as green as when I was young.", "Thank you, young one. Come and visit me here."])
 
@@ -21,7 +21,7 @@ number = 5
 title = "Kora's meadow"
 giver = "kora"
 reputation = 3
-offer = Array[String](["Young dolphin, my eyes are old.", "Every summer I graze in a meadow of seagrass near Ilovik, but this year I cannot find it.", "Will you lead me there? Slowly, please."])
+offer = Array[String](["Young dolphin, my eyes are old.", "Every summer I graze in a meadow of seagrass near Ilovik, but this year I cannot find it.", "Will you lead me there? Swim ahead of me, slowly, and wait when I fall behind."])
 steps = Array[ExtResource("2_sbldi")]([SubResource("Resource_mfdyf")])
 xp = 50
 reputation_points = 20

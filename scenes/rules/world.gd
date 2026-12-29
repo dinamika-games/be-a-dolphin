@@ -206,7 +206,10 @@ func begin() -> void:
         talk.offer(self, first)
 
 
-func step(dt: float, supermans: int, player_bank: float, holding: bool) -> void:
+## Step by dt seconds with the player's supermans, bank and hold, and her
+## jumps (both hands above the camera panel's jump line: a leap however fast
+## she swims, DESIGN.md section 11).
+func step(dt: float, supermans: int, player_bank: float, holding: bool, jumps: int = 0) -> void:
     time += dt
     Visitors.update(self)
     if profiling:
@@ -218,7 +221,8 @@ func step(dt: float, supermans: int, player_bank: float, holding: bool) -> void:
     remark_left = maxf(0.0, remark_left - dt)
     weather.step(self, dt)
     _lap("reputation, weather")
-    if talk.step(self, dt, supermans, player_bank):
+    var talking := talk.step(self, dt, supermans, player_bank)
+    if talking:
         # While talking she glides on, straight.
         supermans = 0
         player_bank = 0.0
@@ -266,7 +270,11 @@ func step(dt: float, supermans: int, player_bank: float, holding: bool) -> void:
         event("stroke", {"at": swimmer.position})
         _lunge()
         together.stroked(self, false)
+    # A jump only while she swims free: not while talking, resting or in a cave.
+    var free := not talking and phase == Phase.SWIM and caves.inside == null
     var was_leaping := swimmer.is_leaping()
+    if jumps > 0 and free:
+        swimmer.leap_now()
     swimmer.drift = (
         (
             weather.push(region, swimmer.position, time)

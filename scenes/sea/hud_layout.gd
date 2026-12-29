@@ -4,8 +4,8 @@ extends RefCounted
 ## Where the Hud's parts sit on the 1920 x 1080 screen, each placed from its
 ## neighbours so that none runs under another: the header's bars and the column
 ## beside them, the conversation between that column and the camera panel at
-## home (PanelPlace), and the answer cards in the conversation. And the sizes at
-## which a text fits its place (a longer translation is drawn smaller).
+## home (PanelPlace), and the answer cards in the conversation. (The sizes at
+## which a text fits its place: TextFit.)
 
 ## The bars of her experience, reputation and health, and beside them the
 ## column of the reputation's step ("1 of 15") and the points kept.
@@ -21,30 +21,15 @@ const TALK := Rect2(
     150.0
 )
 const CARD_GAP := 40.0
+const CARD_HEIGHT := 170.0
 
 
-## The size (at most `size`) at which a line of text is no wider than `width`.
-static func fit(font: Font, text: String, size: int, width: float) -> int:
-    var wide := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
-    return size if wide <= width else maxi(int(size * width / wide), 1)
-
-
-## The size (at most `size`, at least 60 % of it) at which the text, wrapped,
-## fits the box.
-static func fit_lines(font: Font, text: String, size: int, box: Vector2) -> int:
-    var smallest := ceili(size * 0.6)
-    while size > smallest:
-        var tall := font.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, box.x, size).y
-        if tall <= box.y:
-            break
-        size -= 1
-    return size
-
-
-## The two answer cards of a conversation, side by side under its line.
-static func answer_cards() -> Array[Rect2]:
+## The two answer cards of a conversation, side by side under its question
+## (`drop`: lower, under a question of more lines; TextFit.QUESTION).
+static func answer_cards(drop: float = 0.0) -> Array[Rect2]:
     var width := (TALK.size.x - CARD_GAP) * 0.5
+    var top := TALK.position + Vector2(0.0, 100.0 + drop)
     return [
-        Rect2(TALK.position + Vector2(0.0, 100.0), Vector2(width, 170.0)),
-        Rect2(TALK.position + Vector2(width + CARD_GAP, 100.0), Vector2(width, 170.0)),
+        Rect2(top, Vector2(width, CARD_HEIGHT)),
+        Rect2(top + Vector2(width + CARD_GAP, 0.0), Vector2(width, CARD_HEIGHT)),
     ]

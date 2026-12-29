@@ -17,7 +17,7 @@ objective = "Lead Kiša and Pipo from off Susak to Mali's rock."
 script = ExtResource("4_s")
 place = "srakane"
 count = 2
-objective = "Play Mali's game with Grom and the calves!"
+objective = "Play Mali's game: leap with Grom and the calves!"
 speaker = "grom"
 done_lines = Array[String](["Round and round. ...Thank you. Now Mali's game is played again, by the calves of two pods."])
 

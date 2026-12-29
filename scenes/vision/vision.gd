@@ -4,13 +4,14 @@ extends Node
 ## scenes, so that the camera starts only once (which takes a few seconds).
 ##
 ## The scenes use `get_node("/root/Vision").service` (the VisionService, in
-## C#): the camera picture, the key points of each player, and their supermans
-## and banks (player 0, or 1 with two players).
+## C#): the camera picture, the head and hands of each player (YOLOX), their
+## swim and jump lines, and their supermans, jumps and banks (player 0, or 1
+## with two players).
 ##
 ## Start with `-- --no-camera` to swim with the keyboard, and with
 ## `-- --players=2` for two players side by side. With `-- --log-pose` (or
-## `--log-pose=<times a second>`, 4 by default), the vision prints the lift and
-## the bank of the players into the log, without recording anything. With
+## `--log-pose=<times a second>`, 4 by default), the vision prints the lift, the
+## strokes, the jumps and the bank of the players into the log, without recording anything. With
 ## `-- --record=<file.jsonl>`, it records what it measured (numbers only; add
 ## `--frames` to also save the camera frames, only with consent).
 

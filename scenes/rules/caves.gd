@@ -31,7 +31,10 @@ const DIVE_AFTER := 2.5
 const STROKE_NEAR := 12.0
 ## ... but not again until she swam this far from the mouth she came out of.
 const AGAIN_FAR := 25.0
-## In a cave she swims at this share of her speed (the passages are narrow).
+## In a cave she swims at this share of her speed (the passages are narrow),
+## and never slower than this share of her full speed: a breath takes her as
+## far as before at the slow speed of the first levels (Experience.speed_at),
+## so that the finds stay in reach of a breath.
 const SPEED := 0.6
 ## Her breath lasts this many seconds in a cave, before experience (section 6).
 const BREATH := 100.0
@@ -133,7 +136,7 @@ func step(world: World, dt: float, supermans: int) -> void:
     if world.phase != World.Phase.SWIM:
         _leave(world, 0)
         return
-    swimmer.speed_scale *= SPEED
+    swimmer.speed_scale = maxf(swimmer.speed_scale, 1.0) * SPEED
     # No leaping under the roof.
     swimmer.leap_scale = 0.01
     _since_click += dt
@@ -347,9 +350,11 @@ func _maybe_enter(world: World, stroke: bool) -> void:
                     _warned_at = world.time
                     world.remark(
                         "",
-                        (
-                            tr("This cave is long. {mira} needs more breath first (level {level}).")
-                            . format({"level": one.data.level})
+                        Grammar.format(
+                            tr(
+                                "This cave is long. {mira} needs more breath first (level {level})."
+                            ),
+                            {"level": one.data.level}
                         )
                     )
                 return

@@ -17,7 +17,7 @@ script = ExtResource("4_tag")
 rivals = Array[String](["ruza", "toni"])
 place = "osor"
 seconds = 60.0
-objective = "Then tag, with Ruža and Toni."
+objective = "Then play tag with Ruža and Toni."
 speaker = "vela"
 done_lines = Array[String](["The cliff pod plays with the bay pod again. That was the last thing I wanted to see."])
 

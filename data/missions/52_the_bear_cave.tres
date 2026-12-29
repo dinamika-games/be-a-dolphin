@@ -10,14 +10,14 @@ script = ExtResource("3_s")
 cave = "bear_cave"
 find = "character"
 character = "medi"
-objective = "Swim into the Bear Cave and find who breathes in the dark. Click to hear the walls!"
+objective = "Swim into the Bear Cave and find who breathes in the dark."
 speaker = "medi"
 done_lines = Array[String](["Who's there? Go away! ...Oh. A dolphin. Dolphins don't hurt seals. Come in, but quietly."])
 
 [sub_resource type="Resource" id="Res_2"]
 script = ExtResource("4_s")
 character = "val"
-objective = "Tell Val who it was."
+objective = "Swim to Val and tell him who it was."
 speaker = "val"
 done_lines = Array[String](["A seal! A real one! The fishermen say there used to be seals here, long ago, and they called the cave after them. 'Sea bears'!"])
 

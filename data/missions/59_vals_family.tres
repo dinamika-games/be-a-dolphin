@@ -21,7 +21,7 @@ script = ExtResource("4_s")
 character = "val_pod"
 place = "vis_open_sea"
 spread = 200.0
-objective = "Listen for Val's family in the deep sea."
+objective = "Find Val's family in the deep sea: swim towards their whistles."
 done_lines = Array[String](["Dozens of striped dolphins, leaping high out of the water. One of them whistles Val's name."])
 
 [sub_resource type="Resource" id="Res_3"]
@@ -29,7 +29,7 @@ script = ExtResource("5_s")
 companions = Array[String](["val"])
 to_character = "val_pod"
 speed = 8.0
-objective = "Swim Val to his family."
+objective = "Lead Val to his family."
 speaker = "val_pod"
 done_lines = Array[String](["Thank you, grey one. Striped dolphins do not forget."])
 

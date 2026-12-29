@@ -22,6 +22,76 @@ msgstr "¡Lo hago!"
 msgid "Not now."
 msgstr "Ahora no."
 
+#. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
+#: scenes/missions/steps/bow_ride_step.gd
+msgid "Swim just in front of the boat's bow. Its wave pushes you along: stay in it."
+msgstr "Nada justo delante de la proa del barco. Su ola te empuja: quédate en ella."
+
+#. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
+#: scenes/missions/steps/cave_step.gd
+msgid "In the dark cave, lift both hands over the Swim line: you click, and the walls light up."
+msgstr "En la cueva oscura, levanta las dos manos por encima de la línea «Nadar»: haces chasquidos y las paredes se iluminan."
+
+#. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
+#: scenes/missions/steps/choice_step.gd
+msgid "Swim to them and stop. Lift one elbow to pick an answer, then lift both hands to say it."
+msgstr "Acércate nadando y para. Levanta un codo para elegir una respuesta y luego las dos manos para decirla."
+
+#. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
+#: scenes/missions/steps/collect_step.gd
+msgid "Swim right over each one to pick it up. The arrow shows the nearest one."
+msgstr "Pasa nadando justo por encima de cada uno para recogerlo. La flecha señala el más cercano."
+
+#. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
+#: scenes/missions/steps/collect_step.gd
+msgid "Swim right over each one to count it. The arrow shows the nearest one."
+msgstr "Pasa nadando justo por encima de cada uno para contarlo. La flecha señala el más cercano."
+
+#. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
+#: scenes/missions/steps/find_step.gd
+msgid "You cannot see them yet. Swim towards the rings: they grow bigger when you are close."
+msgstr "Aún no puedes verlos. Nada hacia los círculos: se hacen más grandes cuando estás cerca."
+
+#. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
+#: scenes/missions/steps/follow_step.gd
+msgid "Stay close. To turn left, lift your right elbow. To turn right, lift your left elbow."
+msgstr "Quédate cerca. Para girar a la izquierda, levanta el codo derecho. Para girar a la derecha, levanta el codo izquierdo."
+
+#. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
+#: scenes/missions/steps/gather_step.gd
+msgid "Swim to each group: when you are close, they follow you. Then lead them all home."
+msgstr "Nada hasta cada grupo: cuando estés cerca, te siguen. Luego llévalos a todos a casa."
+
+#. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
+#: scenes/missions/steps/guard_step.gd
+msgid "Swim at the shark's side. Close to it, lift both hands over the Swim line: you ram it."
+msgstr "Nada hacia el costado del tiburón. Ya cerca, levanta las dos manos por encima de la línea «Nadar»: lo embistes."
+
+#. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
+#: scenes/missions/steps/guide_step.gd
+msgid "They swim slower than you. Glide, and wait for them when they fall behind."
+msgstr "Nadan más despacio que tú. Planea y espéralos cuando se queden atrás."
+
+#. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
+#: scenes/missions/steps/guide_step.gd
+msgid "Swim to them first. When you are close, they follow you."
+msgstr "Primero nada hasta ellos. Cuando estés cerca, te siguen."
+
+#. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
+#: scenes/missions/steps/herd_step.gd
+msgid "The fish flee from you. Follow the arrow round behind them, and push them to the place."
+msgstr "Los peces huyen de ti. Sigue la flecha, rodéalos por detrás y empújalos hasta el sitio."
+
+#. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
+#: scenes/missions/steps/hunt_step.gd
+msgid "Swim behind a fish. Close to it, lift both hands over the Swim line, and you catch it."
+msgstr "Nada detrás de un pez. Ya cerca, levanta las dos manos por encima de la línea «Nadar» y lo atrapas."
+
+#. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
+#: scenes/missions/steps/leap_step.gd
+msgid "Swim close, then lift both hands high, over the Jump line: you leap out of the water!"
+msgstr "Acércate nadando y levanta las dos manos bien alto, por encima de la línea «Saltar»: ¡saltas fuera del agua!"
+
 #. the name of who is rescued, over them in the water
 #: scenes/missions/steps/rescue_step.gd scenes/rules/boats.gd
 msgid "A child in the water"
@@ -45,9 +115,29 @@ msgstr "¡Agárrate! Ahora llévalo de vuelta, despacio."
 msgid "They're waving at you!"
 msgstr "¡Te saludan con la mano!"
 
+#. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
+#: scenes/missions/steps/rescue_step.gd
+msgid "Swim to them: they hold on to you. Then swim slowly to the arrow, so they keep up."
+msgstr "Nada hasta ellos: se agarran a ti. Luego nada despacio hacia la flecha, para que te sigan el ritmo."
+
+#. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
+#: scenes/missions/steps/stay_near_step.gd
+msgid "Stay right beside them. The seconds count down only while you are close."
+msgstr "Quédate justo a su lado. Los segundos solo bajan mientras estás cerca."
+
+#. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
+#: scenes/missions/steps/swim_to_step.gd
+msgid "Follow the arrow. Lift both hands over the Swim line to swim, and lift one elbow to turn."
+msgstr "Sigue la flecha. Levanta las dos manos por encima de la línea «Nadar» para nadar, y un codo para girar."
+
 #: scenes/missions/steps/tag_step.gd
 msgid "Tag! Tags: {tags}"
 msgstr "¡Pillado! Pillados: {tags}"
+
+#. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
+#: scenes/missions/steps/tag_step.gd
+msgid "The game starts at the arrow. Lift both hands over the Swim line to tag someone near you."
+msgstr "El juego empieza en la flecha. Levanta las dos manos por encima de la línea «Nadar» para pillar a alguien cerca de ti."
 
 #. the name of a scored game at sea (a race is shown as "Race from {town}")
 #: scenes/rules/activities.gd
@@ -934,6 +1024,16 @@ msgstr "¡{mira} encontró {thing}! Llévaselo a {who}."
 msgid "No camera."
 msgstr "No hay cámara."
 
+#. a word beside a line over the camera picture, with a swimming dolphin: lifting both hands above the line makes the dolphin swim (keep it short)
+#: scenes/sea/camera_panel.gd
+msgid "Swim"
+msgstr "Nadar"
+
+#. a word beside a higher line over the camera picture, with a leaping dolphin: lifting both hands above it makes the dolphin jump out of the water (keep it short)
+#: scenes/sea/camera_panel.gd
+msgid "Jump"
+msgstr "Saltar"
+
 #: scenes/sea/camera_panel.gd
 msgid "Lie down in front of the camera."
 msgstr "Túmbate delante de la cámara."
@@ -1252,29 +1352,19 @@ msgstr "¡Corre! ¡Le toca a {who}!"
 msgid "{seconds} s, your tags: {tags}"
 msgstr "{seconds} s, pillados: {tags}"
 
+#. How to do it now, in a game of tag: the body's moves ("the Swim line": the line over the camera picture with the word "Swim")
+#: scenes/sea/hud.gd
+msgid "Swim close to someone, then lift both hands over the Swim line to tag them."
+msgstr "Acércate nadando a alguien y levanta las dos manos por encima de la línea «Nadar» para pillarlo."
+
+#. How to do it now, in a game of tag: the body's moves ("the Swim line": the line over the camera picture with the word "Swim")
+#: scenes/sea/hud.gd
+msgid "Swim away from them! Lift one elbow to turn, and both hands to swim fast."
+msgstr "¡Huye nadando! Levanta un codo para girar y las dos manos para nadar rápido."
+
 #: scenes/sea/hud.gd
 msgid "{metres} m"
 msgstr "{metres} m"
-
-#: scenes/sea/hud.gd
-msgid "For {name}: the second player picks"
-msgstr "Para {name}: elige el segundo jugador"
-
-#: scenes/sea/hud.gd
-msgid "← lift your right elbow"
-msgstr "← levanta el codo derecho"
-
-#: scenes/sea/hud.gd
-msgid "lift your left elbow →"
-msgstr "levanta el codo izquierdo →"
-
-#: scenes/sea/hud.gd
-msgid "A superman says yes."
-msgstr "Un superman dice que sí."
-
-#: scenes/sea/hud.gd
-msgid "A superman swims on."
-msgstr "Un superman sigue nadando."
 
 #: scenes/sea/hud.gd
 msgid "Breathe in"
@@ -1344,6 +1434,26 @@ msgstr "Misiones disponibles"
 #: scenes/sea/hud_systems.gd
 msgid "Wave ride {seconds} s"
 msgstr "Surf de olas {seconds} s"
+
+#: scenes/sea/hud_talk.gd
+msgid "For {name}: the second player picks"
+msgstr "Para {name}: elige el segundo jugador"
+
+#: scenes/sea/hud_talk.gd
+msgid "← lift your right elbow"
+msgstr "← levanta el codo derecho"
+
+#: scenes/sea/hud_talk.gd
+msgid "lift your left elbow →"
+msgstr "levanta el codo izquierdo →"
+
+#: scenes/sea/hud_talk.gd
+msgid "A superman says yes."
+msgstr "Un superman dice que sí."
+
+#: scenes/sea/hud_talk.gd
+msgid "A superman swims on."
+msgstr "Un superman sigue nadando."
 
 #. the words at the two ends of a slider that changes how the player's dolphin looks
 #: scenes/start/dolphin_maker.gd
@@ -1602,8 +1712,8 @@ msgstr "Cargando los modelos..."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/01_the_first_stroke.tres
-msgid "Swim out to Nona."
-msgstr "Nada hasta Nona."
+msgid "Swim out to Nona. The arrow shows where she is."
+msgstr "Nada hasta Nona. La flecha te muestra dónde está."
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother) when this part of the mission is done.
 #: data/missions/01_the_first_stroke.tres
@@ -1622,18 +1732,28 @@ msgstr "¡Buenos días, {mira}! Hoy nadas sin ayuda."
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/01_the_first_stroke.tres
-msgid "Lift your chest, and your tail beats. Lift it once, and glide."
-msgstr "Levanta el pecho y tu cola da un golpe. Levántalo una vez y planea."
+msgid "See the line with the word Swim on the camera picture? Lift your chest and both hands over it, then down again: that is one stroke."
+msgstr "¿Ves la línea con la palabra «Nadar» en la imagen de la cámara? Levanta el pecho y las dos manos por encima y bájalos otra vez: eso es una brazada."
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/01_the_first_stroke.tres
-msgid "Lift one elbow higher, and you turn. Swim out to Nona!"
-msgstr "Levanta más un codo y giras. ¡Nada hasta Nona!"
+msgid "After a stroke you glide. One stroke every few seconds keeps you swimming."
+msgstr "Después de una brazada, planeas. Una brazada cada pocos segundos te mantiene nadando."
+
+#. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
+#: data/missions/01_the_first_stroke.tres
+msgid "To turn, lift one elbow higher than the other. Now swim out to Nona: the arrow shows you where she is!"
+msgstr "Para girar, levanta un codo más alto que el otro. Ahora nada hasta Nona: ¡la flecha te muestra dónde está!"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/02_left_fin_right_fin.tres
-msgid "Follow Nona around the harbour."
-msgstr "Sigue a Nona alrededor del puerto."
+msgid "Swim right behind Nona around the harbour. Turn when she turns."
+msgstr "Nada justo detrás de Nona alrededor del puerto. Gira cuando ella gire."
+
+#. How to do it now, shown under what to do: the body's moves ("the Swim line", "the Jump line": the lines over the camera picture).
+#: data/missions/02_left_fin_right_fin.tres
+msgid "When Nona turns right, lift your left elbow. When she turns left, lift your right elbow."
+msgstr "Cuando Nona gire a la derecha, levanta el codo izquierdo. Cuando gire a la izquierda, levanta el codo derecho."
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother) when this part of the mission is done.
 #: data/missions/02_left_fin_right_fin.tres
@@ -1647,18 +1767,28 @@ msgstr "Aleta izquierda, aleta derecha"
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother), offering the mission.
 #: data/missions/02_left_fin_right_fin.tres
-msgid "A dolphin must turn as well as she swims."
-msgstr "Un delfín debe girar tan bien como nada."
+msgid "A good dolphin can turn, not only swim fast. Left fin, right fin!"
+msgstr "Un buen delfín sabe girar, no solo nadar rápido. ¡Aleta izquierda, aleta derecha!"
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother), offering the mission.
 #: data/missions/02_left_fin_right_fin.tres
-msgid "Follow me around the harbour, and keep close!"
-msgstr "¡Sígueme alrededor del puerto, y no te separes!"
+msgid "Your elbows are your fins. Lift your left elbow, and you turn right. Lift your right elbow, and you turn left."
+msgstr "Tus codos son tus aletas. Levanta el codo izquierdo y giras a la derecha. Levanta el codo derecho y giras a la izquierda."
+
+#. Said by nona (Nona, a female dolphin, Mira's grandmother), offering the mission.
+#: data/missions/02_left_fin_right_fin.tres
+msgid "Now follow me once around the harbour. Stay right behind me, and turn when I turn!"
+msgstr "Ahora sígueme una vez alrededor del puerto. ¡Quédate justo detrás de mí y gira cuando yo gire!"
+
+#. Said by nona (Nona, a female dolphin, Mira's grandmother), offering the mission.
+#: data/missions/02_left_fin_right_fin.tres
+msgid "If you fall behind, I wait for you. When we are round, you are done."
+msgstr "Si te quedas atrás, te espero. Cuando demos la vuelta entera, habrás terminado."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/03_your_first_fish.tres
-msgid "Catch mullets in Rovenska: {caught} of {count}."
-msgstr "Atrapa mújoles en Rovenska: {caught} de {count}."
+msgid "Catch mullets in the bay of Rovenska: {caught} of {count}."
+msgstr "Atrapa mújoles en la bahía de Rovenska: {caught} de {count}."
 
 #. Said by luna (Luna, a female dolphin, Mira's mother) when this part of the mission is done.
 #: data/missions/03_your_first_fish.tres
@@ -1667,8 +1797,8 @@ msgstr "¡Tres mújoles! Nunca pasarás hambre, {mira}."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/03_your_first_fish.tres
-msgid "Bring the news to Luna."
-msgstr "Lleva la noticia a Luna."
+msgid "Swim back to Luna and tell her."
+msgstr "Vuelve nadando con Luna y cuéntaselo."
 
 #. The title of a mission.
 #: data/missions/03_your_first_fish.tres
@@ -1682,13 +1812,23 @@ msgstr "Te está entrando hambre, se nota."
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/03_your_first_fish.tres
-msgid "The mullets graze in the bay of Rovenska. Swim behind one and lunge: lift your chest when you are close!"
-msgstr "Los mújoles comen en la bahía de Rovenska. Nada detrás de uno y lánzate: ¡levanta el pecho cuando estés cerca!"
+msgid "The mullets graze in the bay of Rovenska. Follow the arrow there."
+msgstr "Los mújoles comen en la bahía de Rovenska. Sigue la flecha hasta allí."
+
+#. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
+#: data/missions/03_your_first_fish.tres
+msgid "Swim right behind a mullet. When you are close, lift both hands over the Swim line: you lunge and catch it!"
+msgstr "Nada justo detrás de un mújol. Cuando estés cerca, levanta las dos manos por encima de la línea «Nadar»: ¡te lanzas y lo atrapas!"
+
+#. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
+#: data/missions/03_your_first_fish.tres
+msgid "Catch three, then come back and tell me."
+msgstr "Atrapa tres, y luego vuelve y cuéntamelo."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/04_youre_it.tres
-msgid "Meet Iva and Toni in front of the harbour."
-msgstr "Ve con Iva y Toni delante del puerto."
+msgid "Swim to Iva and Toni in front of the harbour. The game starts there."
+msgstr "Nada hasta Iva y Toni delante del puerto. El juego empieza allí."
 
 #. Said by toni (Toni, a young male dolphin) when this part of the mission is done.
 #: data/missions/04_youre_it.tres
@@ -1702,18 +1842,23 @@ msgstr "¡Te toca!"
 
 #. Said by iva (Iva, a young female dolphin), offering the mission.
 #: data/missions/04_youre_it.tres
-msgid "Hey, {mira}! We're playing tag in front of the harbour."
-msgstr "¡Hola, {mira}! Estamos jugando a pillar delante del puerto."
+msgid "Hey, {mira}! We're playing tag in front of the harbour. Come and play!"
+msgstr "¡Hola, {mira}! Estamos jugando a pillar delante del puerto. ¡Ven a jugar!"
 
 #. Said by iva (Iva, a young female dolphin), offering the mission.
 #: data/missions/04_youre_it.tres
-msgid "Whoever is it chases the others. Lunge close to someone to tag them!"
-msgstr "Al que le toca persigue a los demás. ¡Lánzate cerca de alguien para pillarlo!"
+msgid "Whoever is it chases the others. Swim close to someone and lunge: lift both hands over the Swim line. Then they are it!"
+msgstr "Al que le toca persigue a los demás. Acércate a alguien y lánzate: levanta las dos manos por encima de la línea «Nadar». ¡Y entonces le toca al que pillaste!"
+
+#. Said by iva (Iva, a young female dolphin), offering the mission.
+#: data/missions/04_youre_it.tres
+msgid "When you are not it, swim away fast and turn a lot!"
+msgstr "Cuando no te toque, ¡huye rápido y gira mucho!"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/05_koras_meadow.tres
-msgid "Lead Kora to the seagrass near Ilovik. Wait for her!"
-msgstr "Lleva a Kora a las praderas marinas cerca de Ilovik. ¡Espérala!"
+msgid "Lead Kora to the seagrass near Ilovik. She is slow: wait for her!"
+msgstr "Lleva a Kora a las praderas marinas cerca de Ilovik. Es lenta: ¡espérala!"
 
 #. Said by kora (Kora, an old female loggerhead turtle) when this part of the mission is done.
 #: data/missions/05_koras_meadow.tres
@@ -1742,13 +1887,13 @@ msgstr "Cada verano como en una pradera marina cerca de Ilovik, pero este año n
 
 #. Said by kora (Kora, an old female loggerhead turtle), offering the mission.
 #: data/missions/05_koras_meadow.tres
-msgid "Will you lead me there? Slowly, please."
-msgstr "¿Me llevas hasta allí? Despacio, por favor."
+msgid "Will you lead me there? Swim ahead of me, slowly, and wait when I fall behind."
+msgstr "¿Me llevas hasta allí? Nada delante de mí, despacio, y espera cuando me quede atrás."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/06_where_is_pipo.tres
-msgid "Find Pipo out in the channel: listen for his whistle."
-msgstr "Encuentra a Pipo en el canal: escucha su silbido."
+msgid "Find Pipo out in the channel: swim towards his whistle."
+msgstr "Encuentra a Pipo en el canal: nada hacia su silbido."
 
 #. Said by pipo (Pipo, a male calf) when this part of the mission is done.
 #: data/missions/06_where_is_pipo.tres
@@ -1756,9 +1901,9 @@ msgid "I was only chasing the little fish!"
 msgstr "¡Solo perseguía a los pececitos!"
 
 #. What to do now (shown on the screen during the mission).
-#: data/missions/06_where_is_pipo.tres data/missions/errand_pipo_and_the_seahorse.tres
-msgid "Bring Pipo back to Mara."
-msgstr "Lleva a Pipo de vuelta con Mara."
+#: data/missions/06_where_is_pipo.tres
+msgid "Bring Pipo back to Mara. He follows you: wait for him."
+msgstr "Lleva a Pipo de vuelta con Mara. Te sigue: espéralo."
 
 #. Said by mara (Mara, a female dolphin, Pipo's mother) when this part of the mission is done.
 #: data/missions/06_where_is_pipo.tres
@@ -1777,8 +1922,13 @@ msgstr "¡{mira}, mi Pipo se ha vuelto a escapar! Alguien lo vio en el canal, pe
 
 #. Said by mara (Mara, a female dolphin, Pipo's mother), offering the mission.
 #: data/missions/06_where_is_pipo.tres
-msgid "Listen for his whistle, and bring him home!"
-msgstr "¡Escucha su silbido y tráelo a casa!"
+msgid "You cannot see him from far away. Listen for his whistle: the rings on the screen show where it comes from."
+msgstr "Desde lejos no lo puedes ver. Escucha su silbido: los círculos de la pantalla muestran de dónde viene."
+
+#. Said by mara (Mara, a female dolphin, Pipo's mother), offering the mission.
+#: data/missions/06_where_is_pipo.tres
+msgid "Find him, and bring him home to me!"
+msgstr "¡Encuéntralo y tráemelo a casa!"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/07_the_yellow_boat.tres
@@ -1787,8 +1937,8 @@ msgstr "Nada hasta el barco amarillo."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/07_the_yellow_boat.tres
-msgid "Swim beside the yellow boat: {seconds} s more."
-msgstr "Nada junto al barco amarillo: {seconds} s más."
+msgid "Stay right beside the yellow boat: {seconds} s more."
+msgstr "Quédate justo al lado del barco amarillo: {seconds} s más."
 
 #. Said by yellow_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/07_the_yellow_boat.tres
@@ -1808,13 +1958,13 @@ msgstr "¡Hola, pequeño delfín! Contamos los delfines de Lošinj y fotografiam
 
 #. Said by yellow_boat (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
 #: data/missions/07_the_yellow_boat.tres
-msgid "Every fin has its own nicks. Swim beside us for a while, so we can photograph yours!"
-msgstr "Cada aleta tiene sus propias muescas. ¡Nada a nuestro lado un rato para que podamos fotografiar la tuya!"
+msgid "Every fin has its own nicks. Swim right beside our boat for a while, so we can photograph yours!"
+msgstr "Cada aleta tiene sus propias muescas. ¡Nada justo al lado de nuestro barco un rato para que podamos fotografiar la tuya!"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/08_bura.tres
-msgid "Find the calves out in the channel and lead them behind the breakwater of Rovenska."
-msgstr "Encuentra a las crías en el canal y llévalas detrás del rompeolas de Rovenska."
+msgid "Swim to the calves in the channel, then lead them behind the breakwater of Rovenska."
+msgstr "Nada hasta las crías del canal y luego llévalas detrás del rompeolas de Rovenska."
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother) when this part of the mission is done.
 #: data/missions/08_bura.tres
@@ -1828,8 +1978,13 @@ msgstr "¿Notas lo frío que está el aire? La bura viene de las montañas."
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother), offering the mission.
 #: data/missions/08_bura.tres
-msgid "The calves are playing out in the channel! Bring them behind the breakwater of Rovenska, where the wind cannot reach. Quickly, but keep them together!"
-msgstr "¡Las crías están jugando en el canal! Llévalas detrás del rompeolas de Rovenska, donde no llega el viento. ¡Rápido, pero mantenlas juntas!"
+msgid "The calves are playing out in the channel! Swim to them: when you are close, they follow you."
+msgstr "¡Las crías están jugando en el canal! Nada hasta ellas: cuando estés cerca, te seguirán."
+
+#. Said by nona (Nona, a female dolphin, Mira's grandmother), offering the mission.
+#: data/missions/08_bura.tres
+msgid "Then lead them behind the breakwater of Rovenska, where the wind cannot reach. Quickly, but keep them together!"
+msgstr "Luego llévalas detrás del rompeolas de Rovenska, donde no llega el viento. ¡Rápido, pero mantenlas juntas!"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/09_the_first_shark.tres
@@ -1853,13 +2008,18 @@ msgstr "Un tiburón azul ha llegado de mar abierto. Da vueltas alrededor de las 
 
 #. Said by brko (Brko, a male dolphin), offering the mission.
 #: data/missions/09_the_first_shark.tres
-msgid "Never go at its jaws! Ram it from the side, where the light shows. Three times, and it leaves."
-msgstr "¡Nunca vayas hacia su boca! Embístelo de lado, donde se ve la luz. Tres veces, y se irá."
+msgid "Never go at its jaws! Swim at its side, and when you are close, lift both hands over the Swim line: you ram it."
+msgstr "¡Nunca vayas hacia su boca! Nada hacia su costado y, cuando estés cerca, levanta las dos manos por encima de la línea «Nadar»: lo embistes."
+
+#. Said by brko (Brko, a male dolphin), offering the mission.
+#: data/missions/09_the_first_shark.tres
+msgid "Ram it three times, and it swims away."
+msgstr "Embístelo tres veces y se irá."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/10_jegis_cave.tres
-msgid "Swim into Jegi's cave and find her in the dark. Click to hear the walls!"
-msgstr "Entra nadando en la cueva de Jegi y encuéntrala en la oscuridad. ¡Haz chasquidos para oír las paredes!"
+msgid "Swim into Jegi's cave and find her at its end, in the dark."
+msgstr "Entra nadando en la cueva de Jegi y encuéntrala al fondo, en la oscuridad."
 
 #. Said by jegi (Jegi, an old female conger eel) when this part of the mission is done.
 #: data/missions/10_jegis_cave.tres
@@ -1878,8 +2038,8 @@ msgstr "Y dile que las merluzas han vuelto a las aguas profundas. Ella lo entend
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/10_jegis_cave.tres
-msgid "Bring Jegi's news to Kora."
-msgstr "Lleva las noticias de Jegi a Kora."
+msgid "Swim back to Kora and tell her Jegi's news."
+msgstr "Vuelve nadando con Kora y cuéntale las noticias de Jegi."
 
 #. Said by kora (Kora, an old female loggerhead turtle) when this part of the mission is done.
 #: data/missions/10_jegis_cave.tres
@@ -1901,10 +2061,15 @@ msgstr "Mi vieja amiga Jegi, el congrio, vive en una cueva de la costa exterior.
 msgid "She has not sent me a word all spring. Will you find her and bring me her news?"
 msgstr "No me ha mandado ni una palabra en toda la primavera. ¿La encuentras y me traes noticias suyas?"
 
+#. Said by kora (Kora, an old female loggerhead turtle), offering the mission.
+#: data/missions/10_jegis_cave.tres
+msgid "Her cave is dark inside. Lift both hands over the Swim line, and you click: the echoes light up the walls."
+msgstr "Su cueva está oscura por dentro. Levanta las dos manos por encima de la línea «Nadar» y haces chasquidos: los ecos iluminan las paredes."
+
 #. What to do now (shown on the screen during the mission).
 #: data/missions/11_the_ghost_net.tres
-msgid "Find the lost net drifting off the south cape."
-msgstr "Encuentra la red perdida que flota frente al cabo sur."
+msgid "Find the lost net off the south cape: swim towards the rings."
+msgstr "Encuentra la red perdida frente al cabo sur: nada hacia los círculos."
 
 #. Said by the narrator (nobody) when this part of the mission is done.
 #: data/missions/11_the_ghost_net.tres
@@ -1913,8 +2078,8 @@ msgstr "Ahí está: una red perdida, a la deriva. ¡Una tortuga podría quedar a
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/11_the_ghost_net.tres
-msgid "Lead the yellow boat to the net."
-msgstr "Lleva al barco amarillo hasta la red."
+msgid "Lead the yellow boat to the net. Wait when it falls behind."
+msgstr "Lleva al barco amarillo hasta la red. Espera cuando se quede atrás."
 
 #. Said by yellow_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/11_the_ghost_net.tres
@@ -1938,8 +2103,8 @@ msgstr "¡Encuéntrala y llévanos hasta ella para que podamos sacarla!"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/12_the_great_shoal.tres
-msgid "Herd the sardines to the pod, at the mouth of the harbour of Veli Lošinj."
-msgstr "Lleva las sardinas hasta la manada, en la entrada del puerto de Veli Lošinj."
+msgid "Swim behind the sardines and push them to the pod, at the mouth of the harbour of Veli Lošinj."
+msgstr "Nada detrás de las sardinas y empújalas hacia la manada, en la entrada del puerto de Veli Lošinj."
 
 #. Said by brko (Brko, a male dolphin) when this part of the mission is done.
 #: data/missions/12_the_great_shoal.tres
@@ -1963,8 +2128,8 @@ msgstr "Lo llevamos juntos hasta la manada: ¡rodéalo por detrás y empújalo h
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/13_two_sharks.tres
-msgid "Guard the calves: {chased} of {sharks} sharks chased off."
-msgstr "Protege a las crías: {chased} de {sharks} {sharks|tiburón ahuyentado|tiburones ahuyentados}."
+msgid "Guard the calves: ram each shark from the side. {chased} of {sharks} chased off."
+msgstr "Protege a las crías: embiste a cada tiburón de lado. {chased} de {sharks} {sharks|ahuyentado|ahuyentados}."
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother) when this part of the mission is done.
 #: data/missions/13_two_sharks.tres
@@ -1988,8 +2153,8 @@ msgstr "¡Protege a las crías delante del puerto!"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/14_nonas_whistle.tres
-msgid "Whistle the pod together: {called} of {groups} bays."
-msgstr "Reúne a la manada con tu silbido: {called} de {groups} {groups|bahía|bahías}."
+msgid "Swim to every bay and call the dolphins there: {called} of {groups} bays."
+msgstr "Nada a cada bahía y llama a los delfines de allí: {called} de {groups} {groups|bahía|bahías}."
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother) when this part of the mission is done.
 #: data/missions/14_nonas_whistle.tres
@@ -2018,8 +2183,8 @@ msgstr "Nada a cada bahía y reúnelos con tu silbido; luego llévalos a casa."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/15_news_from_the_south.tres
-msgid "Ask the gull of Susak about the Kornati."
-msgstr "Pregunta a la gaviota de Susak por las Kornati."
+msgid "Swim to the gull of Susak and ask her about the Kornati."
+msgstr "Nada hasta la gaviota de Susak y pregúntale por las Kornati."
 
 #. Said by gull (the gull, a female gull) when this part of the mission is done.
 #: data/missions/15_news_from_the_south.tres
@@ -2113,8 +2278,8 @@ msgstr "Detrás de una estrecha cresta de piedra hay un lago más salado que el 
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/17_empty_telascica.tres data/missions/33_the_hungry_ones.tres data/missions/37_the_net_in_the_passage.tres
-msgid "Tell Stina."
-msgstr "Cuéntaselo a Stina."
+msgid "Swim back to Stina and tell her."
+msgstr "Vuelve nadando con Stina y cuéntaselo."
 
 #. Said by stina (Stina, a female dolphin who leads the Kornati pod) when this part of the mission is done.
 #: data/missions/17_empty_telascica.tres
@@ -2198,8 +2363,8 @@ msgstr "¡Ahí está tu muesca! El barco amarillo también la tiene en su libro.
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/19_the_green_boat.tres
-msgid "Tell them about the empty bay."
-msgstr "Háblales de la bahía vacía."
+msgid "Swim to the green boat and tell the rangers about the empty bay."
+msgstr "Nada hasta el barco verde y háblales a los guardas de la bahía vacía."
 
 #. Said by ranger_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/19_the_green_boat.tres
@@ -2229,8 +2394,8 @@ msgstr "Atrapa doradas junto a Levrnaka: {caught} de {count}."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/20_the_shags_of_the_kornati.tres
-msgid "Show Vranka."
-msgstr "Enséñaselas a Vranka."
+msgid "Swim to Vranka and show her your catch."
+msgstr "Nada hasta Vranka y enséñale lo que has pescado."
 
 #. Said by vranka (Vranka, a female shag) when this part of the mission is done.
 #: data/missions/20_the_shags_of_the_kornati.tres
@@ -2374,8 +2539,8 @@ msgstr "¿Por dónde llevas a las crías?"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/24_the_bura_of_the_kornati.tres
-msgid "Tell Stina the calves are safe."
-msgstr "Dile a Stina que las crías están a salvo."
+msgid "Swim to Stina and tell her the calves are safe."
+msgstr "Nada hasta Stina y dile que las crías están a salvo."
 
 #. Said by stina (Stina, a female dolphin who leads the Kornati pod) when this part of the mission is done.
 #: data/missions/24_the_bura_of_the_kornati.tres
@@ -2515,8 +2680,8 @@ msgstr "Los atunes giran al este, entre las islas, y desaparecen hacia la costa.
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/28_the_tuna_pass.tres
-msgid "Tell Stina where the tuna went."
-msgstr "Dile a Stina adónde fueron los atunes."
+msgid "Swim back to Stina and tell her where the tuna went."
+msgstr "Vuelve nadando con Stina y dile adónde fueron los atunes."
 
 #. Said by stina (Stina, a female dolphin who leads the Kornati pod) when this part of the mission is done.
 #: data/missions/28_the_tuna_pass.tres
@@ -2640,8 +2805,8 @@ msgstr "¡Fuera, doradas, fuera! Prueba el agua de aquí: el río dulce flota so
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/31_the_mussel_farmers.tres
-msgid "Ask the farmer why so many fish came this year."
-msgstr "Pregunta al criador por qué vinieron tantos peces este año."
+msgid "Swim to the farmer and ask why so many fish came this year."
+msgstr "Nada hasta el criador y pregúntale por qué vinieron tantos peces este año."
 
 #. Said by mussel_farmer (the mussel farmer, a person (gender not given: avoid gendered forms, else masculine)) when this part of the mission is done.
 #: data/missions/31_the_mussel_farmers.tres
@@ -2825,8 +2990,8 @@ msgstr "¡Justo detrás de ti!"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/35_bodo_up_the_river.tres
-msgid "Wait with Bodo until evening: {seconds} s more."
-msgstr "Espera con Bodo hasta la tarde: {seconds} s más."
+msgid "Stay beside Bodo until evening: {seconds} s more."
+msgstr "Quédate al lado de Bodo hasta la tarde: {seconds} s más."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/35_bodo_up_the_river.tres
@@ -2890,8 +3055,8 @@ msgstr "Un paso estrecho entre dos islas. En la orilla están las piedras de una
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/36_what_the_fish_say.tres
-msgid "Tell Kirnja."
-msgstr "Cuéntaselo a Kirnja."
+msgid "Swim to Kirnja and tell him."
+msgstr "Nada hasta Kirnja y cuéntaselo."
 
 #. Said by kirnja (Kirnja, an old male grouper) when this part of the mission is done.
 #: data/missions/36_what_the_fish_say.tres
@@ -3005,8 +3170,8 @@ msgstr "Pero si la medusa estaba justo ahí... ay. ¡Ay! ¡Una red! Volveré a c
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/40_the_shags_watch.tres
-msgid "Tell Vranka that Lada is safe."
-msgstr "Dile a Vranka que Lada está a salvo."
+msgid "Swim to Vranka and tell her that Lada is safe."
+msgstr "Nada hasta Vranka y dile que Lada está a salvo."
 
 #. Said by vranka (Vranka, a female shag) when this part of the mission is done.
 #: data/missions/40_the_shags_watch.tres
@@ -3240,8 +3405,8 @@ msgstr "Descansa en las Kornati por el camino. Stina se alegrará de verte."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/48_the_fishermen_of_komiza.tres
-msgid "Sail with the falkuša: {seconds} s more."
-msgstr "Navega con la falkuša: {seconds} s más."
+msgid "Swim beside the falkuša: {seconds} s more."
+msgstr "Nada al lado de la falkuša: {seconds} s más."
 
 #. Said by komiza_falkusa (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/48_the_fishermen_of_komiza.tres
@@ -3275,8 +3440,8 @@ msgstr "Una isla de piedras negras y redondas, no blancas como todas las demás.
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/49_the_black_island.tres
-msgid "Listen for Val's family around Brusnik."
-msgstr "Escucha por si oyes a la familia de Val alrededor de Brusnik."
+msgid "Swim to Brusnik and listen for Val's family."
+msgstr "Nada hasta Brusnik y escucha por si oyes a la familia de Val."
 
 #. Said by val (Val, a young male striped dolphin) when this part of the mission is done.
 #: data/missions/49_the_black_island.tres
@@ -3310,8 +3475,8 @@ msgstr "Uno gris del norte y uno a rayas de las profundidades. El mar está llen
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/50_bonaca.tres
-msgid "Ask Bonaca about Val's family."
-msgstr "Pregunta a Bonaca por la familia de Val."
+msgid "Swim to Bonaca and ask her about Val's family."
+msgstr "Nada hasta Bonaca y pregúntale por la familia de Val."
 
 #. Said by bonaca (Bonaca, a female dolphin who leads the pod of the far islands) when this part of the mission is done.
 #: data/missions/50_bonaca.tres
@@ -3366,8 +3531,8 @@ msgstr "Viene gente de todo el mundo a verla. ¡Tú puedes entrar nadando desde 
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/52_the_bear_cave.tres
-msgid "Swim into the Bear Cave and find who breathes in the dark. Click to hear the walls!"
-msgstr "Entra en la Cueva del Oso y encuentra quién respira en la oscuridad. ¡Haz chasquidos para oír las paredes!"
+msgid "Swim into the Bear Cave and find who breathes in the dark."
+msgstr "Entra nadando en la Cueva del Oso y encuentra quién respira en la oscuridad."
 
 #. Said by medi (Medi, a female Mediterranean monk seal (not a fish)) when this part of the mission is done.
 #: data/missions/52_the_bear_cave.tres
@@ -3376,8 +3541,8 @@ msgstr "¿Quién anda ahí? ¡Vete! ...Ah. Un delfín. Los delfines no hacen da�
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/52_the_bear_cave.tres
-msgid "Tell Val who it was."
-msgstr "Cuéntale a Val quién era."
+msgid "Swim to Val and tell him who it was."
+msgstr "Nada hasta Val y cuéntale quién era."
 
 #. Said by val (Val, a young male striped dolphin) when this part of the mission is done.
 #: data/missions/52_the_bear_cave.tres
@@ -3426,8 +3591,8 @@ msgstr "Tengo hambre y no me gusta salir de día. ¿Me traerías dos merluzas de
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/54_the_secret_of_the_bear_cave.tres
-msgid "Swim to Medi and think."
-msgstr "Nada hasta Medi y piénsalo."
+msgid "Swim to Medi, and think about what is best for her."
+msgstr "Nada hasta Medi y piensa qué es lo mejor para ella."
 
 #. Said by medi (Medi, a female Mediterranean monk seal (not a fish)) when this part of the mission is done.
 #: data/missions/54_the_secret_of_the_bear_cave.tres
@@ -3496,8 +3661,8 @@ msgstr "Hecho. Doce boyas y un cartel en la orilla. Medi tendrá su tranquilidad
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/55_the_quiet_line.tres
-msgid "Tell Medi."
-msgstr "Cuéntaselo a Medi."
+msgid "Swim to Medi and tell her."
+msgstr "Nada hasta Medi y cuéntaselo."
 
 #. Said by medi (Medi, a female Mediterranean monk seal (not a fish)) when this part of the mission is done.
 #: data/missions/55_the_quiet_line.tres
@@ -3586,8 +3751,8 @@ msgstr "Nada mar adentro hasta la isla lejana de Svetac."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/58_the_falcons_of_svetac.tres
-msgid "Ask the falcon Sokolica."
-msgstr "Pregunta a Sokolica, la halcona."
+msgid "Swim to the falcon Sokolica and ask her."
+msgstr "Nada hasta Sokolica, la halcona, y pregúntale."
 
 #. Said by sokolica (Sokolica, a female falcon) when this part of the mission is done.
 #: data/missions/58_the_falcons_of_svetac.tres
@@ -3616,8 +3781,8 @@ msgstr "Sigue a Val hasta el mar profundo."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/59_vals_family.tres
-msgid "Listen for Val's family in the deep sea."
-msgstr "Escucha por si oyes a la familia de Val en el mar profundo."
+msgid "Find Val's family in the deep sea: swim towards their whistles."
+msgstr "Encuentra a la familia de Val en el mar profundo: nada hacia sus silbidos."
 
 #. Said by the narrator (nobody) when this part of the mission is done.
 #: data/missions/59_vals_family.tres
@@ -3626,8 +3791,8 @@ msgstr "Decenas de delfines listados, saltando muy alto fuera del agua. Uno de e
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/59_vals_family.tres
-msgid "Swim Val to his family."
-msgstr "Lleva a Val nadando con su familia."
+msgid "Lead Val to his family."
+msgstr "Lleva a Val con su familia."
 
 #. Said by val_pod (Val's family, striped dolphins (several; we)) when this part of the mission is done.
 #: data/missions/59_vals_family.tres
@@ -3939,8 +4104,8 @@ msgstr "La luz entra por el agujero del techo y cae sobre un agua muy azul. Pero
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/67_odysseus_cave.tres
-msgid "Tell the rangers."
-msgstr "Cuéntaselo a los guardas."
+msgid "Swim to the rangers and tell them."
+msgstr "Nada hasta los guardas y cuéntaselo."
 
 #. Said by mljet_rangers (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/67_odysseus_cave.tres
@@ -4000,8 +4165,8 @@ msgstr "Una tortuga boba joven se metió entre nuestras cuerdas y no encuentra l
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/69_the_carrack.tres
-msgid "Sail round Lokrum with the carrack: {seconds} s more."
-msgstr "Navega alrededor de Lokrum con la carraca: {seconds} s más."
+msgid "Swim beside the carrack round Lokrum: {seconds} s more."
+msgstr "Nada al lado de la carraca alrededor de Lokrum: {seconds} s más."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/69_the_carrack.tres
@@ -4101,8 +4266,8 @@ msgstr "Nada con Pero desde el puerto viejo hasta el lado tranquilo de Lokrum."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/72_lokrum.tres
-msgid "Rest with Pero: {seconds} s more."
-msgstr "Descansa con Pero: {seconds} s más."
+msgid "Stay beside Pero and rest: {seconds} s more."
+msgstr "Quédate al lado de Pero y descansa: {seconds} s más."
 
 #. Said by pero (Pero, a young male dolphin, Bonaca's son) when this part of the mission is done.
 #: data/missions/72_lokrum.tres
@@ -4251,8 +4416,8 @@ msgstr "Las crías copian todo lo que haces. Pipo salta como tú, Lina gira como
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/77_the_winter_sardines.tres
-msgid "Ask the gull of Susak."
-msgstr "Pregunta a la gaviota de Susak."
+msgid "Swim to the gull of Susak and ask her."
+msgstr "Nada hasta la gaviota de Susak y pregúntale."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/77_the_winter_sardines.tres
@@ -4331,8 +4496,8 @@ msgstr "¿Qué nos dices, {mira}?"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/78_the_elders_quarrel.tres
-msgid "Tell Grom, and let him take it to Vela."
-msgstr "Díselo a Grom, y que él se lo lleve a Vela."
+msgid "Swim to Grom and tell him, so that he can take it to Vela."
+msgstr "Nada hasta Grom y cuéntaselo, para que él se lo lleve a Vela."
 
 #. Said by grom (Grom, a male dolphin who leads the far pod) when this part of the mission is done.
 #: data/missions/78_the_elders_quarrel.tres
@@ -4476,8 +4641,8 @@ msgstr "¿Dónde pasa la manada el verano?"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/82_the_summer_route.tres
-msgid "Tell your mother."
-msgstr "Cuéntaselo a tu madre."
+msgid "Swim to your mother and tell her."
+msgstr "Nada hasta tu madre y cuéntaselo."
 
 #. Said by luna (Luna, a female dolphin, Mira's mother) when this part of the mission is done.
 #: data/missions/82_the_summer_route.tres
@@ -4701,8 +4866,8 @@ msgstr "Encuentra nacras vivas en Telašćica: {picked} de {count}."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_count_the_pen_shells.tres
-msgid "Tell the green boat where they are."
-msgstr "Dile al barco verde dónde están."
+msgid "Swim to the green boat and tell the rangers where they are."
+msgstr "Nada hasta el barco verde y diles a los guardas dónde están."
 
 #. Said by ranger_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_count_the_pen_shells.tres
@@ -4981,8 +5146,8 @@ msgstr "¡Langostas! Una familia entera, andando con sus diez patas."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_jegis_new_neighbour.tres
-msgid "Tell Jegi."
-msgstr "Cuéntaselo a Jegi."
+msgid "Swim to Jegi and tell her."
+msgstr "Nada hasta Jegi y cuéntaselo."
 
 #. Said by jegi (Jegi, an old female conger eel) when this part of the mission is done.
 #: data/missions/errand_jegis_new_neighbour.tres
@@ -5091,8 +5256,8 @@ msgstr "Quien dirige la caza tiene que ser rápido. A ver si puedes seguirme. ¡
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_kirnjas_cave.tres
-msgid "Find the old lamp in the cave under the cliffs. Click to hear the walls!"
-msgstr "Encuentra la vieja lámpara en la cueva bajo los acantilados. ¡Haz chasquidos para oír las paredes!"
+msgid "Find the old lamp in the dark cave under the cliffs."
+msgstr "Encuentra la vieja lámpara en la cueva oscura bajo los acantilados."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_kirnjas_cave.tres
@@ -5151,8 +5316,8 @@ msgstr "¡No hemos tocado ni una! Se rodean, no se atraviesan. Me acordaré."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_lina_through_the_jellies.tres
-msgid "Tell Iva Lina is home."
-msgstr "Dile a Iva que Lina está en casa."
+msgid "Swim to Iva and tell her that Lina is home."
+msgstr "Nada hasta Iva y dile que Lina está en casa."
 
 #. Said by iva (Iva, a young female dolphin) when this part of the mission is done.
 #: data/missions/errand_lina_through_the_jellies.tres
@@ -5366,8 +5531,8 @@ msgstr "Nada hasta Ilovik y mira quién hay en el canal."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_news_from_ilovik.tres
-msgid "Tell Kora the news."
-msgstr "Cuéntale las noticias a Kora."
+msgid "Swim to Kora and tell her the news."
+msgstr "Nada hasta Kora y cuéntale las noticias."
 
 #. Said by kora (Kora, an old female loggerhead turtle) when this part of the mission is done.
 #: data/missions/errand_news_from_ilovik.tres
@@ -5461,8 +5626,8 @@ msgstr "Encuentra la gran nacra en la pradera de Čikat."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_okis_pen_shell.tres
-msgid "Tell Oki you found it."
-msgstr "Dile a Oki que la encontraste."
+msgid "Swim to Oki and tell her you found it."
+msgstr "Nada hasta Oki y dile que la encontraste."
 
 #. Said by oki (Oki, a female octopus) when this part of the mission is done.
 #: data/missions/errand_okis_pen_shell.tres
@@ -5568,6 +5733,11 @@ msgstr "Lleva a Pipo a la pradera junto a Ilovik."
 #: data/missions/errand_pipo_and_the_seahorse.tres
 msgid "There it is! It's holding on with its tail, like I hold on to Mama."
 msgstr "¡Ahí está! Se agarra con la cola, como yo me agarro a mamá."
+
+#. What to do now (shown on the screen during the mission).
+#: data/missions/errand_pipo_and_the_seahorse.tres
+msgid "Bring Pipo back to Mara."
+msgstr "Lleva a Pipo de vuelta con Mara."
 
 #. Said by mara (Mara, a female dolphin, Pipo's mother) when this part of the mission is done.
 #: data/missions/errand_pipo_and_the_seahorse.tres
@@ -5751,8 +5921,8 @@ msgstr "Encuentra caballitos de mar en la pradera de Čikat: {picked} de {count}
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_seahorse_count.tres data/missions/errand_the_buoy_line_holds.tres
-msgid "Tell the yellow boat."
-msgstr "Cuéntaselo al barco amarillo."
+msgid "Swim to the yellow boat and tell them."
+msgstr "Nada hasta el barco amarillo y cuéntaselo."
 
 #. Said by yellow_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_seahorse_count.tres
@@ -6051,8 +6221,8 @@ msgstr "Donde había una vasija, hay más. Unos buzos vieron una lamparita de ba
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_the_coral_of_zlarin.tres
-msgid "Swim through the coral cave of Zlarin. Click to see!"
-msgstr "Atraviesa nadando la cueva del coral de Zlarin. ¡Haz chasquidos para ver!"
+msgid "Swim through the dark coral cave of Zlarin, to its end."
+msgstr "Atraviesa nadando la oscura cueva del coral de Zlarin, hasta el fondo."
 
 #. Said by the narrator (nobody) when this part of the mission is done.
 #: data/missions/errand_the_coral_of_zlarin.tres
@@ -6463,8 +6633,8 @@ msgstr "¡Mis gafas de buceo se hundieron donde anclamos anoche, junto a Pišker
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_the_moray_of_the_walls.tres
-msgid "Ask the gull of the old harbour to carry Murina's message north."
-msgstr "Pide a la gaviota del puerto viejo que lleve el mensaje de Murina al norte."
+msgid "Swim to the gull of the old harbour and ask her to carry Murina's message north."
+msgstr "Nada hasta la gaviota del puerto viejo y pídele que lleve el mensaje de Murina al norte."
 
 #. Said by gull (the gull, a female gull) when this part of the mission is done.
 #: data/missions/errand_the_moray_of_the_walls.tres
@@ -6563,8 +6733,8 @@ msgstr "Nada hasta la boya que escucha, en el canal de Kornat."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_the_sea_microphone.tres
-msgid "Whistle by the buoy: {seconds} s more."
-msgstr "Silba junto a la boya: {seconds} s más."
+msgid "Stay by the buoy and whistle: {seconds} s more."
+msgstr "Quédate junto a la boya y silba: {seconds} s más."
 
 #. Said by ranger_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_the_sea_microphone.tres
@@ -6678,8 +6848,8 @@ msgstr "¿Enfermo? Me estoy calentando al sol. Buceo muy hondo para comer medusa
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_the_sunfish.tres
-msgid "Tell Pero."
-msgstr "Cuéntaselo a Pero."
+msgid "Swim to Pero and tell him."
+msgstr "Nada hasta Pero y cuéntaselo."
 
 #. Said by pero (Pero, a young male dolphin, Bonaca's son) when this part of the mission is done.
 #: data/missions/errand_the_sunfish.tres
@@ -6729,8 +6899,8 @@ msgstr "¡Mar abierto! Huele a medusas y a libertad. Gracias, {mira}."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_the_turtle_hospital.tres
-msgid "Tell the turtle hospital."
-msgstr "Cuéntaselo al hospital de tortugas."
+msgid "Swim to the turtle hospital and tell them."
+msgstr "Nada hasta el hospital de tortugas y cuéntaselo."
 
 #. Said by turtle_hospital (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_the_turtle_hospital.tres
@@ -6995,8 +7165,8 @@ msgstr "¿Dónde cazarán ahora las tres manadas?"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/pod_all_2_the_next_hunt.tres
-msgid "Tell Vela."
-msgstr "Cuéntaselo a Vela."
+msgid "Swim to Vela and tell her."
+msgstr "Nada hasta Vela y cuéntaselo."
 
 #. Said by vela (Vela, a female dolphin who leads the cliff pod) when this part of the mission is done.
 #: data/missions/pod_all_2_the_next_hunt.tres
@@ -7270,8 +7440,8 @@ msgstr "Sigue a Ruža en el viejo juego de la manada del acantilado."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/pod_cliff_6_games_at_osor.tres
-msgid "Then tag, with Ruža and Toni."
-msgstr "Luego a pillar, con Ruža y Toni."
+msgid "Then play tag with Ruža and Toni."
+msgstr "Luego juega a pillar con Ruža y Toni."
 
 #. Said by vela (Vela, a female dolphin who leads the cliff pod) when this part of the mission is done.
 #: data/missions/pod_cliff_6_games_at_osor.tres
@@ -7290,8 +7460,8 @@ msgstr "Cazaste en el mar de Grom. Ahora ven al nuestro: la manada del acantilad
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/pod_cliff_7_the_cliff_pods_gift.tres
-msgid "Meet Vela by Čikat."
-msgstr "Ve a ver a Vela junto a Čikat."
+msgid "Find Vela by Čikat: swim towards her whistle."
+msgstr "Encuentra a Vela junto a Čikat: nada hacia su silbido."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/pod_cliff_7_the_cliff_pods_gift.tres
@@ -7550,8 +7720,8 @@ msgstr "Saca los trozos de la vieja red frente a Unije: {picked} de {count}."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/pod_far_3_the_net_that_took_mali.tres
-msgid "Tell Grom the net is gone."
-msgstr "Dile a Grom que la red ya no está."
+msgid "Swim to Grom and tell him the net is gone."
+msgstr "Nada hasta Grom y dile que la red ya no está."
 
 #. Said by grom (Grom, a male dolphin who leads the far pod) when this part of the mission is done.
 #: data/missions/pod_far_3_the_net_that_took_mali.tres
@@ -7655,8 +7825,8 @@ msgstr "Lleva a Kiša y a Pipo desde Susak hasta la roca de Mali."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/pod_far_7_groms_gift.tres
-msgid "Play Mali's game with Grom and the calves!"
-msgstr "¡Juega al juego de Mali con Grom y las crías!"
+msgid "Play Mali's game: leap with Grom and the calves!"
+msgstr "Juega al juego de Mali: ¡salta con Grom y las crías!"
 
 #. Said by grom (Grom, a male dolphin who leads the far pod) when this part of the mission is done.
 #: data/missions/pod_far_7_groms_gift.tres
@@ -8907,3 +9077,240 @@ msgstr "Vis y Biševo"
 #: data/regions/vis/region.tres
 msgid "The pod of the far islands"
 msgstr "La manada de las islas lejanas"
+
+#~ msgid "Swim into the dark mouth of the cave. Inside, lift both hands over the Swim line: you click, and the walls light up."
+#~ msgstr "Entra nadando en la boca oscura de la cueva. Dentro, levanta las dos manos por encima de la línea «Nadar»: haces chasquidos y las paredes se iluminan."
+
+#~ msgid "Stay close behind. To turn left, lift your right elbow. To turn right, lift your left elbow."
+#~ msgstr "Quédate justo detrás. Para girar a la izquierda, levanta el codo derecho. Para girar a la derecha, levanta el codo izquierdo."
+
+#~ msgid "Swim to each group of dolphins: when you are close, they follow you. Then lead them all home."
+#~ msgstr "Nada hasta cada grupo de delfines: cuando estés cerca, te siguen. Luego llévalos a todos a casa."
+
+#~ msgid "Swim at the shark from the side. When you are close, lift both hands over the Swim line: you ram it."
+#~ msgstr "Nada hacia el tiburón por un lado. Cuando estés cerca, levanta las dos manos por encima de la línea «Nadar»: lo embistes."
+
+#~ msgid "The fish swim away from you. Follow the arrow round behind them, and they swim on to the place."
+#~ msgstr "Los peces se alejan de ti. Sigue la flecha y rodéalos por detrás: así nadan hasta el sitio."
+
+#~ msgid "Swim behind a fish. When you are close, lift both hands over the Swim line: you lunge and catch it."
+#~ msgstr "Nada detrás de un pez. Cuando estés cerca, levanta las dos manos por encima de la línea «Nadar»: te lanzas y lo atrapas."
+
+#~ msgid "Swim to them, and they hold on to you. Then swim slowly where the arrow points: they must keep up."
+#~ msgstr "Nada hasta ellos y se agarran a ti. Luego nada despacio hacia donde señala la flecha: tienen que seguirte el ritmo."
+
+#~ msgid "Swim to the arrow: the game starts there. Lift both hands over the Swim line near someone to tag them."
+#~ msgstr "Nada hasta la flecha: el juego empieza allí. Levanta las dos manos por encima de la línea «Nadar» cerca de alguien para pillarlo."
+
+#~ msgid "Swim out to Nona."
+#~ msgstr "Nada hasta Nona."
+
+#~ msgid "Lift your chest, and your tail beats. Lift it once, and glide."
+#~ msgstr "Levanta el pecho y tu cola da un golpe. Levántalo una vez y planea."
+
+#~ msgid "Lift one elbow higher, and you turn. Swim out to Nona!"
+#~ msgstr "Levanta más un codo y giras. ¡Nada hasta Nona!"
+
+#~ msgid "Follow Nona around the harbour."
+#~ msgstr "Sigue a Nona alrededor del puerto."
+
+#~ msgid "A dolphin must turn as well as she swims."
+#~ msgstr "Un delfín debe girar tan bien como nada."
+
+#~ msgid "Follow me around the harbour, and keep close!"
+#~ msgstr "¡Sígueme alrededor del puerto, y no te separes!"
+
+#~ msgid "Catch mullets in Rovenska: {caught} of {count}."
+#~ msgstr "Atrapa mújoles en Rovenska: {caught} de {count}."
+
+#~ msgid "Bring the news to Luna."
+#~ msgstr "Lleva la noticia a Luna."
+
+#~ msgid "The mullets graze in the bay of Rovenska. Swim behind one and lunge: lift your chest when you are close!"
+#~ msgstr "Los mújoles comen en la bahía de Rovenska. Nada detrás de uno y lánzate: ¡levanta el pecho cuando estés cerca!"
+
+#~ msgid "Meet Iva and Toni in front of the harbour."
+#~ msgstr "Ve con Iva y Toni delante del puerto."
+
+#~ msgid "Hey, {mira}! We're playing tag in front of the harbour."
+#~ msgstr "¡Hola, {mira}! Estamos jugando a pillar delante del puerto."
+
+#~ msgid "Whoever is it chases the others. Lunge close to someone to tag them!"
+#~ msgstr "Al que le toca persigue a los demás. ¡Lánzate cerca de alguien para pillarlo!"
+
+#~ msgid "Lead Kora to the seagrass near Ilovik. Wait for her!"
+#~ msgstr "Lleva a Kora a las praderas marinas cerca de Ilovik. ¡Espérala!"
+
+#~ msgid "Will you lead me there? Slowly, please."
+#~ msgstr "¿Me llevas hasta allí? Despacio, por favor."
+
+#~ msgid "Find Pipo out in the channel: listen for his whistle."
+#~ msgstr "Encuentra a Pipo en el canal: escucha su silbido."
+
+#~ msgid "Listen for his whistle, and bring him home!"
+#~ msgstr "¡Escucha su silbido y tráelo a casa!"
+
+#~ msgid "Swim beside the yellow boat: {seconds} s more."
+#~ msgstr "Nada junto al barco amarillo: {seconds} s más."
+
+#~ msgid "Every fin has its own nicks. Swim beside us for a while, so we can photograph yours!"
+#~ msgstr "Cada aleta tiene sus propias muescas. ¡Nada a nuestro lado un rato para que podamos fotografiar la tuya!"
+
+#~ msgid "Find the calves out in the channel and lead them behind the breakwater of Rovenska."
+#~ msgstr "Encuentra a las crías en el canal y llévalas detrás del rompeolas de Rovenska."
+
+#~ msgid "The calves are playing out in the channel! Bring them behind the breakwater of Rovenska, where the wind cannot reach. Quickly, but keep them together!"
+#~ msgstr "¡Las crías están jugando en el canal! Llévalas detrás del rompeolas de Rovenska, donde no llega el viento. ¡Rápido, pero mantenlas juntas!"
+
+#~ msgid "Never go at its jaws! Ram it from the side, where the light shows. Three times, and it leaves."
+#~ msgstr "¡Nunca vayas hacia su boca! Embístelo de lado, donde se ve la luz. Tres veces, y se irá."
+
+#~ msgid "Swim into Jegi's cave and find her in the dark. Click to hear the walls!"
+#~ msgstr "Entra nadando en la cueva de Jegi y encuéntrala en la oscuridad. ¡Haz chasquidos para oír las paredes!"
+
+#~ msgid "Bring Jegi's news to Kora."
+#~ msgstr "Lleva las noticias de Jegi a Kora."
+
+#~ msgid "Find the lost net drifting off the south cape."
+#~ msgstr "Encuentra la red perdida que flota frente al cabo sur."
+
+#~ msgid "Lead the yellow boat to the net."
+#~ msgstr "Lleva al barco amarillo hasta la red."
+
+#~ msgid "Herd the sardines to the pod, at the mouth of the harbour of Veli Lošinj."
+#~ msgstr "Lleva las sardinas hasta la manada, en la entrada del puerto de Veli Lošinj."
+
+#~ msgid "Guard the calves: {chased} of {sharks} sharks chased off."
+#~ msgstr "Protege a las crías: {chased} de {sharks} {sharks|tiburón ahuyentado|tiburones ahuyentados}."
+
+#~ msgid "Whistle the pod together: {called} of {groups} bays."
+#~ msgstr "Reúne a la manada con tu silbido: {called} de {groups} {groups|bahía|bahías}."
+
+#~ msgid "Ask the gull of Susak about the Kornati."
+#~ msgstr "Pregunta a la gaviota de Susak por las Kornati."
+
+#~ msgid "Tell Stina."
+#~ msgstr "Cuéntaselo a Stina."
+
+#~ msgid "Tell them about the empty bay."
+#~ msgstr "Háblales de la bahía vacía."
+
+#~ msgid "Show Vranka."
+#~ msgstr "Enséñaselas a Vranka."
+
+#~ msgid "Tell Stina the calves are safe."
+#~ msgstr "Dile a Stina que las crías están a salvo."
+
+#~ msgid "Tell Stina where the tuna went."
+#~ msgstr "Dile a Stina adónde fueron los atunes."
+
+#~ msgid "Ask the farmer why so many fish came this year."
+#~ msgstr "Pregunta al criador por qué vinieron tantos peces este año."
+
+#~ msgid "Wait with Bodo until evening: {seconds} s more."
+#~ msgstr "Espera con Bodo hasta la tarde: {seconds} s más."
+
+#~ msgid "Tell Kirnja."
+#~ msgstr "Cuéntaselo a Kirnja."
+
+#~ msgid "Tell Vranka that Lada is safe."
+#~ msgstr "Dile a Vranka que Lada está a salvo."
+
+#~ msgid "Sail with the falkuša: {seconds} s more."
+#~ msgstr "Navega con la falkuša: {seconds} s más."
+
+#~ msgid "Listen for Val's family around Brusnik."
+#~ msgstr "Escucha por si oyes a la familia de Val alrededor de Brusnik."
+
+#~ msgid "Ask Bonaca about Val's family."
+#~ msgstr "Pregunta a Bonaca por la familia de Val."
+
+#~ msgid "Swim into the Bear Cave and find who breathes in the dark. Click to hear the walls!"
+#~ msgstr "Entra en la Cueva del Oso y encuentra quién respira en la oscuridad. ¡Haz chasquidos para oír las paredes!"
+
+#~ msgid "Tell Val who it was."
+#~ msgstr "Cuéntale a Val quién era."
+
+#~ msgid "Swim to Medi and think."
+#~ msgstr "Nada hasta Medi y piénsalo."
+
+#~ msgid "Tell Medi."
+#~ msgstr "Cuéntaselo a Medi."
+
+#~ msgid "Ask the falcon Sokolica."
+#~ msgstr "Pregunta a Sokolica, la halcona."
+
+#~ msgid "Listen for Val's family in the deep sea."
+#~ msgstr "Escucha por si oyes a la familia de Val en el mar profundo."
+
+#~ msgid "Swim Val to his family."
+#~ msgstr "Lleva a Val nadando con su familia."
+
+#~ msgid "Tell the rangers."
+#~ msgstr "Cuéntaselo a los guardas."
+
+#~ msgid "Sail round Lokrum with the carrack: {seconds} s more."
+#~ msgstr "Navega alrededor de Lokrum con la carraca: {seconds} s más."
+
+#~ msgid "Rest with Pero: {seconds} s more."
+#~ msgstr "Descansa con Pero: {seconds} s más."
+
+#~ msgid "Ask the gull of Susak."
+#~ msgstr "Pregunta a la gaviota de Susak."
+
+#~ msgid "Tell Grom, and let him take it to Vela."
+#~ msgstr "Díselo a Grom, y que él se lo lleve a Vela."
+
+#~ msgid "Tell your mother."
+#~ msgstr "Cuéntaselo a tu madre."
+
+#~ msgid "Tell the green boat where they are."
+#~ msgstr "Dile al barco verde dónde están."
+
+#~ msgid "Tell Jegi."
+#~ msgstr "Cuéntaselo a Jegi."
+
+#~ msgid "Find the old lamp in the cave under the cliffs. Click to hear the walls!"
+#~ msgstr "Encuentra la vieja lámpara en la cueva bajo los acantilados. ¡Haz chasquidos para oír las paredes!"
+
+#~ msgid "Tell Iva Lina is home."
+#~ msgstr "Dile a Iva que Lina está en casa."
+
+#~ msgid "Tell Kora the news."
+#~ msgstr "Cuéntale las noticias a Kora."
+
+#~ msgid "Tell Oki you found it."
+#~ msgstr "Dile a Oki que la encontraste."
+
+#~ msgid "Tell the yellow boat."
+#~ msgstr "Cuéntaselo al barco amarillo."
+
+#~ msgid "Swim through the coral cave of Zlarin. Click to see!"
+#~ msgstr "Atraviesa nadando la cueva del coral de Zlarin. ¡Haz chasquidos para ver!"
+
+#~ msgid "Ask the gull of the old harbour to carry Murina's message north."
+#~ msgstr "Pide a la gaviota del puerto viejo que lleve el mensaje de Murina al norte."
+
+#~ msgid "Whistle by the buoy: {seconds} s more."
+#~ msgstr "Silba junto a la boya: {seconds} s más."
+
+#~ msgid "Tell Pero."
+#~ msgstr "Cuéntaselo a Pero."
+
+#~ msgid "Tell the turtle hospital."
+#~ msgstr "Cuéntaselo al hospital de tortugas."
+
+#~ msgid "Tell Vela."
+#~ msgstr "Cuéntaselo a Vela."
+
+#~ msgid "Then tag, with Ruža and Toni."
+#~ msgstr "Luego a pillar, con Ruža y Toni."
+
+#~ msgid "Meet Vela by Čikat."
+#~ msgstr "Ve a ver a Vela junto a Čikat."
+
+#~ msgid "Tell Grom the net is gone."
+#~ msgstr "Dile a Grom que la red ya no está."
+
+#~ msgid "Play Mali's game with Grom and the calves!"
+#~ msgstr "¡Juega al juego de Mali con Grom y las crías!"

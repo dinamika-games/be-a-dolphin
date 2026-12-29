@@ -23,7 +23,7 @@ done_lines = Array[String](["A huge lost net, stretched across the passage under
 [sub_resource type="Resource" id="Res_3"]
 script = ExtResource("3_s")
 character = "stina"
-objective = "Tell Stina."
+objective = "Swim back to Stina and tell her."
 speaker = "stina"
 done_lines = Array[String](["A net. All summer, a net across our door. The fish were wiser than we were."])
 

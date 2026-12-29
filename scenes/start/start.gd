@@ -408,18 +408,13 @@ func _play(session: Session) -> void:
     Session.current = session
     Grammar.females.clear()
     session.save()
-    # The sea takes a while to build: a word first, then the sea.
-    var waiting := Label.new()
-    waiting.text = tr("Diving in...")
-    waiting.add_theme_font_size_override("font_size", 72)
-    waiting.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    waiting.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-    waiting.set_anchors_preset(Control.PRESET_FULL_RECT)
-    var cover := ColorRect.new()
-    cover.color = Color(StartStyle.DEEP, 0.85)
-    cover.set_anchors_preset(Control.PRESET_FULL_RECT)
-    cover.add_child(waiting)
-    add_child(cover)
+    # The sea takes a while to build: a dolphin swims over the screen meanwhile.
+    var region := (
+        str(session.game.get("region", ""))
+        if session.two_players
+        else Journey.region_of(session.world)
+    )
+    LoadingCover.open(get_tree(), tr("Diving in..."), region)
     await get_tree().process_frame
     await get_tree().process_frame
     get_tree().change_scene_to_file(SEA)

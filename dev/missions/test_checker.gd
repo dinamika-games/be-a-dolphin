@@ -17,6 +17,11 @@ extends SceneTree
 ##   had: the shoal pushed straight at the place, over the island; the herd
 ##   walk (herd_walk.gd) must find it stuck, and under the rule as it is not.
 ##
+## * Mira staying near the yellow boat and riding its bow wave at level 1 (a
+##   new player is slow, Experience.speed_at): with the boat as fast as she is
+##   at level 1, the step checks must find that she cannot keep up; at its own
+##   speed, and at the last level, not.
+##
 ## Run with `godot --headless --path . --script dev/missions/test_checker.gd`.
 
 const MissionWalk := preload("res://dev/missions/mission_walk.gd")
@@ -34,6 +39,8 @@ const RING := Vector2(90.0, 130.0)
 const HERD_FROM := "fish_21"
 const HERD_TO := "srakane"
 const HERD_RADIUS := 40.0
+## A boat Mira stays near (the yellow boat of The yellow boat).
+const KEEP_UP_BOAT := "yellow_boat"
 const StepChecks := preload("res://dev/missions/step_checks.gd")
 const HerdWalk := preload("res://dev/missions/herd_walk.gd")
 
@@ -47,6 +54,7 @@ func _initialize() -> void:
     _canal(catalog[0])
     _harbour()
     _herd()
+    _keep_up()
     if failures == 0:
         print("PASS test_checker")
     quit(1 if failures > 0 else 0)
@@ -151,6 +159,40 @@ func _herd() -> void:
                     + " (%s)" % "; ".join(problems)
                 )
             )
+
+
+func _keep_up() -> void:
+    var info := _map.region_info("losinj")
+    var stay := StayNearStep.new()
+    stay.character = KEEP_UP_BOAT
+    stay.route = [HERD_TO]
+    var bow := BowRideStep.new()
+    bow.boat = KEEP_UP_BOAT
+    var spec: CharacterData = info.characters[KEEP_UP_BOAT]
+    var cruise := spec.cruise
+    var slowest := Swimmer.TOP_SPEED * Experience.SPEED_FIRST
+    for one: Array in [[cruise, 1, false], [slowest, 1, true], [slowest, Experience.LEVELS, false]]:
+        spec.cruise = one[0]
+        for step: MissionStep in [stay, bow]:
+            var walk := Records.Walk.new()
+            walk.region = "losinj"
+            walk.at_level(one[1])
+            StepChecks.check(_map, walk, step, "keep up")
+            var flagged := walk.problems.any(func(p: String) -> bool: return "top speed" in p)
+            if flagged != one[2]:
+                _fail(
+                    (
+                        "%s at %.1f m/s, level %d: %s (%s)"
+                        % [
+                            step.get_script().get_global_name(),
+                            one[0],
+                            one[1],
+                            "flagged" if flagged else "not flagged",
+                            "; ".join(walk.problems),
+                        ]
+                    )
+                )
+    spec.cruise = cruise
 
 
 func _fail(message: String) -> void:

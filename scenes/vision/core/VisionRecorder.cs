@@ -28,6 +28,13 @@ namespace BeADolphin.Vision
     /// model which found them ("source") and what the <see cref="SwimMeter"/>
     /// read ("signals", by name; null where unknown);
     /// </item>
+    /// <item>
+    /// "hands": for each player (null if not seen), the boxes of the head and
+    /// the hands which YOLOX found ("head", "left", "right": x1, y1, x2, y2 in
+    /// the pixels of the frame, not mirrored; null if not seen) and what the
+    /// <see cref="HandMeter"/> read ("signals"); the game records these since
+    /// 2026-12-29;
+    /// </item>
     /// <item>"frame": a camera frame saved as a picture, with its "index";</item>
     /// <item>"mark": e.g., when the player was called to do a superman, with its "name".</item>
     /// </list>
@@ -76,13 +83,66 @@ namespace BeADolphin.Vision
         }
 
         /// <summary>The names of the signals of each player, in the order of <see cref="SignalsOf"/>.</summary>
-        public static readonly string[] SignalNames = { "unit", "rest_y", "lift", "up", "strokes", "roll", "bank" };
+        public static readonly string[] SignalNames =
+        {
+            "unit", "rest_y", "lift", "up", "strokes", "roll", "bank", "high", "jumps", "by_hands",
+        };
 
         /// <summary>What the meter read, in the order of <see cref="SignalNames"/>.</summary>
-        public static float[] SignalsOf(SwimMeter meter) => new[]
+        public static float[] SignalsOf(HandMeter meter) => new[]
         {
             meter.Unit, meter.RestY, meter.Lift, meter.IsUp ? 1f : 0f, meter.Strokes, meter.Roll, meter.Bank,
+            meter.IsHigh ? 1f : 0f, meter.Jumps, meter.ByHands ? 1f : 0f,
         };
+
+        private static float[]? BoxOf(BoundingBox? box) => box is { } b
+            ? new[] { MathF.Round(b.X1, 1), MathF.Round(b.Y1, 1), MathF.Round(b.X2, 1), MathF.Round(b.Y2, 1) }
+            : null;
+
+        private static Dictionary<string, float?> Named(IReadOnlyList<float[]> signals, int i)
+        {
+            var named = new Dictionary<string, float?>();
+            if (i < signals.Count)
+            {
+                var values = signals[i];
+                for (int s = 0; s < values.Length && s < SignalNames.Length; s++)
+                {
+                    named[SignalNames[s]] = float.IsNaN(values[s]) ? null : MathF.Round(values[s], 4);
+                }
+            }
+
+            return named;
+        }
+
+        /// <summary>
+        /// Write the heads and the hands of the players (as x1, y1, x2, y2 in the
+        /// pixels of the frame, not mirrored; null where not seen) and what their
+        /// meters read.
+        /// </summary>
+        public void RecordHands(double t, double ms, IReadOnlyList<HandSignals> players, IReadOnlyList<float[]> signals)
+        {
+            var list = new List<object?>();
+            for (int i = 0; i < players.Count; i++)
+            {
+                var seen = players[i];
+                list.Add(seen.IsEmpty ? null : new Dictionary<string, object?>
+                {
+                    ["head"] = BoxOf(seen.Head),
+                    ["left"] = BoxOf(seen.Left),
+                    ["right"] = BoxOf(seen.Right),
+                    ["signals"] = Named(signals, i),
+                });
+            }
+
+            Write(new Dictionary<string, object?>
+            {
+                ["kind"] = "hands",
+                ["t"] = t,
+                ["label"] = Label,
+                ["ms"] = Math.Round(ms, 2),
+                ["players"] = list,
+            });
+        }
 
         /// <summary>Write the poses of the players and what their meters read.</summary>
         public void RecordPose(VisionSnapshot snapshot, IReadOnlyList<float[]> signals)
@@ -105,15 +165,7 @@ namespace BeADolphin.Vision
                     points[k * 3 + 2] = MathF.Round(pose.Keypoints[k].Score, 3);
                 }
 
-                var named = new Dictionary<string, float?>();
-                if (i < signals.Count)
-                {
-                    var values = signals[i];
-                    for (int s = 0; s < values.Length; s++)
-                    {
-                        named[SignalNames[s]] = float.IsNaN(values[s]) ? null : MathF.Round(values[s], 4);
-                    }
-                }
+                var named = Named(signals, i);
 
                 list.Add(new Dictionary<string, object?>
                 {

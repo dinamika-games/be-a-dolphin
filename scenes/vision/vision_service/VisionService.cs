@@ -9,18 +9,24 @@ using System.Threading;
 using BeADolphin.Vision;
 
 /// <summary>
-/// Capture the webcam, follow the players' body poses on a background thread,
-/// and count their supermans and read their banks (see <see cref="SwimMeter"/>).
+/// Capture the webcam, find the players' heads and hands on a background
+/// thread, and count their strokes and jumps and read their banks (see
+/// <see cref="HandMeter"/>).
 /// </summary>
 /// <remarks>
 /// <para>
-/// The pose thread runs <see cref="PoseFollower"/> back to back: RTMPose-t
-/// follows each player on every frame, and RTMO finds them at the start or
-/// when they were lost. The main thread only copies a camera frame when the
-/// thread asks for one, so that we never queue frames (and latency) nor copy
-/// frames nobody processes. The thread publishes immutable snapshots
-/// (<see cref="VisionSnapshot"/>), which the main thread turns into the
-/// signals in <see cref="_Process"/>.
+/// The detector thread runs YOLOX-Body-Head-Hand back to back (see
+/// <see cref="YoloxHeadDetector"/>). The main thread only copies a camera frame
+/// when the thread asks for one, so that we never queue frames (and latency)
+/// nor copy frames nobody processes. The thread publishes immutable snapshots
+/// (<see cref="DetectionSnapshot"/>), which the main thread gives to the
+/// players and their meters in <see cref="_Process"/>.
+/// </para>
+/// <para>
+/// Until 2026-12-29 the controls came from the body pose (RTMO and RTMPose,
+/// see <see cref="PoseFollower"/> and <see cref="SwimMeter"/>), which was not
+/// reliable enough when playing (TODO.md, section 11); the pose models do not
+/// run any more, but their code stays for the movement test.
 /// </para>
 /// <para>
 /// One or two players swim together (see <see cref="SetPlayerCount"/>). With
@@ -42,14 +48,7 @@ public partial class VisionService : Node
         Failed,
     }
 
-    public const string RtmoModelPath = "res://scenes/vision/rtmo/model/rtmo_t_body7_416x416.onnx";
-
-    public const string RtmPoseModelPath = "res://scenes/vision/rtmpose/model/rtmpose_t_body7_256x192.onnx";
-
     public const string HandModelPath = "res://scenes/vision/yolox/model/yolox_n_body_head_hand_Nx3xHxW.onnx";
-
-    /// <summary>Use only the key points of at least this score for the signals.</summary>
-    public const float KeypointThreshold = 0.3f;
 
     /// <summary>How long to wait for the camera feeds to appear, in seconds.</summary>
     private const double _cameraSearchTimeout = 5.0;
@@ -65,20 +64,20 @@ public partial class VisionService : Node
     [Export]
     public int CameraIndex = 0;
 
-    /// <summary>The threads of RTMO.</summary>
+    /// <summary>The threads of the detector.</summary>
     [Export]
     public int Threads = 2;
 
     /// <summary>
-    /// Print the shoulders of each player, their lift and their bank, this
-    /// many times a second (see <see cref="LogPose"/>); 0 prints
+    /// Print the head and hands of each player, their lift and their bank,
+    /// this many times a second (see <see cref="LogPose"/>); 0 prints
     /// nothing. Only numbers go to the log, no pictures, and no recording is
     /// made.
     /// </summary>
     [Export]
     public double LogPoseRate = 0.0;
 
-    /// <summary>When the poses were printed the last time.</summary>
+    /// <summary>When the players were printed the last time.</summary>
     private double _poseLoggedAt = double.NegativeInfinity;
 
     public ServiceStatus Status { get; private set; } = ServiceStatus.Disabled;
@@ -90,8 +89,8 @@ public partial class VisionService : Node
     /// <summary>How many players swim (1 or 2).</summary>
     public int PlayerCount { get; private set; } = 1;
 
-    /// <summary>The supermans and the bank of each player.</summary>
-    private readonly SwimMeter[] _meters = { new(), new() };
+    /// <summary>The strokes, jumps and the bank of each player.</summary>
+    private readonly HandMeter[] _meters = { new(), new() };
 
     /// <summary>When each player was seen the last time.</summary>
     private readonly double[] _seenAt = { double.NegativeInfinity, double.NegativeInfinity };
@@ -99,7 +98,7 @@ public partial class VisionService : Node
     /// <summary>The recording of the vision (see dev/movement/), or null.</summary>
     private VisionRecorder? _recorder;
 
-    /// <summary>How many poses a second came lately (smoothed).</summary>
+    /// <summary>How many detections a second came lately (smoothed).</summary>
     private double _poseRate;
 
     /// <summary>The camera frames to save as pictures while recording with frames, or null.</summary>
@@ -113,11 +112,22 @@ public partial class VisionService : Node
     /// <summary>Seconds on the clock of the frame timestamps.</summary>
     public double Now => _clock.Elapsed.TotalSeconds;
 
-    private VisionSnapshot? _latest;
-    private VisionSnapshot? _consumed;
+    /// <summary>The heads and the hands which YOLOX found in a frame, in frame pixels (not mirrored).</summary>
+    public sealed class DetectionSnapshot
+    {
+        public double Timestamp { get; init; }
+        public int Width { get; init; }
+        public int Height { get; init; }
+        public double InferenceMs { get; init; }
+        public IReadOnlyList<Detection> Heads { get; init; } = Array.Empty<Detection>();
+        public IReadOnlyList<Detection> Hands { get; init; } = Array.Empty<Detection>();
+    }
 
-    /// <summary>The latest poses, or null before the first ones.</summary>
-    public VisionSnapshot? Latest => Volatile.Read(ref _latest);
+    private DetectionSnapshot? _latest;
+    private DetectionSnapshot? _consumed;
+
+    /// <summary>The latest detections, or null before the first ones.</summary>
+    public DetectionSnapshot? Latest => Volatile.Read(ref _latest);
 
     private CameraFeed? _feed;
 
@@ -154,7 +164,7 @@ public partial class VisionService : Node
     /// <summary>Whether we kept the full frame rate of the camera once it streamed.</summary>
     private bool _fullFrameRateKept;
 
-    /// <summary>Hand the camera frames over to the pose thread.</summary>
+    /// <summary>Hand the camera frames over to the detector thread.</summary>
     private sealed class FrameSlot
     {
         public volatile bool Requested;
@@ -184,36 +194,12 @@ public partial class VisionService : Node
         }
     }
 
-    private Thread? _poseThread;
-    private Thread? _handThread;
+    private Thread? _detectorThread;
     private volatile bool _running;
-
-    /// <summary>Whether a screen shows the hand cursor, and needs the hands.</summary>
-    private volatile bool _handsForScreens;
-
-    /// <summary>Whether the camera picture dresses the players up, and needs their hands.</summary>
-    private volatile bool _handsForPicture;
-
-    /// <summary>Whether the hand detector runs: only while someone needs the hands.</summary>
-    private bool _handTracking => _handsForScreens || _handsForPicture;
-
-    private readonly FrameSlot _handSlot = new();
-
-    /// <summary>The hands which YOLOX found last: the time, the size of the frame and the boxes.</summary>
-    private sealed class HandSnapshot
-    {
-        public double Timestamp { get; init; }
-        public int Width { get; init; }
-        public int Height { get; init; }
-        public IReadOnlyList<BoundingBox> Hands { get; init; } = Array.Empty<BoundingBox>();
-    }
-
-    private HandSnapshot? _latestHands;
 
     /// <summary>Whether we shut down (see <see cref="Shutdown"/>): no more frames are taken.</summary>
     private bool _shutDown;
-    private volatile int _threadPlayerCount = 1;
-    private readonly FrameSlot _poseSlot = new();
+    private readonly FrameSlot _slot = new();
 
     public override void _Ready()
     {
@@ -224,13 +210,10 @@ public partial class VisionService : Node
             return;
         }
 
-        foreach (string path in new[] { RtmoModelPath, RtmPoseModelPath })
+        if (!FileAccess.FileExists(HandModelPath))
         {
-            if (!FileAccess.FileExists(path))
-            {
-                SetStatus(ServiceStatus.ModelsMissing, $"The pose model {path} is missing; run `git lfs pull`.");
-                return;
-            }
+            SetStatus(ServiceStatus.ModelsMissing, $"The model {HandModelPath} is missing; run `git lfs pull`.");
+            return;
         }
 
         CameraServer.MonitoringFeeds = true;
@@ -269,19 +252,17 @@ public partial class VisionService : Node
         }
     }
 
-    private void Consume(VisionSnapshot snapshot)
+    private void Consume(DetectionSnapshot snapshot)
     {
-        int count = Math.Min(snapshot.Players.Count, PlayerSplit.MaxPlayers);
-        var signals = new float[count][];
-        for (int i = 0; i < count; i++)
+        var signals = new float[PlayerCount][];
+        var seen = new HandSignals[PlayerCount];
+        for (int i = 0; i < PlayerCount; i++)
         {
-            var pose = snapshot.Players[i];
             var meter = _meters[i];
-            meter.Observe(
-                snapshot.Timestamp,
-                SwimSignals.FromPose(pose, meter.Unit, KeypointThreshold, meter.Settings.MinShoulders));
+            seen[i] = HandAssignment.Assign(snapshot.Heads, snapshot.Hands, snapshot.Width, i, PlayerCount);
+            meter.Observe(snapshot.Timestamp, seen[i]);
             signals[i] = VisionRecorder.SignalsOf(meter);
-            if (pose != null)
+            if (!seen[i].IsEmpty)
             {
                 _seenAt[i] = snapshot.Timestamp;
             }
@@ -290,23 +271,22 @@ public partial class VisionService : Node
         if (LogPoseRate > 0.0 && snapshot.Timestamp - _poseLoggedAt >= 1.0 / LogPoseRate)
         {
             _poseLoggedAt = snapshot.Timestamp;
-            for (int i = 0; i < count; i++)
+            for (int i = 0; i < PlayerCount; i++)
             {
                 LogPose(snapshot, i);
             }
         }
 
-        _recorder?.RecordPose(snapshot, signals);
+        _recorder?.RecordHands(snapshot.Timestamp, snapshot.InferenceMs, seen, signals);
     }
 
     /// <summary>
-    /// Print one line about the player, e.g.: <c>Pose: t=12.34 p=0 src=RtmPose
-    /// unit=420 rest=655 lift=+0.21 up=1 strokes=5 roll=+0.03 bank=+0.00</c>.
+    /// Print one line about the player, e.g.: <c>Pose: t=12.34 p=0 by=hands
+    /// unit=120 rest=355 lift=+0.21 up=1 high=0 strokes=5 jumps=1 roll=+0.03 bank=+0.00</c>.
     /// </summary>
-    private void LogPose(VisionSnapshot snapshot, int i)
+    private void LogPose(DetectionSnapshot snapshot, int i)
     {
         var meter = _meters[i];
-        string source = i < snapshot.Sources.Count ? snapshot.Sources[i].ToString() : "None";
         string Number(double value, string format) =>
             double.IsNaN(value) ? "nan" : value.ToString(format, CultureInfo.InvariantCulture);
 
@@ -324,10 +304,12 @@ public partial class VisionService : Node
             return (rounded < 0 ? "-" : "+") + Math.Abs(rounded).ToString("0.00", CultureInfo.InvariantCulture);
         }
 
+        string by = meter.ByHands ? "hands" : meter.Head != null ? "head" : "none";
         GD.Print(
-            $"Pose: t={Number(snapshot.Timestamp, "0.00")} p={i} src={source}"
+            $"Pose: t={Number(snapshot.Timestamp, "0.00")} p={i} by={by}"
             + $" unit={Number(meter.Unit, "0")} rest={Number(meter.RestY, "0")}"
-            + $" lift={Signed(meter.Lift)} up={(meter.IsUp ? 1 : 0)} strokes={meter.Strokes}"
+            + $" lift={Signed(meter.Lift)} up={(meter.IsUp ? 1 : 0)} high={(meter.IsHigh ? 1 : 0)}"
+            + $" strokes={meter.Strokes} jumps={meter.Jumps}"
             + $" roll={Signed(meter.Roll)} bank={Signed(meter.Bank)}");
     }
 
@@ -349,8 +331,8 @@ public partial class VisionService : Node
     /// <summary>The size of the camera picture in pixels, or (640, 480) before the first frame.</summary>
     public Vector2 GetPictureSize()
     {
-        var pose = Latest;
-        return pose != null ? new Vector2(pose.Width, pose.Height) : new Vector2(640, 480);
+        var snapshot = Latest;
+        return snapshot != null ? new Vector2(snapshot.Width, snapshot.Height) : new Vector2(640, 480);
     }
 
     /// <summary>Set how many players swim (1 or 2); each gets their half of the picture with two.</summary>
@@ -363,7 +345,6 @@ public partial class VisionService : Node
         }
 
         PlayerCount = clamped;
-        _threadPlayerCount = clamped;
         ResetPlayers();
     }
 
@@ -374,73 +355,53 @@ public partial class VisionService : Node
     /// <summary>Whether the player was seen in the last half second.</summary>
     public bool HasPlayer(int player) => Now - _seenAt[Index(player)] < 0.5;
 
-    private Pose? PoseOf(int player)
-    {
-        var snapshot = Latest;
-        int i = Index(player);
-        return snapshot != null && i < snapshot.Players.Count ? snapshot.Players[i] : null;
-    }
-
-    /// <summary>The player's 17 key points in the mirrored picture, normalized; empty without them.</summary>
-    public Vector2[] GetKeypoints(int player)
-    {
-        var snapshot = Latest;
-        var pose = PoseOf(player);
-        if (snapshot == null || pose == null || Now - snapshot.Timestamp > 1.0)
-        {
-            return Array.Empty<Vector2>();
-        }
-
-        var points = new Vector2[Pose.KeypointCount];
-        for (int i = 0; i < Pose.KeypointCount; i++)
-        {
-            var keypoint = pose.Keypoints[i];
-            points[i] = new Vector2(1f - keypoint.X / snapshot.Width, keypoint.Y / snapshot.Height);
-        }
-
-        return points;
-    }
-
-    /// <summary>The scores of the key points of <see cref="GetKeypoints"/>.</summary>
-    public float[] GetKeypointScores(int player)
-    {
-        var pose = PoseOf(player);
-        if (pose == null)
-        {
-            return Array.Empty<float>();
-        }
-
-        var scores = new float[Pose.KeypointCount];
-        for (int i = 0; i < Pose.KeypointCount; i++)
-        {
-            scores[i] = pose.Keypoints[i].Score;
-        }
-
-        return scores;
-    }
+    /// <summary>A box of the frame in the mirrored picture, normalized.</summary>
+    private Rect2 Mirrored(BoundingBox box, Vector2 size) =>
+        new(1f - box.X2 / size.X, box.Y1 / size.Y, box.Width / size.X, box.Height / size.Y);
 
     /// <summary>
-    /// Run the hand detector (for the hand cursor of the screens) or stop it,
-    /// so that it takes the processor only while a screen needs it.
+    /// The head and the hands of the player which the meter uses (a box the
+    /// detector just missed stays for a moment), in the mirrored picture,
+    /// normalized: "head", "left" and "right" (the player's own hands), each
+    /// only if seen lately.
     /// </summary>
-    public void SetHandTracking(bool on) => _handsForScreens = on;
+    public Godot.Collections.Dictionary GetBoxes(int player)
+    {
+        var boxes = new Godot.Collections.Dictionary();
+        if (!HasPlayer(player))
+        {
+            return boxes;
+        }
+
+        var meter = _meters[Index(player)];
+        var size = GetPictureSize();
+        if (meter.Head is { } head)
+        {
+            boxes["head"] = Mirrored(head, size);
+        }
+
+        if (meter.Left is { } left)
+        {
+            boxes["left"] = Mirrored(left, size);
+        }
+
+        if (meter.Right is { } right)
+        {
+            boxes["right"] = Mirrored(right, size);
+        }
+
+        return boxes;
+    }
 
     /// <summary>
-    /// Run the hand detector for the camera picture, which puts the fists of
-    /// the dress on the hands (see DressUp), or stop it; independent of
-    /// <see cref="SetHandTracking"/>.
-    /// </summary>
-    public void SetHandsForPicture(bool on) => _handsForPicture = on;
-
-    /// <summary>
-    /// The hands which the hand detector found lately (of all the players), as
+    /// All the hands which the detector found lately (of all the players), as
     /// their centers in the mirrored picture, normalized; empty if none were
-    /// found in the last 0.3 s, or the detector does not run.
+    /// found in the last 0.3 s.
     /// </summary>
     public Vector2[] GetHands()
     {
-        var snapshot = Volatile.Read(ref _latestHands);
-        if (snapshot == null || !_handTracking || Now - snapshot.Timestamp > 0.3)
+        var snapshot = Latest;
+        if (snapshot == null || Now - snapshot.Timestamp > 0.3)
         {
             return Array.Empty<Vector2>();
         }
@@ -448,57 +409,56 @@ public partial class VisionService : Node
         var hands = new Vector2[snapshot.Hands.Count];
         for (int i = 0; i < hands.Length; i++)
         {
-            var box = snapshot.Hands[i];
+            var box = snapshot.Hands[i].Box;
             hands[i] = new Vector2(1f - box.CenterX / snapshot.Width, box.CenterY / snapshot.Height);
         }
 
         return hands;
     }
 
-    /// <summary>Which model found the latest pose of the player: "Rtmo", "RtmPose" or "None".</summary>
-    public string GetPoseSource(int player)
-    {
-        var snapshot = Latest;
-        int i = Index(player);
-        return snapshot != null && i < snapshot.Sources.Count ? snapshot.Sources[i].ToString() : "None";
-    }
-
-    /// <summary>How many supermans the player did so far (see <see cref="SwimMeter"/>).</summary>
+    /// <summary>How many strokes (both hands above the swim line) the player did so far.</summary>
     public int GetStrokes(int player) => _meters[Index(player)].Strokes;
 
-    /// <summary>Whether the player is up in a superman now.</summary>
+    /// <summary>How many jumps (both hands above the jump line) the player did so far.</summary>
+    public int GetJumps(int player) => _meters[Index(player)].Jumps;
+
+    /// <summary>Whether the player holds both hands above the swim line now.</summary>
     public bool IsUp(int player) => _meters[Index(player)].IsUp;
 
-    /// <summary>How long the player has held the superman up, in seconds; 0 when down.</summary>
+    /// <summary>Whether the player holds both hands above the jump line now.</summary>
+    public bool IsHigh(int player) => _meters[Index(player)].IsHigh;
+
+    /// <summary>How long the player has held the hands up, in seconds; 0 when down.</summary>
     public double GetHold(int player) => _meters[Index(player)].Hold;
 
-    /// <summary>How far the lower shoulder rose above its rest, in units of the player; NaN when not seen.</summary>
+    /// <summary>How far the lower hand (or the head) rose above its rest, in heads; NaN when not seen.</summary>
     public float GetLift(int player) => _meters[Index(player)].Lift;
 
     /// <summary>
-    /// The bank in [-1, 1] with its dead zone; positive when the left side of the
-    /// body is higher, which turns the dolphin to the right.
+    /// The bank in [-1, 1] with its dead zone; positive when the left hand is
+    /// higher, which turns the dolphin to the right.
     /// </summary>
     public float GetBank(int player) => _meters[Index(player)].Bank;
 
-    /// <summary>The roll of the elbows (or the shoulders), without the dead zone; NaN when not seen.</summary>
+    /// <summary>The roll of the hands, without the dead zone; NaN when not seen.</summary>
     public float GetRoll(int player) => _meters[Index(player)].Roll;
 
     /// <summary>
-    /// The resting height of the lower shoulder and the line to lift it above,
-    /// normalized to the picture (0 top, 1 bottom); NaN before the player was seen.
+    /// The lines of the player, normalized to the picture (0 top, 1 bottom):
+    /// where the hands rest (x), the swim line (y) and the jump line (z); NaN
+    /// before the player was seen. They are the thresholds of the decision.
     /// </summary>
-    public Vector2 GetLiftLines(int player)
+    public Vector3 GetHandLines(int player)
     {
         var meter = _meters[Index(player)];
         float height = GetPictureSize().Y;
-        return new Vector2(meter.RestY / height, meter.LineY / height);
+        return new Vector3(meter.RestY / height, meter.SwimLineY / height, meter.JumpLineY / height);
     }
 
-    /// <summary>How long the latest poses took, in milliseconds.</summary>
+    /// <summary>How long the latest detection took, in milliseconds.</summary>
     public double GetInferenceMs() => Latest?.InferenceMs ?? 0.0;
 
-    /// <summary>How many times a second the poses come now.</summary>
+    /// <summary>How many times a second the detections come now.</summary>
     public double GetPoseRate() => _poseRate;
 
     /// <summary>Forget the players, e.g., when they change.</summary>
@@ -845,33 +805,16 @@ public partial class VisionService : Node
         // i18n: shown under the camera picture
         SetStatus(ServiceStatus.LoadingModels, "Loading the models...");
 
-        byte[] rtmo = FileAccess.GetFileAsBytes(RtmoModelPath);
-        byte[] rtmPose = FileAccess.GetFileAsBytes(RtmPoseModelPath);
+        byte[] model = FileAccess.GetFileAsBytes(HandModelPath);
         int threads = Threads;
         _running = true;
-        _poseThread = new Thread(() => PoseLoop(rtmo, rtmPose, threads))
+        _detectorThread = new Thread(() => DetectorLoop(model, threads))
         {
             IsBackground = true,
-            Name = "Pose",
+            Name = "Heads and hands",
             Priority = ThreadPriority.BelowNormal,
         };
-        _poseThread.Start();
-
-        if (FileAccess.FileExists(HandModelPath))
-        {
-            byte[] handModel = FileAccess.GetFileAsBytes(HandModelPath);
-            _handThread = new Thread(() => HandLoop(handModel))
-            {
-                IsBackground = true,
-                Name = "Hands",
-                Priority = ThreadPriority.BelowNormal,
-            };
-            _handThread.Start();
-        }
-        else
-        {
-            GD.PushWarning($"The hand model {HandModelPath} is missing; the screens work only with the mouse.");
-        }
+        _detectorThread.Start();
     }
 
     private void OnFrameChanged()
@@ -895,15 +838,14 @@ public partial class VisionService : Node
             return;
         }
 
-        bool forPose = _poseSlot.Requested;
-        bool forHands = _handTracking && _handSlot.Requested;
+        bool forDetector = _slot.Requested;
         bool twoPlanes = _feed.GetDatatype() == CameraFeed.FeedDataType.YcbcrSep;
 
         // NOTE (mristin):
         // While we save the frames, we take every frame of the camera, so
         // that the pictures are the whole video, not only what the vision saw.
         bool forFrames = _frameQueue != null;
-        if (!forPose && !forHands && !twoPlanes && !forFrames)
+        if (!forDetector && !twoPlanes && !forFrames)
         {
             return;
         }
@@ -934,7 +876,7 @@ public partial class VisionService : Node
                 _ycbcrPreview.Update(preview);
             }
 
-            if (!forPose && !forHands && !forFrames)
+            if (!forDetector && !forFrames)
             {
                 return;
             }
@@ -958,18 +900,13 @@ public partial class VisionService : Node
         }
 
         // NOTE (mristin):
-        // We copy the raw bytes on the main thread so that the pose thread
+        // We copy the raw bytes on the main thread so that the detector thread
         // never touches any engine objects.
         var frame = new Frame(rgb, width, height, Now);
         SaveFrame(frame);
-        if (forPose)
+        if (forDetector)
         {
-            _poseSlot.Put(frame);
-        }
-
-        if (forHands)
-        {
-            _handSlot.Put(frame);
+            _slot.Put(frame);
         }
     }
 
@@ -1031,70 +968,34 @@ public partial class VisionService : Node
         return slot.Take();
     }
 
-    private void HandLoop(byte[] model)
+    private void DetectorLoop(byte[] model, int threads)
     {
         YoloxHeadDetector? detector = null;
         try
         {
-            detector = new YoloxHeadDetector(model);
-            var heads = new List<Detection>();
+            detector = new YoloxHeadDetector(model, threads: threads);
+            Callable.From(() => SetStatus(ServiceStatus.Running, "")).CallDeferred();
+            var clock = new Stopwatch();
             while (_running)
             {
-                if (!_handTracking)
-                {
-                    Thread.Sleep(50);
-                    continue;
-                }
-
-                var frame = NextFrame(_handSlot);
+                var frame = NextFrame(_slot);
                 if (frame == null)
                 {
                     continue;
                 }
 
+                clock.Restart();
+                var heads = new List<Detection>();
                 detector.Detect(frame, heads);
-                var hands = new List<BoundingBox>();
-                foreach (var hand in detector.Hands)
-                {
-                    hands.Add(hand.Box);
-                }
-
-                Volatile.Write(ref _latestHands, new HandSnapshot
+                Volatile.Write(ref _latest, new DetectionSnapshot
                 {
                     Timestamp = frame.Timestamp,
                     Width = frame.Width,
                     Height = frame.Height,
-                    Hands = hands,
+                    InferenceMs = clock.Elapsed.TotalMilliseconds,
+                    Heads = heads,
+                    Hands = new List<Detection>(detector.Hands),
                 });
-            }
-        }
-        catch (Exception exception)
-        {
-            // NOTE (mristin):
-            // Without the hands, the screens still work with the mouse.
-            GD.PushWarning($"The hand detector stopped: {exception}");
-        }
-        finally
-        {
-            detector?.Dispose();
-        }
-    }
-
-    private void PoseLoop(byte[] rtmo, byte[] rtmPose, int threads)
-    {
-        PoseFollower? follower = null;
-        try
-        {
-            follower = new PoseFollower(rtmo, rtmPose, threads);
-            Callable.From(() => SetStatus(ServiceStatus.Running, "")).CallDeferred();
-
-            while (_running)
-            {
-                var frame = NextFrame(_poseSlot);
-                if (frame != null)
-                {
-                    Volatile.Write(ref _latest, follower.Process(frame, _threadPlayerCount));
-                }
             }
         }
         catch (Exception exception)
@@ -1105,7 +1006,7 @@ public partial class VisionService : Node
         }
         finally
         {
-            follower?.Dispose();
+            detector?.Dispose();
         }
     }
 
@@ -1127,7 +1028,7 @@ public partial class VisionService : Node
     public override void _ExitTree() => Shutdown();
 
     /// <summary>
-    /// Stop the camera, the pose thread and the recording; call it before
+    /// Stop the camera, the detector thread and the recording; call it before
     /// quitting, so that no camera frame arrives while the engine shuts down.
     /// Calling it again does nothing.
     /// </summary>
@@ -1141,12 +1042,9 @@ public partial class VisionService : Node
         _shutDown = true;
         StopRecording();
         _running = false;
-        _poseSlot.Ready.Set();
-        _handSlot.Ready.Set();
-        _poseThread?.Join(2000);
-        _poseThread = null;
-        _handThread?.Join(2000);
-        _handThread = null;
+        _slot.Ready.Set();
+        _detectorThread?.Join(2000);
+        _detectorThread = null;
 
         if (_feed != null)
         {

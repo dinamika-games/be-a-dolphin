@@ -17,7 +17,7 @@ done_lines = Array[String](["An island of black, rounded stones, not white like 
 script = ExtResource("4_s")
 place = "brusnik"
 radius = 40.0
-objective = "Listen for Val's family around Brusnik."
+objective = "Swim to Brusnik and listen for Val's family."
 speaker = "val"
 done_lines = Array[String](["Nothing. Only the waves on the black stones.", "They've gone. Maybe further out... Who lives here? Maybe somebody saw them."])
 

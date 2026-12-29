@@ -7,7 +7,7 @@
 [sub_resource type="Resource" id="Resource_oriiv"]
 script = ExtResource("3_onorv")
 character = "nona"
-objective = "Swim out to Nona."
+objective = "Swim out to Nona. The arrow shows where she is."
 speaker = "nona"
 done_lines = Array[String](["There you are! One strong beat, and a long glide: that is how dolphins swim."])
 
@@ -17,7 +17,7 @@ id = "the_first_stroke"
 number = 1
 title = "The first stroke"
 giver = "luna"
-offer = Array[String](["Good morning, {mira}! Today you swim by yourself.", "Lift your chest, and your tail beats. Lift it once, and glide.", "Lift one elbow higher, and you turn. Swim out to Nona!"])
+offer = Array[String](["Good morning, {mira}! Today you swim by yourself.", "See the line with the word Swim on the camera picture? Lift your chest and both hands over it, then down again: that is one stroke.", "After a stroke you glide. One stroke every few seconds keeps you swimming.", "To turn, lift one elbow higher than the other. Now swim out to Nona: the arrow shows you where she is!"])
 steps = Array[ExtResource("2_qqo7f")]([SubResource("Resource_oriiv")])
 xp = 30
 reputation_points = 12

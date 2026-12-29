@@ -32,3 +32,12 @@ func finish(world: World, _run: MissionRun) -> void:
     world.caves.call_to("", "")
     if character != "":
         world.character(character).present = true
+
+
+func kind_hint(_world: World, _run: MissionRun) -> String:
+    # TRANSLATORS: How to do it now, shown under what to do: the body's moves.
+    # "The Swim line", "the Jump line": the lines over the camera picture
+    # with the words "Swim" and "Jump" (use the same words).
+    return tr(
+        "In the dark cave, lift both hands over the Swim line: you click, and the walls light up."
+    )

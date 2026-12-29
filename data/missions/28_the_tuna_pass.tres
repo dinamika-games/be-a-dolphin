@@ -16,7 +16,7 @@ done_lines = Array[String](["The tuna turn east, into the islands, and vanish to
 [sub_resource type="Resource" id="Res_2"]
 script = ExtResource("4_s")
 character = "stina"
-objective = "Tell Stina where the tuna went."
+objective = "Swim back to Stina and tell her where the tuna went."
 speaker = "stina"
 done_lines = Array[String](["East, towards Šibenik and the river. Kirnja, Vranka, Zora, and now the tuna. Everything points to the river."])
 

@@ -383,7 +383,7 @@ func _process(delta: float) -> void:
         bank = bot.bank
         holding = bot.holding
     _hold_weather()
-    world.step(dt, supermans, bank, holding)
+    world.step(dt, supermans, bank, holding, controls.take_jumps())
     if split != null:
         split.step(dt)
     _draw_weather(dt)

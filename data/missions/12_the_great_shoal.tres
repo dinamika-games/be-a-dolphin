@@ -10,7 +10,7 @@ count = 12
 from = "east_sea"
 to = "veli_losinj_out"
 helper = "brko"
-objective = "Herd the sardines to the pod, at the mouth of the harbour of Veli Lošinj."
+objective = "Swim behind the sardines and push them to the pod, at the mouth of the harbour of Veli Lošinj."
 speaker = "brko"
 done_lines = Array[String](["A feast for the whole pod! You lead a hunt like a grown dolphin."])
 

@@ -8,7 +8,7 @@
 script = ExtResource("3_m4l3c")
 places = Array[String](["ilovik", "south_cape", "krivica"])
 home = "veli_losinj"
-objective = "Whistle the pod together: {called} of {groups} bays."
+objective = "Swim to every bay and call the dolphins there: {called} of {groups} bays."
 speaker = "nona"
 done_lines = Array[String](["The whole pod, together, behind you. I knew it, {mira}.", "I am old and tired. From now on, the young ones will follow your whistle."])
 

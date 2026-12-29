@@ -25,7 +25,7 @@ done_lines = Array[String](["There it is, your nick! The yellow boat has it in t
 [sub_resource type="Resource" id="Res_3"]
 script = ExtResource("3_s")
 character = "ranger_boat"
-objective = "Tell them about the empty bay."
+objective = "Swim to the green boat and tell the rangers about the empty bay."
 speaker = "ranger_boat"
 done_lines = Array[String](["We see it too. Fewer fish every week. If you find out why, tell us first!"])
 

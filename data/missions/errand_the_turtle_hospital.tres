@@ -18,7 +18,7 @@ done_lines = Array[String](["The open sea! It smells of jellyfish and freedom. T
 [sub_resource type="Resource" id="Res_2"]
 script = ExtResource("4_s")
 character = "turtle_hospital"
-objective = "Tell the turtle hospital."
+objective = "Swim to the turtle hospital and tell them."
 speaker = "turtle_hospital"
 done_lines = Array[String](["She went straight out. Every turtle we let go is a little party for us."])
 

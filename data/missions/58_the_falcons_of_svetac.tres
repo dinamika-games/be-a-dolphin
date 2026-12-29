@@ -13,7 +13,7 @@ objective = "Swim out to the far island of Svetac."
 [sub_resource type="Resource" id="Res_2"]
 script = ExtResource("3_s")
 character = "sokolica"
-objective = "Ask the falcon Sokolica."
+objective = "Swim to the falcon Sokolica and ask her."
 speaker = "sokolica"
 done_lines = Array[String](["Striped ones? Out in the deep, south-west, a big family, leaping. They're coming closer every day.", "We falcons have our chicks at the end of summer, when the little birds fly over the sea. Good timing, no?"])
 

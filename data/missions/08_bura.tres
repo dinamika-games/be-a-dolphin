@@ -10,7 +10,7 @@ companions = Array[String](["pipo", "lina", "dino"])
 place = "rovenska"
 speed = 7.5
 gather_at = "east_sea"
-objective = "Find the calves out in the channel and lead them behind the breakwater of Rovenska."
+objective = "Swim to the calves in the channel, then lead them behind the breakwater of Rovenska."
 speaker = "nona"
 done_lines = Array[String](["Well done. Here, behind the stones of the breakwater, the bura cannot reach us."])
 
@@ -22,7 +22,7 @@ title = "Bura"
 giver = "nona"
 reputation = 5
 weather = "bura"
-offer = Array[String](["Feel how cold the air is? The bura is coming from the mountains.", "The calves are playing out in the channel! Bring them behind the breakwater of Rovenska, where the wind cannot reach. Quickly, but keep them together!"])
+offer = Array[String](["Feel how cold the air is? The bura is coming from the mountains.", "The calves are playing out in the channel! Swim to them: when you are close, they follow you.", "Then lead them behind the breakwater of Rovenska, where the wind cannot reach. Quickly, but keep them together!"])
 steps = Array[ExtResource("2_bdkpn")]([SubResource("Resource_qooht")])
 xp = 60
 reputation_points = 33

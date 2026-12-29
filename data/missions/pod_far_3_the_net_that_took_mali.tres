@@ -16,7 +16,7 @@ objective = "Bring up the pieces of the old net off Unije: {picked} of {count}."
 [sub_resource type="Resource" id="Resource_step1"]
 script = ExtResource("4_swim_")
 character = "grom"
-objective = "Tell Grom the net is gone."
+objective = "Swim to Grom and tell him the net is gone."
 speaker = "grom"
 done_lines = Array[String](["...Thank you, little one. Nobody ever did that. Not the cliff pod, not Nona's pod. Nobody."])
 

@@ -22,6 +22,76 @@ msgstr "할게요!"
 msgid "Not now."
 msgstr "나중에요."
 
+#. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
+#: scenes/missions/steps/bow_ride_step.gd
+msgid "Swim just in front of the boat's bow. Its wave pushes you along: stay in it."
+msgstr "뱃머리 바로 앞에서 헤엄쳐요. 파도가 밀어 주니까 파도에서 벗어나지 마요."
+
+#. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
+#: scenes/missions/steps/cave_step.gd
+msgid "In the dark cave, lift both hands over the Swim line: you click, and the walls light up."
+msgstr "깜깜한 동굴에서 두 손을 '헤엄' 선 위로 들면 딸깍 소리가 나고 벽이 밝아져요."
+
+#. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
+#: scenes/missions/steps/choice_step.gd
+msgid "Swim to them and stop. Lift one elbow to pick an answer, then lift both hands to say it."
+msgstr "가까이 헤엄쳐 가서 멈춰요. 한쪽 팔꿈치를 들어 대답을 고르고, 두 손을 들어 말해요."
+
+#. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
+#: scenes/missions/steps/collect_step.gd
+msgid "Swim right over each one to pick it up. The arrow shows the nearest one."
+msgstr "하나씩 바로 위로 헤엄쳐 지나가면 주울 수 있어요. 화살표가 가장 가까운 것을 가리켜요."
+
+#. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
+#: scenes/missions/steps/collect_step.gd
+msgid "Swim right over each one to count it. The arrow shows the nearest one."
+msgstr "하나씩 바로 위로 헤엄쳐 지나가면서 세어요. 화살표가 가장 가까운 것을 가리켜요."
+
+#. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
+#: scenes/missions/steps/find_step.gd
+msgid "You cannot see them yet. Swim towards the rings: they grow bigger when you are close."
+msgstr "아직은 안 보여요. 고리 쪽으로 헤엄쳐요. 가까워지면 고리가 커져요."
+
+#. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
+#: scenes/missions/steps/follow_step.gd
+msgid "Stay close. To turn left, lift your right elbow. To turn right, lift your left elbow."
+msgstr "바짝 붙어요. 왼쪽으로 돌려면 오른쪽 팔꿈치를, 오른쪽으로 돌려면 왼쪽 팔꿈치를 들어요."
+
+#. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
+#: scenes/missions/steps/gather_step.gd
+msgid "Swim to each group: when you are close, they follow you. Then lead them all home."
+msgstr "무리마다 헤엄쳐 가요. 가까이 가면 따라와요. 그다음에 모두 집으로 데려가요."
+
+#. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
+#: scenes/missions/steps/guard_step.gd
+msgid "Swim at the shark's side. Close to it, lift both hands over the Swim line: you ram it."
+msgstr "상어 옆쪽으로 헤엄쳐 가요. 가까이에서 두 손을 '헤엄' 선 위로 들면 들이받아요."
+
+#. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
+#: scenes/missions/steps/guide_step.gd
+msgid "They swim slower than you. Glide, and wait for them when they fall behind."
+msgstr "상대가 더 느려요. 미끄러지듯 가다가 뒤처지면 기다려 줘요."
+
+#. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
+#: scenes/missions/steps/guide_step.gd
+msgid "Swim to them first. When you are close, they follow you."
+msgstr "먼저 가까이 헤엄쳐 가요. 가까워지면 따라와요."
+
+#. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
+#: scenes/missions/steps/herd_step.gd
+msgid "The fish flee from you. Follow the arrow round behind them, and push them to the place."
+msgstr "물고기들이 피해서 달아나요. 화살표를 따라 뒤로 돌아가서 그곳으로 몰아가요."
+
+#. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
+#: scenes/missions/steps/hunt_step.gd
+msgid "Swim behind a fish. Close to it, lift both hands over the Swim line, and you catch it."
+msgstr "물고기 뒤로 헤엄쳐 가요. 가까이에서 두 손을 '헤엄' 선 위로 들면 잡을 수 있어요."
+
+#. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
+#: scenes/missions/steps/leap_step.gd
+msgid "Swim close, then lift both hands high, over the Jump line: you leap out of the water!"
+msgstr "가까이 헤엄쳐 간 다음, 두 손을 '점프' 선 위로 높이 들어요. 물 밖으로 뛰어올라요!"
+
 #. the name of who is rescued, over them in the water
 #: scenes/missions/steps/rescue_step.gd scenes/rules/boats.gd
 msgid "A child in the water"
@@ -45,9 +115,29 @@ msgstr "꽉 잡아요! 이제 천천히 데려다줘요."
 msgid "They're waving at you!"
 msgstr "손을 흔들고 있어요!"
 
+#. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
+#: scenes/missions/steps/rescue_step.gd
+msgid "Swim to them: they hold on to you. Then swim slowly to the arrow, so they keep up."
+msgstr "가까이 헤엄쳐 가면 매달려요. 그다음 화살표 쪽으로 천천히 헤엄쳐서 잘 따라오게 해요."
+
+#. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
+#: scenes/missions/steps/stay_near_step.gd
+msgid "Stay right beside them. The seconds count down only while you are close."
+msgstr "바로 옆에 붙어 있어요. 가까이 있을 때만 초가 줄어들어요."
+
+#. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
+#: scenes/missions/steps/swim_to_step.gd
+msgid "Follow the arrow. Lift both hands over the Swim line to swim, and lift one elbow to turn."
+msgstr "화살표를 따라가요. 두 손을 '헤엄' 선 위로 들면 헤엄치고, 한쪽 팔꿈치를 들면 방향이 바뀌어요."
+
 #: scenes/missions/steps/tag_step.gd
 msgid "Tag! Tags: {tags}"
 msgstr "잡았다! 잡은 수: {tags}"
+
+#. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
+#: scenes/missions/steps/tag_step.gd
+msgid "The game starts at the arrow. Lift both hands over the Swim line to tag someone near you."
+msgstr "놀이는 화살표에서 시작돼요. 두 손을 '헤엄' 선 위로 들면 가까이 있는 친구를 잡을 수 있어요."
 
 #. the name of a scored game at sea (a race is shown as "Race from {town}")
 #: scenes/rules/activities.gd
@@ -932,6 +1022,16 @@ msgstr "{mira}, {thing} 찾았어요! {who}에게 가져다줘요."
 msgid "No camera."
 msgstr "카메라가 없어요."
 
+#. a word beside a line over the camera picture, with a swimming dolphin: lifting both hands above the line makes the dolphin swim (keep it short)
+#: scenes/sea/camera_panel.gd
+msgid "Swim"
+msgstr "헤엄"
+
+#. a word beside a higher line over the camera picture, with a leaping dolphin: lifting both hands above it makes the dolphin jump out of the water (keep it short)
+#: scenes/sea/camera_panel.gd
+msgid "Jump"
+msgstr "점프"
+
 #: scenes/sea/camera_panel.gd
 msgid "Lie down in front of the camera."
 msgstr "카메라 앞에 엎드려요."
@@ -1248,29 +1348,19 @@ msgstr "도망가요! {who}, 술래예요!"
 msgid "{seconds} s, your tags: {tags}"
 msgstr "{seconds}초, 잡은 수: {tags}"
 
+#. How to do it now, in a game of tag: the body's moves ("the Swim line": the line over the camera picture with the word "Swim")
+#: scenes/sea/hud.gd
+msgid "Swim close to someone, then lift both hands over the Swim line to tag them."
+msgstr "누군가에게 가까이 헤엄쳐 간 다음, 두 손을 '헤엄' 선 위로 들어서 잡아요."
+
+#. How to do it now, in a game of tag: the body's moves ("the Swim line": the line over the camera picture with the word "Swim")
+#: scenes/sea/hud.gd
+msgid "Swim away from them! Lift one elbow to turn, and both hands to swim fast."
+msgstr "술래에게서 도망쳐요! 한쪽 팔꿈치를 들면 방향을 바꾸고, 두 손을 들면 빨리 헤엄쳐요."
+
 #: scenes/sea/hud.gd
 msgid "{metres} m"
 msgstr "{metres} m"
-
-#: scenes/sea/hud.gd
-msgid "For {name}: the second player picks"
-msgstr "{name}의 차례: 두 번째 플레이어가 골라요"
-
-#: scenes/sea/hud.gd
-msgid "← lift your right elbow"
-msgstr "← 오른쪽 팔꿈치를 들어요"
-
-#: scenes/sea/hud.gd
-msgid "lift your left elbow →"
-msgstr "왼쪽 팔꿈치를 들어요 →"
-
-#: scenes/sea/hud.gd
-msgid "A superman says yes."
-msgstr "슈퍼맨 자세를 하면 '네'예요."
-
-#: scenes/sea/hud.gd
-msgid "A superman swims on."
-msgstr "슈퍼맨 자세를 하면 계속 헤엄쳐요."
 
 #: scenes/sea/hud.gd
 msgid "Breathe in"
@@ -1340,6 +1430,26 @@ msgstr "일거리가 있어요"
 #: scenes/sea/hud_systems.gd
 msgid "Wave ride {seconds} s"
 msgstr "파도 타기 {seconds}초"
+
+#: scenes/sea/hud_talk.gd
+msgid "For {name}: the second player picks"
+msgstr "{name}의 차례: 두 번째 플레이어가 골라요"
+
+#: scenes/sea/hud_talk.gd
+msgid "← lift your right elbow"
+msgstr "← 오른쪽 팔꿈치를 들어요"
+
+#: scenes/sea/hud_talk.gd
+msgid "lift your left elbow →"
+msgstr "왼쪽 팔꿈치를 들어요 →"
+
+#: scenes/sea/hud_talk.gd
+msgid "A superman says yes."
+msgstr "슈퍼맨 자세를 하면 '네'예요."
+
+#: scenes/sea/hud_talk.gd
+msgid "A superman swims on."
+msgstr "슈퍼맨 자세를 하면 계속 헤엄쳐요."
 
 #. the words at the two ends of a slider that changes how the player's dolphin looks
 #: scenes/start/dolphin_maker.gd
@@ -1598,8 +1708,8 @@ msgstr "모델을 불러오는 중..."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/01_the_first_stroke.tres
-msgid "Swim out to Nona."
-msgstr "노나에게 헤엄쳐 가요."
+msgid "Swim out to Nona. The arrow shows where she is."
+msgstr "노나에게 헤엄쳐 가요. 화살표가 노나가 있는 곳을 알려 줘요."
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother) when this part of the mission is done.
 #: data/missions/01_the_first_stroke.tres
@@ -1618,18 +1728,28 @@ msgstr "좋은 아침이에요, {mira}! 오늘은 혼자 헤엄쳐 봐요."
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/01_the_first_stroke.tres
-msgid "Lift your chest, and your tail beats. Lift it once, and glide."
-msgstr "가슴을 들면 꼬리가 물을 차요. 한 번 들고, 미끄러져요."
+msgid "See the line with the word Swim on the camera picture? Lift your chest and both hands over it, then down again: that is one stroke."
+msgstr "카메라 화면에 '헤엄'이라고 쓰인 선 보여요? 가슴과 두 손을 그 위로 들었다가 다시 내려요. 그게 헤엄 한 번이에요."
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/01_the_first_stroke.tres
-msgid "Lift one elbow higher, and you turn. Swim out to Nona!"
-msgstr "한쪽 팔꿈치를 더 높이 들면 방향이 바뀌어요. 노나에게 헤엄쳐 가요!"
+msgid "After a stroke you glide. One stroke every few seconds keeps you swimming."
+msgstr "한 번 헤엄치면 쭉 미끄러져 나가요. 몇 초마다 한 번씩 헤엄치면 계속 헤엄칠 수 있어요."
+
+#. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
+#: data/missions/01_the_first_stroke.tres
+msgid "To turn, lift one elbow higher than the other. Now swim out to Nona: the arrow shows you where she is!"
+msgstr "방향을 바꾸려면 한쪽 팔꿈치를 다른 쪽보다 높이 들어요. 이제 노나에게 헤엄쳐 가요. 화살표가 노나가 있는 곳을 알려 줘요!"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/02_left_fin_right_fin.tres
-msgid "Follow Nona around the harbour."
-msgstr "노나를 따라 항구를 한 바퀴 돌아요."
+msgid "Swim right behind Nona around the harbour. Turn when she turns."
+msgstr "노나 바로 뒤에서 항구를 한 바퀴 돌아요. 노나가 돌면 같이 돌아요."
+
+#. How to do it now, shown under what to do: the body's moves ("the Swim line", "the Jump line": the lines over the camera picture).
+#: data/missions/02_left_fin_right_fin.tres
+msgid "When Nona turns right, lift your left elbow. When she turns left, lift your right elbow."
+msgstr "노나가 오른쪽으로 돌면 왼쪽 팔꿈치를 들어요. 왼쪽으로 돌면 오른쪽 팔꿈치를 들어요."
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother) when this part of the mission is done.
 #: data/missions/02_left_fin_right_fin.tres
@@ -1643,18 +1763,28 @@ msgstr "왼쪽 지느러미, 오른쪽 지느러미"
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother), offering the mission.
 #: data/missions/02_left_fin_right_fin.tres
-msgid "A dolphin must turn as well as she swims."
-msgstr "돌고래는 헤엄치는 것만큼 방향 바꾸기도 잘해야 해요."
+msgid "A good dolphin can turn, not only swim fast. Left fin, right fin!"
+msgstr "좋은 돌고래는 빨리 헤엄치기만 하는 게 아니라 방향도 잘 바꿔요. 왼쪽 지느러미, 오른쪽 지느러미!"
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother), offering the mission.
 #: data/missions/02_left_fin_right_fin.tres
-msgid "Follow me around the harbour, and keep close!"
-msgstr "나를 따라 항구를 한 바퀴 돌아요. 바짝 붙어서요!"
+msgid "Your elbows are your fins. Lift your left elbow, and you turn right. Lift your right elbow, and you turn left."
+msgstr "팔꿈치가 지느러미예요. 왼쪽 팔꿈치를 들면 오른쪽으로 돌아요. 오른쪽 팔꿈치를 들면 왼쪽으로 돌아요."
+
+#. Said by nona (Nona, a female dolphin, Mira's grandmother), offering the mission.
+#: data/missions/02_left_fin_right_fin.tres
+msgid "Now follow me once around the harbour. Stay right behind me, and turn when I turn!"
+msgstr "이제 나를 따라 항구를 한 바퀴 돌아요. 내 바로 뒤에 붙어서, 내가 돌면 같이 돌아요!"
+
+#. Said by nona (Nona, a female dolphin, Mira's grandmother), offering the mission.
+#: data/missions/02_left_fin_right_fin.tres
+msgid "If you fall behind, I wait for you. When we are round, you are done."
+msgstr "뒤처지면 기다려 줄게요. 한 바퀴 다 돌면 끝이에요."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/03_your_first_fish.tres
-msgid "Catch mullets in Rovenska: {caught} of {count}."
-msgstr "로벤스카에서 숭어 잡기: {count}마리 중 {caught}마리."
+msgid "Catch mullets in the bay of Rovenska: {caught} of {count}."
+msgstr "로벤스카 만에서 숭어 잡기: {count}마리 중 {caught}마리."
 
 #. Said by luna (Luna, a female dolphin, Mira's mother) when this part of the mission is done.
 #: data/missions/03_your_first_fish.tres
@@ -1663,8 +1793,8 @@ msgstr "숭어 세 마리! 이제 배고플 일은 없겠어요, {mira}."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/03_your_first_fish.tres
-msgid "Bring the news to Luna."
-msgstr "루나에게 소식을 전해요."
+msgid "Swim back to Luna and tell her."
+msgstr "루나에게 헤엄쳐 돌아가서 알려요."
 
 #. The title of a mission.
 #: data/missions/03_your_first_fish.tres
@@ -1678,13 +1808,23 @@ msgstr "배가 고파지는 게 보여요."
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/03_your_first_fish.tres
-msgid "The mullets graze in the bay of Rovenska. Swim behind one and lunge: lift your chest when you are close!"
-msgstr "숭어들이 로벤스카 만에서 먹이를 먹고 있어요. 한 마리 뒤로 헤엄쳐 가서 달려들어요. 가까워지면 가슴을 들어요!"
+msgid "The mullets graze in the bay of Rovenska. Follow the arrow there."
+msgstr "숭어들이 로벤스카 만에서 먹이를 먹고 있어요. 화살표를 따라가요."
+
+#. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
+#: data/missions/03_your_first_fish.tres
+msgid "Swim right behind a mullet. When you are close, lift both hands over the Swim line: you lunge and catch it!"
+msgstr "숭어 바로 뒤로 헤엄쳐 가요. 가까워지면 두 손을 '헤엄' 선 위로 들어요. 달려들어서 잡아요!"
+
+#. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
+#: data/missions/03_your_first_fish.tres
+msgid "Catch three, then come back and tell me."
+msgstr "세 마리 잡으면 돌아와서 알려 줘요."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/04_youre_it.tres
-msgid "Meet Iva and Toni in front of the harbour."
-msgstr "항구 앞에서 이바와 토니를 만나요."
+msgid "Swim to Iva and Toni in front of the harbour. The game starts there."
+msgstr "항구 앞에 있는 이바와 토니에게 헤엄쳐 가요. 거기서 놀이가 시작돼요."
 
 #. Said by toni (Toni, a young male dolphin) when this part of the mission is done.
 #: data/missions/04_youre_it.tres
@@ -1698,18 +1838,23 @@ msgstr "술래예요!"
 
 #. Said by iva (Iva, a young female dolphin), offering the mission.
 #: data/missions/04_youre_it.tres
-msgid "Hey, {mira}! We're playing tag in front of the harbour."
-msgstr "안녕, {mira}! 우리 항구 앞에서 술래잡기하고 있어요."
+msgid "Hey, {mira}! We're playing tag in front of the harbour. Come and play!"
+msgstr "안녕, {mira}! 우리 항구 앞에서 술래잡기하고 있어요. 같이 놀아요!"
 
 #. Said by iva (Iva, a young female dolphin), offering the mission.
 #: data/missions/04_youre_it.tres
-msgid "Whoever is it chases the others. Lunge close to someone to tag them!"
-msgstr "술래가 다른 친구들을 쫓아요. 누군가에게 가까이 달려들면 잡을 수 있어요!"
+msgid "Whoever is it chases the others. Swim close to someone and lunge: lift both hands over the Swim line. Then they are it!"
+msgstr "술래가 다른 친구들을 쫓아요. 누군가에게 가까이 가서 달려들어요. 두 손을 '헤엄' 선 위로 들면 돼요. 그러면 그 친구가 술래예요!"
+
+#. Said by iva (Iva, a young female dolphin), offering the mission.
+#: data/missions/04_youre_it.tres
+msgid "When you are not it, swim away fast and turn a lot!"
+msgstr "술래가 아닐 때는 빨리 도망치고 방향을 많이 바꿔요!"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/05_koras_meadow.tres
-msgid "Lead Kora to the seagrass near Ilovik. Wait for her!"
-msgstr "코라를 일로비크 근처 바다풀 밭으로 데려가요. 코라를 기다려 줘요!"
+msgid "Lead Kora to the seagrass near Ilovik. She is slow: wait for her!"
+msgstr "코라를 일로비크 근처 바다풀 밭으로 데려가요. 코라는 느려요. 기다려 줘요!"
 
 #. Said by kora (Kora, an old female loggerhead turtle) when this part of the mission is done.
 #: data/missions/05_koras_meadow.tres
@@ -1738,13 +1883,13 @@ msgstr "여름마다 일로비크 근처 바다풀 밭에서 풀을 뜯는데, �
 
 #. Said by kora (Kora, an old female loggerhead turtle), offering the mission.
 #: data/missions/05_koras_meadow.tres
-msgid "Will you lead me there? Slowly, please."
-msgstr "나를 거기로 데려다줄래요? 천천히요."
+msgid "Will you lead me there? Swim ahead of me, slowly, and wait when I fall behind."
+msgstr "나를 거기로 데려다줄래요? 내 앞에서 천천히 헤엄치다가, 내가 뒤처지면 기다려 줘요."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/06_where_is_pipo.tres
-msgid "Find Pipo out in the channel: listen for his whistle."
-msgstr "해협에서 피포를 찾아요. 휘파람 소리에 귀 기울여요."
+msgid "Find Pipo out in the channel: swim towards his whistle."
+msgstr "해협에서 피포를 찾아요. 휘파람 소리 쪽으로 헤엄쳐요."
 
 #. Said by pipo (Pipo, a male calf) when this part of the mission is done.
 #: data/missions/06_where_is_pipo.tres
@@ -1752,9 +1897,9 @@ msgid "I was only chasing the little fish!"
 msgstr "작은 물고기를 쫓아갔을 뿐이에요!"
 
 #. What to do now (shown on the screen during the mission).
-#: data/missions/06_where_is_pipo.tres data/missions/errand_pipo_and_the_seahorse.tres
-msgid "Bring Pipo back to Mara."
-msgstr "피포를 마라에게 데려다줘요."
+#: data/missions/06_where_is_pipo.tres
+msgid "Bring Pipo back to Mara. He follows you: wait for him."
+msgstr "피포를 마라에게 데려다줘요. 피포가 따라오니까 기다려 줘요."
 
 #. Said by mara (Mara, a female dolphin, Pipo's mother) when this part of the mission is done.
 #: data/missions/06_where_is_pipo.tres
@@ -1773,8 +1918,13 @@ msgstr "{mira}, 우리 피포가 또 사라졌어요! 해협에서 작은 물고
 
 #. Said by mara (Mara, a female dolphin, Pipo's mother), offering the mission.
 #: data/missions/06_where_is_pipo.tres
-msgid "Listen for his whistle, and bring him home!"
-msgstr "휘파람 소리를 잘 듣고 피포를 집으로 데려와 줘요!"
+msgid "You cannot see him from far away. Listen for his whistle: the rings on the screen show where it comes from."
+msgstr "멀리서는 피포가 안 보여요. 휘파람 소리를 잘 들어요. 화면의 고리가 소리가 나는 곳을 알려 줘요."
+
+#. Said by mara (Mara, a female dolphin, Pipo's mother), offering the mission.
+#: data/missions/06_where_is_pipo.tres
+msgid "Find him, and bring him home to me!"
+msgstr "피포를 찾아서 나에게 데려와 줘요!"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/07_the_yellow_boat.tres
@@ -1783,8 +1933,8 @@ msgstr "노란 배로 헤엄쳐 가요."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/07_the_yellow_boat.tres
-msgid "Swim beside the yellow boat: {seconds} s more."
-msgstr "노란 배 옆에서 헤엄쳐요: {seconds}초 더."
+msgid "Stay right beside the yellow boat: {seconds} s more."
+msgstr "노란 배 바로 옆에 있어요: {seconds}초 더."
 
 #. Said by yellow_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/07_the_yellow_boat.tres
@@ -1804,13 +1954,13 @@ msgstr "안녕, 어린 돌고래야! 우리는 로시니의 돌고래를 세고 
 
 #. Said by yellow_boat (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
 #: data/missions/07_the_yellow_boat.tres
-msgid "Every fin has its own nicks. Swim beside us for a while, so we can photograph yours!"
-msgstr "지느러미마다 홈이 다 달라요. 잠깐 우리 옆에서 헤엄쳐 줘요. 지느러미 사진을 찍게요!"
+msgid "Every fin has its own nicks. Swim right beside our boat for a while, so we can photograph yours!"
+msgstr "지느러미마다 홈이 다 달라요. 잠깐 우리 배 바로 옆에서 헤엄쳐 줘요. 지느러미 사진을 찍게요!"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/08_bura.tres
-msgid "Find the calves out in the channel and lead them behind the breakwater of Rovenska."
-msgstr "해협에서 아기 돌고래들을 찾아 로벤스카 방파제 뒤로 데려가요."
+msgid "Swim to the calves in the channel, then lead them behind the breakwater of Rovenska."
+msgstr "해협에 있는 아기 돌고래들에게 헤엄쳐 간 다음, 로벤스카 방파제 뒤로 데려가요."
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother) when this part of the mission is done.
 #: data/missions/08_bura.tres
@@ -1824,8 +1974,13 @@ msgstr "공기가 얼마나 차가운지 느껴져요? 산에서 부라 바람�
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother), offering the mission.
 #: data/missions/08_bura.tres
-msgid "The calves are playing out in the channel! Bring them behind the breakwater of Rovenska, where the wind cannot reach. Quickly, but keep them together!"
-msgstr "아기 돌고래들이 해협에서 놀고 있어요! 바람이 닿지 않는 로벤스카 방파제 뒤로 데려와요. 빨리, 하지만 다 같이 모여서요!"
+msgid "The calves are playing out in the channel! Swim to them: when you are close, they follow you."
+msgstr "아기 돌고래들이 해협에서 놀고 있어요! 헤엄쳐 가요. 가까이 가면 따라와요."
+
+#. Said by nona (Nona, a female dolphin, Mira's grandmother), offering the mission.
+#: data/missions/08_bura.tres
+msgid "Then lead them behind the breakwater of Rovenska, where the wind cannot reach. Quickly, but keep them together!"
+msgstr "그다음 바람이 닿지 않는 로벤스카 방파제 뒤로 데려와요. 빨리, 하지만 다 같이 모여서요!"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/09_the_first_shark.tres
@@ -1849,13 +2004,18 @@ msgstr "먼바다에서 청새리상어가 들어왔어요. 해협에서 아기 
 
 #. Said by brko (Brko, a male dolphin), offering the mission.
 #: data/missions/09_the_first_shark.tres
-msgid "Never go at its jaws! Ram it from the side, where the light shows. Three times, and it leaves."
-msgstr "절대 입 쪽으로 가면 안 돼요! 빛이 보이는 옆쪽을 들이받아요. 세 번이면 도망가요."
+msgid "Never go at its jaws! Swim at its side, and when you are close, lift both hands over the Swim line: you ram it."
+msgstr "절대 입 쪽으로 가면 안 돼요! 옆쪽으로 헤엄쳐 가서, 가까워지면 두 손을 '헤엄' 선 위로 들어요. 그러면 들이받아요."
+
+#. Said by brko (Brko, a male dolphin), offering the mission.
+#: data/missions/09_the_first_shark.tres
+msgid "Ram it three times, and it swims away."
+msgstr "세 번 들이받으면 도망가요."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/10_jegis_cave.tres
-msgid "Swim into Jegi's cave and find her in the dark. Click to hear the walls!"
-msgstr "예기의 동굴에 들어가서 어둠 속에서 예기를 찾아요. 딸깍 소리를 내면 벽이 들려요!"
+msgid "Swim into Jegi's cave and find her at its end, in the dark."
+msgstr "예기의 동굴에 들어가서 맨 끝 어둠 속에서 예기를 찾아요."
 
 #. Said by jegi (Jegi, an old female conger eel) when this part of the mission is done.
 #: data/missions/10_jegis_cave.tres
@@ -1874,8 +2034,8 @@ msgstr "그리고 깊은 바다에 대구가 돌아왔다고 전해 줘요. 코�
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/10_jegis_cave.tres
-msgid "Bring Jegi's news to Kora."
-msgstr "예기의 소식을 코라에게 전해요."
+msgid "Swim back to Kora and tell her Jegi's news."
+msgstr "코라에게 헤엄쳐 돌아가서 예기의 소식을 전해요."
 
 #. Said by kora (Kora, an old female loggerhead turtle) when this part of the mission is done.
 #: data/missions/10_jegis_cave.tres
@@ -1897,10 +2057,15 @@ msgstr "내 오랜 친구 붕장어 예기는 바깥쪽 해안의 동굴에 살�
 msgid "She has not sent me a word all spring. Will you find her and bring me her news?"
 msgstr "봄 내내 아무 소식이 없었어요. 예기를 찾아서 소식을 전해 줄래요?"
 
+#. Said by kora (Kora, an old female loggerhead turtle), offering the mission.
+#: data/missions/10_jegis_cave.tres
+msgid "Her cave is dark inside. Lift both hands over the Swim line, and you click: the echoes light up the walls."
+msgstr "예기의 동굴 안은 깜깜해요. 두 손을 '헤엄' 선 위로 들면 딸깍 소리가 나요. 메아리가 벽을 밝혀 줘요."
+
 #. What to do now (shown on the screen during the mission).
 #: data/missions/11_the_ghost_net.tres
-msgid "Find the lost net drifting off the south cape."
-msgstr "남쪽 곶 앞바다에 떠다니는 잃어버린 그물을 찾아요."
+msgid "Find the lost net off the south cape: swim towards the rings."
+msgstr "남쪽 곶 앞바다에서 잃어버린 그물을 찾아요. 고리 쪽으로 헤엄쳐요."
 
 #. Said by the narrator (nobody) when this part of the mission is done.
 #: data/missions/11_the_ghost_net.tres
@@ -1909,8 +2074,8 @@ msgstr "저기 있어요. 떠다니는 버려진 그물이에요. 거북이 걸�
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/11_the_ghost_net.tres
-msgid "Lead the yellow boat to the net."
-msgstr "노란 배를 그물로 데려가요."
+msgid "Lead the yellow boat to the net. Wait when it falls behind."
+msgstr "노란 배를 그물로 데려가요. 배가 뒤처지면 기다려 줘요."
 
 #. Said by yellow_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/11_the_ghost_net.tres
@@ -1934,8 +2099,8 @@ msgstr "그물을 찾아서 우리를 데려가 줘요. 우리가 건져 낼게�
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/12_the_great_shoal.tres
-msgid "Herd the sardines to the pod, at the mouth of the harbour of Veli Lošinj."
-msgstr "정어리 떼를 벨리로시니 항구 입구에 있는 무리에게 몰아가요."
+msgid "Swim behind the sardines and push them to the pod, at the mouth of the harbour of Veli Lošinj."
+msgstr "정어리 떼 뒤로 헤엄쳐 가서, 벨리로시니 항구 입구에 있는 무리에게 몰아가요."
 
 #. Said by brko (Brko, a male dolphin) when this part of the mission is done.
 #: data/missions/12_the_great_shoal.tres
@@ -1959,8 +2124,8 @@ msgstr "함께 무리 쪽으로 몰아가요. 뒤로 돌아가서 집 쪽으로 
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/13_two_sharks.tres
-msgid "Guard the calves: {chased} of {sharks} sharks chased off."
-msgstr "아기 돌고래 지키기: 상어 {sharks}마리 중 {chased}마리 쫓아냄."
+msgid "Guard the calves: ram each shark from the side. {chased} of {sharks} chased off."
+msgstr "아기 돌고래 지키기: 상어마다 옆에서 들이받아요. {sharks}마리 중 {chased}마리 쫓아냄."
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother) when this part of the mission is done.
 #: data/missions/13_two_sharks.tres
@@ -1984,8 +2149,8 @@ msgstr "항구 앞에서 아기 돌고래들을 지켜요!"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/14_nonas_whistle.tres
-msgid "Whistle the pod together: {called} of {groups} bays."
-msgstr "휘파람으로 무리 모으기: 만 {groups}곳 중 {called}곳."
+msgid "Swim to every bay and call the dolphins there: {called} of {groups} bays."
+msgstr "만마다 헤엄쳐 가서 돌고래들을 불러요: 만 {groups}곳 중 {called}곳."
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother) when this part of the mission is done.
 #: data/missions/14_nonas_whistle.tres
@@ -2014,8 +2179,8 @@ msgstr "만마다 헤엄쳐 가서 휘파람으로 모은 다음, 집으로 데�
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/15_news_from_the_south.tres
-msgid "Ask the gull of Susak about the Kornati."
-msgstr "수사크의 갈매기에게 코르나티 소식을 물어봐요."
+msgid "Swim to the gull of Susak and ask her about the Kornati."
+msgstr "수사크의 갈매기에게 헤엄쳐 가서 코르나티 소식을 물어봐요."
 
 #. Said by gull (the gull, a female gull) when this part of the mission is done.
 #: data/missions/15_news_from_the_south.tres
@@ -2109,8 +2274,8 @@ msgstr "좁은 돌 언덕 뒤에 바다보다 짠 호수가 있어요. 그 앞�
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/17_empty_telascica.tres data/missions/33_the_hungry_ones.tres data/missions/37_the_net_in_the_passage.tres
-msgid "Tell Stina."
-msgstr "스티나에게 알려요."
+msgid "Swim back to Stina and tell her."
+msgstr "스티나에게 헤엄쳐 돌아가서 알려요."
 
 #. Said by stina (Stina, a female dolphin who leads the Kornati pod) when this part of the mission is done.
 #: data/missions/17_empty_telascica.tres
@@ -2194,8 +2359,8 @@ msgstr "여기 있다, 지느러미 홈! 노란 배 도감에도 있어요. 두 
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/19_the_green_boat.tres
-msgid "Tell them about the empty bay."
-msgstr "텅 빈 만 이야기를 해 줘요."
+msgid "Swim to the green boat and tell the rangers about the empty bay."
+msgstr "초록 배로 헤엄쳐 가서 보호 대원들에게 텅 빈 만 이야기를 해 줘요."
 
 #. Said by ranger_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/19_the_green_boat.tres
@@ -2225,8 +2390,8 @@ msgstr "레브르나카 옆에서 도미 잡기: {count}마리 중 {caught}마�
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/20_the_shags_of_the_kornati.tres
-msgid "Show Vranka."
-msgstr "브란카에게 보여 줘요."
+msgid "Swim to Vranka and show her your catch."
+msgstr "브란카에게 헤엄쳐 가서 잡은 물고기를 보여 줘요."
 
 #. Said by vranka (Vranka, a female shag) when this part of the mission is done.
 #: data/missions/20_the_shags_of_the_kornati.tres
@@ -2370,8 +2535,8 @@ msgstr "아기 돌고래들을 어느 길로 데려갈래요?"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/24_the_bura_of_the_kornati.tres
-msgid "Tell Stina the calves are safe."
-msgstr "아기 돌고래들이 안전하다고 스티나에게 알려요."
+msgid "Swim to Stina and tell her the calves are safe."
+msgstr "스티나에게 헤엄쳐 가서 아기 돌고래들이 안전하다고 알려요."
 
 #. Said by stina (Stina, a female dolphin who leads the Kornati pod) when this part of the mission is done.
 #: data/missions/24_the_bura_of_the_kornati.tres
@@ -2511,8 +2676,8 @@ msgstr "참치들이 동쪽으로 방향을 틀어 섬들 사이로 들어가더
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/28_the_tuna_pass.tres
-msgid "Tell Stina where the tuna went."
-msgstr "참치가 어디로 갔는지 스티나에게 알려요."
+msgid "Swim back to Stina and tell her where the tuna went."
+msgstr "스티나에게 헤엄쳐 돌아가서 참치가 어디로 갔는지 알려요."
 
 #. Said by stina (Stina, a female dolphin who leads the Kornati pod) when this part of the mission is done.
 #: data/missions/28_the_tuna_pass.tres
@@ -2636,8 +2801,8 @@ msgstr "훠이, 도미야, 훠이! 여기 물맛을 봐요. 강의 민물이 짠
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/31_the_mussel_farmers.tres
-msgid "Ask the farmer why so many fish came this year."
-msgstr "올해는 왜 물고기가 이렇게 많이 왔는지 양식장 아저씨에게 물어봐요."
+msgid "Swim to the farmer and ask why so many fish came this year."
+msgstr "양식장 아저씨에게 헤엄쳐 가서 올해는 왜 물고기가 이렇게 많이 왔는지 물어봐요."
 
 #. Said by mussel_farmer (the mussel farmer, a person (gender not given: avoid gendered forms, else masculine)) when this part of the mission is done.
 #: data/missions/31_the_mussel_farmers.tres
@@ -2821,8 +2986,8 @@ msgstr "바로 뒤에 있을게요!"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/35_bodo_up_the_river.tres
-msgid "Wait with Bodo until evening: {seconds} s more."
-msgstr "보도와 함께 저녁까지 기다리기: {seconds}초 더."
+msgid "Stay beside Bodo until evening: {seconds} s more."
+msgstr "저녁까지 보도 옆에 있어요: {seconds}초 더."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/35_bodo_up_the_river.tres
@@ -2886,8 +3051,8 @@ msgstr "두 섬 사이의 좁은 물길이에요. 바닷가에는 2000년 된 �
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/36_what_the_fish_say.tres
-msgid "Tell Kirnja."
-msgstr "키르냐에게 알려요."
+msgid "Swim to Kirnja and tell him."
+msgstr "키르냐에게 헤엄쳐 가서 알려요."
 
 #. Said by kirnja (Kirnja, an old male grouper) when this part of the mission is done.
 #: data/missions/36_what_the_fish_say.tres
@@ -3001,8 +3166,8 @@ msgstr "해파리가 바로 저기 있었는데... 어. 어! 그물이다! 그�
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/40_the_shags_watch.tres
-msgid "Tell Vranka that Lada is safe."
-msgstr "라다가 무사하다고 브란카에게 알려요."
+msgid "Swim to Vranka and tell her that Lada is safe."
+msgstr "브란카에게 헤엄쳐 가서 라다가 무사하다고 알려요."
 
 #. Said by vranka (Vranka, a female shag) when this part of the mission is done.
 #: data/missions/40_the_shags_watch.tres
@@ -3236,8 +3401,8 @@ msgstr "가는 길에 코르나티에서 쉬어 가요. 스티나가 반가워�
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/48_the_fishermen_of_komiza.tres
-msgid "Sail with the falkuša: {seconds} s more."
-msgstr "팔쿠샤와 함께 항해하기: {seconds}초 더."
+msgid "Swim beside the falkuša: {seconds} s more."
+msgstr "팔쿠샤 옆에서 헤엄쳐요: {seconds}초 더."
 
 #. Said by komiza_falkusa (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/48_the_fishermen_of_komiza.tres
@@ -3271,8 +3436,8 @@ msgstr "다른 섬들처럼 하얗지 않고, 둥글고 까만 돌로 된 섬이
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/49_the_black_island.tres
-msgid "Listen for Val's family around Brusnik."
-msgstr "브루스니크 주변에서 발의 가족 소리에 귀 기울여요."
+msgid "Swim to Brusnik and listen for Val's family."
+msgstr "브루스니크로 헤엄쳐 가서 발의 가족 소리에 귀 기울여요."
 
 #. Said by val (Val, a young male striped dolphin) when this part of the mission is done.
 #: data/missions/49_the_black_island.tres
@@ -3306,8 +3471,8 @@ msgstr "북쪽에서 온 회색 돌고래와 깊은 바다에서 온 줄무늬�
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/50_bonaca.tres
-msgid "Ask Bonaca about Val's family."
-msgstr "보나차에게 발의 가족에 대해 물어봐요."
+msgid "Swim to Bonaca and ask her about Val's family."
+msgstr "보나차에게 헤엄쳐 가서 발의 가족에 대해 물어봐요."
 
 #. Said by bonaca (Bonaca, a female dolphin who leads the pod of the far islands) when this part of the mission is done.
 #: data/missions/50_bonaca.tres
@@ -3362,8 +3527,8 @@ msgstr "온 세상 사람들이 보러 와요. 배는 못 가는 아래쪽으로
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/52_the_bear_cave.tres
-msgid "Swim into the Bear Cave and find who breathes in the dark. Click to hear the walls!"
-msgstr "곰 동굴에 들어가서 어둠 속에서 숨 쉬는 게 누군지 찾아요. 딸깍 소리를 내면 벽이 들려요!"
+msgid "Swim into the Bear Cave and find who breathes in the dark."
+msgstr "곰 동굴에 들어가서 어둠 속에서 숨 쉬는 게 누군지 찾아요."
 
 #. Said by medi (Medi, a female Mediterranean monk seal (not a fish)) when this part of the mission is done.
 #: data/missions/52_the_bear_cave.tres
@@ -3372,8 +3537,8 @@ msgstr "거기 누구야? 저리 가! ...아. 돌고래구나. 돌고래는 물�
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/52_the_bear_cave.tres
-msgid "Tell Val who it was."
-msgstr "누구였는지 발에게 알려요."
+msgid "Swim to Val and tell him who it was."
+msgstr "발에게 헤엄쳐 가서 누구였는지 알려요."
 
 #. Said by val (Val, a young male striped dolphin) when this part of the mission is done.
 #: data/missions/52_the_bear_cave.tres
@@ -3422,8 +3587,8 @@ msgstr "배가 고픈데 낮에는 나가기 싫어요. 깊은 바다에서 대�
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/54_the_secret_of_the_bear_cave.tres
-msgid "Swim to Medi and think."
-msgstr "메디에게 헤엄쳐 가서 생각해 봐요."
+msgid "Swim to Medi, and think about what is best for her."
+msgstr "메디에게 헤엄쳐 가서 메디에게 무엇이 가장 좋을지 생각해 봐요."
 
 #. Said by medi (Medi, a female Mediterranean monk seal (not a fish)) when this part of the mission is done.
 #: data/missions/54_the_secret_of_the_bear_cave.tres
@@ -3492,8 +3657,8 @@ msgstr "다 됐어요. 부표 열두 개에 바닷가에는 안내판도 세웠�
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/55_the_quiet_line.tres
-msgid "Tell Medi."
-msgstr "메디에게 알려요."
+msgid "Swim to Medi and tell her."
+msgstr "메디에게 헤엄쳐 가서 알려요."
 
 #. Said by medi (Medi, a female Mediterranean monk seal (not a fish)) when this part of the mission is done.
 #: data/missions/55_the_quiet_line.tres
@@ -3582,8 +3747,8 @@ msgstr "먼 섬 스베타츠까지 헤엄쳐 가요."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/58_the_falcons_of_svetac.tres
-msgid "Ask the falcon Sokolica."
-msgstr "매 소콜리차에게 물어봐요."
+msgid "Swim to the falcon Sokolica and ask her."
+msgstr "매 소콜리차에게 헤엄쳐 가서 물어봐요."
 
 #. Said by sokolica (Sokolica, a female falcon) when this part of the mission is done.
 #: data/missions/58_the_falcons_of_svetac.tres
@@ -3612,8 +3777,8 @@ msgstr "발을 따라 깊은 바다로 나가요."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/59_vals_family.tres
-msgid "Listen for Val's family in the deep sea."
-msgstr "깊은 바다에서 발의 가족 소리에 귀 기울여요."
+msgid "Find Val's family in the deep sea: swim towards their whistles."
+msgstr "깊은 바다에서 발의 가족을 찾아요. 휘파람 소리 쪽으로 헤엄쳐요."
 
 #. Said by the narrator (nobody) when this part of the mission is done.
 #: data/missions/59_vals_family.tres
@@ -3622,7 +3787,7 @@ msgstr "줄무늬돌고래 수십 마리가 물 위로 높이 뛰어올라요. �
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/59_vals_family.tres
-msgid "Swim Val to his family."
+msgid "Lead Val to his family."
 msgstr "발을 가족에게 데려다줘요."
 
 #. Said by val_pod (Val's family, striped dolphins (several; we)) when this part of the mission is done.
@@ -3935,8 +4100,8 @@ msgstr "천장 구멍으로 빛이 파란 웅덩이에 쏟아져요. 페로가 �
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/67_odysseus_cave.tres
-msgid "Tell the rangers."
-msgstr "보호 대원들에게 알려요."
+msgid "Swim to the rangers and tell them."
+msgstr "보호 대원들에게 헤엄쳐 가서 알려요."
 
 #. Said by mljet_rangers (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/67_odysseus_cave.tres
@@ -3996,8 +4161,8 @@ msgstr "어린 붉은바다거북이 굴 양식 줄 사이에 들어가서 나�
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/69_the_carrack.tres
-msgid "Sail round Lokrum with the carrack: {seconds} s more."
-msgstr "카라크 범선과 함께 로크룸 한 바퀴 돌기: {seconds}초 더."
+msgid "Swim beside the carrack round Lokrum: {seconds} s more."
+msgstr "카라크 범선 옆에서 로크룸을 한 바퀴 돌아요: {seconds}초 더."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/69_the_carrack.tres
@@ -4097,8 +4262,8 @@ msgstr "페로와 함께 옛 항구에서 로크룸의 조용한 쪽으로 헤�
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/72_lokrum.tres
-msgid "Rest with Pero: {seconds} s more."
-msgstr "페로와 쉬기: {seconds}초 더."
+msgid "Stay beside Pero and rest: {seconds} s more."
+msgstr "페로 옆에서 쉬어요: {seconds}초 더."
 
 #. Said by pero (Pero, a young male dolphin, Bonaca's son) when this part of the mission is done.
 #: data/missions/72_lokrum.tres
@@ -4247,8 +4412,8 @@ msgstr "아기들은 보는 대로 다 따라 해요. 피포는 똑같이 뛰어
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/77_the_winter_sardines.tres
-msgid "Ask the gull of Susak."
-msgstr "수사크의 갈매기에게 물어봐요."
+msgid "Swim to the gull of Susak and ask her."
+msgstr "수사크의 갈매기에게 헤엄쳐 가서 물어봐요."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/77_the_winter_sardines.tres
@@ -4327,8 +4492,8 @@ msgstr "우리에게 뭐라고 할래요, {mira}?"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/78_the_elders_quarrel.tres
-msgid "Tell Grom, and let him take it to Vela."
-msgstr "그롬에게 말하고, 그롬이 벨라에게 전하게 해요."
+msgid "Swim to Grom and tell him, so that he can take it to Vela."
+msgstr "그롬에게 헤엄쳐 가서 알려요. 그롬이 벨라에게 전해 줄 거예요."
 
 #. Said by grom (Grom, a male dolphin who leads the far pod) when this part of the mission is done.
 #: data/missions/78_the_elders_quarrel.tres
@@ -4472,8 +4637,8 @@ msgstr "무리가 여름을 어디서 보낼까요?"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/82_the_summer_route.tres
-msgid "Tell your mother."
-msgstr "엄마에게 알려요."
+msgid "Swim to your mother and tell her."
+msgstr "엄마에게 헤엄쳐 가서 알려요."
 
 #. Said by luna (Luna, a female dolphin, Mira's mother) when this part of the mission is done.
 #: data/missions/82_the_summer_route.tres
@@ -4697,8 +4862,8 @@ msgstr "텔라시치차에서 살아 있는 키조개 찾기: {count}개 중 {pi
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_count_the_pen_shells.tres
-msgid "Tell the green boat where they are."
-msgstr "키조개가 어디 있는지 초록 배에게 알려요."
+msgid "Swim to the green boat and tell the rangers where they are."
+msgstr "초록 배로 헤엄쳐 가서 키조개가 어디 있는지 보호 대원들에게 알려요."
 
 #. Said by ranger_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_count_the_pen_shells.tres
@@ -4977,8 +5142,8 @@ msgstr "바닷가재예요! 바닷가재 가족이 다리 열 개로 걸어 다�
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_jegis_new_neighbour.tres
-msgid "Tell Jegi."
-msgstr "예기에게 알려요."
+msgid "Swim to Jegi and tell her."
+msgstr "예기에게 헤엄쳐 가서 알려요."
 
 #. Said by jegi (Jegi, an old female conger eel) when this part of the mission is done.
 #: data/missions/errand_jegis_new_neighbour.tres
@@ -5087,8 +5252,8 @@ msgstr "사냥 대장은 빨라야 해요. 나를 따라올 수 있는지 볼까
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_kirnjas_cave.tres
-msgid "Find the old lamp in the cave under the cliffs. Click to hear the walls!"
-msgstr "절벽 아래 동굴에서 오래된 등불을 찾아요. 딸깍 소리를 내면 벽이 들려요!"
+msgid "Find the old lamp in the dark cave under the cliffs."
+msgstr "절벽 아래 깜깜한 동굴에서 오래된 등불을 찾아요."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_kirnjas_cave.tres
@@ -5147,8 +5312,8 @@ msgstr "하나도 안 닿았어요! 가로질러 가지 말고 돌아서 가는 
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_lina_through_the_jellies.tres
-msgid "Tell Iva Lina is home."
-msgstr "리나가 집에 왔다고 이바에게 알려요."
+msgid "Swim to Iva and tell her that Lina is home."
+msgstr "이바에게 헤엄쳐 가서 리나가 집에 왔다고 알려요."
 
 #. Said by iva (Iva, a young female dolphin) when this part of the mission is done.
 #: data/missions/errand_lina_through_the_jellies.tres
@@ -5362,8 +5527,8 @@ msgstr "일로비크로 헤엄쳐 가서 해협에 누가 있는지 봐요."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_news_from_ilovik.tres
-msgid "Tell Kora the news."
-msgstr "코라에게 소식을 전해요."
+msgid "Swim to Kora and tell her the news."
+msgstr "코라에게 헤엄쳐 가서 소식을 전해요."
 
 #. Said by kora (Kora, an old female loggerhead turtle) when this part of the mission is done.
 #: data/missions/errand_news_from_ilovik.tres
@@ -5457,8 +5622,8 @@ msgstr "치카트의 바다풀 밭에서 커다란 키조개를 찾아요."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_okis_pen_shell.tres
-msgid "Tell Oki you found it."
-msgstr "찾았다고 오키에게 알려요."
+msgid "Swim to Oki and tell her you found it."
+msgstr "오키에게 헤엄쳐 가서 찾았다고 알려요."
 
 #. Said by oki (Oki, a female octopus) when this part of the mission is done.
 #: data/missions/errand_okis_pen_shell.tres
@@ -5564,6 +5729,11 @@ msgstr "피포를 일로비크 옆 바다풀 밭에 데려가요."
 #: data/missions/errand_pipo_and_the_seahorse.tres
 msgid "There it is! It's holding on with its tail, like I hold on to Mama."
 msgstr "저기 있다! 꼬리로 꼭 붙잡고 있어요. 내가 엄마한테 꼭 붙는 것처럼요."
+
+#. What to do now (shown on the screen during the mission).
+#: data/missions/errand_pipo_and_the_seahorse.tres
+msgid "Bring Pipo back to Mara."
+msgstr "피포를 마라에게 데려다줘요."
 
 #. Said by mara (Mara, a female dolphin, Pipo's mother) when this part of the mission is done.
 #: data/missions/errand_pipo_and_the_seahorse.tres
@@ -5747,8 +5917,8 @@ msgstr "치카트의 바다풀 밭에서 해마 찾기: {count}마리 중 {picke
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_seahorse_count.tres data/missions/errand_the_buoy_line_holds.tres
-msgid "Tell the yellow boat."
-msgstr "노란 배에게 알려요."
+msgid "Swim to the yellow boat and tell them."
+msgstr "노란 배로 헤엄쳐 가서 알려요."
 
 #. Said by yellow_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_seahorse_count.tres
@@ -6047,8 +6217,8 @@ msgstr "항아리가 하나 있던 곳에는 더 있기 마련이에요. 잠수�
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_the_coral_of_zlarin.tres
-msgid "Swim through the coral cave of Zlarin. Click to see!"
-msgstr "즐라린의 산호 동굴을 헤엄쳐 지나가요. 딸깍 소리를 내면 보여요!"
+msgid "Swim through the dark coral cave of Zlarin, to its end."
+msgstr "즐라린의 깜깜한 산호 동굴을 끝까지 헤엄쳐 가요."
 
 #. Said by the narrator (nobody) when this part of the mission is done.
 #: data/missions/errand_the_coral_of_zlarin.tres
@@ -6459,8 +6629,8 @@ msgstr "어젯밤 피시케라 옆에 닻을 내렸을 때 잠수 마스크가 �
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_the_moray_of_the_walls.tres
-msgid "Ask the gull of the old harbour to carry Murina's message north."
-msgstr "옛 항구의 갈매기에게 무리나의 소식을 북쪽에 전해 달라고 부탁해요."
+msgid "Swim to the gull of the old harbour and ask her to carry Murina's message north."
+msgstr "옛 항구의 갈매기에게 헤엄쳐 가서 무리나의 소식을 북쪽에 전해 달라고 부탁해요."
 
 #. Said by gull (the gull, a female gull) when this part of the mission is done.
 #: data/missions/errand_the_moray_of_the_walls.tres
@@ -6559,7 +6729,7 @@ msgstr "코르나트 해협의 소리 듣는 부표로 헤엄쳐 가요."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_the_sea_microphone.tres
-msgid "Whistle by the buoy: {seconds} s more."
+msgid "Stay by the buoy and whistle: {seconds} s more."
 msgstr "부표 옆에서 휘파람 불기: {seconds}초 더."
 
 #. Said by ranger_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
@@ -6674,8 +6844,8 @@ msgstr "아프냐고요? 햇볕을 쬐는 중이에요. 해파리를 먹으려�
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_the_sunfish.tres
-msgid "Tell Pero."
-msgstr "페로에게 알려요."
+msgid "Swim to Pero and tell him."
+msgstr "페로에게 헤엄쳐 가서 알려요."
 
 #. Said by pero (Pero, a young male dolphin, Bonaca's son) when this part of the mission is done.
 #: data/missions/errand_the_sunfish.tres
@@ -6725,8 +6895,8 @@ msgstr "먼바다다! 해파리랑 자유의 냄새가 나요. 고마워요, {mi
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_the_turtle_hospital.tres
-msgid "Tell the turtle hospital."
-msgstr "거북 병원에 알려요."
+msgid "Swim to the turtle hospital and tell them."
+msgstr "거북 병원으로 헤엄쳐 가서 알려요."
 
 #. Said by turtle_hospital (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_the_turtle_hospital.tres
@@ -6991,8 +7161,8 @@ msgstr "세 무리가 다음엔 어디서 사냥할까요?"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/pod_all_2_the_next_hunt.tres
-msgid "Tell Vela."
-msgstr "벨라에게 알려요."
+msgid "Swim to Vela and tell her."
+msgstr "벨라에게 헤엄쳐 가서 알려요."
 
 #. Said by vela (Vela, a female dolphin who leads the cliff pod) when this part of the mission is done.
 #: data/missions/pod_all_2_the_next_hunt.tres
@@ -7266,7 +7436,7 @@ msgstr "루자를 따라 절벽 무리의 옛날 놀이를 해요."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/pod_cliff_6_games_at_osor.tres
-msgid "Then tag, with Ruža and Toni."
+msgid "Then play tag with Ruža and Toni."
 msgstr "그다음엔 루자, 토니와 술래잡기해요."
 
 #. Said by vela (Vela, a female dolphin who leads the cliff pod) when this part of the mission is done.
@@ -7286,8 +7456,8 @@ msgstr "그롬의 바다에서 사냥했죠. 이번엔 우리 바다로 와요. 
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/pod_cliff_7_the_cliff_pods_gift.tres
-msgid "Meet Vela by Čikat."
-msgstr "치카트 옆에서 벨라를 만나요."
+msgid "Find Vela by Čikat: swim towards her whistle."
+msgstr "치카트 옆에서 벨라를 찾아요. 휘파람 소리 쪽으로 헤엄쳐요."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/pod_cliff_7_the_cliff_pods_gift.tres
@@ -7546,8 +7716,8 @@ msgstr "우니예 앞바다에서 낡은 그물 조각 건져 올리기: {count}
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/pod_far_3_the_net_that_took_mali.tres
-msgid "Tell Grom the net is gone."
-msgstr "그물이 없어졌다고 그롬에게 알려요."
+msgid "Swim to Grom and tell him the net is gone."
+msgstr "그롬에게 헤엄쳐 가서 그물이 없어졌다고 알려요."
 
 #. Said by grom (Grom, a male dolphin who leads the far pod) when this part of the mission is done.
 #: data/missions/pod_far_3_the_net_that_took_mali.tres
@@ -7651,8 +7821,8 @@ msgstr "키샤와 피포를 데리고 수사크 앞바다에서 말리의 바위
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/pod_far_7_groms_gift.tres
-msgid "Play Mali's game with Grom and the calves!"
-msgstr "그롬, 아기들과 함께 말리의 놀이를 해요!"
+msgid "Play Mali's game: leap with Grom and the calves!"
+msgstr "말리의 놀이를 해요. 그롬, 아기들과 함께 뛰어올라요!"
 
 #. Said by grom (Grom, a male dolphin who leads the far pod) when this part of the mission is done.
 #: data/missions/pod_far_7_groms_gift.tres
@@ -8903,3 +9073,240 @@ msgstr "비스와 비셰보"
 #: data/regions/vis/region.tres
 msgid "The pod of the far islands"
 msgstr "먼 섬 무리"
+
+#~ msgid "Swim into the dark mouth of the cave. Inside, lift both hands over the Swim line: you click, and the walls light up."
+#~ msgstr "깜깜한 동굴 입구로 헤엄쳐 들어가요. 안에서 두 손을 '헤엄' 선 위로 들면 딸깍 소리가 나고 벽이 밝아져요."
+
+#~ msgid "Stay close behind. To turn left, lift your right elbow. To turn right, lift your left elbow."
+#~ msgstr "바로 뒤에 바짝 붙어요. 왼쪽으로 돌려면 오른쪽 팔꿈치를, 오른쪽으로 돌려면 왼쪽 팔꿈치를 들어요."
+
+#~ msgid "Swim to each group of dolphins: when you are close, they follow you. Then lead them all home."
+#~ msgstr "돌고래 무리마다 헤엄쳐 가요. 가까이 가면 따라와요. 그다음에 모두 집으로 데려가요."
+
+#~ msgid "Swim at the shark from the side. When you are close, lift both hands over the Swim line: you ram it."
+#~ msgstr "상어 옆쪽으로 헤엄쳐 가요. 가까워지면 두 손을 '헤엄' 선 위로 들어요. 그러면 들이받아요."
+
+#~ msgid "The fish swim away from you. Follow the arrow round behind them, and they swim on to the place."
+#~ msgstr "물고기들이 피해서 달아나요. 화살표를 따라 뒤로 돌아가면 물고기들이 그곳으로 헤엄쳐 가요."
+
+#~ msgid "Swim behind a fish. When you are close, lift both hands over the Swim line: you lunge and catch it."
+#~ msgstr "물고기 뒤로 헤엄쳐 가요. 가까워지면 두 손을 '헤엄' 선 위로 들어요. 달려들어서 잡아요."
+
+#~ msgid "Swim to them, and they hold on to you. Then swim slowly where the arrow points: they must keep up."
+#~ msgstr "가까이 헤엄쳐 가면 매달려요. 그다음 화살표 쪽으로 천천히 헤엄쳐요. 잘 따라올 수 있게요."
+
+#~ msgid "Swim to the arrow: the game starts there. Lift both hands over the Swim line near someone to tag them."
+#~ msgstr "화살표로 헤엄쳐 가요. 거기서 놀이가 시작돼요. 누군가 가까이에서 두 손을 '헤엄' 선 위로 들면 잡을 수 있어요."
+
+#~ msgid "Swim out to Nona."
+#~ msgstr "노나에게 헤엄쳐 가요."
+
+#~ msgid "Lift your chest, and your tail beats. Lift it once, and glide."
+#~ msgstr "가슴을 들면 꼬리가 물을 차요. 한 번 들고, 미끄러져요."
+
+#~ msgid "Lift one elbow higher, and you turn. Swim out to Nona!"
+#~ msgstr "한쪽 팔꿈치를 더 높이 들면 방향이 바뀌어요. 노나에게 헤엄쳐 가요!"
+
+#~ msgid "Follow Nona around the harbour."
+#~ msgstr "노나를 따라 항구를 한 바퀴 돌아요."
+
+#~ msgid "A dolphin must turn as well as she swims."
+#~ msgstr "돌고래는 헤엄치는 것만큼 방향 바꾸기도 잘해야 해요."
+
+#~ msgid "Follow me around the harbour, and keep close!"
+#~ msgstr "나를 따라 항구를 한 바퀴 돌아요. 바짝 붙어서요!"
+
+#~ msgid "Catch mullets in Rovenska: {caught} of {count}."
+#~ msgstr "로벤스카에서 숭어 잡기: {count}마리 중 {caught}마리."
+
+#~ msgid "Bring the news to Luna."
+#~ msgstr "루나에게 소식을 전해요."
+
+#~ msgid "The mullets graze in the bay of Rovenska. Swim behind one and lunge: lift your chest when you are close!"
+#~ msgstr "숭어들이 로벤스카 만에서 먹이를 먹고 있어요. 한 마리 뒤로 헤엄쳐 가서 달려들어요. 가까워지면 가슴을 들어요!"
+
+#~ msgid "Meet Iva and Toni in front of the harbour."
+#~ msgstr "항구 앞에서 이바와 토니를 만나요."
+
+#~ msgid "Hey, {mira}! We're playing tag in front of the harbour."
+#~ msgstr "안녕, {mira}! 우리 항구 앞에서 술래잡기하고 있어요."
+
+#~ msgid "Whoever is it chases the others. Lunge close to someone to tag them!"
+#~ msgstr "술래가 다른 친구들을 쫓아요. 누군가에게 가까이 달려들면 잡을 수 있어요!"
+
+#~ msgid "Lead Kora to the seagrass near Ilovik. Wait for her!"
+#~ msgstr "코라를 일로비크 근처 바다풀 밭으로 데려가요. 코라를 기다려 줘요!"
+
+#~ msgid "Will you lead me there? Slowly, please."
+#~ msgstr "나를 거기로 데려다줄래요? 천천히요."
+
+#~ msgid "Find Pipo out in the channel: listen for his whistle."
+#~ msgstr "해협에서 피포를 찾아요. 휘파람 소리에 귀 기울여요."
+
+#~ msgid "Listen for his whistle, and bring him home!"
+#~ msgstr "휘파람 소리를 잘 듣고 피포를 집으로 데려와 줘요!"
+
+#~ msgid "Swim beside the yellow boat: {seconds} s more."
+#~ msgstr "노란 배 옆에서 헤엄쳐요: {seconds}초 더."
+
+#~ msgid "Every fin has its own nicks. Swim beside us for a while, so we can photograph yours!"
+#~ msgstr "지느러미마다 홈이 다 달라요. 잠깐 우리 옆에서 헤엄쳐 줘요. 지느러미 사진을 찍게요!"
+
+#~ msgid "Find the calves out in the channel and lead them behind the breakwater of Rovenska."
+#~ msgstr "해협에서 아기 돌고래들을 찾아 로벤스카 방파제 뒤로 데려가요."
+
+#~ msgid "The calves are playing out in the channel! Bring them behind the breakwater of Rovenska, where the wind cannot reach. Quickly, but keep them together!"
+#~ msgstr "아기 돌고래들이 해협에서 놀고 있어요! 바람이 닿지 않는 로벤스카 방파제 뒤로 데려와요. 빨리, 하지만 다 같이 모여서요!"
+
+#~ msgid "Never go at its jaws! Ram it from the side, where the light shows. Three times, and it leaves."
+#~ msgstr "절대 입 쪽으로 가면 안 돼요! 빛이 보이는 옆쪽을 들이받아요. 세 번이면 도망가요."
+
+#~ msgid "Swim into Jegi's cave and find her in the dark. Click to hear the walls!"
+#~ msgstr "예기의 동굴에 들어가서 어둠 속에서 예기를 찾아요. 딸깍 소리를 내면 벽이 들려요!"
+
+#~ msgid "Bring Jegi's news to Kora."
+#~ msgstr "예기의 소식을 코라에게 전해요."
+
+#~ msgid "Find the lost net drifting off the south cape."
+#~ msgstr "남쪽 곶 앞바다에 떠다니는 잃어버린 그물을 찾아요."
+
+#~ msgid "Lead the yellow boat to the net."
+#~ msgstr "노란 배를 그물로 데려가요."
+
+#~ msgid "Herd the sardines to the pod, at the mouth of the harbour of Veli Lošinj."
+#~ msgstr "정어리 떼를 벨리로시니 항구 입구에 있는 무리에게 몰아가요."
+
+#~ msgid "Guard the calves: {chased} of {sharks} sharks chased off."
+#~ msgstr "아기 돌고래 지키기: 상어 {sharks}마리 중 {chased}마리 쫓아냄."
+
+#~ msgid "Whistle the pod together: {called} of {groups} bays."
+#~ msgstr "휘파람으로 무리 모으기: 만 {groups}곳 중 {called}곳."
+
+#~ msgid "Ask the gull of Susak about the Kornati."
+#~ msgstr "수사크의 갈매기에게 코르나티 소식을 물어봐요."
+
+#~ msgid "Tell Stina."
+#~ msgstr "스티나에게 알려요."
+
+#~ msgid "Tell them about the empty bay."
+#~ msgstr "텅 빈 만 이야기를 해 줘요."
+
+#~ msgid "Show Vranka."
+#~ msgstr "브란카에게 보여 줘요."
+
+#~ msgid "Tell Stina the calves are safe."
+#~ msgstr "아기 돌고래들이 안전하다고 스티나에게 알려요."
+
+#~ msgid "Tell Stina where the tuna went."
+#~ msgstr "참치가 어디로 갔는지 스티나에게 알려요."
+
+#~ msgid "Ask the farmer why so many fish came this year."
+#~ msgstr "올해는 왜 물고기가 이렇게 많이 왔는지 양식장 아저씨에게 물어봐요."
+
+#~ msgid "Wait with Bodo until evening: {seconds} s more."
+#~ msgstr "보도와 함께 저녁까지 기다리기: {seconds}초 더."
+
+#~ msgid "Tell Kirnja."
+#~ msgstr "키르냐에게 알려요."
+
+#~ msgid "Tell Vranka that Lada is safe."
+#~ msgstr "라다가 무사하다고 브란카에게 알려요."
+
+#~ msgid "Sail with the falkuša: {seconds} s more."
+#~ msgstr "팔쿠샤와 함께 항해하기: {seconds}초 더."
+
+#~ msgid "Listen for Val's family around Brusnik."
+#~ msgstr "브루스니크 주변에서 발의 가족 소리에 귀 기울여요."
+
+#~ msgid "Ask Bonaca about Val's family."
+#~ msgstr "보나차에게 발의 가족에 대해 물어봐요."
+
+#~ msgid "Swim into the Bear Cave and find who breathes in the dark. Click to hear the walls!"
+#~ msgstr "곰 동굴에 들어가서 어둠 속에서 숨 쉬는 게 누군지 찾아요. 딸깍 소리를 내면 벽이 들려요!"
+
+#~ msgid "Tell Val who it was."
+#~ msgstr "누구였는지 발에게 알려요."
+
+#~ msgid "Swim to Medi and think."
+#~ msgstr "메디에게 헤엄쳐 가서 생각해 봐요."
+
+#~ msgid "Tell Medi."
+#~ msgstr "메디에게 알려요."
+
+#~ msgid "Ask the falcon Sokolica."
+#~ msgstr "매 소콜리차에게 물어봐요."
+
+#~ msgid "Listen for Val's family in the deep sea."
+#~ msgstr "깊은 바다에서 발의 가족 소리에 귀 기울여요."
+
+#~ msgid "Swim Val to his family."
+#~ msgstr "발을 가족에게 데려다줘요."
+
+#~ msgid "Tell the rangers."
+#~ msgstr "보호 대원들에게 알려요."
+
+#~ msgid "Sail round Lokrum with the carrack: {seconds} s more."
+#~ msgstr "카라크 범선과 함께 로크룸 한 바퀴 돌기: {seconds}초 더."
+
+#~ msgid "Rest with Pero: {seconds} s more."
+#~ msgstr "페로와 쉬기: {seconds}초 더."
+
+#~ msgid "Ask the gull of Susak."
+#~ msgstr "수사크의 갈매기에게 물어봐요."
+
+#~ msgid "Tell Grom, and let him take it to Vela."
+#~ msgstr "그롬에게 말하고, 그롬이 벨라에게 전하게 해요."
+
+#~ msgid "Tell your mother."
+#~ msgstr "엄마에게 알려요."
+
+#~ msgid "Tell the green boat where they are."
+#~ msgstr "키조개가 어디 있는지 초록 배에게 알려요."
+
+#~ msgid "Tell Jegi."
+#~ msgstr "예기에게 알려요."
+
+#~ msgid "Find the old lamp in the cave under the cliffs. Click to hear the walls!"
+#~ msgstr "절벽 아래 동굴에서 오래된 등불을 찾아요. 딸깍 소리를 내면 벽이 들려요!"
+
+#~ msgid "Tell Iva Lina is home."
+#~ msgstr "리나가 집에 왔다고 이바에게 알려요."
+
+#~ msgid "Tell Kora the news."
+#~ msgstr "코라에게 소식을 전해요."
+
+#~ msgid "Tell Oki you found it."
+#~ msgstr "찾았다고 오키에게 알려요."
+
+#~ msgid "Tell the yellow boat."
+#~ msgstr "노란 배에게 알려요."
+
+#~ msgid "Swim through the coral cave of Zlarin. Click to see!"
+#~ msgstr "즐라린의 산호 동굴을 헤엄쳐 지나가요. 딸깍 소리를 내면 보여요!"
+
+#~ msgid "Ask the gull of the old harbour to carry Murina's message north."
+#~ msgstr "옛 항구의 갈매기에게 무리나의 소식을 북쪽에 전해 달라고 부탁해요."
+
+#~ msgid "Whistle by the buoy: {seconds} s more."
+#~ msgstr "부표 옆에서 휘파람 불기: {seconds}초 더."
+
+#~ msgid "Tell Pero."
+#~ msgstr "페로에게 알려요."
+
+#~ msgid "Tell the turtle hospital."
+#~ msgstr "거북 병원에 알려요."
+
+#~ msgid "Tell Vela."
+#~ msgstr "벨라에게 알려요."
+
+#~ msgid "Then tag, with Ruža and Toni."
+#~ msgstr "그다음엔 루자, 토니와 술래잡기해요."
+
+#~ msgid "Meet Vela by Čikat."
+#~ msgstr "치카트 옆에서 벨라를 만나요."
+
+#~ msgid "Tell Grom the net is gone."
+#~ msgstr "그물이 없어졌다고 그롬에게 알려요."
+
+#~ msgid "Play Mali's game with Grom and the calves!"
+#~ msgstr "그롬, 아기들과 함께 말리의 놀이를 해요!"

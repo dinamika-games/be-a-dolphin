@@ -57,7 +57,7 @@ speaker = "grom"
 [sub_resource type="Resource" id="Res_6"]
 script = ExtResource("6_s")
 character = "grom"
-objective = "Tell Grom, and let him take it to Vela."
+objective = "Swim to Grom and tell him, so that he can take it to Vela."
 speaker = "grom"
 done_lines = Array[String](["Agreed. Mali would have agreed too.", "And Vela sends word: from any other young one, she would not have taken it. From you, {mira}, she takes it."])
 

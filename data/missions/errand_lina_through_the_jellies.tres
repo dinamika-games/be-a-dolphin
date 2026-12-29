@@ -18,7 +18,7 @@ done_lines = Array[String](["We didn't touch a single one! You go round, not thr
 [sub_resource type="Resource" id="Resource_s02"]
 script = ExtResource("4_swim_")
 character = "iva"
-objective = "Tell Iva Lina is home."
+objective = "Swim to Iva and tell her that Lina is home."
 speaker = "iva"
 done_lines = Array[String](["Oki is fine too: the crate was light. She waved an arm at me!"])
 

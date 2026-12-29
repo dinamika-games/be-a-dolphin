@@ -12,15 +12,17 @@ extends RefCounted
 ##   through (a boat's turning circle against the narrowest of the leg).
 ## * Follow: the leader moves at all (a still boat, eel, octopus or net has no
 ##   cruise), waits within reach, and makes the turns.
-## * Stay near: Mira keeps up with who she stays near; `within` is larger than
-##   their body.
+## * Stay near: Mira keeps up with who she stays near, at the level the story
+##   before gives (an error past KEEP_UP_MOST of her top speed there, a note
+##   past the bot's pace); `within` is larger than their body.
 ## * Leap: room around the place to gather speed for a leap.
 ## * Herd and find: the radius and the reach are not finer than the rules
 ##   steer to; the herd itself is played by its rules (herd_walk.gd).
 ## * Tag: there are rivals, a time, and open water around the place to flee in.
 ## * Guard: the sharks can come from the open sea, circle the place in water,
 ##   and a bite leaves Mira a cove to rest in, reachable.
-## * Rescue to a boat: it is a boat. Bow ride: the boat sails.
+## * Rescue to a boat: it is a boat. Bow ride: the boat sails, and no faster
+##   than its bow wave can carry Mira at her level (KEEP_UP_MOST).
 
 ## How near a follower stops behind Mira (World.follow_mira keeps 6 m), and
 ## what the bot leaves between her and the place when it arrives.
@@ -35,8 +37,11 @@ const SHIP := 20.0
 ## Kinds that stay where they are without a route (Creature.from_data).
 const STILL_KINDS := ["eel", "octopus", "net", "boat"]
 ## Who Mira stays near or follows moves no faster than this (her way under
-## the bot, check_missions.gd's MIRA_CRUISE), or she falls behind.
+## the bot, MissionWalk.MIRA_CRUISE, times Walk.pace), or she falls behind;
+## never faster than this share of her top speed at her level (a bow wave
+## carries her 0.1 of her top speed faster than the boat: Boats._ride).
 const MIRA_KEEPS_UP := 9.0
+const KEEP_UP_MOST := 0.9
 ## A leap needs Mira at Swimmer.LEAP_FROM of her top speed: a run of this
 ## many metres in open water.
 const LEAP_RUN := 12.0
@@ -102,13 +107,16 @@ static func check(map: RefCounted, walk: Records.Walk, step: MissionStep, where:
         var s := step as StayNearStep
         var spec: CharacterData = characters.get(s.character)
         if spec != null:
-            if not s.route.is_empty() and spec.cruise > MIRA_KEEPS_UP:
-                notes.append(
-                    (
-                        "%s: %s sails at %.1f m/s; Mira keeps up with %.0f under the bot"
-                        % [where, s.character, spec.cruise, MIRA_KEEPS_UP]
+            if not s.route.is_empty():
+                _keeps_up(walk, where, s.character, spec.cruise)
+                var keeps := MIRA_KEEPS_UP * walk.pace
+                if spec.cruise > keeps:
+                    notes.append(
+                        (
+                            "%s: %s sails at %.1f m/s; Mira keeps up with %.1f under the bot"
+                            % [where, s.character, spec.cruise, keeps]
+                        )
                     )
-                )
             if s.within < spec.length * 0.5 + Swimmer.NOSE + 1.0:
                 notes.append(
                     "%s: within %.0f m is inside %s's body" % [where, s.within, s.character]
@@ -152,9 +160,23 @@ static func check(map: RefCounted, walk: Records.Walk, step: MissionStep, where:
         var spec: CharacterData = characters.get(s.boat)
         if spec != null and spec.cruise <= 0.0:
             problems.append("%s: the boat %s does not sail (no cruise)" % [where, s.boat])
+        elif spec != null:
+            _keeps_up(walk, where, s.boat, spec.cruise)
     elif step is CollectStep:
         if (step as CollectStep).count < 1:
             problems.append("%s: nothing to collect" % where)
+
+
+## Who Mira must stay with moves at `cruise`: no faster than she can at the
+## level the story before gives (Experience.speed_at), or the step cannot be done.
+static func _keeps_up(walk: Records.Walk, where: String, who: String, cruise: float) -> void:
+    if cruise > KEEP_UP_MOST * walk.top:
+        walk.problems.append(
+            (
+                "%s: %s moves at %.1f m/s; Mira's top speed at level %d is %.1f m/s"
+                % [where, who, cruise, walk.level, walk.top]
+            )
+        )
 
 
 ## A companion or leader makes the turns of the water it swims: its turning

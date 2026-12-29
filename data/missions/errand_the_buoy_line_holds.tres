@@ -17,7 +17,7 @@ objective = "Check the buoys in front of the Bear Cave: {picked} of {count}."
 [sub_resource type="Resource" id="Res_2"]
 script = ExtResource("4_s")
 character = "yellow_boat"
-objective = "Tell the yellow boat."
+objective = "Swim to the yellow boat and tell them."
 speaker = "yellow_boat"
 done_lines = Array[String](["All there. And our microphone hears Medi snoring. That's the best sound in the sea."])
 

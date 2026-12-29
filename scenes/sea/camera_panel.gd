@@ -7,12 +7,17 @@ extends Control
 ## the sea, light rippling over it, each player's half glowing at its rim in
 ## their colour, parted by a rippling line of light with bubbles).
 ##
-## Over it, each player's skeleton glows in their colour (soft strokes added
-## onto the picture, crisp cores on top), a fin rises on the higher elbow
-## (gold, and larger), the line to lift the shoulders to marches upwards and
-## turns green during a superman, which also sets off a burst of rings and
-## sparkles. Each half carries its dolphin's name on a tag; a half nobody
-## lies in shows a lying figure, bobbing, and asks them to lie down there.
+## Over it, each player's head and hands (YOLOX, VisionService.GetBoxes)
+## glow in their colour (the head as a ring, the hands as pearls, arms of
+## light between them: soft strokes added onto the picture, crisp cores on
+## top), a fin rises on the higher hand (gold, and larger). Two lines follow
+## each player (VisionService.GetHandLines, the very thresholds of the
+## controls), each with a dolphin at both ends and its word: the swim line
+## (both hands above it: a superman) marches upwards and turns green during a
+## superman, which also sets off a burst of rings and sparkles; the jump line
+## above it (both hands above it: a leap) turns gold. Each half carries its
+## dolphin's name on a tag; a half nobody lies in shows a lying figure,
+## bobbing, and asks them to lie down there.
 ## Without a camera, keycaps show each player's keys.
 ##
 ## The Hud places it (PanelPlace) and calls `refresh` every frame.
@@ -23,6 +28,8 @@ const FADE := 6.0
 ## A burst lasts this long (seconds).
 const BURST := 0.8
 const AQUA := Color(0.7, 0.95, 1.0)
+## Half the width of the dolphins at the ends of the swim and jump lines.
+const ICON := 17.0
 const DARK := Color(0.02, 0.07, 0.12)
 
 ## How many swim (1 or 2), their names and colours.
@@ -40,9 +47,11 @@ var _controls: Array[SwimControls] = []
 var _running := false
 var _status := ""
 var _frame := Vector2(640, 480)
-## Per player: seen and up, smoothed; up last frame; how high each elbow's fin stands.
+## Per player: seen, up (both hands above the swim line) and high (above the
+## jump line), smoothed; up last frame; how high each hand's fin stands.
 var _seen := Vector2.ZERO
 var _up := Vector2.ZERO
+var _high := Vector2.ZERO
 var _was_up: Array[bool] = [false, false]
 var _fins: Array[Vector2] = [Vector2.ZERO, Vector2.ZERO]
 ## The bursts of a superman: {"player", "at", "age"}.
@@ -91,13 +100,16 @@ func refresh(dt: float, service: Node, controls: Array[SwimControls]) -> void:
     for k in 2:
         var seen := 0.0
         var up := false
+        var high := false
         if k < count and _running and controls[k].sees_player():
             seen = 1.0
             up = bool(service.call("IsUp", k))
+            high = bool(service.call("IsHigh", k))
         _seen[k] = lerpf(_seen[k], seen, fade)
         _up[k] = lerpf(_up[k], 1.0 if up else 0.0, fade)
+        _high[k] = lerpf(_high[k], 1.0 if high else 0.0, fade)
         if up and not _was_up[k]:
-            _bursts.append({"player": k, "at": _shoulders(k), "age": 0.0})
+            _bursts.append({"player": k, "at": _burst_at(k), "age": 0.0})
         _was_up[k] = up
         var bank := float(service.call("GetBank", k)) if seen > 0.0 else 0.0
         _fins[k] = _fins[k].lerp(
@@ -147,22 +159,36 @@ func to_panel(position: Vector2) -> Vector2:
     return (position * _frame - crop) * scale
 
 
-func _points(player: int) -> PackedVector2Array:
+## The head and the hands of `player` on the panel: {"head", "left", "right"}
+## as Rect2, each only if the vision sees it.
+func _boxes(player: int) -> Dictionary:
+    var result := {}
     if not _running or _seen[player] < 0.05:
-        return PackedVector2Array()
-    var points: PackedVector2Array = _service.call("GetKeypoints", player)
-    return points if points.size() >= 17 else PackedVector2Array()
+        return result
+    var boxes: Dictionary = _service.call("GetBoxes", player)
+    var clip := part(player)
+    for key: String in boxes:
+        var box: Rect2 = boxes[key]
+        var from := to_panel(box.position).clamp(clip.position, clip.end)
+        var to := to_panel(box.end).clamp(clip.position, clip.end)
+        result[key] = Rect2(from, to - from)
+    return result
 
 
-func _scores(player: int) -> PackedFloat32Array:
-    return _service.call("GetKeypointScores", player)
+## Where a superman's burst starts: the head, or the middle of the half.
+func _burst_at(player: int) -> Vector2:
+    var boxes := _boxes(player)
+    return (boxes["head"] as Rect2).get_center() if "head" in boxes else part(player).get_center()
 
 
-func _shoulders(player: int) -> Vector2:
-    var points := _points(player)
-    if points.is_empty():
-        return part(player).get_center()
-    return to_panel((points[5] + points[6]) * 0.5)
+## The head's ring: half the head box's height, 12 to 70 px.
+func _head_radius(head: Rect2) -> float:
+    return clampf(head.size.y * 0.5, 12.0, 70.0)
+
+
+## A hand's pearl: half the hand box, 6 to 16 px.
+func _hand_radius(hand: Rect2) -> float:
+    return clampf(maxf(hand.size.x, hand.size.y) * 0.35, 6.0, 16.0)
 
 
 # --- The glow (added onto the picture) ---------------------------------------------------
@@ -170,43 +196,44 @@ func _shoulders(player: int) -> Vector2:
 
 func _draw_glow() -> void:
     for k in count:
-        var points := _points(k)
-        if points.is_empty():
+        var boxes := _boxes(k)
+        if boxes.is_empty():
             continue
-        var scores := _scores(k)
         var colour := _colour(k)
         var alpha := _seen[k]
-        var clip := part(k)
-        for bone: Array in Hud.BONES:
-            var a := int(bone[0])
-            var b := int(bone[1])
-            if scores[a] < 0.3 or scores[b] < 0.3:
-                continue
-            var from := to_panel(points[a]).clamp(clip.position, clip.end)
-            var to := to_panel(points[b]).clamp(clip.position, clip.end)
-            for pass_of: Vector2 in [Vector2(22, 0.08), Vector2(12, 0.16), Vector2(6, 0.3)]:
-                _glow.draw_line(from, to, Color(colour, pass_of.y * alpha), pass_of.x, true)
-        for index in range(5, 11):
-            if scores[index] >= 0.3:
-                var at := to_panel(points[index]).clamp(clip.position, clip.end)
-                _glow.draw_circle(at, 9.0, Color(colour, 0.25 * alpha))
-        # A halo round the head, brighter in a superman.
-        if scores[0] >= 0.3:
-            var head := to_panel(points[0]).clamp(clip.position, clip.end)
-            var head_size := _head_radius(points, scores, clip)
+        # The arms: from the head to each hand, soft strokes in three passes.
+        if "head" in boxes:
+            var head: Rect2 = boxes["head"]
+            for side: String in ["left", "right"]:
+                if side in boxes:
+                    var hand := (boxes[side] as Rect2).get_center()
+                    for pass_of: Vector2 in [Vector2(22, 0.08), Vector2(12, 0.16), Vector2(6, 0.3)]:
+                        _glow.draw_line(
+                            head.get_center(),
+                            hand,
+                            Color(colour, pass_of.y * alpha),
+                            pass_of.x,
+                            true
+                        )
+            # A halo round the head, brighter in a superman.
             for ring in 3:
                 _glow.draw_circle(
-                    head,
-                    head_size + 6.0 + ring * 7.0,
+                    head.get_center(),
+                    _head_radius(head) + 6.0 + ring * 7.0,
                     Color(colour, (0.05 + 0.08 * _up[k]) * alpha)
                 )
         for side in 2:
-            if _fins[k][side] > 0.05:
-                var elbow := Hud.LEFT_ELBOW if side == 0 else Hud.RIGHT_ELBOW
-                if scores[elbow] >= 0.3:
-                    var at := to_panel(points[elbow]).clamp(clip.position, clip.end)
+            var key := "left" if side == 0 else "right"
+            if key in boxes:
+                var hand: Rect2 = boxes[key]
+                _glow.draw_circle(
+                    hand.get_center(), _hand_radius(hand) + 8.0, Color(colour, 0.25 * alpha)
+                )
+                if _fins[k][side] > 0.05:
                     _glow.draw_circle(
-                        at + Vector2(0, -16), 30.0, Color(Hud.GOLD, 0.25 * _fins[k][side])
+                        hand.get_center() + Vector2(0, -16),
+                        30.0,
+                        Color(Hud.GOLD, 0.25 * _fins[k][side])
                     )
     for burst in _bursts:
         var age := float(burst["age"]) / BURST
@@ -234,120 +261,198 @@ func _draw_ink() -> void:
             if _seen[k] < 0.5:
                 _draw_lie_down(k)
             _draw_lines(k)
-            _draw_skeleton(k)
+            _draw_body(k)
     if count > 1:
         for k in 2:
             _draw_tag(k)
 
 
-## The lines of the superman: where the shoulders rest (faint), and where to
-## lift them (dashes marching upwards with chevrons; green while up).
+## The lines of the hands (VisionService.GetHandLines, the very thresholds of
+## the controls): where the hands rest (faint), the swim line (both hands
+## above it: a superman; dashes marching upwards with chevrons, green while
+## up) and higher the jump line (both hands above it: a leap; gold while
+## high). Each line has a dolphin at both ends, swimming or leaping, and its
+## word.
 func _draw_lines(player: int) -> void:
     if _seen[player] < 0.05:
         return
-    var lines: Vector2 = _service.call("GetLiftLines", player)
+    var lines: Vector3 = _service.call("GetHandLines", player)
     if is_nan(lines.x):
         return
     var clip := part(player)
     var rest := to_panel(Vector2(0.5, lines.x)).y
-    var lift := to_panel(Vector2(0.5, lines.y)).y
+    var swim := to_panel(Vector2(0.5, lines.y)).y
+    var jump := to_panel(Vector2(0.5, lines.z)).y
     var alpha := _seen[player]
     var x := clip.position.x + 14.0
-    while x < clip.end.x - 14.0:
+    while x < clip.end.x - 14.0 and rest < clip.end.y:
         _ink.draw_line(Vector2(x, rest), Vector2(x + 4.0, rest), Color(1, 1, 1, 0.35 * alpha), 2.0)
         x += 12.0
     var up := _up[player]
-    var colour := Hud.GOLD.lerp(Color(0.45, 1.0, 0.55), up)
-    if up > 0.5:
-        _ink.draw_line(
-            Vector2(clip.position.x + 10.0, lift),
-            Vector2(clip.end.x - 10.0, lift),
-            Color(colour, alpha),
-            5.0,
-            true
-        )
-    else:
-        var shift := fmod(_time * 40.0, 24.0)
-        x = clip.position.x + 10.0 - 24.0 + shift
-        while x < clip.end.x - 10.0:
-            var from := maxf(x, clip.position.x + 10.0)
-            var to := minf(x + 14.0, clip.end.x - 10.0)
-            if to > from:
-                _ink.draw_line(
-                    Vector2(from, lift), Vector2(to, lift), Color(colour, alpha), 4.0, true
-                )
-            x += 24.0
-    # Chevrons rising towards the line, in the middle of the half.
+    var swim_colour := Hud.GOLD.lerp(Color(0.45, 1.0, 0.55), up)
+    var jump_colour := AQUA.lerp(Hud.GOLD, _high[player])
+    # TRANSLATORS: a word beside a line over the camera picture, with a swimming
+    # dolphin: lifting both hands above the line makes the dolphin swim (keep it short)
+    _draw_line_of(clip, swim, swim_colour, alpha, up > 0.5, false, tr("Swim"))
+    # TRANSLATORS: a word beside a higher line over the camera picture, with a
+    # leaping dolphin: lifting both hands above it makes the dolphin jump out of
+    # the water (keep it short)
+    _draw_line_of(clip, jump, jump_colour, alpha, _high[player] > 0.5, true, tr("Jump"))
+    # Chevrons rising towards the swim line, in the middle of the half.
+    if swim < clip.position.y or swim > clip.end.y:
+        return
     var middle := clip.get_center().x
     for k in 3:
         var phase := fmod(_time * 0.9 + k / 3.0, 1.0)
-        var y := lerpf(rest, lift, phase) if rest > lift else lift
+        var y := lerpf(rest, swim, phase) if rest > swim else swim
         var fade := sin(phase * PI) * alpha * (1.0 - up)
         _ink.draw_polyline(
             PackedVector2Array(
                 [Vector2(middle - 12, y + 8), Vector2(middle, y - 2), Vector2(middle + 12, y + 8)]
             ),
-            Color(colour, fade),
+            Color(swim_colour, fade),
             4.0,
             true
         )
 
 
-## The crisp skeleton over its glow: light cores, joints as white pearls
-## ringed in the player's colour, and a fin on each elbow.
-func _draw_skeleton(player: int) -> void:
-    var points := _points(player)
-    if points.is_empty():
+## One line across the half at `y`: solid when reached, else dashes marching
+## along; a dolphin at both ends (leaping on the jump line), the word beside
+## the left one. Nothing if the line is out of the picture.
+func _draw_line_of(
+    clip: Rect2, y: float, colour: Color, alpha: float, reached: bool, leap: bool, word: String
+) -> void:
+    if y < clip.position.y + ICON or y > clip.end.y - 4.0:
         return
-    var scores := _scores(player)
+    var from := clip.position.x + ICON * 2.0 + 6.0
+    var to := clip.end.x - ICON * 2.0 - 6.0
+    if reached:
+        _ink.draw_line(Vector2(from, y), Vector2(to, y), Color(colour, alpha), 5.0, true)
+    else:
+        var shift := fmod(_time * 40.0, 24.0)
+        var x := from - 24.0 + shift
+        while x < to:
+            var a := maxf(x, from)
+            var b := minf(x + 14.0, to)
+            if b > a:
+                _ink.draw_line(Vector2(a, y), Vector2(b, y), Color(colour, alpha), 4.0, true)
+            x += 24.0
+    var bob := sin(_time * (5.0 if reached else 2.0)) * 2.0
+    _draw_dolphin(
+        Vector2(clip.position.x + ICON + 4.0, y + bob), leap, false, colour, alpha, reached
+    )
+    _draw_dolphin(Vector2(clip.end.x - ICON - 4.0, y + bob), leap, true, colour, alpha, reached)
+    _write(Vector2(from + 2.0, y - 9.0), word, 20, Color(colour.lerp(Color.WHITE, 0.4), alpha))
+
+
+## A small dolphin icon centred on `at`, ICON wide: swimming level, or
+## leaping in an arch; facing right, or left with `flip`; a white glint when
+## the line is reached.
+func _draw_dolphin(
+    at: Vector2, leap: bool, flip: bool, colour: Color, alpha: float, reached: bool
+) -> void:
+    var length := ICON * 2.0
+    var facing := -1.0 if flip else 1.0
+    var spine := PackedVector2Array()
+    var steps := 12
+    for k in steps + 1:
+        var t := float(k) / steps
+        var p := Vector2((0.5 - t) * length, 0.0)
+        if leap:
+            # An arch: the nose up front, the tail low behind.
+            var angle := lerpf(-0.15 * PI, 1.15 * PI, t)
+            p = Vector2(cos(angle) * length * 0.42, -sin(angle) * length * 0.32 + length * 0.12)
+        else:
+            p.y = sin(t * PI * 1.2) * length * 0.04
+        spine.append(at + Vector2(p.x * facing, p.y))
+    var upper := PackedVector2Array()
+    var lower := PackedVector2Array()
+    for k in spine.size():
+        var t := float(k) / steps
+        var along := (spine[mini(k + 1, steps)] - spine[maxi(k - 1, 0)]).normalized()
+        var normal := Vector2(along.y, -along.x) * facing
+        var width := length * 0.13 * sin(PI * pow(t, 0.6)) + 0.6
+        upper.append(spine[k] + normal * width)
+        lower.append(spine[k] - normal * width)
+    var outline := upper.duplicate()
+    lower.reverse()
+    outline.append_array(lower)
+    var body := Color(colour.lerp(Color.WHITE, 0.25), alpha)
+    var edge := Color(DARK, 0.7 * alpha)
+    # The dorsal fin on the back, the flukes at the tail.
+    var back := steps * 4 / 10
+    var along_back := (spine[back + 1] - spine[back - 1]).normalized()
+    var up_back := Vector2(along_back.y, -along_back.x) * facing
+    var fin := PackedVector2Array(
+        [
+            upper[back] - along_back * length * 0.08,
+            upper[back] + up_back * length * 0.16 + along_back * length * 0.06,
+            upper[back] + along_back * length * 0.1,
+        ]
+    )
+    var tail := spine[steps]
+    var along_tail := (spine[steps] - spine[steps - 1]).normalized()
+    var side := Vector2(along_tail.y, -along_tail.x)
+    var flukes := PackedVector2Array(
+        [
+            tail - along_tail * 2.0,
+            tail + along_tail * length * 0.1 + side * length * 0.12,
+            tail + along_tail * length * 0.04,
+            tail + along_tail * length * 0.1 - side * length * 0.12,
+        ]
+    )
+    for shape: PackedVector2Array in [fin, flukes, outline]:
+        var closed := shape.duplicate()
+        closed.append(shape[0])
+        _ink.draw_polyline(closed, edge, 4.0, true)
+    for shape: PackedVector2Array in [fin, flukes, outline]:
+        _ink.draw_colored_polygon(shape, body)
+    # The eye, and a glint when reached.
+    var eye := spine[2] + (upper[2] - spine[2]) * 0.3
+    _ink.draw_circle(eye, 1.6, Color(DARK, alpha))
+    if reached:
+        _ink.draw_circle(spine[steps / 2] + Vector2(0, -4), 2.0, Color(1, 1, 1, 0.9 * alpha))
+
+
+## The crisp head and hands over their glow: the head as a ring in the
+## player's colour, the arms as light strokes, the hands as white pearls
+## ringed in the player's colour, with a fin on each hand (gold and larger on
+## the higher one, which banks).
+func _draw_body(player: int) -> void:
+    var boxes := _boxes(player)
+    if boxes.is_empty():
+        return
     var colour := _colour(player)
     var core := colour.lerp(Color.WHITE, 0.55)
     var alpha := _seen[player]
-    var clip := part(player)
-    for bone: Array in Hud.BONES:
-        var a := int(bone[0])
-        var b := int(bone[1])
-        # The face is drawn as the head's ring, not as lines.
-        if a < 5 and b < 5:
-            continue
-        if scores[a] >= 0.3 and scores[b] >= 0.3:
-            _ink.draw_line(
-                to_panel(points[a]).clamp(clip.position, clip.end),
-                to_panel(points[b]).clamp(clip.position, clip.end),
-                Color(core, alpha),
-                3.0,
-                true
-            )
-    if scores[0] >= 0.3:
-        var head := to_panel(points[0]).clamp(clip.position, clip.end)
-        var radius := _head_radius(points, scores, clip)
-        _ink.draw_arc(head, radius, 0.0, TAU, 40, Color(colour, alpha), 4.0, true)
-        _ink.draw_arc(head, radius - 3.0, 0.0, TAU, 40, Color(core, 0.6 * alpha), 1.5, true)
-        # The neck: from the head's ring to between the shoulders.
-        if scores[5] >= 0.3 and scores[6] >= 0.3:
-            var neck := to_panel((points[5] + points[6]) * 0.5).clamp(clip.position, clip.end)
-            var down := (neck - head).normalized()
-            _ink.draw_line(head + down * radius, neck, Color(core, alpha), 3.0, true)
-    for index in range(5, 11):
-        if scores[index] >= 0.3:
-            var at := to_panel(points[index]).clamp(clip.position, clip.end)
-            _ink.draw_circle(at, 5.0, Color(colour, alpha))
-            _ink.draw_circle(at, 2.5, Color(1, 1, 1, alpha))
+    if "head" in boxes:
+        var head: Rect2 = boxes["head"]
+        var radius := _head_radius(head)
+        for key: String in ["left", "right"]:
+            if key in boxes:
+                var hand := (boxes[key] as Rect2).get_center()
+                var towards := (hand - head.get_center()).normalized()
+                _ink.draw_line(
+                    head.get_center() + towards * radius, hand, Color(core, alpha), 3.0, true
+                )
+        _ink.draw_arc(head.get_center(), radius, 0.0, TAU, 40, Color(colour, alpha), 4.0, true)
+        _ink.draw_arc(
+            head.get_center(), radius - 3.0, 0.0, TAU, 40, Color(core, 0.6 * alpha), 1.5, true
+        )
     for side in 2:
-        var elbow := Hud.LEFT_ELBOW if side == 0 else Hud.RIGHT_ELBOW
-        if scores[elbow] >= 0.3:
-            var at := to_panel(points[elbow]).clamp(clip.position, clip.end)
-            _draw_fin(at, _fins[player][side], side == 0, colour, alpha)
-
-
-## The head's ring: as wide as the ears are apart (or the eyes), at least 12 px.
-func _head_radius(points: PackedVector2Array, scores: PackedFloat32Array, clip: Rect2) -> float:
-    for pair: Vector2i in [Vector2i(3, 4), Vector2i(1, 2)]:
-        if scores[pair.x] >= 0.3 and scores[pair.y] >= 0.3:
-            var a := to_panel(points[pair.x]).clamp(clip.position, clip.end)
-            var b := to_panel(points[pair.y]).clamp(clip.position, clip.end)
-            return clampf(a.distance_to(b) * (0.75 if pair.x == 3 else 1.4), 12.0, 70.0)
-    return 18.0
+        var key := "left" if side == 0 else "right"
+        if key in boxes:
+            var hand: Rect2 = boxes[key]
+            var radius := _hand_radius(hand)
+            _ink.draw_circle(hand.get_center(), radius, Color(colour, alpha))
+            _ink.draw_circle(hand.get_center(), radius * 0.5, Color(1, 1, 1, alpha))
+            _draw_fin(
+                hand.get_center() + Vector2(0, -radius),
+                _fins[player][side],
+                side == 0,
+                colour,
+                alpha
+            )
 
 
 ## A dolphin's dorsal fin standing on `at`: swept back, shaded from its root
