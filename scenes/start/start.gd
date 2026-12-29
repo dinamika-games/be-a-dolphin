@@ -258,7 +258,7 @@ func _draw_players_card(card: Button, count: int) -> void:
         Languages.directed(lines[0]),
         HORIZONTAL_ALIGNMENT_CENTER,
         card.size.x,
-        48,
+        _fitting(font, lines[0], 48, card.size.x - 48.0),
         StartStyle.INK
     )
     card.draw_string(
@@ -267,9 +267,17 @@ func _draw_players_card(card: Button, count: int) -> void:
         Languages.directed(lines[1]),
         HORIZONTAL_ALIGNMENT_CENTER,
         card.size.x,
-        32,
+        _fitting(font, lines[1], 32, card.size.x - 48.0),
         Color(StartStyle.INK, 0.7)
     )
+
+
+## The size of a font at which a text fits the width (at most the size given;
+## the texts of some languages are longer than the English).
+static func _fitting(font: Font, text: String, size: int, width: float) -> int:
+    while size > 18 and font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x > width:
+        size -= 1
+    return size
 
 
 # --- One player: the voyages -----------------------------------------------------------

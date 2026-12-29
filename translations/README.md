@@ -147,6 +147,62 @@ In Polish, Russian and Croatian, `[0]` is for 1, 21, 31…, `[1]` for 2–4,
 - Real things keep their real names in your language, for example the Roman
   amphora and the steamship Baron Gautsch.
 
+## Characters
+
+Who is a girl and who is a boy, so that every language agrees: use these
+genders for gendered verbs, adjectives, pronouns and family words in the
+lines they say and in the lines about them. The comment of every line says
+who speaks it ("Said by nona (Nona, a female dolphin, …)"), from the same
+list (`CHARACTERS` in `dev/translations/translations.py`).
+
+| Name (id) | What | Gender | Note |
+|---|---|---|---|
+| `{mira}` | dolphin, the player | female by default | Can be a girl or a boy: prefer neutral forms, else feminine (Placeholders). |
+| `{niko}` | dolphin, the second player | male by default | Mira's cousin; prefer neutral forms, else masculine. |
+| Nona (`nona`) | dolphin | female | Mira's grandmother, the oldest of the pod, leads it. |
+| Luna (`luna`) | dolphin | female | Mira's mother. |
+| Brko (`brko`) | dolphin | male | A big male, the best hunter. |
+| Iva (`iva`) | dolphin | female | Young, Mira's age, a friend at tag. |
+| Toni (`toni`) | dolphin | male | Young, Mira's age, a friend at tag. |
+| Mara (`mara`) | dolphin | female | Pipo's and Lina's mother. |
+| Pipo (`pipo`) | dolphin calf | male | Always swims off on his own. |
+| Lina (`lina`) | dolphin calf | female | Mara's newborn, Pipo's sister. |
+| Vela (`vela`) | dolphin | female | Leads the cliff pod of Osor. |
+| Ruža (`ruza`) | dolphin | female | Young, of the cliff pod. |
+| Grom (`grom`) | dolphin | male | Leads the far pod. |
+| Mali | dolphin calf | male | Grom's calf, lost in a net long ago (spoken of, never seen). |
+| Kiša (`kisa`) | dolphin | female | Young, of the far pod. |
+| Val (`val`) | striped dolphin | male | The young stranger from the south; "Val's family" (`val_pod`) are several. |
+| Stina (`stina`) | dolphin | female | Leads the Kornati pod. |
+| Zora (`zora`) | dolphin | female | Stina's daughter. |
+| Bodo (`bodo`) | dolphin calf | male | Stina's son, Zora's little brother. |
+| Iskra (`kornati_calf`) | dolphin calf | female | Of the Kornati pod. |
+| Jadra (`jadra`) | dolphin | female | Old, of the Brijuni, Nona's friend. |
+| Maestral (`maestral`) | dolphin | male | Old, alone in the channel of Korčula. Not the wind of the same name. |
+| Bonaca (`bonaca`) | dolphin | female | Leads the pod of the far islands (Vis). |
+| Pero (`pero`) | dolphin | male | Young, Bonaca's son. |
+| Galeb (`vis_calf`) | dolphin calf | male | Of the pod of the far islands. |
+| Kora (`kora`) | loggerhead turtle | female | Old, knows every seagrass meadow. |
+| Lada (`lada`) | loggerhead turtle | female | Young, of the Kornati. |
+| Perla (`perla`) | loggerhead turtle | female | Young, with a radio tag. |
+| the young loggerheads (`ston_turtle`, `vela_turtle`) | loggerhead turtle | female | |
+| Jegi (`jegi`) | conger eel | female | Old, lives in her cave. |
+| Murina (`murina`) | moray eel | female | Old, of Dubrovnik, Jegi's friend. |
+| Oki (`oki`) | octopus | female | |
+| Kirnja (`kirnja`) | grouper (a fish) | male | Old, speaks in riddles. |
+| Medi (`medi`) | Mediterranean monk seal | female | Not a fish: a seal, shy, later a mother. |
+| the gull (`gull`) | gull | female | The gull of Susak (and of the old harbour of Dubrovnik). |
+| Vranka (`vranka`) | shag (a sea bird) | female | |
+| Sokolica (`sokolica`) | falcon | female | Speaks for the falcons of Svetac. |
+| Šime (`sime`) | fisherman | male | Old, of Sali; has a grandson. |
+| Bepo (`bepo`) | fisherman | male | Of Banjole. |
+| Ante (`vela_luka_fisher`) | fisherman | male | Old, of Vela Luka. |
+| Kate (`kate`) | girl | female | Rows with her grandmother (female). |
+| Nina (`nina`) | girl | female | Fishes with her grandfather (male). |
+| the mussel farmer, the mussel farmer of Lim, the oyster farmer of Ston, the harbour pilot | a person | not given | Avoid gendered forms; where your language needs one, masculine. |
+| the boats (the yellow boat, the rangers, the divers, the boatmen, the kayaks, …) | people | not given | Mostly speak as "we". Avoid gendered forms; else masculine (plural). |
+| the tuna, the devil ray, the sunfish, the fin whale | fish, whale | not given | The grammatical gender of the animal's word in your language. |
+
 ## Words of the game
 
 | English | What it means |

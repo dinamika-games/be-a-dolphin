@@ -785,7 +785,14 @@ func _draw_conversation(talk: Conversation) -> void:
         draw_rect(rect, PAPER)
         draw_rect(rect, frame, false, 4.0)
         if talk.speaker_name != "":
-            write(rect.position + Vector2(24, 40), talk.speaker_name, 28, Color(0.15, 0.35, 0.6))
+            # (With its width, so that it starts at the right in Arabic.)
+            write(
+                rect.position + Vector2(24, 40),
+                talk.speaker_name,
+                28,
+                Color(0.15, 0.35, 0.6),
+                rect.size.x - 48.0
+            )
         _paragraph(
             Rect2(rect.position + Vector2(24, 50), rect.size - Vector2(48, 60)),
             talk.line(),
@@ -855,7 +862,13 @@ func _draw_break(talk: Conversation, rect: Rect2) -> void:
             5.0
         )
     if talk.speaker_name != "":
-        write(card.position + Vector2(170, 44), talk.speaker_name, 28, Color(0.15, 0.35, 0.6))
+        write(
+            card.position + Vector2(170, 44),
+            talk.speaker_name,
+            28,
+            Color(0.15, 0.35, 0.6),
+            card.size.x - 200.0
+        )
     _paragraph(
         Rect2(card.position + Vector2(170, 56), card.size - Vector2(200, 100)), talk.line(), 32, INK
     )

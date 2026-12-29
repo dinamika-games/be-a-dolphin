@@ -240,7 +240,7 @@ recipient = "istria_divers"
 reputation = 7
 xp = 25
 reputation_points = 6
-fact = "The Baron Gautsch was a passenger steamer; she sank off the Brijuni in 1914 and is now a reef."
+fact = "The Baron Gautsch was a passenger steamer; she sank between Rovinj and the Brijuni in 1914 and is now a reef."
 
 [sub_resource type="Resource" id="Town_pula"]
 script = ExtResource("5_s")

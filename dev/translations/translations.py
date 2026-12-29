@@ -53,8 +53,7 @@ LOCALES: Dict[str, Tuple[str, str]] = {
     "de": ("Deutsch", TWO_FORMS),
     "pl": (
         "Polski",
-        "nplurals=3; plural=(n==1 ? 0 : "
-        "n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);",
+        "nplurals=3; plural=(n==1 ? 0 : " "n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);",
     ),
     "it": ("Italiano", TWO_FORMS),
     "es": ("Español", TWO_FORMS),
@@ -78,7 +77,93 @@ LOCALES: Dict[str, Tuple[str, str]] = {
 # here once its translation is done, so that a new text without its
 # translation fails the check (a .po translated completely is held to it
 # anyway). With --strict, every locale must be complete.
-COMPLETE_LOCALES: List[str] = []
+COMPLETE_LOCALES: List[str] = [
+    "de",
+    "pl",
+    "it",
+    "es",
+    "fr",
+    "sq",
+    "tr",
+    "hr",
+    "ar",
+    "zh_CN",
+    "ja",
+    "ko",
+    "hi",
+    "ru",
+]
+
+# Who the speaking characters are, by their id: what they are and whether a
+# girl or a boy (translations/README.md, "Characters", is the same list for
+# the translators). The comments of their lines say it ("Said by nona (Nona,
+# a female dolphin)"), so that gendered verbs and adjectives agree.
+UNSPECIFIED = "gender not given: avoid gendered forms, else masculine"
+CHARACTERS: Dict[str, str] = {
+    "nona": "Nona, a female dolphin, Mira's grandmother",
+    "luna": "Luna, a female dolphin, Mira's mother",
+    "brko": "Brko, a male dolphin",
+    "iva": "Iva, a young female dolphin",
+    "toni": "Toni, a young male dolphin",
+    "mara": "Mara, a female dolphin, Pipo's mother",
+    "pipo": "Pipo, a male calf",
+    "lina": "Lina, a female calf, Pipo's sister",
+    "vela": "Vela, a female dolphin who leads the cliff pod",
+    "ruza": "Ruža, a young female dolphin",
+    "grom": "Grom, a male dolphin who leads the far pod",
+    "kisa": "Kiša, a young female dolphin",
+    "val": "Val, a young male striped dolphin",
+    "val_pod": "Val's family, striped dolphins (several; we)",
+    "stina": "Stina, a female dolphin who leads the Kornati pod",
+    "zora": "Zora, a young female dolphin, Stina's daughter",
+    "bodo": "Bodo, a male calf, Stina's son",
+    "kornati_calf": "Iskra, a female calf",
+    "jadra": "Jadra, an old female dolphin",
+    "maestral": "Maestral, an old male dolphin",
+    "bonaca": "Bonaca, a female dolphin who leads the pod of the far islands",
+    "pero": "Pero, a young male dolphin, Bonaca's son",
+    "vis_calf": "Galeb, a male calf",
+    "kora": "Kora, an old female loggerhead turtle",
+    "jegi": "Jegi, an old female conger eel",
+    "oki": "Oki, a female octopus",
+    "gull": "the gull, a female gull",
+    "kirnja": "Kirnja, an old male grouper",
+    "vranka": "Vranka, a female shag",
+    "sokolica": "Sokolica, a female falcon",
+    "lada": "Lada, a young female loggerhead turtle",
+    "perla": "Perla, a young female loggerhead turtle",
+    "ston_turtle": "a young female loggerhead turtle",
+    "vela_turtle": "a young female loggerhead turtle",
+    "murina": "Murina, an old female moray eel",
+    "medi": "Medi, a female Mediterranean monk seal (not a fish)",
+    "tuna": "the tuna, a fish (the gender of the word in your language)",
+    "devil_ray": "the devil ray, a fish (the gender of the word in your language)",
+    "sunfish": "the sunfish, a fish (the gender of the word in your language)",
+    "fin_whale": "the fin whale, a whale (the gender of the word in your language)",
+    "sime": "Šime, an old fisherman (a man)",
+    "bepo": "Bepo, a fisherman (a man)",
+    "vela_luka_fisher": "Ante, an old fisherman (a man)",
+    "kate": "Kate, a girl rowing with her grandmother",
+    "nina": "Nina, a girl who fishes with her grandfather",
+    "mussel_farmer": "the mussel farmer, a person (" + UNSPECIFIED + ")",
+    "lim_farmer": "the mussel farmer of Lim, a person (" + UNSPECIFIED + ")",
+    "ston_farmer": "the oyster farmer of Ston, a person (" + UNSPECIFIED + ")",
+    "harbour_pilot": "the harbour pilot, a person (" + UNSPECIFIED + ")",
+}
+# What a character is, for the comment of its name, where its kind (which
+# draws it) says less.
+SPECIES = {"medi": "monk seal", "kirnja": "grouper", "fin_whale": "whale", "devil_ray": "ray"}
+
+
+def _who(character: str) -> str:
+    """The id of a character, and who it is if it speaks (CHARACTERS)."""
+    if character in CHARACTERS:
+        return "%s (%s)" % (character, CHARACTERS[character])
+    people = ("boat", "divers", "rangers", "ferry", "group", "falkusa", "barge", "hospital")
+    if character.endswith(people) or character.startswith("sailing") or character == "carrack":
+        return "%s (people on a boat; %s)" % (character, UNSPECIFIED)
+    return character
+
 
 # The texts of the data: for the resources of each script (by its file
 # name), the fields shown to the children, and what to tell the translators
@@ -418,11 +503,7 @@ def read_code(path: pathlib.Path, catalog: Catalog) -> None:
             comment_active = ""
             k += 1
             continue
-        if (
-            marker_active is not None
-            and token.kind == "string"
-            and token.prefix in ("", "@")
-        ):
+        if marker_active is not None and token.kind == "string" and token.prefix in ("", "@"):
             if not ID_RE.fullmatch(token.text) and re.search(r"[A-Za-z]", token.text):
                 context, about = marker_active
                 comment = " ".join(c for c in (about, comment_active) if c)
@@ -449,9 +530,7 @@ def read_code(path: pathlib.Path, catalog: Catalog) -> None:
             texts = [_literal(a) for a in arguments]
             if kind == "single" and texts and texts[0] is not None:
                 context = texts[1] if len(texts) > 1 and texts[1] is not None else ""
-                catalog.add(
-                    texts[0], reference, context=context, comment=comment_active
-                )
+                catalog.add(texts[0], reference, context=context, comment=comment_active)
             elif kind == "plural" and len(texts) >= 2 and texts[0] is not None:
                 plural = texts[1] or ""
                 context = texts[3] if len(texts) > 3 and texts[3] is not None else ""
@@ -466,11 +545,7 @@ def read_code(path: pathlib.Path, catalog: Catalog) -> None:
 
 
 def _next_is(tokens: List[Token], k: int, text: str) -> bool:
-    return (
-        k + 1 < len(tokens)
-        and tokens[k + 1].kind == "op"
-        and tokens[k + 1].text == text
-    )
+    return k + 1 < len(tokens) and tokens[k + 1].kind == "op" and tokens[k + 1].text == text
 
 
 # --- Reading the data ---------------------------------------------------------------
@@ -539,9 +614,7 @@ def read_data(path: pathlib.Path, catalog: Catalog) -> None:
     text = path.read_text(encoding="utf-8")
     scripts: Dict[str, str] = {}
     for heading, properties in _sections(text):
-        found = re.match(
-            r'\[ext_resource type="Script".*path="([^"]+)".*id="([^"]+)"', heading
-        )
+        found = re.match(r'\[ext_resource type="Script".*path="([^"]+)".*id="([^"]+)"', heading)
         if found:
             scripts[found.group(2)] = found.group(1)
             continue
@@ -567,6 +640,13 @@ def read_data(path: pathlib.Path, catalog: Catalog) -> None:
         about.setdefault("id", "")
         if about["speaker"] == "":
             about["speaker"] = "the narrator (nobody)"
+        else:
+            about["speaker"] = _who(about["speaker"])
+        if about["giver"]:
+            about["giver"] = _who(about["giver"])
+        about["kind"] = SPECIES.get(about["id"], about["kind"])
+        if about["id"]:
+            about["id"] = _who(about["id"])
         for field, comment in fields.items():
             for value in values.get(field, []):
                 catalog.add(value, reference, comment=comment.format(**about))
@@ -739,9 +819,7 @@ def parse_po(text: str) -> Tuple[str, List[Entry]]:
             else:
                 index = int(keyword_match.group(2) or 0)
                 if keyword_match.group(2) is not None and not current.plural:
-                    raise PoError(
-                        "line %d: msgstr[%d] without msgid_plural" % (number, index)
-                    )
+                    raise PoError("line %d: msgstr[%d] without msgid_plural" % (number, index))
                 if keyword_match.group(2) is None and current.plural:
                     raise PoError("line %d: msgstr without [n] for a plural" % number)
                 if index != len(current.msgstr):
@@ -788,14 +866,9 @@ def _header_fields(head: str) -> Dict[str, str]:
 def command_extract() -> int:
     catalog = extract()
     DIRECTORY.mkdir(exist_ok=True)
-    TEMPLATE.write_text(
-        write_catalog(list(catalog.entries.values()), None), encoding="utf-8"
-    )
+    TEMPLATE.write_text(write_catalog(list(catalog.entries.values()), None), encoding="utf-8")
     strings, words = counts(list(catalog.entries.values()))
-    print(
-        "Wrote %s: %d strings, %d words."
-        % (TEMPLATE.relative_to(REPO_ROOT), strings, words)
-    )
+    print("Wrote %s: %d strings, %d words." % (TEMPLATE.relative_to(REPO_ROOT), strings, words))
     return 0
 
 
@@ -814,11 +887,7 @@ def merged(template: List[Entry], locale: str, old: List[Entry]) -> List[Entry]:
     for entry in template:
         new = dataclasses.replace(entry, msgstr=[], obsolete=False)
         had = known.pop(entry.key, None)
-        if (
-            had is not None
-            and had.translated()
-            and bool(had.plural) == bool(entry.plural)
-        ):
+        if had is not None and had.translated() and bool(had.plural) == bool(entry.plural):
             new.msgstr = list(had.msgstr)
         if entry.plural:
             new.msgstr = (new.msgstr + [""] * nplurals)[:nplurals]
@@ -827,9 +896,7 @@ def merged(template: List[Entry], locale: str, old: List[Entry]) -> List[Entry]:
         result.append(new)
     for entry in old:
         if entry.key in known and entry.translated():
-            result.append(
-                dataclasses.replace(entry, obsolete=True, comments=[], references=[])
-            )
+            result.append(dataclasses.replace(entry, obsolete=True, comments=[], references=[]))
     return result
 
 
@@ -843,10 +910,7 @@ def command_merge() -> int:
         entries = merged(template, locale, old)
         path.write_text(write_catalog(entries, locale), encoding="utf-8")
         done = sum(1 for e in entries if not e.obsolete and e.translated())
-        print(
-            "%s: %d of %d translated"
-            % (path.relative_to(REPO_ROOT), done, len(template))
-        )
+        print("%s: %d of %d translated" % (path.relative_to(REPO_ROOT), done, len(template)))
     return 0
 
 
@@ -881,9 +945,7 @@ def placeholders_differ(english: str, plural: str, translation: str) -> bool:
     return not needed <= got
 
 
-def check_po(
-    path: pathlib.Path, locale: str, template: List[Entry], strict: bool
-) -> List[str]:
+def check_po(path: pathlib.Path, locale: str, template: List[Entry], strict: bool) -> List[str]:
     problems: List[str] = []
     name = path.relative_to(REPO_ROOT).as_posix()
     try:
@@ -892,9 +954,7 @@ def check_po(
         return ["%s: does not parse: %s" % (name, error)]
     fields = _header_fields(head)
     if fields.get("Language") != locale:
-        problems.append(
-            "%s: the header says Language: %s" % (name, fields.get("Language"))
-        )
+        problems.append("%s: the header says Language: %s" % (name, fields.get("Language")))
     forms = LOCALES[locale][1]
     if fields.get("Plural-Forms", "").replace(" ", "") != forms.replace(" ", ""):
         problems.append("%s: Plural-Forms should be %s" % (name, forms))
@@ -909,8 +969,7 @@ def check_po(
         extra = len(set(keys) - set(wanted))
         problems.append(
             "%s: not merged with the template (%d entries missing, %d not in it); run "
-            "venv/bin/python dev/translations/translations.py merge"
-            % (name, missing, extra)
+            "venv/bin/python dev/translations/translations.py merge" % (name, missing, extra)
         )
     seen = set()
     by_key = {e.key: e for e in template}
@@ -928,8 +987,7 @@ def check_po(
             problems.append("%s: plural in one, not in the other" % label)
         if entry.plural and len(entry.msgstr) != nplurals:
             problems.append(
-                "%s: %d plural forms, the language has %d"
-                % (label, len(entry.msgstr), nplurals)
+                "%s: %d plural forms, the language has %d" % (label, len(entry.msgstr), nplurals)
             )
         if not entry.translated():
             untranslated += 1

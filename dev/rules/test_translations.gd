@@ -236,35 +236,69 @@ func _check_remembered() -> void:
 func _check_direction() -> void:
     _check(Languages.is_right_to_left("ar"), "Arabic is not right to left")
     _check(not Languages.is_right_to_left("de"), "German is right to left")
+    var server := TextServerManager.get_primary_interface()
     _check(
-        TextServerManager.get_primary_interface().has_feature(TextServer.FEATURE_BIDI_LAYOUT),
+        server.has_feature(TextServer.FEATURE_BIDI_LAYOUT),
         "the text server cannot lay out right to left (Arabic)"
     )
     _check(
-        TextServerManager.get_primary_interface().has_feature(TextServer.FEATURE_SHAPING),
+        server.has_feature(TextServer.FEATURE_SHAPING),
         "the text server cannot join the letters (Arabic, Devanagari)"
     )
-    var test := Translation.new()
-    test.locale = "ar"
-    test.add_message("Be a Dolphin", "كن دلفينًا")
-    TranslationServer.add_translation(test)
     # Twice: the second time Arabic is served already (Languages.SERVED).
+    # The real translation of the title is used, whatever its words.
     for time in 2:
         Languages.use("ar")
         _check(Languages.current() == "ar", "Arabic is not the language")
+        _check(
+            TranslationServer.get_locale() == Languages.SERVED.get("ar", "ar"),
+            "Arabic is spoken under %s" % TranslationServer.get_locale()
+        )
         _check(Languages.is_right_to_left(), "the language is not right to left")
-        _check(TranslationServer.translate("Be a Dolphin") == "كن دلفينًا", "Arabic not used")
+        var title := TranslationServer.translate("Be a Dolphin")
+        _check(_is_arabic(title), "Arabic not used: %s" % title)
+        _check(_runs_from_right(server, title), "the Arabic title does not run from the right")
         _check(Languages.directed("Mira").begins_with("\u200f"), "Arabic text is not directed")
-        # A control placed before it is in the tree stays where it is placed.
+        _check(
+            _runs_from_right(server, Languages.directed("Mira " + title)),
+            "an Arabic text that begins with a name does not run from the right"
+        )
+        # A control placed before it is in the tree stays where it is placed,
+        # and the screens are not mirrored; its text runs from the right.
         var placed := Button.new()
         placed.position = Vector2(100, 50)
         root.add_child(placed)
         _check(placed.position == Vector2(100, 50), "Arabic mirrors %s" % placed.position)
+        _check(not placed.is_layout_rtl(), "Arabic mirrors the layout of the screens")
+        Languages.direct(placed)  # As the autoload does for every control added.
+        _check(
+            placed.text_direction == Control.TEXT_DIRECTION_RTL,
+            "the text of a button does not run from the right in Arabic"
+        )
         placed.free()
         Languages.use("de")
         _check(Languages.directed("Mira") == "Mira", "German text is directed")
+        _check(not _runs_from_right(server, "Mira"), "German text runs from the right")
     Languages.use(Languages.SOURCE)
-    TranslationServer.remove_translation(test)
+
+
+## Whether a text has Arabic letters.
+func _is_arabic(text: String) -> bool:
+    for i in text.length():
+        var code := text.unicode_at(i)
+        if code >= 0x0600 and code <= 0x06FF:
+            return true
+    return false
+
+
+## Whether the text server lays a text out from the right (by its own letters).
+func _runs_from_right(server: TextServer, text: String) -> bool:
+    var shaped := server.create_shaped_text(TextServer.DIRECTION_AUTO)
+    server.shaped_text_add_string(shaped, text, ThemeDB.fallback_font.get_rids(), 16)
+    server.shaped_text_shape(shaped)
+    var right := server.shaped_text_get_inferred_direction(shaped) == TextServer.DIRECTION_RTL
+    server.free_rid(shaped)
+    return right
 
 
 ## A translation is used as soon as the language is (the texts of the rules,
@@ -272,22 +306,27 @@ func _check_direction() -> void:
 func _check_at_once() -> void:
     var test := Translation.new()
     test.locale = "de"
-    test.add_message("Be a Dolphin", "Sei ein Delfin")
+    test.add_message("test_translations: at once", "sofort")
     test.add_plural_message(
-        "{left} ring to go", PackedStringArray(["noch {left} Ring", "noch {left} Ringe"])
+        "test_translations: {left} ring", PackedStringArray(["{left} Ring", "{left} Ringe"])
     )
     TranslationServer.add_translation(test)
     Languages.use("de")
-    _check(TranslationServer.translate("Be a Dolphin") == "Sei ein Delfin", "not translated")
+    _check(TranslationServer.translate("test_translations: at once") == "sofort", "not translated")
     _check(
         (
-            TranslationServer.translate_plural("{left} ring to go", "{left} rings to go", 3)
-            == "noch {left} Ringe"
+            TranslationServer.translate_plural(
+                "test_translations: {left} ring", "test_translations: {left} rings", 3
+            )
+            == "{left} Ringe"
         ),
         "the plural is not translated"
     )
     Languages.use(Languages.SOURCE)
-    _check(TranslationServer.translate("Be a Dolphin") == "Be a Dolphin", "English is not English")
+    _check(
+        TranslationServer.translate("test_translations: at once") == "test_translations: at once",
+        "English is not English"
+    )
     TranslationServer.remove_translation(test)
 
 

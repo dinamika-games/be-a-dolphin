@@ -91,9 +91,7 @@ FONTS: Dict[str, dict] = {
         "directory": "notosanskr",
         "file": "NotoSansKR[wght].ttf",
         # KS X 1001: the 2,350 syllables in common use, and the letters.
-        "keep": CJK_COMMON
-        | _block(0x3130, 0x318F)
-        | _codec_range("euc_kr", 0xB0, 0xC8),
+        "keep": CJK_COMMON | _block(0x3130, 0x318F) | _codec_range("euc_kr", 0xB0, 0xC8),
     },
 }
 
@@ -108,9 +106,7 @@ def _download(name: str, spec: dict) -> pathlib.Path:
             path.write_bytes(response.read())
     licence = CACHE / ("%s_OFL.txt" % name)
     if not licence.exists():
-        with urllib.request.urlopen(
-            SOURCE_URL % (spec["directory"], "OFL.txt")
-        ) as response:
+        with urllib.request.urlopen(SOURCE_URL % (spec["directory"], "OFL.txt")) as response:
             licence.write_bytes(response.read())
     return path
 
@@ -150,12 +146,8 @@ def make(name: str, spec: dict, used: Set[int]) -> pathlib.Path:
     OUTPUT.mkdir(parents=True, exist_ok=True)
     path = OUTPUT / ("%s-SemiBold.ttf" % name)
     font.save(path)
-    print(
-        "%s: %d characters, %d kB" % (path.name, len(keep), path.stat().st_size // 1024)
-    )
-    (OUTPUT / ("%s_OFL.txt" % name)).write_bytes(
-        (CACHE / ("%s_OFL.txt" % name)).read_bytes()
-    )
+    print("%s: %d characters, %d kB" % (path.name, len(keep), path.stat().st_size // 1024))
+    (OUTPUT / ("%s_OFL.txt" % name)).write_bytes((CACHE / ("%s_OFL.txt" % name)).read_bytes())
     return path
 
 
