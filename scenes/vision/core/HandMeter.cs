@@ -7,13 +7,13 @@ using System.Collections.Generic;
 
 namespace BeADolphin.Vision
 {
-    /// <summary>The thresholds of the <see cref="HandMeter"/>, in the unit of the player (her head's height).</summary>
+    /// <summary>The thresholds of the <see cref="HandMeter"/>.</summary>
     /// <remarks>
-    /// First guesses (2026-12-29): a child's shoulders are about two heads
-    /// wide, so the stroke of the old pose meter (0.15 shoulder widths) is
-    /// about 0.3 heads; the hands at the temples rise a little more than the
-    /// shoulders in a superman. The jump asks for a big lift, the arms
-    /// stretched up.
+    /// The lines for the hands stand still in the picture, at a part of its
+    /// height (0 top, 1 bottom): the player moves, or tilts the screen, until
+    /// her resting hands are below the swim line. The head, which only stands
+    /// in for hands the detector does not see, is measured from its own rest,
+    /// in the unit of the player (her head's height).
     /// </remarks>
     public sealed class HandSettings
     {
@@ -27,25 +27,35 @@ namespace BeADolphin.Vision
         /// </summary>
         public float MaxHeadRatio = 1.6f;
 
-        /// <summary>The resting height is the lowest over this many seconds.</summary>
-        public double RestWindow = 6.0;
+        /// <summary>The swim line: both hands above it are a stroke...</summary>
+        public float SwimLine = 0.715f;
 
-        /// <summary>The swim line: both hands above it (this many heads above their rest) are a stroke...</summary>
-        public float SwimLine = 0.4f;
-
-        /// <summary>...and the next stroke counts once they fell back below this.</summary>
-        public float SwimDown = 0.2f;
+        /// <summary>...and the next stroke counts once a hand is back below this.</summary>
+        public float SwimDown = 0.755f;
 
         /// <summary>The jump line: both hands above it are a leap...</summary>
-        public float JumpLine = 1.0f;
+        public float JumpLine = 0.43f;
 
-        /// <summary>...and the next leap counts once they fell back below this.</summary>
-        public float JumpDown = 0.7f;
+        /// <summary>...and the next leap counts once a hand is back below this.</summary>
+        public float JumpDown = 0.49f;
 
-        /// <summary>A lift held longer than this is no superman: the player lies at a new height.</summary>
+        /// <summary>The resting height of the head is its lowest over this many seconds.</summary>
+        public double RestWindow = 6.0;
+
+        /// <summary>Without the hands: the head this far above its rest is a stroke, and down below the next.</summary>
+        public float HeadSwim = 0.4f;
+
+        public float HeadSwimDown = 0.2f;
+
+        /// <summary>Without the hands: the head this far above its rest is a leap, and down below the next.</summary>
+        public float HeadJump = 1.0f;
+
+        public float HeadJumpDown = 0.7f;
+
+        /// <summary>A lift of the head held longer than this is no superman: the player lies at a new height.</summary>
         public double RebaselineAfter = 5.0;
 
-        /// <summary>A change of the unit by this much means the player moved: rest anew.</summary>
+        /// <summary>A change of the unit by this much means the player moved: the head rests anew.</summary>
         public float RebaselineUnitChange = 0.3f;
 
         /// <summary>A hand the detector missed still counts where it was for this many seconds.</summary>
@@ -69,10 +79,13 @@ namespace BeADolphin.Vision
         /// <summary>The roll at which the bank is full.</summary>
         public float BankFull = 0.5f;
 
-        /// <summary>The 1€ filter of the lift and the roll (Casiez et al., 2012).</summary>
+        /// <summary>The 1€ filter of the head's lift and the roll (Casiez et al., 2012).</summary>
         public double MinCutoff = 1.5;
 
         public double Beta = 0.5;
+
+        /// <summary>The same for the height of the hands, which is in picture heights (about 5 heads).</summary>
+        public double HandBeta = 2.5;
     }
 
     /// <summary>
@@ -226,22 +239,19 @@ namespace BeADolphin.Vision
     /// </summary>
     /// <remarks>
     /// <para>
-    /// The <see cref="Lift"/> is how far the <b>lower</b> hand rose above its
-    /// resting height (the lowest over the last seconds), in the unit of the
-    /// player (the median height of her last heads). The lower one, as both
-    /// hands must be above a line: in a bank one hand stays down, so steering
-    /// is never taken for a stroke.
+    /// The hands are above a line when the <b>lower</b> one is: in a bank one
+    /// hand stays down, so steering is never taken for a stroke.
     /// </para>
     /// <para>
-    /// The <see cref="SwimLineY"/> and the <see cref="JumpLineY"/> which the
-    /// camera panel draws are the very thresholds of the decision: the lift is
-    /// at or above <see cref="HandSettings.SwimLine"/> exactly when the lower
-    /// hand is at or above the swim line.
+    /// The lines stand still in the picture (<see cref="HandSettings.SwimLine"/>
+    /// and <see cref="HandSettings.JumpLine"/>), and the camera panel draws them
+    /// there: they are the very thresholds of the decision.
     /// </para>
     /// <para>
     /// A hand the detector missed counts where it was for
     /// <see cref="HandSettings.HandGrace"/>; without both hands, the head lifts
-    /// instead (above its own rest, by the same thresholds), and the bank is 0.
+    /// instead (above its own rest, the lowest over the last seconds), and the
+    /// bank is 0.
     /// </para>
     /// <para>The instance is not thread-safe; use it from a single thread only.</para>
     /// </remarks>
@@ -251,9 +261,9 @@ namespace BeADolphin.Vision
 
         private readonly Queue<float> _heights = new();
         private readonly List<float> _sorted = new();
-        private WindowMax _handRest;
         private WindowMax _headRest;
         private float _restUnit = float.NaN;
+        private readonly OneEuroFilter _handFilter;
         private readonly OneEuroFilter _liftFilter;
         private readonly OneEuroFilter _rollFilter;
         private double _upSince = double.NaN;
@@ -271,8 +281,8 @@ namespace BeADolphin.Vision
         public HandMeter(HandSettings? settings = null)
         {
             Settings = settings ?? new HandSettings();
-            _handRest = new WindowMax(Settings.RestWindow);
             _headRest = new WindowMax(Settings.RestWindow);
+            _handFilter = new OneEuroFilter(Settings.MinCutoff, Settings.HandBeta);
             _liftFilter = new OneEuroFilter(Settings.MinCutoff, Settings.Beta);
             _rollFilter = new OneEuroFilter(Settings.MinCutoff, Settings.Beta);
         }
@@ -289,22 +299,17 @@ namespace BeADolphin.Vision
         /// <summary>The unit of the player (the median height of her head) in frame pixels; NaN before.</summary>
         public float Unit { get; private set; } = float.NaN;
 
-        /// <summary>
-        /// The resting height of the lower hand (or of the head, before the
-        /// hands were seen) in frame pixels; NaN before.
-        /// </summary>
+        /// <summary>The resting height of the head in frame pixels; NaN before.</summary>
         public float RestY { get; private set; } = float.NaN;
-
-        /// <summary>The swim line in frame pixels: both hands above it are a stroke; NaN before.</summary>
-        public float SwimLineY => LineAt(Settings.SwimLine);
-
-        /// <summary>The jump line in frame pixels: both hands above it are a leap; NaN before.</summary>
-        public float JumpLineY => LineAt(Settings.JumpLine);
 
         /// <summary>Whether the lift comes from both hands now (else from the head).</summary>
         public bool ByHands => _byHands;
 
-        /// <summary>How far the lower hand (or the head) rose above its rest, in units; NaN when not seen.</summary>
+        /// <summary>
+        /// How far up, NaN when not seen: the lower hand above the swim line in
+        /// picture heights (negative below it); or, without the hands
+        /// (<see cref="ByHands"/>), the head above its rest in units.
+        /// </summary>
         public float Lift { get; private set; } = float.NaN;
 
         /// <summary>Whether both hands are above the swim line now (with hysteresis).</summary>
@@ -331,15 +336,12 @@ namespace BeADolphin.Vision
         /// </summary>
         public float Bank { get; private set; }
 
-        private float LineAt(float line) =>
-            float.IsNaN(RestY) || float.IsNaN(Unit) ? float.NaN : RestY - line * Unit;
-
         public void Reset()
         {
             _heights.Clear();
-            _handRest = new WindowMax(Settings.RestWindow);
             _headRest = new WindowMax(Settings.RestWindow);
             _restUnit = float.NaN;
+            _handFilter.Reset();
             _liftFilter.Reset();
             _rollFilter.Reset();
             _upSince = double.NaN;
@@ -388,8 +390,42 @@ namespace BeADolphin.Vision
             return height >= Unit / Settings.MaxHeadRatio && height <= Unit * Settings.MaxHeadRatio;
         }
 
-        /// <summary>Observe what the detector saw of the player at the time <paramref name="t"/> (seconds).</summary>
-        public void Observe(double t, HandSignals signals)
+        /// <summary>Follow the resting height of the head.</summary>
+        private void ObserveHead(double t)
+        {
+            if (float.IsNaN(Unit))
+            {
+                return;
+            }
+
+            // A new rest when the player came closer or went away, or her head
+            // stayed "lifted" for longer than any superman: she lies at a new
+            // height. The lines of the hands stand still, so nothing changes
+            // for a superman of the hands.
+            var s = Settings;
+            bool byHead = IsUp && !_upByHands;
+            bool moved = float.IsNaN(_restUnit) || Math.Abs(Unit - _restUnit) > s.RebaselineUnitChange * _restUnit;
+            bool stuck = byHead && t - _upSince > s.RebaselineAfter;
+            if (moved || stuck)
+            {
+                _headRest = new WindowMax(s.RestWindow);
+                _restUnit = Unit;
+                _liftFilter.Reset();
+                if (byHead)
+                {
+                    IsUp = IsHigh = false;
+                    _upSince = double.NaN;
+                }
+            }
+
+            RestY = _head != null ? _headRest.Add(t, _head.Value.CenterY) : _headRest.Get(t);
+        }
+
+        /// <summary>
+        /// Observe what the detector saw of the player at the time
+        /// <paramref name="t"/> (seconds) in a frame of that height (pixels).
+        /// </summary>
+        public void Observe(double t, HandSignals signals, int frameHeight)
         {
             var s = Settings;
             var head = signals.Head is { } seen && AddHead(seen.Height) ? signals.Head : null;
@@ -399,62 +435,26 @@ namespace BeADolphin.Vision
 
             bool hands = _left != null && _right != null;
             Lift = float.NaN;
-            if (!float.IsNaN(Unit))
+            ObserveHead(t);
+
+            // A switch between the hands and the head starts the filters anew:
+            // they measure different things.
+            if (hands != _byHands)
             {
-                // A new rest when the player came closer or went away, or stayed
-                // "lifted" for longer than any superman: she lies at a new height.
-                bool moved = float.IsNaN(_restUnit) || Math.Abs(Unit - _restUnit) > s.RebaselineUnitChange * _restUnit;
-                bool stuck = IsUp && t - _upSince > s.RebaselineAfter;
-                if (moved || stuck)
-                {
-                    _handRest = new WindowMax(s.RestWindow);
-                    _headRest = new WindowMax(s.RestWindow);
-                    _restUnit = Unit;
-                    IsUp = IsHigh = false;
-                    _upSince = double.NaN;
-                    _liftFilter.Reset();
-                }
-
-                float handRest = float.NaN;
-                float handY = float.NaN;
-                if (hands)
-                {
-                    handY = Math.Max(_left!.Value.CenterY, _right!.Value.CenterY);
-                    handRest = _handRest.Add(t, handY);
-                }
-                else
-                {
-                    handRest = _handRest.Get(t);
-                }
-
-                float headRest = float.NaN;
-                if (_head != null)
-                {
-                    headRest = _headRest.Add(t, _head.Value.CenterY);
-                }
-
-                // A switch between the hands and the head starts the filter anew:
-                // their rests differ.
-                if (hands != _byHands)
-                {
-                    _liftFilter.Reset();
-                }
-
-                _byHands = hands;
-                RestY = !float.IsNaN(handRest) ? handRest : headRest;
-                if (hands)
-                {
-                    Lift = (float)_liftFilter.Filter(t, (handRest - handY) / Unit);
-                }
-                else if (_head != null)
-                {
-                    Lift = (float)_liftFilter.Filter(t, (headRest - _head.Value.CenterY) / Unit);
-                }
+                _handFilter.Reset();
+                _liftFilter.Reset();
             }
 
+            _byHands = hands;
             if (hands)
             {
                 _handsAt = t;
+                float lower = Math.Max(_left!.Value.CenterY, _right!.Value.CenterY) / frameHeight;
+                Lift = s.SwimLine - (float)_handFilter.Filter(t, lower);
+            }
+            else if (_head != null && !float.IsNaN(RestY))
+            {
+                Lift = (float)_liftFilter.Filter(t, (RestY - _head.Value.CenterY) / Unit);
             }
 
             // NOTE (mristin):
@@ -472,25 +472,29 @@ namespace BeADolphin.Vision
 
             if (!float.IsNaN(Lift) && sameSource)
             {
-                if (!IsUp && Lift >= s.SwimLine)
+                float swim = hands ? 0f : s.HeadSwim;
+                float swimDown = hands ? s.SwimLine - s.SwimDown : s.HeadSwimDown;
+                float jump = hands ? s.SwimLine - s.JumpLine : s.HeadJump;
+                float jumpDown = hands ? s.SwimLine - s.JumpDown : s.HeadJumpDown;
+                if (!IsUp && Lift >= swim)
                 {
                     IsUp = true;
                     _upByHands = hands;
                     _upSince = t;
                     Strokes++;
                 }
-                else if (IsUp && Lift <= s.SwimDown)
+                else if (IsUp && Lift <= swimDown)
                 {
                     IsUp = false;
                     _upSince = double.NaN;
                 }
 
-                if (!IsHigh && IsUp && Lift >= s.JumpLine)
+                if (!IsHigh && IsUp && Lift >= jump)
                 {
                     IsHigh = true;
                     Jumps++;
                 }
-                else if (IsHigh && Lift <= s.JumpDown)
+                else if (IsHigh && Lift <= jumpDown)
                 {
                     IsHigh = false;
                 }

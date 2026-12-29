@@ -295,7 +295,7 @@ public partial class VisionService : Node
         {
             var meter = _meters[i];
             seen[i] = HandAssignment.Assign(snapshot.Heads, snapshot.Hands, snapshot.Width, i, PlayerCount);
-            meter.Observe(snapshot.Timestamp, seen[i]);
+            meter.Observe(snapshot.Timestamp, seen[i], snapshot.Height);
             signals[i] = VisionRecorder.SignalsOf(meter);
             if (!seen[i].IsEmpty)
             {
@@ -466,7 +466,7 @@ public partial class VisionService : Node
     /// <summary>How long the player has held the hands up, in seconds; 0 when down.</summary>
     public double GetHold(int player) => _meters[Index(player)].Hold;
 
-    /// <summary>How far the lower hand (or the head) rose above its rest, in heads; NaN when not seen.</summary>
+    /// <summary>How far up the hands (or the head) are, see <see cref="HandMeter.Lift"/>; NaN when not seen.</summary>
     public float GetLift(int player) => _meters[Index(player)].Lift;
 
     /// <summary>
@@ -479,15 +479,14 @@ public partial class VisionService : Node
     public float GetRoll(int player) => _meters[Index(player)].Roll;
 
     /// <summary>
-    /// The lines of the player, normalized to the picture (0 top, 1 bottom):
-    /// where the hands rest (x), the swim line (y) and the jump line (z); NaN
-    /// before the player was seen. They are the thresholds of the decision.
+    /// The lines for the hands, normalized to the picture (0 top, 1 bottom):
+    /// the swim line (x) and the jump line (y). They stand still, the same for
+    /// every player, and are the thresholds of the decision.
     /// </summary>
-    public Vector3 GetHandLines(int player)
+    public Vector2 GetHandLines()
     {
-        var meter = _meters[Index(player)];
-        float height = GetPictureSize().Y;
-        return new Vector3(meter.RestY / height, meter.SwimLineY / height, meter.JumpLineY / height);
+        var settings = _meters[0].Settings;
+        return new Vector2(settings.SwimLine, settings.JumpLine);
     }
 
     /// <summary>How long the latest detection took, in milliseconds.</summary>

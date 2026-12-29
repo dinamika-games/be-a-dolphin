@@ -10,8 +10,8 @@ extends Control
 ## Over it, each player's head and hands (YOLOX, VisionService.GetBoxes)
 ## glow in their colour (the head as a ring, the hands as pearls, arms of
 ## light between them: soft strokes added onto the picture, crisp cores on
-## top), a fin rises on the higher hand (gold, and larger). Two lines follow
-## each player (VisionService.GetHandLines, the very thresholds of the
+## top), a fin rises on the higher hand (gold, and larger). Two lines stand
+## still in the picture (VisionService.GetHandLines, the very thresholds of the
 ## controls), each with a dolphin at both ends and its word: the swim line
 ## (both hands above it: a superman) marches upwards and turns green during a
 ## superman, which also sets off a burst of rings and sparkles; the jump line
@@ -23,6 +23,8 @@ extends Control
 ## The Hud places it (PanelPlace) and calls `refresh` every frame.
 
 const RADIUS := 22.0
+## The chevrons rise to the swim line from this far below it (pixels).
+const CHEVRONS := 60.0
 ## How quickly "seen" and "up" fade in and out (per second).
 const FADE := 6.0
 ## A burst lasts this long (seconds).
@@ -267,27 +269,19 @@ func _draw_ink() -> void:
             _draw_tag(k)
 
 
-## The lines of the hands (VisionService.GetHandLines, the very thresholds of
-## the controls): where the hands rest (faint), the swim line (both hands
-## above it: a superman; dashes marching upwards with chevrons, green while
-## up) and higher the jump line (both hands above it: a leap; gold while
-## high). Each line has a dolphin at both ends, swimming or leaping, and its
-## word.
+## The lines for the hands (VisionService.GetHandLines, the very thresholds of
+## the controls): the swim line (both hands above it: a superman; dashes
+## marching upwards with chevrons, green while up) and higher the jump line
+## (both hands above it: a leap; gold while high). They stand still, and show
+## (fainter) before the player is seen, too: she moves, or tilts the screen, so
+## that her resting hands are below the swim line. Each line has a dolphin at
+## both ends, swimming or leaping, and its word.
 func _draw_lines(player: int) -> void:
-    if _seen[player] < 0.05:
-        return
-    var lines: Vector3 = _service.call("GetHandLines", player)
-    if is_nan(lines.x):
-        return
+    var lines: Vector2 = _service.call("GetHandLines")
     var clip := part(player)
-    var rest := to_panel(Vector2(0.5, lines.x)).y
-    var swim := to_panel(Vector2(0.5, lines.y)).y
-    var jump := to_panel(Vector2(0.5, lines.z)).y
-    var alpha := _seen[player]
-    var x := clip.position.x + 14.0
-    while x < clip.end.x - 14.0 and rest < clip.end.y:
-        _ink.draw_line(Vector2(x, rest), Vector2(x + 4.0, rest), Color(1, 1, 1, 0.35 * alpha), 2.0)
-        x += 12.0
+    var swim := to_panel(Vector2(0.5, lines.x)).y
+    var jump := to_panel(Vector2(0.5, lines.y)).y
+    var alpha := lerpf(0.45, 1.0, _seen[player])
     var up := _up[player]
     var swim_colour := Hud.GOLD.lerp(Color(0.45, 1.0, 0.55), up)
     var jump_colour := AQUA.lerp(Hud.GOLD, _high[player])
@@ -299,12 +293,10 @@ func _draw_lines(player: int) -> void:
     # the water (keep it short)
     _draw_line_of(clip, jump, jump_colour, alpha, _high[player] > 0.5, true, tr("Jump"))
     # Chevrons rising towards the swim line, in the middle of the half.
-    if swim < clip.position.y or swim > clip.end.y:
-        return
     var middle := clip.get_center().x
     for k in 3:
         var phase := fmod(_time * 0.9 + k / 3.0, 1.0)
-        var y := lerpf(rest, swim, phase) if rest > swim else swim
+        var y := swim + CHEVRONS * (1.0 - phase)
         var fade := sin(phase * PI) * alpha * (1.0 - up)
         _ink.draw_polyline(
             PackedVector2Array(

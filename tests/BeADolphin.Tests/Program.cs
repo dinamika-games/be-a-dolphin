@@ -18,7 +18,12 @@ namespace BeADolphin.Tests
         /// <summary>The head's height in pixels: the unit.</summary>
         public float Head = 100f;
         public float X = 320f;
-        public float Y = 250f;
+
+        /// <summary>The head's rest: the hands (10 px below it) rest 0.3 heads below the swim line (343 px).</summary>
+        public float Y = 363f;
+
+        /// <summary>The height of the frame in pixels.</summary>
+        public const int Height = 480;
 
         /// <summary>How high each hand is lifted above its rest, in heads; the head's lift.</summary>
         public float LeftLift;
@@ -62,6 +67,9 @@ namespace BeADolphin.Tests
             }
         }
 
+        /// <summary>How many heads to lift the hands to a line at that part of the picture's height.</summary>
+        public float LiftTo(float line) => (Y + 0.1f * Head - line * Height) / Head;
+
         /// <summary>The lower hand's center y now, in frame pixels.</summary>
         public float LowerHandY() => Y + 0.1f * Head - Math.Min(LeftLift, RightLift) * Head;
     }
@@ -86,7 +94,7 @@ namespace BeADolphin.Tests
             for (int i = 0; i < frames; i++)
             {
                 each?.Invoke(player);
-                meter.Observe(player.T, player.Signals());
+                meter.Observe(player.T, player.Signals(), Player.Height);
                 player.T += 1.0 / Player.Fps;
             }
         }
@@ -121,22 +129,21 @@ namespace BeADolphin.Tests
             Check(meter.Strokes == 0 && meter.Jumps == 0, "resting counts no stroke and no jump");
             Check(!meter.IsUp && meter.Bank == 0f, "resting is neither up nor banking");
             Check(Math.Abs(meter.Unit - 100f) < 0.01f, $"the unit is the head's height, got {meter.Unit}");
-            Check(Math.Abs(meter.RestY - player.LowerHandY()) < 0.5f, "the rest is where the hands lie");
+            Check(Math.Abs(meter.RestY - player.Y) < 0.5f, "the rest is where the head lies");
             Check(meter.ByHands, "with both hands seen, the hands lift");
         }
 
         private static void LinesAreTheThresholds()
         {
             var (meter, player) = Lying();
-            float rest = player.LowerHandY();
-            Check(Math.Abs(meter.SwimLineY - (rest - meter.Settings.SwimLine * 100f)) < 0.5f, "the swim line");
-            Check(Math.Abs(meter.JumpLineY - (rest - meter.Settings.JumpLine * 100f)) < 0.5f, "the jump line");
-            Check(meter.JumpLineY < meter.SwimLineY, "the jump line is above the swim line");
+            float swimLine = meter.Settings.SwimLine * Player.Height;
+            float jumpLine = meter.Settings.JumpLine * Player.Height;
+            Check(jumpLine < swimLine, "the jump line is above the swim line");
 
             // The decision follows the drawn lines: when a stroke counts, the
             // lower hand is above the swim line; when a jump counts, above the
             // jump line (the filter only lags, it never runs ahead).
-            // One slow lift to 1.5 heads and down again, frame by frame.
+            // One slow lift to 2.25 heads and down again, frame by frame.
             double start = player.T;
             int strokes = 0;
             int jumps = 0;
@@ -144,18 +151,18 @@ namespace BeADolphin.Tests
             for (int i = 0; i < frames; i++)
             {
                 double u = player.T - start;
-                player.LeftLift = player.RightLift = (float)(u < 1.5 ? u : 3.0 - u);
-                meter.Observe(player.T, player.Signals());
+                player.LeftLift = player.RightLift = (float)(1.5 * (u < 1.5 ? u : 3.0 - u));
+                meter.Observe(player.T, player.Signals(), Player.Height);
                 if (meter.Strokes > strokes)
                 {
                     strokes = meter.Strokes;
-                    Check(player.LowerHandY() <= meter.SwimLineY, "a stroke counts only with both hands above the swim line");
+                    Check(player.LowerHandY() <= swimLine, "a stroke counts only with both hands above the swim line");
                 }
 
                 if (meter.Jumps > jumps)
                 {
                     jumps = meter.Jumps;
-                    Check(player.LowerHandY() <= meter.JumpLineY, "a jump counts only with both hands above the jump line");
+                    Check(player.LowerHandY() <= jumpLine, "a jump counts only with both hands above the jump line");
                 }
 
                 player.T += 1.0 / Player.Fps;
@@ -180,8 +187,8 @@ namespace BeADolphin.Tests
         private static void BelowTheSwimLineCountsNothing()
         {
             var (meter, player) = Lying();
-            Superman(meter, player, 0.3f);
-            Superman(meter, player, 0.3f);
+            Superman(meter, player, 0.2f);
+            Superman(meter, player, 0.2f);
             Check(meter.Strokes == 0, $"hands below the swim line: no stroke, got {meter.Strokes}");
         }
 
@@ -202,7 +209,7 @@ namespace BeADolphin.Tests
             Run(meter, player, 1.5, p =>
             {
                 double u = p.T - start;
-                p.LeftLift = p.RightLift = u < 0.4 ? (float)(u / 0.4 * 1.4) : u < 1.0 ? 1.4f : 0f;
+                p.LeftLift = p.RightLift = u < 0.4 ? (float)(u / 0.4 * 2.0) : u < 1.0 ? 2.0f : 0f;
                 high |= meter.IsHigh;
             });
             player.LeftLift = player.RightLift = 0f;
@@ -220,14 +227,14 @@ namespace BeADolphin.Tests
         {
             var (meter, player) = Lying();
             var random = new Random(7);
-            float line = meter.Settings.SwimLine;
+            float line = player.LiftTo(meter.Settings.SwimLine);
             Run(meter, player, 3.0, p =>
             {
                 // Up to the line, then trembling around it.
                 p.LeftLift = p.RightLift = line + 0.05f + Tremble(p.T, random);
             });
             Check(meter.Strokes == 1, $"trembling at the swim line is one stroke, got {meter.Strokes}");
-            float jump = meter.Settings.JumpLine;
+            float jump = player.LiftTo(meter.Settings.JumpLine);
             Run(meter, player, 3.0, p =>
             {
                 p.LeftLift = p.RightLift = jump + 0.05f + Tremble(p.T, random);
@@ -341,7 +348,7 @@ namespace BeADolphin.Tests
             Check(meter.Strokes == 0, "one huge head is no stroke");
         }
 
-        private static void MovingCloserRestsAnew()
+        private static void LinesStandStill()
         {
             var (meter, player) = Lying();
 
@@ -351,18 +358,36 @@ namespace BeADolphin.Tests
             {
                 float u = (float)Math.Min(1.0, (p.T - start) / 1.0);
                 p.Head = 100f + 50f * u;
-                p.Y = 250f + 60f * u;
+                p.Y = 363f + 60f * u;
             });
             player.Head = 150f;
-            player.Y = 310f;
+            player.Y = 423f;
             Run(meter, player, 8.0);
-            int before = meter.Strokes;
             Check(Math.Abs(meter.Unit - 150f) < 0.01f, $"the unit follows the closer head, got {meter.Unit}");
-            Check(!meter.IsUp, "lying still after moving is not up");
-            Superman(meter, player, 0.7f);
-            Check(meter.Strokes == before + 1, "a superman counts at the new place");
-            Superman(meter, player, 0.3f);
-            Check(meter.Strokes == before + 1, "the lines scale with the closer head");
+            Check(!meter.IsUp && meter.Strokes == 0, "moving and lying lower is no stroke");
+
+            // The hands rest at 438 px now, 95 px below the line: 0.5 heads do
+            // not reach it any more, 0.8 heads do.
+            Superman(meter, player, 0.5f);
+            Check(meter.Strokes == 0, "the swim line did not come along");
+            Superman(meter, player, 0.8f);
+            Check(meter.Strokes == 1, "above the line it is a stroke");
+        }
+
+        private static void HandsRestingAboveTheLine()
+        {
+            // The screen is tilted too low: her resting hands are above the
+            // swim line. That is one stroke, held, however long; and once she
+            // tilts the screen right, the next superman counts.
+            var meter = new HandMeter();
+            var player = new Player { Y = 309f };
+            Run(meter, player, 12.0);
+            Check(meter.IsUp && meter.Strokes == 1, $"resting above the line stays up, got {meter.IsUp}, {meter.Strokes}");
+            player.Y = 379f;
+            Run(meter, player, 1.0);
+            Check(!meter.IsUp && meter.Strokes == 1, "the screen tilted: down");
+            Superman(meter, player, 0.8f);
+            Check(meter.Strokes == 2, "and the next superman counts");
         }
 
         private static void AssignOnePlayer()
@@ -410,7 +435,7 @@ namespace BeADolphin.Tests
                     b.Detections(heads, hands);
                     for (int k = 0; k < 2; k++)
                     {
-                        meters[k].Observe(t, HandAssignment.Assign(heads, hands, 640, k, 2));
+                        meters[k].Observe(t, HandAssignment.Assign(heads, hands, 640, k, 2), Player.Height);
                     }
 
                     t += 1.0 / Player.Fps;
@@ -456,7 +481,8 @@ namespace BeADolphin.Tests
                 (nameof(HandsLostDuringSuperman), HandsLostDuringSuperman),
                 (nameof(HeadAlone), HeadAlone),
                 (nameof(HeadOutlierIsSkipped), HeadOutlierIsSkipped),
-                (nameof(MovingCloserRestsAnew), MovingCloserRestsAnew),
+                (nameof(LinesStandStill), LinesStandStill),
+                (nameof(HandsRestingAboveTheLine), HandsRestingAboveTheLine),
                 (nameof(AssignOnePlayer), AssignOnePlayer),
                 (nameof(TwoPlayers), TwoPlayers),
             };
