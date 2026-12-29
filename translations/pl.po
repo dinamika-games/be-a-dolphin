@@ -82,6 +82,11 @@ msgstr "Najpierw podpłyń do nich. Gdy jesteś blisko, płyną za tobą."
 msgid "The fish flee from you. Follow the arrow round behind them, and push them to the place."
 msgstr "Ryby uciekają przed tobą. Płyń za strzałką, aż znajdziesz się za nimi, i zaganiaj je na miejsce."
 
+#. How to find the fish, shown under what to do. The small map in the corner has a little fish drawn wherever fish live.
+#: scenes/missions/steps/hunt_step.gd
+msgid "Swim where the arrow points. On the small map, little fish show where fish live."
+msgstr "Płyń tam, gdzie wskazuje strzałka. Na małej mapie rybki pokazują, gdzie żyją ryby."
+
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/hunt_step.gd
 msgid "Swim behind a fish. Close to it, lift both hands over the Swim line, and you catch it."
@@ -1366,7 +1371,7 @@ msgstr "Podpłyń blisko kogoś, a potem unieś obie ręce nad linię „Płyń�
 msgid "Swim away from them! Lift one elbow to turn, and both hands to swim fast."
 msgstr "Uciekaj! Unieś jeden łokieć, żeby skręcić, i obie ręce, żeby płynąć szybko."
 
-#: scenes/sea/hud.gd
+#: scenes/sea/hud.gd scenes/sea/hud_fish.gd
 msgid "{metres} m"
 msgstr "{metres} m"
 

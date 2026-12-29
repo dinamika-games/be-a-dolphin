@@ -82,6 +82,11 @@ msgstr "{you|اسبح|اسبحي} إليهم أولًا. عندما {you|تقت�
 msgid "The fish flee from you. Follow the arrow round behind them, and push them to the place."
 msgstr "السمك يهرب {you|منك|منكِ}. {you|اتبع|اتبعي} السهم {you|لتدور|لتدوري} خلفه، {you|وسُقه|وسوقيه} إلى المكان."
 
+#. How to find the fish, shown under what to do. The small map in the corner has a little fish drawn wherever fish live.
+#: scenes/missions/steps/hunt_step.gd
+msgid "Swim where the arrow points. On the small map, little fish show where fish live."
+msgstr "{you|اسبح|اسبحي} إلى حيث يشير السهم. على الخريطة الصغيرة، تُظهر الأسماك الصغيرة أين تعيش الأسماك."
+
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/hunt_step.gd
 msgid "Swim behind a fish. Close to it, lift both hands over the Swim line, and you catch it."
@@ -1378,7 +1383,7 @@ msgstr "{you|اقترب|اقتربي} من أحدهم، ثم {you|ارفع|ار�
 msgid "Swim away from them! Lift one elbow to turn, and both hands to swim fast."
 msgstr "{you|اهرب|اهربي} منهم! {you|ارفع|ارفعي} مرفقًا واحدًا {you|لتستدير|لتستديري}، وكلتا {you|يديك|يديكِ} {you|لتسبح|لتسبحي} بسرعة."
 
-#: scenes/sea/hud.gd
+#: scenes/sea/hud.gd scenes/sea/hud_fish.gd
 msgid "{metres} m"
 msgstr "{metres} م"
 

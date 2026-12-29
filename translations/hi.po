@@ -82,6 +82,11 @@ msgstr "पहले उनके पास तैरो। पास पहु�
 msgid "The fish flee from you. Follow the arrow round behind them, and push them to the place."
 msgstr "मछलियाँ तुमसे दूर भागती हैं। तीर के साथ घूमकर उनके पीछे पहुँचो, और उन्हें उस जगह तक धकेलो।"
 
+#. How to find the fish, shown under what to do. The small map in the corner has a little fish drawn wherever fish live.
+#: scenes/missions/steps/hunt_step.gd
+msgid "Swim where the arrow points. On the small map, little fish show where fish live."
+msgstr "जिधर तीर दिखाए, उधर तैरो। छोटे नक्शे पर छोटी मछलियाँ दिखाती हैं कि मछलियाँ कहाँ रहती हैं।"
+
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/hunt_step.gd
 msgid "Swim behind a fish. Close to it, lift both hands over the Swim line, and you catch it."
@@ -1362,7 +1367,7 @@ msgstr "किसी के पास तैरो, फिर उसे छू�
 msgid "Swim away from them! Lift one elbow to turn, and both hands to swim fast."
 msgstr "उनसे दूर भागो! मुड़ने के लिए एक कोहनी उठाओ, और तेज़ तैरने के लिए दोनों हाथ।"
 
-#: scenes/sea/hud.gd
+#: scenes/sea/hud.gd scenes/sea/hud_fish.gd
 msgid "{metres} m"
 msgstr "{metres} मी."
 

@@ -107,7 +107,7 @@ var _water := MeshInstance3D.new()
 var _sea_bed := MeshInstance3D.new()
 ## Where the camera is (ChaseCamera: kept out of the land and the cliffs).
 var _chase: ChaseCamera = null
-var _splashes: Array[Node3D] = []
+var _splashes := Splashes.new()
 ## The wake of each boat that has been under way (_draw_wakes).
 var _wakes := {}
 var _hud: Hud = null
@@ -194,6 +194,8 @@ func _ready() -> void:
     var seagrass := Seagrass.new()
     add_child(seagrass)
     seagrass.build(world, _noise(false))
+    add_child(_splashes)
+    _splashes.build(_noise(false))
     add_child(_shadows)
     _shadows.build(seagrass)
     _small_life = SmallLife.new()
@@ -389,7 +391,7 @@ func _process(delta: float) -> void:
     _finds.draw(world)
     _currents.draw(world)
     _boosts.draw(world)
-    _draw_splashes(dt)
+    _splashes.draw(dt)
     _draw_wakes()
     _follow(dt)
     _circle_vultures(dt)
@@ -400,6 +402,7 @@ func _process(delta: float) -> void:
 func _on_event(event: Dictionary) -> void:
     _hud.on_event(event)
     _sounds.on_event(event)
+    var swimmer := world.swimmer
     match str(event["kind"]):
         "stroke":
             mira.stroke()
@@ -408,12 +411,13 @@ func _on_event(event: Dictionary) -> void:
             split.stroke()
             _night.burst(event.get("at", world.swimmer.position))
         "leap", "splash", "caught", "ram", "tagged":
-            _splash(
-                event.get("at", world.swimmer.position), 1.0 if event["kind"] != "splash" else 1.6
-            )
+            # Back in the water from a leap it splashes most; a catch, a ram
+            # or a tag is not hidden by its splash.
+            var strength: float = {"splash": 1.6, "leap": 1.0}.get(event["kind"], 0.5)
+            _splashes.splash(event.get("at", swimmer.position), strength, swimmer.heading)
         "fish_tossed":
             # The fish lands by her with a splash.
-            _splash(world.swimmer.position + world.swimmer.forward() * 2.0, 0.7)
+            _splashes.splash(swimmer.position + swimmer.forward() * 2.0, 0.5, swimmer.heading)
         "mission_done", "rest", "level", "rescued", "fond", "show_over":
             _save()
 
@@ -935,37 +939,6 @@ func _treasure_step(id: String) -> int:
         if treasure.id == id:
             return treasure.reputation
     return 99
-
-
-## A white ring on the water where something splashed.
-func _splash(at: Vector2, size: float) -> void:
-    var ring := MeshInstance3D.new()
-    var mesh := TorusMesh.new()
-    mesh.inner_radius = 0.8
-    mesh.outer_radius = 1.0
-    mesh.rings = 24
-    mesh.ring_segments = 6
-    ring.mesh = mesh
-    ring.material_override = Models.material(Color(1, 1, 1, 0.8), 0.3)
-    ring.position = Vector3(at.x, 0.05, -at.y)
-    ring.scale = Vector3(size, 0.15, size)
-    ring.set_meta("age", 0.0)
-    ring.set_meta("size", size)
-    add_child(ring)
-    _splashes.append(ring)
-
-
-func _draw_splashes(dt: float) -> void:
-    for ring: Node3D in _splashes.duplicate():
-        var age := float(ring.get_meta("age")) + dt
-        ring.set_meta("age", age)
-        var size := float(ring.get_meta("size")) * (1.0 + age * 3.0)
-        ring.scale = Vector3(size, 0.15, size)
-        var material := (ring as MeshInstance3D).material_override as StandardMaterial3D
-        material.albedo_color.a = clampf(0.8 - age, 0.0, 1.0)
-        if age > 0.8:
-            _splashes.erase(ring)
-            ring.queue_free()
 
 
 ## The camera follows Mira from high above and behind, turning after her,

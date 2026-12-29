@@ -2,7 +2,15 @@ class_name HuntStep
 extends MissionStep
 
 ## Catch `count` fish of a kind (any kind when empty), with lunges. The arrow
-## points to where they live, and near them to the nearest fish.
+## points to where they live (without a place, to the nearest ground with such
+## fish), and near them to the nearest fish.
+
+## The nearest fish is pointed at within this reach (metres).
+const NEAR := 150.0
+## Around the place, this near counts as there.
+const THERE := 80.0
+## When there are no fish anywhere, they are looked for again after this long (seconds).
+const LOOK_AGAIN := 3.0
 
 @export var fish := ""
 @export var count := 3
@@ -15,6 +23,9 @@ class State:
 
     ## How many fish Mira had caught when the step began.
     var start := 0
+    ## The ground the arrow points to, and when it was last looked for.
+    var ground: Shoal = null
+    var looked := -INF
 
 
 func new_state() -> StepState:
@@ -29,13 +40,24 @@ func update(world: World, run: MissionRun, _dt: float) -> bool:
     return _caught(world, run) >= count
 
 
-func target(world: World, _run: MissionRun) -> Vector2:
-    var at := world.region.place(place) if place != "" else world.swimmer.position
-    if world.swimmer.position.distance_to(at) < 80.0 or place == "":
-        var nearest := world.nearest_fish(fish, world.swimmer.position, 150.0)
-        if nearest != null:
-            return nearest.position
-    return at
+func target(world: World, run: MissionRun) -> Vector2:
+    var mira := world.swimmer.position
+    if place != "":
+        var at := world.region.place(place)
+        if mira.distance_to(at) >= THERE:
+            return at
+    var nearest := world.nearest_fish(fish, mira, NEAR)
+    if nearest != null:
+        return nearest.position
+    # None in reach (or all of them caught): on to the nearest ground with some.
+    var state := _state(run)
+    if state.ground == null or not FishGrounds.has_fish(state.ground, fish):
+        if world.time - state.looked > LOOK_AGAIN:
+            state.ground = FishGrounds.nearest(world, fish, mira)
+            state.looked = world.time
+    if state.ground != null:
+        return state.ground.anchor
+    return world.region.place(place) if place != "" else Vector2.INF
 
 
 func objective_text(world: World, run: MissionRun) -> String:
@@ -50,7 +72,14 @@ func _state(run: MissionRun) -> State:
     return run.state as State
 
 
-func kind_hint(_world: World, _run: MissionRun) -> String:
+func kind_hint(world: World, run: MissionRun) -> String:
+    var to := target(world, run)
+    if to == Vector2.INF or to.distance_to(world.swimmer.position) > NEAR:
+        # TRANSLATORS: How to find the fish, shown under what to do. The small
+        # map in the corner has a little fish drawn wherever fish live.
+        return tr(
+            "Swim where the arrow points. On the small map, little fish show where fish live."
+        )
     # TRANSLATORS: How to do it now, shown under what to do: the body's moves.
     # "The Swim line", "the Jump line": the lines over the camera picture
     # with the words "Swim" and "Jump" (use the same words).

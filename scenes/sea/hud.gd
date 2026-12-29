@@ -42,6 +42,8 @@ var sea: Sea = null
 
 var _font: Font = ThemeDB.fallback_font
 var _camera_panel := CameraPanel.new()
+## Where the fish are, on the map and as an arrow.
+var _fish := HudFish.new()
 var _map := ImageTexture.new()
 ## The toasts: {"text", "colour", "age"}.
 var _toasts: Array[Dictionary] = []
@@ -337,6 +339,11 @@ func _draw() -> void:
     # (Under the rest of the HUD: the dark covers the sea, not what is said.)
     _draw_faint(world)
     HudBoosts.draw_night(self, world, sea.camera, _since_slept)
+    _fish.step(world)
+    var mira := world.swimmer.position
+    var on_screen := sea.to_screen(Vector3(mira.x, 0.0, -mira.y))
+    _fish.draw_glints(self, world)
+    _fish.draw_arrow(self, world, world.target(), on_screen, _camera_heading())
     _draw_arrow(world)
     _draw_portrait(world)
     HudBoosts.draw_icons(self, world)
@@ -577,6 +584,7 @@ func _draw_map(world: World) -> void:
             MAP.position + Vector2(6, 6), MAP.end - Vector2(6, 6)
         )
         draw_arc(p, 9.0, 0, TAU, 16, Color(1.0, 0.35, 0.3), 3.0)
+    _fish.draw_map(self, world, middle, scale)
     HudBoosts.draw_map(self, world, middle, scale)
     # Mira, pointing where she swims (north is up).
     var f := Vector2(sin(world.swimmer.heading), -cos(world.swimmer.heading))
@@ -633,7 +641,7 @@ func _draw_harbour(harbour: Harbour) -> void:
         for k in int(Harbour.MOST_HEAT):
             var lit := clampf(harbour.heat - k, 0.0, 1.0)
             var at := Vector2(MAP.position.x + 140.0 + k * 40.0, y)
-            _fish_mark(at, Color(1.0, 0.35, 0.3, 0.25 + 0.75 * lit))
+            HudFish.mark(self, at, Color(1.0, 0.35, 0.3, 0.25 + 0.75 * lit))
         y += 34.0
     if harbour.is_showing():
         write_fit(
@@ -645,21 +653,6 @@ func _draw_harbour(harbour: Harbour) -> void:
             TextFit.SHOW,
             GOLD
         )
-
-
-## A small fish facing right, its middle at `at`.
-func _fish_mark(at: Vector2, colour: Color) -> void:
-    var body := PackedVector2Array()
-    for k in 12:
-        var a := TAU * k / 12.0
-        body.append(at + Vector2(cos(a) * 13.0, sin(a) * 6.5))
-    draw_colored_polygon(body, colour)
-    draw_colored_polygon(
-        PackedVector2Array(
-            [at + Vector2(-10.0, 0.0), at + Vector2(-19.0, -7.0), at + Vector2(-19.0, 7.0)]
-        ),
-        colour
-    )
 
 
 func _on_map(point: Vector2, mira: Vector2, middle: Vector2, scale: float) -> Vector2:

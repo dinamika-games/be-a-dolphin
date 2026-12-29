@@ -82,6 +82,11 @@ msgstr "먼저 가까이 헤엄쳐 가요. 가까워지면 따라와요."
 msgid "The fish flee from you. Follow the arrow round behind them, and push them to the place."
 msgstr "물고기들이 피해서 달아나요. 화살표를 따라 뒤로 돌아가서 그곳으로 몰아가요."
 
+#. How to find the fish, shown under what to do. The small map in the corner has a little fish drawn wherever fish live.
+#: scenes/missions/steps/hunt_step.gd
+msgid "Swim where the arrow points. On the small map, little fish show where fish live."
+msgstr "화살표가 가리키는 곳으로 헤엄쳐 가요. 작은 지도의 작은 물고기는 물고기가 사는 곳을 보여 줘요."
+
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/hunt_step.gd
 msgid "Swim behind a fish. Close to it, lift both hands over the Swim line, and you catch it."
@@ -1358,7 +1363,7 @@ msgstr "누군가에게 가까이 헤엄쳐 간 다음, 두 손을 '헤엄' 선 
 msgid "Swim away from them! Lift one elbow to turn, and both hands to swim fast."
 msgstr "술래에게서 도망쳐요! 한쪽 팔꿈치를 들면 방향을 바꾸고, 두 손을 들면 빨리 헤엄쳐요."
 
-#: scenes/sea/hud.gd
+#: scenes/sea/hud.gd scenes/sea/hud_fish.gd
 msgid "{metres} m"
 msgstr "{metres} m"
 

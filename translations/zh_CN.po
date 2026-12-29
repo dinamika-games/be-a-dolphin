@@ -82,6 +82,11 @@ msgstr "先游过去找到对方。你一靠近，对方就会跟着你。"
 msgid "The fish flee from you. Follow the arrow round behind them, and push them to the place."
 msgstr "鱼会躲开你。跟着箭头绕到鱼群后面，把它们赶到那个地方去。"
 
+#. How to find the fish, shown under what to do. The small map in the corner has a little fish drawn wherever fish live.
+#: scenes/missions/steps/hunt_step.gd
+msgid "Swim where the arrow points. On the small map, little fish show where fish live."
+msgstr "朝箭头指的方向游。小地图上的小鱼标出了鱼住的地方。"
+
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/hunt_step.gd
 msgid "Swim behind a fish. Close to it, lift both hands over the Swim line, and you catch it."
@@ -1358,7 +1363,7 @@ msgstr "游到别人身边，然后把双手举过“游泳”线，就能抓到
 msgid "Swim away from them! Lift one elbow to turn, and both hands to swim fast."
 msgstr "快躲开抓人的！抬起一边手肘就能转弯，举起双手就能游得快。"
 
-#: scenes/sea/hud.gd
+#: scenes/sea/hud.gd scenes/sea/hud_fish.gd
 msgid "{metres} m"
 msgstr "{metres}米"
 
