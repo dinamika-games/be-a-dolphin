@@ -9,7 +9,7 @@ extends RefCounted
 ## The speed scale (Swimmer.speed_scale) of the bot runs the costs of the
 ## estimate were fitted to (estimate.json): their mean over bot_times.json, at
 ## 2 % a level from full speed then (Walk.pace).
-const CALIBRATED_SPEED := 1.06
+const CALIBRATED_SPEED := 1.06 * 14.0 / Swimmer.TOP_SPEED
 
 
 ## The level the story missions before `mission` give at the least (no

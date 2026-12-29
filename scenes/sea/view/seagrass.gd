@@ -61,7 +61,7 @@ func build(of: World, noise: NoiseTexture2D) -> void:
     var mesh := Models.made_mesh(MODEL)
     if mesh == null:
         return
-    if noise.get_image() == null:
+    if not SeaMaker.wait_for(noise):
         await noise.changed
     _noise = noise.get_image()
     _noise.decompress()

@@ -417,7 +417,7 @@ func _play(session: Session) -> void:
     LoadingCover.open(get_tree(), tr("Diving in..."), region)
     await get_tree().process_frame
     await get_tree().process_frame
-    get_tree().change_scene_to_file(SEA)
+    LoadingCover.go_to(get_tree(), SEA)
 
 
 ## A new voyage: one player makes a dolphin.

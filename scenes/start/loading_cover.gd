@@ -54,6 +54,16 @@ const SLOWEST := 1.0 / 12.0
 ## drawn smaller.
 const DEAR := 0.012
 const MEASURED := 6
+## Standing still for longer than this is seen as a stutter (seconds).
+const STUTTER := 0.08
+## The game's own frames coming slower than this (seconds, on a screen of 60 Hz)
+## are too dear, by the middle one of so many.
+const SLOW_FRAME := 0.022
+const WATCHED := 15
+## The dolphin moves on by this much at most in a frame, and stays away between
+## two crossings this long at most, counted by such steps (seconds).
+const LONGEST_STEP := 0.034
+const LONGEST_AWAY := 1.0
 ## The size of the screen everything is placed on.
 const SCREEN := Vector2(1920.0, 1080.0)
 ## How long the dolphin takes to cross the screen, and how long the cover fades.
@@ -130,6 +140,24 @@ var _stage_from := 0
 var _stage_frames := 0
 var _stage_longest := 0
 var _stage_drawing := 0.0
+## The frames are the game's own (`leave_the_frames`).
+var _left := false
+var _maker: SeaMaker = null
+## Then the dolphin has a clock of its own (seconds), which no long frame moves
+## far, and which stands while the dolphin is out of the picture and `_maker`
+## needs that. The water goes on by `_flowed` meanwhile.
+var _swum := 0.0
+var _flowed := 0.0
+var _away := 0.0
+## For the bubbles: how long it stood in all, and the last time since when (on
+## the clock of the water, `_swum` + `_waited`) and how long.
+var _waited := 0.0
+var _held_from := -100.0
+var _held := 0.0
+var _steps: Array[float] = []
+var _slow_ones := 0
+## The largest size (of DrawnSize.WIDTHS) that may still be tried.
+var _largest := 0
 var _dolphin := Node2D.new()
 var _skin := ShaderMaterial.new()
 ## Where the leap leaves the water and comes back (x, pixels).
@@ -142,6 +170,7 @@ var _wake_strip := ColorRect.new()
 ## A splash where the dolphin goes through the surface: [its materials, when in the crossing].
 var _splashes: Array[Array] = []
 var _pearls := ShaderMaterial.new()
+var _waves := ShaderMaterial.new()
 ## The texts of the stages (each drawn once, beforehand, and shown by its scale).
 var _stages := {}
 
@@ -162,6 +191,14 @@ static func open(tree: SceneTree, text: String, key: String) -> LoadingCover:
     return cover
 
 
+## Go to the scene at `path`, read on another thread meanwhile.
+static func go_to(tree: SceneTree, path: String) -> void:
+    ResourceLoader.load_threaded_request(path)
+    while ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+        await tree.process_frame
+    tree.change_scene_to_packed(ResourceLoader.load_threaded_get(path) as PackedScene)
+
+
 ## Whether the sea is being made now, under the cover.
 static func is_making() -> bool:
     return _shown != null
@@ -170,7 +207,7 @@ static func is_making() -> bool:
 ## The making goes on: move the dolphin and draw a frame now if the last one is
 ## too long ago. Called often (it is cheap when it does not draw).
 static func tick() -> void:
-    if _shown == null or OS.get_thread_caller_id() != OS.get_main_thread_id():
+    if _shown == null or not _by_hand():
         return
     if Time.get_ticks_msec() - _shown._drawn >= _shown._wait * 1000.0:
         _shown._draw_now(FRAME)
@@ -182,13 +219,18 @@ func _draw_now(frame: float) -> void:
     var step := (now - _drawn) / 1000.0
     _stage_frames += 1
     _stage_longest = maxi(_stage_longest, now - _drawn)
+    if step > STUTTER:
+        _log_stutter("made", step)
     _drawn = now
+    _flowed += minf(step, LONGEST_STEP)
     _move(now)
     var before := Time.get_ticks_usec()
     # (The step moves TIME on for the shader of the waves.)
     RenderingServer.force_draw(true, step)
     var seconds := (Time.get_ticks_usec() - before) / 1e6
     _stage_drawing += seconds * 1000.0
+    if seconds > STUTTER:
+        _log_stutter("drawn", seconds)
     _measure(seconds, frame)
     # The window's events, for Esc and the closing of the window (Leave).
     DisplayServer.process_events()
@@ -210,12 +252,36 @@ func _measure(seconds: float, frame: float) -> void:
 
 ## From now on, `id` of STAGES is being made: say so beside the pearls, at once.
 static func stage(id: String) -> void:
-    if _shown == null or OS.get_thread_caller_id() != OS.get_main_thread_id():
+    if _shown == null:
         return
-    _shown._log_stage(id)
-    for other: String in _shown._stages:
-        (_shown._stages[other] as Node2D).scale = Vector2.ONE if other == id else HIDDEN
-    _shown._draw_now(FRAME)
+    if _by_hand():
+        _shown._show_stage(id)
+        _shown._draw_now(FRAME)
+    else:
+        # (From the other thread: at the end of the frame.)
+        _shown._show_stage.call_deferred(id)
+
+
+func _show_stage(id: String) -> void:
+    _log_stage(id)
+    for other: String in _stages:
+        (_stages[other] as Node2D).scale = Vector2.ONE if other == id else HIDDEN
+
+
+## Whether the main thread makes the sea now and draws the frames in between.
+static func _by_hand() -> bool:
+    return not _shown._left and OS.get_thread_caller_id() == OS.get_main_thread_id()
+
+
+## For the log (--verbose): the animation stood still for `seconds`, and what
+## was being made or drawn then.
+func _log_stutter(what: String, seconds: float) -> void:
+    if not OS.is_stdout_verbose():
+        return
+    var at := ""
+    for one: Dictionary in get_stack().slice(2, 8):
+        at += " < %s:%d %s" % [str(one["source"]).get_file(), one["line"], one["function"]]
+    print("Stutter: ", roundi(seconds * 1000.0), " ms ", what, at)
 
 
 func _log_stage(next: String) -> void:
@@ -240,11 +306,19 @@ func _log_stage(next: String) -> void:
     _stage_drawing = 0.0
 
 
+## The sea is made on another thread from now on (SeaMaker): the frames are the
+## game's own, one with each of the screen, and none is drawn by hand.
+static func leave_the_frames(maker: SeaMaker) -> void:
+    _shown._left = true
+    _shown._maker = maker
+    DisplayServer.window_set_vsync_mode(_shown._vsync)
+
+
 ## Do `work` (a call that touches nothing of the game, such as a triangulation)
 ## and give its result; while a cover is shown, on another thread, the frames
 ## going on meanwhile.
 static func while_ticking(work: Callable) -> Variant:
-    if _shown == null:
+    if _shown == null or not _by_hand():
         return work.call()
     var result := []
     var task := WorkerThreadPool.add_task(func() -> void: result.append(work.call()))
@@ -261,7 +335,7 @@ static func all_while_ticking(work: Callable, count: int) -> void:
     if count <= 0:
         return
     var group := WorkerThreadPool.add_group_task(work, count)
-    while _shown != null and not WorkerThreadPool.is_group_task_completed(group):
+    while _shown != null and _by_hand() and not WorkerThreadPool.is_group_task_completed(group):
         _wait_and_draw()
     WorkerThreadPool.wait_for_group_task_completion(group)
 
@@ -310,10 +384,13 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-    _move(Time.get_ticks_msec())
+    if _left:
+        _swim_on(minf(delta, LONGEST_STEP))
+    else:
+        _move(Time.get_ticks_msec())
     if _fading < 0.0:
         var scene := get_tree().current_scene
-        if scene != null and scene != _from:
+        if scene != null and scene != _from and (scene is not Sea or (scene as Sea).is_made):
             _done()
         return
     _fading += delta
@@ -322,6 +399,69 @@ func _process(delta: float) -> void:
             (child as CanvasItem).modulate.a = 1.0 - clampf(_fading / FADE, 0.0, 1.0)
     if _fading >= FADE:
         queue_free()
+
+
+## Move on by `step` in one of the game's own frames. Between two crossings the
+## dolphin stays away while something has to be done that stops the frames.
+func _swim_on(step: float) -> void:
+    if _fading < 0.0:
+        _watch_frame(Time.get_ticks_msec())
+    _flowed += step
+    var next := _swum + step
+    var at_the_edge := floorf(next / CROSSING) > floorf(_swum / CROSSING) or _swum == 0.0
+    if _fading < 0.0 and at_the_edge and _maker.needs_her_away() and _away < LONGEST_AWAY:
+        if _away == 0.0:
+            _held_from = _swum + _waited
+            _held = 0.0
+        _away += step
+        _held += step
+        _waited += step
+        _maker.while_away()
+    else:
+        _away = 0.0
+        _swum = next
+    _move(_started + roundi(_swum * 1000.0))
+
+
+## One of the game's own frames: draw smaller only if they cannot keep up with
+## the screen, and larger while they do.
+func _watch_frame(now: int) -> void:
+    var step := (now - _drawn) / 1000.0
+    _drawn = now
+    _stage_frames += 1
+    _stage_longest = maxi(_stage_longest, roundi(step * 1000.0))
+    if step > STUTTER:
+        _log_stutter("unseen" if _away > 0.0 else "in a frame", step)
+    if step > STUTTER or _away > 0.0:
+        return
+    _steps.append(step)
+    if _steps.size() < WATCHED:
+        return
+    # (The middle one: a single long frame says nothing about the drawing.)
+    _steps.sort()
+    var middle := _steps[WATCHED / 2]
+    _steps.clear()
+    var refresh := DisplayServer.screen_get_refresh_rate()
+    if middle > SLOW_FRAME * 60.0 / (refresh if refresh > 0.0 else 60.0):
+        # Too large to keep up with the screen, twice running: smaller, and
+        # never so large again.
+        _slow_ones += 1
+        if _slow_ones >= 2:
+            _slow_ones = 0
+            _largest = mini(_level + 1, DrawnSize.LAST)
+            _draw_at(_largest)
+        return
+    _slow_ones = 0
+    if _level > _largest:
+        _draw_at(_level - 1)
+
+
+func _draw_at(level: int) -> void:
+    if level == _level:
+        return
+    _level = level
+    _picture.size = DrawnSize.of(SCREEN, _level)
+    print_verbose("Loading: drawn at ", _picture.size)
 
 
 func _exit_tree() -> void:
@@ -392,11 +532,10 @@ func _build(text: String) -> void:
     var sea := ColorRect.new()
     sea.size = SCREEN
     sea.mouse_filter = Control.MOUSE_FILTER_IGNORE
-    var material := ShaderMaterial.new()
-    material.shader = preload("res://scenes/start/loading_waves.gdshader")
-    material.set_shader_parameter("surface", SURFACE / 1080.0)
-    material.set_shader_parameter("deep", StartStyle.DEEP)
-    sea.material = material
+    _waves.shader = preload("res://scenes/start/loading_waves.gdshader")
+    _waves.set_shader_parameter("surface", SURFACE / 1080.0)
+    _waves.set_shader_parameter("deep", StartStyle.DEEP)
+    sea.material = _waves
     _picture.add_child(sea)
     var word := Label.new()
     word.text = text
@@ -578,7 +717,10 @@ func _move(now: int) -> void:
     if ahead.x > at.x:
         _dolphin.rotation = (ahead - at).angle()
     _skin.set_shader_parameter("frame", _frame_at(at.x))
-    _air.set_shader_parameter("now", seconds)
+    _air.set_shader_parameter("now", seconds + _waited)
+    _air.set_shader_parameter("waited", _waited)
+    _air.set_shader_parameter("held_from", _held_from)
+    _air.set_shader_parameter("held", _held)
     _wake.set_shader_parameter("now", seconds)
     _wake.set_shader_parameter("x_now", at.x)
     (_wake_strip.get_parent() as Node2D).position = Vector2(at.x - 700.0, 568.0)
@@ -589,6 +731,8 @@ func _move(now: int) -> void:
         for material: ShaderMaterial in pair[0]:
             material.set_shader_parameter("since", minf(since, SPLASH))
     _pearls.set_shader_parameter("progress", progress())
+    _pearls.set_shader_parameter("flow", _flowed)
+    _waves.set_shader_parameter("flow", _flowed)
 
 
 ## Which picture of the sheet shows with the dolphin at `x`: whole beats of

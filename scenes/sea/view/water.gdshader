@@ -14,7 +14,7 @@ uniform sampler2D distances : filter_linear, repeat_disable;
 uniform vec2 half_size = vec2(2324.0, 3618.0);
 uniform vec4 shallow : source_color = vec4(0.1, 0.6, 0.64, 1.0);
 uniform vec4 middle : source_color = vec4(0.03, 0.38, 0.56, 1.0);
-uniform vec4 deep : source_color = vec4(0.01, 0.16, 0.34, 1.0);
+uniform vec4 deep : source_color = vec4(0.02, 0.29, 0.55, 1.0);
 uniform vec4 foam_colour : source_color = vec4(0.95, 0.98, 1.0, 1.0);
 uniform float time_scale = 1.0;
 // Seamless noise, and the same as a normal map (made in sea.gd).

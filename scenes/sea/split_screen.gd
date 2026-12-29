@@ -83,6 +83,7 @@ func on_input(event: InputEvent) -> void:
 
 ## Step the partner by what the second player did.
 func step(dt: float) -> void:
+    controls.drive(partner.swimmer)
     partner.step(
         _sea.world,
         dt,
@@ -97,6 +98,7 @@ func step(dt: float) -> void:
 func draw(dt: float) -> void:
     var swimmer := partner.swimmer
     model.scale = Vector3.ONE * partner.experience.growth()
+    model.body.follow(controls.head_lift(), dt)
     model.pose(
         swimmer.position,
         swimmer.heading,

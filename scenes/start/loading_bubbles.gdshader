@@ -5,7 +5,8 @@ shader_type canvas_item;
 // a glint of the sun, the water a little lighter through them), wobbling as
 // they rise faster and faster, drifting with the waves, and popping at the
 // surface with a sparkle. The dolphin's way is the one of LoadingCover._path
-// (kept the same here), `now` its clock.
+// (kept the same here), `now` its clock and
+// the time it was away.
 //
 // Each bubble is an instance of a small square (a MultiMesh), placed by the
 // vertex shader: a weak graphics card fills only the pixels of the bubbles.
@@ -16,6 +17,12 @@ shader_type canvas_item;
 
 uniform float now = 0.0;
 uniform float crossing = 4.5;
+// Between two crossings the dolphin may stay away for a while, and the bubbles
+// go on: how long it waited until now in all, and the last (or present) time:
+// since when, and how long.
+uniform float waited = 0.0;
+uniform float held_from = -100.0;
+uniform float held = 0.0;
 // How far behind the middle of the dolphin its tail is (pixels).
 uniform float tail = 100.0;
 
@@ -31,6 +38,14 @@ varying flat vec2 squashed;
 
 float hash(float n) {
 	return fract(sin(n * 12.9898) * 43758.5453);
+}
+
+// The time on the dolphin's own clock, which stands while it is away.
+float swum(float seconds) {
+	if (seconds >= held_from + held) {
+		return seconds - waited;
+	}
+	return min(seconds, held_from) - (waited - held);
 }
 
 float path_x(float seconds) {
@@ -66,7 +81,7 @@ void vertex() {
 	float phase = floor(seed / 8.0) * 0.25 + 0.05 * hash(seed);
 	float age = mod(now - phase, LIFE);
 	float born = now - age;
-	vec2 from = tail_at(born);
+	vec2 from = tail_at(swum(born));
 	float size = hash(seed + 3.7);
 	r = 2.0 + 10.0 * pow(size, 3.0);
 	// Rising faster and faster (the big ones faster), drifting with the waves.
@@ -92,9 +107,10 @@ void vertex() {
 		squashed = vec2(1.0 + squash, 1.0 - squash);
 		reach *= 1.15;
 	}
-	// Only from under the water, and not from before the dolphin came back
-	// round to the left.
-	if (floor(born / crossing) != floor(now / crossing) || from.y < surface + 20.0 || shown <= 0.0) {
+	// Only from under the water, and none from before the start or from while the
+	// dolphin is away. (Those it left behind stay until they pop.)
+	bool away = born >= held_from && born < held_from + held;
+	if (born < 0.0 || away || from.y < surface + 20.0 || shown <= 0.0) {
 		reach = 0.0;
 	}
 	// (The square is one pixel wide, around 0.)

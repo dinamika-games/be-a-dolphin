@@ -110,7 +110,7 @@ The screen shows Mira's standing with each pod she has met, under her reputation
 
 ### Hunger and fish
 
-* **Mira gets hungry.** The hunger is a ring of fish around her portrait in the HUD; full, it lasts about **four minutes** of swimming (first guess), less when she swims fast, more when she glides.
+* **Mira gets hungry.** The hunger is a ring of fish around her portrait in the HUD; full, it lasts about **five minutes** of swimming (four, before she swam 20 % slower: a meal carries her as far), less when she swims fast, more when she glides.
 * **Hungry, she is slower.** Below a quarter, her speed and her turns drop a little, and the ring blinks. She never stops.
 * **Catching fish.** The fish live where real fish live: sea bream and mullet in the seagrass, sardines in shoals in the open sea, garfish near the surface, flatfish on the sand of Susak, the hake in the deep water off the cliffs (the bottlenose dolphins of Lošinj really eat mostly fish of the bottom, like hake and conger). A fish flees when Mira comes near; **a superman close behind it is a lunge**, and the lunge catches it. A shoal parts and swirls around her, and a lunge through its middle catches several. Following a fishing boat, she gets the small fish that are thrown back.
 * **The pod helps.** When the ring runs empty, the pod does what dolphins really do: they herd a shoal towards Mira, and she eats her fill. **But her reputation sinks** (section 7): a young dolphin who cannot feed herself is not yet one the others follow. So a hungry player has a choice: hunt now, or be fed and pay for it.
@@ -250,7 +250,7 @@ Chapter 1 also sends Mira to **Istria and Brijuni** once she is a Wave rider (st
 | **Lunge** | Lunges reach farther: fish, tags and rams are easier. |
 
 * Each level raises **speed and agility** a little, and lets the player pick **one of the other four** (on big cards, with who teaches it: "Brko teaches you to lunge").
-* **A new player starts slow** (2026-12-29: a new player was lost at the full speed of 14 m/s): Mira's top speed is 60 % of it at level 1 (8.4 m/s), 10 % more with each level up to 110 % at level 6, then 2 % a level up to 138 % (19.3 m/s) at level 20 (`Experience.speed_at`). Two players race at 100 % (as at level 5), the same for both. The static checker estimates each mission and checks who Mira must keep up with (stay near, bow ride) at the level the story before gives.
+* **A new player starts slow** (2026-12-29: a new player was lost at the full speed, then 14 m/s, and still overwhelmed at 60 % of it; so the full speed is 11.2 m/s now): Mira's top speed is 60 % of it at level 1 (6.7 m/s), 10 % more with each level up to 110 % at level 6, then 2 % a level up to 138 % (19.3 m/s) at level 20 (`Experience.speed_at`). Two players race at 100 % (as at level 5), the same for both. The static checker estimates each mission and checks who Mira must keep up with (stay near, bow ride) at the level the story before gives.
 * **The exercise stays the same.** A stronger Mira swims farther on each superman, but the later missions reach farther across the map and the sharks and the rivals grow with her, so the supermans per mission stay in the range of section 12. The balance bots (section 16) check it for every mix of steps. *Why:* a fully grown Mira must not mean a child who no longer moves.
 * **Mira grows.** She is drawn bigger and with a stronger tail as her experience grows (calf, young, grown).
 

@@ -226,3 +226,62 @@ Done items are marked [x].
   chain and their reputation step) and fails a stay-near or bow ride whose
   boat is faster than Mira can follow there (a mutation in test_checker).
   bot_times.json is stale for the first chapter (bots not run).
+
+## 12. From playing it again (2026-12-29)
+
+- [ ] **The hand and head detector must run in a separate thread**: the game
+  must not wait for the vision at all.
+  *Now:* YOLOX itself has its own thread (`VisionService.DetectorLoop`), but
+  the work around it is on the main thread: `OnFrameChanged` reads the camera
+  picture back from the graphics card (`CameraTexture.GetImage`), converts it
+  and copies its bytes for each frame the detector asks for; `SearchCamera`
+  opens the camera there, too. Measure these first, then move off the main
+  thread all that can be. Check as well that the detector (2 threads, below
+  normal priority) does not take the cores from the drawing on a slow
+  computer.
+- [ ] **The loading screen must never stutter**: its animation should run in a
+  separate thread, so that the dolphin leaps smoothly no matter what the game
+  does meanwhile.
+  *Measured (2026-12-29, Lošinj, 34 s):* gaps of 2.8 s (the fish), 1.8 s (the
+  towns), 1.5 s (the shores), 1.2 s (the map) and 1.1 s (the boats). In the
+  longest, the time went into the drawing itself, so another thread of
+  the game would wait as well: the animation needs a process of its own (a
+  small window over the game's), or the work given to the card in small bits.
+  *Now:* the main thread makes the sea and draws the frames in between by hand
+  (`LoadingCover.tick`, `RenderingServer.force_draw`), so every step without a
+  tick is a stutter. To try: make the sea on other threads and leave the main
+  thread to the animation; or Godot's separate rendering thread, with the
+  dolphin moved by a shader's time. Uploading meshes and compiling shaders can
+  stall the drawing as well, whichever thread asks for it. Check: record the
+  longest gap between two frames of a whole load, and fail above a limit.
+- [x] **The dolphin 20 % slower**: the player is still overwhelmed.
+  *Done (2026-12-29):* the full speed (`Swimmer.TOP_SPEED`) is 11.2 m/s, was
+  14: 6.7 m/s at level 1, 12.3 at level 6; two players race slower, too. A
+  meal lasts five minutes instead of four (`Hunger.LASTS`), so it carries her
+  as far. Two missions became too long for the static checker: the gull of
+  Susak flies faster (3.6 m/s), and the seahorse count ends in Čikat, without
+  the 2 km back to the yellow boat. The bots were not run (bot_times.json is
+  stale).
+- [x] **The deep sea is too dark**, almost black: make it a clear, friendly
+  blue.
+  *Done (2026-12-29):* a lighter `deep` in water.gdshader, and the deep below
+  it alike (sea_bed.gdshader, sea.gd). The black was mostly the night and the
+  dusk: the night's exposure is 0.6, was 0.42, its moon, its ambient light and
+  the tint of its sea are brighter, and the water clears round Mira at dusk,
+  too (`WeatherView`). Looked at off Nona's home at noon, at dusk, at night
+  and in the jugo.
+- [ ] **The head swims, the hands steer**: how fast the head goes up and down
+  is how hard she swims (as the hands in Ergo Chaos), and she speeds up slowly.
+  *Built (2026-12-29), to be tried in front of the camera:* `HandMeter.Effort`
+  is the mean speed of the head over 2.5 s, in head heights, at whatever height
+  she lies; `Swimmer.boost` follows it by 0.12 a second (8 s to full speed). The
+  head over the swim line is a stroke (it catches, tags, says yes), over the
+  jump line a leap. A hand at the height of the head steers to its side; a hand
+  not seen rests on the floor; with both up, their tilt steers. A weak hand
+  (score 0.15 to 0.35) counts only where a hand just was.
+  * Each game logs numbers of the vision (user://vision, `VisionLog`, no
+    pictures); dev/vision/read_vision_log.py sums them up. Tune the thresholds
+    of `HandSettings` by it.
+  * Left: the new hints and offers in the other 14 languages (English until
+    then, the translations check fails), DESIGN.md section 11, the mission
+    checker's times (the bots swim by the slow build-up now, too), the rule tests.

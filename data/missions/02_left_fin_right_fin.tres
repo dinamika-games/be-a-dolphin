@@ -9,7 +9,7 @@ script = ExtResource("3_4731n")
 leader = "nona"
 route = Array[String](["veli_losinj_out", "veli_losinj", "rovenska", "east_sea"])
 objective = "Swim right behind Nona around the harbour. Turn when she turns."
-hint = "When Nona turns right, lift your left elbow. When she turns left, lift your right elbow."
+hint = "When Nona turns right, lift your left hand. When she turns left, lift your right hand."
 speaker = "nona"
 done_lines = Array[String](["You turn like a real dolphin now. Left fin, right fin!"])
 
@@ -19,7 +19,7 @@ id = "left_fin_right_fin"
 number = 2
 title = "Left fin, right fin"
 giver = "nona"
-offer = Array[String](["A good dolphin can turn, not only swim fast. Left fin, right fin!", "Your elbows are your fins. Lift your left elbow, and you turn right. Lift your right elbow, and you turn left.", "Now follow me once around the harbour. Stay right behind me, and turn when I turn!", "If you fall behind, I wait for you. When we are round, you are done."])
+offer = Array[String](["A good dolphin can turn, not only swim fast. Left fin, right fin!", "Your hands are your fins. Lift your left hand as high as your head, and you turn right. Lift your right hand, and you turn left.", "Now follow me once around the harbour. Stay right behind me, and turn when I turn!", "If you fall behind, I wait for you. When we are round, you are done."])
 steps = Array[ExtResource("2_ykeuy")]([SubResource("Resource_x1ujs")])
 xp = 35
 reputation_points = 12

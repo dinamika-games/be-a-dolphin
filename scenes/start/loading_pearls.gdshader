@@ -8,6 +8,8 @@ shader_type canvas_item;
 // surface rippling and shimmering.
 
 uniform float progress = 0.0;
+// The clock of the water (LoadingCover), in seconds.
+uniform float flow = 0.0;
 uniform int count = 20;
 uniform vec2 strip_size = vec2(1080.0, 90.0);
 uniform float spacing = 52.0;
@@ -15,11 +17,32 @@ uniform float radius = 17.0;
 uniform vec4 first : source_color = vec4(0.35, 0.95, 0.9, 1.0);
 uniform vec4 last : source_color = vec4(1.0, 0.8, 0.3, 1.0);
 
+// The glow of the full pearls around `p`: of this one and its neighbours, gone
+// before the next but one and before the edge of the strip, so that no cut of
+// a cell shows.
+vec4 glow_at(vec2 p, float k, float margin) {
+	vec3 sum = vec3(0.0);
+	float all = 0.0;
+	for (float j = k - 1.0; j <= k + 1.0; j += 1.0) {
+		if (j < 0.0 || j > float(count - 1)) {
+			continue;
+		}
+		vec2 centre = vec2(margin + spacing * (j + 0.5), strip_size.y * 0.5);
+		centre.y += 2.5 * sin(flow * 1.8 + j * 0.7);
+		float out_of = max(length(p - centre) - radius, 0.0);
+		float fill = clamp(progress * float(count) - j, 0.0, 1.0);
+		float glow = exp(-out_of / 6.0) * smoothstep(24.0, 6.0, out_of) * fill * 0.55;
+		sum += mix(first.rgb, last.rgb, j / float(count - 1)) * glow;
+		all += glow;
+	}
+	return vec4(all > 0.0 ? sum / all : first.rgb, min(all, 0.75));
+}
+
 void fragment() {
 	vec2 p = UV * strip_size;
 	float margin = (strip_size.x - spacing * float(count)) * 0.5;
 	float k = clamp(floor((p.x - margin) / spacing), 0.0, float(count - 1));
-	float t = TIME;
+	float t = flow;
 	vec2 centre = vec2(margin + spacing * (k + 0.5), strip_size.y * 0.5);
 	centre.y += 2.5 * sin(t * 1.8 + k * 0.7);
 	// The wobble of a bubble: a little wider, then a little taller.
@@ -46,9 +69,10 @@ void fragment() {
 	vec3 pearl = colour * shade * shimmer + vec3(1.0) * pow(max(0.0, 1.0 - d / r), 3.0) * 0.25;
 	result = mix(result, vec4(pearl, 1.0), filled);
 	// The glow around a full one.
-	float glow = exp(-max(d - r, 0.0) / 6.0) * (1.0 - inside) * fill * 0.55;
-	result = mix(result, vec4(colour, 1.0), glow * (1.0 - result.a));
-	result.a = max(result.a, glow);
+	vec4 glow = glow_at(p, k, margin);
+	float outside = 1.0 - inside;
+	result.rgb = mix(result.rgb, glow.rgb, outside);
+	result.a = max(result.a, glow.a * outside);
 
 	// The glint of the sun on the glass, and a small one below.
 	float glint = smoothstep(r * 0.28, r * 0.05, length((v - light_at) * vec2(1.0, 1.6)));

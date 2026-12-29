@@ -18,6 +18,8 @@ void fragment() {
 	float y = top + UV.y * strip.y;
 	float d = abs(y - path_y(x));
 	float fade = smoothstep(700.0, 120.0, behind) * smoothstep(60.0, 140.0, behind);
+	// It fades as the dolphin leaves the screen (1920 pixels wide).
+	fade *= smoothstep(2110.0, 1900.0, x_now);
 	float shimmer = 0.6 + 0.4 * sin(x * 0.08 - now * 9.0) * sin(x * 0.031 + now * 2.0);
 	float wake = exp(-pow(d / (6.0 + behind * 0.03), 2.0)) * fade * shimmer * 0.45;
 	COLOR = vec4(0.85, 1.0, 1.0, wake);

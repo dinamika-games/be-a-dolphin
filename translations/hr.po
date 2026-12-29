@@ -5983,11 +5983,6 @@ msgstr "Dotjeraj ga u mirne vode kod Velog Lošinja, kamo ne smije nijedna mrež
 msgid "Find seahorses in the meadow of Čikat: {picked} of {count}."
 msgstr "Pronađi morske konjiće na livadi kod Čikata: {picked} od {count}."
 
-#. What to do now (shown on the screen during the mission).
-#: data/missions/errand_seahorse_count.tres data/missions/errand_the_buoy_line_holds.tres
-msgid "Swim to the yellow boat and tell them."
-msgstr "Doplivaj do žutog broda i javi im."
-
 #. Said by yellow_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_seahorse_count.tres
 msgid "Three! Did you know? A seahorse father carries the eggs in his pouch until they hatch."
@@ -6222,6 +6217,11 @@ msgstr "Jesi li ikad {you|jahao|jahala} na valu trajekta? Ne moraš ni plivati. 
 #: data/missions/errand_the_buoy_line_holds.tres
 msgid "Check the buoys in front of the Bear Cave: {picked} of {count}."
 msgstr "Provjeri plutače ispred Medvidine špilje: {picked} od {count}."
+
+#. What to do now (shown on the screen during the mission).
+#: data/missions/errand_the_buoy_line_holds.tres
+msgid "Swim to the yellow boat and tell them."
+msgstr "Doplivaj do žutog broda i javi im."
 
 #. Said by yellow_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_the_buoy_line_holds.tres

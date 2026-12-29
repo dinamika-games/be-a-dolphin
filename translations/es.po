@@ -5979,11 +5979,6 @@ msgstr "Llévalo a las aguas tranquilas frente a Veli Lošinj, donde no puede en
 msgid "Find seahorses in the meadow of Čikat: {picked} of {count}."
 msgstr "Encuentra caballitos de mar en la pradera de Čikat: {picked} de {count}."
 
-#. What to do now (shown on the screen during the mission).
-#: data/missions/errand_seahorse_count.tres data/missions/errand_the_buoy_line_holds.tres
-msgid "Swim to the yellow boat and tell them."
-msgstr "Nada hasta el barco amarillo y cuéntaselo."
-
 #. Said by yellow_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_seahorse_count.tres
 msgid "Three! Did you know? A seahorse father carries the eggs in his pouch until they hatch."
@@ -6218,6 +6213,11 @@ msgstr "¿Alguna vez has surfeado la ola de un ferri? Ni siquiera tienes que nad
 #: data/missions/errand_the_buoy_line_holds.tres
 msgid "Check the buoys in front of the Bear Cave: {picked} of {count}."
 msgstr "Revisa las boyas delante de la Cueva del Oso: {picked} de {count}."
+
+#. What to do now (shown on the screen during the mission).
+#: data/missions/errand_the_buoy_line_holds.tres
+msgid "Swim to the yellow boat and tell them."
+msgstr "Nada hasta el barco amarillo y cuéntaselo."
 
 #. Said by yellow_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_the_buoy_line_holds.tres

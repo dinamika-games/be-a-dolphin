@@ -26,6 +26,4 @@ func kind_hint(_world: World, _run: MissionRun) -> String:
     # TRANSLATORS: How to do it now, shown under what to do: the body's moves.
     # "The Swim line", "the Jump line": the lines over the camera picture
     # with the words "Swim" and "Jump" (use the same words).
-    return tr(
-        "Follow the arrow. Lift both hands over the Swim line to swim, and lift one elbow to turn."
-    )
+    return tr("Follow the arrow. Move your head up and down to swim, and lift one hand to turn.")

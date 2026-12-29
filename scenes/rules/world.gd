@@ -207,7 +207,7 @@ func begin() -> void:
 
 
 ## Step by dt seconds with the player's supermans, bank and hold, and her
-## jumps (both hands above the camera panel's jump line: a leap however fast
+## jumps (the head above the camera panel's jump line: a leap however fast
 ## she swims, DESIGN.md section 11).
 func step(dt: float, supermans: int, player_bank: float, holding: bool, jumps: int = 0) -> void:
     time += dt
@@ -227,6 +227,8 @@ func step(dt: float, supermans: int, player_bank: float, holding: bool, jumps: i
         supermans = 0
         player_bank = 0.0
         holding = false
+    if talking or phase != Phase.SWIM:
+        swimmer.effort = 0.0
 
     match phase:
         Phase.FLEE:

@@ -45,6 +45,12 @@ const FLEX_FROM := 0.55
 const FLUKE_HEAVE := 0.1
 ## Half of the heave of the snout, against the flukes, in body lengths.
 const SNOUT_HEAVE := 0.015
+## The same when the tail follows the head of the player: larger, to be seen.
+const LED_HEAVE := 0.15
+## How quickly it starts to follow, and the tail stock and the flukes come after (seconds).
+const LED_IN := 0.4
+const STOCK_TIME := 0.07
+const FLUKES_TIME := 0.12
 ## The wave reaches the fluke tip this much of a beat after the flexion point.
 const WAVE_LAG := 0.3
 ## The flukes pitch this much beyond the bend of the body, slow and fast (radians).
@@ -85,6 +91,14 @@ var breath_every := 8.0
 ## True for the one step in which she blows.
 var blew := false
 
+## The tail follows the head of the player (`follow`): how much it does now (0
+## to 1), where the tail stock and, a little later, the flukes are ([-1, 1],
+## positive up), and how fast the flukes move (per second).
+var _led := 0.0
+var _stock := 0.0
+var _flukes := 0.0
+var _flukes_speed := 0.0
+
 ## The phase of the beat, in cycles; the fluke tip is highest at a quarter.
 var _phase := 0.25
 ## How much she beats now, eased towards _target.
@@ -106,6 +120,18 @@ func stroke(beats: float = 2.0, strength: float = 1.0) -> void:
         _phase = 0.25 + WAVE_LAG
     _bout = beats
     _strength = strength
+
+
+## The tail goes where the head of the player is, `lift` in [-1, 1], positive up
+## (NAN: nobody is seen, and she beats by herself). Call it every step.
+func follow(lift: float, dt: float) -> void:
+    var seen := not is_nan(lift)
+    _led = move_toward(_led, 1.0 if seen else 0.0, dt / LED_IN)
+    _stock += ((lift if seen else 0.0) - _stock) * (1.0 - exp(-dt / STOCK_TIME))
+    var step_up := (_stock - _flukes) * (1.0 - exp(-dt / FLUKES_TIME))
+    _flukes += step_up
+    if dt > 0.0:
+        _flukes_speed = step_up / dt
 
 
 func is_beating() -> bool:
@@ -169,7 +195,17 @@ func heave_at(s: float) -> float:
         h = FLUKE_HEAVE * u * sin(cycle - TAU * WAVE_LAG * u)
     # The power is in the downstroke: the tail comes down harder than it goes up.
     var going_down := cos(cycle - TAU * WAVE_LAG) < 0.0
-    return h * _amplitude * (DOWNSTROKE if going_down else UPSTROKE)
+    h *= _amplitude * (DOWNSTROKE if going_down else UPSTROKE)
+    if _led <= 0.0:
+        return h
+    var led := 0.0
+    if s < FLEX_FROM:
+        var u := (FLEX_FROM - s) / FLEX_FROM
+        led = -SNOUT_HEAVE * u * u * _stock
+    else:
+        var u := (s - FLEX_FROM) / (1.0 - FLEX_FROM)
+        led = LED_HEAVE * u * lerpf(_stock, _flukes, u)
+    return lerpf(h, led, _led)
 
 
 ## Put the pose on a skeleton of the rig.
@@ -226,7 +262,8 @@ func apply(skeleton: Skeleton3D) -> void:
         if name == "Flukes":
             # A quarter beat ahead of the heave: trailing edge down on the way up.
             var cycle := TAU * (_phase - WAVE_LAG)
-            pitch -= fluke_pitch * cos(cycle) * _amplitude
+            var beating := cos(cycle) * _amplitude
+            pitch -= fluke_pitch * lerpf(beating, clampf(_flukes_speed / 3.0, -1.0, 1.0), _led)
         skeleton.set_bone_pose_rotation(
             bones[name],
             Quaternion(Vector3.UP, bend * float(share[name])) * Quaternion(Vector3.BACK, pitch)

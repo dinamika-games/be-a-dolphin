@@ -5975,11 +5975,6 @@ msgstr "그물이 들어올 수 없는 벨리로시니 앞 조용한 바다로 �
 msgid "Find seahorses in the meadow of Čikat: {picked} of {count}."
 msgstr "치카트의 바다풀 밭에서 해마 찾기: {count}마리 중 {picked}마리."
 
-#. What to do now (shown on the screen during the mission).
-#: data/missions/errand_seahorse_count.tres data/missions/errand_the_buoy_line_holds.tres
-msgid "Swim to the yellow boat and tell them."
-msgstr "노란 배로 헤엄쳐 가서 알려요."
-
 #. Said by yellow_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_seahorse_count.tres
 msgid "Three! Did you know? A seahorse father carries the eggs in his pouch until they hatch."
@@ -6214,6 +6209,11 @@ msgstr "여객선 파도 타 본 적 있어? 헤엄칠 필요도 없어. 뱃머�
 #: data/missions/errand_the_buoy_line_holds.tres
 msgid "Check the buoys in front of the Bear Cave: {picked} of {count}."
 msgstr "곰 동굴 앞 부표 점검하기: {count}개 중 {picked}개."
+
+#. What to do now (shown on the screen during the mission).
+#: data/missions/errand_the_buoy_line_holds.tres
+msgid "Swim to the yellow boat and tell them."
+msgstr "노란 배로 헤엄쳐 가서 알려요."
 
 #. Said by yellow_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_the_buoy_line_holds.tres

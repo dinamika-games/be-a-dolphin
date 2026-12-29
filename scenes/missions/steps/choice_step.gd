@@ -121,5 +121,5 @@ func kind_hint(_world: World, _run: MissionRun) -> String:
     # "The Swim line", "the Jump line": the lines over the camera picture
     # with the words "Swim" and "Jump" (use the same words).
     return tr(
-        "Swim to them and stop. Lift one elbow to pick an answer, then lift both hands to say it."
+        "Swim to them and stop. Lift one hand to pick an answer, then lift your head to say it."
     )

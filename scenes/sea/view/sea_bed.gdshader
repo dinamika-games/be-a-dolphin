@@ -19,7 +19,7 @@ uniform float shelf = 260.0;
 uniform vec4 sand : source_color = vec4(0.7, 0.64, 0.48, 1.0);
 uniform vec4 grass : source_color = vec4(0.22, 0.42, 0.25, 1.0);
 uniform vec4 rock : source_color = vec4(0.55, 0.53, 0.48, 1.0);
-uniform vec4 abyss : source_color = vec4(0.04, 0.16, 0.3, 1.0);
+uniform vec4 abyss : source_color = vec4(0.04, 0.29, 0.5, 1.0);
 uniform sampler2D noise_map : filter_linear_mipmap, repeat_enable;
 uniform float light = 0.9;
 // The ripples of the sand (the normal map of assets/models/sand_ripples.glb),

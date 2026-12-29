@@ -5979,11 +5979,6 @@ msgstr "उसे घेरकर वेली लोशिन्य के प�
 msgid "Find seahorses in the meadow of Čikat: {picked} of {count}."
 msgstr "चिकात के घास के मैदान में समुद्री घोड़े ढूँढो: {count} में से {picked}।"
 
-#. What to do now (shown on the screen during the mission).
-#: data/missions/errand_seahorse_count.tres data/missions/errand_the_buoy_line_holds.tres
-msgid "Swim to the yellow boat and tell them."
-msgstr "पीली नाव के पास तैरो और उन्हें बताओ।"
-
 #. Said by yellow_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_seahorse_count.tres
 msgid "Three! Did you know? A seahorse father carries the eggs in his pouch until they hatch."
@@ -6218,6 +6213,11 @@ msgstr "क्या तुमने कभी फ़ेरी की लहर 
 #: data/missions/errand_the_buoy_line_holds.tres
 msgid "Check the buoys in front of the Bear Cave: {picked} of {count}."
 msgstr "भालू गुफा के सामने बोया जाँचो: {count} में से {picked}।"
+
+#. What to do now (shown on the screen during the mission).
+#: data/missions/errand_the_buoy_line_holds.tres
+msgid "Swim to the yellow boat and tell them."
+msgstr "पीली नाव के पास तैरो और उन्हें बताओ।"
 
 #. Said by yellow_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_the_buoy_line_holds.tres

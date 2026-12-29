@@ -52,6 +52,7 @@ func step(
         supermans = 0
         bank = 0.0
         holding = false
+        swimmer.effort = 0.0
     var away := swimmer.position.distance_to(world.swimmer.position)
     if away > tether:
         swimmer.autopilot_to = world.swimmer.position

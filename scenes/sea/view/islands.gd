@@ -805,11 +805,17 @@ func _build_lighthouses() -> void:
         var ground := coast_height(at) - 0.6 if spot[2] else height_at(at) - 0.8
         model.position = Vector3(at.x, ground, -at.y)
         model.rotation.y = atan2(out.x, -out.y)
+        # (Measured within the model: the islands may be made outside of the tree.)
         add_child(model)
         lighthouses.append(at)
         var top := ground
         for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D"):
-            top = maxf(top, (mesh.global_transform * mesh.get_aabb()).end.y)
+            var within := mesh.transform
+            var above := mesh.get_parent() as Node3D
+            while above != null and above != self:
+                within = above.transform * within
+                above = above.get_parent() as Node3D
+            top = maxf(top, (within * mesh.get_aabb()).end.y)
         lighthouse_tops.append(top)
 
 

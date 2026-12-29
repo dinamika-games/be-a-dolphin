@@ -9,11 +9,19 @@ extends RefCounted
 
 ## Her full speed, in metres per second, at speed_scale 1 (by the end of the
 ## first chapter; slower before it, faster after it: Experience.speed_at).
-const TOP_SPEED := 14.0
-## A superman raises the speed by this much of the full speed...
-const KICK := 0.5
-## ...but only by half of it if it came sooner than this after the last (rushing gains nothing).
-const QUICK_INTERVAL := 1.5
+## (14 m/s once, and 20 % less since a new player was overwhelmed.)
+const TOP_SPEED := 11.2
+## She speeds up slowly, as hard as the player swims (`effort`; the camera reads
+## it from how fast the head goes up and down): by this much of the full speed
+## in a second, so from drifting to full speed in about eight seconds...
+const BUILD := 0.12
+## ...and each superman gives a small push at once, to be felt.
+const KICK := 0.04
+## Without the camera (the keyboard, a bot), the supermans tell the effort: this
+## many a second are the full one, and the first after a rest counts as at the
+## least rate.
+const FULL_RATE := 0.4
+const LEAST_RATE := 0.1
 ## The speed halves in this many seconds after a superman (the glide), before experience.
 const GLIDE_HALF_LIFE := 8.0
 ## Holding the superman up keeps the speed for up to this many seconds.
@@ -36,7 +44,7 @@ const LEAP_HOLD_EXTRA := 0.5
 const LEAP_HEIGHT := 1.6
 ## A lunge is a short dash: this long, this much faster.
 const LUNGE_TIME := 0.45
-const LUNGE_SPEED := 0.5
+const LUNGE_SPEED := 0.15
 ## A bump slows her to this much, and she wobbles for this long.
 const BUMP_SLOW := 0.55
 const WOBBLE_TIME := 1.0
@@ -55,7 +63,14 @@ const LENGTH := 2.4
 
 var position := Vector2.ZERO
 var heading := 0.0
-## The speed she heads to after the kicks, in [0, 1] of the full speed.
+## How hard the player swims now, in [0, 1], as the camera sees it (0 without).
+var effort := 0.0
+## The supermans a second lately (`FULL_RATE`), without the camera.
+var rate := 0.0
+## Whether a superman at speed is a leap (without the camera: there the jump
+## line leaps).
+var leaps_when_fast := true
+## The speed she heads to, in [0, 1] of the full speed: it follows the effort slowly.
 var boost := 0.0
 ## Her speed now, in [0, 1] of the full speed (a lunge adds to it).
 var speed := 0.0
@@ -109,17 +124,29 @@ func metres_per_second() -> float:
     return speed * TOP_SPEED * speed_scale * hunger_scale
 
 
-## A superman of the player: a kick, a lunge, and a leap when she is fast enough.
+## A superman of the player: a push, a lunge, and (`leaps_when_fast`) a leap.
 func kick() -> void:
     supermans += 1
-    var quick := since_kick < QUICK_INTERVAL
+    var now := clampf(1.0 / maxf(since_kick, 0.01), LEAST_RATE, FULL_RATE)
+    rate = now if rate <= LEAST_RATE else lerpf(rate, now, 0.5)
     since_kick = 0.0
-    boost = minf(1.0, boost + KICK * (0.5 if quick else 1.0))
+    boost = minf(1.0, boost + KICK)
     lunge = LUNGE_TIME
-    if would_leap():
+    if leaps_when_fast and would_leap():
         leap_time = 0.0
         leap_length = LEAP_TIME * leap_scale
         leaps += 1
+
+
+## The effort by the rate of the supermans: it falls when the next one does not
+## come. (More supermans gain ever less.)
+func effort_of_kicks() -> float:
+    if rate <= 0.0:
+        return 0.0
+    var lately := minf(rate, 1.0 / maxf(since_kick, 0.01))
+    if since_kick > 1.0 / LEAST_RATE:
+        return 0.0
+    return pow(clampf(lately / FULL_RATE, 0.0, 1.0), 0.7)
 
 
 ## Whether a superman now would be a leap (she is fast enough, not leaping).
@@ -168,9 +195,13 @@ func step(dt: float, region: Region, player_bank: float, holding: bool) -> void:
         minf(region.coast_distance(position), region.coast_distance(position + forward() * NOSE))
     )
 
-    # The glide: the speed of the kicks fades, but not while she holds at the top.
-    if not (holding and since_kick <= MAX_HOLD):
-        boost *= pow(0.5, dt / (GLIDE_HALF_LIFE * glide_scale))
+    # She speeds up slowly to what the player swims; above it she glides: the
+    # speed fades, but not while the player holds at the top.
+    var wanted := maxf(effort, effort_of_kicks())
+    if boost < wanted:
+        boost = minf(wanted, boost + BUILD * dt)
+    elif not (holding and since_kick <= MAX_HOLD):
+        boost = maxf(wanted, boost * pow(0.5, dt / (GLIDE_HALF_LIFE * glide_scale)))
     lunge = maxf(0.0, lunge - dt)
     var target := maxf(boost, DRIFT) + (LUNGE_SPEED if lunge > 0.0 else 0.0)
     if autopilot_to != Vector2.INF or turn_back_to != Vector2.INF:

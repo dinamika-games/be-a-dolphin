@@ -3,11 +3,12 @@ shader_type canvas_item;
 // The sea of the loading screen (LoadingCover), over the whole screen: the sky
 // light above, the surface of layered waves rolling sideways with foam on
 // their crests, and below it the water from light turquoise to deep blue with
-// the shimmer of the sun (caustics) and soft shafts of light. Moved by TIME
-// alone, so it moves in every frame drawn while the sea is made.
+// the shimmer of the sun (caustics) and soft shafts of light. Moved by
+// `flow`, a clock in seconds which a long frame moves on only a little.
 
 // Where the surface is, from the top (0) to the bottom (1) of the screen.
 uniform float surface = 0.5185;
+uniform float flow = 0.0;
 uniform vec4 sky_top : source_color = vec4(0.62, 0.86, 0.95, 1.0);
 uniform vec4 sky_low : source_color = vec4(0.86, 0.95, 0.97, 1.0);
 uniform vec4 shallow : source_color = vec4(0.27, 0.74, 0.82, 1.0);
@@ -38,7 +39,7 @@ void fragment() {
 	float aspect = 1.0 / SCREEN_PIXEL_SIZE.x * SCREEN_PIXEL_SIZE.y;
 	vec2 uv = SCREEN_UV;
 	float x = uv.x * aspect;
-	float t = TIME;
+	float t = flow;
 	float top = surface - wave(x, t);
 	// A second, paler row of waves behind (the far side), slower.
 	float far = surface - 0.018 - wave(x * 0.7 + 3.0, t * 0.6) * 0.6;

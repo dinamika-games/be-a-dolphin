@@ -77,6 +77,15 @@ public partial class VisionService : Node
     [Export]
     public double LogPoseRate = 0.0;
 
+    /// <summary>The numbers of this game, for finding out why the controls did not follow (or null yet).</summary>
+    private VisionLog? _log;
+    private bool _logFailed;
+    private double _logFlushedAt;
+
+    /// <summary>The pictures the camera gave since the last detection, and how long the last copy took.</summary>
+    private int _cameraFrames;
+    private double _copyMs;
+
     /// <summary>When the players were printed the last time.</summary>
     private double _poseLoggedAt = double.NegativeInfinity;
 
@@ -294,7 +303,8 @@ public partial class VisionService : Node
         for (int i = 0; i < PlayerCount; i++)
         {
             var meter = _meters[i];
-            seen[i] = HandAssignment.Assign(snapshot.Heads, snapshot.Hands, snapshot.Width, i, PlayerCount);
+            seen[i] = HandAssignment.Assign(
+                snapshot.Heads, snapshot.Hands, snapshot.Width, i, PlayerCount, meter.Left, meter.Right);
             meter.Observe(snapshot.Timestamp, seen[i], snapshot.Height);
             signals[i] = VisionRecorder.SignalsOf(meter);
             if (!seen[i].IsEmpty)
@@ -303,6 +313,7 @@ public partial class VisionService : Node
             }
         }
 
+        WriteLog(snapshot, seen, signals);
         if (LogPoseRate > 0.0 && snapshot.Timestamp - _poseLoggedAt >= 1.0 / LogPoseRate)
         {
             _poseLoggedAt = snapshot.Timestamp;
@@ -315,9 +326,42 @@ public partial class VisionService : Node
         _recorder?.RecordHands(snapshot.Timestamp, snapshot.InferenceMs, seen, signals);
     }
 
+    /// <summary>Write this detection into the log of the vision (see <see cref="VisionLog"/>).</summary>
+    private void WriteLog(DetectionSnapshot snapshot, HandSignals[] seen, float[][] signals)
+    {
+        if (_logFailed)
+        {
+            return;
+        }
+
+        try
+        {
+            _log ??= new VisionLog(ProjectSettings.GlobalizePath("user://vision"));
+            for (int i = 0; i < PlayerCount; i++)
+            {
+                _log.Write(
+                    snapshot.Timestamp, i, (Now - snapshot.Timestamp) * 1000.0, snapshot.InferenceMs, _cameraFrames,
+                    _copyMs, Engine.GetFramesPerSecond(), snapshot.Heads, snapshot.Hands, seen[i], signals[i]);
+            }
+
+            _cameraFrames = 0;
+            if (Now - _logFlushedAt > 2.0)
+            {
+                _logFlushedAt = Now;
+                _log.Flush();
+            }
+        }
+        catch (Exception exception) when (exception is System.IO.IOException or UnauthorizedAccessException)
+        {
+            // A full disk must not stop the game.
+            _logFailed = true;
+            GD.PushWarning($"The vision is not logged: {exception.Message}");
+        }
+    }
+
     /// <summary>
-    /// Print one line about the player, e.g.: <c>Pose: t=12.34 p=0 by=hands
-    /// unit=120 rest=355 lift=+0.21 up=1 high=0 strokes=5 jumps=1 roll=+0.03 bank=+0.00</c>.
+    /// Print one line about the player, e.g.: <c>Pose: t=12.34 p=0 unit=120
+    /// head=0.61 effort=+0.40 up=0 high=0 strokes=5 jumps=1 left=+0.10 right=nan bank=-0.65</c>.
     /// </summary>
     private void LogPose(DetectionSnapshot snapshot, int i)
     {
@@ -339,13 +383,12 @@ public partial class VisionService : Node
             return (rounded < 0 ? "-" : "+") + Math.Abs(rounded).ToString("0.00", CultureInfo.InvariantCulture);
         }
 
-        string by = meter.ByHands ? "hands" : meter.Head != null ? "head" : "none";
         GD.Print(
-            $"Pose: t={Number(snapshot.Timestamp, "0.00")} p={i} by={by}"
-            + $" unit={Number(meter.Unit, "0")} rest={Number(meter.RestY, "0")}"
-            + $" lift={Signed(meter.Lift)} up={(meter.IsUp ? 1 : 0)} high={(meter.IsHigh ? 1 : 0)}"
+            $"Pose: t={Number(snapshot.Timestamp, "0.00")} p={i}"
+            + $" unit={Number(meter.Unit, "0")} head={Number(meter.HeadY, "0.00")}"
+            + $" effort={Signed(meter.Effort)} up={(meter.IsUp ? 1 : 0)} high={(meter.IsHigh ? 1 : 0)}"
             + $" strokes={meter.Strokes} jumps={meter.Jumps}"
-            + $" roll={Signed(meter.Roll)} bank={Signed(meter.Bank)}");
+            + $" left={Signed(meter.LeftDrop)} right={Signed(meter.RightDrop)} bank={Signed(meter.Bank)}");
     }
 
     // ---------------------------------------------------------------------
@@ -451,39 +494,39 @@ public partial class VisionService : Node
         return hands;
     }
 
-    /// <summary>How many strokes (both hands above the swim line) the player did so far.</summary>
+    /// <summary>How many strokes (the head above the swim line) the player did so far.</summary>
     public int GetStrokes(int player) => _meters[Index(player)].Strokes;
 
-    /// <summary>How many jumps (both hands above the jump line) the player did so far.</summary>
+    /// <summary>How many jumps (the head above the jump line) the player did so far.</summary>
     public int GetJumps(int player) => _meters[Index(player)].Jumps;
 
-    /// <summary>Whether the player holds both hands above the swim line now.</summary>
+    /// <summary>Whether the player holds the head above the swim line now.</summary>
     public bool IsUp(int player) => _meters[Index(player)].IsUp;
 
-    /// <summary>Whether the player holds both hands above the jump line now.</summary>
+    /// <summary>Whether the player holds the head above the jump line now.</summary>
     public bool IsHigh(int player) => _meters[Index(player)].IsHigh;
 
-    /// <summary>How long the player has held the hands up, in seconds; 0 when down.</summary>
+    /// <summary>How long the player has held the head up, in seconds; 0 when down.</summary>
     public double GetHold(int player) => _meters[Index(player)].Hold;
 
-    /// <summary>How far up the hands (or the head) are, see <see cref="HandMeter.Lift"/>; NaN when not seen.</summary>
-    public float GetLift(int player) => _meters[Index(player)].Lift;
+    /// <summary>How hard the player swims, in [0, 1]: how fast the head goes up and down.</summary>
+    public float GetEffort(int player) => _meters[Index(player)].Effort;
 
-    /// <summary>
-    /// The bank in [-1, 1] with its dead zone; positive when the left hand is
-    /// higher, which turns the dolphin to the right.
-    /// </summary>
+    /// <summary>How high the head is now against its last seconds, in [-1, 1], positive up.</summary>
+    public float GetHeadLift(int player) => _meters[Index(player)].HeadLift;
+
+    /// <summary>The bank in [-1, 1] by the hands at the height of the head; positive turns the dolphin to the right.</summary>
     public float GetBank(int player) => _meters[Index(player)].Bank;
 
     /// <summary>The roll of the hands, without the dead zone; NaN when not seen.</summary>
     public float GetRoll(int player) => _meters[Index(player)].Roll;
 
     /// <summary>
-    /// The lines for the hands, normalized to the picture (0 top, 1 bottom):
+    /// The lines for the head, normalized to the picture (0 top, 1 bottom):
     /// the swim line (x) and the jump line (y). They stand still, the same for
     /// every player, and are the thresholds of the decision.
     /// </summary>
-    public Vector2 GetHandLines()
+    public Vector2 GetHeadLines()
     {
         var settings = _meters[0].Settings;
         return new Vector2(settings.SwimLine, settings.JumpLine);
@@ -858,6 +901,7 @@ public partial class VisionService : Node
             return;
         }
 
+        _cameraFrames++;
         if (!_fullFrameRateKept)
         {
             // NOTE (mristin):
@@ -884,6 +928,7 @@ public partial class VisionService : Node
             return;
         }
 
+        double copyFrom = Now;
         byte[] rgb;
         int width;
         int height;
@@ -938,6 +983,7 @@ public partial class VisionService : Node
         // never touches any engine objects.
         var frame = new Frame(rgb, width, height, Now);
         SaveFrame(frame);
+        _copyMs = (Now - copyFrom) * 1000.0;
         if (forDetector)
         {
             _slot.Put(frame);
@@ -1077,6 +1123,9 @@ public partial class VisionService : Node
         StopRecording();
         _running = false;
         _slot.Ready.Set();
+        _log?.Dispose();
+        _log = null;
+        _logFailed = true;
         _detectorThread?.Join(2000);
         _detectorThread = null;
 

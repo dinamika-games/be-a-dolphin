@@ -42,13 +42,13 @@ var _tail := 0.0
 
 func _init(sea_scene: Sea) -> void:
     sea = sea_scene
-
-
-func _ready() -> void:
+    # (Here, not in the tree: while the sea loads, on another thread.)
     arches = RockArchViews.new()
     add_child(arches)
     arches.build(sea.world.caves.arches)
 
+
+func _ready() -> void:
     _viewport.disable_3d = true
     _viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
     add_child(_viewport)

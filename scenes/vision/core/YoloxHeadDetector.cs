@@ -270,10 +270,13 @@ namespace BeADolphin.Vision
         public float NmsIouThreshold = 0.45f;
         public int MaxHeads = 8;
 
-        /// <summary>The hands count from this score on; they are smaller and vaguer than the heads.</summary>
-        public float HandScoreThreshold = 0.35f;
+        /// <summary>
+        /// The hands count from this score on; they are smaller and vaguer than the
+        /// heads. The weak ones only carry on a hand just seen (HandAssignment).
+        /// </summary>
+        public float HandScoreThreshold = 0.15f;
 
-        public int MaxHands = 6;
+        public int MaxHands = 8;
 
         /// <summary>The hands which the last <see cref="Detect"/> found in the same run, in frame pixels.</summary>
         public readonly List<Detection> Hands = new();

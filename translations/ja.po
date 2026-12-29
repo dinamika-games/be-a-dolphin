@@ -5975,11 +5975,6 @@ msgstr "ヴェリ・ロシニの沖の、あみが入れないしずかな海へ
 msgid "Find seahorses in the meadow of Čikat: {picked} of {count}."
 msgstr "チカトの草原でタツノオトシゴをさがそう：{picked} / {count}"
 
-#. What to do now (shown on the screen during the mission).
-#: data/missions/errand_seahorse_count.tres data/missions/errand_the_buoy_line_holds.tres
-msgid "Swim to the yellow boat and tell them."
-msgstr "黄色い船のところへ泳いで、伝えよう。"
-
 #. Said by yellow_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_seahorse_count.tres
 msgid "Three! Did you know? A seahorse father carries the eggs in his pouch until they hatch."
@@ -6214,6 +6209,11 @@ msgstr "フェリーの波に乗ったことある？ 泳がなくてもいい�
 #: data/missions/errand_the_buoy_line_holds.tres
 msgid "Check the buoys in front of the Bear Cave: {picked} of {count}."
 msgstr "クマのどうくつの前のブイをたしかめよう：{picked} / {count}"
+
+#. What to do now (shown on the screen during the mission).
+#: data/missions/errand_the_buoy_line_holds.tres
+msgid "Swim to the yellow boat and tell them."
+msgstr "黄色い船のところへ泳いで、伝えよう。"
 
 #. Said by yellow_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_the_buoy_line_holds.tres

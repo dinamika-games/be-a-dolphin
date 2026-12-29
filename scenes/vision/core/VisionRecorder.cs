@@ -85,14 +85,16 @@ namespace BeADolphin.Vision
         /// <summary>The names of the signals of each player, in the order of <see cref="SignalsOf"/>.</summary>
         public static readonly string[] SignalNames =
         {
-            "unit", "rest_y", "lift", "up", "strokes", "roll", "bank", "high", "jumps", "by_hands",
+            "unit", "head_y", "head_speed", "effort", "up", "high", "strokes", "jumps",
+            "left_drop", "right_drop", "left_up", "right_up", "roll", "bank",
         };
 
         /// <summary>What the meter read, in the order of <see cref="SignalNames"/>.</summary>
         public static float[] SignalsOf(HandMeter meter) => new[]
         {
-            meter.Unit, meter.RestY, meter.Lift, meter.IsUp ? 1f : 0f, meter.Strokes, meter.Roll, meter.Bank,
-            meter.IsHigh ? 1f : 0f, meter.Jumps, meter.ByHands ? 1f : 0f,
+            meter.Unit, meter.HeadY, meter.HeadSpeed, meter.Effort, meter.IsUp ? 1f : 0f,
+            meter.IsHigh ? 1f : 0f, meter.Strokes, meter.Jumps, meter.LeftDrop, meter.RightDrop,
+            meter.LeftUp ? 1f : 0f, meter.RightUp ? 1f : 0f, meter.Roll, meter.Bank,
         };
 
         private static float[]? BoxOf(BoundingBox? box) => box is { } b

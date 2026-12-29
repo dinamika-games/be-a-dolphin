@@ -11,11 +11,12 @@ extends Control
 ## glow in their colour (the head as a ring, the hands as pearls, arms of
 ## light between them: soft strokes added onto the picture, crisp cores on
 ## top), a fin rises on the higher hand (gold, and larger). Two lines stand
-## still in the picture (VisionService.GetHandLines, the very thresholds of the
+## still in the picture (VisionService.GetHeadLines, the very thresholds of the
 ## controls), each with a dolphin at both ends and its word: the swim line
-## (both hands above it: a superman) marches upwards and turns green during a
+## (the head above it: a superman) marches upwards and turns green during a
 ## superman, which also sets off a burst of rings and sparkles; the jump line
-## above it (both hands above it: a leap) turns gold. Each half carries its
+## above it (the head above it: a leap) turns gold. A ring round the head fills
+## as she swims harder. Each half carries its
 ## dolphin's name on a tag; a half nobody lies in shows a lying figure,
 ## bobbing, and asks them to lie down there.
 ## Without a camera, keycaps show each player's keys.
@@ -49,7 +50,7 @@ var _controls: Array[SwimControls] = []
 var _running := false
 var _status := ""
 var _frame := Vector2(640, 480)
-## Per player: seen, up (both hands above the swim line) and high (above the
+## Per player: seen, up (the head above the swim line) and high (above the
 ## jump line), smoothed; up last frame; how high each hand's fin stands.
 var _seen := Vector2.ZERO
 var _up := Vector2.ZERO
@@ -57,6 +58,8 @@ var _high := Vector2.ZERO
 var _was_up: Array[bool] = [false, false]
 var _fins: Array[Vector2] = [Vector2.ZERO, Vector2.ZERO]
 ## The bursts of a superman: {"player", "at", "age"}.
+## How hard each player swims (0 to 1, smoothed): the ring round the head.
+var _effort := Vector2.ZERO
 var _bursts: Array[Dictionary] = []
 var _time := 0.0
 
@@ -113,6 +116,7 @@ func refresh(dt: float, service: Node, controls: Array[SwimControls]) -> void:
         if up and not _was_up[k]:
             _bursts.append({"player": k, "at": _burst_at(k), "age": 0.0})
         _was_up[k] = up
+        _effort[k] = lerpf(_effort[k], float(service.call("GetEffort", k)) * seen, fade)
         var bank := float(service.call("GetBank", k)) if seen > 0.0 else 0.0
         _fins[k] = _fins[k].lerp(
             Vector2(1.0 if bank > 0.0 else 0.0, 1.0 if bank < 0.0 else 0.0), fade
@@ -269,15 +273,15 @@ func _draw_ink() -> void:
             _draw_tag(k)
 
 
-## The lines for the hands (VisionService.GetHandLines, the very thresholds of
-## the controls): the swim line (both hands above it: a superman; dashes
+## The lines for the head (VisionService.GetHeadLines, the very thresholds of
+## the controls): the swim line (the head above it: a superman; dashes
 ## marching upwards with chevrons, green while up) and higher the jump line
-## (both hands above it: a leap; gold while high). They stand still, and show
+## (the head above it: a leap; gold while high). They stand still, and show
 ## (fainter) before the player is seen, too: she moves, or tilts the screen, so
-## that her resting hands are below the swim line. Each line has a dolphin at
+## that her resting head is below the swim line. Each line has a dolphin at
 ## both ends, swimming or leaping, and its word.
 func _draw_lines(player: int) -> void:
-    var lines: Vector2 = _service.call("GetHandLines")
+    var lines: Vector2 = _service.call("GetHeadLines")
     var clip := part(player)
     var swim := to_panel(Vector2(0.5, lines.x)).y
     var jump := to_panel(Vector2(0.5, lines.y)).y
@@ -286,10 +290,10 @@ func _draw_lines(player: int) -> void:
     var swim_colour := Hud.GOLD.lerp(Color(0.45, 1.0, 0.55), up)
     var jump_colour := AQUA.lerp(Hud.GOLD, _high[player])
     # TRANSLATORS: a word beside a line over the camera picture, with a swimming
-    # dolphin: lifting both hands above the line makes the dolphin swim (keep it short)
+    # dolphin: lifting the head above the line makes the dolphin swim (keep it short)
     _draw_line_of(clip, swim, swim_colour, alpha, up > 0.5, false, tr("Swim"))
     # TRANSLATORS: a word beside a higher line over the camera picture, with a
-    # leaping dolphin: lifting both hands above it makes the dolphin jump out of
+    # leaping dolphin: lifting the head above it makes the dolphin jump out of
     # the water (keep it short)
     _draw_line_of(clip, jump, jump_colour, alpha, _high[player] > 0.5, true, tr("Jump"))
     # Chevrons rising towards the swim line, in the middle of the half.
@@ -431,6 +435,18 @@ func _draw_body(player: int) -> void:
         _ink.draw_arc(
             head.get_center(), radius - 3.0, 0.0, TAU, 40, Color(core, 0.6 * alpha), 1.5, true
         )
+        # How hard she swims: a gold ring filling from the top.
+        if _effort[player] > 0.02:
+            _ink.draw_arc(
+                head.get_center(),
+                radius + 7.0,
+                -PI * 0.5,
+                -PI * 0.5 + TAU * _effort[player],
+                48,
+                Color(Hud.GOLD, alpha),
+                7.0,
+                true
+            )
     for side in 2:
         var key := "left" if side == 0 else "right"
         if key in boxes:

@@ -12,6 +12,14 @@ extends Control
 ## The camera panel's home (PanelPlace moves it out of the dolphins' way).
 const PANEL := Rect2(PanelPlace.SPOTS[0], PanelPlace.SIZE)
 const PORTRAIT := Vector2(96.0, 96.0)
+## Mira's picture there and its radius; around her the fish she has eaten: how
+## many, how far from the middle, and how large (pixels).
+const PORTRAIT_PICTURE := preload("res://assets/sprites/hud/mira_portrait.png")
+const PORTRAIT_RADIUS := 60.0
+const FOOD_FISH_PICTURE := preload("res://assets/sprites/hud/food_fish.png")
+const FOOD_FISH := 12
+const FOOD_RING := 75.0
+const FOOD_FISH_SIZE := Vector2(35.0, 15.6)
 const MAP := Rect2(24.0, 200.0, 280.0, 280.0)
 ## The map shows this many metres across.
 const MAP_SPAN := 1400.0
@@ -39,6 +47,8 @@ const STEP_LINES := {
 }
 
 var sea: Sea = null
+## The picture of the map (make_map), if made before.
+var map_picture: Image = null
 
 var _font: Font = ThemeDB.fallback_font
 var _camera_panel := CameraPanel.new()
@@ -68,21 +78,27 @@ func _ready() -> void:
     _camera_panel.position = PANEL.position
     add_child(_camera_panel)
     add_child(_faint_card)
-    # The map: the land of the region, sand on blue.
-    var land := sea.world.region.land.duplicate() as Image
+    if map_picture == null:
+        map_picture = make_map(sea.world.region)
+    _map = ImageTexture.create_from_image(map_picture)
+
+
+## The map of `region`: its land, sand on blue.
+static func make_map(region: Region) -> Image:
+    var land := region.land.duplicate() as Image
     land.convert(Image.FORMAT_RGBA8)
     var tinted := Image.create_empty(land.get_width(), land.get_height(), false, Image.FORMAT_RGBA8)
     tinted.fill(Color(0.12, 0.42, 0.62, 0.85))
     var sand := Image.create_empty(land.get_width(), land.get_height(), false, Image.FORMAT_RGBA8)
     sand.fill(Color(0.88, 0.82, 0.62, 1.0))
-    var mask := sea.world.region.land.duplicate() as Image
+    var mask := region.land.duplicate() as Image
     mask.convert(Image.FORMAT_LA8)
     for y in mask.get_height():
         for x in mask.get_width():
             var v := mask.get_pixel(x, y).r
             mask.set_pixel(x, y, Color(1, 1, 1, v))
     tinted.blend_rect_mask(sand, mask, Rect2i(Vector2i.ZERO, land.get_size()), Vector2i.ZERO)
-    _map = ImageTexture.create_from_image(tinted)
+    return tinted
 
 
 func on_event(event: Dictionary) -> void:
@@ -422,43 +438,25 @@ func draw_laid(
 
 func _draw_portrait(world: World) -> void:
     var at := PORTRAIT
-    draw_circle(at, 62.0, Color(0, 0, 0, 0.35))
-    draw_circle(at, 52.0, Color(0.12, 0.42, 0.62))
-    # Mira from the side, simply.
-    var body := PackedVector2Array()
-    for k in 24:
-        var u := k / 23.0
-        body.append(at + Vector2(lerpf(-40, 40, u), -sin(PI * u) * 12.0 * (1.0 - 0.4 * u)))
-    for k in range(23, -1, -1):
-        var u := k / 23.0
-        body.append(at + Vector2(lerpf(-40, 40, u), sin(PI * u) * 9.0 * (1.0 - 0.4 * u)))
-    draw_colored_polygon(body, Color(0.5, 0.58, 0.66))
-    draw_colored_polygon(
-        PackedVector2Array([at + Vector2(-2, -11), at + Vector2(10, -26), at + Vector2(12, -9)]),
-        Color(0.4, 0.47, 0.55)
+    draw_texture_rect(
+        PORTRAIT_PICTURE,
+        Rect2(at - Vector2.ONE * PORTRAIT_RADIUS, Vector2.ONE * PORTRAIT_RADIUS * 2.0),
+        false
     )
-    draw_circle(at + Vector2(-30, -2), 2.5, INK)
-    # The ring of her hunger: fish around her, the eaten ones faint.
+    # The ring of her hunger: fish swimming around her, the eaten ones faint.
     var full := world.hunger.full
-    var blink := world.hunger.is_hungry() and fmod(world.time, 0.8) < 0.4
-    var ring := Color(1.0, 0.55, 0.4) if world.hunger.is_hungry() else Color(0.95, 0.92, 0.8)
-    for k in 12:
-        var a := -PI * 0.5 + k * TAU / 12.0
-        var p := at + Vector2(cos(a), sin(a)) * 74.0
-        var lit := float(k) / 12.0 < full
-        var colour := ring if lit and not blink else Color(1, 1, 1, 0.2)
-        var along := Vector2(-sin(a), cos(a)) * 9.0
-        draw_line(p - along, p + along, colour, 7.0)
-        draw_colored_polygon(
-            PackedVector2Array(
-                [
-                    p + along,
-                    p + along * 1.6 + Vector2(cos(a), sin(a)) * 5,
-                    p + along * 1.6 - Vector2(cos(a), sin(a)) * 5
-                ]
-            ),
-            colour
+    var hungry := world.hunger.is_hungry()
+    var blink := hungry and fmod(world.time, 0.8) < 0.4
+    var tint := Color(1.0, 0.6, 0.42) if hungry else Color.WHITE
+    var fish := Rect2(-FOOD_FISH_SIZE * 0.5, FOOD_FISH_SIZE)
+    for k in FOOD_FISH:
+        var a := -PI * 0.5 + k * TAU / FOOD_FISH
+        var lit := float(k) / FOOD_FISH < full
+        draw_set_transform(at + Vector2.from_angle(a) * FOOD_RING, a + PI * 0.5)
+        draw_texture_rect(
+            FOOD_FISH_PICTURE, fish, false, tint if lit and not blink else Color(1, 1, 1, 0.28)
         )
+    draw_set_transform(Vector2.ZERO)
     if world.game != null:
         # Two players' own game: no level, no reputation; their names and game.
         HudGame.draw_header(self, world)
@@ -687,9 +685,11 @@ func _draw_missions(world: World) -> void:
         _draw_hint(
             y + 50.0,
             (
-                tr("Swim close to someone, then lift both hands over the Swim line to tag them.")
+                tr("Swim close to someone, then lift your head over the Swim line to tag them.")
                 if tag.mira_is_it
-                else tr("Swim away from them! Lift one elbow to turn, and both hands to swim fast.")
+                else tr(
+                    "Swim away! Lift one hand to turn, and move your head up and down to swim fast."
+                )
             )
         )
         return

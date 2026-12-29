@@ -1,12 +1,13 @@
 class_name Hunger
 extends RefCounted
 
-## Mira gets hungry (DESIGN.md, section 4): full, she lasts about four minutes
+## Mira gets hungry (DESIGN.md, section 4): full, she lasts about five minutes
 ## of swimming, less when she swims fast, more when she glides. Hungry, she is
 ## a little slower; empty, the pod feeds her, and her reputation sinks.
 
 ## Full lasts this many seconds at an even pace.
-const LASTS := 240.0
+## (As far as in four minutes when she swam at 14 m/s: Swimmer.TOP_SPEED.)
+const LASTS := 300.0
 ## Below this, she is hungry: slower, and the ring blinks.
 const HUNGRY := 0.25
 ## Hungry, her speed and her turns drop to this.

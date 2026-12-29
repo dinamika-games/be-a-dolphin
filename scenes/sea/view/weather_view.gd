@@ -19,7 +19,7 @@ const NOON := deg_to_rad(62.0)
 const MOON_AZIMUTH := deg_to_rad(200.0)
 const MOON_HEIGHT := deg_to_rad(42.0)
 ## The exposure of the deepest night (of the day: 1).
-const NIGHT_EXPOSURE := 0.42
+const NIGHT_EXPOSURE := 0.6
 
 const DAY_LIGHT := Color(1.0, 0.97, 0.9)
 const LOW_SUN := Color(1.0, 0.6, 0.36)
@@ -127,7 +127,7 @@ func draw(weather: Weather, dt: float, mira := Vector3(0.0, 0.0, 1.0e5)) -> void
     if up < -0.04:
         to_light = moon_direction()
         light = MOON_LIGHT
-        energy = 0.32 * night
+        energy = 0.7 * night
     light = light.lerp(Color(0.92, 0.96, 1.0), bura * 0.5 * daylight)
     # Overcast, but Mira must stay easy to see under the water.
     energy *= 1.0 - 0.4 * jugo
@@ -143,7 +143,7 @@ func draw(weather: Weather, dt: float, mira := Vector3(0.0, 0.0, 1.0e5)) -> void
     var ambient := DAY_AMBIENT.lerp(EVENING_AMBIENT, golden * 0.6).lerp(NIGHT_AMBIENT, night)
     ambient = ambient.lerp(OVERCAST_AMBIENT * lerpf(1.0, 0.35, night), jugo)
     environment.ambient_light_color = ambient
-    environment.ambient_light_energy = lerpf(0.6, 0.45, night) + 0.4 * jugo * daylight
+    environment.ambient_light_energy = lerpf(0.6 + 0.6 * golden, 1.3, night) + 0.4 * jugo * daylight
     var haze := DAY_HAZE.lerp(EVENING_HAZE, golden * 0.7).lerp(NIGHT_HAZE, night)
     haze = haze.lerp(BURA_HAZE * lerpf(1.0, 0.1, night), bura * 0.6)
     haze = haze.lerp(OVERCAST_HAZE * lerpf(1.0, 0.08, night), jugo)
@@ -167,11 +167,11 @@ func draw(weather: Weather, dt: float, mira := Vector3(0.0, 0.0, 1.0e5)) -> void
 
     var tint := Color(1, 1, 1).lerp(Color(1.06, 0.95, 0.88), golden * 0.7)
     tint = tint.lerp(Color(0.85, 0.95, 1.05), bura).lerp(Color(0.68, 0.8, 0.78), jugo)
-    tint = tint.lerp(Color(0.36, 0.46, 0.8), night)
+    tint = tint.lerp(Color(0.8, 0.88, 1.0), night)
     # What the renderer does not light (the sea bed, the life under the water,
     # the far trees) takes the light of the time of day here.
     var lit := Color(1, 1, 1).lerp(Color(1.0, 0.86, 0.72), golden * 0.8)
-    lit = lit.lerp(Color(0.9, 0.93, 0.96), jugo).lerp(Color(0.26, 0.32, 0.55), night)
+    lit = lit.lerp(Color(0.9, 0.93, 0.96), jugo).lerp(Color(0.5, 0.62, 0.95), night)
     var wind: Vector2 = Weather.WINDS.get(weather.kind, Vector2(0.0, 1.0))
     RenderingServer.global_shader_parameter_set("to_sun", to_light)
     RenderingServer.global_shader_parameter_set(
@@ -184,7 +184,9 @@ func draw(weather: Weather, dt: float, mira := Vector3(0.0, 0.0, 1.0e5)) -> void
     RenderingServer.global_shader_parameter_set("sea_tint", Vector3(tint.r, tint.g, tint.b))
     RenderingServer.global_shader_parameter_set("scene_light", Vector3(lit.r, lit.g, lit.b))
     RenderingServer.global_shader_parameter_set("mira_at", mira)
-    RenderingServer.global_shader_parameter_set("mira_clear", 0.5 * maxf(jugo, night * 0.6))
+    RenderingServer.global_shader_parameter_set(
+        "mira_clear", 0.5 * maxf(jugo, 0.6 * maxf(night, golden))
+    )
     RenderingServer.global_shader_parameter_set("swell", 0.45 * jugo)
     RenderingServer.global_shader_parameter_set("whitecaps", bura + 0.3 * jugo)
     # (x, z of the world: the rules' y is north, the world's -z.)

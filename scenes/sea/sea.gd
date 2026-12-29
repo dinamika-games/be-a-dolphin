@@ -85,6 +85,8 @@ var world: World = null
 var controls: SwimControls = null
 var bot: Bot = null
 var camera := Camera3D.new()
+## Whether all is made (the loading screen waits for it).
+var is_made := false
 ## The 3D is drawn here (with the camera), smaller than the screen when the
 ## frames come too slowly, and shown on the screen with its edges smoothed
 ## (_build_smoothing).
@@ -108,6 +110,11 @@ var _sea_bed := MeshInstance3D.new()
 ## Where the camera is (ChaseCamera: kept out of the land and the cliffs).
 var _chase: ChaseCamera = null
 var _splashes := Splashes.new()
+var _maker := SeaMaker.new(self)
+## Made beforehand for `_finish`: the map of the HUD.
+var _map_picture: Image = null
+var _cliffs: Cliffs = null
+var _cave_view: CaveView = null
 ## The wake of each boat that has been under way (_draw_wakes).
 var _wakes := {}
 var _hud: Hud = null
@@ -142,44 +149,10 @@ func _ready() -> void:
     # The region of the session, or the one a journey arrives in (Journey).
     var arriving := Journey.pending
     Journey.pending = {}
-    world = JourneyView.make_world(self, arriving)
-    world.begin()
-    if start_at != "" and arriving.is_empty():
-        StartAt.place(world, start_at, _small_life)
-    if autopilot:
-        bot = Bot.new(pace)
     var vision := get_node_or_null("/root/Vision/Service")
     if vision != null:
         vision.call("SetPlayerCount", session.swimming_count())
     controls = SwimControls.new(vision, 0, session.swimming_count())
-
-    add_child(_weather)
-    _hold_weather()
-    _weather.draw(world.weather, 0.0)
-    var islands := Islands.new()
-    islands.more_stairs = Vets.stairs_of(world)
-    islands.more_clear = RegionSights.clear_of(world.data, world.region)
-    add_child(islands)
-    islands.build(world.region)
-    add_child(_night)
-    _night.build(islands)
-    islands.trees.camera = camera
-    LoadingCover.stage("shores")
-    var rocks := CoastRocks.new()
-    add_child(rocks)
-    rocks.build(world.region, islands, islands.sights.stairs + islands.more_stairs)
-    LoadingCover.stage("water")
-    _build_sea()
-    _build_vultures()
-    _build_nets()
-    LoadingCover.stage("wrecks")
-    _build_wrecks()
-    var sights := RegionSights.new()
-    add_child(sights)
-    sights.build(world.data, islands)
-    mira = DolphinLook.model(session.players[0], Swimmer.LENGTH)
-    add_child(mira)
-    _chase = ChaseCamera.new(world.region, islands.cliffs, world.swimmer.heading)
     camera.fov = 58.0 if split == null else SplitScreen.FOV
     # Nothing past the fog is drawn.
     camera.far = FOG_END + 150.0
@@ -187,45 +160,100 @@ func _ready() -> void:
     _build_view()
     view.add_child(camera)
     camera.make_current()
+    # While the loading screen is shown, on another thread (SeaMaker).
+    await _maker.make(_make.bind(arriving))
+    _finish(arriving, vision)
+    is_made = true
+
+
+## Make the world and all that is in the sea. This may run on another thread
+## while the frames go on: it touches nothing in the tree (`_maker.put` brings
+## the nodes there), nor the screen.
+func _make(arriving: Dictionary) -> void:
+    world = JourneyView.make_world(self, arriving)
+    world.begin()
+    if start_at != "" and arriving.is_empty():
+        StartAt.place(world, start_at, _small_life)
+    if autopilot:
+        bot = Bot.new(pace)
+    _hold_weather()
+    _weather.draw(world.weather, 0.0)
+    # (First, for its light on all the rest.)
+    _maker.put_now(_weather)
+    var islands := Islands.new()
+    islands.more_stairs = Vets.stairs_of(world)
+    islands.more_clear = RegionSights.clear_of(world.data, world.region)
+    _maker.put(islands)
+    islands.build(world.region)
+    _maker.put(_night)
+    _night.build(islands)
+    islands.trees.camera = camera
+    LoadingCover.stage("shores")
+    var rocks := CoastRocks.new()
+    _maker.put(rocks)
+    rocks.build(world.region, islands, islands.sights.stairs + islands.more_stairs)
+    LoadingCover.stage("water")
+    _maker.note_looks()
+    _maker.do_unseen(_build_sea)
+    _maker.note_looks()
+    _build_vultures()
+    _build_nets()
+    LoadingCover.stage("wrecks")
+    _build_wrecks()
+    var sights := RegionSights.new()
+    _maker.put(sights)
+    sights.build(world.data, islands)
+    mira = DolphinLook.model(session.players[0], Swimmer.LENGTH)
+    _maker.put(mira)
+    _cliffs = islands.cliffs
+    _chase = ChaseCamera.new(world.region, islands.cliffs, world.swimmer.heading)
     LoadingCover.stage("fish")
-    add_child(_fish)
+    _maker.put(_fish)
     _fish.build()
     LoadingCover.stage("seagrass")
     var seagrass := Seagrass.new()
-    add_child(seagrass)
+    _maker.put(seagrass)
     seagrass.build(world, _noise(false))
-    add_child(_splashes)
+    _maker.put(_splashes)
     _splashes.build(_noise(false))
-    add_child(_shadows)
+    _maker.put(_shadows)
     _shadows.build(seagrass)
     _small_life = SmallLife.new()
     _small_life.camera = camera
-    add_child(_small_life)
+    _maker.put(_small_life)
     _small_life.build(world)
     for id: String in _small_life.homes:
         seagrass.clear.append(_small_life.homes[id]["at"])
     seagrass.clear_wrecks(world.region)
+    _maker.note_looks()
     LoadingCover.stage("boats")
-    add_child(_watersports)
-    add_child(_divers)
-    add_child(_activity_rings)
-    add_child(_finds)
-    add_child(_currents)
-    add_child(_boosts)
+    _maker.put(_watersports)
+    _maker.put(_divers)
+    _maker.put(_activity_rings)
+    _maker.put(_finds)
+    _maker.put(_currents)
+    _maker.put(_boosts)
     _currents.build(world)
     _boosts.build(world)
     _watersports.build(world)
     _divers.build(world)
     var vets := Vets.new()
-    add_child(vets)
+    _maker.put(vets)
     vets.build(world, islands, camera)
-    add_child(CaveView.new(self))
+    _cave_view = CaveView.new(self)
     # The crevices are only known once the small life is built.
     if start_at in ["crevice", "octopus", "jegi", "oki"] and arriving.is_empty():
         StartAt.place(world, start_at, _small_life)
+
+    _map_picture = Hud.make_map(world.region)
+
+
+## What needs the screen, once all is in the tree.
+func _finish(arriving: Dictionary, vision: Node) -> void:
+    add_child(_cave_view)
     if split != null:
         add_child(split)
-        split.build(self, session.players[1], islands.cliffs, vision)
+        split.build(self, session.players[1], _cliffs, vision)
         if not arriving.is_empty() or not new_voyage:
             split.partner.from_dict(world, arriving.get("partner", session.partner))
         _apply_resolution()
@@ -235,6 +263,7 @@ func _ready() -> void:
     add_child(layer)
     _hud = Hud.new()
     _hud.sea = self
+    _hud.map_picture = _map_picture
     layer.add_child(_hud)
     _hud.visible = shows_hud
     if split != null and shows_hud:
@@ -369,6 +398,7 @@ func _process(delta: float) -> void:
         bank = bot.bank
         holding = bot.holding
     _hold_weather()
+    controls.drive(world.swimmer)
     world.step(dt, supermans, bank, holding, controls.take_jumps())
     if split != null:
         split.step(dt)
@@ -500,7 +530,7 @@ func _build_sea() -> void:
     water_mesh.material = water_material
     _water.mesh = water_mesh
     _water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-    add_child(_water)
+    _maker.put(_water)
 
     var bed_mesh := PlaneMesh.new()
     bed_mesh.size = Vector2(800.0, 800.0)
@@ -521,14 +551,14 @@ func _build_sea() -> void:
     _sea_bed.mesh = bed_mesh
     _sea_bed.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
     _sea_bed.extra_cull_margin = 60.0
-    add_child(_sea_bed)
+    _maker.put(_sea_bed)
 
     # The deep beyond the sea bed near Mira.
     var deep := MeshInstance3D.new()
     var deep_mesh := PlaneMesh.new()
     deep_mesh.size = region.half_size * 2.0 + Vector2(4000.0, 4000.0)
     var deep_material := StandardMaterial3D.new()
-    deep_material.albedo_color = Color(0.03, 0.16, 0.3)
+    deep_material.albedo_color = Color(0.03, 0.29, 0.5)
     deep_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
     deep_mesh.material = deep_material
     deep.mesh = deep_mesh
@@ -536,7 +566,7 @@ func _build_sea() -> void:
     deep.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
     # Seen only through the water beyond the sea bed, where the water is opaque.
     deep.visible = false
-    add_child(deep)
+    _maker.put(deep)
 
 
 ## A seamless noise for the shaders of the sea, or the same as a normal map for
@@ -578,14 +608,14 @@ func _build_nets() -> void:
         net.position = Vector3(at.x, 0.0, -at.y)
         # Its length along the coast: across the way out to sea.
         net.rotation.y = atan2(out.x, -out.y)
-        add_child(net)
+        _maker.put(net)
         # A marker buoy at each end, as the fishermen mark their nets.
         var along := Vector2(-out.y, out.x) * (NET_LENGTH * 0.5 + 1.0)
         for end: Vector2 in [at + along, at - along]:
             var buoy := WaterModels.marker_buoy()
             if buoy != null:
                 buoy.position += Vector3(end.x, 0.0, -end.y)
-                add_child(buoy)
+                _maker.put(buoy)
 
 
 ## The wrecks lie on the sea bed off their places (Dives.WRECKS), each on the
@@ -594,7 +624,7 @@ func _build_nets() -> void:
 ## known once its noise is made.
 func _build_wrecks() -> void:
     var noise := _noise(false)
-    if noise.get_image() == null:
+    if not SeaMaker.wait_for(noise):
         await noise.changed
     var image := noise.get_image()
     image.decompress()
@@ -609,7 +639,7 @@ func _build_wrecks() -> void:
         # (Drawn larger than made as Dives.SCALES says; the frame of the finds
         # is not scaled: they lie on it at the metres of the sea.)
         wreck.transform = frame.scaled_local(Vector3.ONE * Dives.scale_of(spot["model"]))
-        add_child(wreck)
+        _maker.put(wreck)
         for beside: Array in BESIDE_WRECKS.get(spot["model"], []):
             var thing := WaterModels.sunken(beside[0])
             if thing != null:
@@ -621,7 +651,7 @@ func _build_wrecks() -> void:
         var buoy := WaterModels.marker_buoy()
         if buoy != null:
             buoy.position += Vector3(at.x + 4.0, 0.0, -at.y)
-            add_child(buoy)
+            _maker.put(buoy)
 
 
 ## The griffon vultures circle over the cliffs of Cres (see VULTURES).
@@ -639,7 +669,7 @@ func _build_vultures() -> void:
         vulture.set_meta("radius", 45.0 + 18.0 * k)
         vulture.set_meta("height", 45.0 + 12.0 * k)
         _limit_range(vulture, FOG_END)
-        add_child(vulture)
+        _maker.put(vulture)
         _vultures.append(vulture)
 
 
@@ -663,6 +693,7 @@ func _circle_vultures(dt: float) -> void:
 func _draw_mira(dt: float) -> void:
     var swimmer := world.swimmer
     mira.scale = Vector3.ONE * world.experience.growth()
+    mira.body.follow(controls.head_lift(), dt)
     (
         mira
         . pose(

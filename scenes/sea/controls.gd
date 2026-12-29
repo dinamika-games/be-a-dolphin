@@ -4,8 +4,10 @@ extends RefCounted
 ## What a player does, from the camera (the Vision autoload) and the
 ## keyboard together: the keyboard always works (the guidelines 20).
 ##
-## The camera (DESIGN.md, section 11): both hands above the swim line are a
-## superman, above the jump line a leap; the tilt of the hands banks.
+## The camera (DESIGN.md, section 11): the faster the head goes up and down, the
+## harder she swims (`drive`); the head above the swim line is a superman, which
+## catches and says yes, above the jump line a leap; a hand at the height of the
+## head tips her over to the other side: the right hand up turns left.
 ##
 ## Keyboard: Space (or Up) is a superman, held down it holds the superman at
 ## the top; Left and Right bank. With two players (DESIGN.md, section 10) the
@@ -63,7 +65,7 @@ func take_supermans() -> int:
     return count
 
 
-## How many jumps (both hands above the jump line of the camera panel) came
+## How many jumps (the head above the jump line of the camera panel) came
 ## since the last call; the keyboard has none: a superman leaps when fast.
 func take_jumps() -> int:
     if not vision_running():
@@ -72,6 +74,19 @@ func take_jumps() -> int:
     var count := maxi(0, jumps - _vision_jumps) if _vision_jumps >= 0 else 0
     _vision_jumps = jumps
     return count
+
+
+## Give the swimmer the effort of the player: how fast the head goes up and
+## down. (The supermans alone tell it without the camera, or with the keys.)
+func drive(swimmer: Swimmer) -> void:
+    var seen := sees_player()
+    swimmer.effort = float(_vision.call("GetEffort", _player)) if seen else 0.0
+    swimmer.leaps_when_fast = not seen
+
+
+## How high the head is now, in [-1, 1], for the tail to follow (NAN: not seen).
+func head_lift() -> float:
+    return float(_vision.call("GetHeadLift", _player)) if sees_player() else NAN
 
 
 ## Whether the player holds a superman up now.

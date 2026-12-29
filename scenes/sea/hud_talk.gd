@@ -75,7 +75,7 @@ static func draw_conversation(hud: Hud, talk: Conversation) -> void:
         )
         hud.write_fit(
             card.position + Vector2(0, card.size.y + 36),
-            hud.tr("← lift your right elbow") if k == 0 else hud.tr("lift your left elbow →"),
+            hud.tr("← lift your right hand") if k == 0 else hud.tr("lift your left hand →"),
             TextFit.ELBOW,
             Color.WHITE,
             HORIZONTAL_ALIGNMENT_CENTER
