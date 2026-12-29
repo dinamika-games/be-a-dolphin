@@ -1570,6 +1570,61 @@ msgstr ""
 msgid "Dolphin {number} of {count}"
 msgstr ""
 
+#. small text beside the progress bubbles while the sea loads: what is being made right now
+#: scenes/start/loading_cover.gd
+msgid "Reading the missions..."
+msgstr ""
+
+#. small text beside the progress bubbles while the sea loads: what is being made right now
+#: scenes/start/loading_cover.gd
+msgid "Drawing the map..."
+msgstr ""
+
+#. small text beside the progress bubbles while the sea loads: what is being made right now
+#: scenes/start/loading_cover.gd
+msgid "Building the islands..."
+msgstr ""
+
+#. small text beside the progress bubbles while the sea loads: what is being made right now
+#: scenes/start/loading_cover.gd
+msgid "Building the towns..."
+msgstr ""
+
+#. small text beside the progress bubbles while the sea loads: what is being made right now
+#: scenes/start/loading_cover.gd
+msgid "Shaping the shores..."
+msgstr ""
+
+#. small text beside the progress bubbles while the sea loads: what is being made right now
+#: scenes/start/loading_cover.gd
+msgid "Planting the trees..."
+msgstr ""
+
+#. small text beside the progress bubbles while the sea loads: what is being made right now
+#: scenes/start/loading_cover.gd
+msgid "Filling the sea with water..."
+msgstr ""
+
+#. small text beside the progress bubbles while the sea loads: what is being made right now
+#: scenes/start/loading_cover.gd
+msgid "Sinking the shipwrecks..."
+msgstr ""
+
+#. small text beside the progress bubbles while the sea loads: what is being made right now
+#: scenes/start/loading_cover.gd
+msgid "Calling the fish..."
+msgstr ""
+
+#. small text beside the progress bubbles while the sea loads: what is being made right now
+#: scenes/start/loading_cover.gd
+msgid "Planting the seagrass..."
+msgstr ""
+
+#. small text beside the progress bubbles while the sea loads: what is being made right now
+#: scenes/start/loading_cover.gd
+msgid "Calling the boats and the divers..."
+msgstr ""
+
 #: scenes/start/start.gd
 msgid "Be a Dolphin"
 msgstr ""

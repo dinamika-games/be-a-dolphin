@@ -1567,6 +1567,61 @@ msgstr "완료"
 msgid "Dolphin {number} of {count}"
 msgstr "돌고래 {count}마리 중 {number}번째"
 
+#. small text beside the progress bubbles while the sea loads: what is being made right now
+#: scenes/start/loading_cover.gd
+msgid "Reading the missions..."
+msgstr "미션을 읽고 있어요..."
+
+#. small text beside the progress bubbles while the sea loads: what is being made right now
+#: scenes/start/loading_cover.gd
+msgid "Drawing the map..."
+msgstr "지도를 그리고 있어요..."
+
+#. small text beside the progress bubbles while the sea loads: what is being made right now
+#: scenes/start/loading_cover.gd
+msgid "Building the islands..."
+msgstr "섬을 만들고 있어요..."
+
+#. small text beside the progress bubbles while the sea loads: what is being made right now
+#: scenes/start/loading_cover.gd
+msgid "Building the towns..."
+msgstr "마을을 만들고 있어요..."
+
+#. small text beside the progress bubbles while the sea loads: what is being made right now
+#: scenes/start/loading_cover.gd
+msgid "Shaping the shores..."
+msgstr "바닷가를 만들고 있어요..."
+
+#. small text beside the progress bubbles while the sea loads: what is being made right now
+#: scenes/start/loading_cover.gd
+msgid "Planting the trees..."
+msgstr "나무를 심고 있어요..."
+
+#. small text beside the progress bubbles while the sea loads: what is being made right now
+#: scenes/start/loading_cover.gd
+msgid "Filling the sea with water..."
+msgstr "바다에 물을 채우고 있어요..."
+
+#. small text beside the progress bubbles while the sea loads: what is being made right now
+#: scenes/start/loading_cover.gd
+msgid "Sinking the shipwrecks..."
+msgstr "난파선을 가라앉히고 있어요..."
+
+#. small text beside the progress bubbles while the sea loads: what is being made right now
+#: scenes/start/loading_cover.gd
+msgid "Calling the fish..."
+msgstr "물고기를 부르고 있어요..."
+
+#. small text beside the progress bubbles while the sea loads: what is being made right now
+#: scenes/start/loading_cover.gd
+msgid "Planting the seagrass..."
+msgstr "바다풀을 심고 있어요..."
+
+#. small text beside the progress bubbles while the sea loads: what is being made right now
+#: scenes/start/loading_cover.gd
+msgid "Calling the boats and the divers..."
+msgstr "배와 잠수부를 부르고 있어요..."
+
 #: scenes/start/start.gd
 msgid "Be a Dolphin"
 msgstr "돌고래가 되어 봐요"

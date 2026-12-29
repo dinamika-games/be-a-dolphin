@@ -1571,6 +1571,61 @@ msgstr "Hecho"
 msgid "Dolphin {number} of {count}"
 msgstr "Delfín {number} de {count}"
 
+#. small text beside the progress bubbles while the sea loads: what is being made right now
+#: scenes/start/loading_cover.gd
+msgid "Reading the missions..."
+msgstr "Leemos las misiones..."
+
+#. small text beside the progress bubbles while the sea loads: what is being made right now
+#: scenes/start/loading_cover.gd
+msgid "Drawing the map..."
+msgstr "Dibujamos el mapa..."
+
+#. small text beside the progress bubbles while the sea loads: what is being made right now
+#: scenes/start/loading_cover.gd
+msgid "Building the islands..."
+msgstr "Construimos las islas..."
+
+#. small text beside the progress bubbles while the sea loads: what is being made right now
+#: scenes/start/loading_cover.gd
+msgid "Building the towns..."
+msgstr "Construimos los pueblos..."
+
+#. small text beside the progress bubbles while the sea loads: what is being made right now
+#: scenes/start/loading_cover.gd
+msgid "Shaping the shores..."
+msgstr "Damos forma a las costas..."
+
+#. small text beside the progress bubbles while the sea loads: what is being made right now
+#: scenes/start/loading_cover.gd
+msgid "Planting the trees..."
+msgstr "Plantamos los árboles..."
+
+#. small text beside the progress bubbles while the sea loads: what is being made right now
+#: scenes/start/loading_cover.gd
+msgid "Filling the sea with water..."
+msgstr "Llenamos el mar de agua..."
+
+#. small text beside the progress bubbles while the sea loads: what is being made right now
+#: scenes/start/loading_cover.gd
+msgid "Sinking the shipwrecks..."
+msgstr "Hundimos los barcos..."
+
+#. small text beside the progress bubbles while the sea loads: what is being made right now
+#: scenes/start/loading_cover.gd
+msgid "Calling the fish..."
+msgstr "Llamamos a los peces..."
+
+#. small text beside the progress bubbles while the sea loads: what is being made right now
+#: scenes/start/loading_cover.gd
+msgid "Planting the seagrass..."
+msgstr "Plantamos la hierba marina..."
+
+#. small text beside the progress bubbles while the sea loads: what is being made right now
+#: scenes/start/loading_cover.gd
+msgid "Calling the boats and the divers..."
+msgstr "Llamamos a los barcos y a los buzos..."
+
 #: scenes/start/start.gd
 msgid "Be a Dolphin"
 msgstr "Sé un delfín"

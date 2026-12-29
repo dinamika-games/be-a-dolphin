@@ -227,8 +227,43 @@ public partial class VisionService : Node
         SetStatus(ServiceStatus.SearchingCamera, "Looking for a camera...");
     }
 
+    /// <summary>Whether the camera rests (see <see cref="PauseCamera"/>).</summary>
+    private bool _paused;
+
+    /// <summary>
+    /// Let the camera rest, or go on: while the loading screen draws its frames by
+    /// hand (LoadingCover), no camera frame may arrive in the middle of them.
+    /// </summary>
+    public void PauseCamera(bool paused)
+    {
+        if (_paused == paused || _shutDown)
+        {
+            return;
+        }
+
+        _paused = paused;
+        if (_feed == null)
+        {
+            return;
+        }
+
+        _feed.FeedIsActive = !paused;
+        if (!paused)
+        {
+            // NOTE (mristin):
+            // The driver may reset the controls when the camera streams again.
+            _fullFrameRateKept = false;
+            _nextActivationAttempt = Now + _activationRetryPeriod;
+        }
+    }
+
     public override void _Process(double delta)
     {
+        if (_paused)
+        {
+            return;
+        }
+
         double now = Now;
 
         if (Status == ServiceStatus.SearchingCamera)
@@ -819,7 +854,7 @@ public partial class VisionService : Node
 
     private void OnFrameChanged()
     {
-        if (_shutDown)
+        if (_shutDown || _paused)
         {
             return;
         }

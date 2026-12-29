@@ -1567,6 +1567,61 @@ msgstr "できた"
 msgid "Dolphin {number} of {count}"
 msgstr "イルカ {number} / {count}"
 
+#. small text beside the progress bubbles while the sea loads: what is being made right now
+#: scenes/start/loading_cover.gd
+msgid "Reading the missions..."
+msgstr "ミッションを読んでいるよ…"
+
+#. small text beside the progress bubbles while the sea loads: what is being made right now
+#: scenes/start/loading_cover.gd
+msgid "Drawing the map..."
+msgstr "地図をかいているよ…"
+
+#. small text beside the progress bubbles while the sea loads: what is being made right now
+#: scenes/start/loading_cover.gd
+msgid "Building the islands..."
+msgstr "島を作っているよ…"
+
+#. small text beside the progress bubbles while the sea loads: what is being made right now
+#: scenes/start/loading_cover.gd
+msgid "Building the towns..."
+msgstr "町を作っているよ…"
+
+#. small text beside the progress bubbles while the sea loads: what is being made right now
+#: scenes/start/loading_cover.gd
+msgid "Shaping the shores..."
+msgstr "海岸を作っているよ…"
+
+#. small text beside the progress bubbles while the sea loads: what is being made right now
+#: scenes/start/loading_cover.gd
+msgid "Planting the trees..."
+msgstr "木を植えているよ…"
+
+#. small text beside the progress bubbles while the sea loads: what is being made right now
+#: scenes/start/loading_cover.gd
+msgid "Filling the sea with water..."
+msgstr "海に水を入れているよ…"
+
+#. small text beside the progress bubbles while the sea loads: what is being made right now
+#: scenes/start/loading_cover.gd
+msgid "Sinking the shipwrecks..."
+msgstr "沈没船をしずめているよ…"
+
+#. small text beside the progress bubbles while the sea loads: what is being made right now
+#: scenes/start/loading_cover.gd
+msgid "Calling the fish..."
+msgstr "魚を呼んでいるよ…"
+
+#. small text beside the progress bubbles while the sea loads: what is being made right now
+#: scenes/start/loading_cover.gd
+msgid "Planting the seagrass..."
+msgstr "海草を植えているよ…"
+
+#. small text beside the progress bubbles while the sea loads: what is being made right now
+#: scenes/start/loading_cover.gd
+msgid "Calling the boats and the divers..."
+msgstr "船とダイバーを呼んでいるよ…"
+
 #: scenes/start/start.gd
 msgid "Be a Dolphin"
 msgstr "イルカになろう"

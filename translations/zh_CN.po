@@ -1567,6 +1567,61 @@ msgstr "好了"
 msgid "Dolphin {number} of {count}"
 msgstr "第{number}只海豚，共{count}只"
 
+#. small text beside the progress bubbles while the sea loads: what is being made right now
+#: scenes/start/loading_cover.gd
+msgid "Reading the missions..."
+msgstr "正在读任务……"
+
+#. small text beside the progress bubbles while the sea loads: what is being made right now
+#: scenes/start/loading_cover.gd
+msgid "Drawing the map..."
+msgstr "正在画地图……"
+
+#. small text beside the progress bubbles while the sea loads: what is being made right now
+#: scenes/start/loading_cover.gd
+msgid "Building the islands..."
+msgstr "正在建小岛……"
+
+#. small text beside the progress bubbles while the sea loads: what is being made right now
+#: scenes/start/loading_cover.gd
+msgid "Building the towns..."
+msgstr "正在建小镇……"
+
+#. small text beside the progress bubbles while the sea loads: what is being made right now
+#: scenes/start/loading_cover.gd
+msgid "Shaping the shores..."
+msgstr "正在做海岸……"
+
+#. small text beside the progress bubbles while the sea loads: what is being made right now
+#: scenes/start/loading_cover.gd
+msgid "Planting the trees..."
+msgstr "正在种树……"
+
+#. small text beside the progress bubbles while the sea loads: what is being made right now
+#: scenes/start/loading_cover.gd
+msgid "Filling the sea with water..."
+msgstr "正在给大海加水……"
+
+#. small text beside the progress bubbles while the sea loads: what is being made right now
+#: scenes/start/loading_cover.gd
+msgid "Sinking the shipwrecks..."
+msgstr "正在放沉船……"
+
+#. small text beside the progress bubbles while the sea loads: what is being made right now
+#: scenes/start/loading_cover.gd
+msgid "Calling the fish..."
+msgstr "正在叫小鱼来……"
+
+#. small text beside the progress bubbles while the sea loads: what is being made right now
+#: scenes/start/loading_cover.gd
+msgid "Planting the seagrass..."
+msgstr "正在种海草……"
+
+#. small text beside the progress bubbles while the sea loads: what is being made right now
+#: scenes/start/loading_cover.gd
+msgid "Calling the boats and the divers..."
+msgstr "正在叫小船和潜水员来……"
+
 #: scenes/start/start.gd
 msgid "Be a Dolphin"
 msgstr "做一只海豚"

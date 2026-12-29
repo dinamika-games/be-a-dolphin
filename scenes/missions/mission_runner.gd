@@ -41,6 +41,7 @@ var _offered_by: Dictionary = {}
 
 
 static func load_catalog() -> Array[Mission]:
+    LoadingCover.stage("missions")
     var result: Array[Mission] = []
     for file in DirAccess.get_files_at(DIRECTORY):
         # Exported games list the resources with their remapped names.

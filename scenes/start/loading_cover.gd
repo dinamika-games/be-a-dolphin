@@ -6,33 +6,56 @@ extends CanvasLayer
 ## ("Diving in..."), a dolphin swimming across from left to right and leaping
 ## out of the water through the crests with splashes, again and again, and a
 ## row of glassy bubbles below that fill with light, pearl by pearl, as the
-## sea is made (loading_pearls.gdshader).
+## sea is made (loading_pearls.gdshader), with a small text beside them of what
+## is being made (`stage`).
 ##
-## The dolphin is the 3D one of the game in pictures (DOLPHIN_SHEET) if the
-## game has them; else one drawn here.
+## The dolphin is the 3D one of the game in pictures (DOLPHIN_SHEET).
 ##
 ## The sea is made in one long step of the main thread (Sea._ready, mostly the
 ## land of the islands, Islands.build), with no frames drawn in between: on
 ## its own the screen would stand still for half a minute. So the making
 ## calls `tick()` as it goes (every node added to the tree, and the long loops
 ## of the land): every FRAME a tick moves the dolphin and draws a frame at
-## once (RenderingServer.force_draw); the longest single steps run on another
-## thread meanwhile (`while_ticking`). How much is made is the time against
-## that of the last time the region was made (kept in the settings, Languages).
+## once (RenderingServer.force_draw); the longest steps run on other threads
+## meanwhile (`while_ticking`, `all_while_ticking`), the frames going on. How
+## much is made is the time against that of the last time the region was made
+## (kept in the settings, Languages).
+##
+## Every frame drawn takes its time from the making, so the frames must be
+## cheap: all but the texts is drawn into a picture of its own (`_picture`),
+## smaller and smaller while its frames take longer than DEAR (DrawnSize), and
+## stretched over the screen; and the bubbles and the splashes are small
+## squares moved by their shaders, not looked for at every pixel.
 ##
 ## The cover stays over the root (the scene changes under it) and fades out
 ## on the first frame of the new scene.
 
 ## The sheet of the dolphin's pictures (dev/pictures/loading_dolphin_sheet.gd):
-## two rows of SHEET_FRAMES, swimming (a beat of the tail) and leaping
-## (arched), seen from the side, looking right; the swimming at SHEET_FPS.
-const DOLPHIN_SHEET := "res://assets/sprites/loading/dolphin_sheet.png"
-const SHEET_FRAMES := 12
-const SHEET_FPS := 12.0
+## SHEET_FRAMES of one whole beat of its tail, then as many of a leap, seen from
+## the side, looking right.
+const DOLPHIN_SHEET := preload("res://assets/sprites/loading/dolphin_sheet.png")
+const SHEET_FRAMES := 24
+const SHEET_COLUMNS := 6
+const SHEET_ROWS := 8
+## About how many beats of the tail a second (a whole number up to the leap,
+## which starts from the first pose of the beat, and after it).
+const BEATS := 1.5
 ## The dolphin's length on the screen (pixels).
 const LENGTH := 230.0
-## The longest time between two frames drawn while the sea is made (seconds).
-const FRAME := 1.0 / 20.0
+## The time between two frames drawn while the main thread makes the sea, and
+## while other threads do (seconds).
+const FRAME := 1.0 / 30.0
+const FREE_FRAME := 1.0 / 60.0
+## The drawing takes at most this share of the time of the main thread: when
+## its frames are dearer, they come less often (but at least every SLOWEST).
+const DRAWING_SHARE := 0.25
+const SLOWEST := 1.0 / 12.0
+## A frame taking longer than this (seconds, the mean of the last few) is
+## drawn smaller.
+const DEAR := 0.012
+const MEASURED := 6
+## The size of the screen everything is placed on.
+const SCREEN := Vector2(1920.0, 1080.0)
 ## How long the dolphin takes to cross the screen, and how long the cover fades.
 const CROSSING := 4.5
 const FADE := 0.6
@@ -40,13 +63,41 @@ const FADE := 0.6
 const PEARLS := 20
 const PEARLS_Y := 960.0
 const PEARL_SPACING := 52.0
+## The small text beside the pearls: its size, and how wide it may be (pixels).
+const STAGE_FONT := 24
+const STAGE_WIDTH := 380.0
+## What is being made (`stage`), in the order it is made.
+# i18n: small text beside the progress bubbles while the sea loads: what is being made right now
+const STAGES := {
+    "missions": "Reading the missions...",
+    "map": "Drawing the map...",
+    "islands": "Building the islands...",
+    "towns": "Building the towns...",
+    "shores": "Shaping the shores...",
+    "trees": "Planting the trees...",
+    "water": "Filling the sea with water...",
+    "wrecks": "Sinking the shipwrecks...",
+    "fish": "Calling the fish...",
+    "seagrass": "Planting the seagrass...",
+    "boats": "Calling the boats and the divers...",
+}
 ## The surface of the water, and the depth the dolphin swims at (pixels).
 const SURFACE := 560.0
 const SWIM_DEPTH := 720.0
-## How long a splash lasts (seconds), its drops and the spikes of its crown.
-const SPLASH := 0.8
-const DROPS := 14
-const CROWN := 7
+## The leap: how high above the surface (2.5 m for a dolphin of LENGTH), the
+## pull of the earth at that scale (pixels per second squared), which gives
+## how long and how far it leaps, and the run-up and the dive before and after it.
+const LEAP_HEIGHT := 230.0
+const LEAP_GRAVITY := 950.0
+const RUN_UP := 330.0
+## A splash starts as the snout goes through, this much before the middle (seconds).
+const SNOUT_AHEAD := 0.08
+## How long a splash lasts (seconds), and its pieces of water (the jets, the
+## spray and the mist of loading_splash.gdshader).
+const SPLASH := 1.5
+const SPLASH_PIECES := 11 * 12 + 70 + 16
+## The bubbles (loading_bubbles.gdshader).
+const BUBBLES := 80
 ## About how long a region takes the first time.
 const FIRST_SECONDS := 20.0
 const SETTINGS_SECTION := "loading"
@@ -64,18 +115,35 @@ var _drawn := 0
 var _expected := 0.0
 var _fading := -1.0
 var _vsync := DisplayServer.VSYNC_ENABLED
+## All but the texts, drawn at `_level` of DrawnSize.WIDTHS.
+var _picture := SubViewport.new()
+var _level := 0
+## How long the last frames took to draw (seconds), summed over `_measured`.
+var _cost := 0.0
+var _measured := 0
+## The time to the next frame.
+var _wait := FRAME
+## For the log (--verbose): the stage being made, since when, its frames, the
+## longest time between two of them and the time spent drawing (milliseconds).
+var _stage := "start"
+var _stage_from := 0
+var _stage_frames := 0
+var _stage_longest := 0
+var _stage_drawing := 0.0
 var _dolphin := Node2D.new()
-## The frames of the sheet (swimming, then leaping), empty without it.
-var _frames: Array[Sprite2D] = []
-var _frame_scale := 1.0
+var _skin := ShaderMaterial.new()
 ## Where the leap leaves the water and comes back (x, pixels).
 var _leap_from := 0.0
 var _leap_to := 0.0
-## The bubbles behind the dolphin (loading_bubbles.gdshader, on the dolphin's clock).
+## The bubbles and the wake behind the dolphin, on the dolphin's clock.
 var _air := ShaderMaterial.new()
-## A splash where the dolphin goes through the surface: [node, when in the crossing, size].
+var _wake := ShaderMaterial.new()
+var _wake_strip := ColorRect.new()
+## A splash where the dolphin goes through the surface: [its materials, when in the crossing].
 var _splashes: Array[Array] = []
 var _pearls := ShaderMaterial.new()
+## The texts of the stages (each drawn once, beforehand, and shown by its scale).
+var _stages := {}
 
 
 ## Cover the screen with `text` while a new scene is made: the sea of the
@@ -94,19 +162,82 @@ static func open(tree: SceneTree, text: String, key: String) -> LoadingCover:
     return cover
 
 
+## Whether the sea is being made now, under the cover.
+static func is_making() -> bool:
+    return _shown != null
+
+
 ## The making goes on: move the dolphin and draw a frame now if the last one is
 ## too long ago. Called often (it is cheap when it does not draw).
 static func tick() -> void:
-    if _shown == null:
+    if _shown == null or OS.get_thread_caller_id() != OS.get_main_thread_id():
         return
+    if Time.get_ticks_msec() - _shown._drawn >= _shown._wait * 1000.0:
+        _shown._draw_now(FRAME)
+
+
+## Move everything on and draw a frame; the next one at least `frame` seconds later.
+func _draw_now(frame: float) -> void:
     var now := Time.get_ticks_msec()
-    if now - _shown._drawn < FRAME * 1000.0:
-        return
-    var step := (now - _shown._drawn) / 1000.0
-    _shown._drawn = now
-    _shown._move(now)
+    var step := (now - _drawn) / 1000.0
+    _stage_frames += 1
+    _stage_longest = maxi(_stage_longest, now - _drawn)
+    _drawn = now
+    _move(now)
+    var before := Time.get_ticks_usec()
     # (The step moves TIME on for the shader of the waves.)
     RenderingServer.force_draw(true, step)
+    var seconds := (Time.get_ticks_usec() - before) / 1e6
+    _stage_drawing += seconds * 1000.0
+    _measure(seconds, frame)
+    # The window's events, for Esc and the closing of the window (Leave).
+    DisplayServer.process_events()
+
+
+## A frame took `seconds` to draw: draw smaller if the frames are too dear.
+func _measure(seconds: float, frame: float) -> void:
+    _wait = clampf(seconds / DRAWING_SHARE, frame, maxf(frame, SLOWEST))
+    _cost += seconds
+    _measured += 1
+    if _measured < MEASURED:
+        return
+    if _cost / _measured > DEAR and _level < DrawnSize.LAST:
+        _level += 1
+        _picture.size = DrawnSize.of(SCREEN, _level)
+    _cost = 0.0
+    _measured = 0
+
+
+## From now on, `id` of STAGES is being made: say so beside the pearls, at once.
+static func stage(id: String) -> void:
+    if _shown == null or OS.get_thread_caller_id() != OS.get_main_thread_id():
+        return
+    _shown._log_stage(id)
+    for other: String in _shown._stages:
+        (_shown._stages[other] as Node2D).scale = Vector2.ONE if other == id else HIDDEN
+    _shown._draw_now(FRAME)
+
+
+func _log_stage(next: String) -> void:
+    var now := Time.get_ticks_msec()
+    print_verbose(
+        (
+            "Loading: %s took %d ms, %d frames, at most %d ms apart, %d ms of drawing at %s"
+            % [
+                _stage,
+                now - _stage_from,
+                _stage_frames,
+                _stage_longest,
+                roundi(_stage_drawing),
+                _picture.size
+            ]
+        )
+    )
+    _stage = next
+    _stage_from = now
+    _stage_frames = 0
+    _stage_longest = 0
+    _stage_drawing = 0.0
 
 
 ## Do `work` (a call that touches nothing of the game, such as a triangulation)
@@ -118,10 +249,35 @@ static func while_ticking(work: Callable) -> Variant:
     var result := []
     var task := WorkerThreadPool.add_task(func() -> void: result.append(work.call()))
     while not WorkerThreadPool.is_task_completed(task):
-        tick()
-        OS.delay_msec(4)
+        _wait_and_draw()
     WorkerThreadPool.wait_for_task_completion(task)
     return result[0]
+
+
+## Do `work` for each number from 0 to `count` - 1, on all the cores at once,
+## and wait for it (it must touch nothing of the game but what is its own);
+## while a cover is shown, the frames go on meanwhile.
+static func all_while_ticking(work: Callable, count: int) -> void:
+    if count <= 0:
+        return
+    var group := WorkerThreadPool.add_group_task(work, count)
+    while _shown != null and not WorkerThreadPool.is_group_task_completed(group):
+        _wait_and_draw()
+    WorkerThreadPool.wait_for_group_task_completion(group)
+
+
+## The main thread has nothing to do but the frames.
+static func _wait_and_draw() -> void:
+    if Time.get_ticks_msec() - _shown._drawn >= FREE_FRAME * 1000.0:
+        _shown._draw_now(FREE_FRAME)
+    else:
+        OS.delay_msec(1)
+
+
+func _pause_camera(paused: bool) -> void:
+    var service := get_node_or_null("/root/Vision/Service")
+    if service != null:
+        service.call("PauseCamera", paused)
 
 
 func _init() -> void:
@@ -131,7 +287,13 @@ func _init() -> void:
 
 func _ready() -> void:
     _started = Time.get_ticks_msec()
+    # NOTE (mristin):
+    # With the camera on, a frame forced while the sea is made crashed the
+    # game (2026-12-29; the camera's feed is updated in the forced frame,
+    # it seems). So the camera rests until the sea is made (`_let_go`).
+    _pause_camera(true)
     _drawn = _started
+    _stage_from = _started
     if _key != "":
         var settings := ConfigFile.new()
         settings.load(Languages.settings_path)
@@ -142,6 +304,8 @@ func _ready() -> void:
     _vsync = DisplayServer.window_get_vsync_mode()
     DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
     get_viewport().disable_3d = true
+    # No input reaches the half-made sea (only Leave listens to the window).
+    get_tree().root.gui_disable_input = true
     _move(_started)
 
 
@@ -154,7 +318,8 @@ func _process(delta: float) -> void:
         return
     _fading += delta
     for child in get_children():
-        (child as CanvasItem).modulate.a = 1.0 - clampf(_fading / FADE, 0.0, 1.0)
+        if child is CanvasItem:
+            (child as CanvasItem).modulate.a = 1.0 - clampf(_fading / FADE, 0.0, 1.0)
     if _fading >= FADE:
         queue_free()
 
@@ -174,13 +339,18 @@ func _let_go() -> void:
     if get_tree().node_added.is_connected(_on_node_added):
         get_tree().node_added.disconnect(_on_node_added)
     get_viewport().disable_3d = false
+    get_tree().root.gui_disable_input = false
     DisplayServer.window_set_vsync_mode(_vsync)
+    _pause_camera(false)
 
 
 ## The new scene is made: all pearls full; remember how much it was, and fade.
 func _done() -> void:
+    _log_stage("")
     _shown = null
     _let_go()
+    if _level != DrawnSize.remembered("loading"):
+        DrawnSize.remember("loading", _level)
     if _key != "":
         var settings := ConfigFile.new()
         settings.load(Languages.settings_path)
@@ -204,16 +374,30 @@ func progress() -> float:
 
 
 func _build(text: String) -> void:
+    _level = DrawnSize.remembered("loading")
+    _picture.size = DrawnSize.of(SCREEN, _level)
+    # (What is in it is placed as on the whole screen.)
+    _picture.size_2d_override = Vector2i(SCREEN)
+    _picture.size_2d_override_stretch = true
+    _picture.disable_3d = true
+    _picture.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+    add_child(_picture)
+    var stretched := TextureRect.new()
+    stretched.texture = _picture.get_texture()
+    stretched.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+    stretched.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+    stretched.size = SCREEN
+    stretched.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    add_child(stretched)
     var sea := ColorRect.new()
-    sea.set_anchors_preset(Control.PRESET_FULL_RECT)
-    sea.size = Vector2(1920, 1080)
+    sea.size = SCREEN
     sea.mouse_filter = Control.MOUSE_FILTER_IGNORE
     var material := ShaderMaterial.new()
     material.shader = preload("res://scenes/start/loading_waves.gdshader")
     material.set_shader_parameter("surface", SURFACE / 1080.0)
     material.set_shader_parameter("deep", StartStyle.DEEP)
     sea.material = material
-    add_child(sea)
+    _picture.add_child(sea)
     var word := Label.new()
     word.text = text
     word.theme = StartStyle.theme()
@@ -225,32 +409,34 @@ func _build(text: String) -> void:
     word.position = Vector2(120, 120)
     word.size = Vector2(1680, 200)
     add_child(word)
-    # The bubbles and the wake behind the dolphin: drawn by their shader.
-    # (Only under the water and just above it, where they are.)
-    var air := ColorRect.new()
-    air.position = Vector2(0, SURFACE - 60.0)
-    air.size = Vector2(1920, 1080 - air.position.y)
-    air.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    # The bubbles and the wake behind the dolphin.
+    _wake.shader = preload("res://scenes/start/loading_wake.gdshader")
+    _wake_strip.size = Vector2(640.0, 240.0)
+    _wake_strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    _wake_strip.material = _wake
+    var wake := Node2D.new()
+    wake.add_child(_wake_strip)
+    _picture.add_child(wake)
     _air.shader = preload("res://scenes/start/loading_bubbles.gdshader")
     _air.set_shader_parameter("crossing", CROSSING)
-    _air.set_shader_parameter("surface", SURFACE)
-    _air.set_shader_parameter("swim_depth", SWIM_DEPTH)
     _air.set_shader_parameter("tail", LENGTH * 0.45)
-    air.material = _air
-    add_child(air)
+    for behind: ShaderMaterial in [_air, _wake]:
+        behind.set_shader_parameter("surface", SURFACE)
+        behind.set_shader_parameter("swim_depth", SWIM_DEPTH)
+        behind.set_shader_parameter("leap_height", LEAP_HEIGHT)
+        behind.set_shader_parameter("leap_half", _leap_half())
+        behind.set_shader_parameter("run_up", RUN_UP)
+    _picture.add_child(_squares(BUBBLES, _air, Rect2(Vector2.ZERO, SCREEN)))
     _build_dolphin()
-    add_child(_dolphin)
+    _picture.add_child(_dolphin)
     for x in _crossings():
-        var splash := _splash()
-        splash.position = Vector2(x, SURFACE)
-        # Bigger where it dives back in (as the sea's splash of a leap).
-        var diving := _path_at(x + 4.0).y > _path_at(x - 4.0).y
-        _splashes.append([splash, (x + 200.0) / 2320.0 * CROSSING, 1.4 if diving else 1.0])
-        add_child(splash)
-        if x < 960.0:
+        if x < SCREEN.x * 0.5:
             _leap_from = x
-        elif _leap_to == 0.0:
+        else:
             _leap_to = x
+        # Bigger where it dives back in.
+        var diving := _path_at(x + 4.0).y > _path_at(x - 4.0).y
+        _build_splash(x, 1.25 if diving else 0.95)
     # The pearls: one strip drawn by the shader.
     var pearls := ColorRect.new()
     pearls.size = Vector2(PEARLS * PEARL_SPACING + 40.0, 90.0)
@@ -261,75 +447,115 @@ func _build(text: String) -> void:
     _pearls.set_shader_parameter("strip_size", pearls.size)
     _pearls.set_shader_parameter("spacing", PEARL_SPACING)
     pearls.material = _pearls
-    add_child(pearls)
+    _picture.add_child(pearls)
+    for id: String in STAGES:
+        _stages[id] = _stage_text(tr(STAGES[id]))
+        _stages[id].position = Vector2(pearls.position.x + pearls.size.x + 10.0, PEARLS_Y)
+        add_child(_stages[id])
 
 
-## The dolphin: the frames of the sheet if the game has it (each a sprite of
-## its own, shown in turn: showing one is at once, drawing again is not), else
-## drawn.
+## A small text, left and in the middle of its place. (A label moves only when
+## it is drawn again, a Node2D at once: hence the node around it.)
+func _stage_text(text: String) -> Node2D:
+    var place := Node2D.new()
+    var label := Label.new()
+    label.text = text
+    label.theme = StartStyle.theme()
+    label.add_theme_font_size_override("font_size", STAGE_FONT)
+    label.add_theme_constant_override("outline_size", 6)
+    label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+    label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    label.position = Vector2(0, -45)
+    label.size = Vector2(STAGE_WIDTH, 90)
+    place.add_child(label)
+    place.scale = HIDDEN
+    return place
+
+
+## The dolphin: one picture of the sheet at a time, its middle at 0.
 func _build_dolphin() -> void:
-    if not ResourceLoader.exists(DOLPHIN_SHEET):
-        _dolphin.draw.connect(_draw_dolphin)
-        return
-    var sheet: Texture2D = load(DOLPHIN_SHEET)
-    var size := Vector2(sheet.get_width() / SHEET_FRAMES, sheet.get_height() / 2.0)
-    for row in 2:
-        for k in SHEET_FRAMES:
-            var frame := Sprite2D.new()
-            frame.texture = sheet
-            frame.region_enabled = true
-            frame.region_rect = Rect2(Vector2(k, row) * size, size)
-            # (The dolphin fills about two thirds of the width of its frame.)
-            _frame_scale = LENGTH / (size.x * 0.66)
-            frame.scale = HIDDEN
-            _dolphin.add_child(frame)
-            _frames.append(frame)
+    var cell := DOLPHIN_SHEET.get_size() / Vector2(SHEET_COLUMNS, SHEET_ROWS)
+    var picture := TextureRect.new()
+    picture.texture = DOLPHIN_SHEET
+    picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+    picture.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+    picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    # (The dolphin fills about two thirds of the width of its cell.)
+    picture.size = cell * LENGTH / (cell.x * 0.66)
+    picture.position = -picture.size * 0.5
+    _skin.shader = preload("res://scenes/start/loading_dolphin.gdshader")
+    _skin.set_shader_parameter("cells", Vector2(SHEET_COLUMNS, SHEET_ROWS))
+    picture.material = _skin
+    _dolphin.add_child(picture)
 
 
-## A splash (as the rings on the water in the sea, Sea._splash): a ring of foam
-## spreading on the surface, a crown of spray, and drops flung up in arcs.
-## Moved and faded in `_move`, never drawn again.
-func _splash() -> Node2D:
-    var splash := Node2D.new()
-    var ring := Node2D.new()
-    ring.draw.connect(
-        func() -> void: ring.draw_arc(Vector2.ZERO, 30.0, 0.0, TAU, 32, StartStyle.FOAM, 7.0, true)
+## Many small squares, which `material` places and draws (within `box`).
+func _squares(count: int, material: ShaderMaterial, box: Rect2) -> MultiMeshInstance2D:
+    var square := QuadMesh.new()
+    var squares := MultiMesh.new()
+    squares.mesh = square
+    squares.instance_count = count
+    for k in count:
+        squares.set_instance_transform_2d(k, Transform2D())
+    # (Their places are known only to the shader.)
+    squares.custom_aabb = AABB(
+        Vector3(box.position.x, box.position.y, -1.0), Vector3(box.size.x, box.size.y, 2.0)
     )
-    splash.add_child(ring)
-    # The spikes of the crown: one pixel high, stretched up by their scale.
-    for k in CROWN:
-        var spike := Node2D.new()
-        var width := 7.0 + (k % 2) * 4.0
-        spike.draw.connect(
-            func() -> void:
-                spike.draw_colored_polygon(
-                    PackedVector2Array([Vector2(-width, 0), Vector2(0, -1), Vector2(width, 0)]),
-                    Color(0.88, 0.97, 1.0, 0.9)
-                )
-        )
-        spike.position.x = (k - (CROWN - 1) * 0.5) * 11.0
-        spike.rotation = (k - (CROWN - 1) * 0.5) * 0.16
-        splash.add_child(spike)
-    for k in DROPS:
-        var drop := Node2D.new()
-        var radius := 3.5 + (k % 3) * 2.5
-        var colour := StartStyle.FOAM if k % 2 == 0 else Color(0.75, 0.93, 0.98, 0.9)
-        drop.draw.connect(func() -> void: drop.draw_circle(Vector2.ZERO, radius, colour))
-        splash.add_child(drop)
-    splash.scale = HIDDEN
-    return splash
+    var node := MultiMeshInstance2D.new()
+    node.multimesh = squares
+    node.material = material
+    return node
 
 
-## Where the dolphin is at `seconds`: it swims across, undulating, and leaps
-## out of the water in the middle of the screen. (The same in
-## loading_bubbles.gdshader.)
+## The splash where the dolphin goes through the surface at `x`: the foam and
+## the rings on the water, and the water flung up.
+func _build_splash(x: float, strength: float) -> void:
+    var foam := ColorRect.new()
+    foam.size = Vector2(460.0, 84.0) * strength
+    foam.position = Vector2(x, SURFACE + 4.0) - foam.size * 0.5
+    foam.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    var on_water := ShaderMaterial.new()
+    on_water.shader = preload("res://scenes/start/loading_foam.gdshader")
+    foam.material = on_water
+    _picture.add_child(foam)
+    var flung := ShaderMaterial.new()
+    flung.shader = preload("res://scenes/start/loading_splash.gdshader")
+    var water := _squares(SPLASH_PIECES, flung, Rect2(-700.0, -700.0, 1400.0, 1000.0))
+    water.position = Vector2(x, SURFACE)
+    _picture.add_child(water)
+    for material: ShaderMaterial in [on_water, flung]:
+        material.set_shader_parameter("strength", strength)
+    on_water.set_shader_parameter("life", SPLASH)
+    _splashes.append([[on_water, flung], (x + 200.0) / 2320.0 * CROSSING - SNOUT_AHEAD])
+
+
+## Where the dolphin is at `seconds`: it swims across, undulating, comes up
+## faster and faster and leaps out of the water in the middle of the screen.
+## (The same in loading_path.gdshaderinc.)
 static func _path(seconds: float) -> Vector2:
     return _path_at(-200.0 + fposmod(seconds, CROSSING) / CROSSING * 2320.0)
 
 
+## Half the length of the leap: along at an even speed, for as long as the
+## fall from its top takes.
+static func _leap_half() -> float:
+    return 2320.0 / CROSSING * sqrt(2.0 * LEAP_HEIGHT / LEAP_GRAVITY)
+
+
 static func _path_at(x: float) -> Vector2:
-    var leap := 400.0 * exp(-pow((x - 960.0) / 230.0, 2.0))
-    return Vector2(x, SWIM_DEPTH - leap + 22.0 * sin(x / 70.0))
+    var half := _leap_half()
+    var from_top := absf(x - 960.0)
+    var beyond := from_top - half
+    if beyond < 0.0:
+        # Thrown up, and pulled down by its weight: a parabola.
+        return Vector2(x, SURFACE - LEAP_HEIGHT * (1.0 - pow(from_top / half, 2.0)))
+    var wave := 22.0 * sin(x / 70.0) * smoothstep(RUN_UP * 0.5, RUN_UP * 1.6, beyond)
+    var u := clampf(1.0 - beyond / RUN_UP, 0.0, 1.0)
+    # From the depth, level, to the surface at the slope of the leap (Hermite).
+    var slope := 2.0 * LEAP_HEIGHT / half * RUN_UP
+    var deep := SWIM_DEPTH - SURFACE
+    var rise := deep * u * u * (3.0 - 2.0 * u) + slope * u * u * (u - 1.0)
+    return Vector2(x, SWIM_DEPTH - rise + wave)
 
 
 ## Where the dolphin goes through the surface, out and in (x, pixels).
@@ -351,117 +577,28 @@ func _move(now: int) -> void:
     # Back at the left edge it starts anew: no turning on the way.
     if ahead.x > at.x:
         _dolphin.rotation = (ahead - at).angle()
-    if not _frames.is_empty():
-        # The tail beats while it swims; out of the water it arches.
-        var shown := int(seconds * SHEET_FPS) % SHEET_FRAMES
-        if at.x > _leap_from and at.x < _leap_to:
-            var f := (at.x - _leap_from) / (_leap_to - _leap_from)
-            shown = SHEET_FRAMES + mini(SHEET_FRAMES - 1, int(f * SHEET_FRAMES))
-        for k in _frames.size():
-            _frames[k].scale = Vector2.ONE * _frame_scale if k == shown else HIDDEN
+    _skin.set_shader_parameter("frame", _frame_at(at.x))
     _air.set_shader_parameter("now", seconds)
+    _wake.set_shader_parameter("now", seconds)
+    _wake.set_shader_parameter("x_now", at.x)
+    (_wake_strip.get_parent() as Node2D).position = Vector2(at.x - 700.0, 568.0)
     var phase := fposmod(seconds, CROSSING)
     for pair in _splashes:
-        _animate_splash(pair, fposmod(phase - float(pair[1]), CROSSING))
+        # (Before the first one, none is left over from an earlier crossing.)
+        var since := fposmod(phase - float(pair[1]), CROSSING) if seconds > pair[1] else SPLASH
+        for material: ShaderMaterial in pair[0]:
+            material.set_shader_parameter("since", minf(since, SPLASH))
     _pearls.set_shader_parameter("progress", progress())
 
 
-func _animate_splash(pair: Array, since: float) -> void:
-    var splash: Node2D = pair[0]
-    splash.scale = Vector2.ONE * float(pair[2]) if since < SPLASH else HIDDEN
-    if since >= SPLASH:
-        return
-    var f := since / SPLASH
-    splash.modulate.a = 1.0 - f * f
-    # The ring spreads flat on the water (Sea._draw_splashes).
-    var ring := 1.0 + f * 3.0
-    (splash.get_child(0) as Node2D).scale = Vector2(ring, ring * 0.22)
-    # The crown rises and falls back.
-    for k in CROWN:
-        var high := (70.0 + 30.0 * float((k * 5) % 3)) * sin(minf(f * 1.6, 1.0) * PI)
-        (splash.get_child(1 + k) as Node2D).scale = Vector2(1.0 - f * 0.5, maxf(high, 0.01))
-    for k in DROPS:
-        var side := (k - (DROPS - 1) * 0.5) / DROPS
-        var speed := Vector2(side * 700.0, -380.0 - 140.0 * float((k * 7) % 4))
-        var drop := splash.get_child(1 + CROWN + k) as Node2D
-        drop.position = speed * since + Vector2(0, 1500.0) * since * since
-        # Back in the water, it is gone.
-        drop.scale = Vector2.ONE if drop.position.y < 4.0 else HIDDEN
-
-
-## A dolphin seen from the side, looking right, LENGTH long, its middle at 0.
-func _draw_dolphin() -> void:
-    var body := PackedVector2Array(
-        [
-            Vector2(100, 6),
-            Vector2(86, 0),
-            Vector2(70, -14),
-            Vector2(50, -24),
-            Vector2(10, -28),
-            Vector2(-30, -22),
-            Vector2(-62, -11),
-            Vector2(-86, -4),
-            Vector2(-86, 4),
-            Vector2(-62, 9),
-            Vector2(-30, 17),
-            Vector2(10, 22),
-            Vector2(50, 18),
-            Vector2(72, 12),
-            Vector2(88, 9),
-        ]
-    )
-    var fin := PackedVector2Array(
-        [
-            Vector2(18, -27),
-            Vector2(2, -46),
-            Vector2(-14, -58),
-            Vector2(-10, -42),
-            Vector2(-24, -23),
-        ]
-    )
-    var flukes := PackedVector2Array(
-        [
-            Vector2(-82, -4),
-            Vector2(-102, -24),
-            Vector2(-112, -22),
-            Vector2(-98, 0),
-            Vector2(-112, 22),
-            Vector2(-102, 24),
-            Vector2(-82, 4),
-        ]
-    )
-    var flipper := PackedVector2Array(
-        [
-            Vector2(42, 12),
-            Vector2(22, 34),
-            Vector2(14, 32),
-            Vector2(26, 12),
-        ]
-    )
-    var belly := PackedVector2Array(
-        [
-            Vector2(88, 9),
-            Vector2(60, 4),
-            Vector2(20, 8),
-            Vector2(-30, 8),
-            Vector2(-62, 6),
-            Vector2(-30, 17),
-            Vector2(10, 22),
-            Vector2(50, 18),
-            Vector2(72, 12),
-        ]
-    )
-    _dolphin.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE * LENGTH / 212.0)
-    var grey := Color(0.5, 0.64, 0.76)
-    for part: PackedVector2Array in [fin, flukes, body]:
-        _dolphin.draw_colored_polygon(part, grey)
-    _dolphin.draw_colored_polygon(belly, Color(0.86, 0.9, 0.92))
-    _dolphin.draw_colored_polygon(flipper, grey.darkened(0.2))
-    for part: PackedVector2Array in [fin, flukes, body]:
-        var outline := part.duplicate()
-        outline.append(outline[0])
-        _dolphin.draw_polyline(outline, StartStyle.INK, 3.0, true)
-    _dolphin.draw_circle(Vector2(62, -7), 4.5, StartStyle.INK)
-    _dolphin.draw_circle(Vector2(63, -8.5), 1.5, Color.WHITE)
-    # The smile.
-    _dolphin.draw_arc(Vector2(84, -6), 12.0, 0.9, 1.9, 8, StartStyle.INK, 2.5, true)
+## Which picture of the sheet shows with the dolphin at `x`: whole beats of
+## the tail up to the leap, the leap, and whole beats after it, so that each
+## runs into the next without a jump.
+func _frame_at(x: float) -> float:
+    if x >= _leap_from and x < _leap_to:
+        var f := (x - _leap_from) / (_leap_to - _leap_from)
+        return SHEET_FRAMES + minf(floorf(f * SHEET_FRAMES), SHEET_FRAMES - 1)
+    var from := -200.0 if x < _leap_from else _leap_to
+    var to := _leap_from if x < _leap_from else 2120.0
+    var beats := maxf(1.0, roundf((to - from) / 2320.0 * CROSSING * BEATS))
+    return floorf(fposmod((x - from) / (to - from) * beats, 1.0) * SHEET_FRAMES)

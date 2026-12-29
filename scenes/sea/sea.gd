@@ -23,11 +23,6 @@ const DRAW_REACH := 450.0
 ## The detailed dolphin model is used this near; farther, the light one, posed less often.
 const CLOSE_REACH := 90.0
 ## Fish are drawn this near only.
-## The game is drawn at 1920 x 1080 and scaled up to the screen as a whole
-## (project.godot, window/stretch/mode="viewport"), in one copy: a 4K screen
-## would cost four times as much to fill. When the frame rate drops anyway, the
-## 3D is drawn with fewer lines still, down to this share.
-const LEAST_SHARE := 0.6
 ## The set nets of the fishermen: off these places, this far out (metres).
 const NETS := ["south_cape", "krivica"]
 const NETS_OUT := 45.0
@@ -118,10 +113,8 @@ var _wakes := {}
 var _hud: Hud = null
 var _frame := 0
 
-## The share of the screen's lines that the 3D is drawn with (see LEAST_SHARE).
-var _quality := 1.0
-var _slow := 0.0
-var _fast := 0.0
+## How big the 3D is drawn (smaller on a slow computer).
+var _keeper: FrameKeeper = null
 ## The time of day and the weather as they look, and the lights of the night.
 var _weather := WeatherView.new()
 var _night := NightLights.new()
@@ -171,12 +164,15 @@ func _ready() -> void:
     add_child(_night)
     _night.build(islands)
     islands.trees.camera = camera
+    LoadingCover.stage("shores")
     var rocks := CoastRocks.new()
     add_child(rocks)
     rocks.build(world.region, islands, islands.sights.stairs + islands.more_stairs)
+    LoadingCover.stage("water")
     _build_sea()
     _build_vultures()
     _build_nets()
+    LoadingCover.stage("wrecks")
     _build_wrecks()
     var sights := RegionSights.new()
     add_child(sights)
@@ -191,8 +187,10 @@ func _ready() -> void:
     _build_view()
     view.add_child(camera)
     camera.make_current()
+    LoadingCover.stage("fish")
     add_child(_fish)
     _fish.build()
+    LoadingCover.stage("seagrass")
     var seagrass := Seagrass.new()
     add_child(seagrass)
     seagrass.build(world, _noise(false))
@@ -205,6 +203,7 @@ func _ready() -> void:
     for id: String in _small_life.homes:
         seagrass.clear.append(_small_life.homes[id]["at"])
     seagrass.clear_wrecks(world.region)
+    LoadingCover.stage("boats")
     add_child(_watersports)
     add_child(_divers)
     add_child(_activity_rings)
@@ -284,8 +283,12 @@ func _unhandled_input(event: InputEvent) -> void:
             get_tree().quit()
 
 
-## The game is drawn at 1920 x 1080 (see LEAST_SHARE).
+## The game is drawn at 1920 x 1080 and scaled up to the screen as a whole
+## (project.godot, window/stretch/mode="viewport"), in one copy: a 4K screen
+## would cost four times as much to fill. On a slow computer the 3D is drawn
+## smaller still (FrameKeeper).
 func _set_up_resolution() -> void:
+    _keeper = FrameKeeper.new(saves and not autopilot)
     _apply_resolution()
 
 
@@ -293,7 +296,7 @@ func _apply_resolution() -> void:
     var screen := get_viewport().get_visible_rect().size
     # Two players: each half the height of the screen.
     var high := screen.y * (0.5 if split != null else 1.0)
-    view.size = Vector2i(roundi(screen.x * _quality), roundi(high * _quality))
+    view.size = DrawnSize.of(Vector2(screen.x, high), _keeper.level)
     if split != null:
         split.view.size = view.size
 
@@ -351,28 +354,9 @@ func to_screen(point: Vector3) -> Vector2:
     return camera.unproject_position(point) * screen / Vector2(view.size)
 
 
-## When the frames come too slowly for a few seconds (under 30 a second, the
-## least the game needs), the 3D is drawn with fewer lines; when they come fast
-## again for a long while, with more.
-func _keep_frame_rate(delta: float) -> void:
-    if delta > 1.0 / 28.0:
-        _slow += delta
-        _fast = 0.0
-    else:
-        _fast += delta
-        _slow = maxf(0.0, _slow - delta * 0.5)
-    if _slow > 2.0 and _quality > LEAST_SHARE:
-        _quality = maxf(LEAST_SHARE, _quality - 0.1)
-        _slow = 0.0
-        _apply_resolution()
-    elif _fast > 20.0 and _quality < 1.0 and delta < 1.0 / 45.0:
-        _quality = minf(1.0, _quality + 0.1)
-        _fast = 0.0
-        _apply_resolution()
-
-
 func _process(delta: float) -> void:
-    _keep_frame_rate(delta)
+    if _keeper.step(delta):
+        _apply_resolution()
     var dt := minf(delta, 0.1)
     var supermans := controls.take_supermans()
     var bank := controls.bank()

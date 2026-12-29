@@ -135,6 +135,7 @@ var _land_height := 0
 static func load_region(region_id: String) -> Region:
     if reuse and _loaded.has(region_id):
         return _loaded[region_id]
+    LoadingCover.stage("map")
     # (On another thread while the loading screen is shown, so that it moves.)
     var region: Region = LoadingCover.while_ticking(_load_region.bind(region_id))
     if reuse:

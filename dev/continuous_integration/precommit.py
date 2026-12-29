@@ -409,6 +409,14 @@ def sounds(args: argparse.Namespace) -> bool:
     )
 
 
+def loading(args: argparse.Namespace) -> bool:
+    # The loading screen shrinks when its frames are dear, the dolphin's pictures
+    # run on without a jump, the land kept on the disk comes back, Esc twice ends.
+    return run_and_show(
+        [args.godot, "--headless", "--path", ".", "--script", "dev/rules/test_loading.gd"]
+    )
+
+
 def translations(args: argparse.Namespace) -> bool:
     # The template of the texts is what the code and the data say, every .po
     # parses, is merged and keeps the placeholders and the plural forms
@@ -656,6 +664,7 @@ STEPS: Dict[str, Callable[[argparse.Namespace], bool]] = {
     "weather": weather,
     "harbour": harbour,
     "sounds": sounds,
+    "loading": loading,
     "translations": translations,
     "systems": systems,
     "players": players,

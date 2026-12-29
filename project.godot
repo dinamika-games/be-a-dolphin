@@ -21,6 +21,7 @@ config/icon="res://icon.png"
 Language="*res://scenes/language/languages.gd"
 Vision="*res://scenes/vision/vision.tscn"
 Audio="*res://scenes/sound/sounds.gd"
+Leaving="*res://scenes/start/leave.gd"
 
 [audio]
 

@@ -12,6 +12,12 @@ extends Node3D
 const LAND_SHADER := preload("res://scenes/sea/view/land.gdshader")
 ## Inland points of the triangulation, this far apart (metres).
 const SPACING := 26.0
+## The triangles of the land are made this many at a time, on all the cores.
+const PIECE := 1000
+## The code the land is made by (LandStore: changed, the land is made anew).
+const MADE_BY: Array[String] = [
+    "res://scenes/sea/view/islands.gd", "res://scenes/sea/view/cliffs.gd"
+]
 ## The coast is not drawn where the rules have it (a line straight for tens of
 ## metres) but as a rocky shore with a ragged edge: the land is drawn inside a
 ## coast moved this far inland, and the shore of stone from there out to an
@@ -102,6 +108,7 @@ var _edge_noise := FastNoiseLite.new()
 
 
 func build(of: Region) -> void:
+    LoadingCover.stage("islands")
     region = of
     var data_path := "res://data/regions/%s/region.tres" % region.id
     if ResourceLoader.exists(data_path):
@@ -137,24 +144,36 @@ func build(of: Region) -> void:
         )
     material.set_shader_parameter("noise_map", noise_map())
     var stone := CoastRocks.stone_material()
-    # The shores are made last, once the stairs are known (_carved).
-    var shores: Array[Array] = []
-    for ring in region.islands:
-        # In tiles, so that only the tiles in view and in reach are drawn. (A
-        # small rock in the sea has a cliff but no land on top.)
-        var tiles: Array[Array] = []
-        var inner := _shrunk(ring)
-        var shrink := SHRINK if inner.size() >= 3 else 0.0
-        if shrink == 0.0:
-            inner = ring
-        var mesh := _island_mesh(inner, shrink)
-        if mesh != null and mesh.get_surface_count() > 0:
-            for tile in _tiles(mesh):
-                tiles.append([tile, material])
-        shores.append([inner, shrink])
-        _add_tiles(tiles)
+    # The land of every island, on all the cores at once (_land_of), then its
+    # tiles as meshes here. The shores are made last, once the stairs are known
+    # (_carved). Made once, the land is kept on the disk (LandStore).
+    var made_from := [region.islands, region.distances, region.half_size, cliffs.stretches()]
+    var key: String = LoadingCover.while_ticking(LandStore.key_of.bind(made_from, MADE_BY))
+    var lands: Array[Dictionary] = []
+    var kept: Array = LoadingCover.while_ticking(LandStore.read.bind(region.id, key))
+    if kept.is_empty():
+        for ring in region.islands:
+            lands.append({"ring": ring})
+        # First the triangles of each island, then all of them in pieces (one
+        # island is larger than all the others together), then its tiles.
+        LoadingCover.all_while_ticking(_triangles_of.bind(lands), lands.size())
+        var pieces: Array[Dictionary] = []
+        for land in lands:
+            var count := (land["triangles"] as PackedInt32Array).size()
+            for from in range(0, count, PIECE * 3):
+                pieces.append({"land": land, "from": from, "to": mini(count, from + PIECE * 3)})
+        LoadingCover.all_while_ticking(_piece_of.bind(pieces), pieces.size())
+        for piece in pieces:
+            (piece["land"]["pieces"] as Array).append(piece["arrays"])
+        LoadingCover.all_while_ticking(_land_of.bind(lands), lands.size())
+        LoadingCover.while_ticking(LandStore.write.bind(region.id, key, lands))
+    else:
+        lands.assign(kept)
+    for land in lands:
+        _add_tiles(land["tiles"], material)
     add_child(cliffs)
     cliffs.build()
+    LoadingCover.stage("towns")
     _build_towns()
     # The ground darker and trodden around the houses.
     towns.apply_map(material)
@@ -167,23 +186,61 @@ func build(of: Region) -> void:
     add_child(ladders)
     ladders.build(region, sights.ladders)
     var stairs := sights.stairs + more_stairs
-    for shore: Array in shores:
-        LoadingCover.tick()
-        var cliff := _shore_mesh(shore[0], shore[1], stairs)
-        if cliff != null and cliff.get_surface_count() > 0:
-            var tiles: Array[Array] = []
-            for tile in _tiles(cliff):
-                tiles.append([tile, stone])
-            _add_tiles(tiles)
+    LoadingCover.stage("shores")
+    LoadingCover.all_while_ticking(_shore_of.bind(lands, stairs), lands.size())
+    for land in lands:
+        _add_tiles(land["shore"], stone)
+    LoadingCover.stage("trees")
     _plant_trees()
 
 
-## The tiles of the land or the shore: [mesh, material].
-func _add_tiles(tiles: Array[Array]) -> void:
-    for pair in tiles:
+## The land of the island `k` of `lands`, in three steps (each on a thread of
+## its own, so it touches only its own entry). First the edge of the land
+## ("inner"), how far it is from the coast ("shrink"), and the triangles over
+## it, to be cut to it. (A small rock in the sea has a cliff but no land on top.)
+func _triangles_of(k: int, lands: Array[Dictionary]) -> void:
+    var land := lands[k]
+    var ring: PackedVector2Array = land["ring"]
+    var inner := _shrunk(ring)
+    var shrink := SHRINK if inner.size() >= 3 else 0.0
+    if shrink == 0.0:
+        inner = ring
+    land["inner"] = inner
+    land["shrink"] = shrink
+    land["pieces"] = []
+    _triangulate(land)
+
+
+## Then the piece `k` of `pieces` of the triangles ("from" to "to") of its "land".
+func _piece_of(k: int, pieces: Array[Dictionary]) -> void:
+    var piece := pieces[k]
+    piece["arrays"] = _island_piece(piece["land"], piece["from"], piece["to"])
+
+
+## Last the smooth mesh of all the pieces, in tiles, so that only the tiles in
+## view and in reach are drawn; what was needed on the way is let go.
+func _land_of(k: int, lands: Array[Dictionary]) -> void:
+    var land := lands[k]
+    land["tiles"] = _tiles(_joined(land["pieces"]))
+    for passing: String in ["pieces", "triangles", "points", "heights", "coast_count"]:
+        land.erase(passing)
+
+
+## The tiles of the shore of the island `k` of `lands`, as `_land_of`.
+func _shore_of(k: int, lands: Array[Dictionary], stairs: Array[Array]) -> void:
+    var land := lands[k]
+    land["shore"] = _tiles(_shore_mesh(land["inner"], land["shrink"], stairs))
+
+
+## Meshes of the tiles of the land or the shore (their arrays), in `material`.
+func _add_tiles(tiles: Array[Array], material: Material) -> void:
+    for arrays in tiles:
+        LoadingCover.tick()
+        var mesh := ArrayMesh.new()
+        mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
         var instance := MeshInstance3D.new()
-        instance.mesh = pair[0]
-        instance.material_override = pair[1]
+        instance.mesh = mesh
+        instance.material_override = material
         # The land would be drawn again into the shadows every frame; its
         # trees and houses cast them instead.
         instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -230,11 +287,13 @@ func height_at(point: Vector2) -> float:
     return cliff + maxf(rise, cliffs.lift(point, inland))
 
 
-## Splits a mesh of an island into tiles of TILE metres, by where the middle
+## Splits a mesh of an island (its arrays) into tiles of TILE metres, by where the middle
 ## of each triangle lies. (The packed arrays of GDScript are values: each tile
 ## is gathered in variables of its own, not inside a container.)
-func _tiles(mesh: ArrayMesh) -> Array[ArrayMesh]:
-    var arrays := mesh.surface_get_arrays(0)
+func _tiles(arrays: Array) -> Array[Array]:
+    var tiles: Array[Array] = []
+    if arrays.is_empty() or arrays[Mesh.ARRAY_VERTEX] == null:
+        return tiles
     var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
     var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
     var colours: PackedColorArray = arrays[Mesh.ARRAY_COLOR]
@@ -242,7 +301,6 @@ func _tiles(mesh: ArrayMesh) -> Array[ArrayMesh]:
     var tile_of := PackedInt32Array()
     var keys := {}
     for k in range(0, vertices.size(), 3):
-        LoadingCover.tick()
         var middle := (vertices[k] + vertices[k + 1] + vertices[k + 2]) / 3.0
         var key := Vector2i(floori(middle.x / TILE), floori(middle.z / TILE))
         if not keys.has(key):
@@ -262,9 +320,7 @@ func _tiles(mesh: ArrayMesh) -> Array[ArrayMesh]:
     for triangle in tile_of.size():
         ordered[filled[tile_of[triangle]]] = triangle
         filled[tile_of[triangle]] += 1
-    var tiles: Array[ArrayMesh] = []
     for tile in keys.size():
-        LoadingCover.tick()
         var tile_vertices := PackedVector3Array()
         var tile_normals := PackedVector3Array()
         var tile_colours := PackedColorArray()
@@ -279,9 +335,7 @@ func _tiles(mesh: ArrayMesh) -> Array[ArrayMesh]:
         tile_arrays[Mesh.ARRAY_VERTEX] = tile_vertices
         tile_arrays[Mesh.ARRAY_NORMAL] = tile_normals
         tile_arrays[Mesh.ARRAY_COLOR] = tile_colours
-        var tile_mesh := ArrayMesh.new()
-        tile_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, tile_arrays)
-        tiles.append(tile_mesh)
+        tiles.append(tile_arrays)
     return tiles
 
 
@@ -301,8 +355,10 @@ func _shrunk(ring: PackedVector2Array) -> PackedVector2Array:
     return best
 
 
-## The land inside `ring` (the coast moved `shrink` inland).
-func _island_mesh(ring: PackedVector2Array, shrink: float) -> ArrayMesh:
+## The triangles over the land inside its "inner" (the coast moved inland):
+## their "points" (the first "coast_count" on the coast) and "heights".
+func _triangulate(land: Dictionary) -> void:
+    var ring: PackedVector2Array = land["inner"]
     # The coast every CLIFF_PIECE metres, as the shore has it (so that the two
     # meet point for point), with its height between the points of the coast.
     # So dense, the triangulation follows the coast even into narrow coves
@@ -330,8 +386,6 @@ func _island_mesh(ring: PackedVector2Array, shrink: float) -> ArrayMesh:
     while x < box.end.x:
         var y := box.position.y + SPACING * 0.5
         while y < box.end.y:
-            # (The longest loops of making the sea: the loading screen moves on.)
-            LoadingCover.tick()
             var jitter := (
                 Vector2(_noise.get_noise_2d(x, y), _noise.get_noise_2d(y, x)) * SPACING * 0.4
             )
@@ -343,23 +397,31 @@ func _island_mesh(ring: PackedVector2Array, shrink: float) -> ArrayMesh:
                 points.append(point)
             y += SPACING
         x += SPACING
-    var triangles: PackedInt32Array = LoadingCover.while_ticking(
-        Geometry2D.triangulate_delaunay.bind(points)
-    )
+    var triangles := Geometry2D.triangulate_delaunay(points)
     if triangles.is_empty():
         points = points.slice(0, coast_count)
         triangles = Geometry2D.triangulate_polygon(points)
-    if triangles.is_empty():
-        return null
-
-    var tool := SurfaceTool.new()
-    tool.begin(Mesh.PRIMITIVE_TRIANGLES)
     var heights := PackedFloat32Array()
     heights.resize(points.size())
     for k in points.size():
         heights[k] = height_at(points[k]) if k >= coast_count else coast_heights[k]
-    for t in range(0, triangles.size(), 3):
-        LoadingCover.tick()
+    land["points"] = points
+    land["coast_count"] = coast_count
+    land["heights"] = heights
+    land["triangles"] = triangles
+
+
+## The triangles `from` to `to` of a land (_triangulate), cut to its "inner".
+func _island_piece(land: Dictionary, from: int, to: int) -> Array:
+    var ring: PackedVector2Array = land["inner"]
+    var shrink: float = land["shrink"]
+    var points: PackedVector2Array = land["points"]
+    var heights: PackedFloat32Array = land["heights"]
+    var triangles: PackedInt32Array = land["triangles"]
+    var coast_count: int = land["coast_count"]
+    var tool := SurfaceTool.new()
+    tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+    for t in range(from, to, 3):
         var a := triangles[t]
         var b := triangles[t + 1]
         var c := triangles[t + 2]
@@ -383,8 +445,27 @@ func _island_mesh(ring: PackedVector2Array, shrink: float) -> ArrayMesh:
             _add(tool, corners, tints, Vector3.UP)
         elif tests.has(true):
             _add_cut(tool, corners, tints, ring)
+    return tool.commit_to_arrays()
+
+
+## The pieces of a land as one mesh with smooth normals (its arrays).
+static func _joined(pieces: Array) -> Array:
+    var vertices := PackedVector3Array()
+    var colours := PackedColorArray()
+    for arrays: Array in pieces:
+        if not arrays.is_empty() and arrays[Mesh.ARRAY_VERTEX] != null:
+            vertices.append_array(arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array)
+            colours.append_array(arrays[Mesh.ARRAY_COLOR] as PackedColorArray)
+    if vertices.is_empty():
+        return []
+    var joined := []
+    joined.resize(Mesh.ARRAY_MAX)
+    joined[Mesh.ARRAY_VERTEX] = vertices
+    joined[Mesh.ARRAY_COLOR] = colours
+    var tool := SurfaceTool.new()
+    tool.create_from_arrays(joined)
     tool.generate_normals()
-    return tool.commit()
+    return tool.commit_to_arrays()
 
 
 ## Adds the part of a triangle of the land inside `ring`, its heights and
@@ -433,7 +514,7 @@ func _inside(point: Vector2, ring: PackedVector2Array, shrink: float) -> bool:
 ## there, an overhang, a ledge), sloping out under the water, with smooth
 ## normals. Its first row is the edge of the land itself, so that it meets
 ## the land without a gap.
-func _shore_mesh(ring: PackedVector2Array, shrink: float, stairs: Array[Array]) -> ArrayMesh:
+func _shore_mesh(ring: PackedVector2Array, shrink: float, stairs: Array[Array]) -> Array:
     var count := ring.size()
     # The points of the coast every CLIFF_PIECE metres, with their height (the
     # land between two points of the coast is straight, so is its top) and
@@ -462,7 +543,7 @@ func _shore_mesh(ring: PackedVector2Array, shrink: float, stairs: Array[Array]) 
         walked += edge
     var n := tops.size()
     if n < 3:
-        return null
+        return []
     # Smooth the directions out to sea over the corners of the coast.
     var smooth := PackedVector2Array()
     smooth.resize(n)
@@ -538,7 +619,7 @@ func _shore_mesh(ring: PackedVector2Array, shrink: float, stairs: Array[Array]) 
     tool.index()
     tool.generate_normals()
     tool.deindex()
-    return tool.commit()
+    return tool.commit_to_arrays()
 
 
 ## Add a triangle facing `facing` (Godot's front faces wind clockwise).

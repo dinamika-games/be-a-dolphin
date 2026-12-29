@@ -95,6 +95,11 @@ func find(region: Region) -> void:
             _caves.append(_nearest(_spots(at, float(stretch[1])), at))
 
 
+## The stretches found (`find`), for the key of the land raised by them.
+func stretches() -> Array[Array]:
+    return _stretches
+
+
 ## Whether `point` on the coast is at the mouth of a cave, where the rocky
 ## shore must not close it.
 func at_cave(point: Vector2) -> bool:
