@@ -143,7 +143,7 @@ msgstr "Le vétérinaire soigne {mira}."
 
 #: scenes/rules/care.gd
 msgid "{mira} was hurt too badly. The veterinarian looks after {her}."
-msgstr "{mira} a une trop grosse blessure. Le vétérinaire la soigne."
+msgstr "{mira} a une trop grosse blessure. Le vétérinaire {mira|le|la} soigne."
 
 #: scenes/rules/care.gd
 msgid "All better! Swim around the sharks and the jellyfish, {mira}."
@@ -368,8 +368,8 @@ msgid "The fishermen toss {mira} a fish!"
 msgstr "Les pêcheurs lancent un poisson à {mira} !"
 
 #: scenes/rules/harbour.gd
-msgid "The sailors cheer: \"There she is!\""
-msgstr "Les marins applaudissent : « La voilà ! »"
+msgid "The sailors cheer: \"There {she} is!\""
+msgstr "Les marins applaudissent : « {mira|Le|La} voilà ! »"
 
 #: scenes/rules/harbour.gd
 msgid "Those were the fishermen's fish! They won't like that."
@@ -380,8 +380,8 @@ msgid "The fishermen like {mira} now. Swim by their boat!"
 msgstr "Les pêcheurs aiment bien {mira}, maintenant. Passe près de leur bateau !"
 
 #: scenes/rules/harbour.gd
-msgid "The sailors like {mira} now: they cheer when she comes by."
-msgstr "Les marins aiment bien {mira}, maintenant : ils applaudissent quand elle passe."
+msgid "The sailors like {mira} now: they cheer when {she} comes by."
+msgstr "Les marins aiment bien {mira}, maintenant : ils applaudissent quand {mira|il|elle} passe."
 
 #: scenes/rules/harbour.gd
 msgid "What a show! {score} points, {mira}'s best!"
@@ -400,7 +400,7 @@ msgstr "L'ancienne route : %s"
 
 #: scenes/rules/partner.gd
 msgid "The pod herds a shoal to {niko}. Eat, little one, but learn to hunt!"
-msgstr "Le groupe pousse un banc de poissons vers {niko}. Mange, petit, mais apprends à chasser !"
+msgstr "Le groupe pousse un banc de poissons vers {niko}. Mange, {niko|petit|petite}, mais apprends à chasser !"
 
 #: scenes/rules/pod_mood.gd
 msgid "The pod is sad. Play with us, keep the sea clean, chase the sharks!"
@@ -426,13 +426,13 @@ msgstr "Dormir jusqu'au matin"
 #: scenes/rules/pods.gd
 msgctxt "pod"
 msgid "Stranger"
-msgstr "Inconnue"
+msgstr "{mira|Inconnu|Inconnue}"
 
 #. what another pod thinks of the player (shown as "The cliff pod: Trusted!")
 #: scenes/rules/pods.gd
 msgctxt "pod"
 msgid "Known"
-msgstr "Connue"
+msgstr "{mira|Connu|Connue}"
 
 #. what another pod thinks of the player (shown as "The cliff pod: Trusted!")
 #: scenes/rules/pods.gd
@@ -450,7 +450,7 @@ msgstr "De confiance"
 #: scenes/rules/pods.gd
 msgctxt "pod"
 msgid "Friend"
-msgstr "Amie"
+msgstr "{mira|Ami|Amie}"
 
 #. the name of a pod of dolphins (at the start of a line)
 #. the name of a pod of dolphins inside a sentence ("+5 with the cliff pod")
@@ -554,7 +554,7 @@ msgstr "Trouve-chemins"
 #. what the pod calls the player at each step of the reputation (a title, as "Wave rider")
 #: scenes/rules/reputation.gd
 msgid "Friend of the islands"
-msgstr "Amie des îles"
+msgstr "{mira|Ami|Amie} des îles"
 
 #. what the pod calls the player at each step of the reputation (a title, as "Wave rider")
 #: scenes/rules/reputation.gd
@@ -643,25 +643,25 @@ msgstr "Niveau {level} ! {mira} est plus rapide et plus agile. Choisis ce que t
 #: scenes/rules/townsfolk.gd
 msgctxt "town"
 msgid "Stranger"
-msgstr "Inconnue"
+msgstr "{mira|Inconnu|Inconnue}"
 
 #. what a town thinks of the player (shown as "Rovinj: Liked!")
 #: scenes/rules/townsfolk.gd
 msgctxt "town"
 msgid "Known"
-msgstr "Connue"
+msgstr "{mira|Connu|Connue}"
 
 #. what a town thinks of the player (shown as "Rovinj: Liked!")
 #: scenes/rules/townsfolk.gd
 msgctxt "town"
 msgid "Liked"
-msgstr "Appréciée"
+msgstr "{mira|Apprécié|Appréciée}"
 
 #. what a town thinks of the player (shown as "Rovinj: Liked!")
 #: scenes/rules/townsfolk.gd
 msgctxt "town"
 msgid "Loved"
-msgstr "Adorée"
+msgstr "{mira|Adoré|Adorée}"
 
 #. the name of a Croatian town (keep it as it is, unless your language has its own well-known name for it)
 #: scenes/rules/townsfolk.gd
@@ -856,7 +856,7 @@ msgstr "Course {number}"
 
 #: scenes/rules/two_player_game.gd scenes/sea/hud_game.gd
 msgid "Well swum, both of you!"
-msgstr "Bien nagé, tous les deux !"
+msgstr "Bien nagé, {you|tous les deux|toutes les deux|tous les deux|toutes les deux} !"
 
 #: scenes/rules/two_player_game.gd
 msgid "{mira} is through every ring!"
@@ -983,7 +983,7 @@ msgstr "+{xp} d'expérience"
 
 #: scenes/sea/hud.gd
 msgid "+{points} reputation, kept for the next story mission"
-msgstr "+{points} de réputation, gardés pour la prochaine mission de l'histoire"
+msgstr "+{points} de réputation, {points|gardé|gardés} pour la prochaine mission de l'histoire"
 
 #: scenes/sea/hud.gd
 msgid "+{points} reputation"
@@ -1208,7 +1208,7 @@ msgstr "{step} sur 15"
 
 #: scenes/sea/hud.gd
 msgid "+{points} kept"
-msgstr "+{points} gardés"
+msgstr "+{points} {points|gardé|gardés}"
 
 #: scenes/sea/hud.gd
 msgid "{pod}: {name}"
@@ -1618,7 +1618,7 @@ msgstr "Le premier coup de queue"
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/01_the_first_stroke.tres
 msgid "Good morning, {mira}! Today you swim by yourself."
-msgstr "Bonjour, {mira} ! Aujourd'hui, tu nages toute seule."
+msgstr "Bonjour, {mira} ! Aujourd'hui, tu nages {you|tout seul|toute seule}."
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/01_the_first_stroke.tres
@@ -1964,7 +1964,7 @@ msgstr "On le pousse ensemble vers le groupe : nage tout autour, passe derrièr
 #. What to do now (shown on the screen during the mission).
 #: data/missions/13_two_sharks.tres
 msgid "Guard the calves: {chased} of {sharks} sharks chased off."
-msgstr "Protège les petits : {chased} requins chassés sur {sharks}."
+msgstr "Protège les petits : {chased} {chased|requin chassé|requins chassés} sur {sharks}."
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother) when this part of the mission is done.
 #: data/missions/13_two_sharks.tres
@@ -1989,7 +1989,7 @@ msgstr "Protège les petits devant le port !"
 #. What to do now (shown on the screen during the mission).
 #: data/missions/14_nonas_whistle.tres
 msgid "Whistle the pod together: {called} of {groups} bays."
-msgstr "Siffle pour réunir le groupe : {called} baies sur {groups}."
+msgstr "Siffle pour réunir le groupe : {called} {called|baie|baies} sur {groups}."
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother) when this part of the mission is done.
 #: data/missions/14_nonas_whistle.tres
@@ -2485,7 +2485,7 @@ msgstr "Guide Lada jusqu'aux herbes marines de Ravni Žakan."
 #. Said by lada (Lada, a young female loggerhead turtle) when this part of the mission is done.
 #: data/missions/27_lada_the_young_turtle.tres
 msgid "Seagrass! Kora said you were kind. She didn't say you were fast."
-msgstr "Des herbes marines ! Kora m'avait dit que tu étais gentille. Elle ne m'avait pas dit que tu étais si rapide."
+msgstr "Des herbes marines ! Kora m'avait dit que tu étais {you|gentil|gentille}. Elle ne m'avait pas dit que tu étais si rapide."
 
 #. The title of a mission.
 #. The name of a character of the sea (a turtle): a proper name stays as it is.
@@ -2971,7 +2971,7 @@ msgstr "Le bateau vert a dit : si tu découvres pourquoi, dis-le-nous en premie
 #. What to do now (shown on the screen during the mission).
 #: data/missions/39_stinas_hunters.tres
 msgid "Guard the passage with Stina's hunters: {chased} of {sharks} sharks chased off."
-msgstr "Garde le passage avec les chasseurs de Stina : {chased} requins chassés sur {sharks}."
+msgstr "Garde le passage avec les chasseurs de Stina : {chased} {chased|requin chassé|requins chassés} sur {sharks}."
 
 #. Said by stina (Stina, a female dolphin who leads the Kornati pod) when this part of the mission is done.
 #: data/missions/39_stinas_hunters.tres
@@ -3096,7 +3096,7 @@ msgstr "Les poissons attendent dehors, à l'est du passage, ils ont peur d'essay
 #. What to do now (shown on the screen during the mission).
 #: data/missions/43_telascica_feast.tres
 msgid "Whistle the Kornati pod home: {called} of {groups} called."
-msgstr "Siffle pour ramener le groupe des Kornati : {called} appelés sur {groups}."
+msgstr "Siffle pour ramener le groupe des Kornati : {called} {called|appelé|appelés} sur {groups}."
 
 #. Said by stina (Stina, a female dolphin who leads the Kornati pod) when this part of the mission is done.
 #: data/missions/43_telascica_feast.tres
@@ -3141,7 +3141,7 @@ msgstr "À la maison pour un moment"
 #. Said by stina (Stina, a female dolphin who leads the Kornati pod), offering the mission.
 #: data/missions/44_home_for_a_while.tres
 msgid "Go home to your grandmother, and tell her: the Kornati pod is fed, and it owes her grandchild a great debt."
-msgstr "Rentre chez ta grand-mère, et dis-lui : le groupe des Kornati a mangé, et il doit beaucoup à son petit-enfant."
+msgstr "Rentre chez ta grand-mère, et dis-lui : le groupe des Kornati a mangé, et il doit beaucoup à {mira|son petit-fils|sa petite-fille}."
 
 #. Said by stina (Stina, a female dolphin who leads the Kornati pod), offering the mission.
 #: data/missions/44_home_for_a_while.tres
@@ -3156,7 +3156,7 @@ msgstr "Trouve le dauphin rayé au large du cap sud."
 #. Said by val (Val, a young male striped dolphin) when this part of the mission is done.
 #: data/missions/45_a_stranger_in_the_bay.tres
 msgid "Hello? You're not my family. You're... bigger. And grey. Where am I?"
-msgstr "Bonjour ? Tu n'es pas de ma famille. Tu es… plus grande. Et grise. Où je suis ?"
+msgstr "Bonjour ? Tu n'es pas de ma famille. Tu es… plus {you|grand|grande}. Et {you|gris|grise}. Où je suis ?"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/45_a_stranger_in_the_bay.tres
@@ -3306,7 +3306,7 @@ msgstr "Trouve la cheffe du groupe des îles lointaines près de Stiniva."
 #. Said by bonaca (Bonaca, a female dolphin who leads the pod of the far islands) when this part of the mission is done.
 #: data/missions/50_bonaca.tres
 msgid "A grey one from the north, and a striped one from the deep. The sea is full of surprises this summer. I am Bonaca: it means a calm sea."
-msgstr "Une grise du nord, et un rayé des profondeurs. La mer est pleine de surprises cet été. Je suis Bonaca : ça veut dire « mer calme »."
+msgstr "{mira|Un gris|Une grise} du nord, et un rayé des profondeurs. La mer est pleine de surprises cet été. Je suis Bonaca : ça veut dire « mer calme »."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/50_bonaca.tres
@@ -3532,7 +3532,7 @@ msgstr "Ressors voir Medi."
 #. Said by medi (Medi, a female Mediterranean monk seal (not a fish)) when this part of the mission is done.
 #: data/missions/56_medis_pup.tres
 msgid "My daughter. Born here, in the dark, as seals were born here long ago. You are the only one who knows, {mira}."
-msgstr "Ma fille. Née ici, dans le noir, comme les phoques naissaient ici il y a longtemps. Tu es la seule à le savoir, {mira}."
+msgstr "Ma fille. Née ici, dans le noir, comme les phoques naissaient ici il y a longtemps. Tu es {you|le seul|la seule} à le savoir, {mira}."
 
 #. The title of a mission.
 #: data/missions/56_medis_pup.tres
@@ -3815,7 +3815,7 @@ msgstr "Mène la chasse : pousse les sardines dans la baie de Komiža."
 #. Said by bonaca (Bonaca, a female dolphin who leads the pod of the far islands) when this part of the mission is done.
 #: data/missions/63_bonacas_test.tres
 msgid "The whole pod followed you. They didn't even look at me. I'm not hurt, {mira}: I'm proud."
-msgstr "Tout le groupe t'a suivie. Ils ne m'ont même pas regardée. Je ne suis pas vexée, {mira} : je suis fière."
+msgstr "Tout le groupe t'a {you|suivi|suivie}. Ils ne m'ont même pas regardée. Je ne suis pas vexée, {mira} : je suis fière."
 
 #. The title of a mission.
 #: data/missions/63_bonacas_test.tres
@@ -4167,7 +4167,7 @@ msgstr "Montre-nous où est le sable, et on dira au bateau de jeter l'ancre là.
 #. What to do now (shown on the screen during the mission).
 #: data/missions/74_the_walls_of_dubrovnik.tres
 msgid "Whistle everybody together to the old harbour: {called} of {groups} called."
-msgstr "Siffle pour réunir tout le monde au vieux port : {called} appelés sur {groups}."
+msgstr "Siffle pour réunir tout le monde au vieux port : {called} {called|appelé|appelés} sur {groups}."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/74_the_walls_of_dubrovnik.tres
@@ -4247,7 +4247,7 @@ msgstr "Les petits suivent"
 #. Said by nona (Nona, a female dolphin, Mira's grandmother), offering the mission.
 #: data/missions/76_the_calves_follow.tres
 msgid "The calves copy everything you do. Pipo leaps like you, Lina turns like you. Teach them properly, before you are busy with the old ones."
-msgstr "Les petits copient tout ce que tu fais. Pipo saute comme toi, Lina tourne comme toi. Apprends-leur bien, avant d'être occupée avec les anciens."
+msgstr "Les petits copient tout ce que tu fais. Pipo saute comme toi, Lina tourne comme toi. Apprends-leur bien, avant d'être {you|occupé|occupée} avec les anciens."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/77_the_winter_sardines.tres
@@ -4392,7 +4392,7 @@ msgstr "Nage jusqu'à Unije, là où les deux mers se rencontrent : Vela et Gro
 #. What to do now (shown on the screen during the mission).
 #: data/missions/80_shared_by_places.tres
 msgid "Guard the calves of both pods with Vela and Grom: {chased} of {sharks} sharks chased off."
-msgstr "Protège les petits des deux groupes avec Vela et Grom : {chased} requins chassés sur {sharks}."
+msgstr "Protège les petits des deux groupes avec Vela et Grom : {chased} {chased|requin chassé|requins chassés} sur {sharks}."
 
 #. Said by grom (Grom, a male dolphin who leads the far pod) when this part of the mission is done.
 #: data/missions/80_shared_by_places.tres
@@ -4417,7 +4417,7 @@ msgstr "Protège-les avec Grom et moi, côte à côte."
 #. What to do now (shown on the screen during the mission).
 #: data/missions/81_heart_of_the_pod.tres
 msgid "Whistle all the pods together off the outer coast: {called} of {groups} called."
-msgstr "Siffle pour réunir tous les groupes au large de la côte : {called} appelés sur {groups}."
+msgstr "Siffle pour réunir tous les groupes au large de la côte : {called} {called|appelé|appelés} sur {groups}."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/81_heart_of_the_pod.tres
@@ -4572,7 +4572,7 @@ msgstr "Mon petit-fils s'est trop penché pour te faire coucou dans le passage, 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_a_show_for_mali_losinj.tres
 msgid "Leap for the people on the beach of Čikat: {count} leaps."
-msgstr "Saute pour les gens de la plage de Čikat (sauts : {count})."
+msgstr "Saute pour les gens de la plage de Čikat : {count} {count|saut|sauts}."
 
 #. Said by divers (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_a_show_for_mali_losinj.tres
@@ -4597,7 +4597,7 @@ msgstr "Tu veux bien sauter pour eux ? Veli Lošinj te veut aussi pour sa fête
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_a_show_for_veli_losinj.tres
 msgid "Leap for the people of Veli Lošinj in the bay of Rovenska: {count} leaps."
-msgstr "Saute pour les gens de Veli Lošinj dans la baie de Rovenska (sauts : {count})."
+msgstr "Saute pour les gens de Veli Lošinj dans la baie de Rovenska : {count} {count|saut|sauts}."
 
 #. Said by yellow_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_a_show_for_veli_losinj.tres
@@ -5397,7 +5397,7 @@ msgstr "Trouve Jadra près des Brijuni : écoute son sifflement."
 #. Said by jadra (Jadra, an old female dolphin) when this part of the mission is done.
 #: data/missions/errand_nonas_old_friend.tres
 msgid "Nona's whistle! In the mouth of a calf! Then you must be her grandchild, {mira}. Welcome to Istria."
-msgstr "Le sifflement de Nona ! Dans la bouche d'un petit ! Alors tu dois être son petit-enfant, {mira}. Bienvenue en Istrie."
+msgstr "Le sifflement de Nona ! Dans la bouche d'un petit ! Alors tu dois être {mira|son petit-fils|sa petite-fille}, {mira}. Bienvenue en Istrie."
 
 #. The title of a mission.
 #: data/missions/errand_nonas_old_friend.tres
@@ -5447,7 +5447,7 @@ msgstr "La porte d'Oki"
 #. Said by oki (Oki, a female octopus), offering the mission.
 #: data/missions/errand_okis_door.tres
 msgid "You came first. Nobody ever comes first to an octopus."
-msgstr "Tu es venue la première. Personne ne vient jamais en premier voir une pieuvre."
+msgstr "Tu es {you|venu le premier|venue la première}. Personne ne vient jamais en premier voir une pieuvre."
 
 #. Said by oki (Oki, a female octopus), offering the mission.
 #: data/missions/errand_okis_door.tres
@@ -5572,7 +5572,7 @@ msgstr "Le voilà ! Il s'accroche avec sa queue, comme moi je m'accroche à Mam
 #. Said by mara (Mara, a female dolphin, Pipo's mother) when this part of the mission is done.
 #: data/missions/errand_pipo_and_the_seahorse.tres
 msgid "Home, and on time! You are good to him, {mira}."
-msgstr "À la maison, et à l'heure ! Tu es gentille avec lui, {mira}."
+msgstr "À la maison, et à l'heure ! Tu es {you|gentil|gentille} avec lui, {mira}."
 
 #. The title of a mission.
 #: data/missions/errand_pipo_and_the_seahorse.tres
@@ -5597,7 +5597,7 @@ msgstr "Joue au chat avec Pipo, Lina et Dino."
 #. Said by pipo (Pipo, a male calf) when this part of the mission is done.
 #: data/missions/errand_pipo_grows_up.tres
 msgid "I almost had you! Next summer I'll be faster than you, {mira}."
-msgstr "Je t'ai presque eue ! L'été prochain, je serai plus rapide que toi, {mira}."
+msgstr "Je t'ai presque {you|eu|eue} ! L'été prochain, je serai plus rapide que toi, {mira}."
 
 #. The title of a mission.
 #: data/missions/errand_pipo_grows_up.tres
@@ -5652,7 +5652,7 @@ msgstr "Apportes-en un à Maestral."
 #. Said by maestral (Maestral, an old male dolphin) when this part of the mission is done.
 #: data/missions/errand_round_the_islets_with_maestral.tres
 msgid "Ha! Not bad for a visitor. In the old days the people of Korčula danced with swords in the square, the Moreška. You swim like one of their dancers."
-msgstr "Ha ! Pas mal pour une visiteuse. Autrefois, les gens de Korčula dansaient avec des épées sur la place : la Moreška. Tu nages comme un de leurs danseurs."
+msgstr "Ha ! Pas mal pour {you|un visiteur|une visiteuse}. Autrefois, les gens de Korčula dansaient avec des épées sur la place : la Moreška. Tu nages comme un de leurs danseurs."
 
 #. The title of a mission.
 #: data/missions/errand_round_the_islets_with_maestral.tres
@@ -5817,7 +5817,7 @@ msgstr "L'histoire de Šime"
 #. Said by sime (Šime, an old fisherman (a man)), offering the mission.
 #: data/missions/errand_simes_shelter.tres
 msgid "I saw you in the bura, leading the little ones along the stone. My grandfather did the same with his boat: always inside, along the islands."
-msgstr "Je t'ai vue dans la bora, en train de guider les petits le long des rochers. Mon grand-père faisait pareil avec son bateau : toujours par l'intérieur, le long des îles."
+msgstr "Je t'ai {you|vu|vue} dans la bora, en train de guider les petits le long des rochers. Mon grand-père faisait pareil avec son bateau : toujours par l'intérieur, le long des îles."
 
 #. Said by sime (Šime, an old fisherman (a man)), offering the mission.
 #: data/missions/errand_simes_shelter.tres
@@ -6213,7 +6213,7 @@ msgstr "La régate des falkuše"
 #. Said by komiza_falkusa (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
 #: data/missions/errand_the_falkusa_regatta.tres
 msgid "You came to me first in the storm. Now come to our feast: the old boats race out to Brusnik and back, as our great-grandfathers did, to Palagruža."
-msgstr "Tu es venue me voir en premier dans la tempête. Maintenant, viens à notre fête : les vieux bateaux font la course jusqu'à Brusnik et retour, comme nos arrière-grands-pères jusqu'à Palagruža."
+msgstr "Tu es {you|venu|venue} me voir en premier dans la tempête. Maintenant, viens à notre fête : les vieux bateaux font la course jusqu'à Brusnik et retour, comme nos arrière-grands-pères jusqu'à Palagruža."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_the_fin_whale.tres
@@ -6274,7 +6274,7 @@ msgstr "Ce soir, la mer brille. Quand tu nages, chaque coup de queue s'illumine.
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/errand_the_glowing_sea.tres
 msgid "Come with me to Rovenska and back. I want to see it with you, like when you were tiny."
-msgstr "Viens avec moi jusqu'à Rovenska et retour. Je veux la voir avec toi, comme quand tu étais toute petite."
+msgstr "Viens avec moi jusqu'à Rovenska et retour. Je veux la voir avec toi, comme quand tu étais {you|tout petit|toute petite}."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_the_green_cave.tres
@@ -6314,7 +6314,7 @@ msgstr "Trouve le dauphin qui siffle dans le canal de Pelješac."
 #. Said by maestral (Maestral, an old male dolphin) when this part of the mission is done.
 #: data/missions/errand_the_island_between.tres
 msgid "A visitor from the north? I am Maestral. I am named after the wind that blows down this channel every summer afternoon."
-msgstr "Une visiteuse du nord ? Je suis Maestral. Je porte le nom du vent qui souffle dans ce canal tous les après-midi d'été."
+msgstr "{you|Un visiteur|Une visiteuse} du nord ? Je suis Maestral. Je porte le nom du vent qui souffle dans ce canal tous les après-midi d'été."
 
 #. Said by maestral (Maestral, an old male dolphin) when this part of the mission is done.
 #: data/missions/errand_the_island_between.tres
@@ -6379,7 +6379,7 @@ msgstr "Les enfants en kayak"
 #. Said by kayak_group (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
 #: data/missions/errand_the_kayak_children.tres
 msgid "You came to us first in the storm. Today we paddle with the kayak school, all children. Will you swim with us to Komiža? They'll never forget it."
-msgstr "Tu es venue nous voir en premier dans la tempête. Aujourd'hui, on pagaie avec l'école de kayak, que des enfants. Tu veux bien nager avec nous jusqu'à Komiža ? Ils ne l'oublieront jamais."
+msgstr "Tu es {you|venu|venue} nous voir en premier dans la tempête. Aujourd'hui, on pagaie avec l'école de kayak, que des enfants. Tu veux bien nager avec nous jusqu'à Komiža ? Ils ne l'oublieront jamais."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_the_lighthouse_of_porer.tres
@@ -6554,7 +6554,7 @@ msgstr "Le marin de la tempête"
 #. Said by sailing_kornati (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
 #: data/missions/errand_the_sailor_from_the_storm.tres
 msgid "Dolphin! A gust knocked our friend into the water when you passed with the calves! He has his life jacket on, but the waves carry him away from us."
-msgstr "Dauphin ! Un coup de vent a fait tomber notre ami à l'eau quand tu es passée avec les petits ! Il a son gilet de sauvetage, mais les vagues l'éloignent de nous."
+msgstr "Dauphin ! Un coup de vent a fait tomber notre ami à l'eau quand tu es {you|passé|passée} avec les petits ! Il a son gilet de sauvetage, mais les vagues l'éloignent de nous."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_the_sea_microphone.tres
@@ -6569,7 +6569,7 @@ msgstr "Siffle près de la bouée : encore {seconds} s."
 #. Said by ranger_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_the_sea_microphone.tres
 msgid "We heard you! Your whistle is in our library now, next to Stina's and Zora's."
-msgstr "On t'a entendue ! Ton sifflement est dans notre collection, maintenant, à côté de celui de Stina et de Zora."
+msgstr "On t'a {you|entendu|entendue} ! Ton sifflement est dans notre collection, maintenant, à côté de celui de Stina et de Zora."
 
 #. The title of a mission.
 #: data/missions/errand_the_sea_microphone.tres
@@ -6654,7 +6654,7 @@ msgstr "Saute avec la famille de Val !"
 #. Said by val_pod (Val's family, striped dolphins (several; we)) when this part of the mission is done.
 #: data/missions/errand_the_striped_ones_visit.tres
 msgid "A grey one who leaps like a striped one. Come and leap with us whenever you like."
-msgstr "Une grise qui saute comme une rayée. Viens sauter avec nous quand tu veux."
+msgstr "{mira|Un gris|Une grise} qui saute comme {mira|un rayé|une rayée}. Viens sauter avec nous quand tu veux."
 
 #. The title of a mission.
 #: data/missions/errand_the_striped_ones_visit.tres
@@ -7046,7 +7046,7 @@ msgstr "Amène-moi un ou deux petits de chaque groupe, dans ma prairie. Une viei
 #. What to do now (shown on the screen during the mission).
 #: data/missions/pod_all_the_great_gathering.tres
 msgid "Call the three pods together to the Srakane: {called} of {groups} called."
-msgstr "Appelle les trois groupes pour qu'ils se réunissent aux Srakane : {called} appelés sur {groups}."
+msgstr "Appelle les trois groupes pour qu'ils se réunissent aux Srakane : {called} {called|appelé|appelés} sur {groups}."
 
 #. Said by grom (Grom, a male dolphin who leads the far pod) when this part of the mission is done.
 #: data/missions/pod_all_the_great_gathering.tres
@@ -7101,7 +7101,7 @@ msgstr "Nage jusqu'à Vela, du groupe de la falaise, près d'Osor."
 #. Said by vela (Vela, a female dolphin who leads the cliff pod) when this part of the mission is done.
 #: data/missions/pod_cliff_1_three_pods.tres
 msgid "Nona's grandchild. Nona sends a calf to speak for her?"
-msgstr "Le petit-enfant de Nona. Nona envoie un petit pour parler à sa place ?"
+msgstr "{mira|Le petit-fils|La petite-fille} de Nona. Nona envoie un petit pour parler à sa place ?"
 
 #. Said by vela (Vela, a female dolphin who leads the cliff pod) when this part of the mission is done.
 #: data/missions/pod_cliff_1_three_pods.tres
@@ -7486,7 +7486,7 @@ msgstr "Trouve Grom et le groupe du large sur le plateau, après Susak."
 #. Said by grom (Grom, a male dolphin who leads the far pod) when this part of the mission is done.
 #: data/missions/pod_far_1_out_past_susak.tres
 msgid "Nona's grandchild. If you want to talk, swim. Keep up with us, if you can."
-msgstr "Le petit-enfant de Nona. Si tu veux parler, nage. Suis-nous, si tu peux."
+msgstr "{mira|Le petit-fils|La petite-fille} de Nona. Si tu veux parler, nage. Suis-nous, si tu peux."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/pod_far_1_out_past_susak.tres
@@ -7521,7 +7521,7 @@ msgstr "Je vais suivre !"
 #. What to do now (shown on the screen during the mission).
 #: data/missions/pod_far_2_the_far_calves.tres
 msgid "Guard the far pod's calves: {chased} of {sharks} sharks chased off."
-msgstr "Protège les petits du groupe du large : {chased} requins chassés sur {sharks}."
+msgstr "Protège les petits du groupe du large : {chased} {chased|requin chassé|requins chassés} sur {sharks}."
 
 #. Said by grom (Grom, a male dolphin who leads the far pod) when this part of the mission is done.
 #: data/missions/pod_far_2_the_far_calves.tres
@@ -7706,7 +7706,7 @@ msgstr "Apporte-les à Stina."
 #. Said by stina (Stina, a female dolphin who leads the Kornati pod) when this part of the mission is done.
 #: data/missions/pod_kornati_2_fish_for_the_kornati_mothers.tres
 msgid "Four fish, from a stranger. The mothers have asked me who you are. I told them: a friend."
-msgstr "Quatre poissons, de la part d'une étrangère. Les mamans m'ont demandé qui tu es. Je leur ai dit : une amie."
+msgstr "Quatre poissons, de la part {you|d'un étranger|d'une étrangère}. Les mamans m'ont demandé qui tu es. Je leur ai dit : {you|un ami|une amie}."
 
 #. The title of a mission.
 #: data/missions/pod_kornati_2_fish_for_the_kornati_mothers.tres
@@ -7721,7 +7721,7 @@ msgstr "Les mamans de mon groupe nourrissent leurs petits avec leur lait, et pou
 #. What to do now (shown on the screen during the mission).
 #: data/missions/pod_kornati_3_the_kornati_calves.tres
 msgid "Guard the Kornati calves: {chased} of {sharks} sharks chased off."
-msgstr "Protège les petits des Kornati : {chased} requins chassés sur {sharks}."
+msgstr "Protège les petits des Kornati : {chased} {chased|requin chassé|requins chassés} sur {sharks}."
 
 #. Said by stina (Stina, a female dolphin who leads the Kornati pod) when this part of the mission is done.
 #: data/missions/pod_kornati_3_the_kornati_calves.tres
@@ -7776,7 +7776,7 @@ msgstr "Emmène Stina vers le nord jusqu'à la mer de Nona, à l'est de Lošinj.
 #. Said by nona (Nona, a female dolphin, Mira's grandmother) when this part of the mission is done.
 #: data/missions/pod_kornati_5_stina_meets_nona.tres
 msgid "Stina of the Kornati. Welcome. My grandchild talks of nothing but your islands. ...And Stina says: of nothing but you."
-msgstr "Stina des Kornati. Bienvenue. Mon petit-enfant ne parle que de tes îles. … Et Stina dit : que de toi."
+msgstr "Stina des Kornati. Bienvenue. {mira|Mon petit-fils|Ma petite-fille} ne parle que de tes îles. … Et Stina dit : que de toi."
 
 #. The title of a mission.
 #: data/missions/pod_kornati_5_stina_meets_nona.tres
@@ -7786,22 +7786,22 @@ msgstr "Stina rencontre Nona"
 #. Said by stina (Stina, a female dolphin who leads the Kornati pod), offering the mission.
 #: data/missions/pod_kornati_5_stina_meets_nona.tres
 msgid "I want to meet the dolphin who raised you. Lead me to Lošinj, {mira}."
-msgstr "Je veux rencontrer le dauphin qui t'a élevée. Emmène-moi à Lošinj, {mira}."
+msgstr "Je veux rencontrer le dauphin qui t'a {you|élevé|élevée}. Emmène-moi à Lošinj, {mira}."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/pod_kornati_6_friend_of_the_kornati.tres
 msgid "Guard the crowns with Zora: {chased} of {sharks} sharks chased off."
-msgstr "Protège les couronnes avec Zora : {chased} requins chassés sur {sharks}."
+msgstr "Protège les couronnes avec Zora : {chased} {chased|requin chassé|requins chassés} sur {sharks}."
 
 #. Said by zora (Zora, a young female dolphin, Stina's daughter) when this part of the mission is done.
 #: data/missions/pod_kornati_6_friend_of_the_kornati.tres
 msgid "I rammed one! From the side, like you showed me! It went away! ...Mama says you are a friend of the Kornati, {mira}, for as long as there are islands."
-msgstr "J'en ai foncé un ! Par le côté, comme tu m'as montré ! Il est parti ! … Maman dit que tu es une amie des Kornati, {mira}, pour aussi longtemps qu'il y aura des îles."
+msgstr "J'en ai foncé un ! Par le côté, comme tu m'as montré ! Il est parti ! … Maman dit que tu es {you|un ami|une amie} des Kornati, {mira}, pour aussi longtemps qu'il y aura des îles."
 
 #. The title of a mission.
 #: data/missions/pod_kornati_6_friend_of_the_kornati.tres
 msgid "Friend of the Kornati"
-msgstr "Amie des Kornati"
+msgstr "{mira|Ami|Amie} des Kornati"
 
 #. Said by stina (Stina, a female dolphin who leads the Kornati pod), offering the mission.
 #: data/missions/pod_kornati_6_friend_of_the_kornati.tres
@@ -7816,7 +7816,7 @@ msgstr "Suis Bonaca autour des îlots de Ravnik et reviens à Stiniva."
 #. Said by bonaca (Bonaca, a female dolphin who leads the pod of the far islands) when this part of the mission is done.
 #: data/missions/pod_vis_1_keep_up_with_bonaca.tres
 msgid "You keep up, and you don't show off. The pod of the far islands will answer your whistle."
-msgstr "Tu suis le rythme, et tu ne fais pas ta maligne. Le groupe des îles lointaines répondra à ton sifflement."
+msgstr "Tu suis le rythme, et tu ne fais pas {you|le malin|ta maligne}. Le groupe des îles lointaines répondra à ton sifflement."
 
 #. The title of a mission.
 #: data/missions/pod_vis_1_keep_up_with_bonaca.tres
@@ -7856,7 +7856,7 @@ msgstr "Les anciens de mon groupe chassent lentement, maintenant. Apporte-leur q
 #. What to do now (shown on the screen during the mission).
 #: data/missions/pod_vis_3_the_vis_calves.tres
 msgid "Guard the calves of Vis: {chased} of {sharks} sharks chased off."
-msgstr "Protège les petits de Vis : {chased} requins chassés sur {sharks}."
+msgstr "Protège les petits de Vis : {chased} {chased|requin chassé|requins chassés} sur {sharks}."
 
 #. Said by bonaca (Bonaca, a female dolphin who leads the pod of the far islands) when this part of the mission is done.
 #: data/missions/pod_vis_3_the_vis_calves.tres
@@ -7901,7 +7901,7 @@ msgstr "Aide Pero à pousser les sardines jusqu'à Stiniva."
 #. Said by pero (Pero, a young male dolphin, Bonaca's son) when this part of the mission is done.
 #: data/missions/pod_vis_5_pero_leads_the_hunt.tres
 msgid "I led it! Well, we led it. Well, you mostly led it. But I led it too! Like you did, when you were small?"
-msgstr "Je l'ai menée ! Enfin, on l'a menée. Enfin, c'est surtout toi qui l'as menée. Mais moi aussi, je l'ai menée ! Comme toi, quand tu étais petite ?"
+msgstr "Je l'ai menée ! Enfin, on l'a menée. Enfin, c'est surtout toi qui l'as menée. Mais moi aussi, je l'ai menée ! Comme toi, quand tu étais {you|petit|petite} ?"
 
 #. Said by pero (Pero, a young male dolphin, Bonaca's son) when this part of the mission is done.
 #: data/missions/pod_vis_5_pero_leads_the_hunt.tres
@@ -8021,7 +8021,7 @@ msgstr "Bienvenue aux Brijuni, petit dauphin. Nage où tu veux."
 #. Said by the character jadra (Jadra, an old female dolphin) when it has no mission for the player.
 #: data/regions/istria/region.tres
 msgid "Nona's grandchild! My whole pod talks of you, {mira}."
-msgstr "Le petit-enfant de Nona ! Tout mon groupe parle de toi, {mira}."
+msgstr "{mira|Le petit-fils|La petite-fille} de Nona ! Tout mon groupe parle de toi, {mira}."
 
 #. The name of a character of the sea (a turtle): a proper name stays as it is.
 #: data/regions/istria/region.tres
@@ -8196,7 +8196,7 @@ msgstr "Stina"
 #. Said by the character stina (Stina, a female dolphin who leads the Kornati pod) when it has no mission for the player.
 #: data/regions/kornati/region.tres data/regions/sibenik/region.tres
 msgid "This is the Kornati pod's water, stranger. Swim softly."
-msgstr "Ici, ce sont les eaux du groupe des Kornati, étrangère. Nage doucement."
+msgstr "Ici, ce sont les eaux du groupe des Kornati, {you|étranger|étrangère}. Nage doucement."
 
 #. Said by the character stina (Stina, a female dolphin who leads the Kornati pod) when it has no mission for the player.
 #: data/regions/kornati/region.tres data/regions/sibenik/region.tres
@@ -8481,7 +8481,7 @@ msgstr "Oki"
 #. Said by the character oki (Oki, a female octopus) when it has no mission for the player.
 #: data/regions/losinj/region.tres
 msgid "Oh! You came gently. Nobody comes gently."
-msgstr "Oh ! Tu es venue doucement. Personne ne vient doucement."
+msgstr "Oh ! Tu es {you|venu|venue} doucement. Personne ne vient doucement."
 
 #. Said by the character oki (Oki, a female octopus) when it has no mission for the player.
 #: data/regions/losinj/region.tres

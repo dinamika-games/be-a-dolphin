@@ -107,7 +107,7 @@ func step(world: World, dt: float) -> void:
             _cheered = world.time
             world.reward(CHEER_XP, 0, "The sailors cheer")
             world.event("cheer", {"at": sailing.position})
-            _tell(world, "", tr('The sailors cheer: "There she is!"'))
+            _tell(world, "", tr('The sailors cheer: "There {she} is!"'))
 
 
 ## Something happened in the world (World.event): a deed the people see.
@@ -164,7 +164,7 @@ func _like(world: World, group: String, amount: int) -> void:
         if group == FISHERMEN:
             _tell(world, "", tr("The fishermen like {mira} now. Swim by their boat!"))
         else:
-            _tell(world, "", tr("The sailors like {mira} now: they cheer when she comes by."))
+            _tell(world, "", tr("The sailors like {mira} now: they cheer when {she} comes by."))
 
 
 func _show_deed(world: World) -> void:
@@ -190,7 +190,11 @@ func _end_show(world: World) -> void:
     world.reward(maxi(SHOW_XP_LEAST, score / 10), 0, "Show")
     world.event("show_over", {"score": score, "best": best_show, "record": record})
     if record:
-        _tell(world, "", tr("What a show! {score} points, {mira}'s best!").format({"score": score}))
+        _tell(
+            world,
+            "",
+            Grammar.format(tr("What a show! {score} points, {mira}'s best!"), {"score": score})
+        )
     else:
         _tell(
             world,

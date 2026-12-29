@@ -183,7 +183,7 @@ func target(world: World, swimmer: Swimmer) -> Vector2:
 func title(world: World) -> String:
     if kind == MISSION:
         return tr(world.runner.by_id(mission_id).title)
-    return tr("Race {number}").format({"number": races})
+    return Grammar.format(tr("Race {number}"), {"number": races})
 
 
 ## The rings to show (ActivityRings): [position, which]: "race" the start
@@ -472,7 +472,13 @@ func _keep_in(world: World) -> void:
                 _turned_at[k] = world.time
                 turned_back += 1
                 world.event("turned_back", {"who": k, "at": swimmer.position})
-                world.remark("", tr(TOO_FAR[k]).format({"region": tr(world.data.title)}), 5.0)
+                world.remark(
+                    "",
+                    Grammar.format(
+                        Grammar.speaking_to(k, TOO_FAR[k]), {"region": tr(world.data.title)}
+                    ),
+                    5.0
+                )
         elif (
             out < -RELEASE
             or swimmer.position.distance_to(swimmer.turn_back_to) < REACHED

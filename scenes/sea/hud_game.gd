@@ -32,7 +32,9 @@ static func draw_header(hud: Hud, world: World) -> void:
     # The wins so far, and each one's rings.
     hud.write(
         at + Vector2(0.0, 76.0),
-        hud.tr("Wins: {first} : {second}").format({"first": game.wins[0], "second": game.wins[1]}),
+        Grammar.format(
+            hud.tr("Wins: {first} : {second}"), {"first": game.wins[0], "second": game.wins[1]}
+        ),
         24,
         Color.WHITE
     )
@@ -41,11 +43,13 @@ static func draw_header(hud: Hud, world: World) -> void:
     var rings := game.courses[game.course].size() - 1
     for k in world.dolphins().size():
         var through := mini(game.next[k] - 1, rings)
-        var line := hud.tr("{name}: ring {through} of {rings}").format(
+        var line := Grammar.format(
+            hud.tr("{name}: ring {through} of {rings}"),
             {"name": names["mira" if k == 0 else "niko"], "through": through, "rings": rings}
         )
         if game.finished[k] >= 0.0:
-            line = hud.tr("{name}: in, {seconds} s").format(
+            line = Grammar.format(
+                hud.tr("{name}: in, {seconds} s"),
                 {"name": names["mira" if k == 0 else "niko"], "seconds": "%.1f" % game.finished[k]}
             )
         hud.write(at + Vector2(0.0, 108.0 + 28.0 * k), line, 22, StartStyle.PLAYER_COLOURS[k])
@@ -91,8 +95,8 @@ static func _draw_result(hud: Hud, world: World) -> void:
     var heading := hud.tr("Well swum, both of you!")
     var colour := Hud.INK
     if game.winner >= 0:
-        heading = hud.tr("{name} wins!").format(
-            {"name": names["mira" if game.winner == 0 else "niko"]}
+        heading = Grammar.format(
+            hud.tr("{name} wins!"), {"name": names["mira" if game.winner == 0 else "niko"]}
         )
         colour = (StartStyle.PLAYER_COLOURS[game.winner] as Color).darkened(0.25)
     hud.draw_string(
@@ -107,11 +111,13 @@ static func _draw_result(hud: Hud, world: World) -> void:
     for k in world.dolphins().size():
         var time := game.finished[k]
         var line := (
-            hud.tr("{name}: {seconds} s").format(
+            Grammar.format(
+                hud.tr("{name}: {seconds} s"),
                 {"name": names["mira" if k == 0 else "niko"], "seconds": "%.1f" % time}
             )
             if time >= 0.0
-            else hud.tr("{name}: still swimming, well done!").format(
+            else Grammar.format(
+                hud.tr("{name}: still swimming, well done!"),
                 {"name": names["mira" if k == 0 else "niko"]}
             )
         )

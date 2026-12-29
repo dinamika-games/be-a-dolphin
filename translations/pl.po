@@ -368,7 +368,7 @@ msgid "The fishermen toss {mira} a fish!"
 msgstr "Rybacy rzucają rybę: {mira} łapie!"
 
 #: scenes/rules/harbour.gd
-msgid "The sailors cheer: \"There she is!\""
+msgid "The sailors cheer: \"There {she} is!\""
 msgstr "Żeglarze wiwatują: „Jest, płynie!”"
 
 #: scenes/rules/harbour.gd
@@ -380,7 +380,7 @@ msgid "The fishermen like {mira} now. Swim by their boat!"
 msgstr "Rybacy cię teraz lubią, {mira}. Podpłyń do ich łodzi!"
 
 #: scenes/rules/harbour.gd
-msgid "The sailors like {mira} now: they cheer when she comes by."
+msgid "The sailors like {mira} now: they cheer when {she} comes by."
 msgstr "Żeglarze cię teraz lubią, {mira}: wiwatują, gdy przepływasz."
 
 #: scenes/rules/harbour.gd
@@ -439,7 +439,7 @@ msgstr "Ktoś znajomy"
 #: scenes/rules/pods.gd
 msgctxt "pod"
 msgid "Welcome"
-msgstr "Miły gość"
+msgstr "Ktoś mile widziany"
 
 #. what another pod thinks of the player (shown as "The cliff pod: Trusted!")
 #: scenes/rules/pods.gd
@@ -505,7 +505,7 @@ msgstr "Maluch"
 #. what the pod calls the player at each step of the reputation (a title, as "Wave rider")
 #: scenes/rules/reputation.gd
 msgid "Little splasher"
-msgstr "Mały chlapuś"
+msgstr "{you|Mały chlapuś|Mała chlapuszka}"
 
 #. what the pod calls the player at each step of the reputation (a title, as "Wave rider")
 #: scenes/rules/reputation.gd
@@ -515,7 +515,7 @@ msgstr "Bystre oko"
 #. what the pod calls the player at each step of the reputation (a title, as "Wave rider")
 #: scenes/rules/reputation.gd
 msgid "Wave rider"
-msgstr "Jeździec fal"
+msgstr "{you|Jeździec|Jeźdźczyni} fal"
 
 #. what the pod calls the player at each step of the reputation (a title, as "Wave rider")
 #: scenes/rules/reputation.gd
@@ -530,7 +530,7 @@ msgstr "Dzielna płetwa"
 #. what the pod calls the player at each step of the reputation (a title, as "Wave rider")
 #: scenes/rules/reputation.gd
 msgid "Cave diver"
-msgstr "Grotołaz"
+msgstr "{you|Grotołaz|Grotołazka}"
 
 #. what the pod calls the player at each step of the reputation (a title, as "Wave rider")
 #: scenes/rules/reputation.gd
@@ -540,7 +540,7 @@ msgstr "Dobry duch zatoki"
 #. what the pod calls the player at each step of the reputation (a title, as "Wave rider")
 #: scenes/rules/reputation.gd
 msgid "Hunter"
-msgstr "Łowca"
+msgstr "{you|Łowca|Łowczyni}"
 
 #. what the pod calls the player at each step of the reputation (a title, as "Wave rider")
 #: scenes/rules/reputation.gd
@@ -550,17 +550,17 @@ msgstr "Postrach rekinów"
 #. what the pod calls the player at each step of the reputation (a title, as "Wave rider")
 #: scenes/rules/reputation.gd
 msgid "Pathfinder"
-msgstr "Tropiciel szlaków"
+msgstr "{you|Tropiciel|Tropicielka} szlaków"
 
 #. what the pod calls the player at each step of the reputation (a title, as "Wave rider")
 #: scenes/rules/reputation.gd
 msgid "Friend of the islands"
-msgstr "Przyjaciel wysp"
+msgstr "{you|Przyjaciel|Przyjaciółka} wysp"
 
 #. what the pod calls the player at each step of the reputation (a title, as "Wave rider")
 #: scenes/rules/reputation.gd
 msgid "Leader of the hunt"
-msgstr "Przewodnik łowów"
+msgstr "{you|Przewodnik|Przewodniczka} łowów"
 
 #. what the pod calls the player at each step of the reputation (a title, as "Wave rider")
 #: scenes/rules/reputation.gd
@@ -576,9 +576,9 @@ msgstr "Serce stada"
 #: scenes/rules/secrets.gd
 msgid "{found} secret of {total} found! What an explorer."
 msgid_plural "{found} secrets of {total} found! What an explorer."
-msgstr[0] "Odkryto {found} sekret z {total}! Ale z ciebie odkrywca."
-msgstr[1] "Odkryto {found} sekrety z {total}! Ale z ciebie odkrywca."
-msgstr[2] "Odkryto {found} sekretów z {total}! Ale z ciebie odkrywca."
+msgstr[0] "Odkryto {found} sekret z {total}! Ale z ciebie {you|odkrywca|odkrywczyni}."
+msgstr[1] "Odkryto {found} sekrety z {total}! Ale z ciebie {you|odkrywca|odkrywczyni}."
+msgstr[2] "Odkryto {found} sekretów z {total}! Ale z ciebie {you|odkrywca|odkrywczyni}."
 
 #: scenes/rules/session.gd
 msgid "Mira"
@@ -635,11 +635,11 @@ msgstr "Au! {mira} ucieka do cichej zatoczki."
 
 #: scenes/rules/talk.gd
 msgid "Level {level}! {niko} is faster and more agile. Pick what to learn:"
-msgstr "Poziom {level}! {niko} jest szybszy i zwinniejszy. Wybierz, czego się nauczyć:"
+msgstr "Poziom {level}! {niko} jest {niko|szybszy i zwinniejszy|szybsza i zwinniejsza}. Wybierz, czego się nauczyć:"
 
 #: scenes/rules/talk.gd
 msgid "Level {level}! {mira} is faster and more agile. Pick what to learn:"
-msgstr "Poziom {level}! {mira} jest szybsza i zwinniejsza. Wybierz, czego się nauczyć:"
+msgstr "Poziom {level}! {mira} jest {mira|szybszy i zwinniejszy|szybsza i zwinniejsza}. Wybierz, czego się nauczyć:"
 
 #. what a town thinks of the player (shown as "Rovinj: Liked!")
 #: scenes/rules/townsfolk.gd
@@ -793,7 +793,7 @@ msgstr "Lopud"
 #. the name of a Croatian town (keep it as it is, unless your language has its own well-known name for it)
 #: scenes/rules/townsfolk.gd
 msgid "Dubrovnik"
-msgstr "Dubrownik"
+msgstr "Dubrovnik"
 
 #. the name of a Croatian town (keep it as it is, unless your language has its own well-known name for it)
 #: scenes/rules/townsfolk.gd
@@ -1315,7 +1315,7 @@ msgstr "{name}: w środku, {seconds} s"
 
 #: scenes/sea/hud_game.gd
 msgid "Through the rings, in your colour!"
-msgstr "Przez obręcze w twoim kolorze!"
+msgstr "Przez obręcze w swoim kolorze!"
 
 #: scenes/sea/hud_game.gd
 msgid "{name} wins!"
@@ -1727,7 +1727,7 @@ msgstr "Moja łąka! Trawa morska jest tak zielona jak wtedy, gdy byłam młoda.
 #. Said by kora (Kora, an old female loggerhead turtle) when this part of the mission is done.
 #: data/missions/05_koras_meadow.tres
 msgid "Thank you, young one. Come and visit me here."
-msgstr "Dziękuję, młody delfinie. Odwiedzaj mnie tutaj."
+msgstr "Dziękuję, {you|młody delfinie|młoda delfinko}. Odwiedzaj mnie tutaj."
 
 #. The title of a mission.
 #: data/missions/05_koras_meadow.tres
@@ -1737,7 +1737,7 @@ msgstr "Łąka Kory"
 #. Said by kora (Kora, an old female loggerhead turtle), offering the mission.
 #: data/missions/05_koras_meadow.tres
 msgid "Young dolphin, my eyes are old."
-msgstr "Młody delfinie, moje oczy są już stare."
+msgstr "{you|Młody delfinie|Młoda delfinko}, moje oczy są już stare."
 
 #. Said by kora (Kora, an old female loggerhead turtle), offering the mission.
 #: data/missions/05_koras_meadow.tres
@@ -1808,7 +1808,7 @@ msgstr "Żółta łódź"
 #. Said by yellow_boat (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
 #: data/missions/07_the_yellow_boat.tres
 msgid "Hello, young dolphin! We count the dolphins of Lošinj and photograph their fins."
-msgstr "Cześć, młody delfinie! Liczymy delfiny z Lošinja i fotografujemy ich płetwy."
+msgstr "Cześć, {you|młody delfinie|młoda delfinko}! Liczymy delfiny z Lošinja i fotografujemy ich płetwy."
 
 #. Said by yellow_boat (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
 #: data/missions/07_the_yellow_boat.tres
@@ -2073,7 +2073,7 @@ msgstr "Znajdź Stinę, przywódczynię stada z Kornati: nasłuchuj jej gwizdu."
 #. Said by stina (Stina, a female dolphin who leads the Kornati pod) when this part of the mission is done.
 #: data/missions/16_the_long_swim_south.tres
 msgid "A dolphin from Lošinj, alone, so far south? Then the gulls were right, and the whole sea is talking about our empty bay."
-msgstr "Delfin z Lošinja, sam, tak daleko na południu? W takim razie mewy miały rację i całe morze mówi o naszej pustej zatoce."
+msgstr "{you|Delfin|Delfinka} z Lošinja, {you|sam|sama}, tak daleko na południu? W takim razie mewy miały rację i całe morze mówi o naszej pustej zatoce."
 
 #. Said by stina (Stina, a female dolphin who leads the Kornati pod) when this part of the mission is done.
 #: data/missions/16_the_long_swim_south.tres
@@ -2148,7 +2148,7 @@ msgstr "Znajdź starego Kirnję w szczelinach klifów."
 #. Said by kirnja (Kirnja, an old male grouper) when this part of the mission is done.
 #: data/missions/18_old_kirnja.tres
 msgid "Hrrm. A dolphin who asks before {she} eats. The fish? They went south, little one. Every shoal, through the Kornati. Something turned them back at the door."
-msgstr "Hrrm. Delfin, który pyta, zanim zje. Ryby? Popłynęły na południe, maluchu. Każda ławica, przez Kornati. Coś zawróciło je w drzwiach."
+msgstr "Hrrm. {you|Delfin, który|Delfinka, która} pyta, zanim zje. Ryby? Popłynęły na południe, maluchu. Każda ławica, przez Kornati. Coś zawróciło je w drzwiach."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/18_old_kirnja.tres
@@ -2198,7 +2198,7 @@ msgstr "Płyń obok zielonej łodzi: jeszcze {seconds} s."
 #. Said by ranger_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/19_the_green_boat.tres
 msgid "There it is, your nick! The yellow boat has it in their book too. You are the first dolphin in both."
-msgstr "Jest, twoje nacięcie! Żółta łódź też ma je w swojej książce. Jesteś pierwszym delfinem w obu."
+msgstr "Jest, twoje nacięcie! Żółta łódź też ma je w swojej książce. Jesteś {you|pierwszym delfinem|pierwszą delfinką} w obu."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/19_the_green_boat.tres
@@ -2434,7 +2434,7 @@ msgstr "Dziś jest święto w Sali! Łodzie ścigają się od portu do przesmyku
 #. Said by sime (Šime, an old fisherman (a man)), offering the mission.
 #: data/missions/25_the_race_of_sali.tres
 msgid "Swim beside my boat in the race, dolphin. With a dolphin beside it, a boat can't lose!"
-msgstr "Płyń obok mojej łodzi w regatach, delfinie. Z delfinem u boku łódź nie może przegrać!"
+msgstr "Płyń obok mojej łodzi w regatach, {you|delfinie|delfinko}. Z delfinem u boku łódź nie może przegrać!"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/26_zoras_salt_lake.tres
@@ -2479,7 +2479,7 @@ msgstr "Znajdź młodą żółwicę Ladę koło Piškery."
 #. Said by lada (Lada, a young female loggerhead turtle) when this part of the mission is done.
 #: data/missions/27_lada_the_young_turtle.tres
 msgid "Are you the dolphin Kora sent? There's no seagrass here, only stone!"
-msgstr "Jesteś delfinem, którego przysłała Kora? Tu nie ma trawy morskiej, tylko kamienie!"
+msgstr "To ciebie przysłała Kora? Tu nie ma trawy morskiej, tylko kamienie!"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/27_lada_the_young_turtle.tres
@@ -2785,7 +2785,7 @@ msgstr "Zanieś go poławiaczom gąbek."
 #. Said by krapanj_divers (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/34_the_sponge_divers.tres
 msgid "Grandfather's helmet! Thank you, dolphin. If ever you need divers, you call us. Divers help those who help."
-msgstr "Hełm dziadka! Dziękujemy, delfinie. Jeśli kiedyś będziesz potrzebować nurków, zawołaj nas. Nurkowie pomagają tym, którzy pomagają."
+msgstr "Hełm dziadka! Dziękujemy, {you|delfinie|delfinko}. Jeśli kiedyś będziesz potrzebować nurków, zawołaj nas. Nurkowie pomagają tym, którzy pomagają."
 
 #. The title of a mission.
 #: data/missions/34_the_sponge_divers.tres
@@ -3015,7 +3015,7 @@ msgstr "Powiedz Vrance, że Lada jest bezpieczna."
 #. Said by vranka (Vranka, a female shag) when this part of the mission is done.
 #: data/missions/40_the_shags_watch.tres
 msgid "Safe! The shags see everything, little dolphin. Now we watch the net until it's gone."
-msgstr "Bezpieczna! Kormorany widzą wszystko, mały delfinie. Teraz pilnujemy sieci, aż zniknie."
+msgstr "Bezpieczna! Kormorany widzą wszystko, {you|mały delfinie|mała delfinko}. Teraz pilnujemy sieci, aż zniknie."
 
 #. The title of a mission.
 #: data/missions/40_the_shags_watch.tres
@@ -3160,7 +3160,7 @@ msgstr "Znajdź delfina pręgowanego za południowym przylądkiem."
 #. Said by val (Val, a young male striped dolphin) when this part of the mission is done.
 #: data/missions/45_a_stranger_in_the_bay.tres
 msgid "Hello? You're not my family. You're... bigger. And grey. Where am I?"
-msgstr "Halo? Nie jesteś z mojej rodziny. Jesteś... większym delfinem. I to szarym. Gdzie ja jestem?"
+msgstr "Halo? Nie jesteś z mojej rodziny. Jesteś... {you|większy|większa}. I {you|szary|szara}. Gdzie ja jestem?"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/45_a_stranger_in_the_bay.tres
@@ -3200,7 +3200,7 @@ msgstr "Zanieś je Valowi."
 #. Said by val (Val, a young male striped dolphin) when this part of the mission is done.
 #: data/missions/46_val_is_hungry.tres
 msgid "Sardines! At home we eat the little squid that come up at night. These are good too. Thank you, big grey dolphin."
-msgstr "Sardynki! W domu jemy małe kałamarnice, które wypływają nocą. Te też są dobre. Dziękuję, wielki szary delfinie."
+msgstr "Sardynki! W domu jemy małe kałamarnice, które wypływają nocą. Te też są dobre. Dziękuję, {you|wielki szary delfinie|wielka szara delfinko}."
 
 #. The title of a mission.
 #: data/missions/46_val_is_hungry.tres
@@ -3310,7 +3310,7 @@ msgstr "Znajdź przywódczynię stada z dalekich wysp koło Stinivy."
 #. Said by bonaca (Bonaca, a female dolphin who leads the pod of the far islands) when this part of the mission is done.
 #: data/missions/50_bonaca.tres
 msgid "A grey one from the north, and a striped one from the deep. The sea is full of surprises this summer. I am Bonaca: it means a calm sea."
-msgstr "Szary z północy i pręgowany z głębin. Tego lata morze jest pełne niespodzianek. Jestem Bonaca: to znaczy cisza na morzu."
+msgstr "{you|Szary|Szara} z północy i pręgowany z głębin. Tego lata morze jest pełne niespodzianek. Jestem Bonaca: to znaczy cisza na morzu."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/50_bonaca.tres
@@ -3320,7 +3320,7 @@ msgstr "Zapytaj Bonacę o rodzinę Vala."
 #. Said by bonaca (Bonaca, a female dolphin who leads the pod of the far islands) when this part of the mission is done.
 #: data/missions/50_bonaca.tres
 msgid "The striped ones pass here at the end of every summer, out in the deep. They will come. Stay with us until then, both of you."
-msgstr "Pręgowane przepływają tędy pod koniec każdego lata, daleko na głębinie. Przypłyną. Zostańcie z nami do tego czasu, oboje."
+msgstr "Pręgowane przepływają tędy pod koniec każdego lata, daleko na głębinie. Przypłyną. Zostańcie z nami do tego czasu, {you|obaj|oboje}."
 
 #. The title of a mission.
 #. The name of a character of the sea (a dolphin): a proper name stays as it is.
@@ -3331,7 +3331,7 @@ msgstr "Bonaca"
 #. Said by komiza_falkusa (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
 #: data/missions/50_bonaca.tres
 msgid "Your kind lives here too, dolphin: a pod of grey ones like you. They rest in the cove of Stiniva, behind the cliffs. Their leader is old and wise."
-msgstr "Tu też żyją twoi krewni, delfinie: stado szarych, takich jak ty. Odpoczywają w zatoczce Stiniva, za klifami. Ich przywódczyni jest stara i mądra."
+msgstr "Tu też żyją twoi krewni, {you|delfinie|delfinko}: stado szarych, takich jak ty. Odpoczywają w zatoczce Stiniva, za klifami. Ich przywódczyni jest stara i mądra."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/51_the_blue_cave.tres
@@ -3361,7 +3361,7 @@ msgstr "Błękitna Grota"
 #. Said by cave_boat (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
 #: data/missions/51_the_blue_cave.tres
 msgid "Have you seen the Blue Cave of Biševo, dolphin? At noon the sun shines into it through a hole under the water, and everything glows blue."
-msgstr "Znasz Błękitną Grotę na Biševie, delfinie? W południe słońce świeci do niej przez dziurę pod wodą i wszystko jarzy się na niebiesko."
+msgstr "Znasz Błękitną Grotę na Biševie, {you|delfinie|delfinko}? W południe słońce świeci do niej przez dziurę pod wodą i wszystko jarzy się na niebiesko."
 
 #. Said by cave_boat (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
 #: data/missions/51_the_blue_cave.tres
@@ -3636,7 +3636,7 @@ msgstr "Zaprowadź Vala do jego rodziny."
 #. Said by val_pod (Val's family, striped dolphins (several; we)) when this part of the mission is done.
 #: data/missions/59_vals_family.tres
 msgid "Thank you, grey one. Striped dolphins do not forget."
-msgstr "Dziękujemy, szary delfinie. Delfiny pręgowane nie zapominają."
+msgstr "Dziękujemy, {you|szary delfinie|szara delfinko}. Delfiny pręgowane nie zapominają."
 
 #. An answer the player picks with an elbow (short, a few words).
 #: data/missions/59_vals_family.tres
@@ -3889,7 +3889,7 @@ msgstr "Pero płynie za statkami"
 #. Said by bonaca (Bonaca, a female dolphin who leads the pod of the far islands), offering the mission.
 #: data/missions/65_pero_follows_the_ships.tres
 msgid "Pero swam after the great white ships, the ones as tall as towns. They sail south-east, to Dubrovnik. He wants to see where they go."
-msgstr "Pero popłynął za wielkimi białymi statkami, tymi wysokimi jak miasta. Płyną na południowy wschód, do Dubrownika. Chce zobaczyć, dokąd płyną."
+msgstr "Pero popłynął za wielkimi białymi statkami, tymi wysokimi jak miasta. Płyną na południowy wschód, do Dubrovnika. Chce zobaczyć, dokąd płyną."
 
 #. Said by bonaca (Bonaca, a female dolphin who leads the pod of the far islands), offering the mission.
 #: data/missions/65_pero_follows_the_ships.tres
@@ -4026,7 +4026,7 @@ msgstr "Karaka"
 #. Said by carrack (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
 #: data/missions/69_the_carrack.tres
 msgid "Ahoy! This is a copy of the old ships of Dubrovnik: carracks. Five hundred years ago they sailed the whole Mediterranean."
-msgstr "Ahoj! To kopia starych statków z Dubrownika: karak. Pięćset lat temu pływały po całym Morzu Śródziemnym."
+msgstr "Ahoj! To kopia starych statków z Dubrovnika: karak. Pięćset lat temu pływały po całym Morzu Śródziemnym."
 
 #. Said by carrack (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
 #: data/missions/69_the_carrack.tres
@@ -4056,7 +4056,7 @@ msgstr "Kajaki pod murami"
 #. Said by kayak_group (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
 #: data/missions/70_the_kayaks_under_the_walls.tres
 msgid "We paddle round the walls of Dubrovnik today. A paddle slipped out of a girl's hands under the fortress of Lovrijenac, and the current takes it away."
-msgstr "Dziś płyniemy kajakami dookoła murów Dubrownika. Pod twierdzą Lovrijenac pewnej dziewczynce wyślizgnęło się wiosło, a prąd je porywa."
+msgstr "Dziś płyniemy kajakami dookoła murów Dubrovnika. Pod twierdzą Lovrijenac pewnej dziewczynce wyślizgnęło się wiosło, a prąd je porywa."
 
 #. Said by kayak_group (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
 #: data/missions/70_the_kayaks_under_the_walls.tres
@@ -4081,7 +4081,7 @@ msgstr "Wyprowadź Pero z portu na Lokrum. Uważaj na statki!"
 #. Said by harbour_pilot (the harbour pilot, a person (gender not given: avoid gendered forms, else masculine)) when this part of the mission is done.
 #: data/missions/71_pero_in_the_harbour.tres
 msgid "Out, and not a scratch! Don't let him do that again, dolphin."
-msgstr "Wypłynął i ani jednego zadrapania! Nie pozwól mu tego więcej robić, delfinie."
+msgstr "Wypłynął i ani jednego zadrapania! Nie pozwól mu tego więcej robić, {you|delfinie|delfinko}."
 
 #. The title of a mission.
 #: data/missions/71_pero_in_the_harbour.tres
@@ -4186,12 +4186,12 @@ msgstr "Posłuchaj, jak wiwatują na murach. Prowadzisz delfiny, które znasz do
 #. The title of a mission.
 #: data/missions/74_the_walls_of_dubrovnik.tres
 msgid "The walls of Dubrovnik"
-msgstr "Mury Dubrownika"
+msgstr "Mury Dubrovnika"
 
 #. Said by bonaca (Bonaca, a female dolphin who leads the pod of the far islands), offering the mission.
 #: data/missions/74_the_walls_of_dubrovnik.tres
 msgid "My pod came to fetch Pero. And the dolphins of Dubrovnik want to meet the one who brought him out of the port."
-msgstr "Moje stado przypłynęło po Pero. A delfiny z Dubrownika chcą poznać delfina, który wyprowadził go z portu."
+msgstr "Moje stado przypłynęło po Pero. A delfiny z Dubrovnika chcą poznać {you|delfina, który wyprowadził|delfinkę, która wyprowadziła} go z portu."
 
 #. Said by bonaca (Bonaca, a female dolphin who leads the pod of the far islands), offering the mission.
 #: data/missions/74_the_walls_of_dubrovnik.tres
@@ -4496,7 +4496,7 @@ msgstr "Letnia droga"
 #. Said by nona (Nona, a female dolphin, Mira's grandmother), offering the mission.
 #: data/missions/82_the_summer_route.tres
 msgid "You lead now. The first thing a leader decides: where does the pod spend the summer?"
-msgstr "Teraz ty prowadzisz. Pierwsza rzecz, o której decyduje przywódca: gdzie stado spędzi lato?"
+msgstr "Teraz ty prowadzisz. Pierwsza rzecz, o której decyduje {you|przywódca|przywódczyni}: gdzie stado spędzi lato?"
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother), offering the mission.
 #: data/missions/82_the_summer_route.tres
@@ -4576,7 +4576,7 @@ msgstr "Mój wnuk wychylił się za bardzo, żeby pomachać ci w przesmyku, i pl
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_a_show_for_mali_losinj.tres
 msgid "Leap for the people on the beach of Čikat: {count} leaps."
-msgstr "Skacz dla ludzi na plaży Čikat: skoki: {count}."
+msgstr "Skacz dla ludzi na plaży Čikat: {count} {count|skok|skoki|skoków}."
 
 #. Said by divers (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_a_show_for_mali_losinj.tres
@@ -4601,12 +4601,12 @@ msgstr "Poskaczesz dla nich? Veli Lošinj też chce cię na swoje święto: moż
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_a_show_for_veli_losinj.tres
 msgid "Leap for the people of Veli Lošinj in the bay of Rovenska: {count} leaps."
-msgstr "Skacz dla ludzi z Velego Lošinja w zatoce Rovenska: skoki: {count}."
+msgstr "Skacz dla ludzi z Velego Lošinja w zatoce Rovenska: {count} {count|skok|skoki|skoków}."
 
 #. Said by yellow_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_a_show_for_veli_losinj.tres
 msgid "The old harbour cheered! Veli Lošinj says you are its dolphin now."
-msgstr "Stary port wiwatował! Veli Lošinj mówi, że jesteś teraz jego delfinem."
+msgstr "Stary port wiwatował! Veli Lošinj mówi, że jesteś teraz {you|jego delfinem|jego delfinką}."
 
 #. The title of a mission.
 #: data/missions/errand_a_show_for_veli_losinj.tres
@@ -4651,7 +4651,7 @@ msgstr "Pływaki Bepa"
 #. Said by bepo (Bepo, a fisherman (a man)), offering the mission.
 #: data/missions/errand_bepos_floats.tres
 msgid "Ahoy, little dolphin! I am Bepo, the fisherman of Banjole."
-msgstr "Ahoj, mały delfinie! Jestem Bepo, rybak z Banjole."
+msgstr "Ahoj, {you|mały delfinie|mała delfinko}! Jestem Bepo, rybak z Banjole."
 
 #. Said by bepo (Bepo, a fisherman (a man)), offering the mission.
 #: data/missions/errand_bepos_floats.tres
@@ -4776,7 +4776,7 @@ msgstr "Delfiny w Grebaštici"
 #. Said by nina (Nina, a girl who fishes with her grandfather), offering the mission.
 #: data/missions/errand_dolphins_in_grebastica.tres
 msgid "Hello, dolphin! I'm Nina. Grandpa and I are fishing here, before our bay. Our village is Grebaštica, at the end of that long bay."
-msgstr "Cześć, delfinie! Jestem Nina. Łowimy tu z dziadkiem ryby, przed naszą zatoką. Nasza wieś to Grebaštica, na końcu tej długiej zatoki."
+msgstr "Cześć, {you|delfinie|delfinko}! Jestem Nina. Łowimy tu z dziadkiem ryby, przed naszą zatoką. Nasza wieś to Grebaštica, na końcu tej długiej zatoki."
 
 #. Said by nina (Nina, a girl who fishes with her grandfather), offering the mission.
 #: data/missions/errand_dolphins_in_grebastica.tres
@@ -5016,7 +5016,7 @@ msgstr "Zaprowadź Korę do meduz w kanale."
 #. Said by kora (Kora, an old female loggerhead turtle) when this part of the mission is done.
 #: data/missions/errand_jellyfish_for_kora.tres
 msgid "Delicious. And the fewer there are, the fewer will sting you, young one."
-msgstr "Pyszne. A im mniej ich jest, tym mniej cię poparzy, młody delfinie."
+msgstr "Pyszne. A im mniej ich jest, tym mniej cię poparzy, {you|młody delfinie|młoda delfinko}."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_jellyfish_for_kora.tres
@@ -5246,7 +5246,7 @@ msgstr "Zanieś je strażnikom parku."
 #. Said by mljet_rangers (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_litter_of_pomena.tres
 msgid "Thank you, park ranger {mira}!"
-msgstr "Dziękujemy, {mira}! Prawdziwy z ciebie strażnik parku!"
+msgstr "Dziękujemy, {mira}! {you|Prawdziwy|Prawdziwa} z ciebie {you|strażnik|strażniczka} parku!"
 
 #. The title of a mission.
 #: data/missions/errand_litter_of_pomena.tres
@@ -5301,7 +5301,7 @@ msgstr "Zanieś je przewoźnikom."
 #. Said by cave_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_litter_of_stiniva.tres
 msgid "We'll take it to the port. The cove is clean again, dolphin."
-msgstr "Zawieziemy to do portu. Zatoczka znowu jest czysta, delfinie."
+msgstr "Zawieziemy to do portu. Zatoczka znowu jest czysta, {you|delfinie|delfinko}."
 
 #. The title of a mission.
 #: data/missions/errand_litter_of_stiniva.tres
@@ -5656,7 +5656,7 @@ msgstr "Zanieś jedną Maestralowi."
 #. Said by maestral (Maestral, an old male dolphin) when this part of the mission is done.
 #: data/missions/errand_round_the_islets_with_maestral.tres
 msgid "Ha! Not bad for a visitor. In the old days the people of Korčula danced with swords in the square, the Moreška. You swim like one of their dancers."
-msgstr "Ha! Nieźle jak na gościa. Dawniej ludzie z Korčuli tańczyli na placu z mieczami: to Moreška. Pływasz jak jeden z ich tancerzy."
+msgstr "Ha! Nieźle jak na kogoś nietutejszego. Dawniej ludzie z Korčuli tańczyli na placu z mieczami: to Moreška. Pływasz jak jeden z ich tancerzy."
 
 #. The title of a mission.
 #: data/missions/errand_round_the_islets_with_maestral.tres
@@ -5811,7 +5811,7 @@ msgstr "Zanieś to Šimemu."
 #. Said by sime (Šime, an old fisherman (a man)) when this part of the mission is done.
 #: data/missions/errand_simes_shelter.tres
 msgid "Thank you. When I was a boy, these islands were full of fish. I hope you find out where they went, dolphin."
-msgstr "Dziękuję. Kiedy byłem chłopcem, te wyspy były pełne ryb. Mam nadzieję, że odkryjesz, dokąd popłynęły, delfinie."
+msgstr "Dziękuję. Kiedy byłem chłopcem, te wyspy były pełne ryb. Mam nadzieję, że odkryjesz, dokąd popłynęły, {you|delfinie|delfinko}."
 
 #. The title of a mission.
 #: data/missions/errand_simes_shelter.tres
@@ -6021,7 +6021,7 @@ msgstr "Zanieś go z powrotem na karakę."
 #. Said by carrack (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_the_carracks_compass.tres
 msgid "Its needle points north again. Towards your home, dolphin."
-msgstr "Jego igła znowu wskazuje północ. W stronę twojego domu, delfinie."
+msgstr "Jego igła znowu wskazuje północ. W stronę twojego domu, {you|delfinie|delfinko}."
 
 #. The title of a mission.
 #: data/missions/errand_the_carracks_compass.tres
@@ -6111,7 +6111,7 @@ msgstr "Jelenie z Badiji"
 #. Said by kate (Kate, a girl rowing with her grandmother), offering the mission.
 #: data/missions/errand_the_deer_of_badija.tres
 msgid "Hello, dolphin! I'm Kate. Grandma and I are rowing to Badija, the island with the old monastery."
-msgstr "Cześć, delfinie! Jestem Kate. Płyniemy z babcią łódką na Badiję, wyspę ze starym klasztorem."
+msgstr "Cześć, {you|delfinie|delfinko}! Jestem Kate. Płyniemy z babcią łódką na Badiję, wyspę ze starym klasztorem."
 
 #. Said by kate (Kate, a girl rowing with her grandmother), offering the mission.
 #: data/missions/errand_the_deer_of_badija.tres
@@ -6318,7 +6318,7 @@ msgstr "Znajdź delfina, który gwiżdże w kanale Pelješac."
 #. Said by maestral (Maestral, an old male dolphin) when this part of the mission is done.
 #: data/missions/errand_the_island_between.tres
 msgid "A visitor from the north? I am Maestral. I am named after the wind that blows down this channel every summer afternoon."
-msgstr "Gość z północy? Jestem Maestral. Mam imię po wietrze, który każdego letniego popołudnia wieje przez ten kanał."
+msgstr "{you|Gość|Gościni} z północy? Jestem Maestral. Mam imię po wietrze, który każdego letniego popołudnia wieje przez ten kanał."
 
 #. Said by maestral (Maestral, an old male dolphin) when this part of the mission is done.
 #: data/missions/errand_the_island_between.tres
@@ -6473,7 +6473,7 @@ msgstr "Poproś mewę ze starego portu, żeby zaniosła wiadomość od Muriny na
 #. Said by gull (the gull, a female gull) when this part of the mission is done.
 #: data/missions/errand_the_moray_of_the_walls.tres
 msgid "To Lošinj? I'll be there before you, dolphin. Teeth, yes. Jegi will laugh."
-msgstr "Na Lošinj? Będę tam przed tobą, delfinie. Zęby, tak. Jegi się uśmieje."
+msgstr "Na Lošinj? Będę tam przed tobą, {you|delfinie|delfinko}. Zęby, tak. Jegi się uśmieje."
 
 #. The title of a mission.
 #: data/missions/errand_the_moray_of_the_walls.tres
@@ -6483,12 +6483,12 @@ msgstr "Murena spod murów"
 #. Said by murina (Murina, an old female moray eel), offering the mission.
 #: data/missions/errand_the_moray_of_the_walls.tres
 msgid "A dolphin from the north? Do you know Jegi, the old conger of Lošinj? We were young together, in the same wreck, long ago."
-msgstr "Delfin z północy? Znasz Jegi, starego kongiera z Lošinja? Dawno temu byłyśmy razem młode, w tym samym wraku."
+msgstr "{you|Delfin|Delfinka} z północy? Znasz Jegi, starego kongiera z Lošinja? Dawno temu byłyśmy razem młode, w tym samym wraku."
 
 #. Said by murina (Murina, an old female moray eel), offering the mission.
 #: data/missions/errand_the_moray_of_the_walls.tres
 msgid "The gull of the old harbour flies north. Ask her to tell Jegi: Murina of Dubrovnik still has all her teeth."
-msgstr "Mewa ze starego portu leci na północ. Poproś ją, żeby powiedziała Jegi: Murina z Dubrownika wciąż ma wszystkie zęby."
+msgstr "Mewa ze starego portu leci na północ. Poproś ją, żeby powiedziała Jegi: Murina z Dubrovnika wciąż ma wszystkie zęby."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_the_mussels_of_lim.tres
@@ -6523,7 +6523,7 @@ msgstr "Zanieś śmieci strażnikom parku."
 #. Said by rangers (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_the_rangers_litter_patrol.tres
 msgid "Four pieces fewer! Thank you, ranger {mira}."
-msgstr "O cztery kawałki mniej! Dziękujemy, {mira}! Prawdziwy z ciebie strażnik!"
+msgstr "O cztery kawałki mniej! Dziękujemy, {mira}! {you|Prawdziwy|Prawdziwa} z ciebie {you|strażnik|strażniczka}!"
 
 #. The title of a mission.
 #: data/missions/errand_the_rangers_litter_patrol.tres
@@ -6558,7 +6558,7 @@ msgstr "Żeglarz ze sztormu"
 #. Said by sailing_kornati (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
 #: data/missions/errand_the_sailor_from_the_storm.tres
 msgid "Dolphin! A gust knocked our friend into the water when you passed with the calves! He has his life jacket on, but the waves carry him away from us."
-msgstr "Delfinie! Gdy maluchy płynęły z tobą obok nas, podmuch wiatru zrzucił naszego przyjaciela do wody! Ma kamizelkę ratunkową, ale fale niosą go od nas."
+msgstr "{you|Delfinie|Delfinko}! Gdy maluchy płynęły z tobą obok nas, podmuch wiatru zrzucił naszego przyjaciela do wody! Ma kamizelkę ratunkową, ale fale niosą go od nas."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_the_sea_microphone.tres
@@ -6658,7 +6658,7 @@ msgstr "Skacz z rodziną Vala!"
 #. Said by val_pod (Val's family, striped dolphins (several; we)) when this part of the mission is done.
 #: data/missions/errand_the_striped_ones_visit.tres
 msgid "A grey one who leaps like a striped one. Come and leap with us whenever you like."
-msgstr "Szary, który skacze jak pręgowany. Przypływaj skakać z nami, kiedy tylko chcesz."
+msgstr "{you|Szary, który|Szara, która} skacze jak pręgowany. Przypływaj skakać z nami, kiedy tylko chcesz."
 
 #. The title of a mission.
 #: data/missions/errand_the_striped_ones_visit.tres
@@ -6750,7 +6750,7 @@ msgstr "Szpital dla żółwi"
 #. Said by turtle_hospital (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
 #: data/missions/errand_the_turtle_hospital.tres
 msgid "Hello, dolphin! We care for sick sea turtles here, by the old fort. This is Perla. She swallowed a fishing hook, and now she is well again."
-msgstr "Cześć, delfinie! Tutaj, przy starym forcie, leczymy chore żółwie morskie. To jest Perla. Połknęła haczyk, a teraz jest już zdrowa."
+msgstr "Cześć, {you|delfinie|delfinko}! Tutaj, przy starym forcie, leczymy chore żółwie morskie. To jest Perla. Połknęła haczyk, a teraz jest już zdrowa."
 
 #. Said by turtle_hospital (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
 #: data/missions/errand_the_turtle_hospital.tres
@@ -6790,7 +6790,7 @@ msgstr "Żółwica z Proizdu"
 #. Said by vela_luka_fisher (Ante, an old fisherman (a man)), offering the mission.
 #: data/missions/errand_the_turtle_of_proizd.tres
 msgid "Dolphin! I am Ante, I have fished out of Vela Luka for sixty years."
-msgstr "Delfinie! Jestem Ante, od sześćdziesięciu lat łowię ryby w Veli Luce."
+msgstr "{you|Delfinie|Delfinko}! Jestem Ante, od sześćdziesięciu lat łowię ryby w Veli Luce."
 
 #. Said by vela_luka_fisher (Ante, an old fisherman (a man)), offering the mission.
 #: data/missions/errand_the_turtle_of_proizd.tres
@@ -6880,7 +6880,7 @@ msgstr "Żółta kaczuszka"
 #. Said by sailing_3 (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
 #: data/missions/errand_the_yellow_duck.tres
 msgid "Hello, dolphin! Our little one dropped her duck overboard, and now she won't stop crying."
-msgstr "Cześć, delfinie! Nasza mała upuściła kaczuszkę za burtę i teraz nie przestaje płakać."
+msgstr "Cześć, {you|delfinie|delfinko}! Nasza mała upuściła kaczuszkę za burtę i teraz nie przestaje płakać."
 
 #. Said by sailing_3 (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
 #: data/missions/errand_the_yellow_duck.tres
@@ -7030,7 +7030,7 @@ msgstr "Przyprowadź maluchy z trzech stad na łąkę Kory: {called} z {groups}.
 #. Said by kora (Kora, an old female loggerhead turtle) when this part of the mission is done.
 #: data/missions/pod_all_3_the_peace_of_the_pods.tres
 msgid "...and so the three pods became friends again, because one young dolphin swam to all of them. Now you know. Never forget it, little ones."
-msgstr "...i tak trzy stada znowu się zaprzyjaźniły, bo jeden młody delfin popłynął do nich wszystkich. Teraz już wiecie. Nigdy tego nie zapominajcie, maluchy."
+msgstr "...i tak trzy stada znowu się zaprzyjaźniły, bo {you|jeden młody delfin popłynął|jedna młoda delfinka popłynęła} do nich wszystkich. Teraz już wiecie. Nigdy tego nie zapominajcie, maluchy."
 
 #. The title of a mission.
 #: data/missions/pod_all_3_the_peace_of_the_pods.tres
@@ -7040,7 +7040,7 @@ msgstr "Pokój stad"
 #. Said by kora (Kora, an old female loggerhead turtle), offering the mission.
 #: data/missions/pod_all_3_the_peace_of_the_pods.tres
 msgid "Young one, the calves of the three pods have never heard the whole story. Of the winter, of the net, of Mali, and of what you did."
-msgstr "Młody delfinie, maluchy z trzech stad nigdy nie słyszały całej historii. O zimie, o sieci, o Malim i o tym, co zrobił pewien młody delfin."
+msgstr "{you|Młody delfinie|Młoda delfinko}, maluchy z trzech stad nigdy nie słyszały całej historii. O zimie, o sieci, o Malim i o tym, co {you|zrobiłeś|zrobiłaś}."
 
 #. Said by kora (Kora, an old female loggerhead turtle), offering the mission.
 #: data/missions/pod_all_3_the_peace_of_the_pods.tres
@@ -7140,7 +7140,7 @@ msgstr "Teraz sardynek znowu jest mało, a stado spod klifu i dalekie stado obwi
 #. Said by nona (Nona, a female dolphin, Mira's grandmother), offering the mission.
 #: data/missions/pod_cliff_1_three_pods.tres
 msgid "You are young, and no part of the old quarrel. Swim to Vela of the cliff pod, by Osor, and listen to her."
-msgstr "Ty jesteś młodym delfinem i nie masz nic wspólnego ze starą kłótnią. Płyń do Veli ze stada spod klifu, koło Osoru, i jej wysłuchaj."
+msgstr "Ty jesteś {you|młody|młoda} i nie masz nic wspólnego ze starą kłótnią. Płyń do Veli ze stada spod klifu, koło Osoru, i jej wysłuchaj."
 
 #. The player's answer that takes the mission (short).
 #: data/missions/pod_cliff_1_three_pods.tres
@@ -7305,7 +7305,7 @@ msgstr "Płyń za Velą wzdłuż klifów zewnętrznego wybrzeża i naucz się pi
 #. Said by vela (Vela, a female dolphin who leads the cliff pod) when this part of the mission is done.
 #: data/missions/pod_cliff_7_the_cliff_pods_gift.tres
 msgid "Now you are of the cliff pod too. You are the first dolphin of two pods since the quarrel."
-msgstr "Teraz ty też należysz do stada spod klifu. Jesteś pierwszym delfinem z dwóch stad od czasu kłótni."
+msgstr "Teraz ty też należysz do stada spod klifu. Jesteś {you|pierwszym delfinem|pierwszą delfinką} z dwóch stad od czasu kłótni."
 
 #. The title of a mission.
 #: data/missions/pod_cliff_7_the_cliff_pods_gift.tres
@@ -7710,7 +7710,7 @@ msgstr "Zanieś je Stinie."
 #. Said by stina (Stina, a female dolphin who leads the Kornati pod) when this part of the mission is done.
 #: data/missions/pod_kornati_2_fish_for_the_kornati_mothers.tres
 msgid "Four fish, from a stranger. The mothers have asked me who you are. I told them: a friend."
-msgstr "Cztery ryby od kogoś obcego. Mamy pytały mnie, kim jesteś. Powiedziałam im: przyjaciółką."
+msgstr "Cztery ryby od kogoś obcego. Mamy pytały mnie, kim jesteś. Powiedziałam im: {you|przyjacielem|przyjaciółką}."
 
 #. The title of a mission.
 #: data/missions/pod_kornati_2_fish_for_the_kornati_mothers.tres
@@ -7800,12 +7800,12 @@ msgstr "Pilnuj koron z Zorą: przegonione rekiny: {chased} z {sharks}."
 #. Said by zora (Zora, a young female dolphin, Stina's daughter) when this part of the mission is done.
 #: data/missions/pod_kornati_6_friend_of_the_kornati.tres
 msgid "I rammed one! From the side, like you showed me! It went away! ...Mama says you are a friend of the Kornati, {mira}, for as long as there are islands."
-msgstr "Uderzyłam jednego! Z boku, tak jak mnie uczysz! Odpłynął! ...Mama mówi, że jesteś przyjaciółką Kornati, {mira}, dopóki są wyspy."
+msgstr "Uderzyłam jednego! Z boku, tak jak mnie uczysz! Odpłynął! ...Mama mówi, że jesteś {you|przyjacielem|przyjaciółką} Kornati, {mira}, dopóki są wyspy."
 
 #. The title of a mission.
 #: data/missions/pod_kornati_6_friend_of_the_kornati.tres
 msgid "Friend of the Kornati"
-msgstr "Przyjaciel Kornati"
+msgstr "{you|Przyjaciel|Przyjaciółka} Kornati"
 
 #. Said by stina (Stina, a female dolphin who leads the Kornati pod), offering the mission.
 #: data/missions/pod_kornati_6_friend_of_the_kornati.tres
@@ -7945,7 +7945,7 @@ msgstr "Murina"
 #. Said by the character murina (Murina, an old female moray eel) when it has no mission for the player.
 #: data/regions/dubrovnik/region.tres
 msgid "Hsss. Mind my teeth, young one."
-msgstr "Sss. Uważaj na moje zęby, młody delfinie."
+msgstr "Sss. Uważaj na moje zęby, {you|młody delfinie|młoda delfinko}."
 
 #. The name of a character of the sea (a gull): a proper name stays as it is.
 #: data/regions/dubrovnik/region.tres data/regions/losinj/region.tres
@@ -8000,7 +8000,7 @@ msgstr "srebrną monetę z Raguzy"
 #. Said when the treasure is brought: a true fact for children.
 #: data/regions/dubrovnik/region.tres
 msgid "Dubrovnik was once a free republic called Ragusa, with its own ships, its own coins and the word Libertas on its flag."
-msgstr "Dubrownik był kiedyś wolną republiką o nazwie Raguza, z własnymi statkami, własnymi monetami i słowem Libertas na fladze."
+msgstr "Dubrovnik był kiedyś wolną republiką o nazwie Raguza, z własnymi statkami, własnymi monetami i słowem Libertas na fladze."
 
 #. The name of a character of the sea (a boat): a proper name stays as it is.
 #: data/regions/dubrovnik/region.tres data/regions/istria/region.tres
@@ -8010,7 +8010,7 @@ msgstr "Łódź do wakeboardu"
 #. The name of a region of the sea (shown on the screen and the route to it).
 #: data/regions/dubrovnik/region.tres
 msgid "Dubrovnik and Mljet"
-msgstr "Dubrownik i Mljet"
+msgstr "Dubrovnik i Mljet"
 
 #. The name of a character of the sea (a dolphin): a proper name stays as it is.
 #: data/regions/istria/region.tres data/regions/losinj/region.tres
@@ -8040,7 +8040,7 @@ msgstr "Haczyka już nie ma i czuję się lekka jak meduza!"
 #. Said by the character turtle_hospital (people on a boat; gender not given: avoid gendered forms, else masculine) when it has no mission for the player.
 #: data/regions/istria/region.tres
 msgid "Hello, dolphin! We care for the sick sea turtles here, in the old fort."
-msgstr "Cześć, delfinie! Tutaj, w starym forcie, leczymy chore żółwie morskie."
+msgstr "Cześć, {you|delfinie|delfinko}! Tutaj, w starym forcie, leczymy chore żółwie morskie."
 
 #. The name of a character of the sea (a boat): a proper name stays as it is.
 #: data/regions/istria/region.tres
@@ -8260,7 +8260,7 @@ msgstr "Vranka"
 #. Said by the character vranka (Vranka, a female shag) when it has no mission for the player.
 #: data/regions/kornati/region.tres
 msgid "Kraa! I dive deeper than you think, dolphin."
-msgstr "Kraa! Nurkuję głębiej, niż myślisz, delfinie."
+msgstr "Kraa! Nurkuję głębiej, niż myślisz, {you|delfinie|delfinko}."
 
 #. The name of a character of the sea (a boat): a proper name stays as it is.
 #: data/regions/kornati/region.tres
@@ -8270,7 +8270,7 @@ msgstr "Šime"
 #. Said by the character sime (Šime, an old fisherman (a man)) when it has no mission for the player.
 #: data/regions/kornati/region.tres
 msgid "Fifty summers I have fished these islands, dolphin."
-msgstr "Od pięćdziesięciu lat łowię ryby przy tych wyspach, delfinie."
+msgstr "Od pięćdziesięciu lat łowię ryby przy tych wyspach, {you|delfinie|delfinko}."
 
 #. Said by the character sailing_kornati (people on a boat; gender not given: avoid gendered forms, else masculine) when it has no mission for the player.
 #: data/regions/kornati/region.tres
@@ -8390,7 +8390,7 @@ msgstr "Hm. Maluch. Wróć, kiedy będziesz umieć złapać rybę."
 #. Said by the character brko (Brko, a male dolphin) when it has no mission for the player.
 #: data/regions/losinj/region.tres
 msgid "Not bad, young one. Not bad at all."
-msgstr "Nieźle, młody delfinie. Wcale nieźle."
+msgstr "Nieźle, {you|młody delfinie|młoda delfinko}. Wcale nieźle."
 
 #. The name of a character of the sea (a dolphin): a proper name stays as it is.
 #: data/regions/losinj/region.tres
@@ -8455,7 +8455,7 @@ msgstr "Kora"
 #. Said by the character kora (Kora, an old female loggerhead turtle) when it has no mission for the player.
 #: data/regions/losinj/region.tres
 msgid "Slowly, slowly, young one. The sea is not in a hurry."
-msgstr "Powoli, powoli, młody delfinie. Morze się nie spieszy."
+msgstr "Powoli, powoli, {you|młody delfinie|młoda delfinko}. Morze się nie spieszy."
 
 #. Said by the character kora (Kora, an old female loggerhead turtle) when it has no mission for the player.
 #: data/regions/losinj/region.tres
@@ -8470,7 +8470,7 @@ msgstr "Jegi"
 #. Said by the character jegi (Jegi, an old female conger eel) when it has no mission for the player.
 #: data/regions/losinj/region.tres
 msgid "Who knocks at my cave? Ah, the young dolphin."
-msgstr "Kto puka do mojej jaskini? Ach, młody delfin."
+msgstr "Kto puka do mojej jaskini? Ach, {you|młody delfin|młoda delfinka}."
 
 #. Said by the character jegi (Jegi, an old female conger eel) when it has no mission for the player.
 #: data/regions/losinj/region.tres
@@ -8500,7 +8500,7 @@ msgstr "Ryba? Masz dla mnie rybę?"
 #. Said by the character yellow_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when it has no mission for the player.
 #: data/regions/losinj/region.tres
 msgid "Hello, dolphin! We count all of you, every summer."
-msgstr "Cześć, delfinie! Każdego lata liczymy was wszystkich."
+msgstr "Cześć, {you|delfinie|delfinko}! Każdego lata liczymy was wszystkich."
 
 #. Said by the character rangers (people on a boat; gender not given: avoid gendered forms, else masculine) when it has no mission for the player.
 #: data/regions/losinj/region.tres
@@ -8865,7 +8865,7 @@ msgstr "Medi"
 #. Said by the character medi (Medi, a female Mediterranean monk seal (not a fish)) when it has no mission for the player.
 #: data/regions/vis/region.tres
 msgid "Shh. Not so loud, dolphin."
-msgstr "Ciii. Nie tak głośno, delfinie."
+msgstr "Ciii. Nie tak głośno, {you|delfinie|delfinko}."
 
 #. The name of a character of the sea (a gull): a proper name stays as it is.
 #: data/regions/vis/region.tres

@@ -152,14 +152,28 @@ CHARACTERS: Dict[str, str] = {
 }
 # What a character is, for the comment of its name, where its kind (which
 # draws it) says less.
-SPECIES = {"medi": "monk seal", "kirnja": "grouper", "fin_whale": "whale", "devil_ray": "ray"}
+SPECIES = {
+    "medi": "monk seal",
+    "kirnja": "grouper",
+    "fin_whale": "whale",
+    "devil_ray": "ray",
+}
 
 
 def _who(character: str) -> str:
     """The id of a character, and who it is if it speaks (CHARACTERS)."""
     if character in CHARACTERS:
         return "%s (%s)" % (character, CHARACTERS[character])
-    people = ("boat", "divers", "rangers", "ferry", "group", "falkusa", "barge", "hospital")
+    people = (
+        "boat",
+        "divers",
+        "rangers",
+        "ferry",
+        "group",
+        "falkusa",
+        "barge",
+        "hospital",
+    )
     if character.endswith(people) or character.startswith("sailing") or character == "carrack":
         return "%s (people on a boat; %s)" % (character, UNSPECIFIED)
     return character
@@ -217,6 +231,56 @@ ID_RE = re.compile(r"[a-z0-9_./:%\-]*")
 
 # The placeholders a translation must keep: {name} and the % formats.
 PLACEHOLDER_RE = re.compile(r"\{[A-Za-z_][A-Za-z0-9_]*\}|%(?:\.\d+)?[sdfi%]")
+
+# A choice of forms in a translation (scenes/language/grammar.gd): for whom the
+# text speaks to ({you|...}: one boy, one girl, two with a boy, two girls; the
+# last two may be left out), for a player spoken about ({mira|boy|girl},
+# {niko|boy|girl}), or for a number ({caught|one|few|many}: as many forms as
+# the language's Plural-Forms). A form may hold placeholders ({count}).
+CHOICE_RE = re.compile(r"\{([a-z_]+)\|((?:[^{}]|\{[A-Za-z_]+\})*)\}")
+PLAYER_CHOICES = {"you": (2, 4), "mira": (2, 2), "niko": (2, 2)}
+# The placeholders which are numbers wherever the game fills them in, so a
+# word may agree with them (Grammar.format; {first} and {second} are names in
+# one text, {seconds} may be a decimal).
+NUMBERS = {
+    "count",
+    "caught",
+    "seconds",
+    "picked",
+    "sharks",
+    "chased",
+    "level",
+    "groups",
+    "called",
+    "score",
+    "points",
+    "total",
+    "number",
+    "left",
+    "found",
+    "combo",
+    "tags",
+    "leaps",
+    "xp",
+    "through",
+    "step",
+    "saved",
+    "rings",
+    "metres",
+    "best",
+}
+# The old Italian names of the Croatian places, which a translation does not
+# use (translations/README.md, "Names and places": the names of the map), but
+# where the English does (the Republic of Ragusa).
+EXONYM_RE = re.compile(
+    r"\b(Ragusa|Pola|Rovigno|Sebenico|Zara|Spalato|Lussino|Lussinpiccolo|Lussingrande|"
+    r"Cherso|Veglia|Lesina|Curzola|Lissa|Arbe|Parenzo|Fiume|Traù|Brioni|Incoronata|"
+    r"Lagosta|Meleda|Sansego|Unie|Neresine|Abbazia|Capodistria|Pirano|Fasana|Medolino)\b"
+)
+# Where the texts are filled in: every text of the game goes through
+# Grammar.format, which picks the forms of the numbers (String.format would leave
+# the choices standing).
+FORMAT_RE = re.compile(r"(?<![A-Za-z_])(?:Grammar)?\.format\(")
 
 TEMPLATE_NOTE = (
     "Be a Dolphin: the texts of the game, for children 7 to 10.\n"
@@ -923,12 +987,78 @@ def placeholders(text: str) -> List[str]:
 PRONOUNS = {"{she}", "{She}", "{her}", "{hers}"}
 
 
+def without_choices(text: str) -> str:
+    """A translation with each choice replaced by its key as a placeholder (a
+    number's choice stands for the number) and the placeholders of its forms."""
+
+    def plain(match: "re.Match[str]") -> str:
+        inner = " ".join(PLACEHOLDER_RE.findall(match.group(2)))
+        if match.group(1) in PLAYER_CHOICES:
+            return inner
+        return "{%s} %s" % (match.group(1), inner)
+
+    return CHOICE_RE.sub(plain, text)
+
+
+def choice_problems(english: str, plural: str, translation: str, nplurals: int) -> List[str]:
+    """What is wrong with the choices of a translation (CHOICE_RE)."""
+    problems: List[str] = []
+    wanted = set(placeholders(english)) | set(placeholders(plural))
+    for match in CHOICE_RE.finditer(translation):
+        key, forms = match.group(1), match.group(2).split("|")
+        if key in PLAYER_CHOICES:
+            least, most = PLAYER_CHOICES[key]
+            if not least <= len(forms) <= most:
+                problems.append(
+                    "the choice {%s|...} has %d forms, it takes %d to %d"
+                    % (key, len(forms), least, most)
+                )
+            continue
+        if "{%s}" % key not in wanted:
+            problems.append("the choice {%s|...} is for no number of the English" % key)
+        elif key not in NUMBERS:
+            problems.append(
+                "the choice {%s|...} is not for a number (NUMBERS in "
+                "dev/translations/translations.py)" % key
+            )
+        elif nplurals == 1:
+            problems.append("the choice {%s|...}: the language has one form only" % key)
+        elif len(forms) != nplurals:
+            problems.append(
+                "the choice {%s|...} has %d forms, the language has %d (Plural-Forms)"
+                % (key, len(forms), nplurals)
+            )
+    if "|" in CHOICE_RE.sub("", translation) and re.search(r"\{[a-z_]+\|", translation):
+        problems.append("a choice which does not parse ({key|form|form})")
+    return problems
+
+
+def unformatted_texts() -> List[str]:
+    """The places of the code which fill in a text but not by Grammar.format."""
+    problems: List[str] = []
+    for pattern in CODE_GLOBS:
+        for path in sorted(REPO_ROOT.glob(pattern)):
+            if path.name == "grammar.gd" or SKIPPED_DIRECTORIES & set(path.parts):
+                continue
+            for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+                code = line.split("#", 1)[0] if not line.lstrip().startswith("#") else ""
+                for match in FORMAT_RE.finditer(code):
+                    if not match.group(0).startswith("Grammar"):
+                        problems.append(
+                            "%s:%d: fills in a text with String.format; use Grammar.format "
+                            "(it picks the forms of the numbers)"
+                            % (path.relative_to(REPO_ROOT).as_posix(), number)
+                        )
+    return problems
+
+
 def placeholders_differ(english: str, plural: str, translation: str) -> bool:
     """Whether a translation changes the placeholders of the English: it must
     keep every one (but the pronouns), add none, and keep the % formats in
     their number and order (they are filled in by position). A plural form may
     leave out the number (as many languages do in the form for one)."""
     wanted = set(placeholders(english)) | set(placeholders(plural))
+    translation = without_choices(translation)
     got = set(placeholders(translation))
     formats = [p for p in PLACEHOLDER_RE.findall(english) if p.startswith("%")]
     if [p for p in PLACEHOLDER_RE.findall(translation) if p.startswith("%")] != formats:
@@ -995,6 +1125,14 @@ def check_po(path: pathlib.Path, locale: str, template: List[Entry], strict: boo
                 problems.append("%s: some plural forms are empty" % label)
             continue
         for value in entry.msgstr:
+            for problem in choice_problems(entry.msgid, entry.plural, value, nplurals):
+                problems.append("%s: %s" % (label, problem))
+            for exonym in sorted(
+                set(EXONYM_RE.findall(value)) - set(EXONYM_RE.findall(entry.msgid))
+            ):
+                problems.append(
+                    "%s: says %s; the places keep the names of the map" % (label, exonym)
+                )
             if placeholders_differ(entry.msgid, entry.plural, value):
                 problems.append(
                     "%s: placeholders %s, the English has %s"
@@ -1040,6 +1178,7 @@ def command_check(strict: bool, only: Optional[str] = None) -> int:
     for path in sorted(DIRECTORY.glob("*.po")):
         if path.stem not in LOCALES:
             problems.append("%s: not a locale of the game (LOCALES)" % path.name)
+    problems.extend(unformatted_texts())
     # Every locale is loaded by the game (project.godot).
     project = (REPO_ROOT / "project.godot").read_text(encoding="utf-8")
     for locale in LOCALES:

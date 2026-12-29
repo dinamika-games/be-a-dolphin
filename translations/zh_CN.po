@@ -368,7 +368,7 @@ msgid "The fishermen toss {mira} a fish!"
 msgstr "渔民们扔给{mira}一条鱼！"
 
 #: scenes/rules/harbour.gd
-msgid "The sailors cheer: \"There she is!\""
+msgid "The sailors cheer: \"There {she} is!\""
 msgstr "水手们欢呼：“海豚来啦！”"
 
 #: scenes/rules/harbour.gd
@@ -380,7 +380,7 @@ msgid "The fishermen like {mira} now. Swim by their boat!"
 msgstr "现在渔民们喜欢{mira}了。去他们的船边游一游吧！"
 
 #: scenes/rules/harbour.gd
-msgid "The sailors like {mira} now: they cheer when she comes by."
+msgid "The sailors like {mira} now: they cheer when {she} comes by."
 msgstr "现在水手们喜欢{mira}了：每次{mira}游过来，他们都会欢呼。"
 
 #: scenes/rules/harbour.gd

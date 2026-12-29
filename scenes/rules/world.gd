@@ -602,7 +602,7 @@ func say(speaker: String, lines: Array[String]) -> void:
 ## A short line that does not stop Mira ({mira}, {she}, ... are the players' words, Talk.names).
 func remark(speaker: String, text: String, seconds: float = 5.0) -> void:
     remark_who = talk.name_of(self, speaker)
-    remark_text = text.format(Talk.names())
+    remark_text = Grammar.format(text, Talk.names())
     remark_left = seconds
 
 
@@ -854,7 +854,8 @@ func _step_shy(dt: float) -> void:
                     talk.talked_to["hid_" + creature.id] = time
                     remark(
                         "",
-                        tr("{name} hid in the rocks. Come slowly, and wait.").format(
+                        Grammar.format(
+                            tr("{name} hid in the rocks. Come slowly, and wait."),
                             {"name": tr(creature.name)}
                         )
                     )
@@ -920,7 +921,8 @@ func _step_things() -> void:
             event("picked", {"thing": treasure.id})
             remark(
                 "",
-                tr("{mira} found {thing}! Bring it to {who}.").format(
+                Grammar.format(
+                    tr("{mira} found {thing}! Bring it to {who}."),
                     {"thing": tr(treasure.name), "who": talk.name_of(self, treasure.recipient)}
                 )
             )

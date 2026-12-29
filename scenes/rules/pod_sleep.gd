@@ -163,7 +163,8 @@ func _maybe_ask(world: World) -> void:
     ask.speaker = "luna" if world.characters.has("luna") else ""
     ask.speaker_name = world.talk.name_of(world, ask.speaker)
     ask.lines.append(
-        tr("Shh... the pod sleeps here in the quiet bay, with one eye open. Sleep with us?").format(
+        Grammar.format(
+            tr("Shh... the pod sleeps here in the quiet bay, with one eye open. Sleep with us?"),
             Talk.names()
         )
     )

@@ -85,7 +85,7 @@ func target(world: World, run: MissionRun) -> Vector2:
 
 func objective_text(_world: World, run: MissionRun) -> String:
     var called: Array = _state(run).called
-    return tr(objective).format({"called": called.size(), "groups": places.size()})
+    return Grammar.format(tr(objective), {"called": called.size(), "groups": places.size()})
 
 
 func finish(world: World, run: MissionRun) -> void:

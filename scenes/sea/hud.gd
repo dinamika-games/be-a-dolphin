@@ -15,7 +15,7 @@ const PORTRAIT := Vector2(96.0, 96.0)
 const MAP := Rect2(24.0, 200.0, 280.0, 280.0)
 ## The map shows this many metres across.
 const MAP_SPAN := 1400.0
-const TALK := Rect2(520.0, 150.0, 880.0, 150.0)
+const TALK := HudLayout.TALK
 const INK := Color(0.05, 0.12, 0.2)
 const PAPER := Color(0.97, 0.95, 0.88, 0.95)
 const GOLD := Color(0.98, 0.76, 0.18)
@@ -81,29 +81,26 @@ func on_event(event: Dictionary) -> void:
     var world := sea.world
     match str(event["kind"]):
         "xp":
-            _toast(tr("+{xp} experience").format({"xp": event["amount"]}), SKY)
+            _toast_of(tr("+{xp} experience"), {"xp": event["amount"]}, SKY)
         "reputation":
             var line := (
                 tr("+{points} reputation, kept for the next story mission")
                 if event.get("saved", false)
                 else tr("+{points} reputation")
             )
-            _toast(line.format({"points": event["amount"]}), GOLD)
+            _toast(Grammar.format(line, {"points": event["amount"]}), GOLD)
         "reputation_step":
-            _toast(
-                tr("The pod calls you {name}!").format({"name": tr(str(event["name"]))}), GOLD, 2.0
-            )
+            _toast_of(tr("The pod calls you {name}!"), {"name": tr(str(event["name"]))}, GOLD, 2.0)
         "level":
             if event.get("partner", false):
-                _toast(
-                    tr("{name}: level {level}!").format(
-                        {"name": _name_of(1), "level": event["level"]}
-                    ),
+                _toast_of(
+                    tr("{name}: level {level}!"),
+                    {"name": _name_of(1), "level": event["level"]},
                     StartStyle.PLAYER_COLOURS[1],
                     2.0
                 )
             else:
-                _toast(tr("Level {level}!").format({"level": event["level"]}), SKY, 2.0)
+                _toast_of(tr("Level {level}!"), {"level": event["level"]}, SKY, 2.0)
         "leap_together":
             _toast(tr("Together!"), GOLD, 2.5)
         "boost":
@@ -129,7 +126,7 @@ func on_event(event: Dictionary) -> void:
         "slept":
             _since_slept = 0.0
         "mission_done":
-            _toast(tr("Done: {title}").format({"title": tr(str(event["title"]))}), GOLD, 2.0)
+            _toast_of(tr("Done: {title}"), {"title": tr(str(event["title"]))}, GOLD, 2.0)
         "fed_by_pod":
             if world.game != null:
                 _toast(tr("The pod fed you."), Color(1.0, 0.6, 0.5))
@@ -173,14 +170,16 @@ func on_event(event: Dictionary) -> void:
                 _toast(tr("The shark turns back to the open sea!"), GOLD)
         "standing":
             _toast(
-                tr("+{points} with {pod}").format(
+                Grammar.format(
+                    tr("+{points} with {pod}"),
                     {"points": event["amount"], "pod": tr(Pods.IN_SENTENCE[event["pod"]])}
                 ),
                 POD_COLOURS[event["pod"]]
             )
         "standing_step":
             _toast(
-                tr("{pod}: {name}!").format(
+                Grammar.format(
+                    tr("{pod}: {name}!"),
                     {"pod": tr(Pods.TITLES[event["pod"]]), "name": tr(str(event["name"]), "pod")}
                 ),
                 POD_COLOURS[event["pod"]],
@@ -191,7 +190,8 @@ func on_event(event: Dictionary) -> void:
         "show":
             if int(event["combo"]) >= 2:
                 _toast(
-                    tr("Show x{combo}: {score}").format(
+                    Grammar.format(
+                        tr("Show x{combo}: {score}"),
                         {"combo": event["combo"], "score": event["score"]}
                     ),
                     GOLD,
@@ -199,21 +199,20 @@ func on_event(event: Dictionary) -> void:
                 )
         "show_over":
             if event.get("record", false):
-                _toast(tr("Best show: {score}!").format({"score": event["score"]}), GOLD, 2.0)
+                _toast_of(tr("Best show: {score}!"), {"score": event["score"]}, GOLD, 2.0)
         "fond":
             var group := tr("The sailors")
             if event["group"] == Harbour.FISHERMEN:
                 group = tr("The fishermen")
             elif event["group"] == Rangers.ID:
                 group = tr("The rangers")
-            _toast(tr("{group} like you!").format({"group": group}), SKY, 1.5)
+            _toast_of(tr("{group} like you!"), {"group": group}, SKY, 1.5)
         "fish_tossed":
             _toast(tr("A fish from the fishermen!"), SKY)
         "secret":
-            _toast(
-                tr("A secret! {found} / {total}").format(
-                    {"found": event["found"], "total": event["total"]}
-                ),
+            _toast_of(
+                tr("A secret! {found} / {total}"),
+                {"found": event["found"], "total": event["total"]},
                 GOLD
             )
         "bathers_leave":
@@ -223,16 +222,13 @@ func on_event(event: Dictionary) -> void:
         "dive":
             _toast(tr("Down to the wreck!"), SKY)
         "dive_find":
-            _toast(
-                tr("A find in the wreck: {thing}!").format({"thing": tr(str(event["name"]))}),
-                GOLD,
-                1.5
+            _toast_of(
+                tr("A find in the wreck: {thing}!"), {"thing": tr(str(event["name"]))}, GOLD, 1.5
             )
         "activity_ready":
-            _toast(
-                tr("{title}: stay in the ring to start!").format(
-                    {"title": Activities.shown_title(event)}
-                ),
+            _toast_of(
+                tr("{title}: stay in the ring to start!"),
+                {"title": Activities.shown_title(event)},
                 GOLD
             )
         "activity_start":
@@ -247,14 +243,15 @@ func on_event(event: Dictionary) -> void:
         "ring":
             if int(event["left"]) > 0:
                 _toast(
-                    tr_n("{left} ring to go", "{left} rings to go", int(event["left"])).format(
+                    Grammar.format(
+                        tr_n("{left} ring to go", "{left} rings to go", int(event["left"])),
                         {"left": event["left"]}
                     ),
                     SKY
                 )
         "frenzy_catch":
             if int(event["combo"]) >= 2:
-                _toast(tr("Combo x{combo}!").format({"combo": event["combo"]}), GOLD)
+                _toast_of(tr("Combo x{combo}!"), {"combo": event["combo"]}, GOLD)
         "pod_mood":
             if int(event["face"]) > 0:
                 _toast(tr("The pod is glad!"), SKY, 1.5)
@@ -275,22 +272,24 @@ func on_event(event: Dictionary) -> void:
         "rangers_slow":
             _toast(tr("The rangers slow the boat down."), SKY)
         "town_step":
-            _toast(
-                tr("{town}: {name}!").format(
-                    {
-                        "town": Townsfolk.title_of(str(event["town"])),
-                        "name": tr(str(event["name"]), "town")
-                    }
-                ),
+            _toast_of(
+                tr("{town}: {name}!"),
+                {
+                    "town": Townsfolk.title_of(str(event["town"])),
+                    "name": tr(str(event["name"]), "town")
+                },
                 GOLD,
                 1.5
             )
         "town_cheer":
-            _toast(
-                tr("{town} cheers!").format({"town": Townsfolk.title_of(str(event["town"]))}), SKY
-            )
+            _toast_of(tr("{town} cheers!"), {"town": Townsfolk.title_of(str(event["town"]))}, SKY)
     if world == null:
         return
+
+
+## A toast of a translated text, filled in (Grammar.format).
+func _toast_of(text: String, args: Dictionary, colour: Color, size: float = 1.0) -> void:
+    _toast(Grammar.format(text, args), colour, size)
 
 
 func _toast(text: String, colour: Color, size: float = 1.0) -> void:
@@ -371,16 +370,19 @@ func write(
     draw_string(_font, at, text, align, width, size, colour)
 
 
+## The text in the rectangle, wrapped, and smaller if it would not fit.
 func _paragraph(rect: Rect2, text: String, size: int, colour: Color) -> void:
     var rtl := Languages.is_right_to_left()
+    text = Languages.directed(text)
+    size = HudLayout.fit_lines(_font, text, size, rect.size)
     draw_multiline_string(
         _font,
         rect.position + Vector2(0.0, size),
-        Languages.directed(text),
+        text,
         HORIZONTAL_ALIGNMENT_RIGHT if rtl else HORIZONTAL_ALIGNMENT_LEFT,
         rect.size.x,
         size,
-        4,
+        -1,
         colour
     )
 
@@ -432,10 +434,11 @@ func _draw_portrait(world: World) -> void:
         HudGame.draw_header(self, world)
         return
     # The experience and the reputation, as bars.
-    var left := 190.0
+    var left := HudLayout.BARS.position.x
     write(
         Vector2(left, 58.0),
-        tr("{name}, level {level}").format(
+        Grammar.format(
+            tr("{name}, level {level}"),
             {"name": Talk.names()["mira"], "level": world.experience.level}
         ),
         30,
@@ -444,18 +447,22 @@ func _draw_portrait(world: World) -> void:
     _bar(Rect2(left, 68.0, 300.0, 16.0), world.experience.bar(), SKY)
     write(Vector2(left, 122.0), tr(world.reputation.step_name()), 30, GOLD)
     _bar(Rect2(left, 132.0, 300.0, 16.0), world.reputation.bar(), GOLD)
+    # Beside the bar, clear of it (and smaller if a language needs it).
+    var step := Grammar.format(tr("{step} of 15"), {"step": world.reputation.step()})
+    var column := HudLayout.STEP_COLUMN.position.x
     write(
-        Vector2(left + 310.0, 147.0),
-        tr("{step} of 15").format({"step": world.reputation.step()}),
-        20,
+        Vector2(column, 147.0),
+        step,
+        HudLayout.fit(_font, step, 20, HudLayout.STEP_COLUMN.size.x),
         Color(1, 1, 1, 0.8)
     )
     # The points kept for when the story goes on: nothing she earns is lost.
     if world.reputation.saved() > 0:
+        var kept := Grammar.format(tr("+{points} kept"), {"points": world.reputation.saved()})
         write(
-            Vector2(left + 310.0, 126.0),
-            tr("+{points} kept").format({"points": world.reputation.saved()}),
-            20,
+            Vector2(column, 124.0),
+            kept,
+            HudLayout.fit(_font, kept, 20, HudLayout.STEP_COLUMN.size.x),
             GOLD
         )
     # Her health: red when low.
@@ -469,7 +476,8 @@ func _draw_portrait(world: World) -> void:
         var colour: Color = POD_COLOURS[pod]
         write(
             Vector2(left, y),
-            tr("{pod}: {name}").format(
+            Grammar.format(
+                tr("{pod}: {name}"),
                 {"pod": tr(Pods.TITLES[pod]), "name": tr(world.pods.step_name(pod), "pod")}
             ),
             20,
@@ -503,7 +511,7 @@ func _draw_faint(world: World) -> void:
         var below := FaintCard.AT.end.y + 40.0
         write(
             Vector2(0.0, below),
-            tr(lines[0]).format(Talk.names()),
+            Grammar.format(tr(lines[0]), Talk.names()),
             40,
             Color(1, 1, 1, light),
             1920.0,
@@ -511,7 +519,7 @@ func _draw_faint(world: World) -> void:
         )
         write(
             Vector2(0.0, below + 56.0),
-            tr(lines[1]).format(Talk.names()),
+            Grammar.format(tr(lines[1]), Talk.names()),
             30,
             Color(GOLD, light),
             1920.0,
@@ -617,7 +625,8 @@ func _draw_harbour(harbour: Harbour) -> void:
     if harbour.is_showing():
         write(
             Vector2(MAP.position.x, y + 8.0),
-            tr("Show x{combo}   {score}").format(
+            Grammar.format(
+                tr("Show x{combo}   {score}"),
                 {"combo": harbour.show_combo, "score": harbour.show_score}
             ),
             24,
@@ -655,12 +664,13 @@ func _draw_missions(world: World) -> void:
         var line := (
             tr("You're it! Lunge at someone!")
             if tag.mira_is_it
-            else tr("Run! {who} is it!").format({"who": tr(tag.it.name)})
+            else Grammar.format(tr("Run! {who} is it!"), {"who": tr(tag.it.name)})
         )
         write(Vector2(560, y), line, 34, GOLD, 800, HORIZONTAL_ALIGNMENT_CENTER)
         write(
             Vector2(560, y + 38),
-            tr("{seconds} s, your tags: {tags}").format(
+            Grammar.format(
+                tr("{seconds} s, your tags: {tags}"),
                 {"seconds": ceili(tag.time_left), "tags": tag.tags_by_mira}
             ),
             24,
@@ -746,7 +756,7 @@ func _draw_arrow(world: World) -> void:
     )
     write(
         at - dir * 40.0 + Vector2(-60, 10),
-        tr("{metres} m").format({"metres": snappedi(int(distance), 10)}),
+        Grammar.format(tr("{metres} m"), {"metres": snappedi(int(distance), 10)}),
         24,
         Color.WHITE,
         120,
@@ -772,7 +782,7 @@ func _draw_conversation(talk: Conversation) -> void:
         draw_rect(tag, Color(frame, 0.9))
         write(
             tag.position + Vector2(0.0, 30.0),
-            tr("For {name}: the second player picks").format({"name": _name_of(1)}),
+            Grammar.format(tr("For {name}: the second player picks"), {"name": _name_of(1)}),
             26,
             INK,
             tag.size.x,
@@ -817,8 +827,9 @@ func _draw_conversation(talk: Conversation) -> void:
             rect.size.x,
             HORIZONTAL_ALIGNMENT_CENTER
         )
+    var cards := HudLayout.answer_cards()
     for k in 2:
-        var card := Rect2(rect.position.x + k * 460.0, rect.position.y + 100.0, 420.0, 170.0)
+        var card := cards[k]
         var chosen := talk.selected == k
         draw_rect(card, PAPER if chosen else Color(0.85, 0.85, 0.82, 0.8))
         draw_rect(card, GOLD if chosen else frame, false, 8.0 if chosen else 3.0)
@@ -933,7 +944,7 @@ func _draw_rest(world: World) -> void:
     )
     write(
         at + Vector2(-300, 170),
-        tr("{seconds} s").format({"seconds": ceili(world.rest_left)}),
+        Grammar.format(tr("{seconds} s"), {"seconds": ceili(world.rest_left)}),
         26,
         Color.WHITE,
         600,

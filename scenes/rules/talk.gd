@@ -55,7 +55,7 @@ func say(world: World, speaker: String, lines: Array[String]) -> void:
     talk.speaker = speaker
     talk.speaker_name = name_of(world, speaker)
     for line in lines:
-        talk.lines.append(tr(line).format(names()))
+        talk.lines.append(Grammar.format(tr(line), names()))
     queue.append(talk)
 
 
@@ -66,7 +66,7 @@ func offer(world: World, mission: Mission) -> void:
     talk.speaker = mission.giver
     talk.speaker_name = name_of(world, mission.giver)
     for line in mission.offer:
-        talk.lines.append(tr(line).format(names()))
+        talk.lines.append(Grammar.format(tr(line), names()))
     if not mission.starts_by_itself:
         talk.answers = PackedStringArray([tr(mission.decline), tr(mission.accept)])
     talked_to[mission.giver] = world.time
@@ -84,7 +84,7 @@ func ask(world: World, choice: ChoiceStep, run: MissionRun) -> void:
     talk.speaker = choice.speaker
     talk.speaker_name = name_of(world, choice.speaker)
     for line in choice.lines:
-        talk.lines.append(tr(line).format(names()))
+        talk.lines.append(Grammar.format(tr(line), names()))
     talk.answers = choice.answers()
     if choice.speaker != "":
         talked_to[choice.speaker] = world.time
@@ -166,7 +166,7 @@ func maybe_talk(world: World) -> void:
             if spec != null:
                 greeting = spec.greeting(world.pods.step(spec.pod, world.reputation.step()))
             if greeting != "":
-                world.remark(id, tr(greeting).format(names()))
+                world.remark(id, Grammar.format(tr(greeting), names()))
             return
 
 
@@ -214,7 +214,7 @@ func _offer_pick(world: World, experience: Experience, for_partner := false) -> 
         if for_partner
         else tr("Level {level}! {mira} is faster and more agile. Pick what to learn:")
     )
-    talk.lines.append(line.format(names().merged({"level": experience.level})))
+    talk.lines.append(Grammar.format(line, names().merged({"level": experience.level})))
     var options: Array = Experience.STEPS.duplicate()
     # The two least picked, so that every step comes round.
     options.sort_custom(

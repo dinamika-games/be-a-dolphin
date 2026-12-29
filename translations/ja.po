@@ -368,7 +368,7 @@ msgid "The fishermen toss {mira} a fish!"
 msgstr "りょうしさんたちが{mira}に魚をなげてくれた！"
 
 #: scenes/rules/harbour.gd
-msgid "The sailors cheer: \"There she is!\""
+msgid "The sailors cheer: \"There {she} is!\""
 msgstr "船乗りたちが大よろこび。「来た来た！」"
 
 #: scenes/rules/harbour.gd
@@ -380,7 +380,7 @@ msgid "The fishermen like {mira} now. Swim by their boat!"
 msgstr "りょうしさんたちは、もう{mira}が大すき。船のそばを泳いでみよう！"
 
 #: scenes/rules/harbour.gd
-msgid "The sailors like {mira} now: they cheer when she comes by."
+msgid "The sailors like {mira} now: they cheer when {she} comes by."
 msgstr "船乗りたちは、もう{mira}が大すき。そばを通ると、わーっとよろこぶよ。"
 
 #: scenes/rules/harbour.gd

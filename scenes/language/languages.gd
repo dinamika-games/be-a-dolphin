@@ -62,13 +62,48 @@ const SETTINGS := "user://settings.cfg"
 ## Where the settings are kept (a test keeps its own).
 static var settings_path := SETTINGS
 
+## The translations wrapped by `address_players`, to unwrap at the exit.
+static var _addressed: Array[AddressedTranslation] = []
+
 
 func _enter_tree() -> void:
     add_fonts(ThemeDB.fallback_font)
     # The screens are not mirrored for Arabic (SERVED).
     get_tree().root.set_layout_direction(Window.LAYOUT_DIRECTION_LTR)
     get_tree().node_added.connect(direct)
+    address_players()
     use(preferred())
+
+
+## Let every translation pick the forms for the players (AddressedTranslation,
+## Grammar): each .po of project.godot is wrapped in one, once.
+static func address_players() -> void:
+    for locale: String in NAMES:
+        if locale == SOURCE:
+            continue
+        var translation: Translation = null
+        for each: String in [locale, SERVED.get(locale, locale)]:
+            var found := TranslationServer.get_translation_object(each)
+            if found != null and found.locale == each:
+                translation = found
+        if translation == null or translation is AddressedTranslation:
+            continue
+        var addressed := AddressedTranslation.new(translation)
+        TranslationServer.remove_translation(translation)
+        TranslationServer.add_translation(addressed)
+        _addressed.append(addressed)
+
+
+# NOTE (mristin):
+# The wrapped translations are scripts (AddressedTranslation), which must leave
+# the TranslationServer before the scripting ends at the exit; otherwise the
+# engine crashes when it frees them (as in the sibling games). The .po
+# translations take their places again.
+func _exit_tree() -> void:
+    for addressed in _addressed:
+        TranslationServer.remove_translation(addressed)
+        TranslationServer.add_translation(addressed.inner)
+    _addressed.clear()
 
 
 ## Give a font the fonts of the letters it lacks, as its fallbacks.

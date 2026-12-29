@@ -117,7 +117,9 @@ func _draw_overlay() -> void:
     _overlay.draw_rect(Rect2(0.0, middle - 1.0, size.x, 2.0), Color(0.97, 0.95, 0.88, 0.8))
     var font := ThemeDB.fallback_font
     var who: String = Talk.names()["niko"]
-    var text := tr("{name}, level {level}").format({"name": who, "level": partner.experience.level})
+    var text := Grammar.format(
+        tr("{name}, level {level}"), {"name": who, "level": partner.experience.level}
+    )
     # (Two players' own game has no levels: TwoPlayerGame.)
     var game := _sea.world.game != null
     if game:

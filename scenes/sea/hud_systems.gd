@@ -38,7 +38,8 @@ static func draw_finds(hud: Hud, world: World) -> void:
     if secrets.total > 0:
         hud.write(
             Vector2(Hud.MAP.position.x + 8.0, Hud.MAP.end.y - 10.0),
-            hud.tr("Secrets {found} / {total}").format(
+            Grammar.format(
+                hud.tr("Secrets {found} / {total}"),
                 {"found": secrets.found_here(), "total": secrets.total}
             ),
             20,
@@ -57,7 +58,7 @@ static func draw_finds(hud: Hud, world: World) -> void:
         if dives.diving:
             hud.write(
                 bar.position + Vector2(0, 34),
-                hud.tr("Finds here: {left}").format({"left": dives.left_here()}),
+                Grammar.format(hud.tr("Finds here: {left}"), {"left": dives.left_here()}),
                 18,
                 Color.WHITE,
                 bar.size.x,
@@ -126,7 +127,9 @@ static func draw_activity(hud: Hud, activities: Activities) -> void:
     if activities.riding >= Activities.WAVE_LEAST:
         hud.write(
             top + Vector2(0, 70),
-            hud.tr("Wave ride {seconds} s").format({"seconds": "%.1f" % activities.riding}),
+            Grammar.format(
+                hud.tr("Wave ride {seconds} s"), {"seconds": "%.1f" % activities.riding}
+            ),
             28,
             Hud.SKY,
             520.0,

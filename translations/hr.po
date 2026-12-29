@@ -100,7 +100,7 @@ msgstr "Sonarni mjehurić! Minutu tvoji klikovi sežu daleko: traži odsjaje."
 #. what hurt the player's dolphin (shown as she faints), then what to do next time
 #: scenes/rules/care.gd
 msgid "A boat's propeller cut {mira}!"
-msgstr "{mira} se ozlijedila o brodski propeler!"
+msgstr "{mira} se {mira|ozlijedio|ozlijedila} o brodski propeler!"
 
 #. what hurt the player's dolphin (shown as she faints), then what to do next time
 #: scenes/rules/care.gd
@@ -110,7 +110,7 @@ msgstr "Drži se dalje od brodova ili ih preskoči."
 #. what hurt the player's dolphin (shown as she faints), then what to do next time
 #: scenes/rules/care.gd
 msgid "The poisonous spines of a weever (riba pauk), hidden in the sand, stung {mira}!"
-msgstr "{mira} se ubola na otrovne bodlje pauka (riba pauk), skrivenog u pijesku!"
+msgstr "{mira} se {mira|ubo|ubola} na otrovne bodlje pauka (riba pauk), skrivenog u pijesku!"
 
 #. what hurt the player's dolphin (shown as she faints), then what to do next time
 #: scenes/rules/care.gd
@@ -120,7 +120,7 @@ msgstr "Preskoči pijesak u plićaku."
 #. what hurt the player's dolphin (shown as she faints), then what to do next time
 #: scenes/rules/care.gd
 msgid "A shark bit {mira} too badly!"
-msgstr "Ugriz morskog psa! {mira} je teško ranjena."
+msgstr "Ugriz morskog psa! {mira} je teško {mira|ranjen|ranjena}."
 
 #. what hurt the player's dolphin (shown as she faints), then what to do next time
 #: scenes/rules/care.gd
@@ -130,7 +130,7 @@ msgstr "Bježi od morskih pasa."
 #. what hurt the player's dolphin (shown as she faints), then what to do next time
 #: scenes/rules/care.gd
 msgid "Too many jellyfish stung {mira}!"
-msgstr "Previše meduza! {mira} je sva opečena!"
+msgstr "Previše meduza! {mira} je {mira|sav opečen|sva opečena}!"
 
 #. what hurt the player's dolphin (shown as she faints), then what to do next time
 #: scenes/rules/care.gd
@@ -143,7 +143,7 @@ msgstr "Veterinarka se brine o tebi, {mira}."
 
 #: scenes/rules/care.gd
 msgid "{mira} was hurt too badly. The veterinarian looks after {her}."
-msgstr "{mira} je teško ozlijeđena. Veterinarka se brine o njoj."
+msgstr "{mira} je teško {mira|ozlijeđen|ozlijeđena}. Veterinarka se brine {mira|o njemu|o njoj}."
 
 #: scenes/rules/care.gd
 msgid "All better! Swim around the sharks and the jellyfish, {mira}."
@@ -187,7 +187,7 @@ msgstr "Jegi leži sklupčana u mraku na kraju svoje špilje."
 
 #: scenes/rules/caves.gd
 msgid "{mira} found the way through the cape!"
-msgstr "{mira} je našla prolaz kroz rt!"
+msgstr "{mira} je {mira|našao|našla} prolaz kroz rt!"
 
 #: scenes/rules/caves.gd
 msgid "Somebody breathes in the dark of the cave."
@@ -195,7 +195,7 @@ msgstr "Netko diše u mraku špilje."
 
 #: scenes/rules/caves.gd
 msgid "{mira} found an old ship's lantern! Bring it to the divers."
-msgstr "{mira} je našla staru brodsku svjetiljku! Odnesi je roniocima."
+msgstr "{mira} je {mira|našao|našla} staru brodsku svjetiljku! Odnesi je roniocima."
 
 #: scenes/rules/currents.gd
 msgid "A current! Swim along the streaks and it carries you, fast."
@@ -368,7 +368,7 @@ msgid "The fishermen toss {mira} a fish!"
 msgstr "Ribari ti bacaju ribu, {mira}!"
 
 #: scenes/rules/harbour.gd
-msgid "The sailors cheer: \"There she is!\""
+msgid "The sailors cheer: \"There {she} is!\""
 msgstr "Mornari kliču: „Evo našeg delfina!“"
 
 #: scenes/rules/harbour.gd
@@ -380,12 +380,12 @@ msgid "The fishermen like {mira} now. Swim by their boat!"
 msgstr "Ribari te sad vole, {mira}. Prođi pokraj njihova broda!"
 
 #: scenes/rules/harbour.gd
-msgid "The sailors like {mira} now: they cheer when she comes by."
+msgid "The sailors like {mira} now: they cheer when {she} comes by."
 msgstr "Mornari te sad vole, {mira}: kliču kad prođeš."
 
 #: scenes/rules/harbour.gd
 msgid "What a show! {score} points, {mira}'s best!"
-msgstr "Kakva predstava! {score} bodova – novi rekord, {mira}!"
+msgstr "Kakva predstava! {score} {score|bod|boda|bodova} – novi rekord, {mira}!"
 
 #: scenes/rules/harbour.gd
 msgid "A show of {score} point! The best is {best}."
@@ -401,7 +401,7 @@ msgstr "Stari put do: %s"
 
 #: scenes/rules/partner.gd
 msgid "The pod herds a shoal to {niko}. Eat, little one, but learn to hunt!"
-msgstr "Jato ti dotjeruje ribe, {niko}. Jedi, mali, ali nauči i loviti!"
+msgstr "Jato ti dotjeruje ribe, {niko}. Jedi, {niko|mali|mala}, ali nauči i loviti!"
 
 #: scenes/rules/pod_mood.gd
 msgid "The pod is sad. Play with us, keep the sea clean, chase the sharks!"
@@ -427,13 +427,13 @@ msgstr "Spavaj do jutra"
 #: scenes/rules/pods.gd
 msgctxt "pod"
 msgid "Stranger"
-msgstr "Stranac"
+msgstr "{you|Stranac|Strankinja}"
 
 #. what another pod thinks of the player (shown as "The cliff pod: Trusted!")
 #: scenes/rules/pods.gd
 msgctxt "pod"
 msgid "Known"
-msgstr "Poznanik"
+msgstr "{you|Poznanik|Poznanica}"
 
 #. what another pod thinks of the player (shown as "The cliff pod: Trusted!")
 #: scenes/rules/pods.gd
@@ -451,7 +451,7 @@ msgstr "Od povjerenja"
 #: scenes/rules/pods.gd
 msgctxt "pod"
 msgid "Friend"
-msgstr "Prijatelj"
+msgstr "{you|Prijatelj|Prijateljica}"
 
 #. the name of a pod of dolphins (at the start of a line)
 #. the name of a pod of dolphins inside a sentence ("+5 with the cliff pod")
@@ -505,17 +505,17 @@ msgstr "Mladunče"
 #. what the pod calls the player at each step of the reputation (a title, as "Wave rider")
 #: scenes/rules/reputation.gd
 msgid "Little splasher"
-msgstr "Mali prskalo"
+msgstr "{you|Mali prskalo|Mala prskalica}"
 
 #. what the pod calls the player at each step of the reputation (a title, as "Wave rider")
 #: scenes/rules/reputation.gd
 msgid "Fish finder"
-msgstr "Tragač za ribom"
+msgstr "{you|Tragač|Tragačica} za ribom"
 
 #. what the pod calls the player at each step of the reputation (a title, as "Wave rider")
 #: scenes/rules/reputation.gd
 msgid "Wave rider"
-msgstr "Jahač valova"
+msgstr "{you|Jahač|Jahačica} valova"
 
 #. what the pod calls the player at each step of the reputation (a title, as "Wave rider")
 #: scenes/rules/reputation.gd
@@ -530,32 +530,32 @@ msgstr "Hrabra peraja"
 #. what the pod calls the player at each step of the reputation (a title, as "Wave rider")
 #: scenes/rules/reputation.gd
 msgid "Cave diver"
-msgstr "Špiljski ronilac"
+msgstr "{you|Špiljski ronilac|Špiljska ronilica}"
 
 #. what the pod calls the player at each step of the reputation (a title, as "Wave rider")
 #: scenes/rules/reputation.gd
 msgid "Helper of the bay"
-msgstr "Pomagač uvale"
+msgstr "{you|Pomagač|Pomagačica} uvale"
 
 #. what the pod calls the player at each step of the reputation (a title, as "Wave rider")
 #: scenes/rules/reputation.gd
 msgid "Hunter"
-msgstr "Lovac"
+msgstr "{you|Lovac|Lovkinja}"
 
 #. what the pod calls the player at each step of the reputation (a title, as "Wave rider")
 #: scenes/rules/reputation.gd
 msgid "Shark chaser"
-msgstr "Tjerač morskih pasa"
+msgstr "{you|Tjerač|Tjeračica} morskih pasa"
 
 #. what the pod calls the player at each step of the reputation (a title, as "Wave rider")
 #: scenes/rules/reputation.gd
 msgid "Pathfinder"
-msgstr "Tragač puteva"
+msgstr "{you|Tragač|Tragačica} puteva"
 
 #. what the pod calls the player at each step of the reputation (a title, as "Wave rider")
 #: scenes/rules/reputation.gd
 msgid "Friend of the islands"
-msgstr "Prijatelj otoka"
+msgstr "{you|Prijatelj|Prijateljica} otoka"
 
 #. what the pod calls the player at each step of the reputation (a title, as "Wave rider")
 #: scenes/rules/reputation.gd
@@ -576,9 +576,9 @@ msgstr "Srce jata"
 #: scenes/rules/secrets.gd
 msgid "{found} secret of {total} found! What an explorer."
 msgid_plural "{found} secrets of {total} found! What an explorer."
-msgstr[0] "Pronađena tajna: {found} od {total}! Pravi istraživač!"
-msgstr[1] "Pronađene tajne: {found} od {total}! Pravi istraživač!"
-msgstr[2] "Pronađenih tajni: {found} od {total}! Pravi istraživač!"
+msgstr[0] "Pronađena tajna: {found} od {total}! {you|Pravi istraživač|Prava istraživačica}!"
+msgstr[1] "Pronađene tajne: {found} od {total}! {you|Pravi istraživač|Prava istraživačica}!"
+msgstr[2] "Pronađenih tajni: {found} od {total}! {you|Pravi istraživač|Prava istraživačica}!"
 
 #: scenes/rules/session.gd
 msgid "Mira"
@@ -635,23 +635,23 @@ msgstr "Jao! {mira} bježi u mirnu uvalu."
 
 #: scenes/rules/talk.gd
 msgid "Level {level}! {niko} is faster and more agile. Pick what to learn:"
-msgstr "Nivo {level}! {niko} je brži i spretniji. Odaberi što ćeš naučiti:"
+msgstr "Nivo {level}! {niko} je {niko|brži i spretniji|brža i spretnija}. Odaberi što ćeš naučiti:"
 
 #: scenes/rules/talk.gd
 msgid "Level {level}! {mira} is faster and more agile. Pick what to learn:"
-msgstr "Nivo {level}! {mira} je brža i spretnija. Odaberi što ćeš naučiti:"
+msgstr "Nivo {level}! {mira} je {mira|brži i spretniji|brža i spretnija}. Odaberi što ćeš naučiti:"
 
 #. what a town thinks of the player (shown as "Rovinj: Liked!")
 #: scenes/rules/townsfolk.gd
 msgctxt "town"
 msgid "Stranger"
-msgstr "Stranac"
+msgstr "{you|Stranac|Strankinja}"
 
 #. what a town thinks of the player (shown as "Rovinj: Liked!")
 #: scenes/rules/townsfolk.gd
 msgctxt "town"
 msgid "Known"
-msgstr "Poznanik"
+msgstr "{you|Poznanik|Poznanica}"
 
 #. what a town thinks of the player (shown as "Rovinj: Liked!")
 #: scenes/rules/townsfolk.gd
@@ -663,7 +663,7 @@ msgstr "Drag gost"
 #: scenes/rules/townsfolk.gd
 msgctxt "town"
 msgid "Loved"
-msgstr "Miljenik"
+msgstr "{you|Miljenik|Miljenica}"
 
 #. the name of a Croatian town (keep it as it is, unless your language has its own well-known name for it)
 #: scenes/rules/townsfolk.gd
@@ -850,7 +850,7 @@ msgstr "{niko}, ne plivaj predaleko! Ovdje je {region}. Natrag!"
 
 #: scenes/rules/two_player_game.gd
 msgid "{mira} and {niko} did it together!"
-msgstr "{mira} i {niko} uspjeli su zajedno!"
+msgstr "{mira} i {niko} {you|uspjeli|uspjeli|uspjeli|uspjele} su zajedno!"
 
 #: scenes/rules/two_player_game.gd
 msgid "Race {number}"
@@ -858,23 +858,23 @@ msgstr "Utrka {number}"
 
 #: scenes/rules/two_player_game.gd scenes/sea/hud_game.gd
 msgid "Well swum, both of you!"
-msgstr "Bravo, oboje ste super plivali!"
+msgstr "Bravo, super ste {you|plivali|plivali|plivali|plivale}!"
 
 #: scenes/rules/two_player_game.gd
 msgid "{mira} is through every ring!"
-msgstr "{mira} je prošla kroz sve krugove!"
+msgstr "{mira} je {mira|prošao|prošla} kroz sve krugove!"
 
 #: scenes/rules/two_player_game.gd
 msgid "{mira} wins the race! Well swum, {niko}!"
-msgstr "{mira} pobjeđuje u utrci! Dobro si plivao, {niko}!"
+msgstr "{mira} pobjeđuje u utrci! Dobro si {niko|plivao|plivala}, {niko}!"
 
 #: scenes/rules/two_player_game.gd
 msgid "{niko} wins the race! Well swum, {mira}!"
-msgstr "{niko} pobjeđuje u utrci! Dobro si plivala, {mira}!"
+msgstr "{niko} pobjeđuje u utrci! Dobro si {mira|plivao|plivala}, {mira}!"
 
 #: scenes/rules/two_player_game.gd
 msgid "Both at once! A tie!"
-msgstr "Oboje u isti tren! Neriješeno!"
+msgstr "U isti tren! Neriješeno!"
 
 #: scenes/rules/weather.gd
 msgid "The sun is going down. At night the sea glows where you swim!"
@@ -902,7 +902,7 @@ msgstr "{mira} se odmara. Odmori se i ti."
 
 #: scenes/rules/world.gd
 msgid "You are well again. Off you go!"
-msgstr "Opet si zdrava! Hajde, plivaj!"
+msgstr "Opet si {you|zdrav|zdrava}! Hajde, plivaj!"
 
 #: scenes/rules/world.gd
 msgid "Ouch! A mauve stinger. Swim around the jellyfish, or leap over them."
@@ -1052,7 +1052,7 @@ msgstr[2] "{name}: još {left} krugova"
 
 #: scenes/sea/hud.gd
 msgid "{name} is in first!"
-msgstr "{name} je prvi na cilju!"
+msgstr "Prvo mjesto: {name}!"
 
 #: scenes/sea/hud.gd
 msgid "{name} is in too! Well done!"
@@ -1064,7 +1064,7 @@ msgstr "Novo mjesto!"
 
 #: scenes/sea/hud.gd
 msgid "Together you chased the shark off!"
-msgstr "Zajedno ste otjerali morskog psa!"
+msgstr "Zajedno ste {you|otjerali|otjerali|otjerali|otjerale} morskog psa!"
 
 #: scenes/sea/hud.gd
 msgid "The shark turns back to the open sea!"
@@ -1299,7 +1299,7 @@ msgstr "i"
 
 #: scenes/sea/hud_game.gd
 msgid "Done together!"
-msgstr "Uspjeli ste zajedno!"
+msgstr "{you|Uspjeli|Uspjeli|Uspjeli|Uspjele} ste zajedno!"
 
 #: scenes/sea/hud_game.gd
 msgid "Wins: {first} : {second}"
@@ -1868,7 +1868,7 @@ msgstr "Uplivaj u Jeginu špilju i nađi je u mraku. Klikni da čuješ zidove!"
 #. Said by jegi (Jegi, an old female conger eel) when this part of the mission is done.
 #: data/missions/10_jegis_cave.tres
 msgid "Who clicks so loudly in my cave? Ah, {mira}! You found me in the dark."
-msgstr "Tko to tako glasno klikće u mojoj špilji? A, {mira}! Našla si me u mraku."
+msgstr "Tko to tako glasno klikće u mojoj špilji? A, {mira}! {you|Našao|Našla} si me u mraku."
 
 #. Said by jegi (Jegi, an old female conger eel) when this part of the mission is done.
 #: data/missions/10_jegis_cave.tres
@@ -1968,7 +1968,7 @@ msgstr "Zajedno ćemo ga dotjerati do našeg jata: oplivaj ga straga i gurni ga 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/13_two_sharks.tres
 msgid "Guard the calves: {chased} of {sharks} sharks chased off."
-msgstr "Čuvaj mladunce: otjerano {chased} od {sharks} morskih pasa."
+msgstr "Čuvaj mladunce: otjerano {chased} od {sharks} {sharks|morskog psa|morska psa|morskih pasa}."
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother) when this part of the mission is done.
 #: data/missions/13_two_sharks.tres
@@ -1993,7 +1993,7 @@ msgstr "Čuvaj mladunce ispred luke!"
 #. What to do now (shown on the screen during the mission).
 #: data/missions/14_nonas_whistle.tres
 msgid "Whistle the pod together: {called} of {groups} bays."
-msgstr "Zviždukom skupi jato: {called} od {groups} uvala."
+msgstr "Zviždukom skupi jato: {called} od {groups} {groups|uvale|uvale|uvala}."
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother) when this part of the mission is done.
 #: data/missions/14_nonas_whistle.tres
@@ -2409,7 +2409,7 @@ msgstr "Plivaj pokraj Šimina broda u utrci u Salima."
 #. Said by sime (Šime, an old fisherman (a man)) when this part of the mission is done.
 #: data/missions/25_the_race_of_sali.tres
 msgid "Second! Second is very good for an old man and his old boat. Did you hear them cheer for you?"
-msgstr "Drugi! Drugo mjesto je jako dobro za starca i njegov stari brod. Jesi li čula kako su ti klicali?"
+msgstr "Drugi! Drugo mjesto je jako dobro za starca i njegov stari brod. Jesi li {you|čuo|čula} kako su ti klicali?"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/25_the_race_of_sali.tres
@@ -2489,7 +2489,7 @@ msgstr "Odvedi Ladu do morske trave u Ravnom Žakanu."
 #. Said by lada (Lada, a young female loggerhead turtle) when this part of the mission is done.
 #: data/missions/27_lada_the_young_turtle.tres
 msgid "Seagrass! Kora said you were kind. She didn't say you were fast."
-msgstr "Morska trava! Kora je rekla da si dobra. Nije rekla da si i brza."
+msgstr "Morska trava! Kora je rekla da si {you|dobar|dobra}. Nije rekla da si i {you|brz|brza}."
 
 #. The title of a mission.
 #. The name of a character of the sea (a turtle): a proper name stays as it is.
@@ -2505,7 +2505,7 @@ msgstr "Galeb je doletio s tvojih otoka, s porukom od jedne stare kornjače. Ka�
 #. Said by stina (Stina, a female dolphin who leads the Kornati pod), offering the mission.
 #: data/missions/27_lada_the_young_turtle.tres
 msgid "She says: a young turtle called Lada is lost in the Kornati, far from the meadows. Help her as you once helped me."
-msgstr "Poručuje: mlada kornjača Lada izgubila se na Kornatima, daleko od livada. Pomozi joj kao što si nekoć pomogla meni."
+msgstr "Poručuje: mlada kornjača Lada izgubila se na Kornatima, daleko od livada. Pomozi joj kao što si nekoć {you|pomogao|pomogla} meni."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/28_the_tuna_pass.tres
@@ -2865,7 +2865,7 @@ msgstr "Odvedi Bodu Stini."
 #. Said by stina (Stina, a female dolphin who leads the Kornati pod) when this part of the mission is done.
 #: data/missions/35_bodo_up_the_river.tres
 msgid "Bodo! ...You brought him home, {mira}. Again you bring my children home."
-msgstr "Bodo! ...Dovela si ga kući, {mira}. Opet mi vraćaš djecu kući."
+msgstr "Bodo! ...{you|Doveo|Dovela} si ga kući, {mira}. Opet mi vraćaš djecu kući."
 
 #. The title of a mission.
 #: data/missions/35_bodo_up_the_river.tres
@@ -2910,7 +2910,7 @@ msgstr "Što kažu ribe"
 #. Said by kirnja (Kirnja, an old male grouper), offering the mission.
 #: data/missions/36_what_the_fish_say.tres
 msgid "Hrrm. Vranka tells me you found where the fish went. Now find why. I told you: something turned them back at the door."
-msgstr "Hrrm. Vranka mi kaže da si otkrila kamo su ribe otišle. Sad otkrij zašto. Rekao sam ti: nešto ih je na vratima vratilo natrag."
+msgstr "Hrrm. Vranka mi kaže da si {you|otkrio|otkrila} kamo su ribe otišle. Sad otkrij zašto. Rekao sam ti: nešto ih je na vratima vratilo natrag."
 
 #. Said by kirnja (Kirnja, an old male grouper), offering the mission.
 #: data/missions/36_what_the_fish_say.tres
@@ -2975,7 +2975,7 @@ msgstr "Zeleni brod je rekao: ako otkriješ zašto, reci prvo nama. Idi po njih!
 #. What to do now (shown on the screen during the mission).
 #: data/missions/39_stinas_hunters.tres
 msgid "Guard the passage with Stina's hunters: {chased} of {sharks} sharks chased off."
-msgstr "Čuvaj prolaz sa Stininim lovcima: otjerano {chased} od {sharks} morskih pasa."
+msgstr "Čuvaj prolaz sa Stininim lovcima: otjerano {chased} od {sharks} {sharks|morskog psa|morska psa|morskih pasa}."
 
 #. Said by stina (Stina, a female dolphin who leads the Kornati pod) when this part of the mission is done.
 #: data/missions/39_stinas_hunters.tres
@@ -2990,7 +2990,7 @@ msgstr "Stinini lovci"
 #. Said by stina (Stina, a female dolphin who leads the Kornati pod), offering the mission.
 #: data/missions/39_stinas_hunters.tres
 msgid "You fed my pod at Zlarin, and now my hunters are strong. Fish are trapped in the net, and that calls the sharks."
-msgstr "Nahranila si moje jato kod Zlarina i sad su moji lovci jaki. U mreži su zarobljene ribe, a to privlači morske pse."
+msgstr "{you|Nahranio|Nahranila} si moje jato kod Zlarina i sad su moji lovci jaki. U mreži su zarobljene ribe, a to privlači morske pse."
 
 #. Said by stina (Stina, a female dolphin who leads the Kornati pod), offering the mission.
 #: data/missions/39_stinas_hunters.tres
@@ -3025,7 +3025,7 @@ msgstr "Vranci stražare"
 #. Said by vranka (Vranka, a female shag), offering the mission.
 #: data/missions/40_the_shags_watch.tres
 msgid "You fed my chicks at the fortress, so now my whole colony watches the passage for you from above."
-msgstr "Nahranila si moje ptiće kod tvrđave, pa sad cijela moja kolonija odozgo čuva prolaz za tebe."
+msgstr "{you|Nahranio|Nahranila} si moje ptiće kod tvrđave, pa sad cijela moja kolonija odozgo čuva prolaz za tebe."
 
 #. Said by vranka (Vranka, a female shag), offering the mission.
 #: data/missions/40_the_shags_watch.tres
@@ -3105,7 +3105,7 @@ msgstr "Zviždukom pozovi kornatsko jato kući: pozvano {called} od {groups}."
 #. Said by stina (Stina, a female dolphin who leads the Kornati pod) when this part of the mission is done.
 #: data/missions/43_telascica_feast.tres
 msgid "The whole pod, behind a dolphin from Lošinj. From now on you are one of us too, {mira}."
-msgstr "Cijelo jato, iza jednog delfina s Lošinja. Od sada si i ti jedna od nas, {mira}."
+msgstr "Cijelo jato, iza jednog delfina s Lošinja. Od sada si i ti {you|jedan|jedna} od nas, {mira}."
 
 #. The title of a mission.
 #: data/missions/43_telascica_feast.tres
@@ -3130,7 +3130,7 @@ msgstr "Plivaj kući do None."
 #. Said by nona (Nona, a female dolphin, Mira's grandmother) when this part of the mission is done.
 #: data/missions/44_home_for_a_while.tres
 msgid "You followed the fish through the islands, found a net nobody could see, and fed a pod that was not yours."
-msgstr "Pratila si ribe kroz otoke, pronašla mrežu koju nitko nije vidio i nahranila jato koje nije tvoje."
+msgstr "{you|Pratio|Pratila} si ribe kroz otoke, {you|pronašao|pronašla} mrežu koju nitko nije vidio i {you|nahranio|nahranila} jato koje nije tvoje."
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother) when this part of the mission is done.
 #: data/missions/44_home_for_a_while.tres
@@ -3160,7 +3160,7 @@ msgstr "Pronađi prugastog delfina iza južnog rta."
 #. Said by val (Val, a young male striped dolphin) when this part of the mission is done.
 #: data/missions/45_a_stranger_in_the_bay.tres
 msgid "Hello? You're not my family. You're... bigger. And grey. Where am I?"
-msgstr "Halo? Ti nisi moja obitelj. Ti si... veća. I siva. Gdje sam ja?"
+msgstr "Halo? Ti nisi moja obitelj. Ti si... {you|veći|veća}. I {you|siv|siva}. Gdje sam ja?"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/45_a_stranger_in_the_bay.tres
@@ -3320,7 +3320,7 @@ msgstr "Pitaj Bonacu za Valovu obitelj."
 #. Said by bonaca (Bonaca, a female dolphin who leads the pod of the far islands) when this part of the mission is done.
 #: data/missions/50_bonaca.tres
 msgid "The striped ones pass here at the end of every summer, out in the deep. They will come. Stay with us until then, both of you."
-msgstr "Prugasti prolaze ovuda na kraju svakog ljeta, vani na dubini. Doći će. Ostanite s nama dotad, oboje."
+msgstr "Prugasti prolaze ovuda na kraju svakog ljeta, vani na dubini. Doći će. Ostanite s nama dotad, {you|obojica|oboje}."
 
 #. The title of a mission.
 #. The name of a character of the sea (a dolphin): a proper name stays as it is.
@@ -3351,7 +3351,7 @@ msgstr "Plivaj natrag do lađara."
 #. Said by cave_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/51_the_blue_cave.tres
 msgid "You saw it from below! We only ever see it from above. Was it bluer?"
-msgstr "Ti si je vidjela odozdo! Mi je uvijek vidimo samo odozgo. Je li bila još plavija?"
+msgstr "Ti si je {you|vidio|vidjela} odozdo! Mi je uvijek vidimo samo odozgo. Je li bila još plavija?"
 
 #. The title of a mission.
 #: data/missions/51_the_blue_cave.tres
@@ -3481,7 +3481,7 @@ msgstr "{mira}! Došli smo na jug zbog ljetnog brojanja. I našim morskim mikrof
 #. Said by yellow_boat (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
 #: data/missions/54_the_secret_of_the_bear_cave.tres
 msgid "Have you seen one? If there is a seal, we could protect her cave: no boats, no noise. But only if you think that is right."
-msgstr "Jesi li ga vidjela? Ako ondje živi tuljanica, mogli bismo zaštititi njezinu špilju: bez brodova, bez buke. Ali samo ako misliš da je to pravo."
+msgstr "Jesi li ga {you|vidio|vidjela}? Ako ondje živi tuljanica, mogli bismo zaštititi njezinu špilju: bez brodova, bez buke. Ali samo ako misliš da je to pravo."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/55_the_quiet_line.tres
@@ -3546,7 +3546,7 @@ msgstr "Medino mladunče"
 #. Said by medi (Medi, a female Mediterranean monk seal (not a fish)), offering the mission.
 #: data/missions/56_medis_pup.tres
 msgid "You kept my secret. So I will show you my biggest one. Come in, to the beach at the end of the cave. Quietly!"
-msgstr "Čuvala si moju tajnu. Zato ću ti pokazati svoju najveću. Uđi, do plaže na kraju špilje. Tiho!"
+msgstr "{you|Čuvao|Čuvala} si moju tajnu. Zato ću ti pokazati svoju najveću. Uđi, do plaže na kraju špilje. Tiho!"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/57_the_old_wrecks_of_vis.tres
@@ -4181,7 +4181,7 @@ msgstr "Skači ispod zidina!"
 #. Said by bonaca (Bonaca, a female dolphin who leads the pod of the far islands) when this part of the mission is done.
 #: data/missions/74_the_walls_of_dubrovnik.tres
 msgid "Listen to them cheering, up on the walls. You lead dolphins you met a month ago, and they follow you, {mira}."
-msgstr "Slušaj kako kliču gore na zidinama. Vodiš delfine koje si upoznala prije mjesec dana, a oni te slijede, {mira}."
+msgstr "Slušaj kako kliču gore na zidinama. Vodiš delfine koje si {you|upoznao|upoznala} prije mjesec dana, a oni te slijede, {mira}."
 
 #. The title of a mission.
 #: data/missions/74_the_walls_of_dubrovnik.tres
@@ -4201,7 +4201,7 @@ msgstr "Ljudi na zidinama kažu da nikad nisu vidjeli toliko delfina zajedno isp
 #. Said by nona (Nona, a female dolphin, Mira's grandmother) when this part of the mission is done.
 #: data/missions/75_nonas_call.tres
 msgid "You have grown, {mira}. The gulls say the whole south knows your whistle now."
-msgstr "Narasla si, {mira}. Galebovi kažu da sad cijeli jug poznaje tvoj zvižduk."
+msgstr "{you|Narastao|Narasla} si, {mira}. Galebovi kažu da sad cijeli jug poznaje tvoj zvižduk."
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother) when this part of the mission is done.
 #: data/missions/75_nonas_call.tres
@@ -4396,7 +4396,7 @@ msgstr "Plivaj do Unija, gdje se susreću dva mora: Vela i Grom su na putu."
 #. What to do now (shown on the screen during the mission).
 #: data/missions/80_shared_by_places.tres
 msgid "Guard the calves of both pods with Vela and Grom: {chased} of {sharks} sharks chased off."
-msgstr "Čuvaj mladunce obaju jata s Velom i Gromom: otjerano {chased} od {sharks} morskih pasa."
+msgstr "Čuvaj mladunce obaju jata s Velom i Gromom: otjerano {chased} od {sharks} {sharks|morskog psa|morska psa|morskih pasa}."
 
 #. Said by grom (Grom, a male dolphin who leads the far pod) when this part of the mission is done.
 #: data/missions/80_shared_by_places.tres
@@ -4486,7 +4486,7 @@ msgstr "Reci mami."
 #. Said by luna (Luna, a female dolphin, Mira's mother) when this part of the mission is done.
 #: data/missions/82_the_summer_route.tres
 msgid "I taught you your first stroke, and now you lead the pod. Whatever you chose, {mira}, it is right."
-msgstr "Naučila sam te prvom zamahu, a sad ti vodiš jato. Što god odabrala, {mira}, to je dobro."
+msgstr "Naučila sam te prvom zamahu, a sad ti vodiš jato. Što god {you|odabrao|odabrala}, {mira}, to je dobro."
 
 #. The title of a mission.
 #: data/missions/82_the_summer_route.tres
@@ -4526,7 +4526,7 @@ msgstr "Riba za Nonu"
 #. Said by nona (Nona, a female dolphin, Mira's grandmother), offering the mission.
 #: data/missions/errand_a_fish_for_nona.tres
 msgid "My teeth are old, little one. Would you bring me a fish?"
-msgstr "Zubi su mi stari, mali delfine. Bi li mi donijela ribu?"
+msgstr "Zubi su mi stari, mali delfine. Bi li mi {you|donio|donijela} ribu?"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_a_garfish_for_toni.tres
@@ -4541,7 +4541,7 @@ msgstr "Pokaži Toniju svoju iglicu."
 #. Said by toni (Toni, a young male dolphin) when this part of the mission is done.
 #: data/missions/errand_a_garfish_for_toni.tres
 msgid "No way! Okay... you win."
-msgstr "Ma nema šanse! Dobro... pobijedila si."
+msgstr "Ma nema šanse! Dobro... {you|pobijedio|pobijedila} si."
 
 #. The title of a mission.
 #: data/missions/errand_a_garfish_for_toni.tres
@@ -4576,7 +4576,7 @@ msgstr "Moj unuk se previše nagnuo da ti mahne u prolazu, i pljus! Ima prsluk z
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_a_show_for_mali_losinj.tres
 msgid "Leap for the people on the beach of Čikat: {count} leaps."
-msgstr "Skači za ljude na plaži Čikat: {count} × skok."
+msgstr "Skači za ljude na plaži Čikat: {count} {count|skok|skoka|skokova}."
 
 #. Said by divers (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_a_show_for_mali_losinj.tres
@@ -4601,7 +4601,7 @@ msgstr "Hoćeš li skakati za njih? I Veli Lošinj te želi na svojoj fešti: a 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_a_show_for_veli_losinj.tres
 msgid "Leap for the people of Veli Lošinj in the bay of Rovenska: {count} leaps."
-msgstr "Skači za ljude Velog Lošinja u uvali Rovenska: {count} × skok."
+msgstr "Skači za ljude Velog Lošinja u uvali Rovenska: {count} {count|skok|skoka|skokova}."
 
 #. Said by yellow_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_a_show_for_veli_losinj.tres
@@ -4676,7 +4676,7 @@ msgstr "Bodova utrka s trajektom"
 #. Said by bodo (Bodo, a male calf, Stina's son), offering the mission.
 #: data/missions/errand_bodos_ferry_race.tres
 msgid "Since you led me past the ferries, I'm not scared of them anymore! I want to ride one's wave, like you. Race me!"
-msgstr "Otkad si me provela pokraj trajekata, više ih se ne bojim! Želim jahati na valu trajekta, kao ti. Utrkuj se sa mnom!"
+msgstr "Otkad si me {you|proveo|provela} pokraj trajekata, više ih se ne bojim! Želim jahati na valu trajekta, kao ti. Utrkuj se sa mnom!"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_bodos_glowing_river.tres
@@ -5006,7 +5006,7 @@ msgstr "Nešto cijelu noć grebe i klikće u dnu moje špilje."
 #. Said by jegi (Jegi, an old female conger eel), offering the mission.
 #: data/missions/errand_jegis_new_neighbour.tres
 msgid "I am too old and too lazy to look. Would you go in and see who it is?"
-msgstr "Prestara sam i prelijena da pogledam. Bi li ušla i vidjela tko je to?"
+msgstr "Prestara sam i prelijena da pogledam. Bi li {you|ušao|ušla} i {you|vidio|vidjela} tko je to?"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_jellyfish_for_kora.tres
@@ -5081,7 +5081,7 @@ msgstr "Drži korak s Brkom oko južnog rta."
 #. Said by brko (Brko, a male dolphin) when this part of the mission is done.
 #: data/missions/errand_keep_up_with_brko.tres
 msgid "Hm. You kept up. Don't tell the others I was out of breath."
-msgstr "Hm. Držala si korak. Nemoj reći ostalima da sam ostao bez daha."
+msgstr "Hm. {you|Držao|Držala} si korak. Nemoj reći ostalima da sam ostao bez daha."
 
 #. The title of a mission.
 #: data/missions/errand_keep_up_with_brko.tres
@@ -5131,7 +5131,7 @@ msgstr "Igraj lovice s Linom, Ivom i Tonijem."
 #. Said by lina (Lina, a female calf, Pipo's sister) when this part of the mission is done.
 #: data/missions/errand_lina_plays_tag.tres
 msgid "I tagged Toni! Did you see? I tagged Toni!"
-msgstr "Ulovila sam Tonija! Jesi li vidjela? Ulovila sam Tonija!"
+msgstr "Ulovila sam Tonija! Jesi li {you|vidio|vidjela}? Ulovila sam Tonija!"
 
 #. The title of a mission.
 #: data/missions/errand_lina_plays_tag.tres
@@ -5151,7 +5151,7 @@ msgstr "Odvedi Linu kući oko meduza."
 #. Said by lina (Lina, a female calf, Pipo's sister) when this part of the mission is done.
 #: data/missions/errand_lina_through_the_jellies.tres
 msgid "We didn't touch a single one! You go round, not through. I'll remember."
-msgstr "Nismo dotaknule nijednu! Ide se okolo, a ne kroz njih. Zapamtit ću."
+msgstr "Nismo {you|dotaknuli|dotaknule} nijednu! Ide se okolo, a ne kroz njih. Zapamtit ću."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_lina_through_the_jellies.tres
@@ -5246,7 +5246,7 @@ msgstr "Odnesi ga čuvarima prirode."
 #. Said by mljet_rangers (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_litter_of_pomena.tres
 msgid "Thank you, park ranger {mira}!"
-msgstr "Hvala ti, čuvarice parka {mira}!"
+msgstr "Hvala ti, {you|čuvaru|čuvarice} parka {mira}!"
 
 #. The title of a mission.
 #: data/missions/errand_litter_of_pomena.tres
@@ -5361,7 +5361,7 @@ msgstr "Medina plaža"
 #. Said by medi (Medi, a female Mediterranean monk seal (not a fish)), offering the mission.
 #: data/missions/errand_medis_beach.tres
 msgid "My pup is growing, and I must stay with her. Would you bring me a fish? Just one. And don't tell!"
-msgstr "Moje mladunče raste i moram ostati uz nju. Bi li mi donijela ribu? Samo jednu. I nikome ni riječi!"
+msgstr "Moje mladunče raste i moram ostati uz nju. Bi li mi {you|donio|donijela} ribu? Samo jednu. I nikome ni riječi!"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_news_from_ilovik.tres
@@ -5401,7 +5401,7 @@ msgstr "Pronađi Jadru kod Brijuna: osluškuj njezin zvižduk."
 #. Said by jadra (Jadra, an old female dolphin) when this part of the mission is done.
 #: data/missions/errand_nonas_old_friend.tres
 msgid "Nona's whistle! In the mouth of a calf! Then you must be her grandchild, {mira}. Welcome to Istria."
-msgstr "Nonin zvižduk! I to iz usta mladunca! Onda si ti sigurno njezino unuče, {mira}. Dobro došla u Istru."
+msgstr "Nonin zvižduk! I to iz usta mladunca! Onda si ti sigurno njezino unuče, {mira}. {you|Dobro došao|Dobro došla} u Istru."
 
 #. The title of a mission.
 #: data/missions/errand_nonas_old_friend.tres
@@ -5451,7 +5451,7 @@ msgstr "Okijina vrata"
 #. Said by oki (Oki, a female octopus), offering the mission.
 #: data/missions/errand_okis_door.tres
 msgid "You came first. Nobody ever comes first to an octopus."
-msgstr "Ti si došla prva. Nitko nikad ne dolazi prvi hobotnici."
+msgstr "Ti si {you|došao prvi|došla prva}. Nitko nikad ne dolazi prvi hobotnici."
 
 #. Said by oki (Oki, a female octopus), offering the mission.
 #: data/missions/errand_okis_door.tres
@@ -5466,7 +5466,7 @@ msgstr "Pronađi veliku plemenitu perisku na livadi kod Čikata."
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_okis_pen_shell.tres
 msgid "Tell Oki you found it."
-msgstr "Reci Oki da si je pronašla."
+msgstr "Reci Oki da si je {you|pronašao|pronašla}."
 
 #. Said by oki (Oki, a female octopus) when this part of the mission is done.
 #: data/missions/errand_okis_pen_shell.tres
@@ -5576,7 +5576,7 @@ msgstr "Evo ga! Drži se repom, kao što se ja držim za mamu."
 #. Said by mara (Mara, a female dolphin, Pipo's mother) when this part of the mission is done.
 #: data/missions/errand_pipo_and_the_seahorse.tres
 msgid "Home, and on time! You are good to him, {mira}."
-msgstr "Doma, i na vrijeme! Dobra si prema njemu, {mira}."
+msgstr "Doma, i na vrijeme! {you|Dobar|Dobra} si prema njemu, {mira}."
 
 #. The title of a mission.
 #: data/missions/errand_pipo_and_the_seahorse.tres
@@ -5761,7 +5761,7 @@ msgstr "Javi žutom brodu."
 #. Said by yellow_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_seahorse_count.tres
 msgid "Three! Did you know? A seahorse father carries the eggs in his pouch until they hatch."
-msgstr "Tri! Jesi li znala? Tata morski konjić nosi jajašca u svojoj vrećici dok se mladi ne izlegu."
+msgstr "Tri! Jesi li {you|znao|znala}? Tata morski konjić nosi jajašca u svojoj vrećici dok se mladi ne izlegu."
 
 #. The title of a mission.
 #: data/missions/errand_seahorse_count.tres
@@ -5826,7 +5826,7 @@ msgstr "Vidio sam te u buri kako vodiš malene uz kamen. Moj je djed isto radio 
 #. Said by sime (Šime, an old fisherman (a man)), offering the mission.
 #: data/missions/errand_simes_shelter.tres
 msgid "My nets are full of the bura's litter now. Would you bring me what floats by Žut?"
-msgstr "Mreže su mi sad pune smeća od bure. Bi li mi donijela ono što pluta kod Žuta?"
+msgstr "Mreže su mi sad pune smeća od bure. Bi li mi {you|donio|donijela} ono što pluta kod Žuta?"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_something_shiny_for_oki.tres
@@ -5861,7 +5861,7 @@ msgstr "Moja je jazbina tako dosadna. Sivi kamen, sivi pijesak, sivi kamen."
 #. Said by oki (Oki, a female octopus), offering the mission.
 #: data/missions/errand_something_shiny_for_oki.tres
 msgid "The people at the beach of Čikat drop shiny things in the sea. Would you bring me some?"
-msgstr "Ljudima na plaži Čikat padaju sjajne stvari u more. Bi li mi donijela nekoliko?"
+msgstr "Ljudima na plaži Čikat padaju sjajne stvari u more. Bi li mi {you|donio|donijela} nekoliko?"
 
 #. The player's answer that takes the mission (short).
 #: data/missions/errand_something_shiny_for_oki.tres
@@ -5891,7 +5891,7 @@ msgstr "Igraj lovice s Valom i Perom."
 #. Said by val (Val, a young male striped dolphin) when this part of the mission is done.
 #: data/missions/errand_tag_with_val.tres
 msgid "You almost caught me! Almost."
-msgstr "Skoro si me ulovila! Skoro."
+msgstr "Skoro si me {you|ulovio|ulovila}! Skoro."
 
 #. The title of a mission.
 #: data/missions/errand_tag_with_val.tres
@@ -5976,7 +5976,7 @@ msgstr "Jaši na pramčanom valu poštanskog broda: još {seconds} s."
 #. Said by toni (Toni, a young male dolphin) when this part of the mission is done.
 #: data/missions/errand_the_bow_wave.tres
 msgid "You surfed it! Real dolphins have done that since there were boats."
-msgstr "Surfala si na njemu! Pravi delfini to rade otkad postoje brodovi."
+msgstr "{you|Surfao|Surfala} si na njemu! Pravi delfini to rade otkad postoje brodovi."
 
 #. The title of a mission.
 #: data/missions/errand_the_bow_wave.tres
@@ -5986,7 +5986,7 @@ msgstr "Pramčani val"
 #. Said by toni (Toni, a young male dolphin), offering the mission.
 #: data/missions/errand_the_bow_wave.tres
 msgid "Have you ever ridden a ferry's wave? You don't even have to swim. Just stay in front of the bow!"
-msgstr "Jesi li ikad jahala na valu trajekta? Ne moraš ni plivati. Samo ostani ispred pramca!"
+msgstr "Jesi li ikad {you|jahao|jahala} na valu trajekta? Ne moraš ni plivati. Samo ostani ispred pramca!"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_the_buoy_line_holds.tres
@@ -6167,7 +6167,7 @@ msgstr "Tri prsta, velika kao glava delfina, utisnuta u ravnu stijenu uz vodu."
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_the_dinosaur_shore.tres
 msgid "Tell Jadra what you saw."
-msgstr "Reci Jadri što si vidjela."
+msgstr "Reci Jadri što si {you|vidio|vidjela}."
 
 #. Said by jadra (Jadra, an old female dolphin) when this part of the mission is done.
 #: data/missions/errand_the_dinosaur_shore.tres
@@ -6217,7 +6217,7 @@ msgstr "Regata falkuša"
 #. Said by komiza_falkusa (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
 #: data/missions/errand_the_falkusa_regatta.tres
 msgid "You came to me first in the storm. Now come to our feast: the old boats race out to Brusnik and back, as our great-grandfathers did, to Palagruža."
-msgstr "U oluji si prvo došla k meni. Sad dođi na našu feštu: stari se brodovi utrkuju do Brusnika i natrag, kao što su naši pradjedovi plovili do Palagruže."
+msgstr "U oluji si prvo {you|došao|došla} k meni. Sad dođi na našu feštu: stari se brodovi utrkuju do Brusnika i natrag, kao što su naši pradjedovi plovili do Palagruže."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_the_fin_whale.tres
@@ -6237,7 +6237,7 @@ msgstr "Plivaj s kitom: još {seconds} s."
 #. Said by yellow_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_the_fin_whale.tres
 msgid "We have it! Twenty metres long. You looked like a little fish beside it, {mira}."
-msgstr "Imamo ga! Dvadeset metara dug. Pokraj njega si izgledala kao mala ribica, {mira}."
+msgstr "Imamo ga! Dvadeset metara dug. Pokraj njega si {you|izgledao|izgledala} kao mala ribica, {mira}."
 
 #. The title of a mission.
 #. The name of a character of the sea (a whale): a proper name stays as it is.
@@ -6278,7 +6278,7 @@ msgstr "Večeras more svijetli. Kad plivaš, svaki zamah sjaji."
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/errand_the_glowing_sea.tres
 msgid "Come with me to Rovenska and back. I want to see it with you, like when you were tiny."
-msgstr "Dođi sa mnom do Rovenske i natrag. Želim to vidjeti s tobom, kao kad si bila sasvim mala."
+msgstr "Dođi sa mnom do Rovenske i natrag. Želim to vidjeti s tobom, kao kad si {you|bio sasvim mali|bila sasvim mala}."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_the_green_cave.tres
@@ -6383,7 +6383,7 @@ msgstr "Djeca u kajacima"
 #. Said by kayak_group (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
 #: data/missions/errand_the_kayak_children.tres
 msgid "You came to us first in the storm. Today we paddle with the kayak school, all children. Will you swim with us to Komiža? They'll never forget it."
-msgstr "U oluji si prvo došla k nama. Danas veslamo sa školom kajaka, sve sama djeca. Hoćeš li plivati s nama do Komiže? To nikad neće zaboraviti."
+msgstr "U oluji si prvo {you|došao|došla} k nama. Danas veslamo sa školom kajaka, sve sama djeca. Hoćeš li plivati s nama do Komiže? To nikad neće zaboraviti."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_the_lighthouse_of_porer.tres
@@ -6423,7 +6423,7 @@ msgstr "Plivaj natrag do Maestrala."
 #. Said by maestral (Maestral, an old male dolphin) when this part of the mission is done.
 #: data/missions/errand_the_little_ferry.tres
 msgid "You glided! The captains of Orebić sailed all the oceans of the world in their day. But none of them rode a bow wave like that."
-msgstr "Klizala si! Kapetani iz Orebića nekoć su preplovili sve oceane svijeta. Ali nijedan nije tako jahao na pramčanom valu."
+msgstr "{you|Klizao|Klizala} si! Kapetani iz Orebića nekoć su preplovili sve oceane svijeta. Ali nijedan nije tako jahao na pramčanom valu."
 
 #. The title of a mission.
 #: data/missions/errand_the_little_ferry.tres
@@ -6523,7 +6523,7 @@ msgstr "Odnesi smeće čuvarima prirode."
 #. Said by rangers (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_the_rangers_litter_patrol.tres
 msgid "Four pieces fewer! Thank you, ranger {mira}."
-msgstr "Četiri komada manje! Hvala ti, čuvarice {mira}."
+msgstr "Četiri komada manje! Hvala ti, {you|čuvaru|čuvarice} {mira}."
 
 #. The title of a mission.
 #: data/missions/errand_the_rangers_litter_patrol.tres
@@ -6558,7 +6558,7 @@ msgstr "Mornar iz oluje"
 #. Said by sailing_kornati (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
 #: data/missions/errand_the_sailor_from_the_storm.tres
 msgid "Dolphin! A gust knocked our friend into the water when you passed with the calves! He has his life jacket on, but the waves carry him away from us."
-msgstr "Delfine! Udar vjetra bacio je našeg prijatelja u vodu dok si prolazila s mladuncima! Ima prsluk za spašavanje, ali valovi ga odnose od nas."
+msgstr "Delfine! Udar vjetra bacio je našeg prijatelja u vodu dok si {you|prolazio|prolazila} s mladuncima! Ima prsluk za spašavanje, ali valovi ga odnose od nas."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_the_sea_microphone.tres
@@ -6865,7 +6865,7 @@ msgstr "Odnesi patkicu na jedrilicu."
 #. Said by sailing_3 (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_the_yellow_duck.tres
 msgid "Look who brought it back! She says thank you, and she will never drop it again."
-msgstr "Gledaj tko ju je vratila! Ona ti zahvaljuje i kaže da je više nikad neće ispustiti."
+msgstr "Gledaj tko ju je {you|vratio|vratila}! Ona ti zahvaljuje i kaže da je više nikad neće ispustiti."
 
 #. Said by sailing_3 (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_the_yellow_duck.tres
@@ -7040,7 +7040,7 @@ msgstr "Mir među jatima"
 #. Said by kora (Kora, an old female loggerhead turtle), offering the mission.
 #: data/missions/pod_all_3_the_peace_of_the_pods.tres
 msgid "Young one, the calves of the three pods have never heard the whole story. Of the winter, of the net, of Mali, and of what you did."
-msgstr "Mladi delfine, mladunci triju jata nikad nisu čuli cijelu priču. O zimi, o mreži, o Malom, i o onome što si ti učinila."
+msgstr "Mladi delfine, mladunci triju jata nikad nisu čuli cijelu priču. O zimi, o mreži, o Malom, i o onome što si ti {you|učinio|učinila}."
 
 #. Said by kora (Kora, an old female loggerhead turtle), offering the mission.
 #: data/missions/pod_all_3_the_peace_of_the_pods.tres
@@ -7140,7 +7140,7 @@ msgstr "Sad je srdela opet malo, a jato s litice i daleko jato krive jedno drugo
 #. Said by nona (Nona, a female dolphin, Mira's grandmother), offering the mission.
 #: data/missions/pod_cliff_1_three_pods.tres
 msgid "You are young, and no part of the old quarrel. Swim to Vela of the cliff pod, by Osor, and listen to her."
-msgstr "Ti si mlada i nisi dio stare svađe. Doplivaj do Vele iz jata s litice, kod Osora, i saslušaj je."
+msgstr "Ti si {you|mlad|mlada} i nisi dio stare svađe. Doplivaj do Vele iz jata s litice, kod Osora, i saslušaj je."
 
 #. The player's answer that takes the mission (short).
 #: data/missions/pod_cliff_1_three_pods.tres
@@ -7230,7 +7230,7 @@ msgstr "Lovi osliće ispod litica s jatom s litice: {caught} od {count}."
 #. Said by vela (Vela, a female dolphin who leads the cliff pod) when this part of the mission is done.
 #: data/missions/pod_cliff_4_where_the_cliff_pod_hunted.tres
 msgid "The vultures still circle above, as when I was a calf. Thank you for bringing an old dolphin home."
-msgstr "Supovi još kruže iznad, kao kad sam bila mladunče. Hvala ti što si staru delfinku dovela kući."
+msgstr "Supovi još kruže iznad, kao kad sam bila mladunče. Hvala ti što si staru delfinku {you|doveo|dovela} kući."
 
 #. The title of a mission.
 #: data/missions/pod_cliff_4_where_the_cliff_pod_hunted.tres
@@ -7265,7 +7265,7 @@ msgstr "Lov u kanalu"
 #. Said by vela (Vela, a female dolphin who leads the cliff pod), offering the mission.
 #: data/missions/pod_cliff_5_hunt_in_the_channel.tres
 msgid "You chose our channel. Then lead the hunt. Bring the sardines up to Osor, and the three pods will be waiting."
-msgstr "Odabrala si naš kanal. Onda vodi lov. Dotjeraj srdele gore do Osora, a tri jata će čekati."
+msgstr "{you|Odabrao|Odabrala} si naš kanal. Onda vodi lov. Dotjeraj srdele gore do Osora, a tri jata će čekati."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/pod_cliff_6_games_at_osor.tres
@@ -7290,7 +7290,7 @@ msgstr "Igre kod Osora"
 #. Said by vela (Vela, a female dolphin who leads the cliff pod), offering the mission.
 #: data/missions/pod_cliff_6_games_at_osor.tres
 msgid "You hunted in Grom's sea. Now come to ours: the cliff pod has a game older than any of us. Follow the leader, under the bridge and back!"
-msgstr "Lovila si u Gromovu moru. Sad dođi u naše: jato s litice ima igru stariju od svih nas. Slijedi vođu, ispod mosta i natrag!"
+msgstr "{you|Lovio|Lovila} si u Gromovu moru. Sad dođi u naše: jato s litice ima igru stariju od svih nas. Slijedi vođu, ispod mosta i natrag!"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/pod_cliff_7_the_cliff_pods_gift.tres
@@ -7500,7 +7500,7 @@ msgstr "Drži korak s Gromom i dalekim jatom."
 #. Said by grom (Grom, a male dolphin who leads the far pod) when this part of the mission is done.
 #: data/missions/pod_far_1_out_past_susak.tres
 msgid "You kept up. The far pod will remember your whistle, {mira}."
-msgstr "Držala si korak. Daleko jato zapamtit će tvoj zvižduk, {mira}."
+msgstr "{you|Držao|Držala} si korak. Daleko jato zapamtit će tvoj zvižduk, {mira}."
 
 #. The title of a mission.
 #: data/missions/pod_far_1_out_past_susak.tres
@@ -7525,7 +7525,7 @@ msgstr "Držat ću korak!"
 #. What to do now (shown on the screen during the mission).
 #: data/missions/pod_far_2_the_far_calves.tres
 msgid "Guard the far pod's calves: {chased} of {sharks} sharks chased off."
-msgstr "Čuvaj mladunce dalekog jata: otjerano {chased} od {sharks} morskih pasa."
+msgstr "Čuvaj mladunce dalekog jata: otjerano {chased} od {sharks} {sharks|morskog psa|morska psa|morskih pasa}."
 
 #. Said by grom (Grom, a male dolphin who leads the far pod) when this part of the mission is done.
 #: data/missions/pod_far_2_the_far_calves.tres
@@ -7625,7 +7625,7 @@ msgstr "Lov kod Srakana"
 #. Said by grom (Grom, a male dolphin who leads the far pod), offering the mission.
 #: data/missions/pod_far_5_hunt_at_the_srakane.tres
 msgid "You chose my sea. Then lead the hunt, little one. Bring the sardines to the Srakane, and the three pods will be waiting."
-msgstr "Odabrala si moje more. Onda vodi lov, mali delfine. Dotjeraj srdele do Srakana, a tri jata će čekati."
+msgstr "{you|Odabrao|Odabrala} si moje more. Onda vodi lov, mali delfine. Dotjeraj srdele do Srakana, a tri jata će čekati."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/pod_far_6_games_on_the_shelf.tres
@@ -7650,7 +7650,7 @@ msgstr "Igre na pličini"
 #. Said by grom (Grom, a male dolphin who leads the far pod), offering the mission.
 #: data/missions/pod_far_6_games_on_the_shelf.tres
 msgid "You hunted in Vela's channel. Now come to the shelf: Kiša wants to show you the far pod's game. Who finds the flatfish first?"
-msgstr "Lovila si u Velinom kanalu. Sad dođi na pličinu: Kiša ti želi pokazati igru dalekog jata. Tko će prvi pronaći plosnatice?"
+msgstr "{you|Lovio|Lovila} si u Velinom kanalu. Sad dođi na pličinu: Kiša ti želi pokazati igru dalekog jata. Tko će prvi pronaći plosnatice?"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/pod_far_7_groms_gift.tres
@@ -7710,7 +7710,7 @@ msgstr "Odnesi ih Stini."
 #. Said by stina (Stina, a female dolphin who leads the Kornati pod) when this part of the mission is done.
 #: data/missions/pod_kornati_2_fish_for_the_kornati_mothers.tres
 msgid "Four fish, from a stranger. The mothers have asked me who you are. I told them: a friend."
-msgstr "Četiri ribe, od strankinje. Majke su me pitale tko si. Rekla sam im: prijateljica."
+msgstr "Četiri ribe, od {you|stranca|strankinje}. Majke su me pitale tko si. Rekla sam im: {you|prijatelj|prijateljica}."
 
 #. The title of a mission.
 #: data/missions/pod_kornati_2_fish_for_the_kornati_mothers.tres
@@ -7725,7 +7725,7 @@ msgstr "Majke iz mog jata hrane mladunce mlijekom i za to im trebaju ribe. Dones
 #. What to do now (shown on the screen during the mission).
 #: data/missions/pod_kornati_3_the_kornati_calves.tres
 msgid "Guard the Kornati calves: {chased} of {sharks} sharks chased off."
-msgstr "Čuvaj kornatske mladunce: otjerano {chased} od {sharks} morskih pasa."
+msgstr "Čuvaj kornatske mladunce: otjerano {chased} od {sharks} {sharks|morskog psa|morska psa|morskih pasa}."
 
 #. Said by stina (Stina, a female dolphin who leads the Kornati pod) when this part of the mission is done.
 #: data/missions/pod_kornati_3_the_kornati_calves.tres
@@ -7795,17 +7795,17 @@ msgstr "Želim upoznati delfinku koja te odgojila. Odvedi me na Lošinj, {mira}.
 #. What to do now (shown on the screen during the mission).
 #: data/missions/pod_kornati_6_friend_of_the_kornati.tres
 msgid "Guard the crowns with Zora: {chased} of {sharks} sharks chased off."
-msgstr "Čuvaj krune sa Zorom: otjerano {chased} od {sharks} morskih pasa."
+msgstr "Čuvaj krune sa Zorom: otjerano {chased} od {sharks} {sharks|morskog psa|morska psa|morskih pasa}."
 
 #. Said by zora (Zora, a young female dolphin, Stina's daughter) when this part of the mission is done.
 #: data/missions/pod_kornati_6_friend_of_the_kornati.tres
 msgid "I rammed one! From the side, like you showed me! It went away! ...Mama says you are a friend of the Kornati, {mira}, for as long as there are islands."
-msgstr "Udarila sam jednoga! Sa strane, kako si mi pokazala! Otišao je! ...Mama kaže da si prijateljica Kornata, {mira}, dokle god bude otoka."
+msgstr "Udarila sam jednoga! Sa strane, kako si mi {you|pokazao|pokazala}! Otišao je! ...Mama kaže da si {you|prijatelj|prijateljica} Kornata, {mira}, dokle god bude otoka."
 
 #. The title of a mission.
 #: data/missions/pod_kornati_6_friend_of_the_kornati.tres
 msgid "Friend of the Kornati"
-msgstr "Prijatelj Kornata"
+msgstr "{you|Prijatelj|Prijateljica} Kornata"
 
 #. Said by stina (Stina, a female dolphin who leads the Kornati pod), offering the mission.
 #: data/missions/pod_kornati_6_friend_of_the_kornati.tres
@@ -7820,7 +7820,7 @@ msgstr "Prati Bonacu oko otočića Ravnika i natrag do Stinive."
 #. Said by bonaca (Bonaca, a female dolphin who leads the pod of the far islands) when this part of the mission is done.
 #: data/missions/pod_vis_1_keep_up_with_bonaca.tres
 msgid "You keep up, and you don't show off. The pod of the far islands will answer your whistle."
-msgstr "Držiš korak i ne praviš se važna. Jato dalekih otoka odgovarat će na tvoj zvižduk."
+msgstr "Držiš korak i ne praviš se {you|važan|važna}. Jato dalekih otoka odgovarat će na tvoj zvižduk."
 
 #. The title of a mission.
 #: data/missions/pod_vis_1_keep_up_with_bonaca.tres
@@ -7860,7 +7860,7 @@ msgstr "Stari iz mog jata sad sporo love. Donesi im četiri ribe i pričat će o
 #. What to do now (shown on the screen during the mission).
 #: data/missions/pod_vis_3_the_vis_calves.tres
 msgid "Guard the calves of Vis: {chased} of {sharks} sharks chased off."
-msgstr "Čuvaj mladunce s Visa: otjerano {chased} od {sharks} morskih pasa."
+msgstr "Čuvaj mladunce s Visa: otjerano {chased} od {sharks} {sharks|morskog psa|morska psa|morskih pasa}."
 
 #. Said by bonaca (Bonaca, a female dolphin who leads the pod of the far islands) when this part of the mission is done.
 #: data/missions/pod_vis_3_the_vis_calves.tres
@@ -7905,7 +7905,7 @@ msgstr "Pomozi Peri dotjerati srdele do Stinive."
 #. Said by pero (Pero, a young male dolphin, Bonaca's son) when this part of the mission is done.
 #: data/missions/pod_vis_5_pero_leads_the_hunt.tres
 msgid "I led it! Well, we led it. Well, you mostly led it. But I led it too! Like you did, when you were small?"
-msgstr "Ja sam vodio! Pa, mi smo vodili. Pa, uglavnom si ti vodila. Ali i ja sam vodio! Kao ti, kad si bila mala?"
+msgstr "Ja sam vodio! Pa, mi smo vodili. Pa, uglavnom si ti {you|vodio|vodila}. Ali i ja sam vodio! Kao ti, kad si {you|bio mali|bila mala}?"
 
 #. Said by pero (Pero, a young male dolphin, Bonaca's son) when this part of the mission is done.
 #: data/missions/pod_vis_5_pero_leads_the_hunt.tres
@@ -7920,7 +7920,7 @@ msgstr "Pero vodi lov"
 #. Said by bonaca (Bonaca, a female dolphin who leads the pod of the far islands), offering the mission.
 #: data/missions/pod_vis_5_pero_leads_the_hunt.tres
 msgid "Pero wants to lead a hunt, like you. He is young, but you were young too. Hunt beside him."
-msgstr "Pero želi voditi lov, kao ti. Mlad je, ali i ti si bila mlada. Lovi uz njega."
+msgstr "Pero želi voditi lov, kao ti. Mlad je, ali i ti si {you|bio mlad|bila mlada}. Lovi uz njega."
 
 #. The name of a character of the sea (a dolphin): a proper name stays as it is.
 #: data/regions/dubrovnik/region.tres data/regions/vis/region.tres
@@ -8020,7 +8020,7 @@ msgstr "Jadra"
 #. Said by the character jadra (Jadra, an old female dolphin) when it has no mission for the player.
 #: data/regions/istria/region.tres
 msgid "Welcome to the Brijuni, little one. Swim where you like."
-msgstr "Dobro došla na Brijune, mali delfine. Plivaj kud god želiš."
+msgstr "{you|Dobro došao|Dobro došla} na Brijune, mali delfine. Plivaj kud god želiš."
 
 #. Said by the character jadra (Jadra, an old female dolphin) when it has no mission for the player.
 #: data/regions/istria/region.tres
@@ -8200,7 +8200,7 @@ msgstr "Stina"
 #. Said by the character stina (Stina, a female dolphin who leads the Kornati pod) when it has no mission for the player.
 #: data/regions/kornati/region.tres data/regions/sibenik/region.tres
 msgid "This is the Kornati pod's water, stranger. Swim softly."
-msgstr "Ovo su vode kornatskog jata, strankinjo. Plivaj tiho."
+msgstr "Ovo su vode kornatskog jata, {you|stranče|strankinjo}. Plivaj tiho."
 
 #. Said by the character stina (Stina, a female dolphin who leads the Kornati pod) when it has no mission for the player.
 #: data/regions/kornati/region.tres data/regions/sibenik/region.tres
@@ -8415,7 +8415,7 @@ msgstr "Ja sam najbrži u uvali!"
 #. Said by the character toni (Toni, a young male dolphin) when it has no mission for the player.
 #: data/regions/losinj/region.tres
 msgid "Okay, okay, you're fast too."
-msgstr "Dobro, dobro, i ti si brza."
+msgstr "Dobro, dobro, i ti si {you|brz|brza}."
 
 #. The name of a character of the sea (a dolphin): a proper name stays as it is.
 #: data/regions/losinj/region.tres
@@ -8425,7 +8425,7 @@ msgstr "Mara"
 #. Said by the character mara (Mara, a female dolphin, Pipo's mother) when it has no mission for the player.
 #: data/regions/losinj/region.tres
 msgid "Have you seen my Pipo? He never stays where I leave him."
-msgstr "Jesi li vidjela mog Pipa? Nikad ne ostane gdje ga ostavim."
+msgstr "Jesi li {you|vidio|vidjela} mog Pipa? Nikad ne ostane gdje ga ostavim."
 
 #. The name of a character of the sea (a dolphin): a proper name stays as it is.
 #: data/regions/losinj/region.tres
@@ -8485,12 +8485,12 @@ msgstr "Oki"
 #. Said by the character oki (Oki, a female octopus) when it has no mission for the player.
 #: data/regions/losinj/region.tres
 msgid "Oh! You came gently. Nobody comes gently."
-msgstr "Oh! Došla si nježno. Nitko ne dolazi nježno."
+msgstr "Oh! {you|Došao|Došla} si nježno. Nitko ne dolazi nježno."
 
 #. Said by the character oki (Oki, a female octopus) when it has no mission for the player.
 #: data/regions/losinj/region.tres
 msgid "Have you seen anything shiny? Spoons, rings, the lids of jars?"
-msgstr "Jesi li vidjela nešto sjajno? Žlice, prstenje, poklopce od tegli?"
+msgstr "Jesi li {you|vidio|vidjela} nešto sjajno? Žlice, prstenje, poklopce od tegli?"
 
 #. Said by the character gull (the gull, a female gull) when it has no mission for the player.
 #: data/regions/losinj/region.tres
@@ -8665,7 +8665,7 @@ msgstr "Opet ti. Barem pristojno plivaš."
 #. Said by the character vela (Vela, a female dolphin who leads the cliff pod) when it has no mission for the player.
 #: data/regions/losinj/region.tres
 msgid "Welcome to the channel, {mira}."
-msgstr "Dobro došla u kanal, {mira}."
+msgstr "{you|Dobro došao|Dobro došla} u kanal, {mira}."
 
 #. Said by the character vela (Vela, a female dolphin who leads the cliff pod) when it has no mission for the player.
 #: data/regions/losinj/region.tres
@@ -8735,7 +8735,7 @@ msgstr "Jesu li uvale tople? Mi nikad ne idemo onamo."
 #. Said by the character kisa (Kiša, a young female dolphin) when it has no mission for the player.
 #: data/regions/losinj/region.tres
 msgid "Grom laughs again since you came, {mira}."
-msgstr "Otkad si došla, Grom se opet smije, {mira}."
+msgstr "Otkad si {you|došao|došla}, Grom se opet smije, {mira}."
 
 #. The name of a character of the sea (a dolphin): a proper name stays as it is.
 #: data/regions/losinj/region.tres data/regions/vis/region.tres

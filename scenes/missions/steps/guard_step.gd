@@ -56,7 +56,7 @@ func target(world: World, run: MissionRun) -> Vector2:
 
 func objective_text(_world: World, run: MissionRun) -> String:
     var chased := _state(run).sent - _state(run).circling.size()
-    return tr(objective).format({"chased": maxi(0, chased), "sharks": sharks})
+    return Grammar.format(tr(objective), {"chased": maxi(0, chased), "sharks": sharks})
 
 
 func _state(run: MissionRun) -> State:

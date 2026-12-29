@@ -101,7 +101,7 @@ func objective_text(world: World, run: MissionRun) -> String:
     var done := _state(run).counted
     if take:
         done = world.picked(thing) - _state(run).start
-    return tr(objective).format({"picked": done, "count": count})
+    return Grammar.format(tr(objective), {"picked": done, "count": count})
 
 
 func finish(world: World, _run: MissionRun) -> void:

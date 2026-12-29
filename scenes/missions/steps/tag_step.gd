@@ -49,7 +49,7 @@ func target(world: World, run: MissionRun) -> Vector2:
 func objective_text(world: World, run: MissionRun) -> String:
     if not _state(run).started:
         return tr(objective)
-    return tr("Tag! Tags: {tags}").format({"tags": world.tag.tags_by_mira})
+    return Grammar.format(tr("Tag! Tags: {tags}"), {"tags": world.tag.tags_by_mira})
 
 
 func finish(world: World, _run: MissionRun) -> void:

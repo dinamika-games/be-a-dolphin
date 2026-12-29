@@ -107,7 +107,7 @@ func target(world: World, run: MissionRun) -> Vector2:
 
 
 func objective_text(_world: World, run: MissionRun) -> String:
-    return tr(objective).format({"saved": _state(run).saved, "count": count})
+    return Grammar.format(tr(objective), {"saved": _state(run).saved, "count": count})
 
 
 func finish(world: World, run: MissionRun) -> void:

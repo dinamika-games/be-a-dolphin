@@ -408,7 +408,7 @@ func step(world: World, dt: float) -> void:
             world.remark(
                 "",
                 (
-                    tr("{mira} found {thing} in the wreck!").format({"thing": tr(look[1])})
+                    Grammar.format(tr("{mira} found {thing} in the wreck!"), {"thing": tr(look[1])})
                     + " "
                     + tr(look[2])
                 ),

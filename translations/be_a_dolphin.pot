@@ -367,7 +367,7 @@ msgid "The fishermen toss {mira} a fish!"
 msgstr ""
 
 #: scenes/rules/harbour.gd
-msgid "The sailors cheer: \"There she is!\""
+msgid "The sailors cheer: \"There {she} is!\""
 msgstr ""
 
 #: scenes/rules/harbour.gd
@@ -379,7 +379,7 @@ msgid "The fishermen like {mira} now. Swim by their boat!"
 msgstr ""
 
 #: scenes/rules/harbour.gd
-msgid "The sailors like {mira} now: they cheer when she comes by."
+msgid "The sailors like {mira} now: they cheer when {she} comes by."
 msgstr ""
 
 #: scenes/rules/harbour.gd

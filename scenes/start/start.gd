@@ -372,7 +372,8 @@ func _draw_card(card: Button, session: Session) -> void:
     # The day by the clock of the computer.
     var bias := int(Time.get_time_zone_from_system()["bias"]) * 60
     var date := Time.get_datetime_dict_from_unix_time(int(session.played) + bias)
-    var about := tr("Level {level} · {day}. {month}. {year}").format(
+    var about := Grammar.format(
+        tr("Level {level} · {day}. {month}. {year}"),
         {"level": level, "day": date["day"], "month": date["month"], "year": date["year"]}
     )
     card.draw_string(
@@ -405,6 +406,7 @@ func _play_alone(session: Session) -> void:
 
 func _play(session: Session) -> void:
     Session.current = session
+    Grammar.females.clear()
     session.save()
     # The sea takes a while to build: a word first, then the sea.
     var waiting := Label.new()
@@ -564,7 +566,9 @@ func _region_chosen(region: String) -> void:
 func _choose_mission(region: String) -> void:
     _new_page(_choose_region.bind(TwoPlayerGame.MISSION))
     _shown = _choose_mission.bind(region)
-    _page_heading(tr("A mission in {region}").format({"region": tr(Regions.data(region).title)}))
+    _page_heading(
+        Grammar.format(tr("A mission in {region}"), {"region": tr(Regions.data(region).title)})
+    )
     var scroll := ScrollContainer.new()
     scroll.position = LIST.position + Vector2(0.0, 90.0)
     scroll.size = Vector2(LIST.size.x, 640.0)
@@ -633,12 +637,12 @@ func _ask_delete(session: Session) -> void:
     var rows := _open_ask(Rect2(460, 330, 1000, 400))
     var names := session.name_of(0)
     if session.player_count() > 1:
-        names = tr("{first} and {second}").format(
-            {"first": session.name_of(0), "second": session.name_of(1)}
+        names = Grammar.format(
+            tr("{first} and {second}"), {"first": session.name_of(0), "second": session.name_of(1)}
         )
     var question := Label.new()
-    question.text = tr("Delete the voyage of {names}?\nIt cannot be brought back.").format(
-        {"names": names}
+    question.text = Grammar.format(
+        tr("Delete the voyage of {names}?\nIt cannot be brought back."), {"names": names}
     )
     question.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     question.add_theme_font_size_override("font_size", 44)

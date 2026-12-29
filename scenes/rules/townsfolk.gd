@@ -187,7 +187,9 @@ func step(world: World, _dt: float) -> void:
         world.event("town_cheer", {"town": place, "at": towns[place]})
         _tell(
             world,
-            tr("{town} waves at {mira} from the waterfront!").format({"town": title_of(place)})
+            Grammar.format(
+                tr("{town} waves at {mira} from the waterfront!"), {"town": title_of(place)}
+            )
         )
 
 
@@ -210,8 +212,8 @@ func notice(world: World, happened: Dictionary) -> void:
         if grumbling != "" and taste_of(grumbling) == FISHING:
             _tell(
                 world,
-                tr("The fishermen of {town} shake their heads.").format(
-                    {"town": title_of(grumbling)}
+                Grammar.format(
+                    tr("The fishermen of {town} shake their heads."), {"town": title_of(grumbling)}
                 )
             )
         return
@@ -242,7 +244,7 @@ func _like(world: World, place: String, amount: int) -> void:
     if now > was:
         world.event("town_step", {"town": place, "step": now, "name": NAMES[now]})
         if now == LIKED:
-            _tell(world, tr("{town} likes {mira} now!").format({"town": title_of(place)}))
+            _tell(world, Grammar.format(tr("{town} likes {mira} now!"), {"town": title_of(place)}))
 
 
 func _tell(world: World, text: String) -> void:

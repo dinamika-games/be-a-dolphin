@@ -8,7 +8,8 @@ extends SceneTree
 ## English and of the languages' names (a Japanese text with the Japanese font:
 ## the fallbacks a language must not use do not count); the language of the
 ## computer is mapped, and the one chosen is remembered; Arabic is drawn from
-## the right; a translation is used at once.
+## the right; a translation is used at once; the forms for the players and
+## the numbers are picked (Grammar, AddressedTranslation).
 ## Run with `godot --headless --path . --script dev/rules/test_translations.gd`.
 
 const SETTINGS := "user://test_translations_settings.cfg"
@@ -42,6 +43,7 @@ func _initialize() -> void:
     _check_remembered()
     _check_direction()
     _check_at_once()
+    _check_grammar()
     if failures == 0:
         print("PASS test_translations")
     quit(1 if failures > 0 else 0)
@@ -338,3 +340,83 @@ func _check(condition: bool, message: String) -> void:
 func _fail(message: String) -> void:
     failures += 1
     print("FAIL " + message)
+
+
+func _check_grammar() -> void:
+    for locale: String in PLURALS:
+        for case: Array in PLURALS[locale]:
+            var got := Grammar.plural_index(case[0], locale)
+            _check(
+                got == case[1],
+                "Grammar: %s %d takes form %d, not %d" % [locale, case[0], got, case[1]]
+            )
+    _check(
+        Grammar.plural_index(1, "en") == 0 and Grammar.plural_index(3, "en") == 1,
+        "Grammar: English"
+    )
+    _check(Grammar.plural_index(5, "arb") == 3, "Grammar: Arabic as served")
+
+    var text := "{you|Došao si|Došla si|Došli ste|Došle ste}, {mira|našao|našla} {niko|ga|je}."
+    var before_addressed := Grammar.addressed
+    var before_females := Grammar.females.duplicate()
+    Grammar.addressed = 0
+    Grammar.females.assign([true, false])
+    _check(
+        Grammar.address(text) == "Došla si, našla ga.",
+        "Grammar: a girl and a boy: " + Grammar.address(text)
+    )
+    Grammar.females.assign([false, true])
+    _check(
+        Grammar.address(text) == "Došao si, našao je.",
+        "Grammar: a boy and a girl: " + Grammar.address(text)
+    )
+    Grammar.addressed = 1
+    _check(Grammar.address(text).begins_with("Došla si"), "Grammar: the second player alone")
+    Grammar.addressed = -1
+    var session := Session.current
+    Session.current = Session.new()
+    Session.current.two_players = true
+    Grammar.females.assign([true, true])
+    _check(Grammar.address(text).begins_with("Došle ste"), "Grammar: two girls")
+    Grammar.females.assign([true, false])
+    _check(Grammar.address(text).begins_with("Došli ste"), "Grammar: a girl and a boy together")
+    _check(Grammar.address("{you|a|b}") == "a", "Grammar: two dolphins without their own form")
+    Grammar.females.assign([true, true])
+    _check(Grammar.address("{you|a|b|c}") == "c", "Grammar: two girls without their own form")
+    _check(Grammar.address("{you|a|b}") == "b", "Grammar: two girls with the forms for one")
+    Session.current = session
+    _check(Grammar.speaking_to(1, "{you|x|y}") == "{you|x|y}", "Grammar: English has no choices")
+
+    var locale := TranslationServer.get_locale()
+    TranslationServer.set_locale("ru")
+    var fish := "{caught} {caught|рыбу|рыбы|рыб} из {count}"
+    _check(Grammar.format(fish, {"caught": 1, "count": 5}) == "1 рыбу из 5", "Grammar: ru 1")
+    _check(Grammar.format(fish, {"caught": 3, "count": 5}) == "3 рыбы из 5", "Grammar: ru 3")
+    _check(Grammar.format(fish, {"caught": 11, "count": 15}) == "11 рыб из 15", "Grammar: ru 11")
+    _check(
+        Grammar.format(fish, {"count": 5}) == "{caught} {caught|рыбу|рыбы|рыб} из 5",
+        "Grammar: later"
+    )
+    TranslationServer.set_locale("arb")
+    var arabic := "{count|لا شيء|سمكة واحدة|سمكتان|{count} سمكات|{count} سمكة|{count} سمكة}"
+    _check(Grammar.format(arabic, {"count": 2}) == "سمكتان", "Grammar: ar 2")
+    _check(Grammar.format(arabic, {"count": 4}) == "4 سمكات", "Grammar: ar 4")
+    _check(
+        Grammar.format("{seconds|s|ss}", {"seconds": "2.5"}) != "{seconds|s|ss}",
+        "Grammar: a decimal"
+    )
+    TranslationServer.set_locale(locale)
+
+    # Every translation of the game picks the forms (Languages wraps them).
+    Languages.address_players()
+    for each: String in Languages.NAMES:
+        if each == Languages.SOURCE:
+            continue
+        var translation := TranslationServer.get_translation_object(
+            Languages.SERVED.get(each, each) if Languages.current() == each else each
+        )
+        if not translation is AddressedTranslation:
+            translation = TranslationServer.get_translation_object(Languages.SERVED.get(each, each))
+        _check(translation is AddressedTranslation, "Grammar: %s is not wrapped" % each)
+    Grammar.addressed = before_addressed
+    Grammar.females.assign(before_females)

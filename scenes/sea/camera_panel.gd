@@ -411,7 +411,7 @@ func _draw_lie_down(player: int) -> void:
     var words := (
         tr("Lie down in front of the camera.")
         if count < 2
-        else tr("{name}: lie down here.").format({"name": names[player]})
+        else Grammar.format(tr("{name}: lie down here."), {"name": names[player]})
     )
     var pulse := 0.6 + 0.4 * sin(_time * 2.4)
     _write(

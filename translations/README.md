@@ -102,15 +102,62 @@ Also `%s`.
   form that fits those sentences: for languages with cases, the case those
   sentences need (usually the accusative). For languages without articles,
   drop the "a".
-- Names (`{mira}`, `{niko}`, `{name}`) can be a girl's or a boy's. Prefer
-  sentences that do not need gendered endings on verbs or adjectives
-  (Slavic past tense, Arabic, Hindi, French adjectives). Where that is
-  impossible, use the feminine for `{mira}` and the masculine for `{niko}`.
-  Those are the defaults: the first player's dolphin starts as a girl, the
-  second's as a boy.
-- A count in an ordinary (non-plural) entry, such as "Leap {count} times.",
-  cannot pick a plural form. Write it so the number works with any count,
-  for example "Leaps: {count}" or "{count} × leap".
+- `{name}` (in a few texts, a player or a character) can be a girl or a boy
+  the game does not tell: write those sentences without gendered endings.
+
+## A girl or a boy, one dolphin or two
+
+The player chooses whether the dolphin is a girl or a boy (`{mira}` is the
+first player's dolphin, `{niko}` the second's; the English avoids the
+difference). Where your language needs different words for a girl and a boy,
+**write both, as a choice in braces**, and the game picks the right one
+(scenes/language/grammar.gd):
+
+- `{you|boy|girl|two|two girls}` for the dolphin the text **speaks to**
+  ("you"). In the story that is the one player; in the two players' game
+  (the race and the mission together) it is both of them. The forms are for
+  one boy, one girl, two dolphins with a boy among them and two girls; the
+  last two may be left out where no text for two needs them (two girls then
+  take the third form, or the girl's if there is none; two dolphins with a
+  boy the boy's).
+- `{mira|boy|girl}` for the first player's dolphin **spoken about**,
+  `{niko|boy|girl}` for the second's: exactly two forms.
+
+```po
+msgid "You found it! Bring it to Nona."
+msgstr "{you|Našao si|Našla si|Našli ste|Našle ste} ga! Odnesi ga Noni."
+
+msgid "{mira} found {thing}! Bring it to {who}."
+msgstr "{mira} je {mira|našao|našla} {thing}! Odnesi to {who}."
+```
+
+Put only the words which change into the choice, not the whole sentence
+(`{you|dobar|dobra}`, not two copies of the line). A choice is not
+nested in another, and holds no braces but placeholders such as `{count}`.
+Mira's grandmother calls her "granddaughter" only in a choice too:
+`{you|unuče|unuko}`. The characters keep their own genders (the table below).
+
+## Numbers
+
+In a text with a number placeholder (`{count}`, `{caught}`, `{seconds}`,
+`{picked}`, `{level}`, `{score}`…), a word which agrees with the number is a
+choice of its forms: **the number's placeholder, then one form for each plural
+form of your language**, in the order of `Plural-Forms` (below):
+
+```po
+msgid "Catch a fish: {caught} of {count}."
+msgstr "Ulovi ribu: {caught} od {count}."
+
+msgid "Leap for the people on the beach of Čikat: {count} leaps."
+msgstr "Skoči za ljude na plaži Čikat: {count} {count|skok|skoka|skokova}."
+```
+
+A form may hold the number itself, where your language puts it differently in
+the forms (Arabic: `{count|…|قفزة واحدة|قفزتان|{count} قفزات|{count} قفزة|{count} قفزة}`).
+Use a choice only where the grammar needs it: "{caught} of {count}" needs none.
+Chinese, Japanese and Korean have one form and need no choices. The check
+fails on a choice with the wrong number of forms or on a placeholder which is
+not a number.
 
 ## Plurals
 
@@ -134,9 +181,10 @@ In Polish, Russian and Croatian, `[0]` is for 1, 21, 31…, `[1]` for 2–4,
 
 - **Croatian place names stay as they are**: Lošinj, Cres, Ilovik, Susak,
   Unije, Veli Lošinj, Mali Lošinj, Nerezine, Rovinj, Kornati, Šibenik, Vis,
-  Korčula and so on, with their letters (č ć š ž đ). Use an exonym only if
-  your language has a well-known one (Dubrovnik is Ragusa in Italian). In
-  non-Latin scripts, transliterate them the usual way for your language.
+  Korčula, Dubrovnik and so on, with their letters (č ć š ž đ), **never an
+  exonym** (Dubrovnik, not Ragusa; Pula, not Pola; Lošinj, not Lussino): the
+  children see the same names on the map and on the signs. In non-Latin
+  scripts, transliterate them the usual way for your language.
 - **People's and animals' names stay**, transliterated in non-Latin scripts:
   Mira, Niko, Oki, Nona, the townsfolk, the boats.
 - The winds keep their local names, transliterated in other scripts:

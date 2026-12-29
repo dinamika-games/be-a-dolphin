@@ -43,7 +43,7 @@ func target(world: World, _run: MissionRun) -> Vector2:
 
 func objective_text(_world: World, run: MissionRun) -> String:
     var left := maxi(0, ceili(seconds - _state(run).time))
-    return tr(objective).format({"seconds": left})
+    return Grammar.format(tr(objective), {"seconds": left})
 
 
 func finish(world: World, _run: MissionRun) -> void:

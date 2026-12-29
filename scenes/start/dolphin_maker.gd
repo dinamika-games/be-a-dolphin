@@ -163,7 +163,7 @@ func _show_player(index: int) -> void:
     var player := players[index]
     var colour: Color = StartStyle.PLAYER_COLOURS[index]
     if players.size() > 1:
-        _heading(tr("Player {number}: your dolphin").format({"number": index + 1}), colour)
+        _heading(Grammar.format(tr("Player {number}: your dolphin"), {"number": index + 1}), colour)
     else:
         _heading(tr("Your dolphin"))
     var panel := PanelContainer.new()
@@ -312,6 +312,10 @@ func _surprise() -> void:
 func _refresh(remodel: bool, side := false) -> void:
     var player := players[_player]
     var look: Dictionary = player["look"]
+    # The texts speak to the dolphin being made, as it is (Grammar).
+    Grammar.females.clear()
+    for each in players:
+        Grammar.females.append(bool(each["female"]))
     _quiet = true
     for trait_name: String in _sliders:
         (_sliders[trait_name] as HSlider).value = float(look.get(trait_name, 0.0))
@@ -320,7 +324,8 @@ func _refresh(remodel: bool, side := false) -> void:
         _genders[k].button_pressed = bool(player["female"]) == (k == 0)
     for k in _fins.size():
         _fins[k].button_pressed = int(player["nick"]) == k
-    _body_label.text = tr("Dolphin {number} of {count}").format(
+    _body_label.text = Grammar.format(
+        tr("Dolphin {number} of {count}"),
         {
             "number": DolphinLook.BODIES.find(DolphinLook.body(look)) + 1,
             "count": DolphinLook.BODIES.size()

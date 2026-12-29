@@ -39,7 +39,7 @@ func target(world: World, _run: MissionRun) -> Vector2:
 
 
 func objective_text(world: World, run: MissionRun) -> String:
-    return tr(objective).format({"caught": _caught(world, run), "count": count})
+    return Grammar.format(tr(objective), {"caught": _caught(world, run), "count": count})
 
 
 func _caught(world: World, run: MissionRun) -> int:

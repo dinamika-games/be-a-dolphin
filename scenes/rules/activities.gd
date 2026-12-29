@@ -397,8 +397,8 @@ func _ride(world: World, dt: float) -> void:
 static func shown_title(details: Dictionary) -> String:
     var town := str(details.get("town", ""))
     if town != "":
-        return TranslationServer.translate("Race from {town}").format(
-            {"town": Townsfolk.title_of(town)}
+        return Grammar.format(
+            TranslationServer.translate("Race from {town}"), {"town": Townsfolk.title_of(town)}
         )
     return TranslationServer.translate(str(details.get("title", "")))
 

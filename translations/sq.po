@@ -368,7 +368,7 @@ msgid "The fishermen toss {mira} a fish!"
 msgstr "{mira} merr një peshk nga peshkatarët!"
 
 #: scenes/rules/harbour.gd
-msgid "The sailors cheer: \"There she is!\""
+msgid "The sailors cheer: \"There {she} is!\""
 msgstr "Detarët brohorasin: «Ja ku është!»"
 
 #: scenes/rules/harbour.gd
@@ -380,7 +380,7 @@ msgid "The fishermen like {mira} now. Swim by their boat!"
 msgstr "Tani {mira} u pëlqen peshkatarëve. Noto pranë varkës së tyre!"
 
 #: scenes/rules/harbour.gd
-msgid "The sailors like {mira} now: they cheer when she comes by."
+msgid "The sailors like {mira} now: they cheer when {she} comes by."
 msgstr "Tani {mira} u pëlqen detarëve: brohorasin kur kalon pranë."
 
 #: scenes/rules/harbour.gd
@@ -426,31 +426,31 @@ msgstr "Fle deri në mëngjes"
 #: scenes/rules/pods.gd
 msgctxt "pod"
 msgid "Stranger"
-msgstr "E huaj"
+msgstr "{mira|I huaj|E huaj}"
 
 #. what another pod thinks of the player (shown as "The cliff pod: Trusted!")
 #: scenes/rules/pods.gd
 msgctxt "pod"
 msgid "Known"
-msgstr "E njohur"
+msgstr "{mira|I njohur|E njohur}"
 
 #. what another pod thinks of the player (shown as "The cliff pod: Trusted!")
 #: scenes/rules/pods.gd
 msgctxt "pod"
 msgid "Welcome"
-msgstr "E mirëpritur"
+msgstr "{mira|I mirëpritur|E mirëpritur}"
 
 #. what another pod thinks of the player (shown as "The cliff pod: Trusted!")
 #: scenes/rules/pods.gd
 msgctxt "pod"
 msgid "Trusted"
-msgstr "E besuar"
+msgstr "{mira|I besuar|E besuar}"
 
 #. what another pod thinks of the player (shown as "The cliff pod: Trusted!")
 #: scenes/rules/pods.gd
 msgctxt "pod"
 msgid "Friend"
-msgstr "Mike"
+msgstr "{mira|Mik|Mike}"
 
 #. the name of a pod of dolphins (at the start of a line)
 #. the name of a pod of dolphins inside a sentence ("+5 with the cliff pod")
@@ -504,17 +504,17 @@ msgstr "Këlysh"
 #. what the pod calls the player at each step of the reputation (a title, as "Wave rider")
 #: scenes/rules/reputation.gd
 msgid "Little splasher"
-msgstr "Spërkatëse e vogël"
+msgstr "{mira|Spërkatës i vogël|Spërkatëse e vogël}"
 
 #. what the pod calls the player at each step of the reputation (a title, as "Wave rider")
 #: scenes/rules/reputation.gd
 msgid "Fish finder"
-msgstr "Gjetëse peshqish"
+msgstr "{mira|Gjetës|Gjetëse} peshqish"
 
 #. what the pod calls the player at each step of the reputation (a title, as "Wave rider")
 #: scenes/rules/reputation.gd
 msgid "Wave rider"
-msgstr "Kalorëse dallgësh"
+msgstr "{mira|Kalorës|Kalorëse} dallgësh"
 
 #. what the pod calls the player at each step of the reputation (a title, as "Wave rider")
 #: scenes/rules/reputation.gd
@@ -529,37 +529,37 @@ msgstr "Pendë trime"
 #. what the pod calls the player at each step of the reputation (a title, as "Wave rider")
 #: scenes/rules/reputation.gd
 msgid "Cave diver"
-msgstr "Zhytëse shpellash"
+msgstr "{mira|Zhytës|Zhytëse} shpellash"
 
 #. what the pod calls the player at each step of the reputation (a title, as "Wave rider")
 #: scenes/rules/reputation.gd
 msgid "Helper of the bay"
-msgstr "Ndihmëse e gjirit"
+msgstr "{mira|Ndihmës i|Ndihmëse e} gjirit"
 
 #. what the pod calls the player at each step of the reputation (a title, as "Wave rider")
 #: scenes/rules/reputation.gd
 msgid "Hunter"
-msgstr "Gjahtare"
+msgstr "{mira|Gjahtar|Gjahtare}"
 
 #. what the pod calls the player at each step of the reputation (a title, as "Wave rider")
 #: scenes/rules/reputation.gd
 msgid "Shark chaser"
-msgstr "Ndjekëse peshkaqenësh"
+msgstr "{mira|Ndjekës|Ndjekëse} peshkaqenësh"
 
 #. what the pod calls the player at each step of the reputation (a title, as "Wave rider")
 #: scenes/rules/reputation.gd
 msgid "Pathfinder"
-msgstr "Gjetëse rrugësh"
+msgstr "{mira|Gjetës|Gjetëse} rrugësh"
 
 #. what the pod calls the player at each step of the reputation (a title, as "Wave rider")
 #: scenes/rules/reputation.gd
 msgid "Friend of the islands"
-msgstr "Mike e ishujve"
+msgstr "{mira|Mik i|Mike e} ishujve"
 
 #. what the pod calls the player at each step of the reputation (a title, as "Wave rider")
 #: scenes/rules/reputation.gd
 msgid "Leader of the hunt"
-msgstr "Prijëse e gjahut"
+msgstr "{mira|Prijës i|Prijëse e} gjahut"
 
 #. what the pod calls the player at each step of the reputation (a title, as "Wave rider")
 #: scenes/rules/reputation.gd
@@ -575,8 +575,8 @@ msgstr "Zemra e tufës"
 #: scenes/rules/secrets.gd
 msgid "{found} secret of {total} found! What an explorer."
 msgid_plural "{found} secrets of {total} found! What an explorer."
-msgstr[0] "{found} sekret nga {total} u gjet! Çfarë eksploruesi!"
-msgstr[1] "{found} sekrete nga {total} u gjetën! Çfarë eksploruesi!"
+msgstr[0] "{found} sekret nga {total} u gjet! Çfarë {you|eksploruesi|eksploruesje}!"
+msgstr[1] "{found} sekrete nga {total} u gjetën! Çfarë {you|eksploruesi|eksploruesje}!"
 
 #: scenes/rules/session.gd
 msgid "Mira"
@@ -633,35 +633,35 @@ msgstr "Oh! {mira} ikën në një gji të qetë."
 
 #: scenes/rules/talk.gd
 msgid "Level {level}! {niko} is faster and more agile. Pick what to learn:"
-msgstr "Niveli {level}! {niko} është më i shpejtë dhe më i shkathët. Zgjidh çfarë të mësosh:"
+msgstr "Niveli {level}! {niko} është më {niko|i|e} shpejtë dhe më {niko|i|e} shkathët. Zgjidh çfarë të mësosh:"
 
 #: scenes/rules/talk.gd
 msgid "Level {level}! {mira} is faster and more agile. Pick what to learn:"
-msgstr "Niveli {level}! {mira} është më e shpejtë dhe më e shkathët. Zgjidh çfarë të mësosh:"
+msgstr "Niveli {level}! {mira} është më {mira|i|e} shpejtë dhe më {mira|i|e} shkathët. Zgjidh çfarë të mësosh:"
 
 #. what a town thinks of the player (shown as "Rovinj: Liked!")
 #: scenes/rules/townsfolk.gd
 msgctxt "town"
 msgid "Stranger"
-msgstr "E huaj"
+msgstr "{mira|I huaj|E huaj}"
 
 #. what a town thinks of the player (shown as "Rovinj: Liked!")
 #: scenes/rules/townsfolk.gd
 msgctxt "town"
 msgid "Known"
-msgstr "E njohur"
+msgstr "{mira|I njohur|E njohur}"
 
 #. what a town thinks of the player (shown as "Rovinj: Liked!")
 #: scenes/rules/townsfolk.gd
 msgctxt "town"
 msgid "Liked"
-msgstr "E pëlqyer"
+msgstr "{mira|I pëlqyer|E pëlqyer}"
 
 #. what a town thinks of the player (shown as "Rovinj: Liked!")
 #: scenes/rules/townsfolk.gd
 msgctxt "town"
 msgid "Loved"
-msgstr "E dashur"
+msgstr "{mira|I dashur|E dashur}"
 
 #. the name of a Croatian town (keep it as it is, unless your language has its own well-known name for it)
 #: scenes/rules/townsfolk.gd
@@ -1049,7 +1049,7 @@ msgstr[1] "{name}: edhe {left} unaza"
 
 #: scenes/sea/hud.gd
 msgid "{name} is in first!"
-msgstr "{name} hyri e para!"
+msgstr "{name} zuri vendin e parë!"
 
 #: scenes/sea/hud.gd
 msgid "{name} is in too! Well done!"
@@ -1834,7 +1834,7 @@ msgstr "Këlyshët po luajnë larg në kanal! Çoji pas dallgëthyesit të Roven
 #. What to do now (shown on the screen during the mission).
 #: data/missions/09_the_first_shark.tres
 msgid "Ram the shark from the side: {chased} of {sharks} chased off."
-msgstr "Godite peshkaqenin anash: {chased} nga {sharks} u përzunë."
+msgstr "Godite peshkaqenin anash: {chased} nga {sharks} {chased|u përzu|u përzunë}."
 
 #. Said by brko (Brko, a male dolphin) when this part of the mission is done.
 #: data/missions/09_the_first_shark.tres
@@ -1964,7 +1964,7 @@ msgstr "E shtyjmë drejt tufës bashkë: noto rreth tij nga pas dhe shtyje drejt
 #. What to do now (shown on the screen during the mission).
 #: data/missions/13_two_sharks.tres
 msgid "Guard the calves: {chased} of {sharks} sharks chased off."
-msgstr "Ruaji këlyshët: {chased} nga {sharks} peshkaqenë u përzunë."
+msgstr "Ruaji këlyshët: {chased} nga {sharks} {sharks|peshkaqen|peshkaqenë} {chased|u përzu|u përzunë}."
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother) when this part of the mission is done.
 #: data/missions/13_two_sharks.tres
@@ -2971,7 +2971,7 @@ msgstr "Varka e gjelbër tha: nëse e zbulon pse, na trego ne të parëve. Shko 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/39_stinas_hunters.tres
 msgid "Guard the passage with Stina's hunters: {chased} of {sharks} sharks chased off."
-msgstr "Ruaje kalimin me gjahtarët e Stinës: {chased} nga {sharks} peshkaqenë u përzunë."
+msgstr "Ruaje kalimin me gjahtarët e Stinës: {chased} nga {sharks} {sharks|peshkaqen|peshkaqenë} {chased|u përzu|u përzunë}."
 
 #. Said by stina (Stina, a female dolphin who leads the Kornati pod) when this part of the mission is done.
 #: data/missions/39_stinas_hunters.tres
@@ -3096,7 +3096,7 @@ msgstr "Peshqit po presin jashtë, në lindje të kalimit, kanë frikë ta provo
 #. What to do now (shown on the screen during the mission).
 #: data/missions/43_telascica_feast.tres
 msgid "Whistle the Kornati pod home: {called} of {groups} called."
-msgstr "Mblidhe tufën e Kornateve me fishkëllimë: {called} nga {groups} të thirrur."
+msgstr "Mblidhe tufën e Kornateve me fishkëllimë: {called} nga {groups} {called|i thirrur|të thirrur}."
 
 #. Said by stina (Stina, a female dolphin who leads the Kornati pod) when this part of the mission is done.
 #: data/missions/43_telascica_feast.tres
@@ -3141,7 +3141,7 @@ msgstr "Në shtëpi për pak kohë"
 #. Said by stina (Stina, a female dolphin who leads the Kornati pod), offering the mission.
 #: data/missions/44_home_for_a_while.tres
 msgid "Go home to your grandmother, and tell her: the Kornati pod is fed, and it owes her grandchild a great debt."
-msgstr "Shko në shtëpi te gjyshja jote dhe thuaji: tufa e Kornateve është e ushqyer, dhe i ka shumë borxh mbesës së saj."
+msgstr "Shko në shtëpi te gjyshja jote dhe thuaji: tufa e Kornateve është e ushqyer, dhe i ka shumë borxh {mira|nipit të saj|mbesës së saj}."
 
 #. Said by stina (Stina, a female dolphin who leads the Kornati pod), offering the mission.
 #: data/missions/44_home_for_a_while.tres
@@ -3301,7 +3301,7 @@ msgstr "Brusnik! Shkojmë, shkojmë! Ndoshta janë ende atje!"
 #. What to do now (shown on the screen during the mission).
 #: data/missions/50_bonaca.tres
 msgid "Find the leader of the pod of the far islands near Stiniva."
-msgstr "Gjeje prijësin e tufës së ishujve të largët pranë Stinivës."
+msgstr "Gjeje prijësen e tufës së ishujve të largët pranë Stinivës."
 
 #. Said by bonaca (Bonaca, a female dolphin who leads the pod of the far islands) when this part of the mission is done.
 #: data/missions/50_bonaca.tres
@@ -3327,7 +3327,7 @@ msgstr "Bonaca"
 #. Said by komiza_falkusa (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
 #: data/missions/50_bonaca.tres
 msgid "Your kind lives here too, dolphin: a pod of grey ones like you. They rest in the cove of Stiniva, behind the cliffs. Their leader is old and wise."
-msgstr "Edhe të tutë jetojnë këtu, delfin: një tufë delfinësh gri si ti. Pushojnë në gjirin e Stinivës, pas shkëmbinjve. Prijësi i tyre është i vjetër dhe i urtë."
+msgstr "Edhe të tutë jetojnë këtu, delfin: një tufë delfinësh gri si ti. Pushojnë në gjirin e Stinivës, pas shkëmbinjve. Prijësja e tyre është e vjetër dhe e urtë."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/51_the_blue_cave.tres
@@ -4167,7 +4167,7 @@ msgstr "Na trego ku është rëra, dhe ne do t'i themi anijes të hedhë spiranc
 #. What to do now (shown on the screen during the mission).
 #: data/missions/74_the_walls_of_dubrovnik.tres
 msgid "Whistle everybody together to the old harbour: {called} of {groups} called."
-msgstr "Mblidhi të gjithë me fishkëllimë në portin e vjetër: {called} nga {groups} të thirrur."
+msgstr "Mblidhi të gjithë me fishkëllimë në portin e vjetër: {called} nga {groups} {called|i thirrur|të thirrur}."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/74_the_walls_of_dubrovnik.tres
@@ -4392,7 +4392,7 @@ msgstr "Noto deri në Unije, ku takohen dy detet: Vela dhe Grom po vijnë."
 #. What to do now (shown on the screen during the mission).
 #: data/missions/80_shared_by_places.tres
 msgid "Guard the calves of both pods with Vela and Grom: {chased} of {sharks} sharks chased off."
-msgstr "Ruaji këlyshët e të dyja tufave me Velën dhe Gromin: {chased} nga {sharks} peshkaqenë u përzunë."
+msgstr "Ruaji këlyshët e të dyja tufave me Velën dhe Gromin: {chased} nga {sharks} {sharks|peshkaqen|peshkaqenë} {chased|u përzu|u përzunë}."
 
 #. Said by grom (Grom, a male dolphin who leads the far pod) when this part of the mission is done.
 #: data/missions/80_shared_by_places.tres
@@ -4417,7 +4417,7 @@ msgstr "Ruaji me Gromin dhe me mua, krah për krah."
 #. What to do now (shown on the screen during the mission).
 #: data/missions/81_heart_of_the_pod.tres
 msgid "Whistle all the pods together off the outer coast: {called} of {groups} called."
-msgstr "Mblidhi të gjitha tufat me fishkëllimë pranë bregut të jashtëm: {called} nga {groups} të thirrura."
+msgstr "Mblidhi të gjitha tufat me fishkëllimë pranë bregut të jashtëm: {called} nga {groups} {called|e thirrur|të thirrura}."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/81_heart_of_the_pod.tres
@@ -4572,7 +4572,7 @@ msgstr "Nipi im u përkul shumë jashtë për të të përshëndetur në kalim, 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_a_show_for_mali_losinj.tres
 msgid "Leap for the people on the beach of Čikat: {count} leaps."
-msgstr "Kërce për njerëzit në plazhin e Čikatit: kërcime {count}."
+msgstr "Kërce për njerëzit në plazhin e Čikatit: {count} {count|kërcim|kërcime}."
 
 #. Said by divers (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_a_show_for_mali_losinj.tres
@@ -4597,7 +4597,7 @@ msgstr "A kërcen për ta? Edhe Veli Lošinj të do në festën e tij: mund të 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_a_show_for_veli_losinj.tres
 msgid "Leap for the people of Veli Lošinj in the bay of Rovenska: {count} leaps."
-msgstr "Kërce për njerëzit e Veli Lošinjit në gjirin e Rovenskës: kërcime {count}."
+msgstr "Kërce për njerëzit e Veli Lošinjit në gjirin e Rovenskës: {count} {count|kërcim|kërcime}."
 
 #. Said by yellow_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_a_show_for_veli_losinj.tres
@@ -5397,7 +5397,7 @@ msgstr "Gjeje Jadrën pranë Brijunit: dëgjo fishkëllimën e saj."
 #. Said by jadra (Jadra, an old female dolphin) when this part of the mission is done.
 #: data/missions/errand_nonas_old_friend.tres
 msgid "Nona's whistle! In the mouth of a calf! Then you must be her grandchild, {mira}. Welcome to Istria."
-msgstr "Fishkëllima e Nonës! Në gojën e një delfini të vogël! Atëherë ti duhet të jesh mbesa e saj, {mira}. Mirë se erdhe në Istria."
+msgstr "Fishkëllima e Nonës! Në gojën e një delfini të vogël! Atëherë ti duhet të jesh {you|nipi i saj|mbesa e saj}, {mira}. Mirë se erdhe në Istria."
 
 #. The title of a mission.
 #: data/missions/errand_nonas_old_friend.tres
@@ -5447,7 +5447,7 @@ msgstr "Dera e Okit"
 #. Said by oki (Oki, a female octopus), offering the mission.
 #: data/missions/errand_okis_door.tres
 msgid "You came first. Nobody ever comes first to an octopus."
-msgstr "Erdhe e para. Askush nuk vjen kurrë i pari te një oktapod."
+msgstr "Erdhe {you|i pari|e para}. Askush nuk vjen kurrë i pari te një oktapod."
 
 #. Said by oki (Oki, a female octopus), offering the mission.
 #: data/missions/errand_okis_door.tres
@@ -5652,7 +5652,7 @@ msgstr "Çoja njërin Maestralit."
 #. Said by maestral (Maestral, an old male dolphin) when this part of the mission is done.
 #: data/missions/errand_round_the_islets_with_maestral.tres
 msgid "Ha! Not bad for a visitor. In the old days the people of Korčula danced with swords in the square, the Moreška. You swim like one of their dancers."
-msgstr "Ha! Jo keq për një vizitore. Dikur njerëzit e Korčulës kërcenin me shpata në shesh, Moreškën. Ti noton si një nga kërcimtarët e tyre."
+msgstr "Ha! Jo keq për një {you|vizitor|vizitore}. Dikur njerëzit e Korčulës kërcenin me shpata në shesh, Moreškën. Ti noton si një nga kërcimtarët e tyre."
 
 #. The title of a mission.
 #: data/missions/errand_round_the_islets_with_maestral.tres
@@ -6213,7 +6213,7 @@ msgstr "Regata e falkušave"
 #. Said by komiza_falkusa (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
 #: data/missions/errand_the_falkusa_regatta.tres
 msgid "You came to me first in the storm. Now come to our feast: the old boats race out to Brusnik and back, as our great-grandfathers did, to Palagruža."
-msgstr "Ti erdhe te unë i pari në stuhi. Tani eja në festën tonë: varkat e vjetra garojnë deri në Brusnik dhe mbrapsht, siç bënin stërgjyshërit tanë, deri në Palagruža."
+msgstr "Ti erdhe te ne {you|i pari|e para} në stuhi. Tani eja në festën tonë: varkat e vjetra garojnë deri në Brusnik dhe mbrapsht, siç bënin stërgjyshërit tanë, deri në Palagruža."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_the_fin_whale.tres
@@ -6314,7 +6314,7 @@ msgstr "Gjeje delfinin që fishkëllen në kanalin e Pelješacit."
 #. Said by maestral (Maestral, an old male dolphin) when this part of the mission is done.
 #: data/missions/errand_the_island_between.tres
 msgid "A visitor from the north? I am Maestral. I am named after the wind that blows down this channel every summer afternoon."
-msgstr "Një vizitore nga veriu? Unë jam Maestrali. Më kanë vënë emrin e erës që fryn nëpër këtë kanal çdo pasdite vere."
+msgstr "Një {you|vizitor|vizitore} nga veriu? Unë jam Maestrali. Më kanë vënë emrin e erës që fryn nëpër këtë kanal çdo pasdite vere."
 
 #. Said by maestral (Maestral, an old male dolphin) when this part of the mission is done.
 #: data/missions/errand_the_island_between.tres
@@ -6379,7 +6379,7 @@ msgstr "Fëmijët e kajakëve"
 #. Said by kayak_group (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
 #: data/missions/errand_the_kayak_children.tres
 msgid "You came to us first in the storm. Today we paddle with the kayak school, all children. Will you swim with us to Komiža? They'll never forget it."
-msgstr "Ti erdhe te ne e para në stuhi. Sot vozisim me shkollën e kajakëve, të gjithë fëmijë. A noton me ne deri në Komiža? Nuk do ta harrojnë kurrë."
+msgstr "Ti erdhe te ne {you|i pari|e para} në stuhi. Sot vozisim me shkollën e kajakëve, të gjithë fëmijë. A noton me ne deri në Komiža? Nuk do ta harrojnë kurrë."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_the_lighthouse_of_porer.tres
@@ -7046,7 +7046,7 @@ msgstr "Më sill një ose dy këlyshë nga çdo tufë, në livadhin tim. Një br
 #. What to do now (shown on the screen during the mission).
 #: data/missions/pod_all_the_great_gathering.tres
 msgid "Call the three pods together to the Srakane: {called} of {groups} called."
-msgstr "Thirri të tri tufat bashkë te Srakanet: {called} nga {groups} të thirrura."
+msgstr "Thirri të tri tufat bashkë te Srakanet: {called} nga {groups} {called|e thirrur|të thirrura}."
 
 #. Said by grom (Grom, a male dolphin who leads the far pod) when this part of the mission is done.
 #: data/missions/pod_all_the_great_gathering.tres
@@ -7101,7 +7101,7 @@ msgstr "Noto te Vela e tufës së shkëmbinjve, pranë Osorit."
 #. Said by vela (Vela, a female dolphin who leads the cliff pod) when this part of the mission is done.
 #: data/missions/pod_cliff_1_three_pods.tres
 msgid "Nona's grandchild. Nona sends a calf to speak for her?"
-msgstr "Mbesa e Nonës. Nona dërgon një këlysh të flasë në vend të saj?"
+msgstr "{you|Nipi i|Mbesa e} Nonës. Nona dërgon një këlysh të flasë në vend të saj?"
 
 #. Said by vela (Vela, a female dolphin who leads the cliff pod) when this part of the mission is done.
 #: data/missions/pod_cliff_1_three_pods.tres
@@ -7486,7 +7486,7 @@ msgstr "Gjeji Gromin dhe tufën e largët në rrafshinën nënujore përtej Susa
 #. Said by grom (Grom, a male dolphin who leads the far pod) when this part of the mission is done.
 #: data/missions/pod_far_1_out_past_susak.tres
 msgid "Nona's grandchild. If you want to talk, swim. Keep up with us, if you can."
-msgstr "Mbesa e Nonës. Nëse do të flasësh, noto. Na mbaj ritmin, nëse mundesh."
+msgstr "{you|Nipi i|Mbesa e} Nonës. Nëse do të flasësh, noto. Na mbaj ritmin, nëse mundesh."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/pod_far_1_out_past_susak.tres
@@ -7521,7 +7521,7 @@ msgstr "Do t'jua mbaj ritmin!"
 #. What to do now (shown on the screen during the mission).
 #: data/missions/pod_far_2_the_far_calves.tres
 msgid "Guard the far pod's calves: {chased} of {sharks} sharks chased off."
-msgstr "Ruaji këlyshët e tufës së largët: {chased} nga {sharks} peshkaqenë u përzunë."
+msgstr "Ruaji këlyshët e tufës së largët: {chased} nga {sharks} {sharks|peshkaqen|peshkaqenë} {chased|u përzu|u përzunë}."
 
 #. Said by grom (Grom, a male dolphin who leads the far pod) when this part of the mission is done.
 #: data/missions/pod_far_2_the_far_calves.tres
@@ -7706,7 +7706,7 @@ msgstr "Çoja Stinës."
 #. Said by stina (Stina, a female dolphin who leads the Kornati pod) when this part of the mission is done.
 #: data/missions/pod_kornati_2_fish_for_the_kornati_mothers.tres
 msgid "Four fish, from a stranger. The mothers have asked me who you are. I told them: a friend."
-msgstr "Katër peshq, nga një e huaj. Nënat më pyetën kush je. U thashë: një mike."
+msgstr "Katër peshq, nga një {you|i huaj|e huaj}. Nënat më pyetën kush je. U thashë: një {you|mik|mike}."
 
 #. The title of a mission.
 #: data/missions/pod_kornati_2_fish_for_the_kornati_mothers.tres
@@ -7721,7 +7721,7 @@ msgstr "Nënat e tufës sime i ushqejnë këlyshët me qumësht, dhe për këtë
 #. What to do now (shown on the screen during the mission).
 #: data/missions/pod_kornati_3_the_kornati_calves.tres
 msgid "Guard the Kornati calves: {chased} of {sharks} sharks chased off."
-msgstr "Ruaji këlyshët e Kornateve: {chased} nga {sharks} peshkaqenë u përzunë."
+msgstr "Ruaji këlyshët e Kornateve: {chased} nga {sharks} {sharks|peshkaqen|peshkaqenë} {chased|u përzu|u përzunë}."
 
 #. Said by stina (Stina, a female dolphin who leads the Kornati pod) when this part of the mission is done.
 #: data/missions/pod_kornati_3_the_kornati_calves.tres
@@ -7776,7 +7776,7 @@ msgstr "Çoje Stinën në veri deri në detin e Nonës, në lindje të Lošinjit
 #. Said by nona (Nona, a female dolphin, Mira's grandmother) when this part of the mission is done.
 #: data/missions/pod_kornati_5_stina_meets_nona.tres
 msgid "Stina of the Kornati. Welcome. My grandchild talks of nothing but your islands. ...And Stina says: of nothing but you."
-msgstr "Stina e Kornateve. Mirë se erdhe. Mbesa ime nuk flet për asgjë tjetër veç ishujve të tu. ...Dhe Stina thotë: për asgjë tjetër veç teje."
+msgstr "Stina e Kornateve. Mirë se erdhe. {mira|Nipi im|Mbesa ime} nuk flet për asgjë tjetër veç ishujve të tu. ...Dhe Stina thotë: për asgjë tjetër veç teje."
 
 #. The title of a mission.
 #: data/missions/pod_kornati_5_stina_meets_nona.tres
@@ -7791,17 +7791,17 @@ msgstr "Dua ta takoj delfinin që të rriti. Më ço në Lošinj, {mira}."
 #. What to do now (shown on the screen during the mission).
 #: data/missions/pod_kornati_6_friend_of_the_kornati.tres
 msgid "Guard the crowns with Zora: {chased} of {sharks} sharks chased off."
-msgstr "Ruaji kurorat me Zorën: {chased} nga {sharks} peshkaqenë u përzunë."
+msgstr "Ruaji kurorat me Zorën: {chased} nga {sharks} {sharks|peshkaqen|peshkaqenë} {chased|u përzu|u përzunë}."
 
 #. Said by zora (Zora, a young female dolphin, Stina's daughter) when this part of the mission is done.
 #: data/missions/pod_kornati_6_friend_of_the_kornati.tres
 msgid "I rammed one! From the side, like you showed me! It went away! ...Mama says you are a friend of the Kornati, {mira}, for as long as there are islands."
-msgstr "Godita një! Anash, siç më tregove! Iku! ...Mami thotë që ti je mike e Kornateve, {mira}, sa të ketë ishuj."
+msgstr "Godita një! Anash, siç më tregove! Iku! ...Mami thotë që ti je {you|mik i|mike e} Kornateve, {mira}, sa të ketë ishuj."
 
 #. The title of a mission.
 #: data/missions/pod_kornati_6_friend_of_the_kornati.tres
 msgid "Friend of the Kornati"
-msgstr "Mike e Kornateve"
+msgstr "{mira|Mik i|Mike e} Kornateve"
 
 #. Said by stina (Stina, a female dolphin who leads the Kornati pod), offering the mission.
 #: data/missions/pod_kornati_6_friend_of_the_kornati.tres
@@ -7856,7 +7856,7 @@ msgstr "Të moshuarit e tufës sime tani gjuajnë ngadalë. Sill u katër peshq,
 #. What to do now (shown on the screen during the mission).
 #: data/missions/pod_vis_3_the_vis_calves.tres
 msgid "Guard the calves of Vis: {chased} of {sharks} sharks chased off."
-msgstr "Ruaji këlyshët e Visit: {chased} nga {sharks} peshkaqenë u përzunë."
+msgstr "Ruaji këlyshët e Visit: {chased} nga {sharks} {sharks|peshkaqen|peshkaqenë} {chased|u përzu|u përzunë}."
 
 #. Said by bonaca (Bonaca, a female dolphin who leads the pod of the far islands) when this part of the mission is done.
 #: data/missions/pod_vis_3_the_vis_calves.tres
@@ -8021,7 +8021,7 @@ msgstr "Mirë se erdhe në Brijuni, delfin i vogël. Noto ku të duash."
 #. Said by the character jadra (Jadra, an old female dolphin) when it has no mission for the player.
 #: data/regions/istria/region.tres
 msgid "Nona's grandchild! My whole pod talks of you, {mira}."
-msgstr "Mbesa e Nonës! Gjithë tufa ime flet për ty, {mira}."
+msgstr "{you|Nipi i|Mbesa e} Nonës! Gjithë tufa ime flet për ty, {mira}."
 
 #. The name of a character of the sea (a turtle): a proper name stays as it is.
 #: data/regions/istria/region.tres
@@ -8196,7 +8196,7 @@ msgstr "Stina"
 #. Said by the character stina (Stina, a female dolphin who leads the Kornati pod) when it has no mission for the player.
 #: data/regions/kornati/region.tres data/regions/sibenik/region.tres
 msgid "This is the Kornati pod's water, stranger. Swim softly."
-msgstr "Këto janë ujërat e tufës së Kornateve, e huaj. Noto butë."
+msgstr "Këto janë ujërat e tufës së Kornateve, {you|i huaj|e huaj}. Noto butë."
 
 #. Said by the character stina (Stina, a female dolphin who leads the Kornati pod) when it has no mission for the player.
 #: data/regions/kornati/region.tres data/regions/sibenik/region.tres

@@ -63,7 +63,7 @@ func is_near(world: World, run: MissionRun) -> bool:
 
 
 func objective_text(_world: World, run: MissionRun) -> String:
-    return tr(objective).format({"leaps": _state(run).leaps, "count": count})
+    return Grammar.format(tr(objective), {"leaps": _state(run).leaps, "count": count})
 
 
 func _state(run: MissionRun) -> State:
