@@ -19,6 +19,7 @@ extends RefCounted
 const REACH := 30.0
 const LEAVE := 80.0
 ## The title of each region's route, for the screen.
+# i18n: %s is the name of a region
 const ROUTE_TITLE := "The old route to %s"
 
 ## The journey under way while the sea reloads (`depart`): read once by the
@@ -150,7 +151,7 @@ static func region_to_start_at(what: String) -> String:
             if Regions.data(region_id).exits.has(to):
                 return region_id
         return Regions.HOME
-    var name := what.get_slice(":", 1) if what.begins_with("coast:") else what
+    var name := what.get_slice(":", 1) if what.get_slice(":", 0) in ["coast", "wreck"] else what
     if Regions.places_of(Regions.HOME).has(name) or Regions.of_character(name).has(Regions.HOME):
         return Regions.HOME
     var region_id := Regions.of_place(name)

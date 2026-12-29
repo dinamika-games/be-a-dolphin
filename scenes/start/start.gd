@@ -16,6 +16,10 @@ extends Control
 ##
 ## Driven by the mouse, a finger or the keys (the arrows, Enter, Esc, and 1
 ## and 2 for how many play); the buttons are big, for children.
+##
+## The globe in the corner (as on a television) picks the language: the
+## languages in a list, each written in its own; the screen speaks it at once
+## and the game remembers it (Languages).
 
 const SEA := "res://scenes/sea/sea.tscn"
 const LIST := Rect2(90.0, 200.0, 900.0, 700.0)
@@ -47,6 +51,12 @@ var _choosing_players := false
 var _pair: Session = null
 var _bubbles: Array[Vector3] = []
 var _bubble_layer := Control.new()
+## The page shown (to build it again in another language).
+var _shown := Callable()
+var _title := Label.new()
+var _quit: Button = null
+var _globe: Button = null
+var _language_name := Label.new()
 
 
 func _ready() -> void:
@@ -59,14 +69,13 @@ func _ready() -> void:
     _build_background()
     add_child(_home)
     _home.set_anchors_preset(Control.PRESET_FULL_RECT)
-    var title := Label.new()
-    title.text = tr("Be a Dolphin")
-    title.add_theme_font_size_override("font_size", 96)
-    title.add_theme_constant_override("outline_size", 14)
-    title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    title.position = Vector2(0, 40)
-    title.size = Vector2(1920, 130)
-    _home.add_child(title)
+    _title.text = tr("Be a Dolphin")
+    _title.add_theme_font_size_override("font_size", 96)
+    _title.add_theme_constant_override("outline_size", 14)
+    _title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    _title.position = Vector2(0, 40)
+    _title.size = Vector2(1920, 130)
+    _home.add_child(_title)
     _home.add_child(_page)
     _page.set_anchors_preset(Control.PRESET_FULL_RECT)
     _page.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -76,10 +85,11 @@ func _ready() -> void:
     _stage = DolphinStage.new(Vector2i(820, 700))
     _stage.position = Vector2(1030, 210)
     _home.add_child(_stage)
-    var quit := StartStyle.button(tr("Quit"), "cross", Vector2(260, 100))
-    quit.position = Vector2(1920 - 90 - 260, 950)
-    quit.pressed.connect(get_tree().quit)
-    _home.add_child(quit)
+    _quit = StartStyle.button(tr("Quit"), "cross", Vector2(260, 100))
+    _quit.position = Vector2(1920 - 90 - 260, 950)
+    _quit.pressed.connect(get_tree().quit)
+    _home.add_child(_quit)
+    _build_globe()
     _show_players()
 
 
@@ -200,6 +210,7 @@ func _page_back(back: Callable) -> Button:
 ## the keys 1 and 2 choose too.
 func _show_players() -> void:
     _new_page(Callable())
+    _shown = _show_players
     _choosing_players = true
     _stage.visible = false
     var question := Label.new()
@@ -244,7 +255,7 @@ func _draw_players_card(card: Button, count: int) -> void:
     card.draw_string(
         font,
         Vector2(0.0, card.size.y - 130.0),
-        lines[0],
+        Languages.directed(lines[0]),
         HORIZONTAL_ALIGNMENT_CENTER,
         card.size.x,
         48,
@@ -253,7 +264,7 @@ func _draw_players_card(card: Button, count: int) -> void:
     card.draw_string(
         font,
         Vector2(0.0, card.size.y - 60.0),
-        lines[1],
+        Languages.directed(lines[1]),
         HORIZONTAL_ALIGNMENT_CENTER,
         card.size.x,
         32,
@@ -267,6 +278,7 @@ func _draw_players_card(card: Button, count: int) -> void:
 func _show_voyages() -> void:
     last_players = 1
     _new_page(_show_players)
+    _shown = _show_voyages
     _page.add_child(_list)
     _page_back(_show_players)
     _fill_list()
@@ -358,7 +370,7 @@ func _draw_card(card: Button, session: Session) -> void:
     card.draw_string(
         font,
         Vector2(30.0, 84.0),
-        about,
+        Languages.directed(about),
         HORIZONTAL_ALIGNMENT_LEFT,
         card.size.x - 60.0,
         24,
@@ -453,6 +465,7 @@ func _unmade() -> void:
 func _show_pair() -> void:
     last_players = 2
     _new_page(_show_players)
+    _shown = _show_pair
     _pair = Session.pair()
     _pair.game = {}
     _preview(_pair)
@@ -507,6 +520,7 @@ func _pair_changed(players: Array[Dictionary]) -> void:
 ## Where: the regions of the sea, as big buttons in two columns.
 func _choose_region(kind: String) -> void:
     _new_page(_show_pair)
+    _shown = _choose_region.bind(kind)
     _pair.game = {"kind": kind}
     _page_heading(
         tr("Where do you race?") if kind == TwoPlayerGame.RACE else tr("Where is the mission?")
@@ -541,6 +555,7 @@ func _region_chosen(region: String) -> void:
 ## missions_of), the story ones first (a gold dot), in a list that scrolls.
 func _choose_mission(region: String) -> void:
     _new_page(_choose_region.bind(TwoPlayerGame.MISSION))
+    _shown = _choose_mission.bind(region)
     _page_heading(tr("A mission in {region}").format({"region": tr(Regions.data(region).title)}))
     var scroll := ScrollContainer.new()
     scroll.position = LIST.position + Vector2(0.0, 90.0)
@@ -644,3 +659,78 @@ func _close_ask() -> void:
     if _ask != null:
         _ask.queue_free()
         _ask = null
+
+
+# --- The language ----------------------------------------------------------------------
+
+
+## The globe in the upper right corner, the language's name under it.
+func _build_globe() -> void:
+    _globe = StartStyle.button("", "globe", Vector2(124, 124))
+    _globe.position = Vector2(1920 - 70 - 124, 36)
+    _globe.pressed.connect(_ask_language)
+    _home.add_child(_globe)
+    _language_name.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+    _language_name.add_theme_font_size_override("font_size", 24)
+    _language_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    _language_name.position = Vector2(_globe.position.x - 100.0, _globe.position.y + 128.0)
+    _language_name.size = Vector2(124 + 200, 36)
+    _home.add_child(_language_name)
+    _language_name.text = Languages.NAMES[Languages.current()]
+
+
+## The languages, each written in its own, three to a row; the one spoken now
+## has a gold dot.
+func _ask_language() -> void:
+    var rows := _open_ask(Rect2(250, 120, 1420, 840))
+    var globe := Control.new()
+    globe.custom_minimum_size = Vector2(0, 110)
+    globe.draw.connect(
+        func() -> void:
+            StartStyle.draw_symbol(
+                globe, "globe", Vector2(globe.size.x * 0.5, 55.0), 46.0, StartStyle.FOAM
+            )
+    )
+    rows.add_child(globe)
+    var grid := GridContainer.new()
+    grid.columns = 3
+    grid.add_theme_constant_override("h_separation", 24)
+    grid.add_theme_constant_override("v_separation", 20)
+    grid.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+    rows.add_child(grid)
+    var now := Languages.current()
+    var focused: Button = null
+    for locale: String in Languages.NAMES:
+        var own_name: String = Languages.NAMES[locale]
+        var button := StartStyle.button(own_name, "", Vector2(440, 96))
+        # Every name in its own language, whatever the language now.
+        button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+        # A long name ("Bosanski / Hrvatski / Srpski") smaller, to fit.
+        var width := ThemeDB.fallback_font.get_string_size(own_name, 0, -1, StartStyle.TEXT_SIZE).x
+        if width > 440.0 - 64.0:
+            button.add_theme_font_size_override(
+                "font_size", floori(StartStyle.TEXT_SIZE * (440.0 - 64.0) / width)
+            )
+        if locale == now:
+            button.set_meta("story", true)
+            button.draw.connect(_draw_mission_dot.bind(button))
+            focused = button
+        button.pressed.connect(_language_chosen.bind(locale))
+        grid.add_child(button)
+    focused.grab_focus.call_deferred()
+
+
+func _language_chosen(locale: String) -> void:
+    Languages.choose(locale)
+    _close_ask()
+    _retranslate()
+
+
+## Build the screen again in the language chosen.
+func _retranslate() -> void:
+    _title.text = tr("Be a Dolphin")
+    _quit.text = tr("Quit")
+    _language_name.text = Languages.NAMES[Languages.current()]
+    if _shown.is_valid():
+        _shown.call()
+    _globe.grab_focus.call_deferred()

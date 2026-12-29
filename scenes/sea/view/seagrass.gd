@@ -17,7 +17,8 @@ const MODEL := "posidonia_patch"
 ## Bigger than in life, as the small life of the sea (SmallLife): the camera
 ## is high above.
 const SIZE := 1.3
-## No patch grows this near a spot of `clear` (the homes of Jegi and Oki).
+## No patch grows this near a spot of `clear` (the homes of Jegi and Oki, the
+## wrecks).
 const CLEAR := 6.0
 ## A patch in each square this big, if the bed is a meadow there ...
 const SQUARE := 4.0
@@ -128,6 +129,9 @@ func _gather(at: Vector2) -> void:
     var sparse := PackedFloat32Array()
     var low := Vector2i(floori((at.x - REACH) / SQUARE), floori((at.y - REACH) / SQUARE))
     var high := Vector2i(floori((at.x + REACH) / SQUARE), floori((at.y + REACH) / SQUARE))
+    var near := clear.filter(
+        func(spot: Vector2) -> bool: return spot.distance_to(at) < REACH + SQUARE + CLEAR
+    )
     for x in range(low.x, high.x + 1):
         for y in range(low.y, high.y + 1):
             # Each square has its own place, turn and size, always the same.
@@ -150,7 +154,7 @@ func _gather(at: Vector2) -> void:
                 stones.append_array(_rows_of(stone))
             if (
                 meadow < 0.5
-                or clear.any(func(spot: Vector2) -> bool: return spot.distance_to(p) < CLEAR)
+                or near.any(func(spot: Vector2) -> bool: return spot.distance_to(p) < CLEAR)
             ):
                 continue
             var size := SIZE * (0.8 + 0.4 * float(seed / 1000000 % 1000) / 1000.0)
@@ -210,13 +214,32 @@ static func _rows_of(where: Transform3D) -> PackedFloat32Array:
     )
 
 
+## No patch (nor small life) grows over the wrecks of `region` (Dives.spots):
+## spots of `clear` all over each and a little round it.
+func clear_wrecks(region: Region) -> void:
+    var step := CLEAR * 1.2
+    for spot in Dives.spots(region):
+        var half: Vector2 = Dives.SHAPES[spot["model"]][0] + Vector2(3.0, 3.0)
+        var across := ceili(half.x / step)
+        var along := ceili(half.y / step)
+        for i in range(-across, across + 1):
+            for j in range(-along, along + 1):
+                var local := Vector2(i * half.x / across, j * half.y / along)
+                clear.append(spot["at"] + Dives.on_wreck(spot, local))
+
+
 ## How deep the sea bed is at `p`, as sea_bed.gdshader makes it.
 func bed_depth(p: Vector2) -> float:
-    var region := world.region
+    return bed_of(world.region, _noise, p)
+
+
+## How deep the sea bed of `region` is at `p`, as sea_bed.gdshader makes it
+## with `noise` (the image of its noise map).
+static func bed_of(region: Region, noise: Image, p: Vector2) -> float:
     var d := maxf(region.distance(p), 0.0)
     var depth := lerpf(Region.COAST_DEPTH, Region.OPEN_DEPTH, smoothstep(0.0, Region.SHELF, d))
     var xz := Vector2(p.x, -p.y)
-    depth += (_sample(xz * 0.05 * 0.03) - 0.5) * 2.0 * smoothstep(0.0, 30.0, d)
+    depth += (sample(noise, xz * 0.05 * 0.03) - 0.5) * 2.0 * smoothstep(0.0, 30.0, d)
     return depth
 
 
@@ -244,7 +267,12 @@ func is_ready() -> bool:
 
 ## The noise of the sea bed at `uv` (repeating, smooth between its pixels).
 func _sample(uv: Vector2) -> float:
-    var size := Vector2(_noise.get_size())
+    return sample(_noise, uv)
+
+
+## `noise` at `uv` (wrapped round), filtered as the shaders' textures are.
+static func sample(noise: Image, uv: Vector2) -> float:
+    var size := Vector2(noise.get_size())
     var at := Vector2(fposmod(uv.x, 1.0), fposmod(uv.y, 1.0)) * size - Vector2(0.5, 0.5)
     var x0 := floori(at.x)
     var y0 := floori(at.y)
@@ -252,10 +280,10 @@ func _sample(uv: Vector2) -> float:
     var fy := at.y - y0
     var w := int(size.x)
     var h := int(size.y)
-    var a := _noise.get_pixel(posmod(x0, w), posmod(y0, h)).r
-    var b := _noise.get_pixel(posmod(x0 + 1, w), posmod(y0, h)).r
-    var c := _noise.get_pixel(posmod(x0, w), posmod(y0 + 1, h)).r
-    var e := _noise.get_pixel(posmod(x0 + 1, w), posmod(y0 + 1, h)).r
+    var a := noise.get_pixel(posmod(x0, w), posmod(y0, h)).r
+    var b := noise.get_pixel(posmod(x0 + 1, w), posmod(y0, h)).r
+    var c := noise.get_pixel(posmod(x0, w), posmod(y0 + 1, h)).r
+    var e := noise.get_pixel(posmod(x0 + 1, w), posmod(y0 + 1, h)).r
     return lerpf(lerpf(a, b, fx), lerpf(c, e, fx), fy)
 
 

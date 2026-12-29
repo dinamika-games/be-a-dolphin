@@ -249,7 +249,10 @@ REGIONS: Dict[str, dict] = {
             "kamenjak": (13.9050, 44.7640),
             "porer": (13.9919, 44.7545),
             "rovinj": (13.6250, 45.0820),
-            "baron_gautsch": (13.5790, 44.9380),
+            # The wreck of the Baron Gautsch (Dives.WRECKS) and its buoy: some
+            # 100 m off the coast south of Rovinj, where the sea is 14 m deep, to
+            # be seen from above (the real one lies far out, 40 m deep).
+            "baron_gautsch": (13.62161, 45.03555),
             # The mussel farm, in the channel (some 30 m wide at 1:12, too
             # narrow to herd a shoal along: the_mussels_of_lim herds it from
             # the wide mouth out to the open sea).

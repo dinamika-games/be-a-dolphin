@@ -24,6 +24,7 @@ const HERD := "herd"
 const FRENZY := "frenzy"
 const WAVE_RIDE := "wave_ride"
 ## The titles, for the screen.
+# i18n: the name of a scored game at sea (a race is shown as "Race from {town}")
 const TITLES := {
     RACE: "Race",
     HERD: "Herding",
@@ -67,7 +68,7 @@ const MOST := {RACE: 2, HERD: 1, FRENZY: 2}
 const RUN_XP := 6
 const RECORD_XP := 10
 
-## The starts: {"key", "kind", "at", "title"} and, for a race, "rings"; for
+## The starts: {"key", "kind", "at", "title"} and, for a race, "rings" and "town"; for
 ## herding, "goal".
 var starts: Array[Dictionary] = []
 ## The run under way ({} none): its start, its time, its score, its next
@@ -108,11 +109,7 @@ func populate(world: World) -> void:
         var rings := _rings(world, from, region.place(to_place))
         if rings.size() < 3:
             continue
-        _add(
-            RACE,
-            from,
-            {"rings": rings, "title": "%s %s" % [TITLES[RACE], Townsfolk.title_of(towns[k])]}
-        )
+        _add(RACE, from, {"rings": rings, "title": TITLES[RACE], "town": towns[k]})
     # Herding: out from a cove.
     for cove in world.data.coves:
         if _count(HERD) >= MOST[HERD] or not region.has_place(cove):
@@ -178,7 +175,10 @@ func step(world: World, dt: float) -> void:
     if holding != inside:
         holding = inside
         held = 0.0
-        world.event("activity_ready", {"title": starts[inside]["title"]})
+        world.event(
+            "activity_ready",
+            {"title": starts[inside]["title"], "town": starts[inside].get("town", "")}
+        )
     held += dt
     if held >= START_HOLD:
         _begin(world, inside)
@@ -249,6 +249,7 @@ func _begin(world: World, index: int) -> void:
         "kind": start["kind"],
         "key": start["key"],
         "title": start["title"],
+        "town": start.get("town", ""),
         "time": 0.0,
         "score": 0.0,
         "next": 0,
@@ -263,7 +264,10 @@ func _begin(world: World, index: int) -> void:
         world.pod_shoals += 1
         run["shoal"] = shoal
     world.count("activities")
-    world.event("activity_start", {"title": start["title"], "activity": start["kind"]})
+    world.event(
+        "activity_start",
+        {"title": start["title"], "town": start.get("town", ""), "activity": start["kind"]}
+    )
 
 
 func _race(world: World) -> void:
@@ -318,6 +322,7 @@ func _finish(world: World, score: float) -> void:
                 "key": key,
                 "activity": kind,
                 "title": run["title"],
+                "town": run.get("town", ""),
                 "score": score,
                 "place": place,
                 "record": record,
@@ -385,6 +390,17 @@ func _ride(world: World, dt: float) -> void:
             )
         )
     riding = 0.0
+
+
+## The title of a start, a run or one of their events for the screen, in the
+## language of the game (`title`, and a race's `town`: "Race from Pula").
+static func shown_title(details: Dictionary) -> String:
+    var town := str(details.get("town", ""))
+    if town != "":
+        return TranslationServer.translate("Race from {town}").format(
+            {"town": Townsfolk.title_of(town)}
+        )
+    return TranslationServer.translate(str(details.get("title", "")))
 
 
 static func _player_name() -> String:

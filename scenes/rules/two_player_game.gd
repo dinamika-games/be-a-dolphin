@@ -62,6 +62,7 @@ const INWARD := 60.0
 const REACHED := 20.0
 const TURN_LONGEST := 15.0
 ## What the text says to the dolphin turned back (`{region}`: the region's title).
+# i18n: {region} is the name of a region of the sea
 const TOO_FAR := [
     "{mira}, do not swim too far away from {region}! Back you go.",
     "{niko}, do not swim too far away from {region}! Back you go.",

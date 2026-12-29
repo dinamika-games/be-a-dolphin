@@ -18,6 +18,7 @@ config/icon="res://icon.png"
 
 [autoload]
 
+Language="*res://scenes/language/languages.gd"
 Vision="*res://scenes/vision/vision.tscn"
 Audio="*res://scenes/sound/sounds.gd"
 
@@ -80,6 +81,7 @@ left_bank_right={
 
 [internationalization]
 
+locale/translations=PackedStringArray("res://translations/de.po", "res://translations/pl.po", "res://translations/it.po", "res://translations/es.po", "res://translations/fr.po", "res://translations/sq.po", "res://translations/tr.po", "res://translations/hr.po", "res://translations/ar.po", "res://translations/zh_CN.po", "res://translations/ja.po", "res://translations/ko.po", "res://translations/hi.po", "res://translations/ru.po")
 locale/fallback="en"
 
 [rendering]

@@ -19,10 +19,59 @@ static func marker_buoy() -> Node3D:
     return model
 
 
-## A wreck (roman_wreck.glb, steamship_wreck.glb: its keel at 0), drawn as
-## the sea bed is, through the water (sunken.gdshader); null until it exists.
+## A wreck (Dives.WRECKS: roman_wreck.glb, steamship_wreck.glb and those of
+## wrecks/) or a find (finds/), drawn as the sea bed is, through the water
+## (sunken.gdshader); null until it exists.
 static func sunken(file: String) -> Node3D:
     return _with_shader(file, SUNKEN_SHADER)
+
+
+## Where and how a wreck lies (Dives.spots): on the sea bed as drawn
+## (Seagrass.bed_of, with `noise` the image of its noise map), tilted with the
+## slope under it (a plane fitted to the bed over its length and width), turned
+## as the spot says and sunk into the sand as far as Dives.SHAPES says.
+static func wreck_frame(region: Region, noise: Image, spot: Dictionary) -> Transform3D:
+    var shape: Array = Dives.SHAPES[spot["model"]]
+    var half: Vector2 = shape[0]
+    # depth = middle + across * u + along * v (u, v: the wreck's own x and z).
+    var middle := 0.0
+    var across := 0.0
+    var along := 0.0
+    var uu := 0.0
+    var vv := 0.0
+    var count := 0
+    for i in 5:
+        for j in 9:
+            var u := half.x * (i / 2.0 - 1.0)
+            var v := half.y * (j / 4.0 - 1.0)
+            var at: Vector2 = spot["at"] + Dives.on_wreck(spot, Vector2(u, v))
+            var depth := Seagrass.bed_of(region, noise, at)
+            middle += depth
+            across += u * depth
+            along += v * depth
+            uu += u * u
+            vv += v * v
+            count += 1
+    middle /= count
+    across /= uu
+    along /= vv
+    # The sand: (u, -depth, v); its normal (across, 1, along).
+    var up := Vector3(across, 1.0, along).normalized()
+    var ahead := Vector3(0.0, -along, 1.0)
+    ahead = (ahead - up * ahead.dot(up)).normalized()
+    var tilt := Basis(up.cross(ahead), up, ahead)
+    var basis := Basis(Vector3.UP, float(spot["turn"])) * tilt
+    var at: Vector2 = spot["at"]
+    var origin := Vector3(at.x, -middle, -at.y) - basis.y * float(shape[2])
+    return Transform3D(basis, origin)
+
+
+## Where a find of a wreck lies (Dives.FINDS: `local`, in the wreck's own
+## metres), on the wreck laid at `frame`, drawn `size` times larger and turned
+## by `turn` of its own.
+static func find_frame(frame: Transform3D, local: Vector3, size: float, turn: float) -> Transform3D:
+    var basis := frame.basis * Basis(Vector3.UP, turn) * Basis.from_scale(Vector3.ONE * size)
+    return Transform3D(basis, frame * local)
 
 
 ## A model of assets/models/ with `shader` on every surface, given the colour

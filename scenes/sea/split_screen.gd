@@ -123,6 +123,7 @@ func _draw_overlay() -> void:
     if game:
         text = who
     var at := Vector2(STRIP.x, middle + STRIP.y - size.y * 0.5)
+    text = Languages.directed(text)
     _overlay.draw_string_outline(
         font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, 30, 8, Color(0, 0, 0, 0.6)
     )

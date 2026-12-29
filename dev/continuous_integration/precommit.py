@@ -5,8 +5,9 @@ While prototyping, run only the formatting, lint and typing:
 
     venv/bin/python dev/continuous_integration/precommit.py --prototype [--overwrite]
 
-The steps of the tests and the translations come with the tests and the
-translations, once the game works (the guidelines, section 1).
+The steps of the tests come with the tests, once the game works (the
+guidelines, section 1); the translations are checked from the start (the step
+translations), so that a text changed in the code or the data is caught.
 """
 
 import argparse
@@ -402,6 +403,22 @@ def sounds(args: argparse.Namespace) -> bool:
     )
 
 
+def translations(args: argparse.Namespace) -> bool:
+    # The template of the texts is what the code and the data say, every .po
+    # parses, is merged and keeps the placeholders and the plural forms
+    # (translations.py check: COMPLETE_LOCALES holds a language to being
+    # complete); the game loads every .po, reads its plurals as gettext does,
+    # and its fonts draw every character (test_translations.gd).
+    ok = run_and_show([sys.executable, "dev/translations/translations.py", "check"])
+    code, output = run(
+        [args.godot, "--headless", "--path", ".", "--script", "dev/rules/test_translations.gd"]
+    )
+    if godot_failed(code, output):
+        print(output)
+        ok = False
+    return ok
+
+
 # The systems of TODO.md (closer to GTA2), each with its rule test: they
 # react to each other, set off chains, keep scores and lay things to find.
 SYSTEM_TESTS = [
@@ -631,6 +648,7 @@ STEPS: Dict[str, Callable[[argparse.Namespace], bool]] = {
     "weather": weather,
     "harbour": harbour,
     "sounds": sounds,
+    "translations": translations,
     "systems": systems,
     "players": players,
     "castaway": castaway,
@@ -650,6 +668,7 @@ PROTOTYPE_STEPS = [
     "lint",
     "build",
     "check_scripts",
+    "translations",
     "checker_mutations",
     "mission_check",
     "mission_setups",

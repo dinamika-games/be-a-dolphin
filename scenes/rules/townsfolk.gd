@@ -22,6 +22,7 @@ const SUMMER := "summer"
 const OLD := "old"
 const TASTES := [FISHING, SUMMER, OLD]
 ## The steps of a town's opinion, and the points at which each starts.
+# i18n(town): what a town thinks of the player (shown as "Rovinj: Liked!")
 const NAMES := ["Stranger", "Known", "Liked", "Loved"]
 const STARTS := [0, 5, 15, 30]
 const LIKED := 2
@@ -51,18 +52,44 @@ const KNOWN_TASTES := {
     "cavtat": SUMMER,
     "gruz": FISHING,
 }
-## The names of the towns with letters a place id cannot hold.
+## The names of the towns (every town of the regions' data: a place id cannot
+## hold their letters, and the names are translated where a language has its
+## own well-known name).
+# i18n: the name of a Croatian town (keep it as it is, unless your language has its
+# own well-known name for it)
 const TITLES := {
     "veli_losinj": "Veli Lošinj",
     "mali_losinj": "Mali Lošinj",
-    "korcula_town": "Korčula",
-    "komiza": "Komiža",
-    "sibenik": "Šibenik",
+    "nerezine": "Nerezine",
+    "osor": "Osor",
+    "susak": "Susak",
+    "ilovik": "Ilovik",
+    "unije": "Unije",
+    "pula": "Pula",
+    "rovinj": "Rovinj",
     "fazana": "Fažana",
-    "orebic": "Orebić",
-    "vis_town": "Vis",
-    "gruz": "Gruž",
+    "medulin": "Medulin",
+    "brijuni": "Brijuni",
+    "banjole": "Banjole",
+    "volme": "Volme",
+    "sali": "Sali",
+    "sibenik": "Šibenik",
+    "zlarin": "Zlarin",
+    "prvic": "Prvić",
+    "krapanj": "Krapanj",
     "grebastica": "Grebaštica",
+    "komiza": "Komiža",
+    "vis_town": "Vis",
+    "pomena": "Pomena",
+    "mali_ston_bay": "Mali Ston",
+    "lopud": "Lopud",
+    "dubrovnik_old_harbour": "Dubrovnik",
+    "gruz": "Gruž",
+    "cavtat": "Cavtat",
+    "korcula_town": "Korčula",
+    "lumbarda": "Lumbarda",
+    "vela_luka": "Vela Luka",
+    "orebic": "Orebić",
 }
 ## Which deeds each taste loves (an event's kind).
 const LOVES := {
@@ -99,7 +126,7 @@ var _cheered := {}
 
 static func title_of(place: String) -> String:
     if TITLES.has(place):
-        return TITLES[place]
+        return TranslationServer.translate(TITLES[place])
     return place.replace("_", " ").capitalize()
 
 

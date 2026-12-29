@@ -83,7 +83,8 @@ func refresh(dt: float, service: Node, controls: Array[SwimControls]) -> void:
         _frame = service.call("GetPictureSize")
         _material.set_shader_parameter("camera", service.call("GetCameraTexture"))
     elif service != null:
-        _status = str(service.call("GetStatusMessage"))
+        # (The vision's messages are translated here: VisionService.SetStatus.)
+        _status = tr(str(service.call("GetStatusMessage")))
     else:
         _status = tr("No camera.")
     var fade := 1.0 - exp(-dt * FADE)
@@ -450,10 +451,12 @@ func _draw_keys() -> void:
     for k in count:
         var clip := part(k)
         var keys: Array = (
-            [["Space"], ["←", "→"]]
+            [[tr("Space", "the key")], ["←", "→"]]
             if count < 2
             else ([["W"], ["A", "D"]] if k == 0 else [["↑"], ["←", "→"]])
         )
+        # TRANSLATORS: beside the keys: a superman (the player lies on the belly
+        # and lifts the chest and arms: the dolphin's stroke), and to bank (to tilt and turn)
         var words := [tr("a superman"), tr("bank")]
         var y := clip.position.y + (90.0 if count > 1 else 70.0)
         for row in 2:
@@ -500,6 +503,7 @@ func _write(
     width: float = -1.0,
     align: HorizontalAlignment = HORIZONTAL_ALIGNMENT_LEFT
 ) -> void:
+    text = Languages.directed(text)
     _ink.draw_string_outline(
         _font, at, text, align, width, font_size, 6, Color(0, 0, 0, 0.55 * colour.a)
     )

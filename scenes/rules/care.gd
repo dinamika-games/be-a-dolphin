@@ -24,6 +24,7 @@ const FAINT_TIME := 1.6
 ## shown and told over it (Hud, FaintCard), and the veterinarian says what to
 ## do next time.
 const FAINT_TOLD_TIME := 4.5
+# i18n: what hurt the player's dolphin (shown as she faints), then what to do next time
 const CAUSES := {
     "boat": ["A boat's propeller cut {mira}!", "Keep away from boats, or leap over them."],
     "weever":

@@ -19,8 +19,10 @@ static func draw_header(hud: Hud, world: World) -> void:
     var at := SCORE
     hud.write(at, str(names["mira"]), 30, StartStyle.PLAYER_COLOURS[0])
     var width := ThemeDB.fallback_font.get_string_size(str(names["mira"]), 0, -1, 30).x
-    hud.write(at + Vector2(width + 12.0, 0.0), hud.tr("and"), 26, Color.WHITE)
-    width += 12.0 + ThemeDB.fallback_font.get_string_size(hud.tr("and"), 0, -1, 26).x
+    # TRANSLATORS: between the names of the two players ("Mira and Niko")
+    var and_text := hud.tr("and")
+    hud.write(at + Vector2(width + 12.0, 0.0), and_text, 26, Color.WHITE)
+    width += 12.0 + ThemeDB.fallback_font.get_string_size(and_text, 0, -1, 26).x
     hud.write(at + Vector2(width + 12.0, 0.0), str(names["niko"]), 30, StartStyle.PLAYER_COLOURS[1])
     hud.write(at + Vector2(0.0, 40.0), game.title(world), 26, Hud.GOLD, 520.0)
     if game.kind != TwoPlayerGame.RACE:
@@ -96,7 +98,7 @@ static func _draw_result(hud: Hud, world: World) -> void:
     hud.draw_string(
         ThemeDB.fallback_font,
         RESULT.position + Vector2(0.0, 70.0),
-        heading,
+        Languages.directed(heading),
         HORIZONTAL_ALIGNMENT_CENTER,
         RESULT.size.x,
         52,
@@ -116,7 +118,7 @@ static func _draw_result(hud: Hud, world: World) -> void:
         hud.draw_string(
             ThemeDB.fallback_font,
             RESULT.position + Vector2(0.0, 130.0 + 40.0 * k),
-            line,
+            Languages.directed(line),
             HORIZONTAL_ALIGNMENT_CENTER,
             RESULT.size.x,
             32,

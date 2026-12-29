@@ -6,9 +6,9 @@ extends Node3D
 ## and the finds lying on the bed by the wrecks (Dives), drawn through the
 ## water as the wrecks are. A thing found goes.
 
-## The finds lie this far above the bed (the wreck sinks into the sand).
-const ON_BED := 0.4
-
+## The wrecks as laid (WaterModels.wreck_frame), by their index in
+## Dives.wrecks: set by Sea once the sea bed is known; their finds lie on them.
+var wreck_frames := {}
 ## Each secret's or find's id -> its view.
 var _views := {}
 ## How far the secrets are seen now (farther with the sonar boost: Boosts).
@@ -35,20 +35,18 @@ func draw(world: World) -> void:
             at.x, sin(world.time * 1.5 + at.x) * 0.08, -at.y
         )
     for find in world.dives.finds:
+        if not wreck_frames.has(find["wreck"]):
+            continue
         wanted[find["id"]] = true
         if not _views.has(find["id"]):
             var model := WaterModels.sunken(find["look"])
             if model == null:
                 model = ThingModels.thing("treasure", "amphora")
-            var at: Vector2 = find["at"]
-            var bed := lerpf(
-                Region.COAST_DEPTH,
-                Region.OPEN_DEPTH,
-                smoothstep(0.0, Region.SHELF, world.region.distance(at))
+            # On its sherd, turned its own way.
+            var turn := float(absi(hash(find["id"])) % 628) / 100.0
+            model.transform = WaterModels.find_frame(
+                wreck_frames[find["wreck"]], find["local"], float(find["size"]), turn
             )
-            model.position = Vector3(at.x, -bed + ON_BED, -at.y)
-            model.rotation.y = float(absi(hash(find["id"])) % 628) / 100.0
-            model.scale = Vector3.ONE * float(find["size"])
             _limit(model, 120.0)
             add_child(model)
             _views[find["id"]] = model

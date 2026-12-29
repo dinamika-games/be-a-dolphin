@@ -50,7 +50,9 @@ extends Resource
 @export var weather := ""
 ## The lines of the offer, and the answers.
 @export var offer: Array[String] = []
+# i18n: the player's answer that takes a mission (short)
 @export var accept := "I'll do it!"
+# i18n: the player's answer that leaves a mission for later (short)
 @export var decline := "Not now."
 @export var steps: Array[MissionStep] = []
 ## What Mira earns.

@@ -40,8 +40,6 @@ const BESIDE_WRECKS := {
     "roman_wreck": [["anchor", Vector3(4.2, 0.3, -5.0), 1.0, Vector3(0.0, 0.8, 1.45)]],
     "steamship_wreck": [["sailor_box", Vector3(-5.5, 0.6, 8.0), 2.5, Vector3(0.1, 0.5, 0.15)]],
 }
-## How deep the wrecks are sunk into the sand.
-const WRECK_SUNK := 0.8
 ## The haze begins this far from the camera and hides everything at the end.
 const FOG_BEGIN := 220.0
 const FOG_END := 800.0
@@ -76,8 +74,8 @@ const WAKE_SHADER := preload("res://scenes/sea/view/wake.gdshader")
 ## of the small life (jelly, seahorse, pen_shell, lobster, weever, gorgonian,
 ## crevice, octopus), litter, castaway for a child just fallen off a sailing boat,
 ## coast:<place> for the coast nearest to the place, pier:<n> for the side of
-## the n-th pier, or lighthouse:<n> for the n-th lighthouse
-## (RegionData.lighthouses).
+## the n-th pier, lighthouse:<n> for the n-th lighthouse
+## (RegionData.lighthouses), or wreck:<place> before the wreck off the place.
 @export var start_at := ""
 ## Show the HUD (the test scenes of the views hide it, to see the sea).
 @export var shows_hud := true
@@ -206,6 +204,7 @@ func _ready() -> void:
     _small_life.build(world)
     for id: String in _small_life.homes:
         seagrass.clear.append(_small_life.homes[id]["at"])
+    seagrass.clear_wrecks(world.region)
     add_child(_watersports)
     add_child(_divers)
     add_child(_activity_rings)
@@ -601,16 +600,27 @@ func _build_nets() -> void:
                 add_child(buoy)
 
 
-## The wrecks lie on the sea bed off their places (WRECKS), each where the
-## water is deep enough for it, under a marker buoy for divers.
+## The wrecks lie on the sea bed off their places (Dives.WRECKS), each on the
+## bed as drawn, tilted with its slope (WaterModels.wreck_frame), under a
+## marker buoy for divers; their finds lie on them (FindViews). The bed is
+## known once its noise is made.
 func _build_wrecks() -> void:
-    for spot in Dives.spots(world.region):
+    var noise := _noise(false)
+    if noise.get_image() == null:
+        await noise.changed
+    var image := noise.get_image()
+    image.decompress()
+    var spots := Dives.spots(world.region)
+    for k in spots.size():
+        var spot := spots[k]
+        var frame := WaterModels.wreck_frame(world.region, image, spot)
+        _finds.wreck_frames[k] = frame
         var wreck := WaterModels.sunken(spot["model"])
         if wreck == null:
             continue
-        var at: Vector2 = spot["at"]
-        wreck.position = Vector3(at.x, -_bed_depth(at) - WRECK_SUNK, -at.y)
-        wreck.rotation.y = float(spot["turn"])
+        # (Drawn larger than made as Dives.SCALES says; the frame of the finds
+        # is not scaled: they lie on it at the metres of the sea.)
+        wreck.transform = frame.scaled_local(Vector3.ONE * Dives.scale_of(spot["model"]))
         add_child(wreck)
         for beside: Array in BESIDE_WRECKS.get(spot["model"], []):
             var thing := WaterModels.sunken(beside[0])
@@ -619,20 +629,11 @@ func _build_wrecks() -> void:
                 thing.scale = Vector3.ONE * float(beside[2])
                 thing.rotation = beside[3]
                 wreck.add_child(thing)
+        var at: Vector2 = spot["at"]
         var buoy := WaterModels.marker_buoy()
         if buoy != null:
             buoy.position += Vector3(at.x + 4.0, 0.0, -at.y)
             add_child(buoy)
-
-
-## The depth of the bed at `at`, as sea_bed.gdshader has it (without its
-## small noise, which the sand that half buries a wreck covers).
-func _bed_depth(at: Vector2) -> float:
-    return lerpf(
-        Region.COAST_DEPTH,
-        Region.OPEN_DEPTH,
-        smoothstep(0.0, Region.SHELF, world.region.distance(at))
-    )
 
 
 ## The griffon vultures circle over the cliffs of Cres (see VULTURES).

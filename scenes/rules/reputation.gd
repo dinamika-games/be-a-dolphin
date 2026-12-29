@@ -10,6 +10,7 @@ extends RefCounted
 ## Every point she earns still counts: what lies above the ceiling is kept
 ## (`saved`), shown on the bar, and counts the moment the story goes on.
 
+# i18n: what the pod calls the player at each step of the reputation (a title, as "Wave rider")
 const NAMES := [
     "Calf",
     "Little splasher",

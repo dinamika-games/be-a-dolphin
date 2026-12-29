@@ -63,6 +63,8 @@ Done items are marked [x].
   Mira down; she has a breath bar, and the wreck's finds (an amphora, a
   ship's bell, a porthole...) can only be picked up below; she comes up by
   herself when her breath runs low.
+  Sixteen wrecks (the fourteen of `SHIPWRECK_PROMPTS.md`, 2026-12-29), two or
+  three a region, each with its finds named on the screen.
 
 ## 5. Busier crowds
 

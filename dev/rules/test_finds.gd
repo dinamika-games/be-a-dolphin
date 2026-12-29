@@ -7,6 +7,9 @@ extends SceneTree
 ## goes down when she slows over one, not when she races past; below, the
 ## finds can be picked up, not from the surface; she comes up when her breath
 ## runs low or she swims away; boats pass over her below; finds stay taken.
+## The wrecks lie apart, in water deep enough to cover them, reached by water,
+## and their shapes and finds match their models (the finds on the sherds the
+## models mark, find_1, find_2...).
 ## Run with `godot --headless --path . --script dev/rules/test_finds.gd`.
 
 const DT := 1.0 / 15.0
@@ -16,6 +19,7 @@ var failures := 0
 
 
 func _initialize() -> void:
+    _check_models()
     _check_laid()
     var data: RegionData = load("res://data/regions/losinj/region.tres")
     _check_found(data)
@@ -50,9 +54,21 @@ func _check_laid() -> void:
         _check(by_coast * 2 >= spots.size(), "%s: only %d secrets by the coast" % [id, by_coast])
         var wrecks := Dives.spots(region)
         _check(not wrecks.is_empty(), "%s has no wreck" % id)
-        for wreck in wrecks:
-            _check(not region.is_land(wreck["at"]), "%s: a wreck on land" % id)
-            _check(region.reaches(home, wreck["at"]), "%s: a wreck cut off by land" % id)
+        for k in wrecks.size():
+            var wreck := wrecks[k]
+            var at: Vector2 = wreck["at"]
+            var off := "%s: the wreck off %s" % [id, wreck["place"]]
+            _check(not region.is_land(at), off + " is on land")
+            _check(region.reaches(home, at), off + " is cut off by land")
+            for other: Dictionary in wrecks.slice(k + 1):
+                var apart := at.distance_to(other["at"])
+                _check(apart > 2.0 * Dives.LEAVES, off + " is %.0f m from another" % apart)
+            if _deep_of(wreck["place"]) > 0.0:
+                _check(Dives.fits(region, wreck), off + " does not fit in the water")
+                var depth := region.depth(at)
+                _check(depth >= 5.0 and depth <= 16.0, off + " lies %.1f m deep" % depth)
+                var from := at.distance_to(region.place(wreck["place"]))
+                _check(from <= Dives.FARTHEST, off + " lies %.0f m from it" % from)
         print("%s: %d secrets, %d wrecks" % [id, spots.size(), wrecks.size()])
         data = null
 
@@ -83,7 +99,7 @@ func _check_found(data: RegionData) -> void:
 func _check_dive(data: RegionData) -> void:
     var world := _world(data)
     var dives := world.dives
-    _check(dives.wrecks.size() == 2, "Lošinj has %d wrecks, not 2" % dives.wrecks.size())
+    _check(dives.wrecks.size() == 3, "Lošinj has %d wrecks, not 3" % dives.wrecks.size())
     var wreck: Vector2 = dives.wrecks[0]["at"]
     # Racing past: no dive.
     world.swimmer.position = wreck
@@ -149,6 +165,88 @@ func _check_save(data: RegionData) -> void:
         not loaded.dives.finds.any(func(f: Dictionary) -> bool: return f["id"] == gone),
         "the find taken came back"
     )
+
+
+## Every wreck and find has its model, the shapes are the models' (drawn as
+## large as Dives.SCALES says), and the finds lie on the sherds the models
+## mark (but the Greek ship's last two, whose markers lie in one heap: off its
+## hull, on the sand).
+func _check_models() -> void:
+    for wreck_of: Array in Dives.WRECKS:
+        var model: String = wreck_of[0]
+        _check(Dives.SHAPES.has(model), "%s has no shape" % model)
+        _check(Dives.FINDS.has(model), "%s has no finds" % model)
+    for look: String in Dives.LOOKS:
+        _check(_exists(look), "the find %s has no model" % look)
+    for model: String in Dives.SHAPES:
+        if not _exists(model):
+            _check(false, "the wreck %s has no model" % model)
+            continue
+        var scene: Node3D = (
+            (load("%s/%s.glb" % [Models.DIRECTORY, model]) as PackedScene).instantiate()
+        )
+        var box := AABB()
+        var markers := {}
+        var first := true
+        for found in scene.find_children("*", "MeshInstance3D", true, false):
+            var part := found as MeshInstance3D
+            var its := part.transform * part.mesh.get_aabb()
+            if part.name.begins_with("find_"):
+                markers[int(str(part.name).substr(5)) - 1] = its.get_center()
+            box = its if first else box.merge(its)
+            first = false
+        # (In the metres of the sea: the model drawn Dives.SCALES larger.)
+        var scale := Dives.scale_of(model)
+        box = Transform3D(Basis.from_scale(Vector3.ONE * scale), Vector3.ZERO) * box
+        for k: int in markers:
+            markers[k] *= scale
+        var shape: Array = Dives.SHAPES[model]
+        var half := Vector2(maxf(-box.position.x, box.end.x), maxf(-box.position.z, box.end.z))
+        _check(
+            absf(half.x - shape[0].x) < 0.2 and absf(half.y - shape[0].y) < 0.2,
+            "%s: its shape is %s, its model %s" % [model, shape[0], half]
+        )
+        _check(absf(box.end.y - float(shape[1])) < 0.2, "%s: its height is not its model's" % model)
+        var finds: Array = Dives.FINDS[model]
+        for k in finds.size():
+            _check(
+                Dives.LOOKS.has(finds[k][0]), "%s: the find %s is unknown" % [model, finds[k][0]]
+            )
+            var at: Vector3 = finds[k][1]
+            if model == "wrecks/wreck_greek_merchant" and k > 0:
+                _check(
+                    absf(at.x) > box.end.x * 0.5 or absf(at.z) > shape[0].y,
+                    "%s: find %d lies in the hull" % [model, k + 1]
+                )
+                continue
+            if markers.is_empty():
+                continue
+            _check(markers.has(k), "%s has no marker find_%d" % [model, k + 1])
+            if markers.has(k):
+                var marker: Vector3 = markers[k]
+                _check(
+                    (
+                        Vector2(marker.x - at.x, marker.z - at.z).length() < 0.1
+                        and absf(marker.y - at.y) < 0.05
+                    ),
+                    "%s: find %d at %s, its sherd at %s" % [model, k + 1, at, marker]
+                )
+        _check(
+            markers.is_empty() or markers.size() == finds.size(),
+            "%s: %d sherds, %d finds" % [model, markers.size(), finds.size()]
+        )
+        scene.free()
+
+
+func _exists(model: String) -> bool:
+    return ResourceLoader.exists("%s/%s.glb" % [Models.DIRECTORY, model])
+
+
+func _deep_of(place: String) -> float:
+    for wreck_of: Array in Dives.WRECKS:
+        if wreck_of[1] == place:
+            return wreck_of[2]
+    return 0.0
 
 
 func _count(events: Array[Dictionary], kind: String) -> int:

@@ -101,7 +101,7 @@ static func draw_activity(hud: Hud, activities: Activities) -> void:
     var top := Vector2(960.0 - 260.0, 230.0)
     if activities.is_running():
         var run := activities.run
-        var line := hud.tr(str(run["title"]))
+        var line := Activities.shown_title(run)
         match str(run["kind"]):
             Activities.RACE:
                 var course: PackedVector2Array = activities.starts[int(run["start"])]["rings"]
@@ -141,7 +141,7 @@ static func draw_activity(hud: Hud, activities: Activities) -> void:
     )
     hud.write(
         box.position + Vector2(0, 38),
-        "%s   %s%s" % [hud.tr(str(hud._board["title"])), str(hud._board["score"]), unit],
+        "%s   %s%s" % [Activities.shown_title(hud._board), str(hud._board["score"]), unit],
         28,
         Hud.GOLD,
         box.size.x,

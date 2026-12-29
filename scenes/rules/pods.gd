@@ -14,6 +14,7 @@ extends RefCounted
 ## and they make peace (the mission "The great gathering"). After it, some of
 ## each pod swim in the others' waters.
 
+# i18n(pod): what another pod thinks of the player (shown as "The cliff pod: Trusted!")
 const NAMES := ["Stranger", "Known", "Welcome", "Trusted", "Friend"]
 ## The points at which each step starts.
 const STARTS := [0, 10, 30, 60, 100]
@@ -24,7 +25,11 @@ const OWN := "island"
 ## data instead (`others`, `title`: RegionData.pod_homes and pod_titles).
 const OTHERS := ["cliff", "far"]
 const ALL := ["island", "cliff", "far"]
+# i18n: the name of a pod of dolphins (at the start of a line)
 const TITLES := {"island": "Nona's pod", "cliff": "The cliff pod", "far": "The far pod"}
+## The same inside a sentence ("+5 with the cliff pod").
+# i18n: the name of a pod of dolphins inside a sentence ("+5 with the cliff pod")
+const IN_SENTENCE := {"island": "Nona's pod", "cliff": "the cliff pod", "far": "the far pod"}
 ## After the peace, this share of each pod comes to swim by the others.
 const VISITING := 0.5
 

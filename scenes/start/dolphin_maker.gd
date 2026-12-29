@@ -15,6 +15,7 @@ signal finished(players: Array[Dictionary])
 signal cancelled
 
 ## The sliders: the trait, its words at the left and at the right end.
+# i18n: the words at the two ends of a slider that changes how the player's dolphin looks
 const SLIDERS := [
     ["lightness", "Dark", "Light"],
     ["warmth", "Cool", "Warm"],

@@ -26,6 +26,7 @@ const HEALTHY := Color(0.45, 0.9, 0.55)
 const LEFT_ELBOW := 7
 const RIGHT_ELBOW := 8
 const BONES := [[5, 6], [5, 7], [6, 8], [7, 9], [8, 10], [0, 1], [0, 2], [1, 3], [2, 4]]
+# i18n: what the player can learn at a new level (on a card), and which friend teaches it
 const STEP_LINES := {
     "glide": "Glide: you go farther on each superman. Luna teaches it.",
     "leap": "Leap: higher, longer leaps. Iva teaches it.",
@@ -138,8 +139,13 @@ func on_event(event: Dictionary) -> void:
             var colour: Color = StartStyle.PLAYER_COLOURS[int(event["who"])]
             if int(event["left"]) > 0:
                 _toast(
-                    tr("{name}: {left} rings to go").format(
-                        {"name": _name_of(int(event["who"])), "left": event["left"]}
+                    (
+                        tr_n(
+                            "{name}: {left} ring to go",
+                            "{name}: {left} rings to go",
+                            int(event["left"])
+                        )
+                        . format({"name": _name_of(int(event["who"])), "left": event["left"]})
                     ),
                     colour
                 )
@@ -168,14 +174,14 @@ func on_event(event: Dictionary) -> void:
         "standing":
             _toast(
                 tr("+{points} with {pod}").format(
-                    {"points": event["amount"], "pod": tr(Pods.TITLES[event["pod"]]).to_lower()}
+                    {"points": event["amount"], "pod": tr(Pods.IN_SENTENCE[event["pod"]])}
                 ),
                 POD_COLOURS[event["pod"]]
             )
         "standing_step":
             _toast(
                 tr("{pod}: {name}!").format(
-                    {"pod": tr(Pods.TITLES[event["pod"]]), "name": tr(str(event["name"]))}
+                    {"pod": tr(Pods.TITLES[event["pod"]]), "name": tr(str(event["name"]), "pod")}
                 ),
                 POD_COLOURS[event["pod"]],
                 2.0
@@ -217,11 +223,15 @@ func on_event(event: Dictionary) -> void:
         "dive":
             _toast(tr("Down to the wreck!"), SKY)
         "dive_find":
-            _toast(tr("A find in the wreck!"), GOLD, 1.5)
+            _toast(
+                tr("A find in the wreck: {thing}!").format({"thing": tr(str(event["name"]))}),
+                GOLD,
+                1.5
+            )
         "activity_ready":
             _toast(
                 tr("{title}: stay in the ring to start!").format(
-                    {"title": tr(str(event["title"]))}
+                    {"title": Activities.shown_title(event)}
                 ),
                 GOLD
             )
@@ -236,7 +246,12 @@ func on_event(event: Dictionary) -> void:
             _toast(tr("The race is over. Try again!"), SKY)
         "ring":
             if int(event["left"]) > 0:
-                _toast(tr("{left} rings to go").format({"left": event["left"]}), SKY)
+                _toast(
+                    tr_n("{left} ring to go", "{left} rings to go", int(event["left"])).format(
+                        {"left": event["left"]}
+                    ),
+                    SKY
+                )
         "frenzy_catch":
             if int(event["combo"]) >= 2:
                 _toast(tr("Combo x{combo}!").format({"combo": event["combo"]}), GOLD)
@@ -262,7 +277,10 @@ func on_event(event: Dictionary) -> void:
         "town_step":
             _toast(
                 tr("{town}: {name}!").format(
-                    {"town": Townsfolk.title_of(str(event["town"])), "name": tr(str(event["name"]))}
+                    {
+                        "town": Townsfolk.title_of(str(event["town"])),
+                        "name": tr(str(event["name"]), "town")
+                    }
                 ),
                 GOLD,
                 1.5
@@ -345,16 +363,21 @@ func write(
     width: float = -1.0,
     align: HorizontalAlignment = HORIZONTAL_ALIGNMENT_LEFT
 ) -> void:
+    # (Arabic from the right: Languages.directed.)
+    if Languages.is_right_to_left() and align == HORIZONTAL_ALIGNMENT_LEFT and width > 0.0:
+        align = HORIZONTAL_ALIGNMENT_RIGHT
+    text = Languages.directed(text)
     draw_string_outline(_font, at, text, align, width, size, 6, Color(0, 0, 0, 0.55))
     draw_string(_font, at, text, align, width, size, colour)
 
 
 func _paragraph(rect: Rect2, text: String, size: int, colour: Color) -> void:
+    var rtl := Languages.is_right_to_left()
     draw_multiline_string(
         _font,
         rect.position + Vector2(0.0, size),
-        text,
-        HORIZONTAL_ALIGNMENT_LEFT,
+        Languages.directed(text),
+        HORIZONTAL_ALIGNMENT_RIGHT if rtl else HORIZONTAL_ALIGNMENT_LEFT,
         rect.size.x,
         size,
         4,
@@ -447,7 +470,7 @@ func _draw_portrait(world: World) -> void:
         write(
             Vector2(left, y),
             tr("{pod}: {name}").format(
-                {"pod": tr(Pods.TITLES[pod]), "name": tr(world.pods.step_name(pod))}
+                {"pod": tr(Pods.TITLES[pod]), "name": tr(world.pods.step_name(pod), "pod")}
             ),
             20,
             colour

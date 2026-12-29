@@ -68,6 +68,8 @@ var _views: Array[MultiMeshInstance3D] = []
 var _swaying: Array[ShaderMaterial] = []
 var _gathered_at := Vector2.INF
 var _mira_was := Vector2.INF
+## The spots of the meadows' `clear` near where the life was gathered last.
+var _clear_near: Array = []
 
 
 ## The models, each with its material; the bed as the seagrass knows it.
@@ -128,6 +130,9 @@ func _gather(at: Vector2) -> void:
         by_bed[KINDS[_names[k]]["lives"]].append(k)
     var low := Vector2i(floori((at.x - REACH) / SQUARE), floori((at.y - REACH) / SQUARE))
     var high := Vector2i(floori((at.x + REACH) / SQUARE), floori((at.y + REACH) / SQUARE))
+    _clear_near = _seagrass.clear.filter(
+        func(spot: Vector2) -> bool: return spot.distance_to(at) < REACH + SQUARE + Seagrass.CLEAR
+    )
     for x in range(low.x, high.x + 1):
         for y in range(low.y, high.y + 1):
             # Each square has its own life, always the same.
@@ -169,9 +174,7 @@ func _gather(at: Vector2) -> void:
 func _bed(p: Vector2) -> String:
     if world.region.distance(p) < OFF_COAST:
         return ""
-    if _seagrass.clear.any(
-        func(spot: Vector2) -> bool: return spot.distance_to(p) < Seagrass.CLEAR
-    ):
+    if _clear_near.any(func(spot: Vector2) -> bool: return spot.distance_to(p) < Seagrass.CLEAR):
         return ""
     var depth := _seagrass.bed_depth(p)
     if depth < SHALLOWEST or depth > DEEPEST:

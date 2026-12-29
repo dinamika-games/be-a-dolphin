@@ -119,7 +119,8 @@ static func _draw_on(on: Button) -> void:
 
 
 ## Draw a symbol on a control: "left", "right", "female", "male", "dice",
-## "play", "plus", "cross", "pencil", or "fin:<0-4>" (a dorsal fin with its nick).
+## "play", "plus", "cross", "pencil", "globe" (the languages, as on a television),
+## or "fin:<0-4>" (a dorsal fin with its nick).
 static func draw_symbol(
     on: CanvasItem, symbol: String, middle: Vector2, radius: float, colour: Color
 ) -> void:
@@ -193,9 +194,37 @@ static func draw_symbol(
                 PackedVector2Array([neck + half, end + half, end - half, neck - half]), colour
             )
             on.draw_colored_polygon(PackedVector2Array([tip, neck + half, neck - half]), colour)
+        "globe":
+            _draw_globe(on, middle, radius, colour, width)
         _:
             if symbol.begins_with("fin:"):
                 _draw_fin(on, int(symbol.substr(4)), middle, radius, colour)
+
+
+## The globe of the languages: its rim, the meridian down the middle and an
+## oval one either side of it, the equator and two parallels.
+static func _draw_globe(
+    on: CanvasItem, middle: Vector2, radius: float, colour: Color, width: float
+) -> void:
+    var line := maxf(2.0, width * 0.7)
+    on.draw_arc(middle, radius, 0.0, TAU, 64, colour, width, true)
+    on.draw_line(middle - Vector2(0.0, radius), middle + Vector2(0.0, radius), colour, line, true)
+    var oval := PackedVector2Array()
+    for k in 49:
+        var a := k * TAU / 48.0
+        oval.append(middle + Vector2(cos(a) * radius * 0.48, sin(a) * radius))
+    on.draw_polyline(oval, colour, line, true)
+    on.draw_line(middle - Vector2(radius, 0.0), middle + Vector2(radius, 0.0), colour, line, true)
+    for side: float in [-1.0, 1.0]:
+        var y := side * radius * 0.52
+        var half := sqrt(radius * radius - y * y)
+        var parallel := PackedVector2Array()
+        for k in 17:
+            var x := lerpf(-half, half, k / 16.0)
+            # Bowed a little away from the equator, as seen on a sphere.
+            var bow := side * radius * 0.1 * (1.0 - pow(x / half, 2.0))
+            parallel.append(middle + Vector2(x, y + bow))
+        on.draw_polyline(parallel, colour, line, true)
 
 
 ## A dorsal fin seen from the side, swept back to the right, with the nick

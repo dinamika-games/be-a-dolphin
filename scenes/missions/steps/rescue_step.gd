@@ -32,6 +32,7 @@ class Who:
 
 
 ## Each `who`, by name.
+# i18n: the name of who is rescued, over them in the water
 static var kinds: Dictionary = {
     "child": Who.new("person", 1.2, "A child in the water"),
     "adult": Who.new("person", 1.8, "Somebody in the water"),

@@ -219,6 +219,7 @@ public partial class VisionService : Node
     {
         if (!UseCamera)
         {
+            // i18n: shown under the camera picture
             SetStatus(ServiceStatus.Disabled, "The camera is switched off.");
             return;
         }
@@ -239,6 +240,7 @@ public partial class VisionService : Node
         }
 
         _searchStarted = Now;
+        // i18n: shown under the camera picture
         SetStatus(ServiceStatus.SearchingCamera, "Looking for a camera...");
     }
 
@@ -730,6 +732,7 @@ public partial class VisionService : Node
 
         if (candidates.Count == 0)
         {
+            // i18n: shown under the camera picture (the texts are translated in camera_panel.gd)
             SetStatus(
                 ServiceStatus.NoCamera,
                 _noCameraReason switch
@@ -839,6 +842,7 @@ public partial class VisionService : Node
         };
         _feed.FrameChanged += OnFrameChanged;
 
+        // i18n: shown under the camera picture
         SetStatus(ServiceStatus.LoadingModels, "Loading the models...");
 
         byte[] rtmo = FileAccess.GetFileAsBytes(RtmoModelPath);

@@ -12,7 +12,7 @@ extends RefCounted
 ## sailing boat ("castaway"), a thing of a mission ("toy_duck",
 ## ThingModels.MISSION_THINGS), facing it; or fainted ("vet"); or swimming towards
 ## the start of the migration route to a region, which is open ("route:<region>",
-## Journey).
+## Journey); or before the wreck off a place, facing it ("wreck:<place>", Dives).
 static func place(world: World, what: String, small_life: SmallLife) -> void:
     if what.begins_with("route:") and world.data.exits.has(what.substr(6)):
         var to := what.substr(6)
@@ -35,6 +35,16 @@ static func place(world: World, what: String, small_life: SmallLife) -> void:
     if what.get_slice(":", 0) in ["cave", "mouth", "arch"]:  # Caves.start_at
         world.caves.start_at(world, what)
         return
+    # wreck:<place>: at the surface before the wreck, looking along it.
+    if what.begins_with("wreck:"):
+        for spot in world.dives.wrecks:
+            if spot["place"] == what.substr(6):
+                var along := Dives.on_wreck(spot, Vector2(0.0, 1.0))
+                var half: Vector2 = Dives.SHAPES[spot["model"]][0]
+                world.swimmer.position = spot["at"] - along * (half.y + 8.0)
+                world.swimmer.heading = atan2(along.x, along.y)
+                world.swimmer.speed = 0.0
+                return
     # coast:<place>: off the coast nearest to the place, facing it.
     if what.begins_with("coast:") and world.region.has_place(what.substr(6)):
         var at := world.region.place(what.substr(6))

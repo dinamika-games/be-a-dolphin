@@ -1,0 +1,213 @@
+# Translations
+
+The game is written in English. English is the source language and also the
+fallback: any text without a translation shows in English. The translations
+are gettext files:
+
+| File | What it is |
+|---|---|
+| `be_a_dolphin.pot` | The template: every text a child sees (about 1800 texts, 18 000 words). It is made by `dev/translations/translations.py extract`, so never edit it by hand. |
+| `<locale>.po` | One translation per language. It holds every entry of the template, each with an empty `msgstr` to fill in. |
+
+| Locale | Language (as the globe shows it) | Plural forms |
+|---|---|---|
+| `de` | Deutsch | 2 |
+| `pl` | Polski | 3 |
+| `it` | Italiano | 2 |
+| `es` | Español | 2 |
+| `fr` | Français | 2 (0 and 1 take the singular) |
+| `sq` | Shqip | 2 |
+| `tr` | Türkçe | 2 |
+| `hr` | Bosanski / Hrvatski / Srpski: one Latin-script translation for all three | 3 |
+| `ar` | العربية | 6 |
+| `zh_CN` | 中文 (Simplified) | 1 |
+| `ja` | 日本語 | 1 |
+| `ko` | 한국어 | 1 |
+| `hi` | हिन्दी | 2 (0 and 1 take the singular) |
+| `ru` | Русский | 3 |
+
+The globe in the top right corner of the start screen picks the language. The
+choice applies at once and is remembered in `user://settings.cfg`, not in the
+voyage. The first time the game starts, it uses the computer's language if the
+game has it, otherwise English.
+
+## Translating one language
+
+1. **Edit only your own file, `translations/<locale>.po`, and in it only the
+   `msgstr` lines.** Leave `msgid`, `msgid_plural`, `msgctxt`, the `#` comments,
+   the header and the order of the entries as they are. Never run `extract`
+   or `merge` yourself: other translators are editing their own files at the
+   same time. If the template has changed, the maintainer merges.
+2. Read the `#.` comments above an entry. They say where the text appears, who
+   says it, and what goes into its placeholders. The `#:` lines name the
+   source file, if you need more context: `data/missions/*.tres` hold the
+   missions (title, offer, the lines of each step), and `scenes/` holds the
+   code.
+3. An entry can stay empty while you work: the game then shows the English. A
+   file is finished when every entry is translated (`check --strict`, below).
+4. Run the check (below) and fix everything it reports.
+
+The file is UTF-8. Write a `"` inside a text as `\"`, and a line break as
+`\n`. A long text may continue over several quoted lines, which are joined:
+
+```po
+msgid "Mira, help me! My ball fell in the water."
+msgstr ""
+"Mira, hilf mir! Mein Ball ist "
+"ins Wasser gefallen."
+```
+
+## Who reads it, and how it should sound
+
+- The players are **children of 7 to 10**, many of them just learning to
+  read. Write short, simple sentences with everyday words, as a warm and
+  cheerful children's book or cartoon would. Avoid formal and bureaucratic
+  words, and keep loanwords out unless children use them.
+- The game addresses the child **informally**: *du* (de), *ty* (pl, ru), *tu*
+  (it, es, fr), *ti* (hr), *ti* (sq), *sen* (tr), *tum* (hi; not *aap*, not
+  *tu*), plain/casual forms in ja (not keigo), 해요체 in ko, 你 in zh_CN, and
+  the second person singular in ar (Modern Standard Arabic, simple).
+- The child **is the dolphin**. The player's dolphin is called `{mira}` (the
+  name the child gave it; by default Mira). In two-player games the second
+  dolphin is `{niko}`. Townsfolk talk *to* the dolphin, and the dolphin's pod
+  are its family and friends.
+- Keep the length close to the English. Buttons and titles have fixed space,
+  so keep them short; sentences in speech bubbles wrap. Where the English is
+  terse ("Not now.", "Back", "Quit"), the translation should be too.
+- Keep the mood: praise is generous (children must always feel rewarded), and
+  danger is never frightening.
+- Use the punctuation of your language: «» or „“ quotes, ¿¡ in Spanish, a
+  space before ! ? : ; in French, 。！？ in Chinese and Japanese, ، and ؟ in
+  Arabic, । in Hindi if you like.
+
+## Placeholders
+
+Text in braces is filled in by the game: `{mira}`, `{niko}`, `{name}`,
+`{count}`, `{thing}`, `{town}`, `{seconds}`, `{score}`, `{level}` and so on.
+Also `%s`.
+
+- **Keep every placeholder, spelled exactly the same.** Never translate the
+  word inside the braces. You may move it anywhere in the sentence.
+- The check fails if a placeholder is missing, added or misspelled. There
+  are two exceptions:
+  - The pronoun placeholders `{she}`, `{She}`, `{her}` and `{hers}` (the
+    dolphin, which can be a girl or a boy) may be left out, or replaced with
+    `{mira}`, where your language does not need a pronoun.
+  - In a plural entry, the singular form may drop the count, as in "one ring
+    to go".
+- `%s` placeholders must stay in the same order.
+- `{thing}` is a noun phrase that is translated on its own, such as "a Roman
+  amphora", and then put into a sentence such as "{mira} found {thing}!". The
+  comment of each says which sentence it goes into. Translate `{thing}` in the
+  form that fits those sentences: for languages with cases, the case those
+  sentences need (usually the accusative). For languages without articles,
+  drop the "a".
+- Names (`{mira}`, `{niko}`, `{name}`) can be a girl's or a boy's. Prefer
+  sentences that do not need gendered endings on verbs or adjectives
+  (Slavic past tense, Arabic, Hindi, French adjectives). Where that is
+  impossible, use the feminine for `{mira}` and the masculine for `{niko}`.
+  Those are the defaults: the first player's dolphin starts as a girl, the
+  second's as a boy.
+- A count in an ordinary (non-plural) entry, such as "Leap {count} times.",
+  cannot pick a plural form. Write it so the number works with any count,
+  for example "Leaps: {count}" or "{count} × leap".
+
+## Plurals
+
+Entries with a `msgid_plural` have one `msgstr[n]` per plural form of your
+language. The header of your file says how many there are (`Plural-Forms`),
+and the file already has the right number of empty `msgstr[n]` lines. Fill
+in every one of them:
+
+```po
+msgid "{left} ring to go"
+msgid_plural "{left} rings to go"
+msgstr[0] "noch {left} Ring"
+msgstr[1] "noch {left} Ringe"
+```
+
+In Polish, Russian and Croatian, `[0]` is for 1, 21, 31…, `[1]` for 2–4,
+22–24…, and `[2]` for the rest. In Arabic the forms are for 0, 1, 2, 3–10,
+11–99 and 100–102. Chinese, Japanese and Korean have just `msgstr[0]`.
+
+## Names and places
+
+- **Croatian place names stay as they are**: Lošinj, Cres, Ilovik, Susak,
+  Unije, Veli Lošinj, Mali Lošinj, Nerezine, Rovinj, Kornati, Šibenik, Vis,
+  Korčula and so on, with their letters (č ć š ž đ). Use an exonym only if
+  your language has a well-known one (Dubrovnik is Ragusa in Italian). In
+  non-Latin scripts, transliterate them the usual way for your language.
+- **People's and animals' names stay**, transliterated in non-Latin scripts:
+  Mira, Niko, Oki, Nona, the townsfolk, the boats.
+- The winds keep their local names, transliterated in other scripts:
+  **Bura** (the cold, gusty north-east wind), **Jugo** (the warm, wet south
+  wind) and **Maestral** (the gentle summer breeze from the sea). If your
+  language has its own established name for the wind (the bora), you may use
+  it.
+- Real things keep their real names in your language, for example the Roman
+  amphora and the steamship Baron Gautsch.
+
+## Words of the game
+
+| English | What it means |
+|---|---|
+| pod | The dolphin's family group. Several pods live in the sea ("the cliff pod"). Use the usual zoological word if your language has one; otherwise use a family or group word. |
+| reputation, Trusted, Known… | What a pod or a town thinks of the dolphin (msgctxt `pod`). |
+| mission | A task someone gives the dolphin ("I'll do it!" / "Not now."). |
+| a superman, bank | Body moves in front of the camera. In a superman, the child lies on their belly and lifts chest and arms. To bank is to tilt to turn. Call them what a PE teacher would. |
+| level | The dolphin's level (it grows with experience). |
+| voyage | One saved game (a playthrough). |
+| show | Leaps and tricks for the people in a harbour, for points. |
+| find, treasure, wreck | Things found while diving, and the sunken ships. |
+| echo, whistle, blow | Dolphin echolocation, whistles to call others, and the breath out of the blowhole. |
+
+## Checking
+
+Run these from the repository root:
+
+```sh
+# Your file: placeholders, plural forms, line breaks, the header.
+venv/bin/python dev/translations/translations.py check --locale <locale>
+
+# The same, and also fail on every entry not yet translated (when you finish).
+venv/bin/python dev/translations/translations.py check --locale <locale> --strict
+
+# The game's fonts draw every letter you used (takes a minute or two).
+$GODOT --headless --path . --script dev/rules/test_translations.gd -- --no-camera
+```
+
+The last check runs Godot. If it reports a character no font draws (a rare
+CJK character, say), prefer a common character. Only the maintainer rebuilds
+the fonts (`venv/bin/python dev/translations/make_fonts.py`, which keeps the
+characters of the .po files). The precommit step `translations` runs both
+checks.
+
+Every message names the entry it is about. Fix every `FAIL` line. The line
+`translations/<locale>.po: N of 1814 translated` is only progress.
+
+## For the maintainers
+
+- **Translatable text in code:** wrap it in `tr()`, `tr_n()` (with a count),
+  or `TranslationServer.translate()` / `translate_plural()` in static code.
+  Translate the template first, then format:
+  `tr("{name} found it!").format({"name": name})`. Do not translate ids, save
+  keys, event names or log lines.
+- **Constants of texts** (translated where they are shown): put
+  `# i18n: <comment for the translators>` on the line before the
+  declaration, or `# i18n(<context>): …` to give them a `msgctxt`. Every
+  string in it that is not an id is extracted.
+- **A note for the translators** before any statement:
+  `# TRANSLATORS: …`.
+- **The texts of the data** (`data/**/*.tres`) are extracted by the fields of
+  their classes (`FIELDS` in `dev/translations/translations.py`).
+- **After changing texts:** run `venv/bin/python
+  dev/translations/translations.py extract`, then `merge`. Translations
+  whose English is gone stay at the end of each .po as obsolete (`#~`)
+  entries, for reference.
+- **Once a language is finished**, add its locale to `COMPLETE_LOCALES` in
+  `dev/translations/translations.py`. From then on, the check fails whenever
+  that language is missing a translation.
+- **Arabic** runs as the locale `arb` inside the game (`Languages.SERVED` in
+  `scenes/language/languages.gd`). That keeps Godot from mirroring the
+  hand-placed screens. Only the texts run from the right, and the letters are
+  joined.

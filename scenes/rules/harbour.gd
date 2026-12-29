@@ -195,8 +195,13 @@ func _end_show(world: World) -> void:
         _tell(
             world,
             "",
-            tr("A show of {score} points! The best is {best}.").format(
-                {"score": score, "best": best_show}
+            (
+                tr_n(
+                    "A show of {score} point! The best is {best}.",
+                    "A show of {score} points! The best is {best}.",
+                    score
+                )
+                . format({"score": score, "best": best_show})
             )
         )
 

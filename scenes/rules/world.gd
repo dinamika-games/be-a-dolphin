@@ -855,7 +855,7 @@ func _step_shy(dt: float) -> void:
                     remark(
                         "",
                         tr("{name} hid in the rocks. Come slowly, and wait.").format(
-                            {"name": creature.name}
+                            {"name": tr(creature.name)}
                         )
                     )
             creature.hiding = HIDE_TIME
