@@ -41,14 +41,21 @@ var run: MissionRun = null
 ## The cards of the partner's new level: answered by the second player
 ## (Talk.answer_partner).
 var for_partner := false
-## A line that waits for a superman, however long it takes (the break
-## suggested when the pod sleeps: PodSleep).
+## A line that waits until either hand is held up (as for an answer: HOLD), or
+## for Space on the keyboard, however long it takes (the break suggested when
+## the pod sleeps: PodSleep). Not for the head: who sits up or stands for the
+## break has it over the lines all the time.
 var waits := false
 var time := 0.0
 
 
 func is_at_answers() -> bool:
     return index >= lines.size() and not answers.is_empty()
+
+
+## Whether it goes on only by a hand held up now.
+func wants_hand() -> bool:
+    return is_at_answers() or (waits and index < lines.size())
 
 
 func is_over() -> bool:
@@ -63,9 +70,13 @@ func step(dt: float, supermans: int, bank: float) -> void:
     time += dt
     if index < lines.size():
         var reading := READ_BASE + READ_PER_CHARACTER * lines[index].length()
-        if (supermans > 0 and time > SETTLE) or (time > reading and not waits):
+        if waits:
+            var up := absf(bank) > 0.3 and time > SETTLE
+            held = held + dt if up else maxf(0.0, held - EMPTIES * dt)
+        if (supermans > 0 and time > SETTLE) or (time > reading and not waits) or held >= HOLD:
             index += 1
             time = 0.0
+            held = 0.0
         return
     if answers.is_empty():
         return

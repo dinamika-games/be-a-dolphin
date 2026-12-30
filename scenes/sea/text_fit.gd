@@ -66,6 +66,7 @@ const BREAK := {
     "height": 200.0,
     "tallest": 260.0,
 }
+const BREAK_BUTTON := {"size": 30, "smallest": 18, "width": HudLayout.TALK.size.x * 0.6}
 const BREAK_SPEAKER := {"size": 28, "smallest": 18, "width": BREAK["width"]}
 ## A toast at the right, under the camera panel: on two lines if it needs them.
 const TOAST := {

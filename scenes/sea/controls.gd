@@ -10,7 +10,8 @@ extends RefCounted
 ## head tips her over to the other side: the right hand up turns left.
 ##
 ## While a question waits for an answer, a hand picks the answer on its own side (the
-## left hand the left one), and the head does not confirm it (Conversation).
+## left hand the left one), and the head does not confirm it (Conversation); for
+## the card of a break, either hand.
 ##
 ## Keyboard: Space (or Up) is a superman, held down it holds the superman at
 ## the top; Left and Right bank. With two players (DESIGN.md, section 10) the
@@ -61,7 +62,7 @@ func on_input(event: InputEvent) -> void:
 ## How many supermans came since the last call. While this player is asked
 ## something in `talk`, only the keyboard's count (see `bank`, too).
 func take_supermans(talk: Conversation = null) -> int:
-    _answering = talk != null and talk.is_at_answers() and talk.for_partner == (_player == 1)
+    _answering = talk != null and talk.wants_hand() and talk.for_partner == (_player == 1)
     if _answering:
         talk.by_hand = sees_player()
     var count := _key_supermans

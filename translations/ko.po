@@ -522,10 +522,14 @@ msgid "The pod is glad! The young ones want to swim with {mira}."
 msgstr "무리가 기뻐해요! 어린 돌고래들이 {mira}하고 같이 헤엄치고 싶어 해요."
 
 #: scenes/rules/pod_sleep.gd
+msgid "Good morning! Time for a break: stand up, stretch and drink some water."
+msgstr "좋은 아침! 잠깐 쉬어요. 일어나서 기지개를 켜고 물을 마셔요."
+
+#: scenes/rules/pod_sleep.gd
 msgid "Shh... the pod sleeps here in the quiet bay, with one eye open. Sleep with us?"
 msgstr "쉿… 무리가 이 조용한 만에서 한쪽 눈을 뜨고 자고 있어요. 우리랑 같이 잘래요?"
 
-#: scenes/rules/pod_sleep.gd
+#: scenes/rules/pod_sleep.gd scenes/sea/hud_talk.gd
 msgid "Swim on"
 msgstr "계속 헤엄치기"
 
@@ -1474,8 +1478,8 @@ msgid "Keep your hand up until the card is full."
 msgstr "카드가 가득 찰 때까지 손을 들고 있어요."
 
 #: scenes/sea/hud_talk.gd
-msgid "A superman swims on."
-msgstr "슈퍼맨 자세를 하면 계속 헤엄쳐요."
+msgid "To swim on, lift a hand and keep it up."
+msgstr "계속 헤엄치려면 한 손을 들고 그대로 있어요."
 
 #. the words at the two ends of a slider that changes how the player's dolphin looks
 #: scenes/start/dolphin_maker.gd
@@ -9144,6 +9148,9 @@ msgstr "비스와 비셰보"
 #: data/regions/vis/region.tres
 msgid "The pod of the far islands"
 msgstr "먼 섬 무리"
+
+#~ msgid "A superman swims on."
+#~ msgstr "슈퍼맨 자세를 하면 계속 헤엄쳐요."
 
 #~ msgid "Swim behind a fish. Close to it, lift your head over the Swim line, and you catch it."
 #~ msgstr "물고기 뒤로 헤엄쳐 가요. 가까이에서 머리를 '헤엄' 선 위로 들면 잡을 수 있어요."

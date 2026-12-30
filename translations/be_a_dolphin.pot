@@ -522,10 +522,14 @@ msgid "The pod is glad! The young ones want to swim with {mira}."
 msgstr ""
 
 #: scenes/rules/pod_sleep.gd
-msgid "Shh... the pod sleeps here in the quiet bay, with one eye open. Sleep with us?"
+msgid "Good morning! Time for a break: stand up, stretch and drink some water."
 msgstr ""
 
 #: scenes/rules/pod_sleep.gd
+msgid "Shh... the pod sleeps here in the quiet bay, with one eye open. Sleep with us?"
+msgstr ""
+
+#: scenes/rules/pod_sleep.gd scenes/sea/hud_talk.gd
 msgid "Swim on"
 msgstr ""
 
@@ -1477,7 +1481,7 @@ msgid "Keep your hand up until the card is full."
 msgstr ""
 
 #: scenes/sea/hud_talk.gd
-msgid "A superman swims on."
+msgid "To swim on, lift a hand and keep it up."
 msgstr ""
 
 #. the words at the two ends of a slider that changes how the player's dolphin looks

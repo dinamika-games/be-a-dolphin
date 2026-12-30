@@ -523,10 +523,14 @@ msgid "The pod is glad! The young ones want to swim with {mira}."
 msgstr "¡La manada está contenta! Los pequeños quieren nadar con {mira}."
 
 #: scenes/rules/pod_sleep.gd
+msgid "Good morning! Time for a break: stand up, stretch and drink some water."
+msgstr "¡Buenos días! Hora de un descanso: levántate, estírate y bebe un poco de agua."
+
+#: scenes/rules/pod_sleep.gd
 msgid "Shh... the pod sleeps here in the quiet bay, with one eye open. Sleep with us?"
 msgstr "Chis... la manada duerme aquí, en la bahía tranquila, con un ojo abierto. ¿Duermes con nosotros?"
 
-#: scenes/rules/pod_sleep.gd
+#: scenes/rules/pod_sleep.gd scenes/sea/hud_talk.gd
 msgid "Swim on"
 msgstr "Seguir nadando"
 
@@ -1478,8 +1482,8 @@ msgid "Keep your hand up until the card is full."
 msgstr "Mantén la mano arriba hasta que se llene la tarjeta."
 
 #: scenes/sea/hud_talk.gd
-msgid "A superman swims on."
-msgstr "Un superman sigue nadando."
+msgid "To swim on, lift a hand and keep it up."
+msgstr "Para seguir nadando, levanta una mano y mantenla arriba."
 
 #. the words at the two ends of a slider that changes how the player's dolphin looks
 #: scenes/start/dolphin_maker.gd
@@ -9148,6 +9152,9 @@ msgstr "Vis y Biševo"
 #: data/regions/vis/region.tres
 msgid "The pod of the far islands"
 msgstr "La manada de las islas lejanas"
+
+#~ msgid "A superman swims on."
+#~ msgstr "Un superman sigue nadando."
 
 #~ msgid "Swim behind a fish. Close to it, lift your head over the Swim line, and you catch it."
 #~ msgstr "Nada detrás de un pez. Ya cerca, levanta la cabeza por encima de la línea «Nadar» y lo atrapas."

@@ -99,12 +99,12 @@ static func draw_conversation(hud: Hud, talk: Conversation) -> void:
 
 
 ## The break suggested after a night with the pod: a bigger card, the sun
-## rising over a mat, and what to do; it waits for a superman.
+## rising over a mat, and what to do; its button fills up while a hand is up.
 static func _draw_break(hud: Hud, talk: Conversation, rect: Rect2) -> void:
     var laid := hud.lay(talk.line(), TextFit.BREAK)
     var card := Rect2(
         rect.position - Vector2(0.0, 20.0),
-        rect.size + Vector2(0.0, 150.0 + laid.height - float(TextFit.BREAK["height"]))
+        rect.size + Vector2(0.0, 190.0 + laid.height - float(TextFit.BREAK["height"]))
     )
     hud.draw_rect(card, Hud.PAPER)
     hud.draw_rect(card, Color(0.98, 0.7, 0.3), false, 6.0)
@@ -126,12 +126,27 @@ static func _draw_break(hud: Hud, talk: Conversation, rect: Rect2) -> void:
             Color(0.15, 0.35, 0.6)
         )
     hud.draw_laid(card.position + Vector2(170, 56), talk.line(), TextFit.BREAK, laid, Hud.INK)
+    var button := Rect2(
+        card.position + Vector2(card.size.x * 0.2, card.size.y - 118.0),
+        Vector2(card.size.x * 0.6, 56.0)
+    )
+    var full := clampf(talk.held / Conversation.HOLD, 0.0, 1.0)
+    hud.draw_rect(button, Color.WHITE)
+    hud.draw_rect(Rect2(button.position, Vector2(button.size.x * full, button.size.y)), FILLED)
     var pulse := 0.6 + 0.4 * sin(Time.get_ticks_msec() / 300.0)
+    hud.draw_rect(button, Color(Hud.GOLD, 1.0 if full > 0.0 else pulse), false, 6.0)
+    hud.write_fit(
+        button.position + Vector2(0, 39.0),
+        hud.tr("Swim on"),
+        TextFit.BREAK_BUTTON,
+        Hud.INK,
+        HORIZONTAL_ALIGNMENT_CENTER
+    )
     hud.write_fit(
         card.position + Vector2(0, card.size.y - 22.0),
-        hud.tr("A superman swims on."),
+        hud.tr("To swim on, lift a hand and keep it up."),
         TextFit.TALK_HINT,
-        Color(Hud.GOLD, pulse),
+        Hud.INK,
         HORIZONTAL_ALIGNMENT_CENTER
     )
 

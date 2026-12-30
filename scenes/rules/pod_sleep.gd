@@ -8,7 +8,7 @@ extends RefCounted
 ## slowly, at the surface, as real dolphins sleep, with half the brain awake.
 ## When Mira comes to them, Luna asks whether she sleeps with them: if she
 ## does, the night passes at once, both players' dolphins wake fed, and the
-## game suggests a break (a card that waits for a superman). Nothing forbids
+## game suggests a break (a card that waits until a hand is held up). Nothing forbids
 ## swimming on: "Swim on" goes on as before, and the pod asks again only the
 ## next night. A night mission (the weather "night") keeps the pod awake.
 
@@ -108,12 +108,7 @@ func sleep(world: World) -> void:
     break_card.waits = true
     break_card.purpose = "break"
     break_card.lines.append(
-        tr(
-            (
-                "Good morning! The whole pod slept well. A good moment for a break: stand up, "
-                + "stretch, drink some water. A superman swims on."
-            )
-        )
+        tr("Good morning! Time for a break: stand up, stretch and drink some water.")
     )
     world.talk.queue.append(break_card)
 

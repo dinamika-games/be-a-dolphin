@@ -523,10 +523,14 @@ msgid "The pod is glad! The young ones want to swim with {mira}."
 msgstr "झुंड ख़ुश है! छोटे डॉल्फ़िन {mira} के साथ तैरना चाहते हैं।"
 
 #: scenes/rules/pod_sleep.gd
+msgid "Good morning! Time for a break: stand up, stretch and drink some water."
+msgstr "सुप्रभात! अब थोड़ा आराम: खड़े हो जाओ, अंगड़ाई लो और थोड़ा पानी पियो।"
+
+#: scenes/rules/pod_sleep.gd
 msgid "Shh... the pod sleeps here in the quiet bay, with one eye open. Sleep with us?"
 msgstr "श्श्श... झुंड यहाँ शांत खाड़ी में सोता है, एक आँख खुली रखकर। हमारे साथ सोना है?"
 
-#: scenes/rules/pod_sleep.gd
+#: scenes/rules/pod_sleep.gd scenes/sea/hud_talk.gd
 msgid "Swim on"
 msgstr "तैरते रहो"
 
@@ -1478,8 +1482,8 @@ msgid "Keep your hand up until the card is full."
 msgstr "कार्ड भरने तक हाथ ऊपर रखो।"
 
 #: scenes/sea/hud_talk.gd
-msgid "A superman swims on."
-msgstr "सुपरमैन यानी आगे तैरते रहो।"
+msgid "To swim on, lift a hand and keep it up."
+msgstr "आगे तैरने के लिए एक हाथ उठाओ और उसे ऊपर ही रखो।"
 
 #. the words at the two ends of a slider that changes how the player's dolphin looks
 #: scenes/start/dolphin_maker.gd
@@ -9148,6 +9152,9 @@ msgstr "विस और बिशेवो"
 #: data/regions/vis/region.tres
 msgid "The pod of the far islands"
 msgstr "दूर के टापुओं वाला झुंड"
+
+#~ msgid "A superman swims on."
+#~ msgstr "सुपरमैन यानी आगे तैरते रहो।"
 
 #~ msgid "Swim behind a fish. Close to it, lift your head over the Swim line, and you catch it."
 #~ msgstr "किसी मछली के पीछे तैरो। पास पहुँचकर अपना सिर “तैरो” लाइन के ऊपर उठाओ, तो तुम उसे पकड़ {you|लेते|लेती} हो।"

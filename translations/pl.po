@@ -524,10 +524,14 @@ msgid "The pod is glad! The young ones want to swim with {mira}."
 msgstr "Stado się cieszy! Młode chcą pływać z tobą, {mira}."
 
 #: scenes/rules/pod_sleep.gd
+msgid "Good morning! Time for a break: stand up, stretch and drink some water."
+msgstr "Dzień dobry! Czas na przerwę: wstań, przeciągnij się i napij się wody."
+
+#: scenes/rules/pod_sleep.gd
 msgid "Shh... the pod sleeps here in the quiet bay, with one eye open. Sleep with us?"
 msgstr "Ciii... stado śpi tu w cichej zatoce, z jednym okiem otwartym. Śpisz z nami?"
 
-#: scenes/rules/pod_sleep.gd
+#: scenes/rules/pod_sleep.gd scenes/sea/hud_talk.gd
 msgid "Swim on"
 msgstr "Płyń dalej"
 
@@ -1482,8 +1486,8 @@ msgid "Keep your hand up until the card is full."
 msgstr "Trzymaj rękę w górze, aż karta się zapełni."
 
 #: scenes/sea/hud_talk.gd
-msgid "A superman swims on."
-msgstr "Łódka – płyniesz dalej."
+msgid "To swim on, lift a hand and keep it up."
+msgstr "Aby płynąć dalej, unieś rękę i trzymaj ją w górze."
 
 #. the words at the two ends of a slider that changes how the player's dolphin looks
 #: scenes/start/dolphin_maker.gd
@@ -9152,6 +9156,9 @@ msgstr "Vis i Biševo"
 #: data/regions/vis/region.tres
 msgid "The pod of the far islands"
 msgstr "Stado z dalekich wysp"
+
+#~ msgid "A superman swims on."
+#~ msgstr "Łódka – płyniesz dalej."
 
 #~ msgid "Swim behind a fish. Close to it, lift your head over the Swim line, and you catch it."
 #~ msgstr "Płyń za rybą. Blisko niej unieś głowę nad linię „Płyń”, a ją złapiesz."

@@ -522,10 +522,14 @@ msgid "The pod is glad! The young ones want to swim with {mira}."
 msgstr "むれは大よろこび！ 子どもたちが{mira}といっしょに泳ぎたがっているよ。"
 
 #: scenes/rules/pod_sleep.gd
+msgid "Good morning! Time for a break: stand up, stretch and drink some water."
+msgstr "おはよう！ひとやすみしましょう。立って、のびをして、お水をのんでね。"
+
+#: scenes/rules/pod_sleep.gd
 msgid "Shh... the pod sleeps here in the quiet bay, with one eye open. Sleep with us?"
 msgstr "しーっ……むれはこのしずかないりえで、かた目をあけてねむるんだ。いっしょにねる？"
 
-#: scenes/rules/pod_sleep.gd
+#: scenes/rules/pod_sleep.gd scenes/sea/hud_talk.gd
 msgid "Swim on"
 msgstr "泳ぎつづける"
 
@@ -1474,8 +1478,8 @@ msgid "Keep your hand up until the card is full."
 msgstr "カードがいっぱいになるまで、手を上げたままにしよう。"
 
 #: scenes/sea/hud_talk.gd
-msgid "A superman swims on."
-msgstr "スーパーマンで泳ぎつづける。"
+msgid "To swim on, lift a hand and keep it up."
+msgstr "つづけるには、かた手を上げて、そのままにしよう。"
 
 #. the words at the two ends of a slider that changes how the player's dolphin looks
 #: scenes/start/dolphin_maker.gd
@@ -9144,6 +9148,9 @@ msgstr "ヴィスとビシェヴォ"
 #: data/regions/vis/region.tres
 msgid "The pod of the far islands"
 msgstr "遠くの島々のむれ"
+
+#~ msgid "A superman swims on."
+#~ msgstr "スーパーマンで泳ぎつづける。"
 
 #~ msgid "Swim behind a fish. Close to it, lift your head over the Swim line, and you catch it."
 #~ msgstr "魚のうしろを泳ごう。近くで、あたまを「およぐ」ラインの上に上げると、つかまえられるよ。"

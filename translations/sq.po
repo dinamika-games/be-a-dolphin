@@ -523,10 +523,14 @@ msgid "The pod is glad! The young ones want to swim with {mira}."
 msgstr "{mira}, të vegjlit duan të notojnë me ty! Tufa është e gëzuar!"
 
 #: scenes/rules/pod_sleep.gd
+msgid "Good morning! Time for a break: stand up, stretch and drink some water."
+msgstr "Mirëmëngjes! Koha për një pushim: ngrihu, shtriqu dhe pi pak ujë."
+
+#: scenes/rules/pod_sleep.gd
 msgid "Shh... the pod sleeps here in the quiet bay, with one eye open. Sleep with us?"
 msgstr "Shh... tufa fle këtu në gjirin e qetë, me një sy hapur. Fle me ne?"
 
-#: scenes/rules/pod_sleep.gd
+#: scenes/rules/pod_sleep.gd scenes/sea/hud_talk.gd
 msgid "Swim on"
 msgstr "Vazhdo të notosh"
 
@@ -1478,8 +1482,8 @@ msgid "Keep your hand up until the card is full."
 msgstr "Mbaje dorën lart derisa karta të mbushet."
 
 #: scenes/sea/hud_talk.gd
-msgid "A superman swims on."
-msgstr "Një superman dhe vazhdon të notosh."
+msgid "To swim on, lift a hand and keep it up."
+msgstr "Për të vazhduar notin, ngri një dorë dhe mbaje lart."
 
 #. the words at the two ends of a slider that changes how the player's dolphin looks
 #: scenes/start/dolphin_maker.gd
@@ -9148,6 +9152,9 @@ msgstr "Visi dhe Biševo"
 #: data/regions/vis/region.tres
 msgid "The pod of the far islands"
 msgstr "Tufa e ishujve të largët"
+
+#~ msgid "A superman swims on."
+#~ msgstr "Një superman dhe vazhdon të notosh."
 
 #~ msgid "Swim behind a fish. Close to it, lift your head over the Swim line, and you catch it."
 #~ msgstr "Noto pas një peshku. Pranë tij, ngri kokën mbi vijën «Noto» dhe e kap."

@@ -527,10 +527,14 @@ msgid "The pod is glad! The young ones want to swim with {mira}."
 msgstr "السرب سعيد! الصغار يريدون السباحة مع {mira}."
 
 #: scenes/rules/pod_sleep.gd
+msgid "Good morning! Time for a break: stand up, stretch and drink some water."
+msgstr "صباح الخير! حان وقت الاستراحة: {you|قف وتمدّد واشرب|قفي وتمدّدي واشربي|قفا وتمدّدا واشربا} بعض الماء."
+
+#: scenes/rules/pod_sleep.gd
 msgid "Shh... the pod sleeps here in the quiet bay, with one eye open. Sleep with us?"
 msgstr "هسس... السرب ينام هنا في الخليج الهادئ، بعين واحدة مفتوحة. هل {you|تنام|تنامين|تنامان} معنا؟"
 
-#: scenes/rules/pod_sleep.gd
+#: scenes/rules/pod_sleep.gd scenes/sea/hud_talk.gd
 msgid "Swim on"
 msgstr "{you|تابع|تابعي|تابعا} السباحة"
 
@@ -1494,8 +1498,8 @@ msgid "Keep your hand up until the card is full."
 msgstr "{you|أبقِ|أبقي} {you|يدك|يدكِ} مرفوعة حتى تمتلئ البطاقة."
 
 #: scenes/sea/hud_talk.gd
-msgid "A superman swims on."
-msgstr "سوبرمان لتتابع السباحة."
+msgid "To swim on, lift a hand and keep it up."
+msgstr "لمتابعة السباحة، {you|ارفع يدك وأبقِها|ارفعي يدكِ وأبقيها|ارفعا يدًا وأبقياها} مرفوعة."
 
 #. the words at the two ends of a slider that changes how the player's dolphin looks
 #: scenes/start/dolphin_maker.gd
@@ -9164,6 +9168,9 @@ msgstr "فيس وبيشيفو"
 #: data/regions/vis/region.tres
 msgid "The pod of the far islands"
 msgstr "سرب الجزر البعيدة"
+
+#~ msgid "A superman swims on."
+#~ msgstr "سوبرمان لتتابع السباحة."
 
 #~ msgid "Swim behind a fish. Close to it, lift your head over the Swim line, and you catch it."
 #~ msgstr "{you|اسبح|اسبحي} خلف سمكة. قربها، {you|ارفع|ارفعي} {you|رأسك|رأسكِ} فوق خط «سباحة»، {you|فتصطادها|فتصطادينها}."

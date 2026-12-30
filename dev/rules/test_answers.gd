@@ -66,6 +66,19 @@ func _initialize() -> void:
     _hold(controls, vision, talk, 0.1)
     _check(talk.filled(0) == 0.0 and talk.filled(1) < 0.1, "the other hand starts over")
 
+    # The card of a break waits for a hand, either one: a head over the lines
+    # (the player stands) does not end it.
+    for hand: int in [-1, 1]:
+        talk = Conversation.new()
+        talk.lines.append("Good morning!")
+        talk.waits = true
+        vision.hand = 0
+        _hold(controls, vision, talk, 20.0)
+        _check(not talk.is_over(), "the break ended by itself, or by the head")
+        vision.hand = hand
+        _hold(controls, vision, talk, 5.5)
+        _check(talk.is_over(), "a hand held up did not end the break")
+
     # Space on the keyboard confirms at once.
     talk = _asked()
     talk.step(2.0, 0, 0.0)

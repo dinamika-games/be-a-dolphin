@@ -368,7 +368,7 @@ What follows holds for the two players' game as it held for the voyages of two b
 * **It steers more the higher it is**: from a quarter of a head below the middle of the head on, at 40 % of the full bank, to the full bank a quarter of a head above it. It stops once the hand is 0.45 of a head below.
 * **With both hands up, their tilt steers**, away from the higher one: from a roll of 0.15 on (the height difference of the hands over their distance), fully at 0.5. Both level go straight.
 * **A hand resting on the floor does nothing**, nor does one the camera does not see.
-* **In a conversation**, a hand picks the answer on its own side (the left hand the left one; not as in steering, since it points at a card): the card fills up while the hand is up, and is the answer after five seconds (`Conversation.HOLD`). The head does not confirm, so that no answer is given by accident; on the keyboard, Space does.
+* **In a conversation**, a hand picks the answer on its own side (the left hand the left one; not as in steering, since it points at a card): the card fills up while the hand is up, and is the answer after five seconds (`Conversation.HOLD`). The head does not confirm, so that no answer is given by accident; on the keyboard, Space does. The card of the break after a night waits for either hand in the same way, with a button that fills up (until 2026-12-30 it waited for the head to come up over the swim line, which never happens while the player sits or stands).
 * **Steering is the steady part of the exercise**: hunting, tag and the sharks all ask for turns to both sides, all the time.
 
 ### Menus and fallbacks

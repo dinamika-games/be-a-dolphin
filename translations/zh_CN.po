@@ -522,10 +522,14 @@ msgid "The pod is glad! The young ones want to swim with {mira}."
 msgstr "海豚群很开心！小海豚们都想和{mira}一起游。"
 
 #: scenes/rules/pod_sleep.gd
+msgid "Good morning! Time for a break: stand up, stretch and drink some water."
+msgstr "早上好！该休息一下了：站起来，伸个懒腰，喝点水。"
+
+#: scenes/rules/pod_sleep.gd
 msgid "Shh... the pod sleeps here in the quiet bay, with one eye open. Sleep with us?"
 msgstr "嘘……海豚群在这个安静的海湾里睡觉，还睁着一只眼睛。和我们一起睡吗？"
 
-#: scenes/rules/pod_sleep.gd
+#: scenes/rules/pod_sleep.gd scenes/sea/hud_talk.gd
 msgid "Swim on"
 msgstr "继续游"
 
@@ -1474,8 +1478,8 @@ msgid "Keep your hand up until the card is full."
 msgstr "把手一直举着，直到卡片填满。"
 
 #: scenes/sea/hud_talk.gd
-msgid "A superman swims on."
-msgstr "做小燕飞继续游。"
+msgid "To swim on, lift a hand and keep it up."
+msgstr "想继续游，就举起一只手，一直举着。"
 
 #. the words at the two ends of a slider that changes how the player's dolphin looks
 #: scenes/start/dolphin_maker.gd
@@ -9144,6 +9148,9 @@ msgstr "维斯和比舍沃"
 #: data/regions/vis/region.tres
 msgid "The pod of the far islands"
 msgstr "远方岛屿的海豚群"
+
+#~ msgid "A superman swims on."
+#~ msgstr "做小燕飞继续游。"
 
 #~ msgid "Swim behind a fish. Close to it, lift your head over the Swim line, and you catch it."
 #~ msgstr "游到一条鱼后面。靠近时，把头抬过“游泳”线，就能抓住它。"

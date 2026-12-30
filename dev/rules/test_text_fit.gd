@@ -352,6 +352,6 @@ func _check_grown() -> void:
     var drop := float(TextFit.QUESTION["tallest"]) - float(TextFit.QUESTION["height"])
     var hint := talk.position.y + 360.0 + drop
     _check(hint <= bottom, "the answer cards drop too low (%d)" % hint)
-    var rest := talk.position.y - 20.0 + talk.size.y + 150.0
+    var rest := talk.position.y - 20.0 + talk.size.y + 190.0
     rest += float(TextFit.BREAK["tallest"]) - float(TextFit.BREAK["height"])
     _check(rest <= bottom, "the break's card grows too low (%d)" % rest)
