@@ -109,7 +109,12 @@ namespace BeADolphin.Vision
         /// Fit the RGB8 frame into the top-left corner of the planar BGR float input
         /// of the model, in [0, 255], and return the scale.
         /// </summary>
-        public static float Preprocess(Frame frame, int inputWidth, int inputHeight, float[] target)
+        /// <remarks>
+        /// The picture is fitted into <paramref name="fitWidth"/> pixels of the width. If
+        /// <paramref name="grey"/>, all three planes get its brightness.
+        /// </remarks>
+        public static float Preprocess(
+            Frame frame, int inputWidth, int inputHeight, float[] target, int fitWidth, bool grey)
         {
             int plane = inputWidth * inputHeight;
             if (target.Length < 3 * plane)
@@ -123,7 +128,7 @@ namespace BeADolphin.Vision
             byte[] rgb = frame.Rgb;
             int width = frame.Width;
             int height = frame.Height;
-            float scale = Scale(width, height, inputWidth, inputHeight);
+            float scale = Scale(width, height, fitWidth, inputHeight);
             float inverse = 1f / scale;
             float contentWidth = width * scale;
             float contentHeight = height * scale;
@@ -178,6 +183,15 @@ namespace BeADolphin.Vision
                         // The model was trained on images loaded with OpenCV, so it
                         // expects the BGR order: R goes to the last plane.
                         target[(2 - c) * plane + index] = p0 + (p1 - p0) * fy;
+                    }
+
+                    if (grey)
+                    {
+                        float brightness = 0.114f * target[index] + 0.587f * target[plane + index]
+                            + 0.299f * target[2 * plane + index];
+                        target[index] = brightness;
+                        target[plane + index] = brightness;
+                        target[2 * plane + index] = brightness;
                     }
                 }
             }
@@ -274,7 +288,7 @@ namespace BeADolphin.Vision
         /// The hands count from this score on; they are smaller and vaguer than the
         /// heads. The weak ones only carry on a hand just seen (HandAssignment).
         /// </summary>
-        public float HandScoreThreshold = 0.15f;
+        public float HandScoreThreshold = 0.1f;
 
         public int MaxHands = 8;
 
@@ -294,7 +308,20 @@ namespace BeADolphin.Vision
         private readonly OrtValue _inputValue;
         private readonly List<Detection> _candidates = new();
 
-        public YoloxHeadDetector(byte[] model, int inputWidth = 320, int inputHeight = 256, int threads = 1)
+        // NOTE (mristin):
+        // The player lies close to the camera, so a raised hand is almost as large as
+        // the head, and the light of the screen and of the lamps tints it. On 290
+        // pictures of one evening's recording, the detector found such hands far more
+        // often in a small grey picture than in a larger coloured one (46 of 51 at 240
+        // pixels in grey, 24 of 51 at 320 in colour); at 640, it found hardly any.
+
+        /// <summary>The width into which the picture is shrunk (pixels, at most the input's).</summary>
+        public int FitWidth = 240;
+
+        /// <summary>Whether the detector gets a grey picture.</summary>
+        public bool Grey = true;
+
+        public YoloxHeadDetector(byte[] model, int inputWidth = 256, int inputHeight = 192, int threads = 1)
         {
             if (inputWidth <= 0 || inputHeight <= 0 || inputWidth % 32 != 0 || inputHeight % 32 != 0)
             {
@@ -373,7 +400,7 @@ namespace BeADolphin.Vision
         /// </summary>
         public void Detect(Frame frame, List<Detection> heads)
         {
-            float scale = Yolox.Preprocess(frame, InputWidth, InputHeight, _input);
+            float scale = Yolox.Preprocess(frame, InputWidth, InputHeight, _input, FitWidth, Grey);
 
             using var outputs = _session.Run(_runOptions, _inputNames, new[] { _inputValue }, _outputNames);
 

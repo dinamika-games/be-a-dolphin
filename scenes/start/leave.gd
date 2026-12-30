@@ -41,6 +41,9 @@ func press(now: float, at_sea: bool) -> bool:
 func _on_close_requested() -> void:
     if LoadingCover.is_making():
         end(get_tree())
+    else:
+        # (The window closes by itself.)
+        save(get_tree())
 
 
 static func end(tree: SceneTree) -> void:
@@ -51,4 +54,12 @@ static func end(tree: SceneTree) -> void:
     if LoadingCover.is_making():
         OS.kill(OS.get_process_id())
     else:
+        save(tree)
         tree.quit()
+
+
+## Save the voyage if the game is at sea.
+static func save(tree: SceneTree) -> void:
+    var sea := tree.current_scene as Sea
+    if sea != null and sea.world != null:
+        sea.save_voyage()

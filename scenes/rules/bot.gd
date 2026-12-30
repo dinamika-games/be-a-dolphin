@@ -150,7 +150,9 @@ func _show_off(world: World) -> void:
             if swimmer.position.distance_to(bow) < 14.0:
                 # Along with the boat, a little ahead of the bow.
                 bank = swimmer.steer_towards(bow + boat.forward() * 25.0)
-                var share := boat.speed / (Swimmer.TOP_SPEED * swimmer.speed_scale)
+                var share := Swimmer.share_at(
+                    boat.speed / (Swimmer.TOP_SPEED * swimmer.speed_scale)
+                )
                 supermans = 1 if swimmer.speed < share * 0.8 and swimmer.since_kick > 1.6 else 0
             return
 

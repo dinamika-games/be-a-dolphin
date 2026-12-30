@@ -51,7 +51,7 @@ static func slower(than_typical: String) -> float:
 static func start() -> float:
     if _start < 0.0:
         var swimmer := Swimmer.new()
-        swimmer.effort = cruise()
+        swimmer.effort = Swimmer.share_at(cruise())
         _start = maxf(0.0, SETTLES - _swim(swimmer, SETTLES, false) / cruise())
     return _start
 
@@ -63,7 +63,7 @@ static func of(speed_scale: float) -> float:
 
 
 ## Swims `seconds` in the open sea; returns the sum of her share of the top
-## speed over the seconds.
+## speed (in metres: Swimmer.pace_at) over the seconds.
 static func _swim(swimmer: Swimmer, seconds: float, strokes: bool, whose: String = pace) -> float:
     var sea := _open_sea()
     var sum := 0.0
@@ -77,7 +77,7 @@ static func _swim(swimmer: Swimmer, seconds: float, strokes: bool, whose: String
         # (Always in the middle, so that the sea may be small.)
         swimmer.position = Vector2.ZERO
         swimmer.step(DT, sea, 0.0, false)
-        sum += swimmer.speed * DT
+        sum += Swimmer.pace_at(swimmer.speed) * DT
     return sum
 
 

@@ -33,10 +33,10 @@ namespace BeADolphin.Vision
         public float SwimDown = 0.58f;
 
         /// <summary>The jump line: the middle of the head above it is a leap...</summary>
-        public float JumpLine = 0.33f;
+        public float JumpLine = 0.28f;
 
         /// <summary>...and the next leap counts once it is back below this.</summary>
-        public float JumpDown = 0.38f;
+        public float JumpDown = 0.33f;
 
         /// <summary>
         /// How fast the head goes up and down is the mean over this many seconds:
@@ -72,7 +72,7 @@ namespace BeADolphin.Vision
         public float LeastBank = 0.4f;
 
         /// <summary>A hand the detector missed still counts where it was for this many seconds.</summary>
-        public double HandGrace = 0.5;
+        public double HandGrace = 0.7;
 
         /// <summary>A head the detector missed still counts where it was for this many seconds.</summary>
         public double HeadGrace = 0.5;

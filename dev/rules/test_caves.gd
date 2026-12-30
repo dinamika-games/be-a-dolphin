@@ -131,7 +131,7 @@ func _check_layout(cave: Cave, region: Region, arches: RockArches) -> void:
     for k in cave.nodes.size():
         _check(far[k] < INF, "%s: the node %d cannot be reached" % [cave.id, k])
     # What it holds, and back out, on one breath at a child's pace.
-    var lasts := Caves.BREATH * Caves.SPEED * PACE * Swimmer.TOP_SPEED
+    var lasts := Caves.BREATH * Caves.SPEED * Swimmer.pace_at(PACE) * Swimmer.TOP_SPEED
     for j in cave.data.find_nodes.size():
         var node := cave.data.find_nodes[j]
         var there := far[node]

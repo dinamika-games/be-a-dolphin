@@ -86,6 +86,14 @@ func _init() -> void:
     _ink.draw.connect(_draw_ink)
 
 
+## Show it larger than in the game (dev/vision/try_controls.gd).
+func enlarge(to: Vector2) -> void:
+    size = to
+    _material.set_shader_parameter("size", to)
+    for layer: Control in [_screen, _glow, _ink]:
+        layer.size = to
+
+
 ## Take the state of this frame: the vision (or null), each swimmer's controls.
 func refresh(dt: float, service: Node, controls: Array[SwimControls]) -> void:
     _time += dt

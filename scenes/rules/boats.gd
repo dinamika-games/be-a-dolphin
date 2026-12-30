@@ -191,7 +191,9 @@ func _ride(world: World) -> void:
     var swimmer := world.swimmer
     for creature in world.creatures:
         if in_bow_wave(creature, swimmer.position):
-            var share := creature.speed / (Swimmer.TOP_SPEED * swimmer.speed_scale)
+            var share := Swimmer.share_at(
+                creature.speed / (Swimmer.TOP_SPEED * swimmer.speed_scale)
+            )
             if swimmer.boost < share:
                 swimmer.boost = minf(1.0, share + 0.1)
                 if not creature.has_meta("ridden"):

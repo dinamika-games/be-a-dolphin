@@ -25,8 +25,9 @@ using BeADolphin.Vision;
 /// <para>
 /// Until 2026-12-29 the controls came from the body pose (RTMO and RTMPose,
 /// see <see cref="PoseFollower"/> and <see cref="SwimMeter"/>), which was not
-/// reliable enough when playing (TODO.md, section 11); the pose models do not
-/// run any more, but their code stays for the movement test.
+/// reliable enough when playing (TODO.md, section 11). Now YOLOX finds the head
+/// and the hands in every picture, and <see cref="HandTracker"/> leaves out
+/// what is no hand of the player.
 /// </para>
 /// <para>
 /// One or two players swim together (see <see cref="SetPlayerCount"/>). With
@@ -100,6 +101,7 @@ public partial class VisionService : Node
 
     /// <summary>The strokes, jumps and the bank of each player.</summary>
     private readonly HandMeter[] _meters = { new(), new() };
+    private readonly HandTracker _tracker = new();
 
     /// <summary>When each player was seen the last time.</summary>
     private readonly double[] _seenAt = { double.NegativeInfinity, double.NegativeInfinity };
@@ -300,11 +302,23 @@ public partial class VisionService : Node
     {
         var signals = new float[PlayerCount][];
         var seen = new HandSignals[PlayerCount];
+        float unit = float.IsNaN(_meters[0].Unit) ? 0.25f * snapshot.Height : _meters[0].Unit;
+        float smallest = unit;
+        float largest = unit;
+        for (int i = 1; i < PlayerCount; i++)
+        {
+            float other = float.IsNaN(_meters[i].Unit) ? unit : _meters[i].Unit;
+            smallest = Math.Min(smallest, other);
+            largest = Math.Max(largest, other);
+        }
+
+        var hands = _tracker.Observe(
+            snapshot.Timestamp, snapshot.Hands, unit, smallest, largest);
         for (int i = 0; i < PlayerCount; i++)
         {
             var meter = _meters[i];
             seen[i] = HandAssignment.Assign(
-                snapshot.Heads, snapshot.Hands, snapshot.Width, i, PlayerCount, meter.Left, meter.Right);
+                snapshot.Heads, hands, snapshot.Width, i, PlayerCount, meter.Left, meter.Right);
             meter.Observe(snapshot.Timestamp, seen[i], snapshot.Height);
             signals[i] = VisionRecorder.SignalsOf(meter);
             if (!seen[i].IsEmpty)
@@ -493,6 +507,65 @@ public partial class VisionService : Node
 
         return hands;
     }
+
+    /// <summary>
+    /// Everything the detector found in the last picture, also what the controls
+    /// pass over, for dev/vision/try_controls.gd: "kind" ("head" or "hand"), "box"
+    /// (in the mirrored picture, normalized), "score" and "still" (a thing of the
+    /// room, HandTracker); empty if the last
+    /// picture is older than half a second.
+    /// </summary>
+    public Godot.Collections.Array<Godot.Collections.Dictionary> GetFound()
+    {
+        var found = new Godot.Collections.Array<Godot.Collections.Dictionary>();
+        var snapshot = Latest;
+        if (snapshot == null || Now - snapshot.Timestamp > 0.5)
+        {
+            return found;
+        }
+
+        var size = new Vector2(snapshot.Width, snapshot.Height);
+        foreach (var (kind, detections) in new[] { ("head", snapshot.Heads), ("hand", snapshot.Hands) })
+        {
+            foreach (var one in detections)
+            {
+                found.Add(new Godot.Collections.Dictionary
+                {
+                    ["kind"] = kind, ["box"] = Mirrored(one.Box, size), ["score"] = one.Score,
+                    ["passed_over"] = ReferenceEquals(detections, snapshot.Hands)
+                        && _tracker.PassedOver.Exists(thing => thing.Box.Equals(one.Box)),
+                });
+            }
+        }
+
+        return found;
+    }
+
+    /// <summary>Expose each picture so long (milliseconds; 0: as the camera likes); false if it can not.</summary>
+    /// <remarks>
+    /// Below 0, the camera may also expose longer than a picture of 30 a second allows,
+    /// in dim light (as in Bird Dog): brighter, but fewer pictures.
+    /// </remarks>
+    public bool SetExposure(double milliseconds, int gain)
+    {
+        if (_feed == null)
+        {
+            return false;
+        }
+
+        foreach (string device in LinuxCameraControls.DevicesOf(_feed.GetName()))
+        {
+            LinuxCameraControls.TrySet(device, LinuxCameraControls.DynamicFrameRate, milliseconds < 0.0 ? 1 : 0);
+        }
+
+        return SetExposureTime(milliseconds, gain);
+    }
+
+    private bool SetExposureTime(double milliseconds, int gain) =>
+        _feed != null && LinuxCameraControls.SetExposure(_feed.GetName(), milliseconds, gain);
+
+    /// <summary>The score from which on a hand is taken for a new one (a weaker one only goes on).</summary>
+    public float GetNewHandScore() => HandAssignment.NewHandScore;
 
     /// <summary>How many strokes (the head above the swim line) the player did so far.</summary>
     public int GetStrokes(int player) => _meters[Index(player)].Strokes;
@@ -1067,14 +1140,16 @@ public partial class VisionService : Node
                 clock.Restart();
                 var heads = new List<Detection>();
                 detector.Detect(frame, heads);
+                var hands = new List<Detection>(detector.Hands);
+                double headsMs = clock.Elapsed.TotalMilliseconds;
                 Volatile.Write(ref _latest, new DetectionSnapshot
                 {
                     Timestamp = frame.Timestamp,
                     Width = frame.Width,
                     Height = frame.Height,
-                    InferenceMs = clock.Elapsed.TotalMilliseconds,
+                    InferenceMs = headsMs,
                     Heads = heads,
-                    Hands = new List<Detection>(detector.Hands),
+                    Hands = hands,
                 });
             }
         }

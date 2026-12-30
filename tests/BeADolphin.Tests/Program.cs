@@ -314,6 +314,44 @@ namespace BeADolphin.Tests
             Check(signals.Left == null && signals.Right == null, "the face is no hand");
         }
 
+        private static void HandsAreFollowed()
+        {
+            var tracker = new HandTracker();
+            Detection Hand(float x, float size, float score) =>
+                new(BoundingBox.FromCenter(x, 220f, size, 0.8f * size), score);
+
+            // A hand held up counts from the second picture on, also if it stays quite still.
+            int counted = 0;
+            for (int k = 0; k < 200; k++)
+            {
+                var up = tracker.Observe(1.0 + 0.1 * k, new[] { Hand(510f, 160f, 0.6f) }, 240f);
+                counted += up[0].Score >= HandAssignment.NewHandScore ? 1 : 0;
+            }
+
+            Check(counted == 199, $"a hand held still for 20 seconds stays one, counted {counted} of 200");
+
+            // A hand far behind her, small beside her head, is not hers, however clear;
+            // nor is something larger than any hand.
+            foreach (float size in new[] { 42f, 80f, 330f })
+            {
+                Check(tracker.Observe(30.0, new[] { Hand(545f, size, 0.9f) }, 240f).Count == 0,
+                    $"no hand of hers is {size} pixels long");
+                Check(tracker.PassedOver.Count == 1, "it is passed over");
+            }
+
+            // Of two players, the one with the smaller head may have the smaller hands.
+            Check(tracker.Observe(31.0, new[] { Hand(545f, 80f, 0.9f) }, 240f, 160f, 240f).Count == 1,
+                "a hand of the smaller player");
+
+            // A weak hand counts the third time, near the first two.
+            tracker.Reset();
+            var weak = new[] { Hand(500f, 110f, 0.2f) };
+            Check(tracker.Observe(1.0, weak, 240f)[0].Score < HandAssignment.NewHandScore, "a weak hand once is weak");
+            Check(tracker.Observe(1.1, weak, 240f)[0].Score < HandAssignment.NewHandScore, "a weak hand twice is not yet one");
+            Check(tracker.Observe(1.2, weak, 240f)[0].Score >= HandAssignment.NewHandScore, "the third time it is");
+            Check(tracker.Observe(3.0, weak, 240f)[0].Score < HandAssignment.NewHandScore, "long after, it starts again");
+        }
+
         private static void AssignOnePlayer()
         {
             var player = new Player();
@@ -400,6 +438,7 @@ namespace BeADolphin.Tests
                 (nameof(HeadOutlierIsSkipped), HeadOutlierIsSkipped),
                 (nameof(HeadLost), HeadLost),
                 (nameof(WeakHandsCarryOn), WeakHandsCarryOn),
+                (nameof(HandsAreFollowed), HandsAreFollowed),
                 (nameof(AssignOnePlayer), AssignOnePlayer),
                 (nameof(TwoPlayers), TwoPlayers),
             };

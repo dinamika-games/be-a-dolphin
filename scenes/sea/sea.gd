@@ -18,6 +18,7 @@ extends Node3D
 ## the bot at the fins, or Mira right in front of something to look at.
 
 const START := "res://scenes/start/start.tscn"
+const SAVE_EVERY := 15.0
 ## Things farther than this are not drawn.
 const DRAW_REACH := 450.0
 ## The detailed dolphin model is used this near; farther, the light one, posed less often.
@@ -123,6 +124,8 @@ var _frame := 0
 ## How big the 3D is drawn (smaller on a slow computer).
 var _keeper: FrameKeeper = null
 ## The time of day and the weather as they look, and the lights of the night.
+## The time since the voyage was saved (seconds).
+var _unsaved := 0.0
 var _weather := WeatherView.new()
 var _night := NightLights.new()
 ## The birds' shadows on the water, the swimmers' on the sea bed.
@@ -306,7 +309,7 @@ func _unhandled_input(event: InputEvent) -> void:
     if split != null:
         split.on_input(event)
     if event.is_action_pressed("ui_cancel"):
-        _save()
+        save_voyage()
         # Back to the sessions, if the game started there; a test scene ends.
         if StartScreen.opened:
             get_tree().change_scene_to_file(START)
@@ -388,6 +391,9 @@ func to_screen(point: Vector3) -> Vector2:
 func _process(delta: float) -> void:
     if _keeper.step(delta):
         _apply_resolution()
+    _unsaved += delta
+    if _unsaved >= SAVE_EVERY:
+        save_voyage()
     var dt := minf(delta, 0.1)
     var supermans := controls.take_supermans()
     var bank := controls.bank()
@@ -449,12 +455,18 @@ func _on_event(event: Dictionary) -> void:
             # The fish lands by her with a splash.
             _splashes.splash(swimmer.position + swimmer.forward() * 2.0, 0.5, swimmer.heading)
         "mission_done", "rest", "level", "rescued", "fond", "show_over":
-            _save()
+            save_voyage()
 
 
-func _save() -> void:
+## Saves the voyage as it is now: after a mission, a rest and a level, every
+## SAVE_EVERY seconds, and on leaving the game (Leave).
+func save_voyage() -> void:
+    _unsaved = 0.0
     # (Two players play a game of their own: nothing of it is kept.)
     if not saves or autopilot or session.two_players:
+        return
+    # (Leaving for another region, the voyage is saved there: JourneyView.)
+    if not Journey.pending.is_empty():
         return
     session.world = world.to_dict()
     if split != null:

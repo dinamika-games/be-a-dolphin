@@ -101,6 +101,42 @@ namespace BeADolphin.Vision
             return new List<string>(devices);
         }
 
+        private const uint _exposureMode = 0x009A0901;
+        private const uint _exposureTime = 0x009A0902;
+        private const uint _gain = 0x00980913;
+
+        /// <summary>
+        /// Expose each picture for so long (milliseconds), with this gain, so that moving
+        /// hands blur less in dim light; 0 lets the camera choose again. Return whether
+        /// a device took it. (The camera keeps it after the game: set 0 at the end.)
+        /// </summary>
+        public static bool SetExposure(string cameraName, double milliseconds, int gain)
+        {
+            bool done = false;
+            foreach (string device in OperatingSystem.IsLinux() ? DevicesOf(cameraName) : new List<string>())
+            {
+                int descriptor = Open(device, ReadWrite | NonBlocking);
+                if (descriptor < 0)
+                {
+                    continue;
+                }
+
+                bool Set(uint id, int value)
+                {
+                    var control = new Control { Id = id, Value = value };
+                    return Ioctl(descriptor, SetControl, ref control) == 0;
+                }
+
+                // (Of the modes, 1 is by hand, and 3 leaves the time to the camera.)
+                done |= milliseconds <= 0.0
+                    ? Set(_gain, gain) & Set(_exposureMode, 3)
+                    : Set(_exposureMode, 1) && Set(_exposureTime, (int)Math.Round(milliseconds * 10.0)) & Set(_gain, gain);
+                Close(descriptor);
+            }
+
+            return done;
+        }
+
         /// <summary>The name which a video device reports (its "card"), or null.</summary>
         public static string? CardOf(string device)
         {

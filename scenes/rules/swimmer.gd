@@ -9,8 +9,14 @@ extends RefCounted
 
 ## Her full speed, in metres per second, at speed_scale 1 (by the end of the
 ## first chapter; slower before it, faster after it: Experience.speed_at).
-## (14 m/s once, and 20 % less since a new player was overwhelmed.)
-const TOP_SPEED := 11.2
+## (14 m/s once, then 11.2 since a new player was overwhelmed; 30 % more since
+## swimming the long ways with real supermans was exhausting. The turns do not
+## depend on it: TURN_RATE.)
+const TOP_SPEED := 14.56
+## The hard part pays: up to half of the full effort (half of the ring round
+## the player's head) she swims at only this much of her share of the full
+## speed, as at 11.2 m/s; above it, all of it comes by and by (pace_at).
+const EASY_PACE := 11.2 / TOP_SPEED
 ## She speeds up slowly, as hard as the player swims (`effort`; the camera reads
 ## it from how fast the head goes up and down): by this much of the full speed
 ## in a second, so from drifting to full speed in about eight seconds...
@@ -121,7 +127,24 @@ func forward() -> Vector2:
 
 ## Her speed now, in metres per second.
 func metres_per_second() -> float:
-    return speed * TOP_SPEED * speed_scale * hunger_scale
+    return pace_at(speed) * TOP_SPEED * speed_scale * hunger_scale
+
+
+## How fast she swims, as a share of the full speed in metres, when her `speed`
+## is this.
+static func pace_at(share: float) -> float:
+    return share * lerpf(EASY_PACE, 1.0, clampf(2.0 * share - 1.0, 0.0, 1.0))
+
+
+## The `speed` at which she swims at this share of the full speed in metres
+## (the other way round than pace_at).
+static func share_at(pace: float) -> float:
+    if pace <= 0.5 * EASY_PACE:
+        return pace / EASY_PACE
+    # pace = share * (EASY_PACE + (1 - EASY_PACE) * (2 * share - 1))
+    var a := 2.0 * (1.0 - EASY_PACE)
+    var b := 2.0 * EASY_PACE - 1.0
+    return (-b + sqrt(b * b + 4.0 * a * pace)) / (2.0 * a)
 
 
 ## A superman of the player: a push, a lunge, and (`leaps_when_fast`) a leap.

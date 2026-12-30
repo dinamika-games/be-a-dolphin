@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://dev/vision/try_controls.gd" id="1_try"]
+
+[node name="TryControls" type="Control"]
+script = ExtResource("1_try")

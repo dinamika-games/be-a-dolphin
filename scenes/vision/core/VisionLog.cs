@@ -41,6 +41,7 @@ namespace BeADolphin.Vision
             _writer.WriteLine(
                 "t,player,age_ms,inference_ms,camera_frames,copy_ms,game_fps,"
                 + "heads,head_score,hands,hand_scores,left_seen,right_seen,"
+                + "head_box,hand_boxes,"
                 + string.Join(",", VisionRecorder.SignalNames));
         }
 
@@ -57,11 +58,17 @@ namespace BeADolphin.Vision
                 double.IsNaN(value) ? "" : value.ToString(format, CultureInfo.InvariantCulture);
             string scores = string.Join(" ", hands.Select(hand => N(hand.Score, "0.00")));
             double head = heads.Count > 0 ? heads.Max(one => one.Score) : double.NaN;
+            // The middle and the size of a box, in pixels of the picture (not mirrored:
+            // the player's left hand is at the right), to tell a hand missed from
+            // one out of the picture.
+            static string Box(BoundingBox box) =>
+                string.Join(":", N(box.CenterX, "0"), N(box.CenterY, "0"), N(box.Width, "0"), N(box.Height, "0"));
             _writer.WriteLine(string.Join(",", new[]
             {
                 N(t), N(player), N(ageMs, "0"), N(inferenceMs, "0.0"), N(cameraFrames), N(copyMs, "0.0"), N(gameFps, "0"),
                 N(heads.Count), N(head, "0.00"), N(hands.Count), scores,
                 seen.Left != null ? "1" : "0", seen.Right != null ? "1" : "0",
+                seen.Head is { } mine ? Box(mine) : "", string.Join(" ", hands.Select(hand => Box(hand.Box))),
             }.Concat(signals.Select(value => N(value)))));
         }
 

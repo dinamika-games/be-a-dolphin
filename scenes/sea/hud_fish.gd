@@ -128,6 +128,9 @@ func draw_glints(hud: Hud, world: World) -> void:
         hud.draw_circle(at, 15.0, Color(WANTED, 0.22 * light))
         hud.draw_circle(at, 8.0, Color(WANTED, 0.35 * light))
         var ray := (7.0 + 9.0 * twinkle) * light
+        # (Too faint to be seen; a star without a length can not be drawn.)
+        if ray < 0.5:
+            continue
         for way: Vector2 in [Vector2.RIGHT, Vector2.DOWN]:
             var side := Vector2(-way.y, way.x) * 2.2
             hud.draw_colored_polygon(

@@ -397,7 +397,8 @@ func _breathe(world: World, dt: float) -> void:
         breath = maxf(0.0, breath - dt / lasts)
     way = inside.way_out(swimmer.position)
     if not turning_back:
-        var back := BACK_SPEED * Swimmer.TOP_SPEED * swimmer.speed_scale * swimmer.hunger_scale
+        var full := Swimmer.TOP_SPEED * swimmer.speed_scale * swimmer.hunger_scale
+        var back := Swimmer.pace_at(BACK_SPEED) * full
         var takes := Cave.path_length(swimmer.position, way) / back
         if breath * lasts < takes * SPARE + SPARE_SECONDS:
             turning_back = true
