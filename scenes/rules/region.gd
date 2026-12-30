@@ -552,14 +552,15 @@ func reaches(a: Vector2, b: Vector2) -> bool:
     return from == to or not _nav.get_id_path(from, to, false).is_empty()
 
 
-## The nearest point at sea at least `clearance` from the coast.
+## The nearest point at sea at least `clearance` from the coast. (And not on the
+## land as drawn: land narrower than the grid, by Osor, is sea by `distance`.)
 func to_sea(point: Vector2, clearance: float = NAV_CLEARANCE) -> Vector2:
-    if distance(point) >= clearance:
+    if distance(point) >= clearance and not is_land(point):
         return point
     var at := point
     for k in 40:
         at += away_from_coast(at) * GRID * 0.5
-        if distance(at) >= clearance:
+        if distance(at) >= clearance and not is_land(at):
             return at
     return _middle_of(_nearest_open(_cell_of(point)))
 

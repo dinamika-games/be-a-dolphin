@@ -148,6 +148,8 @@ func _check_mira(world: World) -> void:
         and world.boats.castaway == null
         and world.runner.target(world) != Vector2.INF
         and target != world.runner.target(world)
+        # (A treasure is brought home before a journey: World.target.)
+        and not (world.carrying != "" and Journey.is_pointed_to(world))
     ):
         _fail("the arrow is not the missions' arrow", str(target))
 

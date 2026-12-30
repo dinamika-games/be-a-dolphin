@@ -56,6 +56,17 @@ static func _is_open(world: World, region_id: String) -> bool:
     return Regions.open(world.runner).has(region_id)
 
 
+## Whether the missions point to a journey: the step the arrow follows
+## (MissionRunner.target) waits in another region.
+static func is_pointed_to(world: World) -> bool:
+    for run in world.runner.runs():
+        if run.state.is_away():
+            return true
+        if run.current() != null and run.current().target(world, run) != Vector2.INF:
+            return false
+    return false
+
+
 ## Where the arrow points for something in another region: the start of the
 ## route towards it (through the regions between); INF if there is no way.
 static func exit_toward(world: World, region_id: String) -> Vector2:

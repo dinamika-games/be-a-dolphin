@@ -45,6 +45,17 @@ func _initialize() -> void:
     world.step(DT, 0, 0.0, false)
     _check(runner.errands.size() == 1 and run.index == 0, "an away step went on")
 
+    # With a treasure in her beak no journey begins: the arrow brings it home first.
+    var treasure: Treasure = world.data.treasures[0]
+    world.carrying = treasure.id
+    var recipient := world.character(treasure.recipient)
+    _check(
+        world.target().distance_to(recipient.position) < 1.0,
+        "the arrow points to the route while Mira carries a treasure, and no journey begins"
+    )
+    world.carrying = ""
+    _check(world.target().distance_to(exit) < 1.0, "no way to the route without the treasure")
+
     # Kora lives elsewhere now (a mission moved her home): kept over the journeys.
     var kora := world.character("kora")
     kora.home = world.region.place("cikat")

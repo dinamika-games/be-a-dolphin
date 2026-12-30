@@ -662,6 +662,9 @@ func mission_done(mission: Mission) -> void:
 ## treasure Mira carries only when no mission points anywhere. A treasure
 ## picked up on the way of a step (the bell by Mali's rock) used to turn the
 ## arrow away from the step, a kilometre off, and the step never ended.
+## But before a journey to another region she brings it home: no journey begins
+## while she carries something (Journey.due), so the arrow to the route led
+## nowhere for good.
 func target() -> Vector2:
     if phase != Phase.SWIM:
         return swimmer.autopilot_to if phase == Phase.FLEE else Vector2.INF
@@ -670,7 +673,7 @@ func target() -> Vector2:
     if boats.target() != Vector2.INF:
         return boats.target()
     var mission := runner.target(self)
-    if mission == Vector2.INF and carrying != "":
+    if carrying != "" and (mission == Vector2.INF or Journey.is_pointed_to(self)):
         var treasure := _treasure(carrying)
         return character(treasure.recipient).position
     return mission

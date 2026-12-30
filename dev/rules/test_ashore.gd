@@ -12,6 +12,8 @@ extends SceneTree
 ##   whatever it does;
 ## * Region.clear_line leaves out samples far from every coast: over many lines
 ##   it says what asking every sample says.
+## * Region.to_sea never gives a place on the land, near any place of any region
+##   (a dolphin of a pod began on the strip by Osor, too narrow for the grid).
 ##
 ## Run with `godot --headless --path . --script dev/rules/test_ashore.gd`.
 
@@ -22,6 +24,7 @@ const PUSH := 0.0006
 const PUSHES := 400
 const PLACES := 60
 const LINES := 3000
+const AROUND := 72
 
 var failures := 0
 
@@ -31,6 +34,7 @@ func _initialize() -> void:
     _check_pushes(region)
     _check_slips_back(region)
     _check_lines(region)
+    _check_to_sea()
     if failures == 0:
         print("PASS test_ashore")
     quit(1 if failures > 0 else 0)
@@ -113,6 +117,17 @@ func _check_lines(region: Region) -> void:
             )
         )
     _check(clear > LINES / 10 and clear < LINES * 9 / 10, "%d of %d lines clear" % [clear, LINES])
+
+
+## Round every place of every region, as the pods are put round their homes.
+func _check_to_sea() -> void:
+    for id: String in Regions.ids():
+        var region := Region.load_region(id)
+        for place: String in region.places:
+            for k in AROUND:
+                var from := region.place(place) + Vector2.from_angle(k * TAU / AROUND) * 40.0
+                var at := region.to_sea(from, 6.0)
+                _check(not region.is_land(at), "%s: to_sea(%s) by %s is land" % [id, from, place])
 
 
 ## Region.clear_line, asking every sample.
