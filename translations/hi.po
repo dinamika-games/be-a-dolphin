@@ -1449,6 +1449,182 @@ msgstr "{name}: तैराकी अभी जारी है, शाबा�
 msgid "The next race starts soon."
 msgstr "अगली रेस जल्दी शुरू होगी।"
 
+#. a name on the small map of the sea: an island, a cape, a bay (as on Croatian maps)
+#: scenes/sea/hud_map_names.gd
+msgid "Rovenska"
+msgstr "रोवेन्स्का"
+
+#. a name on the small map of the sea: an island, a cape, a bay (as on Croatian maps)
+#: scenes/sea/hud_map_names.gd
+msgid "Čikat"
+msgstr "चिकात"
+
+#. a name on the small map of the sea: an island, a cape, a bay (as on Croatian maps)
+#: scenes/sea/hud_map_names.gd
+msgid "Krivica"
+msgstr "क्रिवित्सा"
+
+#. a name on the small map of the sea: an island, a cape, a bay (as on Croatian maps)
+#: scenes/sea/hud_map_names.gd
+msgid "Srakane"
+msgstr "स्राकाने"
+
+#. a name on the small map of the sea: an island, a cape, a bay (as on Croatian maps)
+#: scenes/sea/hud_map_names.gd
+msgid "Cres"
+msgstr "त्सरेस"
+
+#. a name on the small map of the sea: an island, a cape, a bay (as on Croatian maps)
+#: scenes/sea/hud_map_names.gd
+msgid "Kamenjak"
+msgstr "कामेन्याक"
+
+#. a name on the small map of the sea: an island, a cape, a bay (as on Croatian maps)
+#: scenes/sea/hud_map_names.gd
+msgid "Porer"
+msgstr "पोरेर"
+
+#. a name on the small map of the sea: an island, a cape, a bay (as on Croatian maps)
+#: scenes/sea/hud_map_names.gd
+msgid "Verudela"
+msgstr "वेरुदेला"
+
+#. a name on the small map of the sea: an island, a cape, a bay (as on Croatian maps)
+#: scenes/sea/hud_map_names.gd
+msgid "Lim"
+msgstr "लिम"
+
+#. a name on the small map of the sea: an island, a cape, a bay (as on Croatian maps)
+#: scenes/sea/hud_map_names.gd
+msgid "Telašćica"
+msgstr "तेलाश्चित्सा"
+
+#. a name on the small map of the sea: an island, a cape, a bay (as on Croatian maps)
+#: scenes/sea/hud_map_names.gd
+msgid "Mala Proversa"
+msgstr "माला प्रोवेर्सा"
+
+#. a name on the small map of the sea: an island, a cape, a bay (as on Croatian maps)
+#: scenes/sea/hud_map_names.gd
+msgid "Levrnaka"
+msgstr "लेव्रनाका"
+
+#. a name on the small map of the sea: an island, a cape, a bay (as on Croatian maps)
+#: scenes/sea/hud_map_names.gd
+msgid "Piškera"
+msgstr "पिश्केरा"
+
+#. a name on the small map of the sea: an island, a cape, a bay (as on Croatian maps)
+#: scenes/sea/hud_map_names.gd
+msgid "Vrulje"
+msgstr "व्रूल्ये"
+
+#. a name on the small map of the sea: an island, a cape, a bay (as on Croatian maps)
+#: scenes/sea/hud_map_names.gd
+msgid "Mana"
+msgstr "माना"
+
+#. a name on the small map of the sea: an island, a cape, a bay (as on Croatian maps)
+#: scenes/sea/hud_map_names.gd
+msgid "Ravni Žakan"
+msgstr "राव्नी झाकान"
+
+#. a name on the small map of the sea: an island, a cape, a bay (as on Croatian maps)
+#: scenes/sea/hud_map_names.gd
+msgid "Žut"
+msgstr "झूत"
+
+#. a name on the small map of the sea: an island, a cape, a bay (as on Croatian maps)
+#: scenes/sea/hud_map_names.gd
+msgid "Lavsa"
+msgstr "लाव्सा"
+
+#. a name on the small map of the sea: an island, a cape, a bay (as on Croatian maps)
+#: scenes/sea/hud_map_names.gd
+msgid "Krka"
+msgstr "क्रका"
+
+#. a name on the small map of the sea: an island, a cape, a bay (as on Croatian maps)
+#: scenes/sea/hud_map_names.gd
+msgid "Prukljan"
+msgstr "प्रुक्ल्यान"
+
+#. a name on the small map of the sea: an island, a cape, a bay (as on Croatian maps)
+#: scenes/sea/hud_map_names.gd
+msgid "Stiniva"
+msgstr "स्तिनिवा"
+
+#. a name on the small map of the sea: an island, a cape, a bay (as on Croatian maps)
+#: scenes/sea/hud_map_names.gd
+msgid "Brusnik"
+msgstr "ब्रुस्निक"
+
+#. a name on the small map of the sea: an island, a cape, a bay (as on Croatian maps)
+#: scenes/sea/hud_map_names.gd
+msgid "Biševo"
+msgstr "बिशेवो"
+
+#. a name on the small map of the sea: an island, a cape, a bay (as on Croatian maps)
+#: scenes/sea/hud_map_names.gd
+msgid "Svetac"
+msgstr "स्वेताट्स"
+
+#. a name on the small map of the sea: an island, a cape, a bay (as on Croatian maps)
+#: scenes/sea/hud_map_names.gd
+msgid "Ravnik"
+msgstr "राव्निक"
+
+#. a name on the small map of the sea: an island, a cape, a bay (as on Croatian maps)
+#: scenes/sea/hud_map_names.gd
+msgid "Palagruža"
+msgstr "पालागरूझा"
+
+#. a name on the small map of the sea: an island, a cape, a bay (as on Croatian maps)
+#: scenes/sea/hud_map_names.gd
+msgid "Soline"
+msgstr "सोलिने"
+
+#. a name on the small map of the sea: an island, a cape, a bay (as on Croatian maps)
+#. The title of a mission.
+#: scenes/sea/hud_map_names.gd data/missions/72_lokrum.tres
+msgid "Lokrum"
+msgstr "लोक्रुम"
+
+#. a name on the small map of the sea: an island, a cape, a bay (as on Croatian maps)
+#: scenes/sea/hud_map_names.gd
+msgid "Badija"
+msgstr "बादिया"
+
+#. a name on the small map of the sea: an island, a cape, a bay (as on Croatian maps)
+#: scenes/sea/hud_map_names.gd
+msgid "Vrnik"
+msgstr "व्रनिक"
+
+#. a name on the small map of the sea: an island, a cape, a bay (as on Croatian maps)
+#: scenes/sea/hud_map_names.gd
+msgid "Pržina"
+msgstr "प्रझीना"
+
+#. a name on the small map of the sea: an island, a cape, a bay (as on Croatian maps)
+#: scenes/sea/hud_map_names.gd
+msgid "Viganj"
+msgstr "वीगान्य"
+
+#. a name on the small map of the sea: an island, a cape, a bay (as on Croatian maps)
+#: scenes/sea/hud_map_names.gd
+msgid "Ošjak"
+msgstr "ओश्याक"
+
+#. a name on the small map of the sea: an island, a cape, a bay (as on Croatian maps)
+#: scenes/sea/hud_map_names.gd
+msgid "Proizd"
+msgstr "प्रोइज़्द"
+
+#. a name on the small map of the sea: an island, a cape, a bay (as on Croatian maps)
+#: scenes/sea/hud_map_names.gd
+msgid "Pupnatska Luka"
+msgstr "पुप्नात्स्का लुका"
+
 #: scenes/sea/hud_systems.gd
 msgid "Secrets {found} / {total}"
 msgstr "राज़ {found} / {total}"
@@ -1655,6 +1831,36 @@ msgstr "समुद्री घास लगा रहे हैं..."
 #: scenes/start/loading_cover.gd
 msgid "Calling the boats and the divers..."
 msgstr "नावों और गोताखोरों को बुला रहे हैं..."
+
+#. the story of the dolphins, one line with each picture, told while the sea loads
+#: scenes/start/loading_cover.gd
+msgid "Long ago, all the dolphins of these islands were one big pod."
+msgstr "बहुत पहले, इन द्वीपों की सारी डॉल्फ़िन एक ही बड़ा झुंड थीं।"
+
+#. the story of the dolphins, one line with each picture, told while the sea loads
+#: scenes/start/loading_cover.gd
+msgid "Then came a winter without sardines. The hungry dolphins fought over the last shoal."
+msgstr "फिर एक सर्दी आई जब सार्डीन नहीं थीं। भूखी डॉल्फ़िन मछलियों के आख़िरी झुंड के लिए लड़ पड़ीं।"
+
+#. the story of the dolphins, one line with each picture, told while the sea loads
+#: scenes/start/loading_cover.gd
+msgid "While they fought, little Mali swam into a fishing net. He never came home."
+msgstr "जब वे लड़ रही थीं, नन्हा माली मछली पकड़ने के जाल में चला गया। वह कभी घर नहीं लौटा।"
+
+#. the story of the dolphins, one line with each picture, told while the sea loads
+#: scenes/start/loading_cover.gd
+msgid "The pod broke in three: one in the bays, one by the cliffs, one far out in the open sea."
+msgstr "झुंड तीन हिस्सों में बँट गया: एक खाड़ियों में, एक चट्टानों के पास, एक दूर खुले समुद्र में।"
+
+#. the story of the dolphins, one line with each picture, told while the sea loads
+#: scenes/start/loading_cover.gd
+msgid "Now the sardines are few again, and each pod says the others take its fish."
+msgstr "अब सार्डीन फिर कम हैं, और हर झुंड कहता है कि दूसरे उसकी मछलियाँ ले जाते हैं।"
+
+#. the story of the dolphins, one line with each picture, told while the sea loads
+#: scenes/start/loading_cover.gd
+msgid "Can a young dolphin bring the three pods together again?"
+msgstr "क्या एक छोटी डॉल्फ़िन तीनों झुंडों को फिर से मिला सकती है?"
 
 #: scenes/start/start.gd
 msgid "Be a Dolphin"
@@ -4368,11 +4574,6 @@ msgstr "मोर! एक टापू पर! इन्हें यहाँ �
 #: data/missions/72_lokrum.tres
 msgid "People did, more than a hundred and fifty years ago. They liked it, and stayed."
 msgstr "लोग लाए थे, डेढ़ सौ साल से भी पहले। उन्हें यह जगह पसंद आई, और वे यहीं रह गए।"
-
-#. The title of a mission.
-#: data/missions/72_lokrum.tres
-msgid "Lokrum"
-msgstr "लोक्रुम"
 
 #. Said by pero (Pero, a young male dolphin, Bonaca's son), offering the mission.
 #: data/missions/72_lokrum.tres

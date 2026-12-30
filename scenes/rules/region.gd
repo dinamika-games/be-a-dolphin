@@ -750,9 +750,20 @@ func _fill_dead_end_water() -> void:
     var w := _land_width
     var h := _land_height
     var queue := PackedInt32Array()
+    # (Three sides of land take land on the left or on the right: of the millions
+    # of pixels, only those at a change along the row are looked at closer.)
     for y in range(1, h - 1):
-        for x in range(1, w - 1):
-            if _land_bytes[y * w + x] < 128 and _land_sides(x, y) >= 3:
+        var was_land := _land_bytes[y * w] >= 128
+        for at in range(y * w + 1, y * w + w):
+            var is_land_here := _land_bytes[at] >= 128
+            if is_land_here == was_land:
+                continue
+            was_land = is_land_here
+            # The water at the change: just left of the land, or just right of it.
+            var x := (at - 1 if is_land_here else at) - y * w
+            if x < 1 or x > w - 2 or _land_sides(x, y) < 3:
+                continue
+            if queue.is_empty() or queue[-1] != y * w + x:
                 queue.append(y * w + x)
     var k := 0
     while k < queue.size():

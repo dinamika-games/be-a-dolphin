@@ -686,6 +686,7 @@ static func dress(model: Node3D) -> void:
             var material := ShaderMaterial.new()
             material.shader = SHADER
             material.render_priority = 1
+            material.set_shader_parameter("seen_to", DRAWN_TO * 0.95)
             if made != null:
                 material.set_shader_parameter("colour", made.albedo_color)
             part.set_surface_override_material(surface, material)

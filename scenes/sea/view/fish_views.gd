@@ -109,6 +109,7 @@ func _view(mesh: Mesh, made: Mesh, kind: String) -> MultiMeshInstance3D:
         material.set_shader_parameter("head", made.get_aabb().end.z)
         material.set_shader_parameter("tail", made.get_aabb().position.z)
         material.set_shader_parameter("flatfish", kind == "flatfish")
+        material.set_shader_parameter("seen_from_mira", REACH)
         view.material_override = material
     add_child(view)
     return view

@@ -42,6 +42,7 @@ static func make(model: Node3D) -> CPUParticles3D:
     var material := ShaderMaterial.new()
     material.shader = SHADER
     material.render_priority = 2
+    material.set_shader_parameter("seen_to", Divers.DRAWN_TO * 0.95)
     mesh.material = material
     particles.mesh = mesh
     particles.visibility_aabb = AABB(Vector3(-2.0, -1.0, -2.0), Vector3(4.0, 14.0, 4.0))

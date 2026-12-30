@@ -59,5 +59,13 @@ func draw(world: World) -> void:
 static func _limit(node: Node, reach: float) -> void:
     if node is GeometryInstance3D:
         (node as GeometryInstance3D).visibility_range_end = reach
+    if node is MeshInstance3D and (node as MeshInstance3D).mesh != null:
+        # Out of the haze of the sea (sea_fog.gdshaderinc).
+        for surface in (node as MeshInstance3D).mesh.get_surface_count():
+            var material := (
+                (node as MeshInstance3D).get_surface_override_material(surface) as ShaderMaterial
+            )
+            if material != null:
+                material.set_shader_parameter("seen_to", reach * 0.95)
     for child in node.get_children():
         _limit(child, reach)

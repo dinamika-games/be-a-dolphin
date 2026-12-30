@@ -54,6 +54,8 @@ var _font: Font = ThemeDB.fallback_font
 var _camera_panel := CameraPanel.new()
 ## Where the fish are, on the map and as an arrow.
 var _fish := HudFish.new()
+## The names of the towns and the islands on the map.
+var _map_names := HudMapNames.new()
 ## What to do next when no mission is running.
 var _next_up := NextUp.new()
 var _map := ImageTexture.new()
@@ -583,13 +585,16 @@ func _draw_map(world: World) -> void:
     var is_next := target == Vector2.INF
     if is_next:
         target = _next_up.target
-    if target != Vector2.INF and (is_next or not world.is_target_vague()):
+    if not is_next and world.is_target_vague():
+        target = Vector2.INF
+    if target != Vector2.INF:
         var p := _on_map(target, mira, middle, scale).clamp(
             MAP.position + Vector2(6, 6), MAP.end - Vector2(6, 6)
         )
         draw_arc(p, 9.0, 0, TAU, 16, GOLD if is_next else Color(1.0, 0.35, 0.3), 3.0)
     _fish.draw_map(self, world, middle, scale)
     HudBoosts.draw_map(self, world, middle, scale)
+    _map_names.draw(self, world, middle, scale, target)
     # Mira, pointing where she swims (north is up).
     var f := Vector2(sin(world.swimmer.heading), -cos(world.swimmer.heading))
     var side := Vector2(-f.y, f.x)
@@ -599,7 +604,7 @@ func _draw_map(world: World) -> void:
         ),
         Color.WHITE
     )
-    write(MAP.position + Vector2(8, MAP.size.y - 10), tr("N ↑"), 18, Color(1, 1, 1, 0.8))
+    write(MAP.position + Vector2(MAP.size.x - 36.0, 21.0), tr("N ↑"), 18, Color(1, 1, 1, 0.8))
     _draw_sky(world.weather)
 
 

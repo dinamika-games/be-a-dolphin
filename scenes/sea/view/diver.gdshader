@@ -36,7 +36,12 @@ void fragment() {
 		float caustics = pow(1.0 - c, 6.0) * max(world_normal.y, 0.0) * (1.0 - smoothstep(1.0, 12.0, depth));
 		base += vec3(0.9, 1.0, 0.9) * caustics * 0.15;
 		ALBEDO = under_water(base, under_at, CAMERA_POSITION_WORLD);
-		ALPHA = under_water_edge(NORMAL, VIEW, under_at);
+		float there = sea_fog_there(under_at, CAMERA_POSITION_WORLD);
+		// (Gone, it must not hide what lies behind.)
+		if (there < 0.01) {
+			discard;
+		}
+		ALPHA = under_water_edge(NORMAL, VIEW, under_at) * there;
 	} else {
 		ALBEDO = base * scene_light;
 		ALPHA = 1.0;

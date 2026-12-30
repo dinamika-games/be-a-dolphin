@@ -4,8 +4,8 @@ extends RefCounted
 ## What a player does, from the camera (the Vision autoload) and the
 ## keyboard together: the keyboard always works (the guidelines 20).
 ##
-## The camera (DESIGN.md, section 11): the faster the head goes up and down, the
-## harder she swims (`drive`); the head above the swim line is a superman, which
+## The camera (DESIGN.md, section 11): the more often the head goes through the swim
+## band, up and down, the harder she swims (`drive`); coming out above it is a superman, which
 ## catches and says yes, above the jump line a leap; a hand at the height of the
 ## head tips her over to the other side: the right hand up turns left.
 ##
@@ -86,8 +86,8 @@ func take_jumps() -> int:
     return count
 
 
-## Give the swimmer the effort of the player: how fast the head goes up and
-## down. (The supermans alone tell it without the camera, or with the keys.)
+## Give the swimmer the effort of the player: how often the head goes through the
+## swim band. (The supermans alone tell it without the camera, or with the keys.)
 func drive(swimmer: Swimmer) -> void:
     var seen := sees_player()
     swimmer.effort = float(_vision.call("GetEffort", _player)) if seen else 0.0

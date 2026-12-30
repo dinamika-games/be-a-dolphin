@@ -331,3 +331,40 @@ One after the other, in this order (each may change what the next one looks at):
   - `shy`: Oki's test began at level 1, 2 km away, too far at the new speed.
   - `missions`: tiny pushes put Pipo on the land (a fault of the game), and one
     program could not play the whole story in time (now ten parts).
+
+## 14. From playing it (2026-12-30)
+
+- [x] **Weaker winds**: a quarter weaker; swimming against them is too hard.
+  *Done:* the bura pushes 0.3 m/s instead of 0.4 (`Weather.BURA_PUSH`; the jugo
+  does not push), and a current holds her back a quarter less (`Currents.AGAINST`).
+- [x] **Currents**: check that they are there and can be seen.
+  *Done:* five in every region, plain to see when there, but the nearest one of
+  Lošinj was 1.9 km from home. Now two lie within 600 m of home in each region.
+- [x] **Fog under the water**: things below the surface fade in with the
+  distance instead of appearing out of nowhere.
+  *Done:* `sea_fog.gdshaderinc`; each view tells it how far it draws.
+- [x] **The tail moves more**: visibly up and down, and following the
+  player's head much more closely.
+  *Done:* `DolphinBody.LED_HEAVE` 0.15 → 0.26, and it follows twice as quickly.
+- [x] **The fish in the glints**: over each wanted fish, its own picture (the
+  3D model seen from the side) in the golden glow, instead of a plain glint.
+  *Done:* `assets/sprites/fish/`, `HudFish.draw_glints`.
+- [x] **Names on the map**: the towns and the important places, so that the
+  player knows where to go ("go to Ilovik").
+  *Done:* `HudMapNames`.
+- [x] **The story while loading**: the story of the fighting pods in the upper
+  half of the loading screen, with prompts to generate its pictures.
+  *Done:* six lines in all languages (`LoadingCover.STORY`). To do: the pictures,
+  by `~/Downloads/be-a-dolphin/prompts/STORY_PROMPTS.md`, into
+  `assets/sprites/story/`.
+- [x] **Long movements of the neck**: short, jerky ones must not count: the
+  line for swimming becomes a thick band to go above and below.
+  *Done:* only a pass through the whole band counts (`HandSettings.BandMiddle`...).
+  To do: tune its thickness by the vision logs of the next games.
+- [x] **Stairs in the middle of the sea**: some vets stand on stairs away from
+  the land. A static check, under 10 s, that all stairs touch the shore.
+  *Done:* three vets stood off the land, six more partly, and some stairs of the
+  quays; all put right. `dev/rules/test_stairs.gd`, precommit step `stairs`.
+- [x] **Currents on the map**: draw them so that they are noticed; so far they
+  were only a row of tiny pale arrows.
+  *Done:* a bright band with arrows flowing along it (`HudBoosts._draw_lane`).

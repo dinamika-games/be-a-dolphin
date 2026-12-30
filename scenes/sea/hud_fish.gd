@@ -9,8 +9,9 @@ extends RefCounted
 ##   it is off it;
 ## * around Mira, a golden arrow with a fish on it to that ground, whenever
 ##   the red arrow does not point there already (it shows the story first);
-## * over each wanted fish near Mira, a golden glint: in the deep water a fish
-##   is hardly to be seen.
+## * over each wanted fish near Mira, its picture in a golden glow, looking the
+##   way it swims: in the deep water a fish is hardly to be seen, and so the
+##   player learns which fish it is.
 
 const WANTED := Color(1.0, 0.82, 0.25)
 const PALE := Color(0.85, 0.97, 1.0, 0.85)
@@ -19,6 +20,12 @@ const INK := Color(0.05, 0.16, 0.26, 0.9)
 const ARROW_AT := 275.0
 ## The fish glint this near to Mira (metres).
 const GLINTS_WITHIN := 45.0
+## The pictures of the fish (dev/pictures/fish_sprites.gd), and how wide one is
+## drawn near Mira and at GLINTS_WITHIN (pixels).
+const PICTURES := "res://assets/sprites/fish/%s.png"
+const PICTURE_WIDE := Vector2(92.0, 50.0)
+## Fish nearer to each other on the screen than this (pixels) show one picture.
+const PICTURES_APART := 60.0
 ## Hungry, the nearest ground is looked for again after this long (seconds).
 const LOOK_AGAIN := 15.0
 
@@ -27,6 +34,8 @@ var wanted := false
 var kind := ""
 var target := Vector2.INF
 
+## The pictures by kind (null: none was made).
+var _pictures := {}
 var _food: Shoal = null
 var _looked := -INF
 
@@ -108,38 +117,73 @@ func draw_arrow(hud: Hud, world: World, red: Vector2, from: Vector2, heading: fl
     )
 
 
-## The glints over the wanted fish near Mira: a soft light and a star that
-## twinkles, each fish in its own time.
+## Over the wanted fish near Mira: the picture of its kind in a golden glow that
+## breathes, each in its own time; the nearest first, and in a dense shoal only
+## some, so that they do not cover each other.
 func draw_glints(hud: Hud, world: World) -> void:
     if not wanted:
         return
     var mira := world.swimmer.position
+    var near: Array[Array] = []
     for k in world.fish.size():
         var one := world.fish[k]
         if not one.alive or (kind != "" and one.kind != kind):
             continue
         var off := one.position.distance_to(mira)
+        if off <= GLINTS_WITHIN:
+            near.append([off, k])
+    near.sort()
+    var right := hud.sea.camera.global_basis.x
+    var drawn := PackedVector2Array()
+    for entry in near:
+        var off: float = entry[0]
+        var one := world.fish[int(entry[1])]
         var place := Vector3(one.position.x, 0.0, -one.position.y)
-        if off > GLINTS_WITHIN or hud.sea.camera.is_position_behind(place):
+        if hud.sea.camera.is_position_behind(place):
             continue
         var at := hud.sea.to_screen(place)
         # (Beside the camera, a point comes out far off the screen, too far to be drawn.)
         if not hud.get_viewport_rect().grow(20.0).has_point(at):
             continue
-        var light := 1.0 - smoothstep(GLINTS_WITHIN * 0.6, GLINTS_WITHIN, off)
-        var twinkle := 0.5 + 0.5 * sin(world.time * 5.0 + k * 2.4)
-        hud.draw_circle(at, 15.0, Color(WANTED, 0.22 * light))
-        hud.draw_circle(at, 8.0, Color(WANTED, 0.35 * light))
-        var ray := (7.0 + 9.0 * twinkle) * light
-        # (Too faint to be seen; a star without a length can not be drawn.)
-        if ray < 0.5:
+        var free := true
+        for other in drawn:
+            free = free and other.distance_to(at) > PICTURES_APART
+        if not free:
             continue
-        for way: Vector2 in [Vector2.RIGHT, Vector2.DOWN]:
-            var side := Vector2(-way.y, way.x) * 2.2
-            hud.draw_colored_polygon(
-                PackedVector2Array([at + way * ray, at + side, at - way * ray, at - side]),
-                Color(1.0, 0.97, 0.8, (0.45 + 0.55 * twinkle) * light)
-            )
+        drawn.append(at)
+        var light := 1.0 - smoothstep(GLINTS_WITHIN * 0.75, GLINTS_WITHIN, off)
+        var breath := 0.5 + 0.5 * sin(world.time * 3.0 + int(entry[1]) * 2.4)
+        var way := Vector3(sin(one.heading), 0.0, -cos(one.heading))
+        var wide := lerpf(PICTURE_WIDE.x, PICTURE_WIDE.y, off / GLINTS_WITHIN)
+        _draw_glint(hud, at, one.kind, wide, light, breath, way.dot(right) < 0.0)
+
+
+## One glowing picture of a `kind`, `wide` pixels wide, its middle at `at`,
+## looking left with `flip`.
+func _draw_glint(
+    hud: CanvasItem, at: Vector2, of: String, wide: float, light: float, breath: float, flip: bool
+) -> void:
+    # The glow: soft ellipses, lying as the fish does.
+    hud.draw_set_transform(at, 0.0, Vector2(1.0, 0.62))
+    for ring in 4:
+        var grown := wide * (0.5 + 0.09 * ring + 0.05 * breath)
+        hud.draw_circle(Vector2.ZERO, grown, Color(WANTED, (0.16 + 0.05 * breath) * light))
+    hud.draw_set_transform(Vector2.ZERO)
+    var picture := _picture_of(of)
+    if picture == null:
+        mark(hud, at, Color(WANTED, light), wide / 34.0)
+        return
+    var size := Vector2(wide, wide * picture.get_height() / picture.get_width())
+    # (Drawn with a negative width, it looks the other way.)
+    var rect := Rect2(at - size * 0.5, Vector2(-size.x if flip else size.x, size.y))
+    hud.draw_texture_rect(picture, rect, false, Color(1.0, 1.0, 1.0, light))
+
+
+func _picture_of(of: String) -> Texture2D:
+    if not _pictures.has(of):
+        var path := PICTURES % of
+        _pictures[of] = load(path) if ResourceLoader.exists(path) else null
+    return _pictures[of]
 
 
 ## A small fish facing right, its middle at `at`, with a dark rim to stand out.

@@ -187,14 +187,16 @@ func _init(file: String, across: float, seed_value: int) -> void:
 
 
 ## Draws it with octopus.gdshader: over the water and veiled by it, each
-## part in the colour (and texture) it was made with.
-func use_shader(shader: Shader) -> void:
+## part in the colour (and texture) it was made with; gone in the haze of the
+## sea `seen_to` metres from the eye (0: never; sea_fog.gdshaderinc).
+func use_shader(shader: Shader, seen_to: float = 0.0) -> void:
     for mesh in _meshes:
         for surface in mesh.mesh.get_surface_count():
             var made := mesh.mesh.surface_get_material(surface) as BaseMaterial3D
             var material := ShaderMaterial.new()
             material.shader = shader
             material.render_priority = 1
+            material.set_shader_parameter("seen_to", seen_to)
             if made != null:
                 material.set_shader_parameter("colour", made.albedo_color)
                 if made.albedo_texture != null:

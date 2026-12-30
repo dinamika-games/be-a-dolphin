@@ -23,6 +23,8 @@ const ICON := 22.0
 const ENDING := 8.0
 ## The map shows the arrows of a current every this many metres.
 const ARROW_EVERY := 60.0
+## How wide a current is drawn on the map (pixels).
+const LANE_WIDE := 9.0
 ## The "z"s rise over sleepers this near Mira.
 const ZZZ_NEAR := 160.0
 ## How long the night takes to pass on the screen.
@@ -82,6 +84,7 @@ static func draw_map(hud: Hud, world: World, middle: Vector2, scale: float) -> v
     var mira := world.swimmer.position
     var flow := fmod(world.time * 0.6, 1.0)
     for lane in world.currents.lanes:
+        _draw_lane(hud, lane, mira, middle, scale)
         for p in lane.size() - 1:
             var a := lane[p]
             var b := lane[p + 1]
@@ -92,11 +95,11 @@ static func draw_map(hud: Hud, world: World, middle: Vector2, scale: float) -> v
                 var point := _on_map(at, mira, middle, scale)
                 if not Hud.MAP.grow(-4.0).has_point(point):
                     continue
-                var f := Vector2(way.x, -way.y) * 6.0
-                var side := Vector2(-f.y, f.x) * 0.7
-                hud.draw_polyline(
-                    PackedVector2Array([point - f + side, point, point - f - side]), CURRENT, 2.5
-                )
+                var f := Vector2(way.x, -way.y) * 7.0
+                var side := Vector2(-f.y, f.x) * 0.8
+                var arrow := PackedVector2Array([point - f + side, point, point - f - side])
+                hud.draw_polyline(arrow, Hud.INK, 5.5)
+                hud.draw_polyline(arrow, Color.WHITE, 2.5)
     for spot in world.boosts.spots:
         if not Boosts.is_there(spot):
             continue
@@ -143,6 +146,28 @@ static func draw_night(hud: Hud, world: World, camera: Camera3D, since_slept: fl
         # Dark at once, then the morning comes up.
         var dark := 1.0 - smoothstep(NIGHT_PASSES * 0.4, NIGHT_PASSES, since_slept)
         hud.draw_rect(hud.get_viewport_rect(), Color(0.02, 0.03, 0.08, dark))
+
+
+## A current as a bright band across the map, dark at its rim, cut at the
+## map's edge.
+static func _draw_lane(
+    hud: Hud, lane: PackedVector2Array, mira: Vector2, middle: Vector2, scale: float
+) -> void:
+    var line := PackedVector2Array()
+    for corner in lane:
+        line.append(_on_map(corner, mira, middle, scale))
+    var map := Hud.MAP.grow(-LANE_WIDE * 0.5 - 1.0)
+    var frame := PackedVector2Array(
+        [
+            map.position,
+            Vector2(map.end.x, map.position.y),
+            map.end,
+            Vector2(map.position.x, map.end.y)
+        ]
+    )
+    for piece: PackedVector2Array in Geometry2D.intersect_polyline_with_polygon(line, frame):
+        hud.draw_polyline(piece, Color(Hud.INK, 0.6), LANE_WIDE + 3.0, true)
+        hud.draw_polyline(piece, Color(CURRENT, 0.75), LANE_WIDE, true)
 
 
 static func _on_map(point: Vector2, mira: Vector2, middle: Vector2, scale: float) -> Vector2:

@@ -57,8 +57,9 @@ const CHUNK := 400.0
 
 ## Where the trees must not grow: [point, radius] (rules metres).
 var clear: Array[Array] = []
-## The stairs down into the water: [foot, out, width] (rules metres: where
-## they meet the water, the way out to sea, how wide they are), which the
+## The stairs down into the water: [foot, out, width, length] (rules metres:
+## where they meet the water, the way out to sea, how wide and how long they
+## are; for a ladder no length), which the
 ## boulders of the coast keep clear of (CoastRocks).
 var stairs: Array[Array] = []
 ## The ladders up the quays (Ladders.spots): [top, out, how high the top].
@@ -76,10 +77,7 @@ var _coast: Array[Array] = []
 
 
 func build(islands: Islands) -> void:
-    _islands = islands
-    _region = islands.region
-    _rng.seed = 23
-    _walk_coast()
+    _begin(islands)
     var towns := islands.town_reaches()
     _build_land(CHAPELS, CHAPEL_PLAN, towns, -1.0)
     _build_land(BUNKERS, BUNKER_PLAN, towns, HEADLAND)
@@ -94,6 +92,22 @@ func build(islands: Islands) -> void:
     _moor(moorings)
     for file: String in _placed:
         _draw(file)
+
+
+func _begin(islands: Islands) -> void:
+    _islands = islands
+    _region = islands.region
+    _rng.seed = 23
+    _walk_coast()
+
+
+## Only the stairs and the ladders of the quays (`stairs`, `ladders`), nothing
+## drawn: where `build` lays them (dev/rules/test_stairs.gd).
+func lay_stairs(islands: Islands) -> void:
+    _begin(islands)
+    for town in islands.town_reaches():
+        _build_stairs(town[0], town[1] * Islands.QUAY_SHARE)
+        _lay_ladders(town[0], town[1] * Islands.QUAY_SHARE)
 
 
 ## The coast of the islands every 10 m, each point with the way out to sea.
@@ -235,6 +249,13 @@ func _build_stairs(around: Vector2, reach: float) -> void:
         if mesh == null:
             continue
         var box := mesh.get_aabb()
+        # Nor where they would hang over the water, off the land.
+        var foot := at + out * 0.8
+        if (
+            _region.coast_distance(foot) < 0.0
+            or not Care.is_on_land(_region, foot - out * box.size.x, out, box.size.z * 0.5)
+        ):
+            continue
         var high := _islands.coast_height(at)
         # Its top at the quay, going down to the sea (made at -X), its foot
         # sunk in the water.
@@ -244,7 +265,7 @@ func _build_stairs(around: Vector2, reach: float) -> void:
         var middle := at - out * (box.size.x * 0.5 - 0.8)
         _put(file, Transform3D(basis, Vector3(middle.x, -0.6, -middle.y)))
         clear.append([middle, 3.0])
-        stairs.append([at + out * 0.8, out, box.size.z])
+        stairs.append([at + out * 0.8, out, box.size.z, box.size.x])
         done.append(at)
 
 

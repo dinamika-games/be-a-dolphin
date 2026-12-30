@@ -9,6 +9,9 @@ extends CanvasLayer
 ## sea is made (loading_pearls.gdshader), with a small text beside them of what
 ## is being made (`stage`).
 ##
+## In the upper half, the story of the three pods goes by in pictures with a line
+## each (STORY), a few at each loading, going on at the next where it stopped.
+##
 ## The dolphin is the 3D one of the game in pictures (DOLPHIN_SHEET).
 ##
 ## The sea is made in one long step of the main thread (Sea._ready, mostly the
@@ -95,6 +98,27 @@ const STAGES := {
     "seagrass": "Planting the seagrass...",
     "boats": "Calling the boats and the divers...",
 }
+## The story of the pods (DESIGN.md, section 3), one line to each picture
+## (STORY_PICTURES, numbered from 1). Without its pictures only the lines show.
+# i18n: the story of the dolphins, one line with each picture, told while the sea loads
+const STORY := [
+    "Long ago, all the dolphins of these islands were one big pod.",
+    "Then came a winter without sardines. The hungry dolphins fought over the last shoal.",
+    "While they fought, little Mali swam into a fishing net. He never came home.",
+    "The pod broke in three: one in the bays, one by the cliffs, one far out in the open sea.",
+    "Now the sardines are few again, and each pod says the others take its fish.",
+    "Can a young dolphin bring the three pods together again?",
+]
+const STORY_PICTURES := "res://assets/sprites/story/story_%d.png"
+## Each stays this long (seconds) and comes and goes in this long.
+const STORY_TIME := 7.0
+const STORY_FADE := 0.6
+## The picture (16:9) and the line beside it, or alone (pixels): clear of the
+## dolphin's leap in the middle.
+const STORY_PICTURE := Rect2(70.0, 40.0, 640.0, 360.0)
+const STORY_LINE := Rect2(760.0, 130.0, 1090.0, 180.0)
+const STORY_LINE_ALONE := Rect2(260.0, 130.0, 1400.0, 180.0)
+const STORY_FONT := 40
 ## The surface of the water, and the depth the dolphin swims at (pixels).
 const SURFACE := 560.0
 const SWIM_DEPTH := 720.0
@@ -181,6 +205,9 @@ var _pearls := ShaderMaterial.new()
 var _waves := ShaderMaterial.new()
 ## The texts of the stages (each drawn once, beforehand, and shown by its scale).
 var _stages := {}
+## The parts of the story (Node2D), and which was the first at this loading.
+var _story: Array[Node2D] = []
+var _story_from := 0
 
 
 ## Cover the screen with `text` while a new scene is made: the sea of the
@@ -532,7 +559,10 @@ func _done() -> void:
     if _key != "":
         var settings := ConfigFile.new()
         settings.load(Languages.settings_path)
-        settings.set_value(SETTINGS_SECTION, _key, (Time.get_ticks_msec() - _started) / 1000.0)
+        var seconds := (Time.get_ticks_msec() - _started) / 1000.0
+        settings.set_value(SETTINGS_SECTION, _key, seconds)
+        # The story goes on next time after the last part seen to its end.
+        settings.set_value(SETTINGS_SECTION, "story", _part_at(seconds))
         settings.save(Languages.settings_path)
     _fading = 0.0
 
@@ -578,14 +608,17 @@ func _build(text: String) -> void:
     var word := Label.new()
     word.text = text
     word.theme = StartStyle.theme()
-    word.add_theme_font_size_override("font_size", 72)
+    word.add_theme_font_size_override("font_size", 56)
     word.add_theme_constant_override("outline_size", 14)
     word.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     word.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
     word.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    word.position = Vector2(120, 120)
-    word.size = Vector2(1680, 200)
+    var beside := ResourceLoader.exists(STORY_PICTURES % 1)
+    var line := STORY_LINE if beside else STORY_LINE_ALONE
+    word.position = Vector2(line.position.x, 30.0)
+    word.size = Vector2(line.size.x, 90.0)
     add_child(word)
+    _build_story(line)
     # The bubbles and the wake behind the dolphin.
     _wake.shader = preload("res://scenes/start/loading_wake.gdshader")
     _wake_strip.size = Vector2(640.0, 240.0)
@@ -629,6 +662,64 @@ func _build(text: String) -> void:
         _stages[id] = _stage_text(tr(STAGES[id]))
         _stages[id].position = Vector2(pearls.position.x + pearls.size.x + 10.0, PEARLS_Y)
         add_child(_stages[id])
+
+
+## The parts of the story, all made now and shown one after the other (`_tell`).
+func _build_story(line: Rect2) -> void:
+    var settings := ConfigFile.new()
+    settings.load(Languages.settings_path)
+    _story_from = int(settings.get_value(SETTINGS_SECTION, "story", 0)) % STORY.size()
+    for k in STORY.size():
+        var part := Node2D.new()
+        var path := STORY_PICTURES % (k + 1)
+        if ResourceLoader.exists(path):
+            var frame := Panel.new()
+            var style := StyleBoxFlat.new()
+            style.bg_color = Color.WHITE
+            style.set_corner_radius_all(14)
+            style.shadow_color = Color(0.0, 0.0, 0.0, 0.35)
+            style.shadow_size = 14
+            frame.add_theme_stylebox_override("panel", style)
+            frame.position = STORY_PICTURE.position - Vector2.ONE * 8.0
+            frame.size = STORY_PICTURE.size + Vector2.ONE * 16.0
+            part.add_child(frame)
+            var picture := TextureRect.new()
+            picture.texture = load(path)
+            picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+            picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+            picture.position = STORY_PICTURE.position
+            picture.size = STORY_PICTURE.size
+            part.add_child(picture)
+        var label := Label.new()
+        label.text = tr(STORY[k])
+        label.theme = StartStyle.theme()
+        label.add_theme_font_size_override("font_size", STORY_FONT)
+        label.add_theme_constant_override("outline_size", 10)
+        label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+        label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+        label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        label.position = line.position
+        label.size = line.size
+        part.add_child(label)
+        part.scale = HIDDEN
+        add_child(part)
+        _story.append(part)
+
+
+## Which part of the story is told `seconds` after the start.
+func _part_at(seconds: float) -> int:
+    return (_story_from + int(seconds / STORY_TIME)) % STORY.size()
+
+
+func _tell(seconds: float) -> void:
+    var now := _part_at(seconds)
+    var into := fmod(seconds, STORY_TIME)
+    for k in _story.size():
+        _story[k].scale = Vector2.ONE if k == now else HIDDEN
+    _story[now].modulate.a = (
+        smoothstep(0.0, STORY_FADE, into)
+        * (1.0 - smoothstep(STORY_TIME - STORY_FADE, STORY_TIME, into))
+    )
 
 
 ## A small text, left and in the middle of its place. (A label moves only when
@@ -748,6 +839,8 @@ static func _crossings() -> PackedFloat32Array:
 
 func _move(now: int) -> void:
     var seconds := (now - _started) / 1000.0
+    if _fading < 0.0:
+        _tell(seconds)
     var at := _path(seconds)
     var ahead := _path(seconds + 0.02)
     _dolphin.position = at

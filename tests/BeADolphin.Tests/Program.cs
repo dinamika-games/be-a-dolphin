@@ -22,7 +22,7 @@ namespace BeADolphin.Tests
         public float Head = 100f;
         public float X = 320f;
 
-        /// <summary>The middle of the resting head: 0.36 heads below the swim line (264 px).</summary>
+        /// <summary>The middle of the resting head: 0.4 heads below the swim band (210 to 260 px).</summary>
         public float Y = 300f;
 
         /// <summary>How high the head is lifted above its rest, in heads.</summary>
@@ -127,9 +127,9 @@ namespace BeADolphin.Tests
         private static void FasterIsMoreEffort()
         {
             var (meter, player) = Lying();
-            Bob(meter, player, 0.7f, 6.0, 12.0);
+            Bob(meter, player, 1.0f, 6.0, 12.0);
             float slow = meter.Effort;
-            Bob(meter, player, 0.7f, 2.5, 7.5);
+            Bob(meter, player, 1.0f, 2.5, 7.5);
             float fast = meter.Effort;
             Check(slow > 0.05f && slow < 0.6f, $"slow supermans are some effort, got {slow:F2}");
             Check(fast > slow + 0.2f, $"faster ones are more, got {slow:F2}, then {fast:F2}");
@@ -138,38 +138,62 @@ namespace BeADolphin.Tests
             Check(meter.Effort == 0f, $"and lying still is none, got {meter.Effort:F2}");
         }
 
-        private static void EffortIsSteadyAndAnywhere()
+        private static void EffortIsSteady()
         {
-            // The screen is tilted wrongly: the whole head stays below the swim
-            // line, or above it. She swims all the same, without gaps at the turns.
-            foreach (float y in new[] { 400f, 200f })
+            // No gaps at the turns, also if the head goes up quicker than down.
+            foreach (double share in new[] { 0.5, 0.3 })
             {
-                var meter = new HandMeter();
-                var player = new Player { Y = y };
-                Run(meter, player, 3.0);
-                Bob(meter, player, 0.6f, 2.5, 5.0);
+                var (meter, player) = Lying();
                 float least = 1f;
                 float most = 0f;
                 double start = player.T;
-                Run(meter, player, 5.0, p =>
+                Run(meter, player, 15.0, p =>
                 {
-                    p.Lift = 0.3f * (1f - (float)Math.Cos((p.T - start) / 2.5 * 2.0 * Math.PI));
-                    least = Math.Min(least, meter.Effort);
-                    most = Math.Max(most, meter.Effort);
+                    double u = (p.T - start) / 3.5 % 1.0;
+                    double phase = u < share ? u / share * 0.5 : 0.5 + (u - share) / (1.0 - share) * 0.5;
+                    p.Lift = 0.5f * (1f - (float)Math.Cos(phase * 2.0 * Math.PI));
+                    if (p.T - start > 6.0)
+                    {
+                        least = Math.Min(least, meter.Effort);
+                        most = Math.Max(most, meter.Effort);
+                    }
                 });
-                Check(least > 0.4f && most - least < 0.15f, $"a steady effort at {y}, got {least:F2} to {most:F2}");
+                Check(least > 0.3f && most - least < 0.25f, $"a steady effort, got {least:F2} to {most:F2}");
             }
+        }
+
+        private static void ShortMovementsDoNotSwim()
+        {
+            // As on the logs of 2026-12-30: a head of 300 pixels going 0.08 of the picture
+            // up and down, three times in two seconds, wherever it is.
+            foreach (float y in new[] { 330f, 300f, 270f, 240f, 200f })
+            {
+                var meter = new HandMeter();
+                var player = new Player { Head = 300f, Y = y };
+                Run(meter, player, 3.0);
+                int before = meter.Strokes;
+                Bob(meter, player, 0.08f * Player.Height / 300f, 0.66, 8.0);
+                Check(meter.Effort == 0f && meter.Strokes - before <= 1,
+                    $"short and jerky at {y}: no effort, got {meter.Effort:F2}, {meter.Strokes - before} strokes");
+            }
+
+            // The same player, going all the way through the band.
+            var close = new HandMeter();
+            var her = new Player { Head = 300f, Y = 310f };
+            Run(close, her, 3.0);
+            Bob(close, her, 0.27f * Player.Height / 300f, 3.0, 9.0);
+            Check(close.Strokes == 3 && close.Effort > 0.6f, $"long ones do, got {close.Effort:F2}, {close.Strokes} strokes");
         }
 
         private static void NearOrFarIsTheSame()
         {
             var efforts = new List<float>();
-            foreach (float head in new[] { 60f, 140f })
+            foreach (float head in new[] { 90f, 140f })
             {
                 var meter = new HandMeter();
                 var player = new Player { Head = head };
                 Run(meter, player, 3.0);
-                Bob(meter, player, 0.6f, 2.5, 7.5);
+                Bob(meter, player, 1.2f, 2.5, 7.5);
                 efforts.Add(meter.Effort);
             }
 
@@ -179,9 +203,9 @@ namespace BeADolphin.Tests
         private static void HeadOverTheLines()
         {
             var (meter, player) = Lying();
-            Bob(meter, player, 0.25f, 2.0, 4.0);
-            Check(meter.Strokes == 0, $"below the swim line: no stroke, got {meter.Strokes}");
-            Bob(meter, player, 0.8f, 2.0, 6.0);
+            Bob(meter, player, 0.7f, 2.0, 4.0);
+            Check(meter.Strokes == 0, $"turning back within the swim band: no stroke, got {meter.Strokes}");
+            Bob(meter, player, 1.0f, 2.0, 6.0);
             Check(meter.Strokes == 3 && meter.Jumps == 0, $"3 strokes, no jump, got {meter.Strokes}, {meter.Jumps}");
             Bob(meter, player, 1.9f, 2.0, 2.0);
             Check(meter.Jumps == 1 && meter.Strokes == 4, $"a jump is a stroke, too, got {meter.Jumps}, {meter.Strokes}");
@@ -191,8 +215,8 @@ namespace BeADolphin.Tests
         {
             var (meter, player) = Lying();
             var random = new Random(7);
-            Run(meter, player, 4.0, p => p.Lift = 0.42f + (float)(random.NextDouble() - 0.5) * 0.08f);
-            Check(meter.Strokes == 1, $"trembling at the swim line is one stroke, got {meter.Strokes}");
+            Run(meter, player, 4.0, p => p.Lift = 0.9f + (float)(random.NextDouble() - 0.5) * 0.08f);
+            Check(meter.Strokes == 1, $"trembling at the edge of the swim band is one stroke, got {meter.Strokes}");
         }
 
         private static void OneHandSteersToTheOtherSide()
@@ -424,7 +448,7 @@ namespace BeADolphin.Tests
             Check(Math.Abs(meters[0].Unit - 60f) < 0.01f && Math.Abs(meters[1].Unit - 66f) < 0.01f, "each player has her own head");
             double start = t;
             b.RightDrop = 0f;
-            Frames(5.0, now => a.Lift = 0.6f * (1f - (float)Math.Cos((now - start) / 2.5 * 2.0 * Math.PI)));
+            Frames(5.0, now => a.Lift = 0.8f * (1f - (float)Math.Cos((now - start) / 2.5 * 2.0 * Math.PI)));
             a.Lift = 0f;
             Check(meters[1].Bank < -0.5f && meters[0].Bank == 0f, $"only player 1 steers, got {meters[1].Bank:F2}, {meters[0].Bank:F2}");
             Check(meters[0].Effort > 0.4f && meters[1].Effort < 0.05f, $"only player 0 swims, got {meters[0].Effort:F2}, {meters[1].Effort:F2}");
@@ -442,7 +466,8 @@ namespace BeADolphin.Tests
             {
                 (nameof(RestIsRest), RestIsRest),
                 (nameof(FasterIsMoreEffort), FasterIsMoreEffort),
-                (nameof(EffortIsSteadyAndAnywhere), EffortIsSteadyAndAnywhere),
+                (nameof(EffortIsSteady), EffortIsSteady),
+                (nameof(ShortMovementsDoNotSwim), ShortMovementsDoNotSwim),
                 (nameof(NearOrFarIsTheSame), NearOrFarIsTheSame),
                 (nameof(HeadOverTheLines), HeadOverTheLines),
                 (nameof(HysteresisAtTheLine), HysteresisAtTheLine),

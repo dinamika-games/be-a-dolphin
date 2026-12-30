@@ -10,11 +10,13 @@ extends Control
 ## Over it, each player's head and hands (YOLOX, VisionService.GetBoxes)
 ## glow in their colour (the head as a ring, the hands as pearls, arms of
 ## light between them: soft strokes added onto the picture, crisp cores on
-## top), a fin rises on the higher hand (gold, and larger). Two lines stand
-## still in the picture (VisionService.GetHeadLines, the very thresholds of the
-## controls), each with a dolphin at both ends and its word: the swim line
-## (the head above it: a superman) marches upwards and turns green during a
-## superman, which also sets off a burst of rings and sparkles; the jump line
+## top), a fin rises on the higher hand (gold, and larger). A band and a line
+## lie over the picture (VisionService.GetHeadLines, the very thresholds of the
+## controls), each with a dolphin at both ends and its word: the swim band is
+## thick, and the head has to go all the way through it, up and down again, to
+## swim (short movements of the neck do nothing); it fills up behind the head,
+## and its chevrons show which way to go next. Coming out above it is a
+## superman, which sets off a burst of rings and sparkles; the jump line
 ## above it (the head above it: a leap) turns gold. A ring round the head fills
 ## as she swims harder. Each half carries its
 ## dolphin's name on a tag; a half nobody lies in shows a lying figure,
@@ -24,8 +26,8 @@ extends Control
 ## The Hud places it (PanelPlace) and calls `refresh` every frame.
 
 const RADIUS := 22.0
-## The chevrons rise to the swim line from this far below it (pixels).
-const CHEVRONS := 60.0
+## The chevrons run through the swim band and this far before it (pixels).
+const CHEVRONS := 26.0
 ## How quickly "seen" and "up" fade in and out (per second).
 const FADE := 6.0
 ## A burst lasts this long (seconds).
@@ -50,7 +52,7 @@ var _controls: Array[SwimControls] = []
 var _running := false
 var _status := ""
 var _frame := Vector2(640, 480)
-## Per player: seen, up (the head above the swim line) and high (above the
+## Per player: seen, up (the head out above the swim band) and high (above the
 ## jump line), smoothed; up last frame; how high each hand's fin stands.
 var _seen := Vector2.ZERO
 var _up := Vector2.ZERO
@@ -281,41 +283,84 @@ func _draw_ink() -> void:
             _draw_tag(k)
 
 
-## The lines for the head (VisionService.GetHeadLines, the very thresholds of
-## the controls): the swim line (the head above it: a superman; dashes
-## marching upwards with chevrons, green while up) and higher the jump line
-## (the head above it: a leap; gold while high). They stand still, and show
-## (fainter) before the player is seen, too: she moves, or tilts the screen, so
-## that her resting head is below the swim line. Each line has a dolphin at
+## The swim band and the jump line for the head (VisionService.GetHeadLines, the
+## very thresholds of the controls). The band: the head has to come out above
+## it, then below it, and so on; the part it has gone through on this way is
+## filled (green on the way up, blue on the way down), and the chevrons show the
+## way. The jump line is higher: the head above it is a leap (gold while high).
+## Both show (fainter) before the player is seen, too: she moves, or tilts the
+## screen, so that her resting head is below the band. Each has a dolphin at
 ## both ends, swimming or leaping, and its word.
 func _draw_lines(player: int) -> void:
-    var lines: Vector2 = _service.call("GetHeadLines")
+    var lines: Vector3 = _service.call("GetHeadLines", player)
     var clip := part(player)
-    var swim := to_panel(Vector2(0.5, lines.x)).y
-    var jump := to_panel(Vector2(0.5, lines.y)).y
+    var top := to_panel(Vector2(0.5, lines.x)).y
+    var bottom := to_panel(Vector2(0.5, lines.y)).y
+    var jump := to_panel(Vector2(0.5, lines.z)).y
     var alpha := lerpf(0.45, 1.0, _seen[player])
-    var up := _up[player]
-    var swim_colour := Hud.GOLD.lerp(Color(0.45, 1.0, 0.55), up)
-    var jump_colour := AQUA.lerp(Hud.GOLD, _high[player])
+    # Which way the head has to go now.
+    var down := _was_up[player]
+    var colour := AQUA if down else Hud.GOLD
+    var filled := AQUA if down else Color(0.45, 1.0, 0.55)
+    var from := clip.position.x + 4.0
+    var width := clip.size.x - 8.0
+    _ink.draw_rect(Rect2(from, top, width, bottom - top), Color(colour, 0.2 * alpha))
+    var head := float(_service.call("GetHeadY", player))
+    if _seen[player] > 0.5 and not is_nan(head):
+        var at := clampf(to_panel(Vector2(0.5, head)).y, top, bottom)
+        var gone := (
+            Rect2(from, top, width, at - top) if down else Rect2(from, at, width, bottom - at)
+        )
+        if gone.size.y > 0.5:
+            _ink.draw_rect(gone, Color(filled, 0.4 * alpha))
+    # The edge to come out over is bright, the other one thin.
+    for edge: float in [top, bottom]:
+        var goal := (edge == bottom) == down
+        _ink.draw_line(
+            Vector2(from, edge),
+            Vector2(from + width, edge),
+            Color(colour, (1.0 if goal else 0.45) * alpha),
+            5.0 if goal else 2.0,
+            true
+        )
     # TRANSLATORS: a word beside a line over the camera picture, with a swimming
     # dolphin: lifting the head above the line makes the dolphin swim (keep it short)
-    _draw_line_of(clip, swim, swim_colour, alpha, up > 0.5, false, tr("Swim"))
+    var word := tr("Swim")
+    var middle_y := (top + bottom) * 0.5
+    var bob := sin(_time * 2.0) * 2.0
+    for right: bool in [false, true]:
+        var x := clip.end.x - ICON - 8.0 if right else clip.position.x + ICON + 8.0
+        _draw_dolphin(Vector2(x, middle_y + bob), false, right, colour, alpha, false)
+    _write(
+        Vector2(clip.position.x + ICON * 2.0 + 16.0, middle_y + 7.0),
+        word,
+        20,
+        Color(colour.lerp(Color.WHITE, 0.4), alpha)
+    )
+    var jump_colour := AQUA.lerp(Hud.GOLD, _high[player])
     # TRANSLATORS: a word beside a higher line over the camera picture, with a
     # leaping dolphin: lifting the head above it makes the dolphin jump out of
     # the water (keep it short)
     _draw_line_of(clip, jump, jump_colour, alpha, _high[player] > 0.5, true, tr("Jump"))
-    # Chevrons rising towards the swim line, in the middle of the half.
-    var middle := clip.get_center().x
+    # Chevrons running through the band the way the head has to go, right of
+    # the middle, where the face does not hide them.
+    var x := clip.position.x + clip.size.x * 0.76
+    var way := 1.0 if down else -1.0
+    var start := top - CHEVRONS if down else bottom + CHEVRONS
+    var run := bottom - top + CHEVRONS
     for k in 3:
-        var phase := fmod(_time * 0.9 + k / 3.0, 1.0)
-        var y := swim + CHEVRONS * (1.0 - phase)
-        var fade := sin(phase * PI) * alpha * (1.0 - up)
+        var phase := fmod(_time * 0.6 + k / 3.0, 1.0)
+        var y := start + way * run * phase
         _ink.draw_polyline(
             PackedVector2Array(
-                [Vector2(middle - 12, y + 8), Vector2(middle, y - 2), Vector2(middle + 12, y + 8)]
+                [
+                    Vector2(x - 14.0, y - way * 10.0),
+                    Vector2(x, y),
+                    Vector2(x + 14.0, y - way * 10.0)
+                ]
             ),
-            Color(swim_colour, fade),
-            4.0,
+            Color(colour.lerp(Color.WHITE, 0.3), sin(phase * PI) * alpha),
+            5.0,
             true
         )
 

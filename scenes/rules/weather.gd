@@ -30,8 +30,9 @@ const CHANGE := 40.0
 ## comes down from the mountains in the north-east, the jugo from the south-east.
 const WINDS := {"bura": Vector2(-0.7071, -0.7071), "jugo": Vector2(-0.6, 0.8)}
 ## The bura pushes Mira this fast in the open, at full strength (m/s; she
-## drifts at 1 m/s without strokes and swims at 14).
-const BURA_PUSH := 0.4
+## drifts at 1 m/s without strokes and swims at 14). (0.4 once: too hard to
+## swim against.)
+const BURA_PUSH := 0.3
 ## The land this far upwind shelters her: the nearer, the more (the push is
 ## then this share of the open sea's).
 const LEE := [[15.0, 0.1], [35.0, 0.25], [60.0, 0.5]]

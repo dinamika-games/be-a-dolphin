@@ -62,6 +62,9 @@ void vertex() {
 
 void fragment() {
     vec3 under_at = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
+    if (sea_fog_gone(under_at, CAMERA_POSITION_WORLD, FRAGCOORD.xy)) {
+        discard;
+    }
     float under_blur = under_water_blur(under_at, CAMERA_POSITION_WORLD);
     vec3 colour = texture(atlas, UV, under_blur).rgb;
     // Its own shade and brightness.

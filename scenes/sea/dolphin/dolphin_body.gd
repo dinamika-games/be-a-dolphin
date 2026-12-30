@@ -46,11 +46,13 @@ const FLUKE_HEAVE := 0.1
 ## Half of the heave of the snout, against the flukes, in body lengths.
 const SNOUT_HEAVE := 0.015
 ## The same when the tail follows the head of the player: larger, to be seen.
-const LED_HEAVE := 0.15
+const LED_HEAVE := 0.26
+## ...and the snout goes against it, for the whole body to rock (half its heave).
+const LED_SNOUT := 0.04
 ## How quickly it starts to follow, and the tail stock and the flukes come after (seconds).
 const LED_IN := 0.4
-const STOCK_TIME := 0.07
-const FLUKES_TIME := 0.12
+const STOCK_TIME := 0.03
+const FLUKES_TIME := 0.06
 ## The wave reaches the fluke tip this much of a beat after the flexion point.
 const WAVE_LAG := 0.3
 ## The flukes pitch this much beyond the bend of the body, slow and fast (radians).
@@ -201,7 +203,7 @@ func heave_at(s: float) -> float:
     var led := 0.0
     if s < FLEX_FROM:
         var u := (FLEX_FROM - s) / FLEX_FROM
-        led = -SNOUT_HEAVE * u * u * _stock
+        led = -LED_SNOUT * u * u * _stock
     else:
         var u := (s - FLEX_FROM) / (1.0 - FLEX_FROM)
         led = LED_HEAVE * u * lerpf(_stock, _flukes, u)

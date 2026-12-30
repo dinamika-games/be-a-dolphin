@@ -15,6 +15,10 @@ extends RefCounted
 
 ## How many a region has (fewer where the sea is small).
 const COUNT := 5
+## The first of them pass within this far of the pod's home, on the map from
+## there (Hud.MAP_SPAN): else a player might never meet one.
+const NEAR_HOME := 2
+const HOME_WITHIN := 600.0
 ## The lanes' length, their half-width and their points (corners of a gentle
 ## S, so that a lane looks like a stream and not a road).
 const LENGTH := Vector2(320.0, 700.0)
@@ -24,7 +28,7 @@ const BEND := 14.0
 ## Along the flow a dolphin is carried this fast (metres per second; Mira
 ## cruises at about 7, swims at 14); across or against it, a share of it.
 const FLOW := 4.5
-const AGAINST := 0.12
+const AGAINST := 0.09
 ## Every point of a lane lies this far from the coast, this far from every
 ## place of the missions, and each lane this far from the others.
 const FROM_COAST := 45.0
@@ -52,7 +56,7 @@ var _boxes: Array[Rect2] = []
 
 
 func populate(world: World) -> void:
-    lanes = lay(world.region, world.data.id)
+    lanes = lay(world.region, world.data.id, world.region.place(world.data.home))
     _boxes.clear()
     for lane in lanes:
         var box := Rect2(lane[0], Vector2.ZERO)
@@ -62,26 +66,31 @@ func populate(world: World) -> void:
 
 
 ## The lanes of a region: random, but the same every time (the luck seeded by
-## the region's id).
-static func lay(region: Region, id: String) -> Array[PackedVector2Array]:
+## the region's id), the first of them near `home`.
+static func lay(region: Region, id: String, home: Vector2) -> Array[PackedVector2Array]:
     if not _laid.has(id):
-        _laid[id] = _lay(region, id)
+        _laid[id] = _lay(region, id, home)
     var result: Array[PackedVector2Array] = []
     for lane: PackedVector2Array in _laid[id]:
         result.append(lane.duplicate())
     return result
 
 
-static func _lay(region: Region, id: String) -> Array[PackedVector2Array]:
+static func _lay(region: Region, id: String, home: Vector2) -> Array[PackedVector2Array]:
     var luck := RandomNumberGenerator.new()
     luck.seed = hash("currents:" + id)
     var result: Array[PackedVector2Array] = []
-    for k in TRIES:
+    for k in TRIES * 2:
         if result.size() >= COUNT:
             break
-        var start := Vector2(
-            luck.randf_range(-region.half_size.x, region.half_size.x),
-            luck.randf_range(-region.half_size.y, region.half_size.y)
+        # The first half of the tries looks near home, until enough lie there.
+        var near := k < TRIES
+        if near and result.size() >= NEAR_HOME:
+            continue
+        var span := Vector2.ONE * (HOME_WITHIN + LENGTH.y) if near else region.half_size
+        var start := (
+            (home if near else Vector2.ZERO)
+            + Vector2(luck.randf_range(-span.x, span.x), luck.randf_range(-span.y, span.y))
         )
         var way := Vector2.from_angle(luck.randf() * TAU)
         var length := luck.randf_range(LENGTH.x, LENGTH.y)
@@ -91,6 +100,8 @@ static func _lay(region: Region, id: String) -> Array[PackedVector2Array]:
         for p in POINTS:
             var u := float(p) / float(POINTS - 1)
             lane.append(start + way * length * u + side * BEND * sin(u * TAU + phase))
+        if near and _distance_to(lane, home) > HOME_WITHIN:
+            continue
         if _fits(region, lane, result):
             result.append(lane)
     return result

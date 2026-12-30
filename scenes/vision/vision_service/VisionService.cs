@@ -546,7 +546,9 @@ public partial class VisionService : Node
             {
                 found.Add(new Godot.Collections.Dictionary
                 {
-                    ["kind"] = kind, ["box"] = Mirrored(one.Box, size), ["score"] = one.Score,
+                    ["kind"] = kind,
+                    ["box"] = Mirrored(one.Box, size),
+                    ["score"] = one.Score,
                     ["passed_over"] = ReferenceEquals(detections, snapshot.Hands)
                         && _tracker.PassedOver.Exists(thing => thing.Box.Equals(one.Box)),
                 });
@@ -582,13 +584,13 @@ public partial class VisionService : Node
     /// <summary>The score from which on a hand is taken for a new one (a weaker one only goes on).</summary>
     public float GetNewHandScore() => HandAssignment.NewHandScore;
 
-    /// <summary>How many strokes (the head above the swim line) the player did so far.</summary>
+    /// <summary>How many strokes (the head through the swim band, upwards) the player did so far.</summary>
     public int GetStrokes(int player) => _meters[Index(player)].Strokes;
 
     /// <summary>How many jumps (the head above the jump line) the player did so far.</summary>
     public int GetJumps(int player) => _meters[Index(player)].Jumps;
 
-    /// <summary>Whether the player holds the head above the swim line now.</summary>
+    /// <summary>Whether the head of the player came out above the swim band, and is not yet back below it.</summary>
     public bool IsUp(int player) => _meters[Index(player)].IsUp;
 
     /// <summary>Whether the player holds the head above the jump line now.</summary>
@@ -597,7 +599,7 @@ public partial class VisionService : Node
     /// <summary>How long the player has held the head up, in seconds; 0 when down.</summary>
     public double GetHold(int player) => _meters[Index(player)].Hold;
 
-    /// <summary>How hard the player swims, in [0, 1]: how fast the head goes up and down.</summary>
+    /// <summary>How hard the player swims, in [0, 1]: how often the head goes through the swim band.</summary>
     public float GetEffort(int player) => _meters[Index(player)].Effort;
 
     /// <summary>How high the head is now against its last seconds, in [-1, 1], positive up.</summary>
@@ -611,14 +613,18 @@ public partial class VisionService : Node
 
     /// <summary>
     /// The lines for the head, normalized to the picture (0 top, 1 bottom):
-    /// the swim line (x) and the jump line (y). They stand still, the same for
-    /// every player, and are the thresholds of the decision.
+    /// the upper (x) and the lower (y) edge of the swim band, and the jump line (z).
+    /// They are the thresholds of the decision; the band is thinner for a player
+    /// farther away.
     /// </summary>
-    public Vector2 GetHeadLines()
+    public Vector3 GetHeadLines(int player)
     {
-        var settings = _meters[0].Settings;
-        return new Vector2(settings.SwimLine, settings.JumpLine);
+        var meter = _meters[Index(player)];
+        return new Vector3(meter.BandTop, meter.BandBottom, meter.Settings.JumpLine);
     }
+
+    /// <summary>The middle of the head of the player, normalized to the picture's height (0 top); NaN when not seen.</summary>
+    public float GetHeadY(int player) => _meters[Index(player)].HeadY;
 
     /// <summary>How long the latest detection took, in milliseconds.</summary>
     public double GetInferenceMs() => Latest?.InferenceMs ?? 0.0;

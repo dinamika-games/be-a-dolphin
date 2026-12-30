@@ -69,6 +69,8 @@ func build(of: World, noise: NoiseTexture2D) -> void:
     _material.set_shader_parameter("atlas", Models.made_texture(mesh))
     _material.set_shader_parameter("noise_map", noise)
     _material.render_priority = 1
+    # Out of the haze at the edge, wherever she is since the last gathering.
+    _material.set_shader_parameter("seen_from_mira", REACH - GATHER_EVERY)
     LoadingCover.settle()
     # The far patches sway the cheap way (see the shader's `simple`).
     var far_material: ShaderMaterial = _material.duplicate()
@@ -96,6 +98,7 @@ func build(of: World, noise: NoiseTexture2D) -> void:
         stone_material.shader = preload("res://scenes/sea/view/seabed.gdshader")
         stone_material.set_shader_parameter("albedo_texture", Models.made_texture(stones))
         stone_material.render_priority = 1
+        stone_material.set_shader_parameter("seen_from_mira", REACH - GATHER_EVERY)
         _pebbles.material_override = stone_material
         _pebbles.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
         add_child(_pebbles)

@@ -509,6 +509,28 @@ def systems(args: argparse.Namespace) -> bool:
     return ok
 
 
+# The regions for the check of the stairs, in groups of about the same time.
+STAIRS_REGIONS = ["losinj", "dubrovnik,sibenik,vis", "istria,kornati,korcula"]
+
+
+def stairs(args: argparse.Namespace) -> bool:
+    # All the stairs down into the water stand on the shore (some seconds).
+    known = {path.name for path in (REPO_ROOT / "data" / "regions").iterdir() if path.is_dir()}
+    if set(",".join(STAIRS_REGIONS).split(",")) != known:
+        print(f"STAIRS_REGIONS are not the regions of data/regions: {sorted(known)}")
+        return False
+
+    def one(regions: str) -> Tuple[str, bool, str]:
+        script = "dev/rules/test_stairs.gd"
+        code, output = run(
+            [args.godot, "--headless", "--path", ".", "--script", script, "--"]
+            + [f"--region={regions}"]
+        )
+        return f"stairs of {regions}", code == 0 and "SCRIPT ERROR" not in output, output
+
+    return _parallel(one, STAIRS_REGIONS, len(STAIRS_REGIONS))
+
+
 def players(args: argparse.Namespace) -> bool:
     # The sessions (saved, opened, changed, deleted; the second dolphin), the
     # camera panel, which never covers a dolphin, and the two players' own
@@ -727,6 +749,7 @@ STEPS: Dict[str, Callable[[argparse.Namespace], bool]] = {
     "smoke_scenes": smoke_scenes,
     "coast": coast,
     "coast_holes": coast_holes,
+    "stairs": stairs,
     "guard_and_tag": guard_and_tag,
     "shy": shy,
     "caves": caves,
@@ -760,6 +783,7 @@ PROTOTYPE_STEPS = [
     "build",
     "vision",
     "check_scripts",
+    "stairs",
     "translations",
     "checker_mutations",
     "mission_check",

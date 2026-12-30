@@ -6,7 +6,9 @@
 // (after Beer and Lambert, as the absorption of Unreal's single-layer water
 // and the depth fog of Crest); colour and contrast fade; the textures soften
 // with the depth (a mip bias); the edges thin out; and the shapes waver a
-// little, as if seen through the waves.
+// little, as if seen through the waves. What is drawn only up to a distance
+// comes out of the haze of the sea (sea_fog.gdshaderinc).
+#include "res://scenes/sea/view/sea_fog.gdshaderinc"
 
 // How much of each colour the water takes per metre of the way (clear water
 // of the Adriatic: red goes first).
@@ -91,6 +93,7 @@ vec3 under_water(vec3 seen, vec3 world, vec3 camera) {
 	float glow = 1.0 - exp(-way * water_glows);
 	// (Lit by the time of day once under the surface.)
 	seen = mix(seen * kept, water_glow, glow) * mix(vec3(1.0), scene_light, min(way * 2.0, 1.0));
+	seen = sea_fog(seen, water_glow * scene_light, world, camera);
 	// Under the surf, the foam over it (at night it glows a little).
 	float foam = under_water_surf(world);
 	if (foam > 0.0) {

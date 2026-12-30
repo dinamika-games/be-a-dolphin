@@ -36,6 +36,9 @@ const GORGONIAN_SMALLER := 0.45
 const GORGONIAN_HEIGHT := Vector2(0.5, 1.0)
 const GORGONIAN_FORMS := {0.1: 0.4, 0.65: 0.35, 0.35: 0.15, 0.9: 0.1}
 const GORGONIANS_DRAWN_TO := 140.0
+## ... but gone in the haze of the sea already here (sea_fog.gdshaderinc): the
+## distance above is that to the middle of a whole wall of them.
+const GORGONIANS_SEEN_TO := 120.0
 ## The crevices of the rocky bottom (where a conger could live), mixed at
 ## random: this many where the sea fans and the lobsters live, within this
 ## reach, where the sea is no deeper than this and covers them by this much.
@@ -144,6 +147,7 @@ func _drifter_view(file: String, shader: String, count: int, priority: int) -> M
     material.shader = load("res://scenes/sea/view/%s.gdshader" % shader)
     material.set_shader_parameter("atlas", Models.made_texture(mesh))
     material.render_priority = priority
+    material.set_shader_parameter("seen_from_mira", DRIFTERS_DRAWN_TO)
     var multimesh := MultiMesh.new()
     multimesh.transform_format = MultiMesh.TRANSFORM_3D
     multimesh.use_custom_data = true
@@ -199,6 +203,7 @@ func _build_gorgonians() -> void:
     material.shader = load("res://scenes/sea/view/gorgonian.gdshader")
     material.set_shader_parameter("atlas", Models.made_texture(mesh))
     material.set_shader_parameter("height", mesh.get_aabb().size.y)
+    material.set_shader_parameter("seen_to", GORGONIANS_SEEN_TO)
     material.render_priority = 1
     var rng := RandomNumberGenerator.new()
     rng.seed = 11
@@ -336,6 +341,7 @@ func _build_crevices() -> void:
                 for surface in mesh.mesh.get_surface_count():
                     var material := mesh.get_surface_override_material(surface) as ShaderMaterial
                     material.shader = CREVICE_SHADER
+                    material.set_shader_parameter("seen_to", GORGONIANS_SEEN_TO)
                     material.render_priority = 1
             add_child(crevice)
             crevices.append(best)
@@ -367,6 +373,7 @@ func _build_homes() -> void:
             for surface in mesh.mesh.get_surface_count():
                 var material := mesh.get_surface_override_material(surface) as ShaderMaterial
                 material.shader = CREVICE_SHADER
+                material.set_shader_parameter("seen_to", GORGONIANS_SEEN_TO)
                 material.render_priority = 1
         add_child(home)
         if cave:
@@ -394,7 +401,7 @@ func _build_octopuses() -> void:
         if not ResourceLoader.exists("%s/%s.glb" % [Models.DIRECTORY, file]):
             continue
         var motion := OctopusMotion.new(file, OCTOPUS_ACROSS * OCTOPUS_SIZE, 100 + k)
-        motion.use_shader(OCTOPUS_SHADER)
+        motion.use_shader(OCTOPUS_SHADER, OCTOPUSES_DRAWN_TO * 0.95)
         var out := world.region.away_from_coast(dens[k])
         var den := dens[k] + out * 1.4
         motion.position = den

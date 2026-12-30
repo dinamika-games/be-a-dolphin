@@ -35,5 +35,10 @@ void fragment() {
 	vec3 lit = ground + vec3(0.9, 1.0, 0.9) * caustics * 0.15;
 	ALBEDO = mix(lit, sea, clamp(veil + depth * veil_per_metre, 0.0, 0.8));
 	ALBEDO = under_water(ALBEDO, under_at, CAMERA_POSITION_WORLD);
-	ALPHA = under_water_edge(NORMAL, VIEW, under_at);
+	float there = sea_fog_there(under_at, CAMERA_POSITION_WORLD);
+	// (Gone, it must not hide what lies behind.)
+	if (there < 0.01) {
+		discard;
+	}
+	ALPHA = under_water_edge(NORMAL, VIEW, under_at) * there;
 }

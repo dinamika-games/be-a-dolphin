@@ -7,6 +7,8 @@ render_mode unshaded, cull_disabled, shadows_disabled;
 // The light of the time of day on what the renderer does not light (WeatherView).
 global uniform vec3 scene_light;
 
+#include "res://scenes/sea/view/sea_fog.gdshaderinc"
+
 uniform sampler2D atlas : source_color, filter_linear_mipmap;
 uniform vec4 abyss : source_color = vec4(0.04, 0.16, 0.3, 1.0);
 uniform float light = 0.9;
@@ -21,6 +23,9 @@ void vertex() {
 }
 
 void fragment() {
+	if (sea_fog_gone(world_position, CAMERA_POSITION_WORLD, FRAGCOORD.xy)) {
+		discard;
+	}
 	float depth = max(-world_position.y, 0.0);
 	vec3 ground = texture(atlas, UV).rgb;
 	ground *= 0.55 + 0.45 * max(dot(world_normal, normalize(to_sun)), 0.0);

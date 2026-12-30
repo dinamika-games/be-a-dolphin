@@ -184,7 +184,7 @@ func _make(arriving: Dictionary) -> void:
     # (First, for its light on all the rest.)
     _maker.put_now(_weather)
     var islands := Islands.new()
-    islands.more_stairs = Vets.stairs_of(world)
+    islands.more_stairs = Vets.stairs_of(world.care)
     islands.more_clear = RegionSights.clear_of(world.data, world.region)
     _maker.put(islands)
     islands.build(world.region)

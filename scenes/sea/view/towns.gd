@@ -122,15 +122,7 @@ func build(islands: Islands) -> void:
             spots.append(Vector2(float(house["x"]), float(house["y"])))
         for model: String in by_model:
             _draw(model, by_model[model][0], by_model[model][1])
-        if not spots.is_empty():
-            var middle := Vector2.ZERO
-            for spot in spots:
-                middle += spot
-            middle /= spots.size()
-            var reach := 0.0
-            for spot in spots:
-                reach = maxf(reach, middle.distance_to(spot))
-            reaches[town] = [middle, reach + 10.0]
+        _reach(town, spots)
     ground_map()
     for material in _materials:
         apply_map(material)
@@ -311,6 +303,36 @@ func apply_map(material: ShaderMaterial) -> void:
     material.set_shader_parameter("town_uv", padded_uvs)
 
 
+## Only how far each town reaches (`reaches`), as `build` finds it, nothing built.
+func measure(islands: Islands) -> void:
+    _islands = islands
+    var towns := plan_of(islands.region.id)
+    for town: String in towns:
+        var plan: Dictionary = towns[town]
+        var spots: Array[Vector2] = []
+        for landmark: Dictionary in plan.get("landmarks", []):
+            if _mesh(LANDMARKS, str(landmark["model"])) != null:
+                spots.append(Vector2(float(landmark["x"]), float(landmark["y"])))
+        for house: Dictionary in plan.get("houses", []):
+            if _stands(house):
+                spots.append(Vector2(float(house["x"]), float(house["y"])))
+        _reach(town, spots)
+
+
+## The town reaches around the middle of the `spots` of its buildings.
+func _reach(town: String, spots: Array[Vector2]) -> void:
+    if spots.is_empty():
+        return
+    var middle := Vector2.ZERO
+    for spot in spots:
+        middle += spot
+    middle /= spots.size()
+    var reach := 0.0
+    for spot in spots:
+        reach = maxf(reach, middle.distance_to(spot))
+    reaches[town] = [middle, reach + 10.0]
+
+
 ## A landmark of the plan, standing where it says; where it stands, or
 ## Vector2.INF if its model is missing.
 func _build_landmark(landmark: Dictionary) -> Vector2:
@@ -338,22 +360,35 @@ func _build_landmark(landmark: Dictionary) -> Vector2:
 ## A house of the plan: [its transform, its colour], or [] if it would stand
 ## in the sea or its model is missing.
 func _place_house(house: Dictionary) -> Array:
-    var mesh := _mesh(HOUSES, str(house["model"]))
-    if mesh == null:
+    if not _stands(house):
         return []
+    var mesh := _mesh(HOUSES, str(house["model"]))
     var at := Vector2(float(house["x"]), float(house["y"]))
-    var basis := Basis(Vector3.UP, float(house["yaw"])).scaled_local(
-        Vector3(float(house.get("scale", 1.0)), 1.0, 1.0)
-    )
-    for corner in _corners(mesh, basis, at):
-        if _islands.region.coast_distance(corner) > -COAST_ROOM:
-            return []
+    var basis := _basis_of(house)
     var colour := Color.from_string(str(house.get("colour", "#ffffff")), Color.WHITE)
     colour = colour.srgb_to_linear()
     colour.a = 1.0
     var box := mesh.get_aabb()
     clear.append([at, maxf(box.size.x, box.size.z) * 0.6 + 1.0])
     return [Transform3D(basis, Vector3(at.x, _ground(mesh, basis, at), -at.y)), colour]
+
+
+static func _basis_of(house: Dictionary) -> Basis:
+    return Basis(Vector3.UP, float(house["yaw"])).scaled_local(
+        Vector3(float(house.get("scale", 1.0)), 1.0, 1.0)
+    )
+
+
+## Whether a house of the plan has its model and stands on the land.
+func _stands(house: Dictionary) -> bool:
+    var mesh := _mesh(HOUSES, str(house["model"]))
+    if mesh == null:
+        return false
+    var at := Vector2(float(house["x"]), float(house["y"]))
+    for corner in _corners(mesh, _basis_of(house), at):
+        if _islands.region.coast_distance(corner) > -COAST_ROOM:
+            return false
+    return true
 
 
 ## The corners of a mesh's footprint, turned and placed (rules metres).

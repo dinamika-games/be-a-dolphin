@@ -90,6 +90,7 @@ func build(of: World, seagrass: Seagrass, noise: NoiseTexture2D) -> void:
         var tint: Color = kind.get("tint", Color.WHITE)
         material.set_shader_parameter("tint", Vector3(tint.r, tint.g, tint.b))
         material.render_priority = 1
+        material.set_shader_parameter("seen_from_mira", REACH - GATHER_EVERY)
         if kind.has("sway"):
             _swaying.append(material)
         var multimesh := MultiMesh.new()

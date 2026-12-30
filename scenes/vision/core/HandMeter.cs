@@ -11,7 +11,7 @@ namespace BeADolphin.Vision
     /// <remarks>
     /// The lines for the head stand still in the picture, at a part of its
     /// height (0 top, 1 bottom): the player moves, or tilts the screen, until
-    /// her resting head is below the swim line. The hands are measured from the
+    /// her resting head is below the swim band. The hands are measured from the
     /// head, in the unit of the player (her head's height).
     /// </remarks>
     public sealed class HandSettings
@@ -26,11 +26,22 @@ namespace BeADolphin.Vision
         /// </summary>
         public float MaxHeadRatio = 1.6f;
 
-        /// <summary>The swim line: the middle of the head above it is a stroke...</summary>
-        public float SwimLine = 0.55f;
+        /// <summary>
+        /// The swim line is a thick band: the head must go all the way through it, from
+        /// below to above and back, so that only long movements of the neck swim (short,
+        /// jerky ones did, and strained it: on the logs of 2026-12-30, half of them were
+        /// shorter than 0.08 of the picture). This is its middle, a part of the picture's
+        /// height...
+        /// </summary>
+        public float BandMiddle = 0.49f;
 
-        /// <summary>...and the next stroke counts once it is back below this.</summary>
-        public float SwimDown = 0.58f;
+        /// <summary>...it is this thick, in units (a player far away moves less in the picture)...</summary>
+        public float BandUnits = 0.5f;
+
+        /// <summary>...but at least and at most this much of the picture's height.</summary>
+        public float BandLeast = 0.09f;
+
+        public float BandMost = 0.19f;
 
         /// <summary>The jump line: the middle of the head above it is a leap...</summary>
         public float JumpLine = 0.28f;
@@ -39,22 +50,25 @@ namespace BeADolphin.Vision
         public float JumpDown = 0.33f;
 
         /// <summary>
-        /// How fast the head goes up and down is the mean over this many seconds:
-        /// about one slow superman, so that it does not fall at the turns.
+        /// <see cref="HandMeter.HeadSpeed"/>, for the log only, is the mean over this many seconds.
         /// </summary>
-        public double EffortWindow = 2.5;
+        public double SpeedWindow = 2.5;
 
-        /// <summary>The height of the head at rest follows it this slowly (seconds)...</summary>
+        /// <summary>
+        /// The height of the head at rest, and how thick the band is, follow the head
+        /// this slowly (seconds). (Half a band above or below its rest, the tail is all
+        /// the way up or down.)
+        /// </summary>
         public double RestTime = 4.0;
 
-        /// <summary>...and this far above or below it (units) the tail is all the way up or down.</summary>
-        public float LiftFull = 0.35f;
+        /// <summary>Going through the band less often than this (times a second) is no effort...</summary>
+        public double PassesLeast = 0.25;
 
-        /// <summary>Moving slower than this (units per second) is lying still...</summary>
-        public float EffortLeast = 0.08f;
+        /// <summary>...and this often is the full effort: up and down in 2.5 seconds.</summary>
+        public double PassesFull = 0.8;
 
-        /// <summary>...and this fast is the full effort: 0.75 up and down in 2.5 seconds.</summary>
-        public float EffortFull = 0.6f;
+        /// <summary>The first time after a rest counts as if they came this often.</summary>
+        public double PassesFirst = 0.4;
 
         /// <summary>
         /// A hand steers once its middle is at most this far below the middle of
@@ -91,7 +105,12 @@ namespace BeADolphin.Vision
 
         public double Beta = 0.5;
 
-        /// <summary>The same for the height of the head, which is in picture heights (about 5 heads).</summary>
+        /// <summary>
+        /// The same for the height of the head, which is in picture heights (about 5 heads);
+        /// quicker, since the tail of the dolphin follows it.
+        /// </summary>
+        public double HeadMinCutoff = 3.0;
+
         public double HeadBeta = 2.5;
     }
 
@@ -274,11 +293,11 @@ namespace BeADolphin.Vision
     /// </summary>
     /// <remarks>
     /// <para>
-    /// The head swims: the faster it goes up and down, at whatever height, the
-    /// more <see cref="Effort"/> (as the hands in Ergo Chaos). Above the swim line
-    /// it is also a stroke (which catches, tags, says yes), above the jump line a
-    /// leap. The lines stand still in the picture, and the camera panel draws
-    /// them there: they are the very thresholds of the decision.
+    /// The head swims: the more often it goes all the way through the swim band, up
+    /// and down, the more <see cref="Effort"/>; a movement which turns back within the
+    /// band counts for nothing. Coming out above it is also a stroke (which catches,
+    /// tags), above the jump line a leap. The camera panel draws the band and the line:
+    /// they are the very thresholds of the decision.
     /// </para>
     /// <para>
     /// The hands steer: a hand at the height of the head tips the dolphin
@@ -300,6 +319,7 @@ namespace BeADolphin.Vision
         private readonly OneEuroFilter _rightFilter;
         private readonly OneEuroFilter _rollFilter;
         private readonly Queue<(double T, float Way)> _moves = new();
+        private readonly List<double> _passes = new();
         private float _restY = float.NaN;
         private float _lastHeadY = float.NaN;
         private double _lastHeadT = double.NaN;
@@ -315,7 +335,8 @@ namespace BeADolphin.Vision
         public HandMeter(HandSettings? settings = null)
         {
             Settings = settings ?? new HandSettings();
-            _headFilter = new OneEuroFilter(Settings.MinCutoff, Settings.HeadBeta);
+            Band = Settings.BandMost;
+            _headFilter = new OneEuroFilter(Settings.HeadMinCutoff, Settings.HeadBeta);
             _leftFilter = new OneEuroFilter(Settings.MinCutoff, Settings.Beta);
             _rightFilter = new OneEuroFilter(Settings.MinCutoff, Settings.Beta);
             _rollFilter = new OneEuroFilter(Settings.MinCutoff, Settings.Beta);
@@ -339,7 +360,16 @@ namespace BeADolphin.Vision
         /// <summary>How fast the head goes up and down, in units per second (a mean, see the settings).</summary>
         public float HeadSpeed { get; private set; }
 
-        /// <summary>How hard she swims, in [0, 1], by <see cref="HeadSpeed"/>.</summary>
+        /// <summary>How thick the swim band is, as a part of the picture's height.</summary>
+        public float Band { get; private set; }
+
+        /// <summary>The upper edge of the swim band, as a part of the picture's height (0 top).</summary>
+        public float BandTop => Settings.BandMiddle - 0.5f * Band;
+
+        /// <summary>The lower edge of the swim band.</summary>
+        public float BandBottom => Settings.BandMiddle + 0.5f * Band;
+
+        /// <summary>How hard she swims, in [0, 1]: how often the head goes through the band.</summary>
         public float Effort { get; private set; }
 
         /// <summary>
@@ -360,7 +390,7 @@ namespace BeADolphin.Vision
         /// <summary>Whether the right hand is at the height of the head (with hysteresis).</summary>
         public bool RightUp { get; private set; }
 
-        /// <summary>Whether the head is above the swim line now (with hysteresis).</summary>
+        /// <summary>Whether the head came out above the swim band, and is not yet back below it.</summary>
         public bool IsUp { get; private set; }
 
         /// <summary>Whether the head is above the jump line now (with hysteresis).</summary>
@@ -369,7 +399,7 @@ namespace BeADolphin.Vision
         /// <summary>How long the player has held the head up, in seconds; 0 when down.</summary>
         public double Hold { get; private set; }
 
-        /// <summary>How many strokes (the head above the swim line) were counted.</summary>
+        /// <summary>How many strokes (the head through the swim band, upwards) were counted.</summary>
         public int Strokes { get; private set; }
 
         /// <summary>How many jumps (the head above the jump line) were counted.</summary>
@@ -385,6 +415,8 @@ namespace BeADolphin.Vision
         {
             _heights.Clear();
             _moves.Clear();
+            _passes.Clear();
+            Band = Settings.BandMost;
             _lastHeadY = float.NaN;
             _lastHeadT = double.NaN;
             _restY = float.NaN;
@@ -474,16 +506,21 @@ namespace BeADolphin.Vision
             }
 
             HeadY = (float)_headFilter.Filter(t, _head.Value.CenterY / frameHeight);
-            if (!IsUp && HeadY <= s.SwimLine)
+            float band = Math.Clamp(s.BandUnits * Unit / frameHeight, s.BandLeast, s.BandMost);
+            double dt = double.IsNaN(_lastHeadT) ? 0.0 : t - _lastHeadT;
+            Band = float.IsNaN(_lastHeadY) ? band : Band + (band - Band) * (float)(1.0 - Math.Exp(-dt / s.RestTime));
+            if (!IsUp && HeadY <= BandTop)
             {
                 IsUp = true;
                 _upSince = t;
                 Strokes++;
+                _passes.Add(t);
             }
-            else if (IsUp && HeadY >= s.SwimDown)
+            else if (IsUp && HeadY >= BandBottom)
             {
                 IsUp = false;
                 _upSince = double.NaN;
+                _passes.Add(t);
             }
 
             if (!IsHigh && HeadY <= s.JumpLine)
@@ -497,7 +534,10 @@ namespace BeADolphin.Vision
             }
         }
 
-        /// <summary>Add how far the head moved since the last frame, and take the mean over the window.</summary>
+        /// <summary>
+        /// The effort by how often the head went through the band lately, and how long ago;
+        /// the lift; and the mean speed of the head over the window, for the log.
+        /// </summary>
         private void ObserveEffort(double t, int frameHeight)
         {
             var s = Settings;
@@ -517,12 +557,12 @@ namespace BeADolphin.Vision
                 _restY = float.IsNaN(_restY)
                     ? HeadY
                     : _restY + (HeadY - _restY) * (float)(1.0 - Math.Exp(-dt / s.RestTime));
-                HeadLift = Math.Clamp((_restY - HeadY) * frameHeight / Unit / s.LiftFull, -1f, 1f);
+                HeadLift = Math.Clamp((_restY - HeadY) / (0.5f * Band), -1f, 1f);
             }
 
             _lastHeadY = HeadY;
             _lastHeadT = t;
-            while (_moves.Count > 0 && t - _moves.Peek().T > s.EffortWindow)
+            while (_moves.Count > 0 && t - _moves.Peek().T > s.SpeedWindow)
             {
                 _moves.Dequeue();
             }
@@ -533,8 +573,34 @@ namespace BeADolphin.Vision
                 way += move.Way;
             }
 
-            HeadSpeed = way / (float)s.EffortWindow;
-            Effort = Math.Clamp((HeadSpeed - s.EffortLeast) / (s.EffortFull - s.EffortLeast), 0f, 1f);
+            HeadSpeed = way / (float)s.SpeedWindow;
+            Effort = ReadEffort(t);
+        }
+
+        private float ReadEffort(double t)
+        {
+            var s = Settings;
+            if (_passes.Count > 0 && t - _passes[^1] > 1.0 / s.PassesLeast)
+            {
+                _passes.Clear();
+            }
+
+            if (_passes.Count == 0)
+            {
+                return 0f;
+            }
+
+            // The mean of an up and a down, since one may be quicker than the other.
+            while (_passes.Count > 3)
+            {
+                _passes.RemoveAt(0);
+            }
+
+            double apart = _passes.Count < 2
+                ? 1.0 / s.PassesFirst
+                : (_passes[^1] - _passes[0]) / (_passes.Count - 1);
+            double often = 1.0 / Math.Max(Math.Max(apart, t - _passes[^1]), 0.01);
+            return (float)Math.Clamp((often - s.PassesLeast) / (s.PassesFull - s.PassesLeast), 0.0, 1.0);
         }
 
         private float Drop(double t, BoundingBox? hand, OneEuroFilter filter)

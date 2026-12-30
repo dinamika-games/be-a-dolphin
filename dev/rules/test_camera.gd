@@ -9,7 +9,9 @@ extends SceneTree
 ## block stands between it and Mira, it stays out over the water past the
 ## rocky shore, and it never jumps. Fails with a non-zero exit code.
 ##
-## Run: $GODOT --headless --path . --script dev/rules/test_camera.gd
+## Run: $GODOT --headless --path . --script dev/rules/test_camera.gd [-- --shard=i/n]
+## (every n-th swim from the i-th on, i from 0: all the shards side by side are
+## the whole test, which takes many minutes in one go).
 
 const DT := 1.0 / 30.0
 const SECONDS := 25.0
@@ -75,7 +77,17 @@ func _initialize() -> void:
     # How she swims: at the coast, away, along it either way; banks.
     var ways: Array[float] = [0.0, PI, PI * 0.5, -PI * 0.5, PI * 0.25, -PI * 0.75]
     var banks: Array[float] = [0.0, 0.4, -0.4, 1.0, -1.0, 2.0]
-    for k in starts.size():
+    var shard := 0
+    var shards := 1
+    for arg in OS.get_cmdline_user_args():
+        if arg.begins_with("--shard="):
+            var parts := arg.trim_prefix("--shard=").split("/")
+            shard = int(parts[0])
+            shards = maxi(int(parts[1]), 1)
+    for k in range(shard, starts.size(), shards):
+        if shards > 1:
+            # (Its own luck, whatever swims before it in this shard.)
+            rng.seed = 5 + k
         var start := starts[k]
         var to_coast := -region.away_from_coast(start)
         var swimmer := Swimmer.new()

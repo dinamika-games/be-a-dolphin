@@ -23,6 +23,8 @@ global uniform vec3 scene_light;
 
 const int SEGMENTS = 10;
 
+#include "res://scenes/sea/view/sea_fog.gdshaderinc"
+
 uniform sampler2D atlas : source_color, filter_linear_mipmap;
 uniform sampler2D sim : filter_nearest;
 uniform float chain_length[12];
@@ -107,14 +109,16 @@ void vertex() {
 }
 
 void fragment() {
+    vec3 world = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
     vec4 colour = texture(atlas, UV);
     float edge = 1.0 - abs(dot(normalize(NORMAL), VIEW));
     edge = edge * edge;
     vec3 seen = colour.rgb * 0.9 + glow * (edge * 0.45 + beat_here * 0.12);
     // The tips hang deeper: more of the sea between.
     ALBEDO = mix(seen, sea, veil + down * 0.25) * scene_light;
+    ALBEDO = sea_fog(ALBEDO, sea * scene_light, world, CAMERA_POSITION_WORLD);
     // The bell is clearer in the middle and brighter at the edges; the
     // tentacles fade out to their tips.
     ALPHA = clamp(colour.a * 0.85 + edge * 0.35, 0.0, 1.0) * (1.0 - down * down * 0.55)
-        * max(coverage, 0.12);
+        * max(coverage, 0.12) * sea_fog_there(world, CAMERA_POSITION_WORLD);
 }

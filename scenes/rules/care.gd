@@ -38,6 +38,14 @@ const CAUSES := {
 const TREAT_TIME := 9.0
 ## She floats this far out from the veterinarian's coast.
 const VET_OUT := 2.6
+## The stairs there reach this far in from the coast (the shortest, the middle
+## and the longest of Sights.STAIRS) and this far to each side (the widest), and
+## with all of this end they must lie this deep on the land (the shore is cut
+## back by 0.4 m for them: Islands._shore_mesh). Looked for within this many metres.
+const STAIRS_IN := [0.95, 1.4, 1.9]
+const STAIRS_SIDE := 1.35
+const ON_LAND := 0.5
+const STAIRS_WITHIN := 80
 ## After the veterinarian, nothing hurts her for this long, so that she can
 ## swim away (never from the veterinarian straight back to the veterinarian);
 ## and no weever lies this near where she is let go.
@@ -78,6 +86,9 @@ func _init(region: Region, places: Array[String]) -> void:
         var out := (region.place(place) - at).normalized()
         if out == Vector2.ZERO or region.coast_distance(at + out) < 0.0:
             out = region.away_from_coast(at)
+        var found := _beside(region, at, out)
+        at = found[0]
+        out = found[1]
         # Out on the water, off the land of the rules too (on its grid).
         var sea := at + out * VET_OUT
         for k in 12:
@@ -85,6 +96,55 @@ func _init(region: Region, places: Array[String]) -> void:
                 break
             sea += out * 0.5
         vets.append({"place": place, "coast": at, "out": out, "sea": sea})
+
+
+## Where the stairs of a veterinarian (Vets) stand on the coast with all of
+## their upper end, and the water before them is free: at `at`, facing `out`,
+## or else as near to it as there is such a place: [coast, out].
+static func _beside(region: Region, at: Vector2, out: Vector2) -> Array[Vector2]:
+    if _holds_stairs(region, at, out):
+        return [at, out]
+    for away in range(1, STAIRS_WITHIN):
+        for k in 16:
+            var on := region.coast_point(at + Vector2.from_angle(k * TAU / 16.0) * away)
+            if on == Vector2.INF:
+                continue
+            # Straight out from the coast, by how the distance from it grows.
+            var way := (
+                Vector2(
+                    (
+                        region.coast_distance(on + Vector2.RIGHT)
+                        - region.coast_distance(on + Vector2.LEFT)
+                    ),
+                    (
+                        region.coast_distance(on + Vector2.DOWN)
+                        - region.coast_distance(on + Vector2.UP)
+                    )
+                )
+                . normalized()
+            )
+            if way != Vector2.ZERO and _holds_stairs(region, on, way):
+                return [on, way]
+    return [at, out]
+
+
+static func _holds_stairs(region: Region, at: Vector2, out: Vector2) -> bool:
+    var sea := at + out * VET_OUT
+    if region.is_land(sea) or region.coast_distance(sea) < VET_OUT - 0.5:
+        return false
+    for inland: float in STAIRS_IN:
+        if not is_on_land(region, at - out * inland, out, STAIRS_SIDE):
+            return false
+    return true
+
+
+## Whether the upper end of stairs going down along `out` lies on the land: its
+## middle `top` and both its corners, `side` to each side.
+static func is_on_land(region: Region, top: Vector2, out: Vector2, side: float) -> bool:
+    for by: float in [-side, 0.0, side]:
+        if region.coast_distance(top + out.orthogonal() * by) > -ON_LAND:
+            return false
+    return true
 
 
 ## A bite or a sting hurts her (in `world`): she loses `amount` of her

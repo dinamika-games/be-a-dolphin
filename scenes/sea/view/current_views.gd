@@ -130,8 +130,9 @@ func _trail() -> CPUParticles3D:
     trail.initial_velocity_min = 0.3
     trail.initial_velocity_max = 1.2
     trail.gravity = Vector3(0.0, -0.8, 0.0)
-    trail.scale_amount_min = 0.6
-    trail.scale_amount_max = 1.4
+    # (Small: larger ones hid the dolphin.)
+    trail.scale_amount_min = 0.25
+    trail.scale_amount_max = 0.6
     var mesh := _bubble_mesh()
     (mesh.material as StandardMaterial3D).albedo_color = Color(0.85, 0.98, 1.0, 0.8)
     trail.mesh = mesh

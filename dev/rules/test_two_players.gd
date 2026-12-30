@@ -212,6 +212,14 @@ func _check_edge() -> void:
                     turned += 1
                     told = world.remark_text
                 farthest = maxf(farthest, world.game.outside(world, world.swimmer.position))
+            # The minute may end in the middle of another turn: she must be let
+            # go, well inside, before a turn may last no longer.
+            for k in int(TwoPlayerGame.TURN_LONGEST / DT) + 1:
+                if world.swimmer.turn_back_to == Vector2.INF:
+                    break
+                world.step(DT, 1 if k % 10 == 0 else 0, 0.0, false)
+                partner.swimmer.position = world.region.place(world.data.home)
+                farthest = maxf(farthest, world.game.outside(world, world.swimmer.position))
             _check(turned >= 1, "%s: Mira was not turned back towards %s" % [region, side])
             _check(farthest < 60.0, "%s: Mira got %.0f m past the edge" % [region, farthest])
             _check(
