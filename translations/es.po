@@ -34,8 +34,8 @@ msgstr "En la cueva oscura, levanta la cabeza por encima de la línea «Nadar»:
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/choice_step.gd
-msgid "Swim to them and stop. Lift one hand to pick an answer, then lift your head to say it."
-msgstr "Acércate nadando y para. Levanta una mano para elegir una respuesta y luego la cabeza para decirla."
+msgid "Swim to them and stop. Then lift the hand beside your answer, and keep it up."
+msgstr "Nada hasta allí y para. Luego levanta la mano del lado de tu respuesta y mantenla arriba."
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/collect_step.gd
@@ -1466,16 +1466,16 @@ msgid "For {name}: the second player picks"
 msgstr "Para {name}: elige el segundo jugador"
 
 #: scenes/sea/hud_talk.gd
-msgid "← lift your right hand"
-msgstr "← levanta la mano derecha"
+msgid "← lift your left hand"
+msgstr "← levanta la mano izquierda"
 
 #: scenes/sea/hud_talk.gd
-msgid "lift your left hand →"
-msgstr "levanta la mano izquierda →"
+msgid "lift your right hand →"
+msgstr "levanta la mano derecha →"
 
 #: scenes/sea/hud_talk.gd
-msgid "A superman says yes."
-msgstr "Un superman dice que sí."
+msgid "Keep your hand up until the card is full."
+msgstr "Mantén la mano arriba hasta que se llene la tarjeta."
 
 #: scenes/sea/hud_talk.gd
 msgid "A superman swims on."
@@ -9148,6 +9148,18 @@ msgstr "Vis y Biševo"
 #: data/regions/vis/region.tres
 msgid "The pod of the far islands"
 msgstr "La manada de las islas lejanas"
+
+#~ msgid "Swim to them and stop. Lift one hand to pick an answer, then lift your head to say it."
+#~ msgstr "Acércate nadando y para. Levanta una mano para elegir una respuesta y luego la cabeza para decirla."
+
+#~ msgid "← lift your right hand"
+#~ msgstr "← levanta la mano derecha"
+
+#~ msgid "lift your left hand →"
+#~ msgstr "levanta la mano izquierda →"
+
+#~ msgid "A superman says yes."
+#~ msgstr "Un superman dice que sí."
 
 #~ msgid "In the dark cave, lift both hands over the Swim line: you click, and the walls light up."
 #~ msgstr "En la cueva oscura, levanta las dos manos por encima de la línea «Nadar»: haces chasquidos y las paredes se iluminan."

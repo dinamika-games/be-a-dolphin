@@ -9,6 +9,9 @@ extends RefCounted
 ## catches and says yes, above the jump line a leap; a hand at the height of the
 ## head tips her over to the other side: the right hand up turns left.
 ##
+## While a question waits for an answer, a hand picks the answer on its own side (the
+## left hand the left one), and the head does not confirm it (Conversation).
+##
 ## Keyboard: Space (or Up) is a superman, held down it holds the superman at
 ## the top; Left and Right bank. With two players (DESIGN.md, section 10) the
 ## player on the left (player 0: the left half of the mirrored camera picture,
@@ -29,6 +32,8 @@ var _vision: Node = null
 ## Which player of the camera (0 or 1), and the prefixes of their keys.
 var _player := 0
 var _keys: Array = ALONE
+## Whether the hands answer a question now.
+var _answering := false
 
 
 ## The controls of one player alone, or of `player` (0 or 1) of `players`.
@@ -53,13 +58,17 @@ func on_input(event: InputEvent) -> void:
             _key_supermans += 1
 
 
-## How many supermans came since the last call.
-func take_supermans() -> int:
+## How many supermans came since the last call. While this player is asked
+## something in `talk`, only the keyboard's count (see `bank`, too).
+func take_supermans(talk: Conversation = null) -> int:
+    _answering = talk != null and talk.is_at_answers() and talk.for_partner == (_player == 1)
+    if _answering:
+        talk.by_hand = sees_player()
     var count := _key_supermans
     _key_supermans = 0
     if vision_running():
         var strokes := int(_vision.call("GetStrokes", _player))
-        if _vision_strokes >= 0:
+        if _vision_strokes >= 0 and not _answering:
             count += maxi(0, strokes - _vision_strokes)
         _vision_strokes = strokes
     return count
@@ -108,5 +117,7 @@ func bank() -> float:
     if absf(keys) > 0.0:
         return clampf(keys, -1.0, 1.0)
     if sees_player():
-        return float(_vision.call("GetBank", _player))
+        var steered := float(_vision.call("GetBank", _player))
+        # (The left hand turns right, but picks the left answer.)
+        return -steered if _answering else steered
     return 0.0

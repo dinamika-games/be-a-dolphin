@@ -34,8 +34,8 @@ msgstr "깜깜한 동굴에서 머리를 '헤엄' 선 위로 들면 딸깍 소�
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/choice_step.gd
-msgid "Swim to them and stop. Lift one hand to pick an answer, then lift your head to say it."
-msgstr "가까이 헤엄쳐 가서 멈춰요. 한 손을 들어 대답을 고르고, 머리를 들어 말해요."
+msgid "Swim to them and stop. Then lift the hand beside your answer, and keep it up."
+msgstr "가까이 헤엄쳐 가서 멈춰요. 그다음 대답이 있는 쪽 손을 들고 그대로 있어요."
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/collect_step.gd
@@ -1462,16 +1462,16 @@ msgid "For {name}: the second player picks"
 msgstr "{name}의 차례: 두 번째 플레이어가 골라요"
 
 #: scenes/sea/hud_talk.gd
-msgid "← lift your right hand"
-msgstr "← 오른손을 들어요"
+msgid "← lift your left hand"
+msgstr "← 왼손을 들어요"
 
 #: scenes/sea/hud_talk.gd
-msgid "lift your left hand →"
-msgstr "왼손을 들어요 →"
+msgid "lift your right hand →"
+msgstr "오른손을 들어요 →"
 
 #: scenes/sea/hud_talk.gd
-msgid "A superman says yes."
-msgstr "슈퍼맨 자세를 하면 '네'예요."
+msgid "Keep your hand up until the card is full."
+msgstr "카드가 가득 찰 때까지 손을 들고 있어요."
 
 #: scenes/sea/hud_talk.gd
 msgid "A superman swims on."
@@ -9144,6 +9144,18 @@ msgstr "비스와 비셰보"
 #: data/regions/vis/region.tres
 msgid "The pod of the far islands"
 msgstr "먼 섬 무리"
+
+#~ msgid "Swim to them and stop. Lift one hand to pick an answer, then lift your head to say it."
+#~ msgstr "가까이 헤엄쳐 가서 멈춰요. 한 손을 들어 대답을 고르고, 머리를 들어 말해요."
+
+#~ msgid "← lift your right hand"
+#~ msgstr "← 오른손을 들어요"
+
+#~ msgid "lift your left hand →"
+#~ msgstr "왼손을 들어요 →"
+
+#~ msgid "A superman says yes."
+#~ msgstr "슈퍼맨 자세를 하면 '네'예요."
 
 #~ msgid "In the dark cave, lift both hands over the Swim line: you click, and the walls light up."
 #~ msgstr "깜깜한 동굴에서 두 손을 '헤엄' 선 위로 들면 딸깍 소리가 나고 벽이 밝아져요."

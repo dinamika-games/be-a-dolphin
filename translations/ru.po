@@ -34,8 +34,8 @@ msgstr "В тёмной пещере подними голову выше лин
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/choice_step.gd
-msgid "Swim to them and stop. Lift one hand to pick an answer, then lift your head to say it."
-msgstr "Подплыви к ним и остановись. Подними одну руку, чтобы выбрать ответ, а потом голову, чтобы сказать его."
+msgid "Swim to them and stop. Then lift the hand beside your answer, and keep it up."
+msgstr "Подплыви к ним и остановись. Потом подними руку с той стороны, где твой ответ, и держи её."
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/collect_step.gd
@@ -1470,16 +1470,16 @@ msgid "For {name}: the second player picks"
 msgstr "Для игрока {name}: выбирает второй игрок"
 
 #: scenes/sea/hud_talk.gd
-msgid "← lift your right hand"
-msgstr "← подними правую руку"
+msgid "← lift your left hand"
+msgstr "← подними левую руку"
 
 #: scenes/sea/hud_talk.gd
-msgid "lift your left hand →"
-msgstr "подними левую руку →"
+msgid "lift your right hand →"
+msgstr "подними правую руку →"
 
 #: scenes/sea/hud_talk.gd
-msgid "A superman says yes."
-msgstr "«Лодочка» — это «да»."
+msgid "Keep your hand up until the card is full."
+msgstr "Держи руку поднятой, пока карточка не заполнится."
 
 #: scenes/sea/hud_talk.gd
 msgid "A superman swims on."
@@ -9152,6 +9152,18 @@ msgstr "Вис и Бишево"
 #: data/regions/vis/region.tres
 msgid "The pod of the far islands"
 msgstr "Стая дальних островов"
+
+#~ msgid "Swim to them and stop. Lift one hand to pick an answer, then lift your head to say it."
+#~ msgstr "Подплыви к ним и остановись. Подними одну руку, чтобы выбрать ответ, а потом голову, чтобы сказать его."
+
+#~ msgid "← lift your right hand"
+#~ msgstr "← подними правую руку"
+
+#~ msgid "lift your left hand →"
+#~ msgstr "подними левую руку →"
+
+#~ msgid "A superman says yes."
+#~ msgstr "«Лодочка» — это «да»."
 
 #~ msgid "In the dark cave, lift both hands over the Swim line: you click, and the walls light up."
 #~ msgstr "В тёмной пещере подними обе руки над линией «Плыви»: ты щёлкаешь, и стены светятся."

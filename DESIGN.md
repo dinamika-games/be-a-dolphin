@@ -182,7 +182,7 @@ As in *Baldur's Gate* or *Privateer*: a story mission says what to do and where 
 ### Where missions come from
 
 * **Characters with a mission** have a **shell above them** (a gold shell for a story mission, and for a mission the story waits for: after "Nona's whistle", those of the other pods, until each trusts Mira enough for "The great gathering"; a white one for an errand). Swimming up to them and stopping (no superman for 2 s) starts the conversation.
-* **The conversation** is a few short lines in bubbles, with two big answers to pick by lifting a hand, as in steering (the right hand picks the left one, the left hand the right one), and a superman to confirm: "I'll do it!" or "Not now". As in *Bird Dog*, the target is always said plainly ("Find Pipo out in the channel!"), and an arrow at the edge of the screen points to it.
+* **The conversation** is a few short lines in bubbles, with two big answers to pick by lifting the hand on the side of one (the left hand the left one) and keeping it up for five seconds, while the card fills up: "I'll do it!" or "Not now". As in *Bird Dog*, the target is always said plainly ("Find Pipo out in the channel!"), and an arrow at the edge of the screen points to it.
 * **Story missions** come in chapters and unlock by **reputation** (section 7): Nona does not send a calf to chase sharks. **Errands** come from anybody, at any time, and are short ("Bring me a mullet from the seagrass"; "Show the yellow boat where the shoal is").
 * Mira can carry **one story mission and two errands** at a time (while the story waits for a mission of another pod, that one takes the story's place). They are listed in the pod's book, one button away.
 
@@ -367,7 +367,7 @@ What follows holds for the two players' game as it held for the voyages of two b
 * **It steers more the higher it is**: from a quarter of a head below the middle of the head on, at 40 % of the full bank, to the full bank a quarter of a head above it. It stops once the hand is 0.45 of a head below.
 * **With both hands up, their tilt steers**, away from the higher one: from a roll of 0.15 on (the height difference of the hands over their distance), fully at 0.5. Both level go straight.
 * **A hand resting on the floor does nothing**, nor does one the camera does not see.
-* **In a conversation**, the hands pick an answer the same way: the right hand the left one, the left hand the right one; the head over the swim line confirms.
+* **In a conversation**, a hand picks the answer on its own side (the left hand the left one; not as in steering, since it points at a card): the card fills up while the hand is up, and is the answer after five seconds (`Conversation.HOLD`). The head does not confirm, so that no answer is given by accident; on the keyboard, Space does.
 * **Steering is the steady part of the exercise**: hunting, tag and the sharks all ask for turns to both sides, all the time.
 
 ### Menus and fallbacks

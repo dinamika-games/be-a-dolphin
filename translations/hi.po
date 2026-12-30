@@ -34,8 +34,8 @@ msgstr "अँधेरी गुफा में अपना सिर “त�
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/choice_step.gd
-msgid "Swim to them and stop. Lift one hand to pick an answer, then lift your head to say it."
-msgstr "उनके पास तैरो और रुक जाओ। जवाब चुनने के लिए एक हाथ उठाओ, फिर उसे कहने के लिए अपना सिर।"
+msgid "Swim to them and stop. Then lift the hand beside your answer, and keep it up."
+msgstr "उनके पास तैरकर रुको। फिर अपने जवाब की तरफ़ वाला हाथ उठाओ और उसे ऊपर ही रखो।"
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/collect_step.gd
@@ -1466,16 +1466,16 @@ msgid "For {name}: the second player picks"
 msgstr "{name} के लिए: दूसरा खिलाड़ी चुनता है"
 
 #: scenes/sea/hud_talk.gd
-msgid "← lift your right hand"
-msgstr "← अपना दायाँ हाथ उठाओ"
+msgid "← lift your left hand"
+msgstr "← अपना बायाँ हाथ उठाओ"
 
 #: scenes/sea/hud_talk.gd
-msgid "lift your left hand →"
-msgstr "अपना बायाँ हाथ उठाओ →"
+msgid "lift your right hand →"
+msgstr "अपना दायाँ हाथ उठाओ →"
 
 #: scenes/sea/hud_talk.gd
-msgid "A superman says yes."
-msgstr "सुपरमैन यानी हाँ।"
+msgid "Keep your hand up until the card is full."
+msgstr "कार्ड भरने तक हाथ ऊपर रखो।"
 
 #: scenes/sea/hud_talk.gd
 msgid "A superman swims on."
@@ -9148,6 +9148,18 @@ msgstr "विस और बिशेवो"
 #: data/regions/vis/region.tres
 msgid "The pod of the far islands"
 msgstr "दूर के टापुओं वाला झुंड"
+
+#~ msgid "Swim to them and stop. Lift one hand to pick an answer, then lift your head to say it."
+#~ msgstr "उनके पास तैरो और रुक जाओ। जवाब चुनने के लिए एक हाथ उठाओ, फिर उसे कहने के लिए अपना सिर।"
+
+#~ msgid "← lift your right hand"
+#~ msgstr "← अपना दायाँ हाथ उठाओ"
+
+#~ msgid "lift your left hand →"
+#~ msgstr "अपना बायाँ हाथ उठाओ →"
+
+#~ msgid "A superman says yes."
+#~ msgstr "सुपरमैन यानी हाँ।"
 
 #~ msgid "In the dark cave, lift both hands over the Swim line: you click, and the walls light up."
 #~ msgstr "अँधेरी गुफा में दोनों हाथ “तैरो” लाइन के ऊपर उठाओ: तुम क्लिक {you|करते|करती} हो, और दीवारें रोशन हो जाती हैं।"

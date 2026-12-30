@@ -34,8 +34,8 @@ msgstr "Në shpellën e errët, ngri kokën mbi vijën «Noto»: ti klikon dhe m
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/choice_step.gd
-msgid "Swim to them and stop. Lift one hand to pick an answer, then lift your head to say it."
-msgstr "Afrohu dhe ndalo. Ngri njërën dorë për të zgjedhur një përgjigje, pastaj ngri kokën për ta thënë."
+msgid "Swim to them and stop. Then lift the hand beside your answer, and keep it up."
+msgstr "Noto deri tek ata dhe ndalo. Pastaj ngri dorën në anën e përgjigjes sate dhe mbaje lart."
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/collect_step.gd
@@ -1466,16 +1466,16 @@ msgid "For {name}: the second player picks"
 msgstr "Për {name}: zgjedh lojtari i dytë"
 
 #: scenes/sea/hud_talk.gd
-msgid "← lift your right hand"
-msgstr "← ngri dorën e djathtë"
+msgid "← lift your left hand"
+msgstr "← ngri dorën e majtë"
 
 #: scenes/sea/hud_talk.gd
-msgid "lift your left hand →"
-msgstr "ngri dorën e majtë →"
+msgid "lift your right hand →"
+msgstr "ngri dorën e djathtë →"
 
 #: scenes/sea/hud_talk.gd
-msgid "A superman says yes."
-msgstr "Një superman do të thotë po."
+msgid "Keep your hand up until the card is full."
+msgstr "Mbaje dorën lart derisa karta të mbushet."
 
 #: scenes/sea/hud_talk.gd
 msgid "A superman swims on."
@@ -9148,6 +9148,18 @@ msgstr "Visi dhe Biševo"
 #: data/regions/vis/region.tres
 msgid "The pod of the far islands"
 msgstr "Tufa e ishujve të largët"
+
+#~ msgid "Swim to them and stop. Lift one hand to pick an answer, then lift your head to say it."
+#~ msgstr "Afrohu dhe ndalo. Ngri njërën dorë për të zgjedhur një përgjigje, pastaj ngri kokën për ta thënë."
+
+#~ msgid "← lift your right hand"
+#~ msgstr "← ngri dorën e djathtë"
+
+#~ msgid "lift your left hand →"
+#~ msgstr "ngri dorën e majtë →"
+
+#~ msgid "A superman says yes."
+#~ msgstr "Një superman do të thotë po."
 
 #~ msgid "In the dark cave, lift both hands over the Swim line: you click, and the walls light up."
 #~ msgstr "Në shpellën e errët, ngri të dyja duart mbi vijën «Noto»: ti klikon dhe muret ndriçohen."

@@ -34,8 +34,8 @@ msgstr "في الكهف المظلم، {you|ارفع|ارفعي} {you|رأسك|�
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/choice_step.gd
-msgid "Swim to them and stop. Lift one hand to pick an answer, then lift your head to say it."
-msgstr "{you|اسبح|اسبحي} إليهم {you|وتوقّف|وتوقّفي}. {you|ارفع|ارفعي} يدًا واحدة {you|لتختار|لتختاري} جوابًا، ثم {you|ارفع|ارفعي} {you|رأسك|رأسكِ} {you|لتقوله|لتقوليه}."
+msgid "Swim to them and stop. Then lift the hand beside your answer, and keep it up."
+msgstr "{you|اسبح|اسبحي} إليهم {you|وتوقّف|وتوقّفي}. ثم {you|ارفع|ارفعي} اليد التي بجانب {you|إجابتك|إجابتكِ} {you|وأبقِها|وأبقيها} مرفوعة."
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/collect_step.gd
@@ -1482,16 +1482,16 @@ msgid "For {name}: the second player picks"
 msgstr "لـ{name}: اللاعب الثاني يختار"
 
 #: scenes/sea/hud_talk.gd
-msgid "← lift your right hand"
-msgstr "← {you|ارفع|ارفعي} {you|يدك|يدكِ} اليمنى"
+msgid "← lift your left hand"
+msgstr "← {you|ارفع|ارفعي} {you|يدك|يدكِ} اليسرى"
 
 #: scenes/sea/hud_talk.gd
-msgid "lift your left hand →"
-msgstr "{you|ارفع|ارفعي} {you|يدك|يدكِ} اليسرى →"
+msgid "lift your right hand →"
+msgstr "{you|ارفع|ارفعي} {you|يدك|يدكِ} اليمنى →"
 
 #: scenes/sea/hud_talk.gd
-msgid "A superman says yes."
-msgstr "سوبرمان يعني نعم."
+msgid "Keep your hand up until the card is full."
+msgstr "{you|أبقِ|أبقي} {you|يدك|يدكِ} مرفوعة حتى تمتلئ البطاقة."
 
 #: scenes/sea/hud_talk.gd
 msgid "A superman swims on."
@@ -9164,6 +9164,18 @@ msgstr "فيس وبيشيفو"
 #: data/regions/vis/region.tres
 msgid "The pod of the far islands"
 msgstr "سرب الجزر البعيدة"
+
+#~ msgid "Swim to them and stop. Lift one hand to pick an answer, then lift your head to say it."
+#~ msgstr "{you|اسبح|اسبحي} إليهم {you|وتوقّف|وتوقّفي}. {you|ارفع|ارفعي} يدًا واحدة {you|لتختار|لتختاري} جوابًا، ثم {you|ارفع|ارفعي} {you|رأسك|رأسكِ} {you|لتقوله|لتقوليه}."
+
+#~ msgid "← lift your right hand"
+#~ msgstr "← {you|ارفع|ارفعي} {you|يدك|يدكِ} اليمنى"
+
+#~ msgid "lift your left hand →"
+#~ msgstr "{you|ارفع|ارفعي} {you|يدك|يدكِ} اليسرى →"
+
+#~ msgid "A superman says yes."
+#~ msgstr "سوبرمان يعني نعم."
 
 #~ msgid "In the dark cave, lift both hands over the Swim line: you click, and the walls light up."
 #~ msgstr "في الكهف المظلم، {you|ارفع|ارفعي} كلتا {you|يديك|يديكِ} فوق خط «سباحة»: {you|تطلق|تطلقين} نقرات، فتضيء الجدران."

@@ -395,7 +395,7 @@ func _process(delta: float) -> void:
     if _unsaved >= SAVE_EVERY:
         save_voyage()
     var dt := minf(delta, 0.1)
-    var supermans := controls.take_supermans()
+    var supermans := controls.take_supermans(world.conversation)
     var bank := controls.bank()
     var holding := controls.holding()
     if bot != null:

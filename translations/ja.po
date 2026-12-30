@@ -34,8 +34,8 @@ msgstr "まっくらなどうくつで、あたまを「およぐ」ラインの
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/choice_step.gd
-msgid "Swim to them and stop. Lift one hand to pick an answer, then lift your head to say it."
-msgstr "そばまで泳いで、止まろう。かた手を上げてこたえをえらび、あたまを上げて言おう。"
+msgid "Swim to them and stop. Then lift the hand beside your answer, and keep it up."
+msgstr "近くまで泳いで、止まろう。それから、こたえと同じがわの手を上げて、そのままにしよう。"
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/collect_step.gd
@@ -1462,16 +1462,16 @@ msgid "For {name}: the second player picks"
 msgstr "{name}のために：2人めのプレイヤーがえらぶよ"
 
 #: scenes/sea/hud_talk.gd
-msgid "← lift your right hand"
-msgstr "← 右手を上げる"
+msgid "← lift your left hand"
+msgstr "← 左手を上げる"
 
 #: scenes/sea/hud_talk.gd
-msgid "lift your left hand →"
-msgstr "左手を上げる →"
+msgid "lift your right hand →"
+msgstr "右手を上げる →"
 
 #: scenes/sea/hud_talk.gd
-msgid "A superman says yes."
-msgstr "スーパーマンで「はい」。"
+msgid "Keep your hand up until the card is full."
+msgstr "カードがいっぱいになるまで、手を上げたままにしよう。"
 
 #: scenes/sea/hud_talk.gd
 msgid "A superman swims on."
@@ -9144,6 +9144,18 @@ msgstr "ヴィスとビシェヴォ"
 #: data/regions/vis/region.tres
 msgid "The pod of the far islands"
 msgstr "遠くの島々のむれ"
+
+#~ msgid "Swim to them and stop. Lift one hand to pick an answer, then lift your head to say it."
+#~ msgstr "そばまで泳いで、止まろう。かた手を上げてこたえをえらび、あたまを上げて言おう。"
+
+#~ msgid "← lift your right hand"
+#~ msgstr "← 右手を上げる"
+
+#~ msgid "lift your left hand →"
+#~ msgstr "左手を上げる →"
+
+#~ msgid "A superman says yes."
+#~ msgstr "スーパーマンで「はい」。"
 
 #~ msgid "In the dark cave, lift both hands over the Swim line: you click, and the walls light up."
 #~ msgstr "まっくらなどうくつで、りょう手を「およぐ」ラインの上に上げると、カチカチ音が出て、かべが光るよ。"

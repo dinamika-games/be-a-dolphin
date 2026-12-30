@@ -34,8 +34,8 @@ msgstr "In der dunklen Höhle heb den Kopf über die Linie „Schwimmen“: Du k
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/choice_step.gd
-msgid "Swim to them and stop. Lift one hand to pick an answer, then lift your head to say it."
-msgstr "Schwimm zu ihnen und halt an. Heb eine Hand, um eine Antwort zu wählen, dann den Kopf, um sie zu sagen."
+msgid "Swim to them and stop. Then lift the hand beside your answer, and keep it up."
+msgstr "Schwimm hin und halt an. Dann heb die Hand auf der Seite deiner Antwort und halt sie oben."
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/collect_step.gd
@@ -1466,16 +1466,16 @@ msgid "For {name}: the second player picks"
 msgstr "Für {name}: Der zweite Spieler wählt"
 
 #: scenes/sea/hud_talk.gd
-msgid "← lift your right hand"
-msgstr "← rechte Hand heben"
+msgid "← lift your left hand"
+msgstr "← linke Hand heben"
 
 #: scenes/sea/hud_talk.gd
-msgid "lift your left hand →"
-msgstr "linke Hand heben →"
+msgid "lift your right hand →"
+msgstr "rechte Hand heben →"
 
 #: scenes/sea/hud_talk.gd
-msgid "A superman says yes."
-msgstr "Ein Superman heißt Ja."
+msgid "Keep your hand up until the card is full."
+msgstr "Halt die Hand oben, bis die Karte voll ist."
 
 #: scenes/sea/hud_talk.gd
 msgid "A superman swims on."
@@ -9148,6 +9148,18 @@ msgstr "Vis und Biševo"
 #: data/regions/vis/region.tres
 msgid "The pod of the far islands"
 msgstr "Die Gruppe der fernen Inseln"
+
+#~ msgid "Swim to them and stop. Lift one hand to pick an answer, then lift your head to say it."
+#~ msgstr "Schwimm zu ihnen und halt an. Heb eine Hand, um eine Antwort zu wählen, dann den Kopf, um sie zu sagen."
+
+#~ msgid "← lift your right hand"
+#~ msgstr "← rechte Hand heben"
+
+#~ msgid "lift your left hand →"
+#~ msgstr "linke Hand heben →"
+
+#~ msgid "A superman says yes."
+#~ msgstr "Ein Superman heißt Ja."
 
 #~ msgid "In the dark cave, lift both hands over the Swim line: you click, and the walls light up."
 #~ msgstr "In der dunklen Höhle heb beide Hände über die Linie „Schwimmen“: Du klickst, und die Wände leuchten auf."

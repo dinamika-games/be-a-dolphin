@@ -6,6 +6,9 @@ extends RefCounted
 ## in passing and the toasts. Every text in its box, whole (TextFit): a longer
 ## one is drawn smaller, and if it still needs more room, its card grows.
 
+## The part of an answer already filled by the hand held up.
+const FILLED := Color(0.55, 0.88, 0.5)
+
 
 static func draw_conversation(hud: Hud, talk: Conversation) -> void:
     var rect := Hud.TALK
@@ -43,7 +46,7 @@ static func draw_conversation(hud: Hud, talk: Conversation) -> void:
             rect.position + Vector2(24, 50), talk.line(), TextFit.TALK_LINE, laid, Hud.INK
         )
         return
-    # The answers: bank to pick, a superman to confirm.
+    # The answers: a hand held up fills the one on its side.
     var drop := 0.0
     if talk.purpose == "pick":
         var question := talk.lines[talk.lines.size() - 1]
@@ -61,8 +64,14 @@ static func draw_conversation(hud: Hud, talk: Conversation) -> void:
     var cards := HudLayout.answer_cards(drop)
     for k in 2:
         var card := cards[k]
-        var chosen := talk.selected == k
+        # (With the hands, none is lit before a hand is up.)
+        var full := talk.filled(k)
+        var chosen := talk.selected == k and (full > 0.0 or not talk.by_hand)
         hud.draw_rect(card, Hud.PAPER if chosen else Color(0.85, 0.85, 0.82, 0.8))
+        if full > 0.0:
+            var part := Rect2(card.position, Vector2(card.size.x * full, card.size.y))
+            hud.draw_rect(part, FILLED)
+            hud.draw_rect(Rect2(part.end.x - 3.0, card.position.y, 6.0, card.size.y), Hud.GOLD)
         hud.draw_rect(card, Hud.GOLD if chosen else frame, false, 8.0 if chosen else 3.0)
         var answer := talk.answers[k]
         var text := hud.tr(Hud.STEP_LINES.get(answer, answer))
@@ -75,14 +84,14 @@ static func draw_conversation(hud: Hud, talk: Conversation) -> void:
         )
         hud.write_fit(
             card.position + Vector2(0, card.size.y + 36),
-            hud.tr("← lift your right hand") if k == 0 else hud.tr("lift your left hand →"),
+            hud.tr("← lift your left hand") if k == 0 else hud.tr("lift your right hand →"),
             TextFit.ELBOW,
             Color.WHITE,
             HORIZONTAL_ALIGNMENT_CENTER
         )
     hud.write_fit(
         rect.position + Vector2(0, 360 + drop),
-        hud.tr("A superman says yes."),
+        hud.tr("Keep your hand up until the card is full."),
         TextFit.TALK_HINT,
         Hud.GOLD,
         HORIZONTAL_ALIGNMENT_CENTER

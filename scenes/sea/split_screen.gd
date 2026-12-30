@@ -87,7 +87,7 @@ func step(dt: float) -> void:
     partner.step(
         _sea.world,
         dt,
-        controls.take_supermans(),
+        controls.take_supermans(_sea.world.conversation),
         controls.bank(),
         controls.holding(),
         controls.take_jumps()

@@ -3,12 +3,19 @@ extends RefCounted
 
 ## A conversation (DESIGN.md, section 5): a few short lines in bubbles, each
 ## shown for a while (a superman goes on sooner), and maybe two answers at the
-## end, picked by banking left or right and confirmed with a superman.
+## end: the player holds up the hand on the side of one, which fills up, and
+## is the answer once it is full (HOLD). On the keyboard, a superman (Space)
+## confirms at once.
 
 ## A line shows at least this long, and goes on by itself after its reading time.
 const SETTLE := 1.0
 const READ_BASE := 2.2
 const READ_PER_CHARACTER := 0.055
+## An answer is given after the hand was up on its side for so long (seconds)...
+const HOLD := 5.0
+## ...and empties this much faster than it fills while no hand is up, so that a
+## hand lost for a moment does not start over.
+const EMPTIES := 2.0
 
 ## Who speaks: a character id ("" for the narrator), and their name.
 var speaker := ""
@@ -20,6 +27,10 @@ var answers := PackedStringArray()
 ## The answer chosen now (0 left, 1 right), and the one confirmed (-1 none yet).
 var selected := 1
 var chosen := -1
+## For how long the hand of the answer selected has been up (seconds).
+var held := 0.0
+## Whether the player answers with the hands (the camera sees them).
+var by_hand := false
 ## What the game does when it is over: "offer" (a mission), "lines", "pick" (a
 ## step of experience), "choice" (a choice of a mission under way: ChoiceStep).
 var purpose := "lines"
@@ -58,9 +69,20 @@ func step(dt: float, supermans: int, bank: float) -> void:
         return
     if answers.is_empty():
         return
-    if bank < -0.3:
-        selected = 0
-    elif bank > 0.3:
-        selected = 1
+    var side := 0 if bank < -0.3 else (1 if bank > 0.3 else -1)
+    if side < 0 or time <= SETTLE:
+        held = maxf(0.0, held - EMPTIES * dt)
+    else:
+        if side != selected:
+            held = 0.0
+        selected = side
+        held += dt
+        if held >= HOLD:
+            chosen = selected
     if supermans > 0 and time > SETTLE:
         chosen = selected
+
+
+## How full the card of an answer is, in [0, 1].
+func filled(answer: int) -> float:
+    return clampf(held / HOLD, 0.0, 1.0) if answer == selected else 0.0

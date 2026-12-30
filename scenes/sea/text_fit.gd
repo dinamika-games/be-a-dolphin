@@ -56,7 +56,7 @@ const ANSWER := {
 const ELBOW := {
     "size": 22, "smallest": 16, "width": (HudLayout.TALK.size.x - HudLayout.CARD_GAP) * 0.5
 }
-## Under the cards ("A superman says yes.") and over the partner's cards.
+## Under the cards ("Keep your hand up...") and over the partner's cards.
 const TALK_HINT := {"size": 28, "smallest": 18, "width": HudLayout.TALK.size.x}
 ## The break after a night with the pod: its line beside the sun.
 const BREAK := {

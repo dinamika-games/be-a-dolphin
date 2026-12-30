@@ -406,6 +406,13 @@ def boats(args: argparse.Namespace) -> bool:
     )
 
 
+def answers(args: argparse.Namespace) -> bool:
+    # A hand held up for five seconds gives the answer on its own side.
+    return run_and_show(
+        [args.godot, "--headless", "--path", ".", "--script", "dev/rules/test_answers.gd"]
+    )
+
+
 def next_up(args: argparse.Namespace) -> bool:
     # With no mission running, the screen leads to whoever has something for
     # Mira, or to the fish.
@@ -717,6 +724,7 @@ STEPS: Dict[str, Callable[[argparse.Namespace], bool]] = {
     "shy": shy,
     "caves": caves,
     "boats": boats,
+    "answers": answers,
     "next_up": next_up,
     "weather": weather,
     "harbour": harbour,

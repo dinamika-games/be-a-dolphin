@@ -33,7 +33,7 @@ msgstr ""
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/choice_step.gd
-msgid "Swim to them and stop. Lift one hand to pick an answer, then lift your head to say it."
+msgid "Swim to them and stop. Then lift the hand beside your answer, and keep it up."
 msgstr ""
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
@@ -1465,15 +1465,15 @@ msgid "For {name}: the second player picks"
 msgstr ""
 
 #: scenes/sea/hud_talk.gd
-msgid "← lift your right hand"
+msgid "← lift your left hand"
 msgstr ""
 
 #: scenes/sea/hud_talk.gd
-msgid "lift your left hand →"
+msgid "lift your right hand →"
 msgstr ""
 
 #: scenes/sea/hud_talk.gd
-msgid "A superman says yes."
+msgid "Keep your hand up until the card is full."
 msgstr ""
 
 #: scenes/sea/hud_talk.gd

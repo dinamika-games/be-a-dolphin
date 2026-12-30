@@ -34,8 +34,8 @@ msgstr "在黑黑的洞里，把头抬过“游泳”线：你会发出咔嗒声
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/choice_step.gd
-msgid "Swim to them and stop. Lift one hand to pick an answer, then lift your head to say it."
-msgstr "游过去，停在旁边。举起一只手选一个回答，再抬起头把它说出来。"
+msgid "Swim to them and stop. Then lift the hand beside your answer, and keep it up."
+msgstr "游到他们身边停下。然后举起答案那一边的手，一直举着。"
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/collect_step.gd
@@ -1462,16 +1462,16 @@ msgid "For {name}: the second player picks"
 msgstr "给{name}的：第二个玩家来选"
 
 #: scenes/sea/hud_talk.gd
-msgid "← lift your right hand"
-msgstr "← 举起右手"
+msgid "← lift your left hand"
+msgstr "← 举起左手"
 
 #: scenes/sea/hud_talk.gd
-msgid "lift your left hand →"
-msgstr "举起左手 →"
+msgid "lift your right hand →"
+msgstr "举起右手 →"
 
 #: scenes/sea/hud_talk.gd
-msgid "A superman says yes."
-msgstr "做小燕飞表示“好”。"
+msgid "Keep your hand up until the card is full."
+msgstr "把手一直举着，直到卡片填满。"
 
 #: scenes/sea/hud_talk.gd
 msgid "A superman swims on."
@@ -9144,6 +9144,18 @@ msgstr "维斯和比舍沃"
 #: data/regions/vis/region.tres
 msgid "The pod of the far islands"
 msgstr "远方岛屿的海豚群"
+
+#~ msgid "Swim to them and stop. Lift one hand to pick an answer, then lift your head to say it."
+#~ msgstr "游过去，停在旁边。举起一只手选一个回答，再抬起头把它说出来。"
+
+#~ msgid "← lift your right hand"
+#~ msgstr "← 举起右手"
+
+#~ msgid "lift your left hand →"
+#~ msgstr "举起左手 →"
+
+#~ msgid "A superman says yes."
+#~ msgstr "做小燕飞表示“好”。"
 
 #~ msgid "In the dark cave, lift both hands over the Swim line: you click, and the walls light up."
 #~ msgstr "在黑黑的洞里，把双手举过“游泳”线：你会发出咔嗒声，洞壁就亮起来了。"

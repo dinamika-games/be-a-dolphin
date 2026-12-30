@@ -34,8 +34,8 @@ msgstr "Karanlık mağarada başını “Yüz” çizgisinin üstüne kaldır: t
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/choice_step.gd
-msgid "Swim to them and stop. Lift one hand to pick an answer, then lift your head to say it."
-msgstr "Onlara yüz ve dur. Bir cevap seçmek için bir elini kaldır, söylemek için de başını kaldır."
+msgid "Swim to them and stop. Then lift the hand beside your answer, and keep it up."
+msgstr "Yanlarına yüz ve dur. Sonra cevabının tarafındaki elini kaldır ve yukarıda tut."
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/collect_step.gd
@@ -1466,16 +1466,16 @@ msgid "For {name}: the second player picks"
 msgstr "{name} için: ikinci oyuncu seçiyor"
 
 #: scenes/sea/hud_talk.gd
-msgid "← lift your right hand"
-msgstr "← sağ elini kaldır"
+msgid "← lift your left hand"
+msgstr "← sol elini kaldır"
 
 #: scenes/sea/hud_talk.gd
-msgid "lift your left hand →"
-msgstr "sol elini kaldır →"
+msgid "lift your right hand →"
+msgstr "sağ elini kaldır →"
 
 #: scenes/sea/hud_talk.gd
-msgid "A superman says yes."
-msgstr "Süpermen yap: evet."
+msgid "Keep your hand up until the card is full."
+msgstr "Kart dolana kadar elini yukarıda tut."
 
 #: scenes/sea/hud_talk.gd
 msgid "A superman swims on."
@@ -9148,6 +9148,18 @@ msgstr "Vis ve Biševo"
 #: data/regions/vis/region.tres
 msgid "The pod of the far islands"
 msgstr "Uzak adalar sürüsü"
+
+#~ msgid "Swim to them and stop. Lift one hand to pick an answer, then lift your head to say it."
+#~ msgstr "Onlara yüz ve dur. Bir cevap seçmek için bir elini kaldır, söylemek için de başını kaldır."
+
+#~ msgid "← lift your right hand"
+#~ msgstr "← sağ elini kaldır"
+
+#~ msgid "lift your left hand →"
+#~ msgstr "sol elini kaldır →"
+
+#~ msgid "A superman says yes."
+#~ msgstr "Süpermen yap: evet."
 
 #~ msgid "In the dark cave, lift both hands over the Swim line: you click, and the walls light up."
 #~ msgstr "Karanlık mağarada iki elini “Yüz” çizgisinin üstüne kaldır: tıklarsın ve duvarlar aydınlanır."
