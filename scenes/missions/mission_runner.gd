@@ -4,7 +4,8 @@ extends RefCounted
 ## Runs the missions (DESIGN.md, section 5) and knows none of them: which
 ## mission each character offers now, the story mission and the errands under
 ## way, their steps, and what they earn. Mira carries one story mission and
-## two errands at a time. The missions of the other pods (Pods) are taken as
+## two errands at a time; while the story waits for another mission, that one
+## takes the story's place (Pods.lead_to_story). The missions of the other pods (Pods) are taken as
 ## errands, but come one after the other, and open by her standing with them.
 ## The choices Mira made (ChoiceStep) are flags, which open some missions and
 ## close others (Mission.requires_flags, Mission.excludes_flags).
@@ -156,28 +157,35 @@ func offer_from(character: String, reputation_step: int) -> Mission:
             and next.giver == character
             and reputation_step >= next.reputation
             and (next.after == "" or is_done(next.after))
+            and not _needs_somebody_busy(next)
         ):
             return next
-    if errands.size() >= MOST_ERRANDS:
+    # What the story waits for takes the story's empty place, beside two errands:
+    # with two small errands under way, every gold shell went out once.
+    var is_full := errands.size() >= MOST_ERRANDS
+    if is_full and (story != null or errands.size() > MOST_ERRANDS):
         return null
     for mission: Mission in _offered_by.get(character, []):
         if (
             reputation_step >= mission.reputation
             and _is_open(mission, reputation_step)
             and not _is_running(mission)
+            and not _needs_somebody_busy(mission)
             and float(resting.get(mission.id, 0.0)) <= 0.0
             and (mission.again_after > 0.0 or not is_done(mission.id))
+            and (not is_full or Pods.lead_to_story(self, mission))
         ):
             return mission
     return null
 
 
-## The shell above a character: "story", "errand" or "".
+## The shell above a character: "story" (a story mission, or one the story waits
+## for: Pods.lead_to_story), "errand" or "".
 func shell_of(character: String, reputation_step: int) -> String:
     var offer := offer_from(character, reputation_step)
     if offer == null:
         return ""
-    return "story" if offer.story else "errand"
+    return "story" if offer.story or Pods.lead_to_story(self, offer) else "errand"
 
 
 func accept(mission: Mission, world: World) -> void:
@@ -189,6 +197,9 @@ func accept(mission: Mission, world: World) -> void:
         resting[other] = maxf(float(resting.get(other, 0.0)), RIVAL_REST)
     if mission.story:
         story = run
+    elif Pods.lead_to_story(self, mission):
+        # The arrow points there before the small errands, as to the story.
+        errands.push_front(run)
     else:
         errands.append(run)
     _begin(run, world)
@@ -323,6 +334,25 @@ func _is_running(mission: Mission) -> bool:
     return false
 
 
+## Whether the mission moves somebody whom a mission under way moves already
+## (MissionStep.moves). The falkuša of Komiža, led to Palagruža by the story,
+## once offered her regatta on the way: she sailed off to Brusnik, waited there
+## for Mira, and neither mission ever ended.
+func _needs_somebody_busy(mission: Mission) -> bool:
+    for run in runs():
+        for id in _moved_by(run.mission):
+            if _moved_by(mission).has(id):
+                return true
+    return false
+
+
+static func _moved_by(mission: Mission) -> Array[String]:
+    var result: Array[String] = []
+    for one in mission.steps:
+        result.append_array(one.moves())
+    return result
+
+
 func _begin(run: MissionRun, world: World) -> void:
     run.state = run.current().new_state() if run.current() != null else StepState.new()
     # A step of another region begins there, after the journey (Journey).
@@ -387,5 +417,7 @@ func from_dict(data: Dictionary, world: World) -> void:
         flags.append(str(flag))
     for id: Variant in data.get("running", []):
         var mission := by_id(str(id))
-        if mission != null:
+        # (A game saved while two missions shared somebody goes on with the
+        # story; the errand is offered again after it.)
+        if mission != null and not _needs_somebody_busy(mission):
             accept(mission, world)

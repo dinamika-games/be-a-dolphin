@@ -111,6 +111,10 @@ func _play(data: RegionData, name: String, steps: Array[MissionStep], beside: St
     world.talk.queue.clear()
     world.conversation = null
     world.reputation.points = Reputation.STARTS[4]
+    # As fast as she is by then: at level 1 she hardly catches up with a ferry,
+    # which no mission asks of her so early.
+    while world.experience.level < 4:
+        world.experience.add(20)
     # No child falls off a sailing boat by itself meanwhile.
     world.boats.next_rescue = 1.0e9
     if beside != "":

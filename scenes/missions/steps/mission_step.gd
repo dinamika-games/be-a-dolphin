@@ -27,6 +27,13 @@ func begin(_world: World, _run: MissionRun) -> void:
     pass
 
 
+## Whom the step moves or leads (character ids): two missions under way never
+## share one of them (MissionRunner.offer_from), or each would send them
+## elsewhere and neither would end.
+func moves() -> Array[String]:
+    return []
+
+
 ## Returns true when the step is done.
 func update(_world: World, _run: MissionRun, _dt: float) -> bool:
     return true

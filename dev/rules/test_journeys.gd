@@ -56,6 +56,19 @@ func _initialize() -> void:
     world.carrying = ""
     _check(world.target().distance_to(exit) < 1.0, "no way to the route without the treasure")
 
+    # She has just arrived by this very route (blown back by a chase): the
+    # arrow holds her at its start, so the journey is due after a moment.
+    world.swimmer.position = exit
+    world.set_meta("journey_armed", {})
+    world.set_meta("arrived_at", world.time)
+    _check(Journey.due(world) == "", "a journey due at once on arriving")
+    world.time += Journey.STAY + 1.0
+    _check(Journey.due(world) == "istria", "the arrow holds her on the route, and none is due")
+    runner.errands.clear()
+    _check(Journey.due(world) == "", "a journey due that no mission sends her on")
+    runner.errands.append(run)
+    world.remove_meta("arrived_at")
+
     # Kora lives elsewhere now (a mission moved her home): kept over the journeys.
     var kora := world.character("kora")
     kora.home = world.region.place("cikat")

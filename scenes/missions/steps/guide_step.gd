@@ -51,6 +51,10 @@ func begin(world: World, run: MissionRun) -> void:
         who.mode = Creature.Mode.CIRCLE
 
 
+func moves() -> Array[String]:
+    return companions
+
+
 func update(world: World, run: MissionRun, _dt: float) -> bool:
     if not _state(run).gathered:
         for id in companions:

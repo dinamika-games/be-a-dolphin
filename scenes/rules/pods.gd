@@ -120,6 +120,32 @@ func all_at_least(needed: int) -> bool:
     return true
 
 
+## Whether the next story mission waits for this one: "News from the south"
+## waits for the great gathering, and that for the trust of every pod, so for
+## the numbered missions of each pod that does not trust Mira enough yet.
+## (With the white shell of any errand, nothing said that the story went on
+## there; the bot did small errands for an hour and a half instead.)
+static func lead_to_story(runner: MissionRunner, offer: Mission) -> bool:
+    var next := runner.next_story()
+    if next == null or offer.story:
+        return false
+    var id := next.after
+    while id != "" and not runner.is_done(id):
+        var before := runner.by_id(id)
+        if before == null:
+            return false
+        if offer == before:
+            return true
+        if offer.number > 0 and offer.pod != "" and before.pod != "":
+            if offer.pod == before.pod and offer.number < before.number:
+                return true
+            if before.pod == "all" and offer.pod != "all" and runner.pods != null:
+                if runner.pods.step(offer.pod) < before.standing:
+                    return true
+        id = before.after
+    return false
+
+
 ## What a mission of a pod earns: its points go to that pod (to every pod for
 ## "all", and the pods make peace), the experience to Mira, and half the points
 ## to her reputation (her own pod is proud of the peacemaker).

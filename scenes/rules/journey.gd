@@ -18,6 +18,10 @@ extends RefCounted
 ## arriving).
 const REACH := 30.0
 const LEAVE := 80.0
+## But when the missions send her back on the very route she has just arrived
+## by, she need not leave it first, only stay this long (seconds): the arrow
+## holds her at its start, and no journey ever began.
+const STAY := 10.0
 ## The title of each region's route, for the screen.
 # i18n: %s is the name of a region
 const ROUTE_TITLE := "The old route to %s"
@@ -46,14 +50,26 @@ static func due(world: World) -> String:
         var d := world.swimmer.position.distance_to(world.region.place(place))
         if d > LEAVE:
             armed[other] = true
-        elif d < REACH and armed.get(other, false) and _is_open(world, other):
-            result = other
+        elif d < REACH and _is_open(world, other):
+            if armed.get(other, false) or _is_sent_back(world, world.region.place(place)):
+                result = other
     world.set_meta("journey_armed", armed)
     return result
 
 
 static func _is_open(world: World, region_id: String) -> bool:
     return Regions.open(world.runner).has(region_id)
+
+
+## Whether the missions send Mira to the route starting at `start`, some time
+## after she arrived in this region.
+static func _is_sent_back(world: World, start: Vector2) -> bool:
+    if world.time - float(world.get_meta("arrived_at", -INF)) < STAY:
+        return false
+    var sent := story_exit(world)
+    if is_pointed_to(world):
+        sent = world.runner.target(world)
+    return sent.distance_to(start) < 1.0
 
 
 ## Whether the missions point to a journey: the step the arrow follows
@@ -135,6 +151,7 @@ static func arrive(journey: Dictionary, missions: Array[Mission]) -> World:
         if index > 0 and index < run.steps.size():
             world.runner.restart_at(run, index, world)
     world.set_meta("journey_armed", {})
+    world.set_meta("arrived_at", world.time)
     world.event("arrived", {"region": world.data.id, "title": world.data.title})
     return world
 

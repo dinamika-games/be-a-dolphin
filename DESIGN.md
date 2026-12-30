@@ -181,10 +181,10 @@ As in *Baldur's Gate* or *Privateer*: a story mission says what to do and where 
 
 ### Where missions come from
 
-* **Characters with a mission** have a **shell above them** (a gold shell for a story mission, a white one for an errand). Swimming up to them and stopping (no superman for 2 s) starts the conversation.
+* **Characters with a mission** have a **shell above them** (a gold shell for a story mission, and for a mission the story waits for: after "Nona's whistle", those of the other pods, until each trusts Mira enough for "The great gathering"; a white one for an errand). Swimming up to them and stopping (no superman for 2 s) starts the conversation.
 * **The conversation** is a few short lines in bubbles, with two big answers to pick by lifting a hand, as in steering (the right hand picks the left one, the left hand the right one), and a superman to confirm: "I'll do it!" or "Not now". As in *Bird Dog*, the target is always said plainly ("Find Pipo out in the channel!"), and an arrow at the edge of the screen points to it.
 * **Story missions** come in chapters and unlock by **reputation** (section 7): Nona does not send a calf to chase sharks. **Errands** come from anybody, at any time, and are short ("Bring me a mullet from the seagrass"; "Show the yellow boat where the shoal is").
-* Mira can carry **one story mission and two errands** at a time. They are listed in the pod's book, one button away.
+* Mira can carry **one story mission and two errands** at a time (while the story waits for a mission of another pod, that one takes the story's place). They are listed in the pod's book, one button away.
 
 ### Kinds of missions
 

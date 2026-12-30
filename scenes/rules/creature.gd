@@ -71,7 +71,7 @@ var route := PackedVector2Array()
 var route_next := 0
 ## Waits (swims slowly on the spot) while true: a leader waiting for Mira.
 var waiting := false
-## A shell above it: "story" (gold), "errand" (white) or "" (none).
+## A shell above it: "story" (gold: the story, or what it waits for), "errand" (white) or "" (none).
 var shell := ""
 ## Whether it is in the sea now (a hidden calf is not, until found).
 var present := true

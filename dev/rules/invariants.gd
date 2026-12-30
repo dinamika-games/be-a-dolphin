@@ -46,6 +46,8 @@ var rewards := 0
 
 var _world: World = null
 var _events_read := 0
+## The list they were read from: World.take_events begins another.
+var _events: Array[Dictionary] = []
 var _broken: Array[Broken] = []
 var _step := 0
 # What the step before left (only of the same world).
@@ -71,7 +73,8 @@ func check(world: World, dt: float, step: int) -> Array[Broken]:
     if world != _world:
         _remember(world)
         _world = world
-        _events_read = world.events.size()
+        _events = world.events
+        _events_read = _events.size()
         _check_now(world)
         return _broken
     _check_now(world)
@@ -85,7 +88,8 @@ func check(world: World, dt: float, step: int) -> Array[Broken]:
 ## what the next check compares with.
 func begin(world: World) -> void:
     _world = world
-    _events_read = world.events.size()
+    _events = world.events
+    _events_read = _events.size()
     _remember(world)
 
 
@@ -341,8 +345,11 @@ func _check_since(world: World, dt: float) -> void:
 
 
 func _check_events(world: World) -> void:
-    # (Something else may read and clear the events: then from the start.)
-    if world.events.size() < _events_read:
+    # (Something else may take the events: then the new list from its start.
+    # By its size alone, a new list longer than the old one lost its first
+    # events, and a mission seemed done without a reward.)
+    if not is_same(world.events, _events):
+        _events = world.events
         _events_read = 0
     var finished := ""
     var rewarded := false

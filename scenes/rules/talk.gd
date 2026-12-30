@@ -101,8 +101,9 @@ func update_shells(world: World) -> void:
 
 
 ## Every offer open now, by whom it is given (TODO.md, item 8: the job
-## board): [{"giver", "title", "group", "story", "distance"}], the nearest
-## first. It reads the shells the world set this step (Talk.update_shells).
+## board): [{"giver", "title", "group", "story", "distance"}], those of the
+## story (a gold shell) first, then the nearest. It reads the shells the world
+## set this step (Talk.update_shells).
 func open_offers(world: World) -> Array[Dictionary]:
     var result: Array[Dictionary] = []
     var step := world.reputation.step()
@@ -120,13 +121,15 @@ func open_offers(world: World) -> Array[Dictionary]:
                     "giver": id,
                     "title": mission.title,
                     "group": mission.group,
-                    "story": mission.story,
+                    "story": creature.shell == "story",
                     "distance": creature.position.distance_to(world.swimmer.position),
                 }
             )
         )
     result.sort_custom(
         func(a: Dictionary, b: Dictionary) -> bool:
+            if a["story"] != b["story"]:
+                return bool(a["story"])
             return float(a["distance"]) < float(b["distance"])
     )
     return result

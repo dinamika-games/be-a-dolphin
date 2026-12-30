@@ -35,6 +35,10 @@ func begin(world: World, run: MissionRun) -> void:
             who.cruise = spec.cruise
 
 
+func moves() -> Array[String]:
+    return [character]
+
+
 func update(world: World, run: MissionRun, dt: float) -> bool:
     var who := world.character(character)
     var near := world.dolphin_distance(who.position) < within

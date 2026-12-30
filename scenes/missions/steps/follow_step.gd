@@ -28,6 +28,10 @@ func begin(world: World, run: MissionRun) -> void:
     who.go_to(world.region.place(route[0]))
 
 
+func moves() -> Array[String]:
+    return [leader]
+
+
 func update(world: World, run: MissionRun, _dt: float) -> bool:
     var who := world.character(leader)
     var next := _state(run).next

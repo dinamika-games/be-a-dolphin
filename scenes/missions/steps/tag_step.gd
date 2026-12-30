@@ -28,6 +28,10 @@ func begin(world: World, run: MissionRun) -> void:
         world.character(rival).go_to(world.region.place(place))
 
 
+func moves() -> Array[String]:
+    return rivals
+
+
 func update(world: World, run: MissionRun, _dt: float) -> bool:
     if not _state(run).started:
         if world.swimmer.position.distance_to(world.region.place(place)) < 40.0:

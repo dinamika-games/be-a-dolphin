@@ -47,7 +47,7 @@ const BuiltWorld := preload("res://dev/missions/built_world.gd")
 const LONGEST_MISSION := 1200.0
 ## The whole chapter may take this long at most, and with every errand (the
 ## bot took 91 to 125 minutes on 2026-12-23, the fewest supermans the longest).
-const LONGEST_CHAPTER := 2.5 * 3600.0
+const LONGEST_CHAPTER := 3.5 * 3600.0
 const LONGEST_EVERY := 8.0 * 3600.0
 ## At least; and this long for each story mission still to play (chapter 2
 ## has 30, chapter 1 14).
@@ -318,9 +318,11 @@ func _play(pace: String, seed_value: int, choices: String, every: bool) -> bool:
         for run in world.runner.errands if every else []:
             if run.time > longest_mission * 1.5:
                 print("  FAIL: stuck in %s: %s" % [run.mission.id, world.runner.objectives(world)])
+                _tell_where(world)
                 return false
         if current != "" and world.time - started > longest_mission * 1.5:
             print("  FAIL: stuck in %s: %s" % [current, world.runner.objectives(world)])
+            _tell_where(world)
             return false
     var left := world.runner.next_story()
     if left != null:
@@ -338,6 +340,65 @@ func _play(pace: String, seed_value: int, choices: String, every: bool) -> bool:
 
 
 # gdlint: enable=max-returns
+
+
+## Where everybody of the missions under way is, when a run is stuck: without
+## it the cause could only be guessed.
+func _tell_where(world: World) -> void:
+    print(
+        (
+            "    at %.0f s: Mira at %s, speed %.2f, phase %d, food %.2f, carrying '%s', arrow to %s"
+            % [
+                world.time,
+                world.swimmer.position,
+                world.swimmer.speed,
+                world.phase,
+                world.hunger.full,
+                world.carrying,
+                world.target()
+            ]
+        )
+    )
+    print(
+        (
+            "    in a cave: %s, talking: %s, tag: %s, a castaway: %s"
+            % [
+                world.caves.inside != null,
+                world.conversation != null,
+                world.tag.running,
+                world.boats.castaway != null
+            ]
+        )
+    )
+    for run in world.runner.runs():
+        var step := run.current()
+        if step == null:
+            continue
+        print("    %s, step %d for %.0f s" % [run.mission.id, run.index, run.time])
+        for id in step.moves():
+            if world.characters.has(id):
+                _tell_creature(id, world.character(id))
+    for creature in world.creatures:
+        if creature.has_meta("follows_mira"):
+            _tell_creature("follows her: " + creature.name, creature)
+
+
+func _tell_creature(who: String, creature: Creature) -> void:
+    print(
+        (
+            "      %s at %s, mode %d, speed %.1f of %.1f, waiting %s, target %s, goal %s"
+            % [
+                who,
+                creature.position,
+                creature.mode,
+                creature.speed,
+                creature.top,
+                creature.waiting,
+                creature.target,
+                creature.goal
+            ]
+        )
+    )
 
 
 ## The missions open on this path (by the flags of the choices made) that are

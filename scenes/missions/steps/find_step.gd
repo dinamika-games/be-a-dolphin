@@ -25,6 +25,10 @@ func begin(world: World, run: MissionRun) -> void:
     who.present = true
 
 
+func moves() -> Array[String]:
+    return [character]
+
+
 func update(world: World, _run: MissionRun, _dt: float) -> bool:
     return world.dolphin_distance(world.character(character).position) < found_within
 

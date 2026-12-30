@@ -123,6 +123,9 @@ func _initialize() -> void:
     runner._offered_by["vela"] = [first_pod, next_pod]
     _check(runner.offer_from("vela", 15) == next_pod, "a closed pod mission holds back the next")
 
+    _check_nobody_shared()
+    _check_gold_leads_on(data)
+
     # Saved with the session; a choice made is not asked again after a load.
     var players: Array[Dictionary] = [Session.new_player(0)]
     var session := Session.make(players)
@@ -209,3 +212,104 @@ func _check(ok: bool, message: String) -> void:
     if not ok:
         failures += 1
         print("FAIL: " + message)
+
+
+## Two missions under way never share whom they move: while the falkuša is led
+## to Palagruža, she does not offer her regatta, nor does a game saved with
+## both under way go on with both.
+func _check_nobody_shared() -> void:
+    var data: RegionData = load("res://data/regions/vis/region.tres")
+    var world := World.new(data, MissionRunner.load_catalog(), 5)
+    world.begin()
+    var runner := world.runner
+    var story := runner.by_id("the_far_rock")
+    var regatta := runner.by_id("the_falkusa_regatta")
+    for mission in runner.catalog:
+        if mission.story and mission.number < story.number:
+            runner.done[mission.id] = 1
+        elif not mission.story and mission != regatta:
+            runner.resting[mission.id] = 1.0e9
+    runner.set_flag("storm_fisher_first")
+    runner.story = null
+    runner.errands.clear()
+    var who := "komiza_falkusa"
+    _check(runner.offer_from(who, 15) == story, "the falkuša does not offer the far rock")
+    runner.accept(regatta, world)
+    _check(runner.offer_from(who, 15) == null, "the far rock is offered during the regatta")
+    runner.errands.clear()
+    _check(runner.offer_from(who, 15) == story, "the far rock is not offered after the regatta")
+    runner.accept(story, world)
+    _check(runner.offer_from(who, 15) == null, "the regatta is offered on the way to Palagruža")
+    var saved := runner.to_dict()
+    saved["running"] = [story.id, regatta.id]
+    runner.story = null
+    runner.from_dict(saved, world)
+    _check(runner.story != null and runner.errands.is_empty(), "a game goes on with both of them")
+    runner.story = null
+    runner.done[story.id] = 1
+    for mission in runner.catalog:
+        if mission.story:
+            runner.done[mission.id] = 1
+    _check(runner.offer_from(who, 15) == regatta, "the regatta is not offered after the far rock")
+
+
+## What the story waits for has a gold shell: after "Nona's whistle", whoever
+## follows only the gold shells (a mission taken is done at once here) comes to
+## the great gathering, and then to "News from the south"; the errands that
+## come again stay white, and so does all once the story goes on.
+func _check_gold_leads_on(data: RegionData) -> void:
+    var world := World.new(data, MissionRunner.load_catalog(), 5)
+    world.begin()
+    var runner := world.runner
+    for mission in runner.catalog:
+        if mission.story and mission.number < 15:
+            runner.done[mission.id] = 1
+    runner.story = null
+    var step := 11
+    var small: Array[Mission] = [
+        runner.by_id("news_from_ilovik"), runner.by_id("ride_with_the_sailors")
+    ]
+    var taken: Array[String] = []
+    while taken.size() < 20 and not runner.is_done("the_great_gathering"):
+        var gold: Mission = null
+        _check(_gold(world, step, small), "two errands put out the gold shell")
+        for id: String in world.characters:
+            var offer := runner.offer_from(id, step)
+            if runner.shell_of(id, step) == "story":
+                gold = offer
+                _check(offer.number > 0, "%s has a gold shell" % offer.id)
+        if gold == null:
+            break
+        taken.append(gold.id)
+        runner.done[gold.id] = 1
+        runner.pods.reward(world, gold)
+    print("  the gold shells: %s" % ", ".join(taken))
+    _check(runner.is_done("the_great_gathering"), "the gold shells do not lead on")
+    _check(runner.shell_of("nona", step) == "story", "the news from the south has no gold shell")
+    for mission in runner.catalog:
+        if not mission.story:
+            _check(not Pods.lead_to_story(runner, mission), "%s still leads on" % mission.id)
+
+
+## Whether somebody has a gold shell while Mira does two small errands already,
+## the arrow points to that mission first once she takes it, and nobody offers
+## a fourth.
+func _gold(world: World, step: int, small: Array[Mission]) -> bool:
+    var runner := world.runner
+    for errand in small:
+        runner.accept(errand, world)
+    var found := false
+    for id: String in world.characters:
+        var offer := runner.offer_from(id, step)
+        if offer == null:
+            continue
+        _check(runner.shell_of(id, step) == "story", "%s is offered as a third" % offer.id)
+        if not found:
+            found = true
+            runner.accept(offer, world)
+            _check(runner.runs()[0].mission == offer, "%s waits behind the errands" % offer.id)
+            for other: String in world.characters:
+                _check(runner.offer_from(other, step) == null, "%s offers a fourth" % other)
+            runner.errands.erase(runner.runs()[0])
+    runner.errands.clear()
+    return found

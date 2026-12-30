@@ -44,6 +44,13 @@ func begin(world: World, run: MissionRun) -> void:
         world.follow_mira(world.character(helper), 14.0, 10.0)
 
 
+func moves() -> Array[String]:
+    var result: Array[String] = []
+    if helper != "":
+        result.append(helper)
+    return result
+
+
 func update(world: World, run: MissionRun, _dt: float) -> bool:
     var shoal: Shoal = _state(run).shoal
     return shoal.anchor.distance_to(world.region.place(to)) < radius

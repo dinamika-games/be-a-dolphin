@@ -72,6 +72,13 @@ func begin(world: World, run: MissionRun) -> void:
     _fall_in(world, run)
 
 
+func moves() -> Array[String]:
+    var result: Array[String] = []
+    if to_character != "":
+        result.append(to_character)
+    return result
+
+
 func update(world: World, run: MissionRun, _dt: float) -> bool:
     var person: Creature = _state(run).person
     var held := person.has_meta("follows_mira")

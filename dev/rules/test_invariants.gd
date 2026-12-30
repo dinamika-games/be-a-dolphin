@@ -57,6 +57,7 @@ func _initialize() -> void:
     for region_id in Regions.ids():
         _random_play(region_id, int(seconds / DT))
     _mutations()
+    _taken_events()
     print("in %.0f s" % ((Time.get_ticks_msec() - started) / 1000.0))
     if failures == 0:
         print("PASS test_invariants")
@@ -215,3 +216,26 @@ func _first_dolphin(world: World) -> Creature:
 func _fail(message: String) -> void:
     failures += 1
     print("FAIL: " + message)
+
+
+## A reward is seen although the events of the step before were taken
+## meanwhile, and were as many as those before the end of the mission.
+func _taken_events() -> void:
+    var world := _world("losinj", 1)
+    var invariants := Invariants.new()
+    invariants.begin(world)
+    world.event("whistle")
+    world.event("whistle")
+    world.step(DT, 0, 0.0, false)
+    invariants.failure(world, DT, 1)
+    var before := world.take_events().size()
+    world.step(DT, 0, 0.0, false)
+    world.take_events()
+    world.event("xp", {"amount": 5, "why": "a test"})
+    for k in before:
+        world.event("whistle")
+    world.event("mission_done", {"title": "a test", "story": false, "group": ""})
+    var broken := invariants.failure(world, DT, 2)
+    if broken.contains("without a reward"):
+        failures += 1
+        print("FAIL: a reward went unseen: %s" % broken)

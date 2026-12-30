@@ -99,8 +99,11 @@ func _check_board(data: RegionData) -> void:
     )
     for k in range(1, offers.size()):
         _check(
-            float(offers[k - 1]["distance"]) <= float(offers[k]["distance"]),
-            "the board is not nearest first"
+            (
+                float(offers[k - 1]["distance"]) <= float(offers[k]["distance"])
+                or (bool(offers[k - 1]["story"]) and not bool(offers[k]["story"]))
+            ),
+            "the board is not the story first, then the nearest"
         )
 
 

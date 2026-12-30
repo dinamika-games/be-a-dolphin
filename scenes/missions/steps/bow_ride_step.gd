@@ -27,6 +27,10 @@ func begin(world: World, run: MissionRun) -> void:
     world.character(boat).set_meta("bow_ridden", true)
 
 
+func moves() -> Array[String]:
+    return [boat]
+
+
 func update(world: World, run: MissionRun, dt: float) -> bool:
     # Either dolphin of two players riding it counts (DESIGN.md, section 10).
     var who := world.character(boat)
