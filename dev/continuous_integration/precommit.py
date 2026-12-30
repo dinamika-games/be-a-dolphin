@@ -406,6 +406,14 @@ def boats(args: argparse.Namespace) -> bool:
     )
 
 
+def next_up(args: argparse.Namespace) -> bool:
+    # With no mission running, the screen leads to whoever has something for
+    # Mira, or to the fish.
+    return run_and_show(
+        [args.godot, "--headless", "--path", ".", "--script", "dev/rules/test_next_up.gd"]
+    )
+
+
 def weather(args: argparse.Namespace) -> bool:
     # The day passes in twenty minutes, the bura and the jugo come and go (and
     # with their missions), a night mission brings the night; the bura pushes
@@ -709,6 +717,7 @@ STEPS: Dict[str, Callable[[argparse.Namespace], bool]] = {
     "shy": shy,
     "caves": caves,
     "boats": boats,
+    "next_up": next_up,
     "weather": weather,
     "harbour": harbour,
     "sounds": sounds,

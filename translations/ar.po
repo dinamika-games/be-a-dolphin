@@ -497,6 +497,23 @@ msgstr[5] "عرض بـ{score} نقطة! الأفضل {best}."
 msgid "The old route to %s"
 msgstr "الطريق القديم إلى %s"
 
+#. Somebody has a mission for the player; {who} is a name.
+#: scenes/rules/next_up.gd
+msgid "Waiting for you: {who}. Follow the golden arrow!"
+msgstr "{who} في انتظارك. {you|اتبع|اتبعي} السهم الذهبي!"
+
+#: scenes/rules/next_up.gd
+msgid "You are there! Rest a little, and you will talk."
+msgstr "{you|وصلتَ|وصلتِ}! {you|استرح|استريحي} قليلًا ليبدأ الحديث."
+
+#: scenes/rules/next_up.gd
+msgid "The story goes on in another sea. Follow the golden arrow!"
+msgstr "القصة تستمر في بحر آخر. {you|اتبع|اتبعي} السهم الذهبي!"
+
+#: scenes/rules/next_up.gd
+msgid "Nobody needs you now. Follow the golden arrow to the fish!"
+msgstr "لا أحد يحتاجك الآن. {you|اتبع|اتبعي} السهم الذهبي إلى الأسماك!"
+
 #: scenes/rules/partner.gd
 msgid "The pod herds a shoal to {niko}. Eat, little one, but learn to hunt!"
 msgstr "يسوق السرب سربًا من السمك إلى {niko}. {niko|كُل|كُلي} {niko|يا صغيري|يا صغيرتي}، لكن {niko|تعلّم|تعلّمي} الصيد!"
@@ -1382,6 +1399,10 @@ msgstr "{you|اقترب|اقتربي} من أحدهم، ثم {you|ارفع|ار�
 #: scenes/sea/hud.gd
 msgid "Swim away! Lift one hand to turn, and move your head up and down to swim fast."
 msgstr "{you|اهرب|اهربي}! {you|ارفع|ارفعي} يدًا {you|لتستدير|لتستديري}، {you|وحرّك|وحرّكي} {you|رأسك|رأسكِ} إلى أعلى وأسفل {you|لتسبح|لتسبحي} بسرعة."
+
+#: scenes/sea/hud.gd
+msgid "What next?"
+msgstr "ماذا بعد؟"
 
 #: scenes/sea/hud.gd scenes/sea/hud_fish.gd
 msgid "{metres} m"

@@ -493,6 +493,23 @@ msgstr[1] "{score} puanlık bir gösteri! En iyisi {best}."
 msgid "The old route to %s"
 msgstr "Eski rota: %s"
 
+#. Somebody has a mission for the player; {who} is a name.
+#: scenes/rules/next_up.gd
+msgid "Waiting for you: {who}. Follow the golden arrow!"
+msgstr "Seni bekleyen var: {who}. Altın oku izle!"
+
+#: scenes/rules/next_up.gd
+msgid "You are there! Rest a little, and you will talk."
+msgstr "Geldin! Biraz dinlen, sonra konuşursunuz."
+
+#: scenes/rules/next_up.gd
+msgid "The story goes on in another sea. Follow the golden arrow!"
+msgstr "Hikâye başka bir denizde sürüyor. Altın oku izle!"
+
+#: scenes/rules/next_up.gd
+msgid "Nobody needs you now. Follow the golden arrow to the fish!"
+msgstr "Şu anda kimsenin yardıma ihtiyacı yok. Altın oku izle, balıklara git!"
+
 #: scenes/rules/partner.gd
 msgid "The pod herds a shoal to {niko}. Eat, little one, but learn to hunt!"
 msgstr "{niko}, sürü bir balık kümesini sana doğru sürüyor. Ye küçüğüm, ama avlanmayı da öğren!"
@@ -1366,6 +1383,10 @@ msgstr "Birine yaklaş, sonra onu ebelemek için başını “Yüz” çizgisini
 #: scenes/sea/hud.gd
 msgid "Swim away! Lift one hand to turn, and move your head up and down to swim fast."
 msgstr "Yüzüp kaç! Dönmek için bir elini kaldır, hızlı yüzmek için başını yukarı aşağı hareket ettir."
+
+#: scenes/sea/hud.gd
+msgid "What next?"
+msgstr "Şimdi ne yapsak?"
 
 #: scenes/sea/hud.gd scenes/sea/hud_fish.gd
 msgid "{metres} m"

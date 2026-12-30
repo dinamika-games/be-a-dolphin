@@ -492,6 +492,23 @@ msgstr[0] "{score}점짜리 쇼예요! 최고 기록은 {best}점이에요."
 msgid "The old route to %s"
 msgstr "%s 가는 옛길"
 
+#. Somebody has a mission for the player; {who} is a name.
+#: scenes/rules/next_up.gd
+msgid "Waiting for you: {who}. Follow the golden arrow!"
+msgstr "기다리는 친구: {who}. 금빛 화살표를 따라가요!"
+
+#: scenes/rules/next_up.gd
+msgid "You are there! Rest a little, and you will talk."
+msgstr "다 왔어요! 잠깐 쉬면 이야기가 시작돼요."
+
+#: scenes/rules/next_up.gd
+msgid "The story goes on in another sea. Follow the golden arrow!"
+msgstr "이야기는 다른 바다에서 이어져요. 금빛 화살표를 따라가요!"
+
+#: scenes/rules/next_up.gd
+msgid "Nobody needs you now. Follow the golden arrow to the fish!"
+msgstr "지금은 도와줄 일이 없어요. 금빛 화살표를 따라 물고기에게 가요!"
+
 #: scenes/rules/partner.gd
 msgid "The pod herds a shoal to {niko}. Eat, little one, but learn to hunt!"
 msgstr "무리가 물고기 떼를 {niko}에게 몰아 줘요. 먹어요, 꼬마 친구. 하지만 사냥하는 법도 배워야 해요!"
@@ -1362,6 +1379,10 @@ msgstr "누군가에게 가까이 헤엄쳐 간 다음, 머리를 '헤엄' 선 �
 #: scenes/sea/hud.gd
 msgid "Swim away! Lift one hand to turn, and move your head up and down to swim fast."
 msgstr "헤엄쳐 도망가요! 한 손을 들면 방향을 바꾸고, 머리를 위아래로 움직이면 빨리 헤엄쳐요."
+
+#: scenes/sea/hud.gd
+msgid "What next?"
+msgstr "이제 뭘 할까요?"
 
 #: scenes/sea/hud.gd scenes/sea/hud_fish.gd
 msgid "{metres} m"

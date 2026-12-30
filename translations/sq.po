@@ -493,6 +493,23 @@ msgstr[1] "Një shfaqje me {score} pikë! Më e mira është {best}."
 msgid "The old route to %s"
 msgstr "Rruga e vjetër për në %s"
 
+#. Somebody has a mission for the player; {who} is a name.
+#: scenes/rules/next_up.gd
+msgid "Waiting for you: {who}. Follow the golden arrow!"
+msgstr "Po të pret {who}. Ndiq shigjetën e artë!"
+
+#: scenes/rules/next_up.gd
+msgid "You are there! Rest a little, and you will talk."
+msgstr "Mbërrite! Pusho pak dhe do të bisedoni."
+
+#: scenes/rules/next_up.gd
+msgid "The story goes on in another sea. Follow the golden arrow!"
+msgstr "Historia vazhdon në një det tjetër. Ndiq shigjetën e artë!"
+
+#: scenes/rules/next_up.gd
+msgid "Nobody needs you now. Follow the golden arrow to the fish!"
+msgstr "Tani askush nuk ka nevojë për ty. Ndiq shigjetën e artë te peshqit!"
+
 #: scenes/rules/partner.gd
 msgid "The pod herds a shoal to {niko}. Eat, little one, but learn to hunt!"
 msgstr "Tufa i sjell {niko} një grumbull peshqish. Ha, zemër, por mëso të gjuash!"
@@ -1366,6 +1383,10 @@ msgstr "Afrohu dikujt, pastaj ngri kokën mbi vijën «Noto» për ta kapur."
 #: scenes/sea/hud.gd
 msgid "Swim away! Lift one hand to turn, and move your head up and down to swim fast."
 msgstr "Ik me not! Ngri njërën dorë që të kthehesh, dhe lëvize kokën lart e poshtë që të notosh shpejt."
+
+#: scenes/sea/hud.gd
+msgid "What next?"
+msgstr "Po tani?"
 
 #: scenes/sea/hud.gd scenes/sea/hud_fish.gd
 msgid "{metres} m"

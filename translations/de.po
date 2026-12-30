@@ -493,6 +493,23 @@ msgstr[1] "Eine Show mit {score} Punkten! Der Rekord ist {best}."
 msgid "The old route to %s"
 msgstr "Auf dem alten Weg Richtung %s"
 
+#. Somebody has a mission for the player; {who} is a name.
+#: scenes/rules/next_up.gd
+msgid "Waiting for you: {who}. Follow the golden arrow!"
+msgstr "Hier wartet jemand auf dich: {who}. Folge dem goldenen Pfeil!"
+
+#: scenes/rules/next_up.gd
+msgid "You are there! Rest a little, and you will talk."
+msgstr "Du bist da! Ruh dich kurz aus, dann könnt ihr reden."
+
+#: scenes/rules/next_up.gd
+msgid "The story goes on in another sea. Follow the golden arrow!"
+msgstr "Die Geschichte geht in einem anderen Meer weiter. Folge dem goldenen Pfeil!"
+
+#: scenes/rules/next_up.gd
+msgid "Nobody needs you now. Follow the golden arrow to the fish!"
+msgstr "Gerade braucht dich niemand. Folge dem goldenen Pfeil zu den Fischen!"
+
 #: scenes/rules/partner.gd
 msgid "The pod herds a shoal to {niko}. Eat, little one, but learn to hunt!"
 msgstr "Die Gruppe treibt {niko} einen Fischschwarm zu. Iss, Kleines, aber lern auch selbst zu jagen!"
@@ -1366,6 +1383,10 @@ msgstr "Schwimm nah an jemanden heran, dann heb den Kopf über die Linie „Schw
 #: scenes/sea/hud.gd
 msgid "Swim away! Lift one hand to turn, and move your head up and down to swim fast."
 msgstr "Schwimm weg! Heb eine Hand, um dich zu drehen, und beweg den Kopf auf und ab, um schnell zu schwimmen."
+
+#: scenes/sea/hud.gd
+msgid "What next?"
+msgstr "Was nun?"
 
 #: scenes/sea/hud.gd scenes/sea/hud_fish.gd
 msgid "{metres} m"

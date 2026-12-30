@@ -494,6 +494,23 @@ msgstr[2] "Predstava od {score} bodova! Najbolje je {best}."
 msgid "The old route to %s"
 msgstr "Stari put do: %s"
 
+#. Somebody has a mission for the player; {who} is a name.
+#: scenes/rules/next_up.gd
+msgid "Waiting for you: {who}. Follow the golden arrow!"
+msgstr "Čeka te {who}. Prati zlatnu strelicu!"
+
+#: scenes/rules/next_up.gd
+msgid "You are there! Rest a little, and you will talk."
+msgstr "Tu si! Odmori se malo, pa ćete razgovarati."
+
+#: scenes/rules/next_up.gd
+msgid "The story goes on in another sea. Follow the golden arrow!"
+msgstr "Priča se nastavlja u drugom moru. Prati zlatnu strelicu!"
+
+#: scenes/rules/next_up.gd
+msgid "Nobody needs you now. Follow the golden arrow to the fish!"
+msgstr "Sad te nitko ne treba. Prati zlatnu strelicu do riba!"
+
 #: scenes/rules/partner.gd
 msgid "The pod herds a shoal to {niko}. Eat, little one, but learn to hunt!"
 msgstr "Jato ti dotjeruje ribe, {niko}. Jedi, {niko|mali|mala}, ali nauči i loviti!"
@@ -1370,6 +1387,10 @@ msgstr "Doplivaj blizu nekoga, pa podigni glavu iznad crte „Plivaj“ da ga ul
 #: scenes/sea/hud.gd
 msgid "Swim away! Lift one hand to turn, and move your head up and down to swim fast."
 msgstr "Bježi! Podigni jednu ruku da se okreneš, a miči glavu gore-dolje da plivaš brzo."
+
+#: scenes/sea/hud.gd
+msgid "What next?"
+msgstr "Što sad?"
 
 #: scenes/sea/hud.gd scenes/sea/hud_fish.gd
 msgid "{metres} m"

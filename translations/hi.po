@@ -493,6 +493,23 @@ msgstr[1] "{score} पॉइंट का शो! सबसे अच्छा �
 msgid "The old route to %s"
 msgstr "%s का पुराना रास्ता"
 
+#. Somebody has a mission for the player; {who} is a name.
+#: scenes/rules/next_up.gd
+msgid "Waiting for you: {who}. Follow the golden arrow!"
+msgstr "तुम्हारा इंतज़ार है: {who}। सुनहरे तीर के पीछे चलो!"
+
+#: scenes/rules/next_up.gd
+msgid "You are there! Rest a little, and you will talk."
+msgstr "तुम्हारी मंज़िल आ गई! थोड़ा आराम करो, फिर बात होगी।"
+
+#: scenes/rules/next_up.gd
+msgid "The story goes on in another sea. Follow the golden arrow!"
+msgstr "कहानी दूसरे समुद्र में आगे बढ़ती है। सुनहरे तीर के पीछे चलो!"
+
+#: scenes/rules/next_up.gd
+msgid "Nobody needs you now. Follow the golden arrow to the fish!"
+msgstr "अभी किसी को तुम्हारी ज़रूरत नहीं है। सुनहरे तीर के पीछे मछलियों तक चलो!"
+
 #: scenes/rules/partner.gd
 msgid "The pod herds a shoal to {niko}. Eat, little one, but learn to hunt!"
 msgstr "झुंड {niko} की ओर मछलियों का दल घेरकर लाता है। खाओ, {niko|नन्हे|नन्ही}, पर शिकार करना भी सीखो!"
@@ -1366,6 +1383,10 @@ msgstr "किसी के पास तैरो, फिर उसे छू�
 #: scenes/sea/hud.gd
 msgid "Swim away! Lift one hand to turn, and move your head up and down to swim fast."
 msgstr "दूर भागो! मुड़ने के लिए एक हाथ उठाओ, और तेज़ तैरने के लिए सिर ऊपर-नीचे करो।"
+
+#: scenes/sea/hud.gd
+msgid "What next?"
+msgstr "अब क्या?"
 
 #: scenes/sea/hud.gd scenes/sea/hud_fish.gd
 msgid "{metres} m"

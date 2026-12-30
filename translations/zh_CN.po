@@ -492,6 +492,23 @@ msgstr[0] "表演得了{score}分！最高分是{best}。"
 msgid "The old route to %s"
 msgstr "去%s的老航线"
 
+#. Somebody has a mission for the player; {who} is a name.
+#: scenes/rules/next_up.gd
+msgid "Waiting for you: {who}. Follow the golden arrow!"
+msgstr "{who}在等你。跟着金色箭头走！"
+
+#: scenes/rules/next_up.gd
+msgid "You are there! Rest a little, and you will talk."
+msgstr "到了！休息一下，就能聊天了。"
+
+#: scenes/rules/next_up.gd
+msgid "The story goes on in another sea. Follow the golden arrow!"
+msgstr "故事在另一片海里继续。跟着金色箭头走！"
+
+#: scenes/rules/next_up.gd
+msgid "Nobody needs you now. Follow the golden arrow to the fish!"
+msgstr "现在没有人需要帮忙。跟着金色箭头去找鱼吧！"
+
 #: scenes/rules/partner.gd
 msgid "The pod herds a shoal to {niko}. Eat, little one, but learn to hunt!"
 msgstr "海豚群把鱼群赶到{niko}身边。吃吧，小家伙，不过也要学着自己捕鱼哦！"
@@ -1362,6 +1379,10 @@ msgstr "游到别人身边，然后把头抬过“游泳”线，就能抓到对
 #: scenes/sea/hud.gd
 msgid "Swim away! Lift one hand to turn, and move your head up and down to swim fast."
 msgstr "快游开！举起一只手就能转弯，头一上一下就能游得快。"
+
+#: scenes/sea/hud.gd
+msgid "What next?"
+msgstr "接下来做什么？"
 
 #: scenes/sea/hud.gd scenes/sea/hud_fish.gd
 msgid "{metres} m"

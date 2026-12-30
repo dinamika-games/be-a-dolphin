@@ -54,6 +54,8 @@ var _font: Font = ThemeDB.fallback_font
 var _camera_panel := CameraPanel.new()
 ## Where the fish are, on the map and as an arrow.
 var _fish := HudFish.new()
+## What to do next when no mission is running.
+var _next_up := NextUp.new()
 var _map := ImageTexture.new()
 ## The toasts: {"text", "colour", "age"}.
 var _toasts: Array[Dictionary] = []
@@ -356,6 +358,7 @@ func _draw() -> void:
     _draw_faint(world)
     HudBoosts.draw_night(self, world, sea.camera, _since_slept)
     _fish.step(world)
+    _next_up.step(world)
     var mira := world.swimmer.position
     var on_screen := sea.to_screen(Vector3(mira.x, 0.0, -mira.y))
     _fish.draw_glints(self, world)
@@ -577,11 +580,14 @@ func _draw_map(world: World) -> void:
             draw_circle(p, 7.0, GOLD if creature.shell == "story" else Color.WHITE)
             draw_arc(p, 7.0, 0, TAU, 12, INK, 2.0)
     var target := world.target()
-    if target != Vector2.INF and not world.is_target_vague():
+    var is_next := target == Vector2.INF
+    if is_next:
+        target = _next_up.target
+    if target != Vector2.INF and (is_next or not world.is_target_vague()):
         var p := _on_map(target, mira, middle, scale).clamp(
             MAP.position + Vector2(6, 6), MAP.end - Vector2(6, 6)
         )
-        draw_arc(p, 9.0, 0, TAU, 16, Color(1.0, 0.35, 0.3), 3.0)
+        draw_arc(p, 9.0, 0, TAU, 16, GOLD if is_next else Color(1.0, 0.35, 0.3), 3.0)
     _fish.draw_map(self, world, middle, scale)
     HudBoosts.draw_map(self, world, middle, scale)
     # Mira, pointing where she swims (north is up).
@@ -696,7 +702,11 @@ func _draw_missions(world: World) -> void:
     # The title, and what to do under it (on two lines if it needs them); under
     # the first, how to do it (TODO.md, section 11), but not over a conversation.
     var hint := _first_hint(world) if world.conversation == null else ""
-    for lines in world.runner.objectives(world):
+    var objectives := world.runner.objectives(world)
+    if objectives.is_empty() and _next_up.text != "" and world.conversation == null:
+        objectives.append(PackedStringArray([tr("What next?"), _next_up.text]))
+        hint = _next_up.hint
+    for lines in objectives:
         write_fit(
             Vector2(560, y), lines[0], TextFit.OBJECTIVE_TITLE, GOLD, HORIZONTAL_ALIGNMENT_CENTER
         )
@@ -761,8 +771,14 @@ func _draw_hint(top: float, text: String) -> float:
     return laid.height + 8.0
 
 
+## The red arrow to where a mission leads; with none, the golden one to what
+## to do next (NextUp).
 func _draw_arrow(world: World) -> void:
     var target := world.target()
+    var colour := Color(1.0, 0.35, 0.3)
+    if target == Vector2.INF:
+        target = _next_up.target
+        colour = GOLD
     if target == Vector2.INF or world.conversation != null:
         return
     var camera := sea.camera
@@ -794,7 +810,7 @@ func _draw_arrow(world: World) -> void:
     if on_screen and Rect2(80, 80, 1760, 920).has_point(screen):
         # A ring over it and a little arrow pointing down at it.
         var bob := sin(world.time * 4.0) * 6.0
-        draw_arc(screen, 26.0, 0, TAU, 24, Color(1.0, 0.35, 0.3), 4.0)
+        draw_arc(screen, 26.0, 0, TAU, 24, colour, 4.0)
         draw_colored_polygon(
             PackedVector2Array(
                 [
@@ -803,7 +819,7 @@ func _draw_arrow(world: World) -> void:
                     screen + Vector2(0, -36 + bob)
                 ]
             ),
-            Color(1.0, 0.35, 0.3)
+            colour
         )
         return
     var a := atan2(to.x, to.y) - _camera_heading()
@@ -814,7 +830,7 @@ func _draw_arrow(world: World) -> void:
         PackedVector2Array(
             [at + dir * 34.0, at - dir * 12.0 + side * 22.0, at - dir * 12.0 - side * 22.0]
         ),
-        Color(1.0, 0.35, 0.3)
+        colour
     )
     draw_polyline(
         PackedVector2Array(

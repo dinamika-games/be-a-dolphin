@@ -492,6 +492,23 @@ msgstr[0] "{score}点のショー！ さいこうは{best}点。"
 msgid "The old route to %s"
 msgstr "%sへのむかしの道"
 
+#. Somebody has a mission for the player; {who} is a name.
+#: scenes/rules/next_up.gd
+msgid "Waiting for you: {who}. Follow the golden arrow!"
+msgstr "{who}がまっているよ。金色のやじるしについていこう！"
+
+#: scenes/rules/next_up.gd
+msgid "You are there! Rest a little, and you will talk."
+msgstr "ついたよ！少し休むと、お話がはじまるよ。"
+
+#: scenes/rules/next_up.gd
+msgid "The story goes on in another sea. Follow the golden arrow!"
+msgstr "お話のつづきは、べつの海で。金色のやじるしについていこう！"
+
+#: scenes/rules/next_up.gd
+msgid "Nobody needs you now. Follow the golden arrow to the fish!"
+msgstr "いまは、たのみごとはないよ。金色のやじるしについて、魚のところへ行こう！"
+
 #: scenes/rules/partner.gd
 msgid "The pod herds a shoal to {niko}. Eat, little one, but learn to hunt!"
 msgstr "むれが魚たちを{niko}のところへおいこむ。食べてね、ちびちゃん。でも、かりもおぼえよう！"
@@ -1362,6 +1379,10 @@ msgstr "だれかの近くまで泳いで、あたまを「およぐ」ライン
 #: scenes/sea/hud.gd
 msgid "Swim away! Lift one hand to turn, and move your head up and down to swim fast."
 msgstr "泳いでにげて！ かた手を上げるとまがれて、あたまを上げ下げするとはやく泳げるよ。"
+
+#: scenes/sea/hud.gd
+msgid "What next?"
+msgstr "つぎは？"
 
 #: scenes/sea/hud.gd scenes/sea/hud_fish.gd
 msgid "{metres} m"
