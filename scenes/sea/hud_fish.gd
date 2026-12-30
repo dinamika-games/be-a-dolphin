@@ -123,6 +123,9 @@ func draw_glints(hud: Hud, world: World) -> void:
         if off > GLINTS_WITHIN or hud.sea.camera.is_position_behind(place):
             continue
         var at := hud.sea.to_screen(place)
+        # (Beside the camera, a point comes out far off the screen, too far to be drawn.)
+        if not hud.get_viewport_rect().grow(20.0).has_point(at):
+            continue
         var light := 1.0 - smoothstep(GLINTS_WITHIN * 0.6, GLINTS_WITHIN, off)
         var twinkle := 0.5 + 0.5 * sin(world.time * 5.0 + k * 2.4)
         hud.draw_circle(at, 15.0, Color(WANTED, 0.22 * light))

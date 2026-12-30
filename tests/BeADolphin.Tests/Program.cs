@@ -352,6 +352,22 @@ namespace BeADolphin.Tests
             Check(tracker.Observe(3.0, weak, 240f)[0].Score < HandAssignment.NewHandScore, "long after, it starts again");
         }
 
+        private static void YuyvToRgb()
+        {
+            // Two pixels a row, and two bytes to spare at its end: grey, then a red and a dark one.
+            byte[] yuyv = { 100, 128, 200, 128, 9, 9, 120, 100, 10, 200, 9, 9 };
+            var rgb = new byte[12];
+            LinuxCamera.ToRgb(yuyv, 6, 2, 2, rgb);
+            byte[] wanted = { 100, 100, 100, 200, 200, 200, 228, 77, 63, 118, 0, 0 };
+            Check(System.Linq.Enumerable.SequenceEqual(rgb, wanted), $"got {string.Join(" ", rgb)}");
+        }
+
+        private static void NoCameraIsNoError()
+        {
+            var camera = LinuxCamera.Start(new[] { "/dev/null", "/dev/no-such-camera" }, out string problem);
+            Check(camera == null && problem.Length > 0, "no camera there, and it says why");
+        }
+
         private static void AssignOnePlayer()
         {
             var player = new Player();
@@ -439,6 +455,8 @@ namespace BeADolphin.Tests
                 (nameof(HeadLost), HeadLost),
                 (nameof(WeakHandsCarryOn), WeakHandsCarryOn),
                 (nameof(HandsAreFollowed), HandsAreFollowed),
+                (nameof(YuyvToRgb), YuyvToRgb),
+                (nameof(NoCameraIsNoError), NoCameraIsNoError),
                 (nameof(AssignOnePlayer), AssignOnePlayer),
                 (nameof(TwoPlayers), TwoPlayers),
             };

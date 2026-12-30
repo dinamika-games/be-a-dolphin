@@ -142,6 +142,12 @@ public partial class VisionService : Node
 
     private CameraFeed? _feed;
 
+    /// <summary>
+    /// The camera read by ourselves, on Linux: the feed of Godot then only tells its
+    /// name and stays off (see <see cref="LinuxCamera"/>).
+    /// </summary>
+    private LinuxCamera? _linuxCamera;
+
     /// <summary>The camera extension on Windows (see <see cref="StartCameraExtension"/>), or null.</summary>
     private GodotObject? _cameraExtension;
 
@@ -158,7 +164,7 @@ public partial class VisionService : Node
     private CameraTexture? _cbcrTexture;
 
     /// <summary>The frames of a two-plane feed converted to RGB, for the preview.</summary>
-    private ImageTexture? _ycbcrPreview;
+    private ImageTexture? _preview;
 
     /// <summary>Try to activate the feed again at this time, see <see cref="RetryActivation"/>.</summary>
     private double _nextActivationAttempt = double.NaN;
@@ -258,6 +264,14 @@ public partial class VisionService : Node
             return;
         }
 
+        if (_linuxCamera != null || _ownCamera)
+        {
+            _linuxCamera?.Dispose();
+            _linuxCamera = null;
+            _nextActivationAttempt = paused ? double.NaN : Now;
+            return;
+        }
+
         _feed.FeedIsActive = !paused;
         if (!paused)
         {
@@ -283,6 +297,7 @@ public partial class VisionService : Node
         }
 
         RetryActivation(now);
+        TakeLinuxPicture();
 
         var snapshot = Latest;
         if (snapshot != null && !ReferenceEquals(snapshot, _consumed))
@@ -418,7 +433,7 @@ public partial class VisionService : Node
     /// <summary>Why there may be no camera, see <see cref="_noCameraReason"/>.</summary>
     public string GetNoCameraReason() => _noCameraReason;
 
-    public Texture2D? GetCameraTexture() => _ycbcrPreview ?? (Texture2D?)CameraTexture;
+    public Texture2D? GetCameraTexture() => _preview ?? (Texture2D?)CameraTexture;
 
     /// <summary>The size of the camera picture in pixels, or (640, 480) before the first frame.</summary>
     public Vector2 GetPictureSize()
@@ -939,18 +954,22 @@ public partial class VisionService : Node
             SetFormat(_feed, formatIndex);
         }
 
-        _feed.FeedIsActive = true;
-        _nextActivationAttempt = Now + _activationRetryPeriod;
-        KeepFullFrameRate();
-
-        CameraTexture = new CameraTexture { CameraFeedId = _feed.GetId(), CameraIsActive = true };
-        _cbcrTexture = new CameraTexture
+        _ownCamera = StartLinuxCamera();
+        if (!_ownCamera)
         {
-            CameraFeedId = _feed.GetId(),
-            WhichFeed = CameraServer.FeedImage.CbcrImage,
-            CameraIsActive = true,
-        };
-        _feed.FrameChanged += OnFrameChanged;
+            _feed.FeedIsActive = true;
+            _nextActivationAttempt = Now + _activationRetryPeriod;
+            KeepFullFrameRate();
+
+            CameraTexture = new CameraTexture { CameraFeedId = _feed.GetId(), CameraIsActive = true };
+            _cbcrTexture = new CameraTexture
+            {
+                CameraFeedId = _feed.GetId(),
+                WhichFeed = CameraServer.FeedImage.CbcrImage,
+                CameraIsActive = true,
+            };
+            _feed.FrameChanged += OnFrameChanged;
+        }
 
         // i18n: shown under the camera picture
         SetStatus(ServiceStatus.LoadingModels, "Loading the models...");
@@ -965,6 +984,97 @@ public partial class VisionService : Node
             Priority = ThreadPriority.BelowNormal,
         };
         _detectorThread.Start();
+    }
+
+    /// <summary>Whether we read the camera ourselves (also while it is off or gone).</summary>
+    private bool _ownCamera;
+
+    /// <summary>Start to read the camera of the feed ourselves; false if that does not work.</summary>
+    private bool StartLinuxCamera()
+    {
+        if (_feed == null || !OperatingSystem.IsLinux())
+        {
+            return false;
+        }
+
+        _linuxCamera = LinuxCamera.Start(LinuxCameraControls.DevicesOf(_feed.GetName()), out string problem);
+        if (_linuxCamera == null)
+        {
+            GD.Print($"Could not read the camera ourselves ({problem.TrimEnd(' ', ';')}).");
+            return false;
+        }
+
+        _nextActivationAttempt = double.NaN;
+        _fullFrameRateKept = false;
+        GD.Print("Reading the camera ourselves.");
+        return true;
+    }
+
+    /// <summary>Show the newest picture of our own camera, and give it to the detector if it waits.</summary>
+    private void TakeLinuxPicture()
+    {
+        if (_linuxCamera == null)
+        {
+            // Off for a while, or unplugged: try again now and then.
+            if (_ownCamera && Now >= _nextActivationAttempt && !StartLinuxCamera())
+            {
+                _nextActivationAttempt = Now + _activationRetryPeriod;
+            }
+
+            return;
+        }
+
+        if (_linuxCamera.Failure is { } failure)
+        {
+            GD.PushWarning($"The camera stopped: {failure}");
+            _linuxCamera.Dispose();
+            _linuxCamera = null;
+            _nextActivationAttempt = Now + _activationRetryPeriod;
+            return;
+        }
+
+        double from = Now;
+        byte[]? rgb = _linuxCamera.Take(out int count);
+        _cameraFrames += count;
+        if (rgb == null)
+        {
+            return;
+        }
+
+        if (!_fullFrameRateKept)
+        {
+            // (With the first picture: a driver may reset the controls at the start.)
+            _fullFrameRateKept = true;
+            KeepFullFrameRate();
+        }
+
+        ShowPreview(rgb, LinuxCamera.Width, LinuxCamera.Height);
+        bool forDetector = _slot.Requested;
+        if (forDetector || _frameQueue != null)
+        {
+            var frame = new Frame(rgb, LinuxCamera.Width, LinuxCamera.Height, Now);
+            SaveFrame(frame);
+            if (forDetector)
+            {
+                _slot.Put(frame);
+            }
+        }
+
+        _copyMs = (Now - from) * 1000.0;
+    }
+
+    /// <summary>Put the RGB8 picture into the texture of the preview.</summary>
+    private void ShowPreview(byte[] rgb, int width, int height)
+    {
+        var preview = Image.CreateFromData(width, height, false, Image.Format.Rgb8, rgb);
+        if (_preview == null || _preview.GetSize() != preview.GetSize())
+        {
+            _preview = ImageTexture.CreateFromImage(preview);
+        }
+        else
+        {
+            _preview.Update(preview);
+        }
     }
 
     private void OnFrameChanged()
@@ -1018,16 +1128,7 @@ public partial class VisionService : Node
             }
 
             (rgb, width, height) = YcbcrToRgb(luma, chroma, _maxYcbcrWidth);
-            var preview = Image.CreateFromData(width, height, false, Image.Format.Rgb8, rgb);
-            if (_ycbcrPreview == null || _ycbcrPreview.GetSize() != preview.GetSize())
-            {
-                _ycbcrPreview = ImageTexture.CreateFromImage(preview);
-            }
-            else
-            {
-                _ycbcrPreview.Update(preview);
-            }
-
+            ShowPreview(rgb, width, height);
             if (!forDetector && !forFrames)
             {
                 return;
@@ -1089,7 +1190,7 @@ public partial class VisionService : Node
     /// </summary>
     private void RetryActivation(double now)
     {
-        if (_feed == null || _feed.FeedIsActive || double.IsNaN(_nextActivationAttempt)
+        if (_feed == null || _ownCamera || _feed.FeedIsActive || double.IsNaN(_nextActivationAttempt)
             || now < _nextActivationAttempt)
         {
             return;
@@ -1204,10 +1305,16 @@ public partial class VisionService : Node
         _detectorThread?.Join(2000);
         _detectorThread = null;
 
+        _linuxCamera?.Dispose();
+        _linuxCamera = null;
         if (_feed != null)
         {
-            _feed.FrameChanged -= OnFrameChanged;
-            _feed.FeedIsActive = false;
+            if (!_ownCamera)
+            {
+                _feed.FrameChanged -= OnFrameChanged;
+                _feed.FeedIsActive = false;
+            }
+
             _feed = null;
         }
 
