@@ -89,8 +89,8 @@ msgstr "Nada hacia donde apunta la flecha. En el mapa pequeño, los pececitos mu
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/hunt_step.gd
-msgid "Swim behind a fish. Close to it, lift your head over the Swim line, and you catch it."
-msgstr "Nada detrás de un pez. Ya cerca, levanta la cabeza por encima de la línea «Nadar» y lo atrapas."
+msgid "Swim up to a fish. As soon as you are close enough, you catch it."
+msgstr "Nada hacia un pez. En cuanto estés lo bastante cerca, lo atrapas."
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/leap_step.gd
@@ -1898,8 +1898,8 @@ msgstr "Los mújoles comen en la bahía de Rovenska. Sigue la flecha hasta allí
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/03_your_first_fish.tres
-msgid "Swim right behind a mullet. When you are close, lift your head over the Swim line: you lunge and catch it!"
-msgstr "Nada justo detrás de un mújol. Cuando estés cerca, levanta la cabeza por encima de la línea «Nadar»: ¡te lanzas y lo atrapas!"
+msgid "Swim right up to a mullet. As soon as you are close enough, you snap it up!"
+msgstr "Nada hasta un mújol. En cuanto estés lo bastante cerca, ¡lo atrapas!"
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/03_your_first_fish.tres
@@ -9148,6 +9148,12 @@ msgstr "Vis y Biševo"
 #: data/regions/vis/region.tres
 msgid "The pod of the far islands"
 msgstr "La manada de las islas lejanas"
+
+#~ msgid "Swim behind a fish. Close to it, lift your head over the Swim line, and you catch it."
+#~ msgstr "Nada detrás de un pez. Ya cerca, levanta la cabeza por encima de la línea «Nadar» y lo atrapas."
+
+#~ msgid "Swim right behind a mullet. When you are close, lift your head over the Swim line: you lunge and catch it!"
+#~ msgstr "Nada justo detrás de un mújol. Cuando estés cerca, levanta la cabeza por encima de la línea «Nadar»: ¡te lanzas y lo atrapas!"
 
 #~ msgid "Swim to them and stop. Lift one hand to pick an answer, then lift your head to say it."
 #~ msgstr "Acércate nadando y para. Levanta una mano para elegir una respuesta y luego la cabeza para decirla."

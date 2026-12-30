@@ -89,8 +89,8 @@ msgstr "Noto andej nga tregon shigjeta. Në hartën e vogël, peshqit e vegjël 
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/hunt_step.gd
-msgid "Swim behind a fish. Close to it, lift your head over the Swim line, and you catch it."
-msgstr "Noto pas një peshku. Pranë tij, ngri kokën mbi vijën «Noto» dhe e kap."
+msgid "Swim up to a fish. As soon as you are close enough, you catch it."
+msgstr "Noto drejt një peshku. Sapo je mjaft afër, e kap."
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/leap_step.gd
@@ -1898,8 +1898,8 @@ msgstr "Qefujt kullosin në gjirin e Rovenskës. Ndiq shigjetën deri atje."
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/03_your_first_fish.tres
-msgid "Swim right behind a mullet. When you are close, lift your head over the Swim line: you lunge and catch it!"
-msgstr "Noto pikërisht pas një qefulli. Kur je afër, ngri kokën mbi vijën «Noto»: hidhesh dhe e kap!"
+msgid "Swim right up to a mullet. As soon as you are close enough, you snap it up!"
+msgstr "Noto deri pranë një qefulli. Sapo je mjaft afër, e kap!"
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/03_your_first_fish.tres
@@ -9148,6 +9148,12 @@ msgstr "Visi dhe Biševo"
 #: data/regions/vis/region.tres
 msgid "The pod of the far islands"
 msgstr "Tufa e ishujve të largët"
+
+#~ msgid "Swim behind a fish. Close to it, lift your head over the Swim line, and you catch it."
+#~ msgstr "Noto pas një peshku. Pranë tij, ngri kokën mbi vijën «Noto» dhe e kap."
+
+#~ msgid "Swim right behind a mullet. When you are close, lift your head over the Swim line: you lunge and catch it!"
+#~ msgstr "Noto pikërisht pas një qefulli. Kur je afër, ngri kokën mbi vijën «Noto»: hidhesh dhe e kap!"
 
 #~ msgid "Swim to them and stop. Lift one hand to pick an answer, then lift your head to say it."
 #~ msgstr "Afrohu dhe ndalo. Ngri njërën dorë për të zgjedhur një përgjigje, pastaj ngri kokën për ta thënë."

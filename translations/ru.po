@@ -89,8 +89,8 @@ msgstr "Плыви туда, куда показывает стрелка. На 
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/hunt_step.gd
-msgid "Swim behind a fish. Close to it, lift your head over the Swim line, and you catch it."
-msgstr "Плыви за рыбой. Рядом с ней подними голову выше линии «Плыви», и ты её поймаешь."
+msgid "Swim up to a fish. As soon as you are close enough, you catch it."
+msgstr "Плыви к рыбе. Как только ты достаточно близко, ты её ловишь."
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/leap_step.gd
@@ -1902,8 +1902,8 @@ msgstr "Кефаль пасётся в бухте Ровенска. Плыви �
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/03_your_first_fish.tres
-msgid "Swim right behind a mullet. When you are close, lift your head over the Swim line: you lunge and catch it!"
-msgstr "Плыви прямо за кефалью. Когда ты близко, подними голову выше линии «Плыви»: ты делаешь рывок и ловишь её!"
+msgid "Swim right up to a mullet. As soon as you are close enough, you snap it up!"
+msgstr "Подплыви прямо к кефали. Как только ты достаточно близко, ты её хватаешь!"
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/03_your_first_fish.tres
@@ -9152,6 +9152,12 @@ msgstr "Вис и Бишево"
 #: data/regions/vis/region.tres
 msgid "The pod of the far islands"
 msgstr "Стая дальних островов"
+
+#~ msgid "Swim behind a fish. Close to it, lift your head over the Swim line, and you catch it."
+#~ msgstr "Плыви за рыбой. Рядом с ней подними голову выше линии «Плыви», и ты её поймаешь."
+
+#~ msgid "Swim right behind a mullet. When you are close, lift your head over the Swim line: you lunge and catch it!"
+#~ msgstr "Плыви прямо за кефалью. Когда ты близко, подними голову выше линии «Плыви»: ты делаешь рывок и ловишь её!"
 
 #~ msgid "Swim to them and stop. Lift one hand to pick an answer, then lift your head to say it."
 #~ msgstr "Подплыви к ним и остановись. Подними одну руку, чтобы выбрать ответ, а потом голову, чтобы сказать его."

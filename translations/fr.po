@@ -89,8 +89,8 @@ msgstr "Nage là où pointe la flèche. Sur la petite carte, les petits poissons
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/hunt_step.gd
-msgid "Swim behind a fish. Close to it, lift your head over the Swim line, and you catch it."
-msgstr "Nage derrière un poisson. Tout près, lève la tête au-dessus de la ligne « Nage », et tu l'attrapes."
+msgid "Swim up to a fish. As soon as you are close enough, you catch it."
+msgstr "Nage vers un poisson. Dès que tu es assez près, tu l'attrapes."
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/leap_step.gd
@@ -1898,8 +1898,8 @@ msgstr "Les mulets broutent dans la baie de Rovenska. Suis la flèche jusque-là
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/03_your_first_fish.tres
-msgid "Swim right behind a mullet. When you are close, lift your head over the Swim line: you lunge and catch it!"
-msgstr "Nage juste derrière un mulet. Quand tu es tout près, lève la tête au-dessus de la ligne « Nage » : tu prends ton élan et tu l'attrapes !"
+msgid "Swim right up to a mullet. As soon as you are close enough, you snap it up!"
+msgstr "Nage tout près d'un mulet. Dès que tu es assez près, tu l'attrapes !"
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/03_your_first_fish.tres
@@ -9148,6 +9148,12 @@ msgstr "Vis et Biševo"
 #: data/regions/vis/region.tres
 msgid "The pod of the far islands"
 msgstr "Le groupe des îles lointaines"
+
+#~ msgid "Swim behind a fish. Close to it, lift your head over the Swim line, and you catch it."
+#~ msgstr "Nage derrière un poisson. Tout près, lève la tête au-dessus de la ligne « Nage », et tu l'attrapes."
+
+#~ msgid "Swim right behind a mullet. When you are close, lift your head over the Swim line: you lunge and catch it!"
+#~ msgstr "Nage juste derrière un mulet. Quand tu es tout près, lève la tête au-dessus de la ligne « Nage » : tu prends ton élan et tu l'attrapes !"
 
 #~ msgid "Swim to them and stop. Lift one hand to pick an answer, then lift your head to say it."
 #~ msgstr "Approche-toi et arrête-toi. Lève une main pour choisir une réponse, puis lève la tête pour la dire."

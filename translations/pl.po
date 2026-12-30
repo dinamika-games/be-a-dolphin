@@ -89,8 +89,8 @@ msgstr "Płyń tam, gdzie wskazuje strzałka. Na małej mapie rybki pokazują, g
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/hunt_step.gd
-msgid "Swim behind a fish. Close to it, lift your head over the Swim line, and you catch it."
-msgstr "Płyń za rybą. Blisko niej unieś głowę nad linię „Płyń”, a ją złapiesz."
+msgid "Swim up to a fish. As soon as you are close enough, you catch it."
+msgstr "Podpłyń do ryby. Gdy tylko jesteś dość blisko, łapiesz ją."
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/leap_step.gd
@@ -1902,8 +1902,8 @@ msgstr "Cefale pasą się w zatoce Rovenska. Płyń tam za strzałką."
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/03_your_first_fish.tres
-msgid "Swim right behind a mullet. When you are close, lift your head over the Swim line: you lunge and catch it!"
-msgstr "Płyń tuż za cefalem. Gdy jesteś blisko, unieś głowę nad linię „Płyń”: rzucasz się i go łapiesz!"
+msgid "Swim right up to a mullet. As soon as you are close enough, you snap it up!"
+msgstr "Podpłyń tuż do cefala. Gdy tylko jesteś dość blisko, łapiesz go!"
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/03_your_first_fish.tres
@@ -9152,6 +9152,12 @@ msgstr "Vis i Biševo"
 #: data/regions/vis/region.tres
 msgid "The pod of the far islands"
 msgstr "Stado z dalekich wysp"
+
+#~ msgid "Swim behind a fish. Close to it, lift your head over the Swim line, and you catch it."
+#~ msgstr "Płyń za rybą. Blisko niej unieś głowę nad linię „Płyń”, a ją złapiesz."
+
+#~ msgid "Swim right behind a mullet. When you are close, lift your head over the Swim line: you lunge and catch it!"
+#~ msgstr "Płyń tuż za cefalem. Gdy jesteś blisko, unieś głowę nad linię „Płyń”: rzucasz się i go łapiesz!"
 
 #~ msgid "Swim to them and stop. Lift one hand to pick an answer, then lift your head to say it."
 #~ msgstr "Podpłyń do nich i zatrzymaj się. Unieś jedną rękę, żeby wybrać odpowiedź, a potem głowę, żeby ją powiedzieć."

@@ -89,8 +89,8 @@ msgstr "जिधर तीर दिखाए, उधर तैरो। छो
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/hunt_step.gd
-msgid "Swim behind a fish. Close to it, lift your head over the Swim line, and you catch it."
-msgstr "किसी मछली के पीछे तैरो। पास पहुँचकर अपना सिर “तैरो” लाइन के ऊपर उठाओ, तो तुम उसे पकड़ {you|लेते|लेती} हो।"
+msgid "Swim up to a fish. As soon as you are close enough, you catch it."
+msgstr "किसी मछली के पास तैरो। काफ़ी पास पहुँचते ही तुम उसे पकड़ {you|लेते|लेती} हो।"
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/leap_step.gd
@@ -1898,8 +1898,8 @@ msgstr "मलेट मछलियाँ रोवेन्स्का की
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/03_your_first_fish.tres
-msgid "Swim right behind a mullet. When you are close, lift your head over the Swim line: you lunge and catch it!"
-msgstr "किसी मलेट के ठीक पीछे तैरो। पास पहुँचकर अपना सिर “तैरो” लाइन के ऊपर उठाओ: तुम झपटकर उसे पकड़ {you|लेते|लेती} हो!"
+msgid "Swim right up to a mullet. As soon as you are close enough, you snap it up!"
+msgstr "किसी मलेट के बिल्कुल पास तैरो। काफ़ी पास पहुँचते ही तुम उसे झपट {you|लेते|लेती} हो!"
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/03_your_first_fish.tres
@@ -9148,6 +9148,12 @@ msgstr "विस और बिशेवो"
 #: data/regions/vis/region.tres
 msgid "The pod of the far islands"
 msgstr "दूर के टापुओं वाला झुंड"
+
+#~ msgid "Swim behind a fish. Close to it, lift your head over the Swim line, and you catch it."
+#~ msgstr "किसी मछली के पीछे तैरो। पास पहुँचकर अपना सिर “तैरो” लाइन के ऊपर उठाओ, तो तुम उसे पकड़ {you|लेते|लेती} हो।"
+
+#~ msgid "Swim right behind a mullet. When you are close, lift your head over the Swim line: you lunge and catch it!"
+#~ msgstr "किसी मलेट के ठीक पीछे तैरो। पास पहुँचकर अपना सिर “तैरो” लाइन के ऊपर उठाओ: तुम झपटकर उसे पकड़ {you|लेते|लेती} हो!"
 
 #~ msgid "Swim to them and stop. Lift one hand to pick an answer, then lift your head to say it."
 #~ msgstr "उनके पास तैरो और रुक जाओ। जवाब चुनने के लिए एक हाथ उठाओ, फिर उसे कहने के लिए अपना सिर।"

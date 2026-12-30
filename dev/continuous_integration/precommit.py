@@ -413,6 +413,13 @@ def answers(args: argparse.Namespace) -> bool:
     )
 
 
+def close_catch(args: argparse.Namespace) -> bool:
+    # A fish is caught by coming close, without a superman.
+    return run_and_show(
+        [args.godot, "--headless", "--path", ".", "--script", "dev/rules/test_close_catch.gd"]
+    )
+
+
 def next_up(args: argparse.Namespace) -> bool:
     # With no mission running, the screen leads to whoever has something for
     # Mira, or to the fish.
@@ -725,6 +732,7 @@ STEPS: Dict[str, Callable[[argparse.Namespace], bool]] = {
     "caves": caves,
     "boats": boats,
     "answers": answers,
+    "close_catch": close_catch,
     "next_up": next_up,
     "weather": weather,
     "harbour": harbour,

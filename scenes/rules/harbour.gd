@@ -132,6 +132,9 @@ func notice(world: World, happened: Dictionary) -> void:
             if _boat_under_way_near(world, world.swimmer.position, BY_BOAT) != null:
                 _show_deed(world)
         "caught":
+            # (Only a fish taken on purpose, with a superman, makes them cross.)
+            if bool(happened.get("by_itself", false)):
+                return
             var at: Vector2 = happened.get("at", world.swimmer.position)
             var boat := _fishing_boat(world)
             if boat != null and boat.position.distance_to(at) < SNATCH:

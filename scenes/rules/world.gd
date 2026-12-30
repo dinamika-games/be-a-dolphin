@@ -149,6 +149,8 @@ var _steps := 0
 var _flee_way := PackedVector2Array()
 var _lap_at := 0
 ## How deep the events raised while others are noticed go (World.event).
+## The seconds until she can snap up the next fish (FishGrounds.SNAP_EVERY).
+var _snap_in := 0.0
 var _noticing := 0
 
 
@@ -303,6 +305,7 @@ func step(dt: float, supermans: int, player_bank: float, holding: bool, jumps: i
     _step_creatures(dt)
     _lap("creatures")
     _step_fish(dt)
+    _snap_up(dt)
     _lap("fish")
     _step_drifters(dt)
     _lap("drifters")
@@ -771,13 +774,24 @@ func _lunge() -> void:
             take += 1
 
 
-func _catch(one: Fish) -> void:
+## The fish close to Mira are caught without a superman (the players came close
+## often, but their supermans came too early or too late).
+func _snap_up(dt: float) -> void:
+    _snap_in -= dt
+    if _snap_in > 0.0 or phase != Phase.SWIM or conversation != null or swimmer.is_leaping():
+        return
+    for one in FishGrounds.close_to(self, swimmer.position, LUNGE_REACH + experience.lunge_reach()):
+        _catch(one, true)
+        _snap_in = FishGrounds.SNAP_EVERY
+
+
+func _catch(one: Fish, by_itself := false) -> void:
     one.catch()
     var kind := Fish.kind_of(one.kind)
     hunger.eat(kind.food)
     count("caught")
     count("caught:" + one.kind)
-    event("caught", {"fish": one.kind, "at": one.position})
+    event("caught", {"fish": one.kind, "at": one.position, "by_itself": by_itself})
     reward(kind.xp, 0, "Fish")
 
 

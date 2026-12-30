@@ -89,8 +89,8 @@ msgstr "Okun gösterdiği yere yüz. Küçük haritadaki küçük balıklar, bal
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/hunt_step.gd
-msgid "Swim behind a fish. Close to it, lift your head over the Swim line, and you catch it."
-msgstr "Bir balığın arkasından yüz. Yakınındayken başını “Yüz” çizgisinin üstüne kaldır ve onu yakalarsın."
+msgid "Swim up to a fish. As soon as you are close enough, you catch it."
+msgstr "Bir balığa doğru yüz. Yeterince yaklaşınca onu yakalarsın."
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/leap_step.gd
@@ -1898,8 +1898,8 @@ msgstr "Kefaller Rovenska koyunda otluyor. Oraya kadar oku izle."
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/03_your_first_fish.tres
-msgid "Swim right behind a mullet. When you are close, lift your head over the Swim line: you lunge and catch it!"
-msgstr "Bir kefalin hemen arkasından yüz. Yaklaşınca başını “Yüz” çizgisinin üstüne kaldır: atılır ve onu yakalarsın!"
+msgid "Swim right up to a mullet. As soon as you are close enough, you snap it up!"
+msgstr "Bir kefalin yanına kadar yüz. Yeterince yaklaşınca onu kaparsın!"
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/03_your_first_fish.tres
@@ -9148,6 +9148,12 @@ msgstr "Vis ve Biševo"
 #: data/regions/vis/region.tres
 msgid "The pod of the far islands"
 msgstr "Uzak adalar sürüsü"
+
+#~ msgid "Swim behind a fish. Close to it, lift your head over the Swim line, and you catch it."
+#~ msgstr "Bir balığın arkasından yüz. Yakınındayken başını “Yüz” çizgisinin üstüne kaldır ve onu yakalarsın."
+
+#~ msgid "Swim right behind a mullet. When you are close, lift your head over the Swim line: you lunge and catch it!"
+#~ msgstr "Bir kefalin hemen arkasından yüz. Yaklaşınca başını “Yüz” çizgisinin üstüne kaldır: atılır ve onu yakalarsın!"
 
 #~ msgid "Swim to them and stop. Lift one hand to pick an answer, then lift your head to say it."
 #~ msgstr "Onlara yüz ve dur. Bir cevap seçmek için bir elini kaldır, söylemek için de başını kaldır."

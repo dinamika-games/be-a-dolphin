@@ -89,8 +89,8 @@ msgstr "朝箭头指的方向游。小地图上的小鱼标出了鱼住的地方
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/hunt_step.gd
-msgid "Swim behind a fish. Close to it, lift your head over the Swim line, and you catch it."
-msgstr "游到一条鱼后面。靠近时，把头抬过“游泳”线，就能抓住它。"
+msgid "Swim up to a fish. As soon as you are close enough, you catch it."
+msgstr "游向一条鱼。只要够近，你就能抓住它。"
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/leap_step.gd
@@ -1894,8 +1894,8 @@ msgstr "鲻鱼在罗文斯卡海湾吃东西。跟着箭头游过去吧。"
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/03_your_first_fish.tres
-msgid "Swim right behind a mullet. When you are close, lift your head over the Swim line: you lunge and catch it!"
-msgstr "紧紧游在一条鲻鱼后面。靠近的时候，把头抬过“游泳”线：你就会猛冲过去抓住它！"
+msgid "Swim right up to a mullet. As soon as you are close enough, you snap it up!"
+msgstr "一直游到一条鲻鱼身边。只要够近，你就能一口抓住它！"
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/03_your_first_fish.tres
@@ -9144,6 +9144,12 @@ msgstr "维斯和比舍沃"
 #: data/regions/vis/region.tres
 msgid "The pod of the far islands"
 msgstr "远方岛屿的海豚群"
+
+#~ msgid "Swim behind a fish. Close to it, lift your head over the Swim line, and you catch it."
+#~ msgstr "游到一条鱼后面。靠近时，把头抬过“游泳”线，就能抓住它。"
+
+#~ msgid "Swim right behind a mullet. When you are close, lift your head over the Swim line: you lunge and catch it!"
+#~ msgstr "紧紧游在一条鲻鱼后面。靠近的时候，把头抬过“游泳”线：你就会猛冲过去抓住它！"
 
 #~ msgid "Swim to them and stop. Lift one hand to pick an answer, then lift your head to say it."
 #~ msgstr "游过去，停在旁边。举起一只手选一个回答，再抬起头把它说出来。"

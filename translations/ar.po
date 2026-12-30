@@ -89,8 +89,8 @@ msgstr "{you|اسبح|اسبحي} إلى حيث يشير السهم. على ال
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/hunt_step.gd
-msgid "Swim behind a fish. Close to it, lift your head over the Swim line, and you catch it."
-msgstr "{you|اسبح|اسبحي} خلف سمكة. قربها، {you|ارفع|ارفعي} {you|رأسك|رأسكِ} فوق خط «سباحة»، {you|فتصطادها|فتصطادينها}."
+msgid "Swim up to a fish. As soon as you are close enough, you catch it."
+msgstr "{you|اسبح|اسبحي} نحو سمكة. ما إن {you|تقترب|تقتربي} منها بما يكفي حتى {you|تصطادها|تصطاديها}."
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/leap_step.gd
@@ -1914,8 +1914,8 @@ msgstr "سمك البوري يرعى في خليج روفينسكا. {you|اتب
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/03_your_first_fish.tres
-msgid "Swim right behind a mullet. When you are close, lift your head over the Swim line: you lunge and catch it!"
-msgstr "{you|اسبح|اسبحي} خلف سمكة بوري مباشرة. عندما {you|تقترب|تقتربين}، {you|ارفع|ارفعي} {you|رأسك|رأسكِ} فوق خط «سباحة»: {you|فتندفع وتصطادها|فتندفعين وتصطادينها}!"
+msgid "Swim right up to a mullet. As soon as you are close enough, you snap it up!"
+msgstr "{you|اسبح|اسبحي} نحو سمكة بوري. ما إن {you|تقترب|تقتربي} منها بما يكفي حتى {you|تلتقطها|تلتقطيها}!"
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/03_your_first_fish.tres
@@ -9164,6 +9164,12 @@ msgstr "فيس وبيشيفو"
 #: data/regions/vis/region.tres
 msgid "The pod of the far islands"
 msgstr "سرب الجزر البعيدة"
+
+#~ msgid "Swim behind a fish. Close to it, lift your head over the Swim line, and you catch it."
+#~ msgstr "{you|اسبح|اسبحي} خلف سمكة. قربها، {you|ارفع|ارفعي} {you|رأسك|رأسكِ} فوق خط «سباحة»، {you|فتصطادها|فتصطادينها}."
+
+#~ msgid "Swim right behind a mullet. When you are close, lift your head over the Swim line: you lunge and catch it!"
+#~ msgstr "{you|اسبح|اسبحي} خلف سمكة بوري مباشرة. عندما {you|تقترب|تقتربين}، {you|ارفع|ارفعي} {you|رأسك|رأسكِ} فوق خط «سباحة»: {you|فتندفع وتصطادها|فتندفعين وتصطادينها}!"
 
 #~ msgid "Swim to them and stop. Lift one hand to pick an answer, then lift your head to say it."
 #~ msgstr "{you|اسبح|اسبحي} إليهم {you|وتوقّف|وتوقّفي}. {you|ارفع|ارفعي} يدًا واحدة {you|لتختار|لتختاري} جوابًا، ثم {you|ارفع|ارفعي} {you|رأسك|رأسكِ} {you|لتقوله|لتقوليه}."

@@ -89,8 +89,8 @@ msgstr "やじるしのほうへ泳ごう。小さな地図の小さな魚は、
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/hunt_step.gd
-msgid "Swim behind a fish. Close to it, lift your head over the Swim line, and you catch it."
-msgstr "魚のうしろを泳ごう。近くで、あたまを「およぐ」ラインの上に上げると、つかまえられるよ。"
+msgid "Swim up to a fish. As soon as you are close enough, you catch it."
+msgstr "魚に近づこう。じゅうぶん近づくと、つかまえられるよ。"
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/leap_step.gd
@@ -1894,8 +1894,8 @@ msgstr "ボラはロヴェンスカのいりえでえさを食べているわ。
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/03_your_first_fish.tres
-msgid "Swim right behind a mullet. When you are close, lift your head over the Swim line: you lunge and catch it!"
-msgstr "ボラのすぐうしろを泳いで。近づいたら、あたまを「およぐ」ラインの上に上げるの。ダッシュしてつかまえられるわ！"
+msgid "Swim right up to a mullet. As soon as you are close enough, you snap it up!"
+msgstr "ボラのすぐ近くまで泳いで。じゅうぶん近づいたら、パクッとつかまえられるわ！"
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/03_your_first_fish.tres
@@ -9144,6 +9144,12 @@ msgstr "ヴィスとビシェヴォ"
 #: data/regions/vis/region.tres
 msgid "The pod of the far islands"
 msgstr "遠くの島々のむれ"
+
+#~ msgid "Swim behind a fish. Close to it, lift your head over the Swim line, and you catch it."
+#~ msgstr "魚のうしろを泳ごう。近くで、あたまを「およぐ」ラインの上に上げると、つかまえられるよ。"
+
+#~ msgid "Swim right behind a mullet. When you are close, lift your head over the Swim line: you lunge and catch it!"
+#~ msgstr "ボラのすぐうしろを泳いで。近づいたら、あたまを「およぐ」ラインの上に上げるの。ダッシュしてつかまえられるわ！"
 
 #~ msgid "Swim to them and stop. Lift one hand to pick an answer, then lift your head to say it."
 #~ msgstr "そばまで泳いで、止まろう。かた手を上げてこたえをえらび、あたまを上げて言おう。"

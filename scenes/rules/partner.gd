@@ -26,6 +26,8 @@ var boosts: Boosts = null
 ## race of two players, TwoPlayerGame, never: each swims her own race).
 var tether := TETHER
 ## The level last told (a new one is an event).
+## The seconds until it can snap up the next fish.
+var _snap_in := 0.0
 var _level_seen := 1
 
 
@@ -79,6 +81,7 @@ func step(
         world.event("leap", {"at": swimmer.position})
     elif was_leaping and not swimmer.is_leaping():
         world.event("splash", {"at": swimmer.position})
+    _snap_up(world, dt)
     if hunger.step(dt, swimmer.speed):
         _fed_by_pod(world)
     # A new level: its cards come when nobody talks (Talk.step).
@@ -153,16 +156,33 @@ func _lunge(world: World) -> void:
             continue
         var to := one.position - swimmer.position
         if to.length() < reach and forward.dot(to.normalized()) > 0.2:
-            one.catch()
-            var kind := Fish.kind_of(one.kind)
-            hunger.eat(kind.food)
-            experience.add(kind.xp)
-            world.count("caught")
-            world.count("caught:" + one.kind)
-            world.event("caught", {"fish": one.kind, "at": one.position, "partner": true})
+            _catch(world, one)
             if one.kind != "sardine" or take >= 3:
                 return
             take += 1
+
+
+## The fish close to the partner are caught without a superman (World._snap_up).
+func _snap_up(world: World, dt: float) -> void:
+    _snap_in -= dt
+    if _snap_in > 0.0 or world.conversation != null or swimmer.is_leaping():
+        return
+    var reach := World.LUNGE_REACH + experience.lunge_reach()
+    for one in FishGrounds.close_to(world, swimmer.position, reach):
+        _catch(world, one, true)
+        _snap_in = FishGrounds.SNAP_EVERY
+
+
+func _catch(world: World, one: Fish, by_itself := false) -> void:
+    one.catch()
+    var kind := Fish.kind_of(one.kind)
+    hunger.eat(kind.food)
+    experience.add(kind.xp)
+    world.count("caught")
+    world.count("caught:" + one.kind)
+    world.event(
+        "caught", {"fish": one.kind, "at": one.position, "partner": true, "by_itself": by_itself}
+    )
 
 
 ## Empty: the pod herds a shoal to the partner, and the pair's reputation sinks.

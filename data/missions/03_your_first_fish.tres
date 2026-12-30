@@ -25,5 +25,5 @@ number = 3
 title = "Your first fish"
 giver = "luna"
 reputation = 2
-offer = Array[String](["You are getting hungry, I can see it.", "The mullets graze in the bay of Rovenska. Follow the arrow there.", "Swim right behind a mullet. When you are close, lift your head over the Swim line: you lunge and catch it!", "Catch three, then come back and tell me."])
+offer = Array[String](["You are getting hungry, I can see it.", "The mullets graze in the bay of Rovenska. Follow the arrow there.", "Swim right up to a mullet. As soon as you are close enough, you snap it up!", "Catch three, then come back and tell me."])
 steps = Array[ExtResource("2_rbfqp")]([SubResource("Resource_4g2ia"), SubResource("Resource_dwpwl")])
