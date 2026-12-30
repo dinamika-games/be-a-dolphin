@@ -73,8 +73,11 @@ func step(world: World, dt: float) -> void:
             and world.time > float(creature.get_meta("scattered_until"))
         ):
             creature.remove_meta("scattered_until")
-            creature.mode = Creature.Mode.WANDER
-            creature.goal = Vector2.ZERO
+            # Only who still flees: one that Mira called meanwhile (the calves
+            # of a gather) follows her, and once stopped here for good.
+            if creature.mode == Creature.Mode.FLEE:
+                creature.mode = Creature.Mode.WANDER
+                creature.goal = Vector2.ZERO
     var weather := world.weather.kind
     if _weather_was == "bura" and weather != "bura":
         _storm_litter(world)

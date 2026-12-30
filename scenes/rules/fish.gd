@@ -28,15 +28,17 @@ class Kind:
 
 
 ## Kind name -> Kind.
+## (A child who moves little swims at about 2.5 m/s at the first level, and must
+## still catch the first fish, the mullets.)
 static var kinds: Dictionary = {
-    "mullet": Kind.new(3.5, 0.3, 3, 50.0, 0.35),
-    "sea_bream": Kind.new(3.8, 0.3, 3, 50.0, 0.3),
-    "sardine": Kind.new(4.5, 0.12, 1, 25.0, 0.15),
-    "garfish": Kind.new(5.0, 0.25, 4, 60.0, 0.6),
-    "flatfish": Kind.new(2.5, 0.3, 3, 60.0, 0.3),
-    "hake": Kind.new(3.5, 0.4, 5, 70.0, 0.5),
+    "mullet": Kind.new(2.1, 0.3, 3, 50.0, 0.35),
+    "sea_bream": Kind.new(2.3, 0.3, 3, 50.0, 0.3),
+    "sardine": Kind.new(2.7, 0.12, 1, 25.0, 0.15),
+    "garfish": Kind.new(3.0, 0.25, 4, 60.0, 0.6),
+    "flatfish": Kind.new(1.5, 0.3, 3, 60.0, 0.3),
+    "hake": Kind.new(2.1, 0.4, 5, 70.0, 0.5),
     # The dentex of the far islands (Vis): fast and clever, the hunters' fish.
-    "dentex": Kind.new(4.8, 0.45, 6, 80.0, 0.6),
+    "dentex": Kind.new(2.9, 0.45, 6, 80.0, 0.6),
 }
 
 var kind := "mullet"

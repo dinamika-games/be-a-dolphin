@@ -128,6 +128,7 @@ func school(dt: float, mira: Vector2, mira_forward: Vector2, rng: RandomNumberGe
 func step(dt: float, region: Region, mira: Vector2, other := Vector2.INF) -> void:
     if not herded:
         return
+    var before := anchor
     var flee := Vector2.ZERO
     var pushers := 0
     for from: Vector2 in [mira, other]:
@@ -157,5 +158,11 @@ func step(dt: float, region: Region, mira: Vector2, other := Vector2.INF) -> voi
             if region.distance(next) > radius * 0.5:
                 anchor = next
                 break
+    # The shoal drifts faster than some fish swim: those left behind go along with
+    # it, or Mira would herd a place without fish. (Those in it flee by themselves.)
+    var moved := anchor - before
     for one in fish:
         one.anchor = anchor
+        if one.alive and one.position.distance_to(anchor) > radius:
+            if region.distance(one.position + moved) > 1.5:
+                one.position += moved

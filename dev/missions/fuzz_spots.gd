@@ -67,6 +67,7 @@ const LEAP_NEAR := 12.0
 ## too: the speed she heads to, which builds up only slowly from rest).
 const UNDER_WAY := 0.3
 
+const HerdWalk := preload("res://dev/missions/herd_walk.gd")
 const Records := preload("res://dev/missions/walk_records.gd")
 const Invariants := preload("res://dev/rules/invariants.gd")
 const Learnt := preload("res://dev/missions/learnt.gd")
@@ -286,6 +287,14 @@ func _try_passage(
             "FAIL setup: set before the spot, the step sends Mira to %s, not to %s"
             % [_fmt(heading), _fmt(end)]
         )
+    # Herding, only the shoal must get on: Mira swims past it and round behind
+    # it again, and pushes it back a little meanwhile, so that the last of
+    # them comes no nearer for a while in a herd that goes well. The shoal
+    # sticks by the measure of the static herd (herd_walk.gd); the time for
+    # the whole start stays the same.
+    var herding := step is HerdStep
+    var headway := HerdWalk.HEADWAY if herding else 3.0
+    var no_progress := HerdWalk.STUCK_S if herding else NO_PROGRESS
     # Past the spot: by the way by water to the end of the leg, no farther
     # from it than the point AFTER beyond the spot (whichever way they took).
     var left_at_goal := world.region.way_length(goal, end) + PASSED
@@ -316,19 +325,20 @@ func _try_passage(
         for mover: Callable in movers:
             var there: Vector2 = mover.call()
             var left := world.region.way_length(there, end)
-            behind = maxf(behind, left)
+            # (The shoal is the last of the movers.)
+            behind = left if herding else maxf(behind, left)
             if there.distance_to(goal) > PASSED and left > left_at_goal:
                 all_past = false
         if all_past:
             return "pass in %.0f s" % time
         # No progress of the last of them for long: stuck.
-        if behind < best - 3.0:
+        if behind < best - headway:
             best = behind
             best_at = time
-        elif time - best_at > NO_PROGRESS:
+        elif time - best_at > no_progress:
             return (
                 "FAIL stuck: no progress for %.0f s at %.0f s; Mira at %s, the others at %s"
-                % [NO_PROGRESS, time, _fmt(swimmer.position), _where_all(movers)]
+                % [no_progress, time, _fmt(swimmer.position), _where_all(movers)]
             )
         # The step points elsewhere for long (a companion left behind, a
         # group not called): that is the failure, not the time.

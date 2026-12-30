@@ -115,9 +115,15 @@ func _check_tearing(data: RegionData) -> void:
     _check(
         _count(world.take_events(), "boat_tearing") == 0, "the same boat tore past twice at once"
     )
+    # Mira calls one of them while it still flees (a calf of a gather).
+    world.follow_mira(dolphins[1], 10.0, 9.0)
     world.time += Chains.SCATTER_FOR + 1.0
     world.chains.step(world, DT)
     _check((dolphins[0] as Creature).mode == Creature.Mode.WANDER, "the dolphins never came back")
+    _check(
+        (dolphins[1] as Creature).mode == Creature.Mode.FOLLOW,
+        "a dolphin called while it fled stopped following Mira"
+    )
 
 
 func _check_shark(data: RegionData) -> void:
