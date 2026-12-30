@@ -134,16 +134,16 @@ func build(of: Region) -> void:
         "green": "aerial_grass_rock",
         "stone": "marble_cliff_05",
     }
+    var parts := {"_colour": "diff", "_normal": "nor"}
     for kind: String in scans:
-        var scan: String = scans[kind]
-        material.set_shader_parameter(
-            kind + "_colour", load("res://assets/textures/%s_diff_1k.jpg" % scan)
-        )
-        material.set_shader_parameter(
-            kind + "_normal", load("res://assets/textures/%s_nor_1k.jpg" % scan)
-        )
+        for part: String in parts:
+            var picture := "res://assets/textures/%s_%s_1k.jpg" % [scans[kind], parts[part]]
+            material.set_shader_parameter(kind + part, load(picture))
+            LoadingCover.settle()
     material.set_shader_parameter("noise_map", noise_map())
+    LoadingCover.settle()
     var stone := CoastRocks.stone_material()
+    LoadingCover.settle()
     # The land of every island, on all the cores at once (_land_of), then its
     # tiles as meshes here. The shores are made last, once the stairs are known
     # (_carved). Made once, the land is kept on the disk (LandStore).
@@ -784,6 +784,7 @@ func _build_piers() -> void:
         )
         model.position = Vector3(middle.x, DECK_UP - deck * stretch, -middle.y)
         add_child(model)
+        LoadingCover.settle()
 
 
 ## The lighthouses (RegionData.lighthouses): in the middle of an islet, or on

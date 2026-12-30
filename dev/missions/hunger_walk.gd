@@ -41,8 +41,8 @@ const FED := 0.8
 const REACH := Bot.HUNT_ON_THE_WAY
 ## She is looked at every this many metres of a way.
 const SAMPLE := 20.0
-## Her speed on a detour to the fish and in a lunge, as a share of the top speed.
-const HUNT_SHARE := 0.75
+## Her speed in a lunge, as a share of the top speed. (On a detour to the fish
+## she cruises: MiraPace.cruise.)
 const LUNGE_SHARE := 0.9
 ## Her pace while she spends time at a place.
 const ABOUT_SHARE := 0.5
@@ -50,6 +50,7 @@ const ABOUT_SHARE := 0.5
 const HUNGRY_WARN := 90.0
 
 const Records := preload("res://dev/missions/walk_records.gd")
+const MiraPace := preload("res://dev/missions/mira_pace.gd")
 
 
 ## One play of a tape from a start.
@@ -267,14 +268,15 @@ static func _hunt(map: RefCounted, run: Run, region_id: String, at: Vector2) -> 
         return false
     var ground: Ground = data.grounds[pick]
     var way := maxf(0.0, pick_way - ground.radius)
-    var speed := HUNT_SHARE * run.top
+    var cruise := MiraPace.cruise()
+    var speed := cruise * run.top
     var costs: Dictionary = map.get("costs")
     var catch_s := float(costs.get("catches", 6.0))
     var kind := Fish.kind_of(ground.fish)
     run.detour_m += way
     # (Too hungry to get there and catch one: she runs empty on the way, or
     # in the first lunges, and the pod feeds her.)
-    if run.drain(way / speed, HUNT_SHARE) or run.drain(catch_s, LUNGE_SHARE):
+    if run.drain(way / speed, cruise) or run.drain(catch_s, LUNGE_SHARE):
         var what := "on the way to the %s at %s" % [ground.fish, ground.place]
         _empty(map, run, region_id, at, 0.0, what)
         return true
@@ -292,7 +294,7 @@ static func _hunt(map: RefCounted, run: Run, region_id: String, at: Vector2) -> 
     # until she is hungry again; not after the way back, which drained her
     # below FED and sent her out again every 20 m for one more sardine.
     run.hunting = run.full <= FED
-    run.drain(way / speed, HUNT_SHARE)
+    run.drain(way / speed, cruise)
     run.detour_m += way
     return true
 

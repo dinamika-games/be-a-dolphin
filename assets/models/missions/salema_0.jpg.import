@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://derr8etdkievx"
-path="res://.godot/imported/salema_0.jpg-6f7f1f90b820e701e2beef9b5e0f5153.ctex"
+path.s3tc="res://.godot/imported/salema_0.jpg-6f7f1f90b820e701e2beef9b5e0f5153.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "8992ec0c6816f903065ddb936481af71"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/missions/salema_0.jpg"
-dest_files=["res://.godot/imported/salema_0.jpg-6f7f1f90b820e701e2beef9b5e0f5153.ctex"]
+dest_files=["res://.godot/imported/salema_0.jpg-6f7f1f90b820e701e2beef9b5e0f5153.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -269,10 +269,7 @@ func _check_shoals(world: World) -> void:
     for shoal in world.shoals:
         if not _finite2(shoal.anchor):
             _fail("a shoal is not anywhere", shoal.kind)
-        for one in shoal.fish:
-            if one.alive and not (_finite2(one.position) and is_finite(one.speed)):
-                _fail("a fish is not anywhere", shoal.kind)
-                break
+    # (Every fish of a shoal is in the world's list: asked once.)
     for one in world.fish:
         if one.alive and not (_finite2(one.position) and is_finite(one.speed)):
             _fail("a fish is not anywhere", one.kind)
@@ -326,15 +323,19 @@ func _check_since(world: World, dt: float) -> void:
         _fail("the level fell", "%d after %d" % [world.experience.level, _level])
     if world.reputation.floor_step < _floor:
         _fail("the reputation's floor fell", "%d after %d" % [world.reputation.floor_step, _floor])
-    for id: String in _done_ids:
-        if not world.runner.done.has(id):
-            _fail("a mission done is not done any more", id)
-    for counter: String in _counters:
-        if int(world.counters.get(counter, 0)) < int(_counters[counter]):
-            _fail("a counter fell", counter)
-    for key: Variant in _found:
-        if not world.found.has(key):
-            _fail("something found is lost again", str(key))
+    # (Compared as wholes first: they seldom change from one step to the next.)
+    if world.runner.done != _done_ids:
+        for id: String in _done_ids:
+            if not world.runner.done.has(id):
+                _fail("a mission done is not done any more", id)
+    if world.counters != _counters:
+        for counter: String in _counters:
+            if int(world.counters.get(counter, 0)) < int(_counters[counter]):
+                _fail("a counter fell", counter)
+    if world.found != _found:
+        for key: Variant in _found:
+            if not world.found.has(key):
+                _fail("something found is lost again", str(key))
 
 
 func _check_events(world: World) -> void:
@@ -370,9 +371,12 @@ func _remember(world: World) -> void:
     _level = world.experience.level
     _floor = world.reputation.floor_step
     _time = world.time
-    _done_ids = world.runner.done.duplicate()
-    _counters = world.counters.duplicate()
-    _found = world.found.duplicate()
+    if world.runner.done != _done_ids:
+        _done_ids = world.runner.done.duplicate()
+    if world.counters != _counters:
+        _counters = world.counters.duplicate()
+    if world.found != _found:
+        _found = world.found.duplicate()
 
 
 func _fail(invariant: String, seen: String) -> void:

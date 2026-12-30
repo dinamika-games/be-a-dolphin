@@ -69,3 +69,4 @@ func build(data: RegionData, islands: Islands) -> void:
         for mesh: GeometryInstance3D in model.find_children("*", "GeometryInstance3D"):
             mesh.visibility_range_end = DRAWN_TO
         add_child(holder)
+        LoadingCover.settle()

@@ -56,6 +56,10 @@ const DEAR := 0.012
 const MEASURED := 6
 ## Standing still for longer than this is seen as a stutter (seconds).
 const STUTTER := 0.08
+## The other thread gives way to a frame that is this late, for so long at most
+## (milliseconds; `_give_way`).
+const LATE := 25
+const LONGEST_WAY := 100
 ## The game's own frames coming slower than this (seconds, on a screen of 60 Hz)
 ## are too dear, by the middle one of so many.
 const SLOW_FRAME := 0.022
@@ -143,6 +147,10 @@ var _stage_drawing := 0.0
 ## The frames are the game's own (`leave_the_frames`).
 var _left := false
 var _maker: SeaMaker = null
+## The frame (when it began) that the other thread gave way to last.
+var _gave_way_to := -1
+## An empty mesh, to ask the graphics card about (`settle`).
+var _question := ArrayMesh.new()
 ## Then the dolphin has a clock of its own (seconds), which no long frame moves
 ## far, and which stands while the dolphin is out of the picture and `_maker`
 ## needs that. The water goes on by `_flowed` meanwhile.
@@ -205,12 +213,42 @@ static func is_making() -> bool:
 
 
 ## The making goes on: move the dolphin and draw a frame now if the last one is
-## too long ago. Called often (it is cheap when it does not draw).
+## too long ago. Called often (it is cheap when it does not draw). On the other
+## thread, it only gives way to a frame that takes too long.
 static func tick() -> void:
-    if _shown == null or not _by_hand():
+    if _shown == null:
+        return
+    if not _by_hand():
+        _shown._give_way()
         return
     if Time.get_ticks_msec() - _shown._drawn >= _shown._wait * 1000.0:
         _shown._draw_now(FRAME)
+
+
+## On the other thread: what it sends to the graphics card keeps the main thread
+## busy for as long as more of it comes, so when the frame is late, send nothing
+## until the next one begins (but at most once for each frame, and not for long:
+## no frames come for a while when the window is not shown).
+func _give_way() -> void:
+    var frame := _drawn
+    if not _left or frame == _gave_way_to or SeaMaker.on_main_thread():
+        return
+    if Time.get_ticks_msec() - frame < LATE:
+        return
+    _gave_way_to = frame
+    while _drawn == frame and Time.get_ticks_msec() - frame < LATE + LONGEST_WAY:
+        OS.delay_usec(500)
+
+
+## The other thread has just loaded or made something large (a texture, a shader,
+## a mesh): wait until the graphics card has it (a question to it is answered
+## only then), and give way if the frame is late by it. So no two large things
+## stop the same frame.
+static func settle() -> void:
+    if _shown == null or not _shown._left or SeaMaker.on_main_thread():
+        return
+    RenderingServer.mesh_get_surface_count(_shown._question.get_rid())
+    _shown._give_way()
 
 
 ## Move everything on and draw a frame; the next one at least `frame` seconds later.

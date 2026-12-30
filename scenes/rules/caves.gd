@@ -37,7 +37,8 @@ const AGAIN_FAR := 25.0
 ## so that the finds stay in reach of a breath.
 const SPEED := 0.6
 ## Her breath lasts this many seconds in a cave, before experience (section 6).
-const BREATH := 100.0
+## (As far as in 100 s when she swam at 14 m/s: Swimmer.TOP_SPEED.)
+const BREATH := 125.0
 ## She turns back when her breath lasts only this many times as long as the
 ## way out takes her (at the speed of turning back), and this many seconds.
 const SPARE := 1.2
@@ -231,13 +232,22 @@ func approach(world: World, id: String, find: String) -> Vector2:
 
 
 ## The mouth of the cave a mission sends Mira into, when she is this near it
-## at sea (else Vector2.INF): for the bot, to swim in with a stroke.
+## at sea (else Vector2.INF): for the bot, to swim in with a stroke
+## (would_dive).
 func calling_mouth(world: World, near: float) -> Vector2:
     var into := cave(calling)
     if into == null or inside != null:
         return Vector2.INF
     var mouth := into.nodes[into.data.mouths[0]]
     return mouth if world.swimmer.position.distance_to(mouth) < near else Vector2.INF
+
+
+## Whether a stroke now dives her into the cave a mission sends her into: near
+## its mouth and swimming into it (_maybe_enter), however fast.
+func would_dive(world: World) -> bool:
+    if calling_mouth(world, STROKE_NEAR) == Vector2.INF:
+        return false
+    return world.swimmer.forward().dot(-cave(calling).outward[0]) >= INTO
 
 
 ## For the test scenes (Sea.start_at): "cave:<id>" in the cave, "mouth:<id>"

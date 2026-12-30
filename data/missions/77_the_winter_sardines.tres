@@ -13,7 +13,7 @@ objective = "Swim to the gull of Susak and ask her."
 [sub_resource type="Resource" id="Res_2"]
 script = ExtResource("4_s")
 leader = "gull"
-route = Array[String](["susak", "srakane"])
+route = Array[String](["susak", "fish_12"])
 keep_within = 45.0
 objective = "Follow the gull to where it dives."
 speaker = "gull"
@@ -25,7 +25,7 @@ id = "the_winter_sardines"
 number = 77
 chapter = 3
 title = "The winter sardines"
-giver = "nona"
+giver = "kora"
 reputation = 14
 offer = Array[String](["Before the pods can share the sardines, somebody must find them. Ask the gulls: they see the shoals from above."])
 xp = 150

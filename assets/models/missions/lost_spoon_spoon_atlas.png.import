@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://mqvcnqocttb0"
-path="res://.godot/imported/lost_spoon_spoon_atlas.png-767155c00a53e5bcdca5e14f48b68be5.ctex"
+path.s3tc="res://.godot/imported/lost_spoon_spoon_atlas.png-767155c00a53e5bcdca5e14f48b68be5.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "bcf42b0c2436927b39c527a1f468d277"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/missions/lost_spoon_spoon_atlas.png"
-dest_files=["res://.godot/imported/lost_spoon_spoon_atlas.png-767155c00a53e5bcdca5e14f48b68be5.ctex"]
+dest_files=["res://.godot/imported/lost_spoon_spoon_atlas.png-767155c00a53e5bcdca5e14f48b68be5.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

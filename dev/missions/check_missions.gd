@@ -33,10 +33,11 @@ extends SceneTree
 ## Run:
 ##   $GODOT --headless --path . --script dev/missions/check_missions.gd -- \\
 ##     [--mission=<id>[,<id>...]] [--legs] [--spots=<file.json>] [--calibrate]
-##     [--shard=<i>/<n>]
+##     [--shard=<i>/<n>] [--pace=few|typical|many]
 ## `--legs` prints each leg of each mission; `--spots` writes the spots to
 ## fuzz (tight legs and cave entries) as JSON; `--calibrate` fits the costs
 ## of estimate.json to the bot times of bot_times.json and writes them back.
+## `--pace` asks how long another bot than the typical one would take.
 
 const ESTIMATE := "res://dev/missions/estimate.json"
 const BOT_TIMES := "res://dev/missions/bot_times.json"
@@ -72,6 +73,7 @@ const FEATURES := [
 const SPOT_APART := 60.0
 const WEATHERS := ["", "bura", "jugo", "night"]
 
+const MiraPace := preload("res://dev/missions/mira_pace.gd")
 const MissionWalk := preload("res://dev/missions/mission_walk.gd")
 const Records := preload("res://dev/missions/walk_records.gd")
 const Provenance := preload("res://dev/missions/provenance.gd")
@@ -130,6 +132,8 @@ func _initialize() -> void:
             only = arg.trim_prefix("--mission=").split(",")
         elif arg == "--legs":
             legs = true
+        elif arg.begins_with("--pace="):
+            MiraPace.pace = arg.trim_prefix("--pace=")
         elif arg.begins_with("--spots="):
             spots_path = arg.trim_prefix("--spots=")
         elif arg == "--calibrate":

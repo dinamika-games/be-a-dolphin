@@ -141,11 +141,13 @@ static func separate(creatures: Array[Creature], swimmer: Swimmer, region: Regio
             continue
         var a := creatures[i]
         var reach := radii[i] + largest
+        var x := at[i].x
         for j in range(i + 1, n):
-            if radii[j] < 0.0:
+            # (Most are too far along x alone: left out by the one comparison.)
+            if absf(at[j].x - x) > reach or radii[j] < 0.0:
                 continue
             var d := at[j] - at[i]
-            if absf(d.x) > reach or absf(d.y) > reach:
+            if absf(d.y) > reach:
                 continue
             var room := radii[i] + radii[j]
             var distance := d.length()
@@ -158,6 +160,7 @@ static func separate(creatures: Array[Creature], swimmer: Swimmer, region: Regio
             _move(b, push * (room - distance) * (1.0 - share), region)
             at[i] = a.position
             at[j] = b.position
+            x = at[i].x
         var from_mira := at[i] - swimmer.position
         var mira_room := radii[i] + Swimmer.LENGTH * 0.5
         if (

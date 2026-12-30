@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://csevjhuf11ju8"
-path="res://.godot/imported/diving_helmet_0.jpg-d876edc4411abc024b6ddce3726bd5de.ctex"
+path.s3tc="res://.godot/imported/diving_helmet_0.jpg-d876edc4411abc024b6ddce3726bd5de.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "30aabbcf7a511f6b8f905e5fcc5b98e5"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/missions/diving_helmet_0.jpg"
-dest_files=["res://.godot/imported/diving_helmet_0.jpg-d876edc4411abc024b6ddce3726bd5de.ctex"]
+dest_files=["res://.godot/imported/diving_helmet_0.jpg-d876edc4411abc024b6ddce3726bd5de.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

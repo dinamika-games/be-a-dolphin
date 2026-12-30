@@ -14,24 +14,36 @@ extends SceneTree
 ## With `--snapshots`, it saves the world as each story mission becomes the
 ## next (WorldSave, as JSON) into SNAPSHOTS/<pace>_<seed>_<choices>/<id>.json,
 ## for dev/missions/play_mission.gd to play that one mission from there.
-## With `--from=<id>`, it starts at that story mission of the home waters, as
-## if every story mission before it, and every mission of the chapters before,
-## were done (for the first mission of a chapter: to play one chapter).
+## With `--from=<id>`, it starts at that story mission, as if every story
+## mission before it, and every mission of the chapters before, were done
+## (BuiltWorld; for the first mission of a chapter: to play one chapter).
+## With `--part=<k>/<n>`, it plays the k-th (from 0) of n equal parts of the
+## story: from such a built world until the first mission of the next part is
+## taken. The parts are independent, so precommit.py plays them side by side,
+## and a failure in one does not hide what comes after it. What a part does not
+## see is what builds up over a whole story (the experience and the points of
+## the errands of the parts before; a leak slower than a part is long).
+## `--setup-only [--parts=<n>]` builds the first world of every part on both
+## paths and checks that it offers its mission, without playing.
 ##
 ## Run:
 ##   $GODOT --headless --path . --script dev/missions/play_missions.gd -- \\
 ##     [--pace=few|typical|many] [--seed=N] [--choices=first|second|seeded] [--every]
-##     [--snapshots] [--from=<id>]
+##     [--snapshots] [--from=<id>] [--part=<k>/<n>]
 
 ## The step of the game (seconds), 1/15 as in the game. `--dt=` changes it,
 ## for trials only: 0.1 was 1.5 times faster but not shown to keep the
 ## results (CONTRIBUTING.md, "Where the time of a run goes").
 const DT := 1.0 / 15.0
 const Invariants := preload("res://dev/rules/invariants.gd")
+const MiraPace := preload("res://dev/missions/mira_pace.gd")
+const BuiltWorld := preload("res://dev/missions/built_world.gd")
 ## A story mission, from its offer to its end, may take this long at most (seconds of the game):
 ## DESIGN.md wants three to eight minutes; the bot's luck varies (a shark
 ## chased far off, a boat in the way, a faint), and "Two sharks" takes it up
-## to about 13 minutes, so this fails only a mission gone wrong.
+## to about 13 minutes, so this fails only a mission gone wrong. For the
+## typical bot: one that swims slower (few strokes: 37 % of the top speed for
+## 51 %) gets longer in proportion (MiraPace.slower), as do the runs below.
 const LONGEST_MISSION := 1200.0
 ## The whole chapter may take this long at most, and with every errand (the
 ## bot took 91 to 125 minutes on 2026-12-23, the fewest supermans the longest).
@@ -49,6 +61,9 @@ var _snapshots := ""
 var _dt := DT
 ## The story mission to start at (--from), "" for the start of the game.
 var _from := ""
+## The part of the story to play (--part): this one (from 0) of so many.
+var _part := 0
+var _parts := 1
 
 
 func _initialize() -> void:
@@ -56,6 +71,7 @@ func _initialize() -> void:
     var seed_value := 1
     var choices := "seeded"
     var every := false
+    var setup_only := false
     for arg in OS.get_cmdline_user_args():
         if arg.begins_with("--dt="):
             _dt = float(arg.trim_prefix("--dt="))
@@ -71,6 +87,17 @@ func _initialize() -> void:
             _snapshots = "x"
         elif arg.begins_with("--from="):
             _from = arg.trim_prefix("--from=")
+        elif arg.begins_with("--part="):
+            var numbers := arg.trim_prefix("--part=").split("/")
+            _part = int(numbers[0])
+            _parts = maxi(1, int(numbers[1]) if numbers.size() > 1 else 1)
+        elif arg.begins_with("--parts="):
+            _parts = maxi(1, int(arg.trim_prefix("--parts=")))
+        elif arg == "--setup-only":
+            setup_only = true
+    if setup_only:
+        quit(0 if _check_parts(_parts) else 1)
+        return
     if not choices in ["first", "second", "seeded"]:
         print("--choices must be first, second or seeded, not %s" % choices)
         quit(2)
@@ -91,57 +118,117 @@ static func snapshot(world: World, folder: String) -> void:
     file.store_string(JSON.stringify(WorldSave.to_dict(world), "  "))
 
 
-## Everything before the story mission `id` done (`--from`): the story
-## missions before it and the missions of the chapters before, the flags of
-## their choices as the bot answers them, their experience, and the
-## reputation it needs.
-static func _start_at(world: World, id: String, choices: String) -> bool:
-    var runner := world.runner
-    var from: Mission = null
-    for one in runner.catalog:
-        if one.id == id and one.story:
-            from = one
-    if from == null:
-        return false
-    for one in runner.catalog:
-        if one.story and one.number < from.number or one.chapter < from.chapter:
-            runner.done[one.id] = 1
-            if one.story:
-                world.experience.add(one.xp)
-            for step in one.steps:
-                if step is ChoiceStep and (step as ChoiceStep).options.size() == 2:
-                    var option: ChoiceOption = (step as ChoiceStep).options[
-                        1 if choices == "second" else 0
+## The story missions of part `k` of `parts` (from 0), as numbers: from the
+## first to the one before the second (which is only begun). As many in each.
+static func bounds(stories: Array[Mission], k: int, parts: int) -> Vector2i:
+    @warning_ignore("integer_division")
+    var first := k * stories.size() / parts
+    @warning_ignore("integer_division")
+    var after := (k + 1) * stories.size() / parts
+    return Vector2i(
+        stories[first].number,
+        stories[after].number if after < stories.size() else stories[-1].number + 1
+    )
+
+
+## The world a run begins in: the start of the game, or (`--from`, a part)
+## just before the first story mission from number `first` on that the choices
+## of this path leave open. Null when there is none.
+static func world_from(
+    missions: Array[Mission], first: int, choices: String, seed_value: int
+) -> World:
+    if first <= 1:
+        var world := World.new(Regions.data(Regions.HOME), missions, seed_value)
+        world.begin()
+        return world
+    for one in missions:
+        if one.story and one.number >= first:
+            var world := BuiltWorld.make(one, choices, seed_value)
+            if world.runner.is_allowed(one):
+                return world
+    return null
+
+
+## `--setup-only`: every part of every path begins in a world that offers its
+## first story mission at once (nothing is simulated).
+func _check_parts(parts: int) -> bool:
+    Region.reuse = true
+    var missions := MissionRunner.load_catalog()
+    var stories: Array[Mission] = missions.filter(func(m: Mission) -> bool: return m.story)
+    var ok := true
+    for choices: String in ["first", "second"]:
+        for k in parts:
+            var of := bounds(stories, k, parts)
+            var world := world_from(missions, of.x, choices, 1)
+            var next: Mission = world.runner.next_story() if world != null else null
+            var shut := "there is no story mission left"
+            if next != null:
+                shut = BuiltWorld.why_shut(world, next)
+                if shut == "" and not world.characters.has(next.giver):
+                    shut = "its giver %s is not in %s" % [next.giver, world.data.id]
+                if shut == "" and world.reputation.step() < next.reputation:
+                    shut = "the reputation is too low"
+            ok = ok and shut == ""
+            print(
+                (
+                    "%s part %d/%d, choices %s: story missions %d to %d, begins with %s in %s%s"
+                    % [
+                        "PASS" if shut == "" else "FAIL",
+                        k,
+                        parts,
+                        choices,
+                        of.x,
+                        of.y - 1,
+                        next.id if next != null else "-",
+                        world.data.id if world != null else "-",
+                        ": " + shut if shut != "" else ""
                     ]
-                    if not runner.flags.has(option.flag):
-                        runner.flags.append(option.flag)
-    world.reputation.points = int(Reputation.STARTS[from.reputation - 1])
-    world.update_reputation_ceiling()
-    world.reputation.hold_floor()
-    return true
+                )
+            )
+    return ok
 
 
 # gdlint: disable=max-returns
 func _play(pace: String, seed_value: int, choices: String, every: bool) -> bool:
     var missions := MissionRunner.load_catalog()
-    var world := World.new(Regions.data(Regions.HOME), missions, seed_value)
+    var stories: Array[Mission] = missions.filter(func(m: Mission) -> bool: return m.story)
+    # The numbers of the story missions to play: from the first to before the last.
+    var of := bounds(stories, _part, _parts)
+    if _from != "":
+        var from := stories.filter(func(m: Mission) -> bool: return m.id == _from)
+        if from.is_empty():
+            print("--from must be a story mission, not %s" % _from)
+            return false
+        of.x = (from[0] as Mission).number
+    var world := world_from(missions, of.x, choices, seed_value)
+    if world == null:
+        print("FAIL: no story mission from number %d on is open on this path" % of.x)
+        return false
     var bot := Bot.new(pace, choices, seed_value)
     bot.prefers_new = every
-    world.begin()
-    if _from != "" and not _start_at(world, _from, choices):
-        print("--from must be a story mission, not %s" % _from)
-        return false
     snapshot(world, _snapshots)
-    var stories: Array[Mission] = missions.filter(func(m: Mission) -> bool: return m.story)
+    var to_play := stories.filter(
+        func(m: Mission) -> bool: return m.number < of.y and not world.runner.is_done(m.id)
+    )
     print(
         (
-            "Playing %d story missions%s, pace %s, seed %d, choices %s"
-            % [stories.size(), " and every errand" if every else "", pace, seed_value, choices]
+            "Playing %d story missions (%d to %d)%s, pace %s, seed %d, choices %s"
+            % [
+                to_play.size(),
+                of.x,
+                of.y - 1,
+                " and every errand" if every else "",
+                pace,
+                seed_value,
+                choices
+            ]
         )
     )
-    var to_play := stories.filter(func(m: Mission) -> bool: return not world.runner.is_done(m.id))
-    var longest := maxf(
-        LONGEST_EVERY if every else LONGEST_CHAPTER, LONGEST_PER_STORY * to_play.size()
+    var slower := MiraPace.slower(pace)
+    var longest_mission := LONGEST_MISSION * slower
+    var longest := (
+        slower
+        * maxf(LONGEST_EVERY if every else LONGEST_CHAPTER, LONGEST_PER_STORY * to_play.size())
     )
     var report_at := 1800.0
     var started := 0.0
@@ -188,8 +275,8 @@ func _play(pace: String, seed_value: int, choices: String, every: bool) -> bool:
                                 ]
                             )
                         )
-                        if took > LONGEST_MISSION:
-                            print("    FAIL: longer than %d s" % LONGEST_MISSION)
+                        if took > longest_mission:
+                            print("    FAIL: longer than %d s" % longest_mission)
                             ok = false
                         current = ""
                         snapshot(world, _snapshots)
@@ -213,6 +300,11 @@ func _play(pace: String, seed_value: int, choices: String, every: bool) -> bool:
             print("    swam to %s at %.0f s" % [world.data.title, world.time])
         if world.runner.next_story() == null and (not every or _left(world).is_empty()):
             break
+        # A part ends once the first story mission of the next part is taken:
+        # the errands and the way up to it belong to this one.
+        if world.runner.story != null and world.runner.story.mission.number >= of.y:
+            print("  the next part begins: %s" % world.runner.story.mission.id)
+            return _report(world, started_wall, ok)
         if every and world.time >= report_at:
             report_at += 1800.0
             print(
@@ -224,10 +316,10 @@ func _play(pace: String, seed_value: int, choices: String, every: bool) -> bool:
         # Playing every errand, an errand may take as long as a story mission,
         # and half again.
         for run in world.runner.errands if every else []:
-            if run.time > LONGEST_MISSION * 1.5:
+            if run.time > longest_mission * 1.5:
                 print("  FAIL: stuck in %s: %s" % [run.mission.id, world.runner.objectives(world)])
                 return false
-        if current != "" and world.time - started > LONGEST_MISSION * 1.5:
+        if current != "" and world.time - started > longest_mission * 1.5:
             print("  FAIL: stuck in %s: %s" % [current, world.runner.objectives(world)])
             return false
     var left := world.runner.next_story()
@@ -242,6 +334,24 @@ func _play(pace: String, seed_value: int, choices: String, every: bool) -> bool:
     if every and not _left(world).is_empty():
         print("FAIL: never done on this path: %s" % ", ".join(_left(world)))
         return false
+    return _report(world, started_wall, ok)
+
+
+# gdlint: enable=max-returns
+
+
+## The missions open on this path (by the flags of the choices made) that are
+## not done yet.
+func _left(world: World) -> PackedStringArray:
+    var result := PackedStringArray()
+    for mission in world.runner.catalog:
+        if not world.runner.is_done(mission.id) and world.runner.is_allowed(mission):
+            result.append(mission.id)
+    return result
+
+
+## The sums at the end of a run; returns `ok`.
+func _report(world: World, started_wall: int, ok: bool) -> bool:
     print(
         (
             (
@@ -261,16 +371,3 @@ func _play(pace: String, seed_value: int, choices: String, every: bool) -> bool:
     )
     print("  the flags: %s" % ", ".join(world.runner.flags))
     return ok
-
-
-# gdlint: enable=max-returns
-
-
-## The missions open on this path (by the flags of the choices made) that are
-## not done yet.
-func _left(world: World) -> PackedStringArray:
-    var result := PackedStringArray()
-    for mission in world.runner.catalog:
-        if not world.runner.is_done(mission.id) and world.runner.is_allowed(mission):
-            result.append(mission.id)
-    return result

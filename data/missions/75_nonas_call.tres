@@ -2,11 +2,13 @@
 
 [ext_resource type="Script" path="res://scenes/missions/data/mission.gd" id="1_s"]
 [ext_resource type="Script" path="res://scenes/missions/steps/mission_step.gd" id="2_s"]
-[ext_resource type="Script" path="res://scenes/missions/steps/swim_to_step.gd" id="3_s"]
+[ext_resource type="Script" path="res://scenes/missions/steps/find_step.gd" id="3_s"]
 
 [sub_resource type="Resource" id="Res_1"]
 script = ExtResource("3_s")
 character = "nona"
+place = "ilovik"
+spread = 40.0
 objective = "Swim home to Nona."
 speaker = "nona"
 done_lines = Array[String](["You have grown, {mira}. The gulls say the whole south knows your whistle now.", "I am old. The sardines are few, and the old wound opens. The pods will listen to you sooner than to me."])

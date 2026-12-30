@@ -29,13 +29,13 @@ msgstr "Плыви прямо перед носом лодки. Её волна 
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/cave_step.gd
-msgid "In the dark cave, lift both hands over the Swim line: you click, and the walls light up."
-msgstr "В тёмной пещере подними обе руки над линией «Плыви»: ты щёлкаешь, и стены светятся."
+msgid "In the dark cave, lift your head over the Swim line: you click, and the walls light up."
+msgstr "В тёмной пещере подними голову выше линии «Плыви»: ты щёлкаешь, и стены светятся."
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/choice_step.gd
-msgid "Swim to them and stop. Lift one elbow to pick an answer, then lift both hands to say it."
-msgstr "Подплыви к ним и остановись. Подними один локоть, чтобы выбрать ответ, а потом обе руки, чтобы сказать его."
+msgid "Swim to them and stop. Lift one hand to pick an answer, then lift your head to say it."
+msgstr "Подплыви к ним и остановись. Подними одну руку, чтобы выбрать ответ, а потом голову, чтобы сказать его."
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/collect_step.gd
@@ -54,8 +54,8 @@ msgstr "Ты их пока не видишь. Плыви к кольцам: он
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/follow_step.gd
-msgid "Stay close. To turn left, lift your right elbow. To turn right, lift your left elbow."
-msgstr "Держись рядом. Чтобы повернуть налево, подними правый локоть. Чтобы повернуть направо, подними левый локоть."
+msgid "Stay close. To turn left, lift your right hand up to your head; to turn right, the left."
+msgstr "Держись рядом. Чтобы повернуть налево, подними правую руку до уровня головы; чтобы направо — левую."
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/gather_step.gd
@@ -64,8 +64,8 @@ msgstr "Подплыви к каждой группе: когда ты близ�
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/guard_step.gd
-msgid "Swim at the shark's side. Close to it, lift both hands over the Swim line: you ram it."
-msgstr "Плыви акуле в бок. Рядом с ней подними обе руки над линией «Плыви»: ты таранишь её."
+msgid "Swim at the shark's side. Close to it, lift your head over the Swim line: you ram it."
+msgstr "Плыви акуле в бок. Рядом с ней подними голову выше линии «Плыви»: ты таранишь её."
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/guide_step.gd
@@ -89,13 +89,13 @@ msgstr "Плыви туда, куда показывает стрелка. На 
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/hunt_step.gd
-msgid "Swim behind a fish. Close to it, lift both hands over the Swim line, and you catch it."
-msgstr "Плыви за рыбой. Рядом с ней подними обе руки над линией «Плыви», и ты её поймаешь."
+msgid "Swim behind a fish. Close to it, lift your head over the Swim line, and you catch it."
+msgstr "Плыви за рыбой. Рядом с ней подними голову выше линии «Плыви», и ты её поймаешь."
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/leap_step.gd
-msgid "Swim close, then lift both hands high, over the Jump line: you leap out of the water!"
-msgstr "Подплыви близко, потом подними обе руки высоко, над линией «Прыгай»: ты выпрыгнешь из воды!"
+msgid "Swim close, then lift your head high, over the Jump line: you leap out of the water!"
+msgstr "Подплыви близко, потом подними голову высоко, выше линии «Прыгай»: ты выпрыгнешь из воды!"
 
 #. the name of who is rescued, over them in the water
 #: scenes/missions/steps/rescue_step.gd scenes/rules/boats.gd
@@ -132,8 +132,8 @@ msgstr "Держись совсем рядом с ними. Секунды ид�
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/swim_to_step.gd
-msgid "Follow the arrow. Lift both hands over the Swim line to swim, and lift one elbow to turn."
-msgstr "Следуй за стрелкой. Подними обе руки над линией «Плыви», чтобы плыть, и один локоть, чтобы повернуть."
+msgid "Follow the arrow. Move your head up and down to swim, and lift one hand to turn."
+msgstr "Следуй за стрелкой. Двигай головой вверх-вниз, чтобы плыть, и подними одну руку, чтобы повернуть."
 
 #: scenes/missions/steps/tag_step.gd
 msgid "Tag! Tags: {tags}"
@@ -141,8 +141,8 @@ msgstr "Осалено! Всего: {tags}"
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/tag_step.gd
-msgid "The game starts at the arrow. Lift both hands over the Swim line to tag someone near you."
-msgstr "Игра начинается у стрелки. Подними обе руки над линией «Плыви», чтобы осалить того, кто рядом."
+msgid "The game starts at the arrow. Lift your head over the Swim line to tag someone near you."
+msgstr "Игра начинается у стрелки. Подними голову выше линии «Плыви», чтобы осалить того, кто рядом."
 
 #. the name of a scored game at sea (a race is shown as "Race from {town}")
 #: scenes/rules/activities.gd
@@ -1031,12 +1031,12 @@ msgstr "{mira} {mira|нашёл|нашла} {thing}! Отнеси это: {who} 
 msgid "No camera."
 msgstr "Нет камеры."
 
-#. a word beside a line over the camera picture, with a swimming dolphin: lifting both hands above the line makes the dolphin swim (keep it short)
+#. a word beside a line over the camera picture, with a swimming dolphin: lifting the head above the line makes the dolphin swim (keep it short)
 #: scenes/sea/camera_panel.gd
 msgid "Swim"
 msgstr "Плыви"
 
-#. a word beside a higher line over the camera picture, with a leaping dolphin: lifting both hands above it makes the dolphin jump out of the water (keep it short)
+#. a word beside a higher line over the camera picture, with a leaping dolphin: lifting the head above it makes the dolphin jump out of the water (keep it short)
 #: scenes/sea/camera_panel.gd
 msgid "Jump"
 msgstr "Прыгай"
@@ -1054,12 +1054,12 @@ msgctxt "the key"
 msgid "Space"
 msgstr "Пробел"
 
-#. beside the keys: a superman (the player lies on the belly and lifts the chest and arms: the dolphin's stroke), and to bank (to tilt and turn)
+#. beside the keys: a superman (the player lies on the belly and lifts the chest and the head: the dolphin's stroke), and to bank (to tilt and turn)
 #: scenes/sea/camera_panel.gd
 msgid "a superman"
 msgstr "лодочка"
 
-#. beside the keys: a superman (the player lies on the belly and lifts the chest and arms: the dolphin's stroke), and to bank (to tilt and turn)
+#. beside the keys: a superman (the player lies on the belly and lifts the chest and the head: the dolphin's stroke), and to bank (to tilt and turn)
 #: scenes/sea/camera_panel.gd
 msgid "bank"
 msgstr "наклон"
@@ -1363,13 +1363,13 @@ msgstr "{seconds} с, осалено тобой: {tags}"
 
 #. How to do it now, in a game of tag: the body's moves ("the Swim line": the line over the camera picture with the word "Swim")
 #: scenes/sea/hud.gd
-msgid "Swim close to someone, then lift both hands over the Swim line to tag them."
-msgstr "Подплыви к кому-нибудь, потом подними обе руки над линией «Плыви», чтобы осалить."
+msgid "Swim close to someone, then lift your head over the Swim line to tag them."
+msgstr "Подплыви к кому-нибудь, потом подними голову выше линии «Плыви», чтобы осалить."
 
 #. How to do it now, in a game of tag: the body's moves ("the Swim line": the line over the camera picture with the word "Swim")
 #: scenes/sea/hud.gd
-msgid "Swim away from them! Lift one elbow to turn, and both hands to swim fast."
-msgstr "Уплывай от них! Подними один локоть, чтобы повернуть, и обе руки, чтобы плыть быстро."
+msgid "Swim away! Lift one hand to turn, and move your head up and down to swim fast."
+msgstr "Уплывай! Подними одну руку, чтобы повернуть, и двигай головой вверх-вниз, чтобы плыть быстро."
 
 #: scenes/sea/hud.gd scenes/sea/hud_fish.gd
 msgid "{metres} m"
@@ -1449,12 +1449,12 @@ msgid "For {name}: the second player picks"
 msgstr "Для игрока {name}: выбирает второй игрок"
 
 #: scenes/sea/hud_talk.gd
-msgid "← lift your right elbow"
-msgstr "← подними правый локоть"
+msgid "← lift your right hand"
+msgstr "← подними правую руку"
 
 #: scenes/sea/hud_talk.gd
-msgid "lift your left elbow →"
-msgstr "подними левый локоть →"
+msgid "lift your left hand →"
+msgstr "подними левую руку →"
 
 #: scenes/sea/hud_talk.gd
 msgid "A superman says yes."
@@ -1796,8 +1796,8 @@ msgstr "Доброе утро, {mira}! Сегодня ты плывёшь без
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/01_the_first_stroke.tres
-msgid "See the line with the word Swim on the camera picture? Lift your chest and both hands over it, then down again: that is one stroke."
-msgstr "Видишь на картинке с камеры линию со словом «Плыви»? Подними грудь и обе руки над ней и опусти снова: это один взмах."
+msgid "Lift your chest and your head, then down again: that is one stroke. Up and down, again and again, and you swim faster and faster!"
+msgstr "Подними грудь и голову и опусти снова: это один взмах. Вверх-вниз, снова и снова, и ты плывёшь всё быстрее и быстрее!"
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/01_the_first_stroke.tres
@@ -1806,8 +1806,8 @@ msgstr "После взмаха ты скользишь. Один взмах к�
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/01_the_first_stroke.tres
-msgid "To turn, lift one elbow higher than the other. Now swim out to Nona: the arrow shows you where she is!"
-msgstr "Чтобы повернуть, подними один локоть выше другого. А теперь плыви к Ноне: стрелка покажет, где она!"
+msgid "To turn, lift one hand as high as your head. The other hand rests on the floor. Now swim out to Nona: the arrow shows you where she is!"
+msgstr "Чтобы повернуть, подними одну руку на высоту головы. Другая рука лежит на полу. А теперь плыви к Ноне: стрелка покажет, где она!"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/02_left_fin_right_fin.tres
@@ -1816,8 +1816,8 @@ msgstr "Плыви прямо за Ноной вокруг гавани. Пов�
 
 #. How to do it now, shown under what to do: the body's moves ("the Swim line", "the Jump line": the lines over the camera picture).
 #: data/missions/02_left_fin_right_fin.tres
-msgid "When Nona turns right, lift your left elbow. When she turns left, lift your right elbow."
-msgstr "Когда Нона поворачивает направо, подними левый локоть. Когда налево, подними правый локоть."
+msgid "When Nona turns right, lift your left hand. When she turns left, lift your right hand."
+msgstr "Когда Нона поворачивает направо, подними левую руку. Когда налево, подними правую руку."
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother) when this part of the mission is done.
 #: data/missions/02_left_fin_right_fin.tres
@@ -1836,8 +1836,8 @@ msgstr "Хороший дельфин умеет поворачивать, а н
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother), offering the mission.
 #: data/missions/02_left_fin_right_fin.tres
-msgid "Your elbows are your fins. Lift your left elbow, and you turn right. Lift your right elbow, and you turn left."
-msgstr "Твои локти — это твои плавники. Подними левый локоть, и ты повернёшь направо. Подними правый локоть, и ты повернёшь налево."
+msgid "Your hands are your fins. Lift your left hand as high as your head, and you turn right. Lift your right hand, and you turn left."
+msgstr "Твои руки — это твои плавники. Подними левую руку на высоту головы, и ты повернёшь направо. Подними правую руку, и ты повернёшь налево."
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother), offering the mission.
 #: data/missions/02_left_fin_right_fin.tres
@@ -1881,8 +1881,8 @@ msgstr "Кефаль пасётся в бухте Ровенска. Плыви �
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/03_your_first_fish.tres
-msgid "Swim right behind a mullet. When you are close, lift both hands over the Swim line: you lunge and catch it!"
-msgstr "Плыви прямо за кефалью. Когда ты близко, подними обе руки над линией «Плыви»: ты делаешь рывок и ловишь её!"
+msgid "Swim right behind a mullet. When you are close, lift your head over the Swim line: you lunge and catch it!"
+msgstr "Плыви прямо за кефалью. Когда ты близко, подними голову выше линии «Плыви»: ты делаешь рывок и ловишь её!"
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/03_your_first_fish.tres
@@ -1911,8 +1911,8 @@ msgstr "Эй, {mira}! Мы играем в салки перед гаванью.
 
 #. Said by iva (Iva, a young female dolphin), offering the mission.
 #: data/missions/04_youre_it.tres
-msgid "Whoever is it chases the others. Swim close to someone and lunge: lift both hands over the Swim line. Then they are it!"
-msgstr "Кто водит, тот догоняет остальных. Подплыви к кому-нибудь и сделай рывок: подними обе руки над линией «Плыви». И теперь водит другой!"
+msgid "Whoever is it chases the others. Swim close to someone and lunge: lift your head over the Swim line. Then they are it!"
+msgstr "Кто водит, тот догоняет остальных. Подплыви к кому-нибудь и сделай рывок: подними голову выше линии «Плыви». И теперь водит другой!"
 
 #. Said by iva (Iva, a young female dolphin), offering the mission.
 #: data/missions/04_youre_it.tres
@@ -2072,8 +2072,8 @@ msgstr "Из открытого моря приплыла голубая аку�
 
 #. Said by brko (Brko, a male dolphin), offering the mission.
 #: data/missions/09_the_first_shark.tres
-msgid "Never go at its jaws! Swim at its side, and when you are close, lift both hands over the Swim line: you ram it."
-msgstr "Никогда не плыви к её пасти! Плыви к ней сбоку, а когда будешь близко, подними обе руки над линией «Плыви»: ты таранишь её."
+msgid "Never go at its jaws! Swim at its side, and when you are close, lift your head over the Swim line: you ram it."
+msgstr "Никогда не плыви к её пасти! Плыви к ней сбоку, а когда будешь близко, подними голову выше линии «Плыви»: ты таранишь её."
 
 #. Said by brko (Brko, a male dolphin), offering the mission.
 #: data/missions/09_the_first_shark.tres
@@ -2127,8 +2127,8 @@ msgstr "Всю весну от неё ни словечка. Найдёшь её
 
 #. Said by kora (Kora, an old female loggerhead turtle), offering the mission.
 #: data/missions/10_jegis_cave.tres
-msgid "Her cave is dark inside. Lift both hands over the Swim line, and you click: the echoes light up the walls."
-msgstr "В её пещере темно. Подними обе руки над линией «Плыви», и ты щёлкаешь: эхо освещает стены."
+msgid "Her cave is dark inside. Lift your head over the Swim line, and you click: the echoes light up the walls."
+msgstr "В её пещере темно. Подними голову выше линии «Плыви», и ты щёлкаешь: эхо освещает стены."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/11_the_ghost_net.tres
@@ -4503,7 +4503,7 @@ msgstr "Нона говорит: значит, сардинами надо де�
 msgid "The winter sardines"
 msgstr "Зимние сардины"
 
-#. Said by nona (Nona, a female dolphin, Mira's grandmother), offering the mission.
+#. Said by kora (Kora, an old female loggerhead turtle), offering the mission.
 #: data/missions/77_the_winter_sardines.tres
 msgid "Before the pods can share the sardines, somebody must find them. Ask the gulls: they see the shoals from above."
 msgstr "Прежде чем стаи смогут поделить сардин, кто-то должен их найти. Спроси чаек: они видят косяки сверху."
@@ -5648,6 +5648,11 @@ msgstr "Я не видела её много лет. Плыви старым п�
 msgid "Push the crate off Oki's den."
 msgstr "Столкни ящик с норы Оки."
 
+#. Said by oki (Oki, a female octopus) when this part of the mission is done.
+#: data/missions/errand_okis_door.tres
+msgid "My door! Come back sometime. I will show you something."
+msgstr "Моя дверь! Приплывай как-нибудь. Я тебе кое-что покажу."
+
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_okis_door.tres
 msgid "Bring the crate to the yellow boat."
@@ -5657,16 +5662,6 @@ msgstr "Отнеси ящик жёлтой лодке."
 #: data/missions/errand_okis_door.tres
 msgid "A fish crate! We'll take it ashore. Iva brought Lina home, by the way."
 msgstr "Ящик для рыбы! Мы отвезём его на берег. Кстати, Ива отвела Лину домой."
-
-#. What to do now (shown on the screen during the mission).
-#: data/missions/errand_okis_door.tres
-msgid "Tell Oki the door is open. Slowly!"
-msgstr "Скажи Оки, что дверь открыта. Медленно!"
-
-#. Said by oki (Oki, a female octopus) when this part of the mission is done.
-#: data/missions/errand_okis_door.tres
-msgid "My door! Come back sometime. I will show you something."
-msgstr "Моя дверь! Приплывай как-нибудь. Я тебе кое-что покажу."
 
 #. The title of a mission.
 #: data/missions/errand_okis_door.tres
@@ -7782,11 +7777,6 @@ msgstr "Охраняй малышей на отмели!"
 msgid "Bring up the pieces of the old net off Unije: {picked} of {count}."
 msgstr "Подними куски старой сети у Унийе: {picked} из {count}."
 
-#. What to do now (shown on the screen during the mission).
-#: data/missions/pod_far_3_the_net_that_took_mali.tres
-msgid "Swim to Grom and tell him the net is gone."
-msgstr "Плыви к Грому и скажи ему, что сети больше нет."
-
 #. Said by grom (Grom, a male dolphin who leads the far pod) when this part of the mission is done.
 #: data/missions/pod_far_3_the_net_that_took_mali.tres
 msgid "...Thank you, little one. Nobody ever did that. Not the cliff pod, not Nona's pod. Nobody."
@@ -9141,6 +9131,72 @@ msgstr "Вис и Бишево"
 #: data/regions/vis/region.tres
 msgid "The pod of the far islands"
 msgstr "Стая дальних островов"
+
+#~ msgid "In the dark cave, lift both hands over the Swim line: you click, and the walls light up."
+#~ msgstr "В тёмной пещере подними обе руки над линией «Плыви»: ты щёлкаешь, и стены светятся."
+
+#~ msgid "Swim to them and stop. Lift one elbow to pick an answer, then lift both hands to say it."
+#~ msgstr "Подплыви к ним и остановись. Подними один локоть, чтобы выбрать ответ, а потом обе руки, чтобы сказать его."
+
+#~ msgid "Stay close. To turn left, lift your right elbow. To turn right, lift your left elbow."
+#~ msgstr "Держись рядом. Чтобы повернуть налево, подними правый локоть. Чтобы повернуть направо, подними левый локоть."
+
+#~ msgid "Swim at the shark's side. Close to it, lift both hands over the Swim line: you ram it."
+#~ msgstr "Плыви акуле в бок. Рядом с ней подними обе руки над линией «Плыви»: ты таранишь её."
+
+#~ msgid "Swim behind a fish. Close to it, lift both hands over the Swim line, and you catch it."
+#~ msgstr "Плыви за рыбой. Рядом с ней подними обе руки над линией «Плыви», и ты её поймаешь."
+
+#~ msgid "Swim close, then lift both hands high, over the Jump line: you leap out of the water!"
+#~ msgstr "Подплыви близко, потом подними обе руки высоко, над линией «Прыгай»: ты выпрыгнешь из воды!"
+
+#~ msgid "Follow the arrow. Lift both hands over the Swim line to swim, and lift one elbow to turn."
+#~ msgstr "Следуй за стрелкой. Подними обе руки над линией «Плыви», чтобы плыть, и один локоть, чтобы повернуть."
+
+#~ msgid "The game starts at the arrow. Lift both hands over the Swim line to tag someone near you."
+#~ msgstr "Игра начинается у стрелки. Подними обе руки над линией «Плыви», чтобы осалить того, кто рядом."
+
+#~ msgid "Swim close to someone, then lift both hands over the Swim line to tag them."
+#~ msgstr "Подплыви к кому-нибудь, потом подними обе руки над линией «Плыви», чтобы осалить."
+
+#~ msgid "Swim away from them! Lift one elbow to turn, and both hands to swim fast."
+#~ msgstr "Уплывай от них! Подними один локоть, чтобы повернуть, и обе руки, чтобы плыть быстро."
+
+#~ msgid "← lift your right elbow"
+#~ msgstr "← подними правый локоть"
+
+#~ msgid "lift your left elbow →"
+#~ msgstr "подними левый локоть →"
+
+#~ msgid "See the line with the word Swim on the camera picture? Lift your chest and both hands over it, then down again: that is one stroke."
+#~ msgstr "Видишь на картинке с камеры линию со словом «Плыви»? Подними грудь и обе руки над ней и опусти снова: это один взмах."
+
+#~ msgid "To turn, lift one elbow higher than the other. Now swim out to Nona: the arrow shows you where she is!"
+#~ msgstr "Чтобы повернуть, подними один локоть выше другого. А теперь плыви к Ноне: стрелка покажет, где она!"
+
+#~ msgid "When Nona turns right, lift your left elbow. When she turns left, lift your right elbow."
+#~ msgstr "Когда Нона поворачивает направо, подними левый локоть. Когда налево, подними правый локоть."
+
+#~ msgid "Your elbows are your fins. Lift your left elbow, and you turn right. Lift your right elbow, and you turn left."
+#~ msgstr "Твои локти — это твои плавники. Подними левый локоть, и ты повернёшь направо. Подними правый локоть, и ты повернёшь налево."
+
+#~ msgid "Swim right behind a mullet. When you are close, lift both hands over the Swim line: you lunge and catch it!"
+#~ msgstr "Плыви прямо за кефалью. Когда ты близко, подними обе руки над линией «Плыви»: ты делаешь рывок и ловишь её!"
+
+#~ msgid "Whoever is it chases the others. Swim close to someone and lunge: lift both hands over the Swim line. Then they are it!"
+#~ msgstr "Кто водит, тот догоняет остальных. Подплыви к кому-нибудь и сделай рывок: подними обе руки над линией «Плыви». И теперь водит другой!"
+
+#~ msgid "Never go at its jaws! Swim at its side, and when you are close, lift both hands over the Swim line: you ram it."
+#~ msgstr "Никогда не плыви к её пасти! Плыви к ней сбоку, а когда будешь близко, подними обе руки над линией «Плыви»: ты таранишь её."
+
+#~ msgid "Her cave is dark inside. Lift both hands over the Swim line, and you click: the echoes light up the walls."
+#~ msgstr "В её пещере темно. Подними обе руки над линией «Плыви», и ты щёлкаешь: эхо освещает стены."
+
+#~ msgid "Tell Oki the door is open. Slowly!"
+#~ msgstr "Скажи Оки, что дверь открыта. Медленно!"
+
+#~ msgid "Swim to Grom and tell him the net is gone."
+#~ msgstr "Плыви к Грому и скажи ему, что сети больше нет."
 
 #~ msgid "Swim into the dark mouth of the cave. Inside, lift both hands over the Swim line: you click, and the walls light up."
 #~ msgstr "Заплыви в тёмный вход пещеры. Внутри подними обе руки над линией «Плыви»: ты щёлкаешь, и стены светятся."

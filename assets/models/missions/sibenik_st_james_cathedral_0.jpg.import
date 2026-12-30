@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://f4mxxelb7sut"
-path="res://.godot/imported/sibenik_st_james_cathedral_0.jpg-cc9f8ac6fddca61f02288eb3d571dc99.ctex"
+path.s3tc="res://.godot/imported/sibenik_st_james_cathedral_0.jpg-cc9f8ac6fddca61f02288eb3d571dc99.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "e7f842f454484e7829b0b4014196fa15"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/missions/sibenik_st_james_cathedral_0.jpg"
-dest_files=["res://.godot/imported/sibenik_st_james_cathedral_0.jpg-cc9f8ac6fddca61f02288eb3d571dc99.ctex"]
+dest_files=["res://.godot/imported/sibenik_st_james_cathedral_0.jpg-cc9f8ac6fddca61f02288eb3d571dc99.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

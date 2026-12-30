@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://di030vbg881qc"
-path="res://.godot/imported/pula_arena_0.jpg-73bb4021747d6c1c26c598ec444d5afd.ctex"
+path.s3tc="res://.godot/imported/pula_arena_0.jpg-73bb4021747d6c1c26c598ec444d5afd.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "07102d4f602d4c372ab274b66f3abe62"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/missions/pula_arena_0.jpg"
-dest_files=["res://.godot/imported/pula_arena_0.jpg-73bb4021747d6c1c26c598ec444d5afd.ctex"]
+dest_files=["res://.godot/imported/pula_arena_0.jpg-73bb4021747d6c1c26c598ec444d5afd.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

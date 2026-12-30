@@ -9,7 +9,7 @@
 script = ExtResource("3_k0gex")
 fish = "hake"
 count = 2
-place = "outer_coast"
+place = "fish_1"
 objective = "Catch hake in the deep water of the outer coast: {caught} of {count}."
 
 [sub_resource type="Resource" id="Resource_h6rgg"]

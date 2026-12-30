@@ -29,13 +29,13 @@ msgstr "Nage juste devant la proue du bateau. Sa vague te pousse : reste dedans
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/cave_step.gd
-msgid "In the dark cave, lift both hands over the Swim line: you click, and the walls light up."
-msgstr "Dans la grotte noire, lève les deux mains au-dessus de la ligne « Nage » : tu fais des clics, et les parois s'allument."
+msgid "In the dark cave, lift your head over the Swim line: you click, and the walls light up."
+msgstr "Dans la grotte noire, lève la tête au-dessus de la ligne « Nage » : tu fais des clics, et les parois s'allument."
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/choice_step.gd
-msgid "Swim to them and stop. Lift one elbow to pick an answer, then lift both hands to say it."
-msgstr "Approche-toi et arrête-toi. Lève un coude pour choisir une réponse, puis les deux mains pour la dire."
+msgid "Swim to them and stop. Lift one hand to pick an answer, then lift your head to say it."
+msgstr "Approche-toi et arrête-toi. Lève une main pour choisir une réponse, puis lève la tête pour la dire."
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/collect_step.gd
@@ -54,8 +54,8 @@ msgstr "Tu ne les vois pas encore. Nage vers les cercles : ils grandissent quan
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/follow_step.gd
-msgid "Stay close. To turn left, lift your right elbow. To turn right, lift your left elbow."
-msgstr "Reste tout près. Pour tourner à gauche, lève le coude droit. Pour tourner à droite, lève le coude gauche."
+msgid "Stay close. To turn left, lift your right hand up to your head; to turn right, the left."
+msgstr "Reste tout près. Pour tourner à gauche, lève la main droite jusqu'à ta tête ; pour tourner à droite, la gauche."
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/gather_step.gd
@@ -64,8 +64,8 @@ msgstr "Nage jusqu'à chaque groupe : quand tu es tout près, ils te suivent. P
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/guard_step.gd
-msgid "Swim at the shark's side. Close to it, lift both hands over the Swim line: you ram it."
-msgstr "Nage vers le flanc du requin. Tout près, lève les deux mains au-dessus de la ligne « Nage » : tu fonces dessus."
+msgid "Swim at the shark's side. Close to it, lift your head over the Swim line: you ram it."
+msgstr "Nage vers le flanc du requin. Tout près, lève la tête au-dessus de la ligne « Nage » : tu fonces dessus."
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/guide_step.gd
@@ -89,13 +89,13 @@ msgstr "Nage là où pointe la flèche. Sur la petite carte, les petits poissons
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/hunt_step.gd
-msgid "Swim behind a fish. Close to it, lift both hands over the Swim line, and you catch it."
-msgstr "Nage derrière un poisson. Tout près, lève les deux mains au-dessus de la ligne « Nage », et tu l'attrapes."
+msgid "Swim behind a fish. Close to it, lift your head over the Swim line, and you catch it."
+msgstr "Nage derrière un poisson. Tout près, lève la tête au-dessus de la ligne « Nage », et tu l'attrapes."
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/leap_step.gd
-msgid "Swim close, then lift both hands high, over the Jump line: you leap out of the water!"
-msgstr "Approche-toi, puis lève les deux mains bien haut, au-dessus de la ligne « Saute » : tu bondis hors de l'eau !"
+msgid "Swim close, then lift your head high, over the Jump line: you leap out of the water!"
+msgstr "Approche-toi, puis lève la tête bien haut, au-dessus de la ligne « Saute » : tu bondis hors de l'eau !"
 
 #. the name of who is rescued, over them in the water
 #: scenes/missions/steps/rescue_step.gd scenes/rules/boats.gd
@@ -132,8 +132,8 @@ msgstr "Reste juste à côté. Les secondes ne baissent que quand tu es tout pr�
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/swim_to_step.gd
-msgid "Follow the arrow. Lift both hands over the Swim line to swim, and lift one elbow to turn."
-msgstr "Suis la flèche. Lève les deux mains au-dessus de la ligne « Nage » pour nager, et un coude pour tourner."
+msgid "Follow the arrow. Move your head up and down to swim, and lift one hand to turn."
+msgstr "Suis la flèche. Bouge la tête de haut en bas pour nager, et lève une main pour tourner."
 
 #: scenes/missions/steps/tag_step.gd
 msgid "Tag! Tags: {tags}"
@@ -141,8 +141,8 @@ msgstr "Touché ! Touches : {tags}"
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/tag_step.gd
-msgid "The game starts at the arrow. Lift both hands over the Swim line to tag someone near you."
-msgstr "La partie commence à la flèche. Lève les deux mains au-dessus de la ligne « Nage » pour toucher quelqu'un près de toi."
+msgid "The game starts at the arrow. Lift your head over the Swim line to tag someone near you."
+msgstr "La partie commence à la flèche. Lève la tête au-dessus de la ligne « Nage » pour toucher quelqu'un près de toi."
 
 #. the name of a scored game at sea (a race is shown as "Race from {town}")
 #: scenes/rules/activities.gd
@@ -1029,12 +1029,12 @@ msgstr "{mira} a trouvé {thing} ! Apporte ta trouvaille à {who}."
 msgid "No camera."
 msgstr "Pas de caméra."
 
-#. a word beside a line over the camera picture, with a swimming dolphin: lifting both hands above the line makes the dolphin swim (keep it short)
+#. a word beside a line over the camera picture, with a swimming dolphin: lifting the head above the line makes the dolphin swim (keep it short)
 #: scenes/sea/camera_panel.gd
 msgid "Swim"
 msgstr "Nage"
 
-#. a word beside a higher line over the camera picture, with a leaping dolphin: lifting both hands above it makes the dolphin jump out of the water (keep it short)
+#. a word beside a higher line over the camera picture, with a leaping dolphin: lifting the head above it makes the dolphin jump out of the water (keep it short)
 #: scenes/sea/camera_panel.gd
 msgid "Jump"
 msgstr "Saute"
@@ -1052,12 +1052,12 @@ msgctxt "the key"
 msgid "Space"
 msgstr "Espace"
 
-#. beside the keys: a superman (the player lies on the belly and lifts the chest and arms: the dolphin's stroke), and to bank (to tilt and turn)
+#. beside the keys: a superman (the player lies on the belly and lifts the chest and the head: the dolphin's stroke), and to bank (to tilt and turn)
 #: scenes/sea/camera_panel.gd
 msgid "a superman"
 msgstr "un superman"
 
-#. beside the keys: a superman (the player lies on the belly and lifts the chest and arms: the dolphin's stroke), and to bank (to tilt and turn)
+#. beside the keys: a superman (the player lies on the belly and lifts the chest and the head: the dolphin's stroke), and to bank (to tilt and turn)
 #: scenes/sea/camera_panel.gd
 msgid "bank"
 msgstr "se pencher"
@@ -1359,13 +1359,13 @@ msgstr "{seconds} s, tes touches : {tags}"
 
 #. How to do it now, in a game of tag: the body's moves ("the Swim line": the line over the camera picture with the word "Swim")
 #: scenes/sea/hud.gd
-msgid "Swim close to someone, then lift both hands over the Swim line to tag them."
-msgstr "Approche-toi de quelqu'un, puis lève les deux mains au-dessus de la ligne « Nage » pour le toucher."
+msgid "Swim close to someone, then lift your head over the Swim line to tag them."
+msgstr "Approche-toi de quelqu'un, puis lève la tête au-dessus de la ligne « Nage » pour le toucher."
 
 #. How to do it now, in a game of tag: the body's moves ("the Swim line": the line over the camera picture with the word "Swim")
 #: scenes/sea/hud.gd
-msgid "Swim away from them! Lift one elbow to turn, and both hands to swim fast."
-msgstr "Sauve-toi ! Lève un coude pour tourner, et les deux mains pour nager vite."
+msgid "Swim away! Lift one hand to turn, and move your head up and down to swim fast."
+msgstr "Sauve-toi ! Lève une main pour tourner, et bouge la tête de haut en bas pour nager vite."
 
 #: scenes/sea/hud.gd scenes/sea/hud_fish.gd
 msgid "{metres} m"
@@ -1445,12 +1445,12 @@ msgid "For {name}: the second player picks"
 msgstr "Pour {name} : c'est l'autre joueur qui choisit"
 
 #: scenes/sea/hud_talk.gd
-msgid "← lift your right elbow"
-msgstr "← lève le coude droit"
+msgid "← lift your right hand"
+msgstr "← lève la main droite"
 
 #: scenes/sea/hud_talk.gd
-msgid "lift your left elbow →"
-msgstr "lève le coude gauche →"
+msgid "lift your left hand →"
+msgstr "lève la main gauche →"
 
 #: scenes/sea/hud_talk.gd
 msgid "A superman says yes."
@@ -1792,8 +1792,8 @@ msgstr "Bonjour, {mira} ! Aujourd'hui, tu nages {you|tout seul|toute seule}."
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/01_the_first_stroke.tres
-msgid "See the line with the word Swim on the camera picture? Lift your chest and both hands over it, then down again: that is one stroke."
-msgstr "Tu vois la ligne avec le mot « Nage » sur l'image de la caméra ? Lève la poitrine et les deux mains au-dessus, puis redescends : c'est un coup de queue."
+msgid "Lift your chest and your head, then down again: that is one stroke. Up and down, again and again, and you swim faster and faster!"
+msgstr "Lève la poitrine et la tête, puis redescends : c'est un coup de queue. En haut, en bas, encore et encore, et tu nages de plus en plus vite !"
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/01_the_first_stroke.tres
@@ -1802,8 +1802,8 @@ msgstr "Après un coup de queue, tu glisses. Un coup de queue toutes les quelque
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/01_the_first_stroke.tres
-msgid "To turn, lift one elbow higher than the other. Now swim out to Nona: the arrow shows you where she is!"
-msgstr "Pour tourner, lève un coude plus haut que l'autre. Maintenant, nage jusqu'à Nona : la flèche te montre où elle est !"
+msgid "To turn, lift one hand as high as your head. The other hand rests on the floor. Now swim out to Nona: the arrow shows you where she is!"
+msgstr "Pour tourner, lève une main à la hauteur de ta tête. L'autre main reste posée par terre. Maintenant, nage jusqu'à Nona : la flèche te montre où elle est !"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/02_left_fin_right_fin.tres
@@ -1812,8 +1812,8 @@ msgstr "Nage juste derrière Nona autour du port. Tourne quand elle tourne."
 
 #. How to do it now, shown under what to do: the body's moves ("the Swim line", "the Jump line": the lines over the camera picture).
 #: data/missions/02_left_fin_right_fin.tres
-msgid "When Nona turns right, lift your left elbow. When she turns left, lift your right elbow."
-msgstr "Quand Nona tourne à droite, lève le coude gauche. Quand elle tourne à gauche, lève le coude droit."
+msgid "When Nona turns right, lift your left hand. When she turns left, lift your right hand."
+msgstr "Quand Nona tourne à droite, lève la main gauche. Quand elle tourne à gauche, lève la main droite."
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother) when this part of the mission is done.
 #: data/missions/02_left_fin_right_fin.tres
@@ -1832,8 +1832,8 @@ msgstr "Un bon dauphin sait tourner, pas seulement nager vite. Nageoire gauche, 
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother), offering the mission.
 #: data/missions/02_left_fin_right_fin.tres
-msgid "Your elbows are your fins. Lift your left elbow, and you turn right. Lift your right elbow, and you turn left."
-msgstr "Tes coudes sont tes nageoires. Lève le coude gauche, et tu tournes à droite. Lève le coude droit, et tu tournes à gauche."
+msgid "Your hands are your fins. Lift your left hand as high as your head, and you turn right. Lift your right hand, and you turn left."
+msgstr "Tes mains sont tes nageoires. Lève la main gauche à la hauteur de ta tête, et tu tournes à droite. Lève la main droite, et tu tournes à gauche."
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother), offering the mission.
 #: data/missions/02_left_fin_right_fin.tres
@@ -1877,8 +1877,8 @@ msgstr "Les mulets broutent dans la baie de Rovenska. Suis la flèche jusque-là
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/03_your_first_fish.tres
-msgid "Swim right behind a mullet. When you are close, lift both hands over the Swim line: you lunge and catch it!"
-msgstr "Nage juste derrière un mulet. Quand tu es tout près, lève les deux mains au-dessus de la ligne « Nage » : tu prends ton élan et tu l'attrapes !"
+msgid "Swim right behind a mullet. When you are close, lift your head over the Swim line: you lunge and catch it!"
+msgstr "Nage juste derrière un mulet. Quand tu es tout près, lève la tête au-dessus de la ligne « Nage » : tu prends ton élan et tu l'attrapes !"
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/03_your_first_fish.tres
@@ -1907,8 +1907,8 @@ msgstr "Hé, {mira} ! On joue au chat devant le port. Viens jouer !"
 
 #. Said by iva (Iva, a young female dolphin), offering the mission.
 #: data/missions/04_youre_it.tres
-msgid "Whoever is it chases the others. Swim close to someone and lunge: lift both hands over the Swim line. Then they are it!"
-msgstr "Celui qui est le chat poursuit les autres. Approche-toi de quelqu'un et prends ton élan : lève les deux mains au-dessus de la ligne « Nage ». Et c'est lui le chat !"
+msgid "Whoever is it chases the others. Swim close to someone and lunge: lift your head over the Swim line. Then they are it!"
+msgstr "Celui qui est le chat poursuit les autres. Approche-toi de quelqu'un et prends ton élan : lève la tête au-dessus de la ligne « Nage ». Et c'est lui le chat !"
 
 #. Said by iva (Iva, a young female dolphin), offering the mission.
 #: data/missions/04_youre_it.tres
@@ -2068,8 +2068,8 @@ msgstr "Un requin bleu est arrivé du large. Il tourne autour des petits, dans l
 
 #. Said by brko (Brko, a male dolphin), offering the mission.
 #: data/missions/09_the_first_shark.tres
-msgid "Never go at its jaws! Swim at its side, and when you are close, lift both hands over the Swim line: you ram it."
-msgstr "Ne va jamais vers sa gueule ! Nage vers son flanc, et quand tu es tout près, lève les deux mains au-dessus de la ligne « Nage » : tu fonces dessus."
+msgid "Never go at its jaws! Swim at its side, and when you are close, lift your head over the Swim line: you ram it."
+msgstr "Ne va jamais vers sa gueule ! Nage vers son flanc, et quand tu es tout près, lève la tête au-dessus de la ligne « Nage » : tu fonces dessus."
 
 #. Said by brko (Brko, a male dolphin), offering the mission.
 #: data/missions/09_the_first_shark.tres
@@ -2123,8 +2123,8 @@ msgstr "Elle ne m'a pas donné de nouvelles de tout le printemps. Tu veux bien l
 
 #. Said by kora (Kora, an old female loggerhead turtle), offering the mission.
 #: data/missions/10_jegis_cave.tres
-msgid "Her cave is dark inside. Lift both hands over the Swim line, and you click: the echoes light up the walls."
-msgstr "Sa grotte est toute noire dedans. Lève les deux mains au-dessus de la ligne « Nage », et tu fais des clics : l'écho éclaire les parois."
+msgid "Her cave is dark inside. Lift your head over the Swim line, and you click: the echoes light up the walls."
+msgstr "Sa grotte est toute noire dedans. Lève la tête au-dessus de la ligne « Nage », et tu fais des clics : l'écho éclaire les parois."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/11_the_ghost_net.tres
@@ -4499,7 +4499,7 @@ msgstr "Nona dit : alors il faut partager les sardines, sinon la vieille disput
 msgid "The winter sardines"
 msgstr "Les sardines d'hiver"
 
-#. Said by nona (Nona, a female dolphin, Mira's grandmother), offering the mission.
+#. Said by kora (Kora, an old female loggerhead turtle), offering the mission.
 #: data/missions/77_the_winter_sardines.tres
 msgid "Before the pods can share the sardines, somebody must find them. Ask the gulls: they see the shoals from above."
 msgstr "Avant que les groupes puissent partager les sardines, quelqu'un doit les trouver. Demande aux mouettes : elles voient les bancs d'en haut."
@@ -5644,6 +5644,11 @@ msgstr "Je ne l'ai pas vue depuis bien des étés. Suis l'ancienne route vers le
 msgid "Push the crate off Oki's den."
 msgstr "Pousse la caisse qui bloque la tanière d'Oki."
 
+#. Said by oki (Oki, a female octopus) when this part of the mission is done.
+#: data/missions/errand_okis_door.tres
+msgid "My door! Come back sometime. I will show you something."
+msgstr "Ma porte ! Reviens un jour. Je te montrerai quelque chose."
+
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_okis_door.tres
 msgid "Bring the crate to the yellow boat."
@@ -5653,16 +5658,6 @@ msgstr "Apporte la caisse au bateau jaune."
 #: data/missions/errand_okis_door.tres
 msgid "A fish crate! We'll take it ashore. Iva brought Lina home, by the way."
 msgstr "Une caisse à poissons ! On va la ramener à terre. Au fait, Iva a ramené Lina à la maison."
-
-#. What to do now (shown on the screen during the mission).
-#: data/missions/errand_okis_door.tres
-msgid "Tell Oki the door is open. Slowly!"
-msgstr "Dis à Oki que sa porte est libre. Doucement !"
-
-#. Said by oki (Oki, a female octopus) when this part of the mission is done.
-#: data/missions/errand_okis_door.tres
-msgid "My door! Come back sometime. I will show you something."
-msgstr "Ma porte ! Reviens un jour. Je te montrerai quelque chose."
 
 #. The title of a mission.
 #: data/missions/errand_okis_door.tres
@@ -7778,11 +7773,6 @@ msgstr "Protège les petits sur le plateau !"
 msgid "Bring up the pieces of the old net off Unije: {picked} of {count}."
 msgstr "Remonte les morceaux du vieux filet au large d'Unije : {picked} sur {count}."
 
-#. What to do now (shown on the screen during the mission).
-#: data/missions/pod_far_3_the_net_that_took_mali.tres
-msgid "Swim to Grom and tell him the net is gone."
-msgstr "Nage jusqu'à Grom et dis-lui que le filet a disparu."
-
 #. Said by grom (Grom, a male dolphin who leads the far pod) when this part of the mission is done.
 #: data/missions/pod_far_3_the_net_that_took_mali.tres
 msgid "...Thank you, little one. Nobody ever did that. Not the cliff pod, not Nona's pod. Nobody."
@@ -9137,6 +9127,72 @@ msgstr "Vis et Biševo"
 #: data/regions/vis/region.tres
 msgid "The pod of the far islands"
 msgstr "Le groupe des îles lointaines"
+
+#~ msgid "In the dark cave, lift both hands over the Swim line: you click, and the walls light up."
+#~ msgstr "Dans la grotte noire, lève les deux mains au-dessus de la ligne « Nage » : tu fais des clics, et les parois s'allument."
+
+#~ msgid "Swim to them and stop. Lift one elbow to pick an answer, then lift both hands to say it."
+#~ msgstr "Approche-toi et arrête-toi. Lève un coude pour choisir une réponse, puis les deux mains pour la dire."
+
+#~ msgid "Stay close. To turn left, lift your right elbow. To turn right, lift your left elbow."
+#~ msgstr "Reste tout près. Pour tourner à gauche, lève le coude droit. Pour tourner à droite, lève le coude gauche."
+
+#~ msgid "Swim at the shark's side. Close to it, lift both hands over the Swim line: you ram it."
+#~ msgstr "Nage vers le flanc du requin. Tout près, lève les deux mains au-dessus de la ligne « Nage » : tu fonces dessus."
+
+#~ msgid "Swim behind a fish. Close to it, lift both hands over the Swim line, and you catch it."
+#~ msgstr "Nage derrière un poisson. Tout près, lève les deux mains au-dessus de la ligne « Nage », et tu l'attrapes."
+
+#~ msgid "Swim close, then lift both hands high, over the Jump line: you leap out of the water!"
+#~ msgstr "Approche-toi, puis lève les deux mains bien haut, au-dessus de la ligne « Saute » : tu bondis hors de l'eau !"
+
+#~ msgid "Follow the arrow. Lift both hands over the Swim line to swim, and lift one elbow to turn."
+#~ msgstr "Suis la flèche. Lève les deux mains au-dessus de la ligne « Nage » pour nager, et un coude pour tourner."
+
+#~ msgid "The game starts at the arrow. Lift both hands over the Swim line to tag someone near you."
+#~ msgstr "La partie commence à la flèche. Lève les deux mains au-dessus de la ligne « Nage » pour toucher quelqu'un près de toi."
+
+#~ msgid "Swim close to someone, then lift both hands over the Swim line to tag them."
+#~ msgstr "Approche-toi de quelqu'un, puis lève les deux mains au-dessus de la ligne « Nage » pour le toucher."
+
+#~ msgid "Swim away from them! Lift one elbow to turn, and both hands to swim fast."
+#~ msgstr "Sauve-toi ! Lève un coude pour tourner, et les deux mains pour nager vite."
+
+#~ msgid "← lift your right elbow"
+#~ msgstr "← lève le coude droit"
+
+#~ msgid "lift your left elbow →"
+#~ msgstr "lève le coude gauche →"
+
+#~ msgid "See the line with the word Swim on the camera picture? Lift your chest and both hands over it, then down again: that is one stroke."
+#~ msgstr "Tu vois la ligne avec le mot « Nage » sur l'image de la caméra ? Lève la poitrine et les deux mains au-dessus, puis redescends : c'est un coup de queue."
+
+#~ msgid "To turn, lift one elbow higher than the other. Now swim out to Nona: the arrow shows you where she is!"
+#~ msgstr "Pour tourner, lève un coude plus haut que l'autre. Maintenant, nage jusqu'à Nona : la flèche te montre où elle est !"
+
+#~ msgid "When Nona turns right, lift your left elbow. When she turns left, lift your right elbow."
+#~ msgstr "Quand Nona tourne à droite, lève le coude gauche. Quand elle tourne à gauche, lève le coude droit."
+
+#~ msgid "Your elbows are your fins. Lift your left elbow, and you turn right. Lift your right elbow, and you turn left."
+#~ msgstr "Tes coudes sont tes nageoires. Lève le coude gauche, et tu tournes à droite. Lève le coude droit, et tu tournes à gauche."
+
+#~ msgid "Swim right behind a mullet. When you are close, lift both hands over the Swim line: you lunge and catch it!"
+#~ msgstr "Nage juste derrière un mulet. Quand tu es tout près, lève les deux mains au-dessus de la ligne « Nage » : tu prends ton élan et tu l'attrapes !"
+
+#~ msgid "Whoever is it chases the others. Swim close to someone and lunge: lift both hands over the Swim line. Then they are it!"
+#~ msgstr "Celui qui est le chat poursuit les autres. Approche-toi de quelqu'un et prends ton élan : lève les deux mains au-dessus de la ligne « Nage ». Et c'est lui le chat !"
+
+#~ msgid "Never go at its jaws! Swim at its side, and when you are close, lift both hands over the Swim line: you ram it."
+#~ msgstr "Ne va jamais vers sa gueule ! Nage vers son flanc, et quand tu es tout près, lève les deux mains au-dessus de la ligne « Nage » : tu fonces dessus."
+
+#~ msgid "Her cave is dark inside. Lift both hands over the Swim line, and you click: the echoes light up the walls."
+#~ msgstr "Sa grotte est toute noire dedans. Lève les deux mains au-dessus de la ligne « Nage », et tu fais des clics : l'écho éclaire les parois."
+
+#~ msgid "Tell Oki the door is open. Slowly!"
+#~ msgstr "Dis à Oki que sa porte est libre. Doucement !"
+
+#~ msgid "Swim to Grom and tell him the net is gone."
+#~ msgstr "Nage jusqu'à Grom et dis-lui que le filet a disparu."
 
 #~ msgid "Swim into the dark mouth of the cave. Inside, lift both hands over the Swim line: you click, and the walls light up."
 #~ msgstr "Entre dans la bouche sombre de la grotte. Dedans, lève les deux mains au-dessus de la ligne « Nage » : tu fais des clics, et les parois s'allument."

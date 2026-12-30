@@ -6,10 +6,7 @@ extends RefCounted
 ## script loads, not a null at run time. Only what really is a map (an id to
 ## somebody, a feature to its amount) stays a Dictionary.
 
-## The speed scale (Swimmer.speed_scale) of the bot runs the costs of the
-## estimate were fitted to (estimate.json): their mean over bot_times.json, at
-## 2 % a level from full speed then (Walk.pace).
-const CALIBRATED_SPEED := 1.06 * 14.0 / Swimmer.TOP_SPEED
+const MiraPace := preload("res://dev/missions/mira_pace.gd")
 
 
 ## The level the story missions before `mission` give at the least (no
@@ -143,12 +140,12 @@ class Walk:
     ## The steps walked, the chosen answers spliced in.
     var steps_walked: Array[MissionStep] = []
     ## The level the story before gives (level_before), Mira's
-    ## top speed there (m/s, Experience.speed_at), and her speed as a share of
-    ## the speed scale the costs were fitted at (CALIBRATED_SPEED): mira_m
-    ## counts her metres divided by it.
+    ## top speed there (m/s, Experience.speed_at), and her speed on a long way
+    ## as a share of that the costs were fitted at (MiraPace.of): mira_m counts
+    ## her metres divided by it.
     var level := 1
     var top := Swimmer.TOP_SPEED * Experience.SPEED_FIRST
-    var pace := Experience.SPEED_FIRST / CALIBRATED_SPEED
+    var pace := MiraPace.of(Experience.SPEED_FIRST)
 
     func add(feature: String, amount: float) -> void:
         features[feature] = float(features.get(feature, 0.0)) + amount
@@ -156,7 +153,11 @@ class Walk:
     func at_level(at: int) -> void:
         level = at
         top = Swimmer.TOP_SPEED * Experience.speed_at(at)
-        pace = Experience.speed_at(at) / CALIBRATED_SPEED
+        pace = MiraPace.of(Experience.speed_at(at))
+
+    ## As `pace`, in a cave (Caves.SPEED is in the cost of its metres).
+    func cave_pace() -> float:
+        return MiraPace.of(maxf(1.0, Experience.speed_at(level)))
 
 
 ## A risky spot for fuzz_spots.gd: a leg tighter than who swims it needs

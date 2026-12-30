@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://nf4prhjlhcy4"
-path="res://.godot/imported/lost_ring_ring_atlas.png-43a6eb6a78910c283a2e84ec541b6291.ctex"
+path.s3tc="res://.godot/imported/lost_ring_ring_atlas.png-43a6eb6a78910c283a2e84ec541b6291.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "387f1c3270c78a94d46becc5535e927a"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/missions/lost_ring_ring_atlas.png"
-dest_files=["res://.godot/imported/lost_ring_ring_atlas.png-43a6eb6a78910c283a2e84ec541b6291.ctex"]
+dest_files=["res://.godot/imported/lost_ring_ring_atlas.png-43a6eb6a78910c283a2e84ec541b6291.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

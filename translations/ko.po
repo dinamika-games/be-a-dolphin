@@ -29,13 +29,13 @@ msgstr "뱃머리 바로 앞에서 헤엄쳐요. 파도가 밀어 주니까 파�
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/cave_step.gd
-msgid "In the dark cave, lift both hands over the Swim line: you click, and the walls light up."
-msgstr "깜깜한 동굴에서 두 손을 '헤엄' 선 위로 들면 딸깍 소리가 나고 벽이 밝아져요."
+msgid "In the dark cave, lift your head over the Swim line: you click, and the walls light up."
+msgstr "깜깜한 동굴에서 머리를 '헤엄' 선 위로 들면 딸깍 소리가 나고 벽이 밝아져요."
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/choice_step.gd
-msgid "Swim to them and stop. Lift one elbow to pick an answer, then lift both hands to say it."
-msgstr "가까이 헤엄쳐 가서 멈춰요. 한쪽 팔꿈치를 들어 대답을 고르고, 두 손을 들어 말해요."
+msgid "Swim to them and stop. Lift one hand to pick an answer, then lift your head to say it."
+msgstr "가까이 헤엄쳐 가서 멈춰요. 한 손을 들어 대답을 고르고, 머리를 들어 말해요."
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/collect_step.gd
@@ -54,8 +54,8 @@ msgstr "아직은 안 보여요. 고리 쪽으로 헤엄쳐요. 가까워지면 
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/follow_step.gd
-msgid "Stay close. To turn left, lift your right elbow. To turn right, lift your left elbow."
-msgstr "바짝 붙어요. 왼쪽으로 돌려면 오른쪽 팔꿈치를, 오른쪽으로 돌려면 왼쪽 팔꿈치를 들어요."
+msgid "Stay close. To turn left, lift your right hand up to your head; to turn right, the left."
+msgstr "바짝 붙어요. 왼쪽으로 돌려면 오른손을, 오른쪽으로 돌려면 왼손을 머리 높이까지 들어요."
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/gather_step.gd
@@ -64,8 +64,8 @@ msgstr "무리마다 헤엄쳐 가요. 가까이 가면 따라와요. 그다음�
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/guard_step.gd
-msgid "Swim at the shark's side. Close to it, lift both hands over the Swim line: you ram it."
-msgstr "상어 옆쪽으로 헤엄쳐 가요. 가까이에서 두 손을 '헤엄' 선 위로 들면 들이받아요."
+msgid "Swim at the shark's side. Close to it, lift your head over the Swim line: you ram it."
+msgstr "상어 옆쪽으로 헤엄쳐 가요. 가까이에서 머리를 '헤엄' 선 위로 들면 들이받아요."
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/guide_step.gd
@@ -89,13 +89,13 @@ msgstr "화살표가 가리키는 곳으로 헤엄쳐 가요. 작은 지도의 �
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/hunt_step.gd
-msgid "Swim behind a fish. Close to it, lift both hands over the Swim line, and you catch it."
-msgstr "물고기 뒤로 헤엄쳐 가요. 가까이에서 두 손을 '헤엄' 선 위로 들면 잡을 수 있어요."
+msgid "Swim behind a fish. Close to it, lift your head over the Swim line, and you catch it."
+msgstr "물고기 뒤로 헤엄쳐 가요. 가까이에서 머리를 '헤엄' 선 위로 들면 잡을 수 있어요."
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/leap_step.gd
-msgid "Swim close, then lift both hands high, over the Jump line: you leap out of the water!"
-msgstr "가까이 헤엄쳐 간 다음, 두 손을 '점프' 선 위로 높이 들어요. 물 밖으로 뛰어올라요!"
+msgid "Swim close, then lift your head high, over the Jump line: you leap out of the water!"
+msgstr "가까이 헤엄쳐 간 다음, 머리를 '점프' 선 위로 높이 들어요. 물 밖으로 뛰어올라요!"
 
 #. the name of who is rescued, over them in the water
 #: scenes/missions/steps/rescue_step.gd scenes/rules/boats.gd
@@ -132,8 +132,8 @@ msgstr "바로 옆에 붙어 있어요. 가까이 있을 때만 초가 줄어들
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/swim_to_step.gd
-msgid "Follow the arrow. Lift both hands over the Swim line to swim, and lift one elbow to turn."
-msgstr "화살표를 따라가요. 두 손을 '헤엄' 선 위로 들면 헤엄치고, 한쪽 팔꿈치를 들면 방향이 바뀌어요."
+msgid "Follow the arrow. Move your head up and down to swim, and lift one hand to turn."
+msgstr "화살표를 따라가요. 머리를 위아래로 움직이면 헤엄치고, 한 손을 들면 방향이 바뀌어요."
 
 #: scenes/missions/steps/tag_step.gd
 msgid "Tag! Tags: {tags}"
@@ -141,8 +141,8 @@ msgstr "잡았다! 잡은 수: {tags}"
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/tag_step.gd
-msgid "The game starts at the arrow. Lift both hands over the Swim line to tag someone near you."
-msgstr "놀이는 화살표에서 시작돼요. 두 손을 '헤엄' 선 위로 들면 가까이 있는 친구를 잡을 수 있어요."
+msgid "The game starts at the arrow. Lift your head over the Swim line to tag someone near you."
+msgstr "놀이는 화살표에서 시작돼요. 머리를 '헤엄' 선 위로 들면 가까이 있는 친구를 잡을 수 있어요."
 
 #. the name of a scored game at sea (a race is shown as "Race from {town}")
 #: scenes/rules/activities.gd
@@ -1027,12 +1027,12 @@ msgstr "{mira}, {thing} 찾았어요! {who}에게 가져다줘요."
 msgid "No camera."
 msgstr "카메라가 없어요."
 
-#. a word beside a line over the camera picture, with a swimming dolphin: lifting both hands above the line makes the dolphin swim (keep it short)
+#. a word beside a line over the camera picture, with a swimming dolphin: lifting the head above the line makes the dolphin swim (keep it short)
 #: scenes/sea/camera_panel.gd
 msgid "Swim"
 msgstr "헤엄"
 
-#. a word beside a higher line over the camera picture, with a leaping dolphin: lifting both hands above it makes the dolphin jump out of the water (keep it short)
+#. a word beside a higher line over the camera picture, with a leaping dolphin: lifting the head above it makes the dolphin jump out of the water (keep it short)
 #: scenes/sea/camera_panel.gd
 msgid "Jump"
 msgstr "점프"
@@ -1050,12 +1050,12 @@ msgctxt "the key"
 msgid "Space"
 msgstr "스페이스"
 
-#. beside the keys: a superman (the player lies on the belly and lifts the chest and arms: the dolphin's stroke), and to bank (to tilt and turn)
+#. beside the keys: a superman (the player lies on the belly and lifts the chest and the head: the dolphin's stroke), and to bank (to tilt and turn)
 #: scenes/sea/camera_panel.gd
 msgid "a superman"
 msgstr "슈퍼맨 자세"
 
-#. beside the keys: a superman (the player lies on the belly and lifts the chest and arms: the dolphin's stroke), and to bank (to tilt and turn)
+#. beside the keys: a superman (the player lies on the belly and lifts the chest and the head: the dolphin's stroke), and to bank (to tilt and turn)
 #: scenes/sea/camera_panel.gd
 msgid "bank"
 msgstr "몸 기울이기"
@@ -1355,13 +1355,13 @@ msgstr "{seconds}초, 잡은 수: {tags}"
 
 #. How to do it now, in a game of tag: the body's moves ("the Swim line": the line over the camera picture with the word "Swim")
 #: scenes/sea/hud.gd
-msgid "Swim close to someone, then lift both hands over the Swim line to tag them."
-msgstr "누군가에게 가까이 헤엄쳐 간 다음, 두 손을 '헤엄' 선 위로 들어서 잡아요."
+msgid "Swim close to someone, then lift your head over the Swim line to tag them."
+msgstr "누군가에게 가까이 헤엄쳐 간 다음, 머리를 '헤엄' 선 위로 들어서 잡아요."
 
 #. How to do it now, in a game of tag: the body's moves ("the Swim line": the line over the camera picture with the word "Swim")
 #: scenes/sea/hud.gd
-msgid "Swim away from them! Lift one elbow to turn, and both hands to swim fast."
-msgstr "술래에게서 도망쳐요! 한쪽 팔꿈치를 들면 방향을 바꾸고, 두 손을 들면 빨리 헤엄쳐요."
+msgid "Swim away! Lift one hand to turn, and move your head up and down to swim fast."
+msgstr "헤엄쳐 도망가요! 한 손을 들면 방향을 바꾸고, 머리를 위아래로 움직이면 빨리 헤엄쳐요."
 
 #: scenes/sea/hud.gd scenes/sea/hud_fish.gd
 msgid "{metres} m"
@@ -1441,12 +1441,12 @@ msgid "For {name}: the second player picks"
 msgstr "{name}의 차례: 두 번째 플레이어가 골라요"
 
 #: scenes/sea/hud_talk.gd
-msgid "← lift your right elbow"
-msgstr "← 오른쪽 팔꿈치를 들어요"
+msgid "← lift your right hand"
+msgstr "← 오른손을 들어요"
 
 #: scenes/sea/hud_talk.gd
-msgid "lift your left elbow →"
-msgstr "왼쪽 팔꿈치를 들어요 →"
+msgid "lift your left hand →"
+msgstr "왼손을 들어요 →"
 
 #: scenes/sea/hud_talk.gd
 msgid "A superman says yes."
@@ -1788,8 +1788,8 @@ msgstr "좋은 아침이에요, {mira}! 오늘은 혼자 헤엄쳐 봐요."
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/01_the_first_stroke.tres
-msgid "See the line with the word Swim on the camera picture? Lift your chest and both hands over it, then down again: that is one stroke."
-msgstr "카메라 화면에 '헤엄'이라고 쓰인 선 보여요? 가슴과 두 손을 그 위로 들었다가 다시 내려요. 그게 헤엄 한 번이에요."
+msgid "Lift your chest and your head, then down again: that is one stroke. Up and down, again and again, and you swim faster and faster!"
+msgstr "가슴과 머리를 들었다가 다시 내려요. 그게 헤엄 한 번이에요. 위로, 아래로, 자꾸자꾸 하면 점점 더 빨리 헤엄쳐요!"
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/01_the_first_stroke.tres
@@ -1798,8 +1798,8 @@ msgstr "한 번 헤엄치면 쭉 미끄러져 나가요. 몇 초마다 한 번�
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/01_the_first_stroke.tres
-msgid "To turn, lift one elbow higher than the other. Now swim out to Nona: the arrow shows you where she is!"
-msgstr "방향을 바꾸려면 한쪽 팔꿈치를 다른 쪽보다 높이 들어요. 이제 노나에게 헤엄쳐 가요. 화살표가 노나가 있는 곳을 알려 줘요!"
+msgid "To turn, lift one hand as high as your head. The other hand rests on the floor. Now swim out to Nona: the arrow shows you where she is!"
+msgstr "방향을 바꾸려면 한 손을 머리 높이까지 들어요. 다른 손은 바닥에 내려놓아요. 이제 노나에게 헤엄쳐 가요. 화살표가 노나가 있는 곳을 알려 줘요!"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/02_left_fin_right_fin.tres
@@ -1808,8 +1808,8 @@ msgstr "노나 바로 뒤에서 항구를 한 바퀴 돌아요. 노나가 돌면
 
 #. How to do it now, shown under what to do: the body's moves ("the Swim line", "the Jump line": the lines over the camera picture).
 #: data/missions/02_left_fin_right_fin.tres
-msgid "When Nona turns right, lift your left elbow. When she turns left, lift your right elbow."
-msgstr "노나가 오른쪽으로 돌면 왼쪽 팔꿈치를 들어요. 왼쪽으로 돌면 오른쪽 팔꿈치를 들어요."
+msgid "When Nona turns right, lift your left hand. When she turns left, lift your right hand."
+msgstr "노나가 오른쪽으로 돌면 왼손을 들어요. 왼쪽으로 돌면 오른손을 들어요."
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother) when this part of the mission is done.
 #: data/missions/02_left_fin_right_fin.tres
@@ -1828,8 +1828,8 @@ msgstr "좋은 돌고래는 빨리 헤엄치기만 하는 게 아니라 방향�
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother), offering the mission.
 #: data/missions/02_left_fin_right_fin.tres
-msgid "Your elbows are your fins. Lift your left elbow, and you turn right. Lift your right elbow, and you turn left."
-msgstr "팔꿈치가 지느러미예요. 왼쪽 팔꿈치를 들면 오른쪽으로 돌아요. 오른쪽 팔꿈치를 들면 왼쪽으로 돌아요."
+msgid "Your hands are your fins. Lift your left hand as high as your head, and you turn right. Lift your right hand, and you turn left."
+msgstr "손이 지느러미예요. 왼손을 머리 높이까지 들면 오른쪽으로 돌아요. 오른손을 들면 왼쪽으로 돌아요."
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother), offering the mission.
 #: data/missions/02_left_fin_right_fin.tres
@@ -1873,8 +1873,8 @@ msgstr "숭어들이 로벤스카 만에서 먹이를 먹고 있어요. 화살�
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/03_your_first_fish.tres
-msgid "Swim right behind a mullet. When you are close, lift both hands over the Swim line: you lunge and catch it!"
-msgstr "숭어 바로 뒤로 헤엄쳐 가요. 가까워지면 두 손을 '헤엄' 선 위로 들어요. 달려들어서 잡아요!"
+msgid "Swim right behind a mullet. When you are close, lift your head over the Swim line: you lunge and catch it!"
+msgstr "숭어 바로 뒤로 헤엄쳐 가요. 가까워지면 머리를 '헤엄' 선 위로 들어요. 달려들어서 잡아요!"
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/03_your_first_fish.tres
@@ -1903,8 +1903,8 @@ msgstr "안녕, {mira}! 우리 항구 앞에서 술래잡기하고 있어요. �
 
 #. Said by iva (Iva, a young female dolphin), offering the mission.
 #: data/missions/04_youre_it.tres
-msgid "Whoever is it chases the others. Swim close to someone and lunge: lift both hands over the Swim line. Then they are it!"
-msgstr "술래가 다른 친구들을 쫓아요. 누군가에게 가까이 가서 달려들어요. 두 손을 '헤엄' 선 위로 들면 돼요. 그러면 그 친구가 술래예요!"
+msgid "Whoever is it chases the others. Swim close to someone and lunge: lift your head over the Swim line. Then they are it!"
+msgstr "술래가 다른 친구들을 쫓아요. 누군가에게 가까이 가서 달려들어요. 머리를 '헤엄' 선 위로 들면 돼요. 그러면 그 친구가 술래예요!"
 
 #. Said by iva (Iva, a young female dolphin), offering the mission.
 #: data/missions/04_youre_it.tres
@@ -2064,8 +2064,8 @@ msgstr "먼바다에서 청새리상어가 들어왔어요. 해협에서 아기 
 
 #. Said by brko (Brko, a male dolphin), offering the mission.
 #: data/missions/09_the_first_shark.tres
-msgid "Never go at its jaws! Swim at its side, and when you are close, lift both hands over the Swim line: you ram it."
-msgstr "절대 입 쪽으로 가면 안 돼요! 옆쪽으로 헤엄쳐 가서, 가까워지면 두 손을 '헤엄' 선 위로 들어요. 그러면 들이받아요."
+msgid "Never go at its jaws! Swim at its side, and when you are close, lift your head over the Swim line: you ram it."
+msgstr "절대 입 쪽으로 가면 안 돼요! 옆쪽으로 헤엄쳐 가서, 가까워지면 머리를 '헤엄' 선 위로 들어요. 그러면 들이받아요."
 
 #. Said by brko (Brko, a male dolphin), offering the mission.
 #: data/missions/09_the_first_shark.tres
@@ -2119,8 +2119,8 @@ msgstr "봄 내내 아무 소식이 없었어요. 예기를 찾아서 소식을 
 
 #. Said by kora (Kora, an old female loggerhead turtle), offering the mission.
 #: data/missions/10_jegis_cave.tres
-msgid "Her cave is dark inside. Lift both hands over the Swim line, and you click: the echoes light up the walls."
-msgstr "예기의 동굴 안은 깜깜해요. 두 손을 '헤엄' 선 위로 들면 딸깍 소리가 나요. 메아리가 벽을 밝혀 줘요."
+msgid "Her cave is dark inside. Lift your head over the Swim line, and you click: the echoes light up the walls."
+msgstr "예기의 동굴 안은 깜깜해요. 머리를 '헤엄' 선 위로 들면 딸깍 소리가 나요. 메아리가 벽을 밝혀 줘요."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/11_the_ghost_net.tres
@@ -4495,7 +4495,7 @@ msgstr "노나가 그러는데, 그럼 정어리를 나눠야 한대. 안 그러
 msgid "The winter sardines"
 msgstr "겨울 정어리"
 
-#. Said by nona (Nona, a female dolphin, Mira's grandmother), offering the mission.
+#. Said by kora (Kora, an old female loggerhead turtle), offering the mission.
 #: data/missions/77_the_winter_sardines.tres
 msgid "Before the pods can share the sardines, somebody must find them. Ask the gulls: they see the shoals from above."
 msgstr "무리들이 정어리를 나누려면 먼저 누군가 찾아야 해요. 갈매기들에게 물어봐요. 하늘에서 물고기 떼를 보거든요."
@@ -5640,6 +5640,11 @@ msgstr "못 본 지 여러 해 여름이 지났어요. 옛길을 따라 북쪽�
 msgid "Push the crate off Oki's den."
 msgstr "오키의 굴에서 상자를 밀어내요."
 
+#. Said by oki (Oki, a female octopus) when this part of the mission is done.
+#: data/missions/errand_okis_door.tres
+msgid "My door! Come back sometime. I will show you something."
+msgstr "내 문! 언젠가 또 와요. 보여 줄 게 있어요."
+
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_okis_door.tres
 msgid "Bring the crate to the yellow boat."
@@ -5649,16 +5654,6 @@ msgstr "상자를 노란 배에 가져다줘요."
 #: data/missions/errand_okis_door.tres
 msgid "A fish crate! We'll take it ashore. Iva brought Lina home, by the way."
 msgstr "생선 상자네요! 뭍으로 가져갈게요. 그런데 이바가 리나를 집에 데려다줬어요."
-
-#. What to do now (shown on the screen during the mission).
-#: data/missions/errand_okis_door.tres
-msgid "Tell Oki the door is open. Slowly!"
-msgstr "문이 열렸다고 오키에게 알려요. 천천히요!"
-
-#. Said by oki (Oki, a female octopus) when this part of the mission is done.
-#: data/missions/errand_okis_door.tres
-msgid "My door! Come back sometime. I will show you something."
-msgstr "내 문! 언젠가 또 와요. 보여 줄 게 있어요."
 
 #. The title of a mission.
 #: data/missions/errand_okis_door.tres
@@ -7774,11 +7769,6 @@ msgstr "바닷속 언덕에서 아기들을 지켜 줘요!"
 msgid "Bring up the pieces of the old net off Unije: {picked} of {count}."
 msgstr "우니예 앞바다에서 낡은 그물 조각 건져 올리기: {count}개 중 {picked}개."
 
-#. What to do now (shown on the screen during the mission).
-#: data/missions/pod_far_3_the_net_that_took_mali.tres
-msgid "Swim to Grom and tell him the net is gone."
-msgstr "그롬에게 헤엄쳐 가서 그물이 없어졌다고 알려요."
-
 #. Said by grom (Grom, a male dolphin who leads the far pod) when this part of the mission is done.
 #: data/missions/pod_far_3_the_net_that_took_mali.tres
 msgid "...Thank you, little one. Nobody ever did that. Not the cliff pod, not Nona's pod. Nobody."
@@ -9133,6 +9123,72 @@ msgstr "비스와 비셰보"
 #: data/regions/vis/region.tres
 msgid "The pod of the far islands"
 msgstr "먼 섬 무리"
+
+#~ msgid "In the dark cave, lift both hands over the Swim line: you click, and the walls light up."
+#~ msgstr "깜깜한 동굴에서 두 손을 '헤엄' 선 위로 들면 딸깍 소리가 나고 벽이 밝아져요."
+
+#~ msgid "Swim to them and stop. Lift one elbow to pick an answer, then lift both hands to say it."
+#~ msgstr "가까이 헤엄쳐 가서 멈춰요. 한쪽 팔꿈치를 들어 대답을 고르고, 두 손을 들어 말해요."
+
+#~ msgid "Stay close. To turn left, lift your right elbow. To turn right, lift your left elbow."
+#~ msgstr "바짝 붙어요. 왼쪽으로 돌려면 오른쪽 팔꿈치를, 오른쪽으로 돌려면 왼쪽 팔꿈치를 들어요."
+
+#~ msgid "Swim at the shark's side. Close to it, lift both hands over the Swim line: you ram it."
+#~ msgstr "상어 옆쪽으로 헤엄쳐 가요. 가까이에서 두 손을 '헤엄' 선 위로 들면 들이받아요."
+
+#~ msgid "Swim behind a fish. Close to it, lift both hands over the Swim line, and you catch it."
+#~ msgstr "물고기 뒤로 헤엄쳐 가요. 가까이에서 두 손을 '헤엄' 선 위로 들면 잡을 수 있어요."
+
+#~ msgid "Swim close, then lift both hands high, over the Jump line: you leap out of the water!"
+#~ msgstr "가까이 헤엄쳐 간 다음, 두 손을 '점프' 선 위로 높이 들어요. 물 밖으로 뛰어올라요!"
+
+#~ msgid "Follow the arrow. Lift both hands over the Swim line to swim, and lift one elbow to turn."
+#~ msgstr "화살표를 따라가요. 두 손을 '헤엄' 선 위로 들면 헤엄치고, 한쪽 팔꿈치를 들면 방향이 바뀌어요."
+
+#~ msgid "The game starts at the arrow. Lift both hands over the Swim line to tag someone near you."
+#~ msgstr "놀이는 화살표에서 시작돼요. 두 손을 '헤엄' 선 위로 들면 가까이 있는 친구를 잡을 수 있어요."
+
+#~ msgid "Swim close to someone, then lift both hands over the Swim line to tag them."
+#~ msgstr "누군가에게 가까이 헤엄쳐 간 다음, 두 손을 '헤엄' 선 위로 들어서 잡아요."
+
+#~ msgid "Swim away from them! Lift one elbow to turn, and both hands to swim fast."
+#~ msgstr "술래에게서 도망쳐요! 한쪽 팔꿈치를 들면 방향을 바꾸고, 두 손을 들면 빨리 헤엄쳐요."
+
+#~ msgid "← lift your right elbow"
+#~ msgstr "← 오른쪽 팔꿈치를 들어요"
+
+#~ msgid "lift your left elbow →"
+#~ msgstr "왼쪽 팔꿈치를 들어요 →"
+
+#~ msgid "See the line with the word Swim on the camera picture? Lift your chest and both hands over it, then down again: that is one stroke."
+#~ msgstr "카메라 화면에 '헤엄'이라고 쓰인 선 보여요? 가슴과 두 손을 그 위로 들었다가 다시 내려요. 그게 헤엄 한 번이에요."
+
+#~ msgid "To turn, lift one elbow higher than the other. Now swim out to Nona: the arrow shows you where she is!"
+#~ msgstr "방향을 바꾸려면 한쪽 팔꿈치를 다른 쪽보다 높이 들어요. 이제 노나에게 헤엄쳐 가요. 화살표가 노나가 있는 곳을 알려 줘요!"
+
+#~ msgid "When Nona turns right, lift your left elbow. When she turns left, lift your right elbow."
+#~ msgstr "노나가 오른쪽으로 돌면 왼쪽 팔꿈치를 들어요. 왼쪽으로 돌면 오른쪽 팔꿈치를 들어요."
+
+#~ msgid "Your elbows are your fins. Lift your left elbow, and you turn right. Lift your right elbow, and you turn left."
+#~ msgstr "팔꿈치가 지느러미예요. 왼쪽 팔꿈치를 들면 오른쪽으로 돌아요. 오른쪽 팔꿈치를 들면 왼쪽으로 돌아요."
+
+#~ msgid "Swim right behind a mullet. When you are close, lift both hands over the Swim line: you lunge and catch it!"
+#~ msgstr "숭어 바로 뒤로 헤엄쳐 가요. 가까워지면 두 손을 '헤엄' 선 위로 들어요. 달려들어서 잡아요!"
+
+#~ msgid "Whoever is it chases the others. Swim close to someone and lunge: lift both hands over the Swim line. Then they are it!"
+#~ msgstr "술래가 다른 친구들을 쫓아요. 누군가에게 가까이 가서 달려들어요. 두 손을 '헤엄' 선 위로 들면 돼요. 그러면 그 친구가 술래예요!"
+
+#~ msgid "Never go at its jaws! Swim at its side, and when you are close, lift both hands over the Swim line: you ram it."
+#~ msgstr "절대 입 쪽으로 가면 안 돼요! 옆쪽으로 헤엄쳐 가서, 가까워지면 두 손을 '헤엄' 선 위로 들어요. 그러면 들이받아요."
+
+#~ msgid "Her cave is dark inside. Lift both hands over the Swim line, and you click: the echoes light up the walls."
+#~ msgstr "예기의 동굴 안은 깜깜해요. 두 손을 '헤엄' 선 위로 들면 딸깍 소리가 나요. 메아리가 벽을 밝혀 줘요."
+
+#~ msgid "Tell Oki the door is open. Slowly!"
+#~ msgstr "문이 열렸다고 오키에게 알려요. 천천히요!"
+
+#~ msgid "Swim to Grom and tell him the net is gone."
+#~ msgstr "그롬에게 헤엄쳐 가서 그물이 없어졌다고 알려요."
 
 #~ msgid "Swim into the dark mouth of the cave. Inside, lift both hands over the Swim line: you click, and the walls light up."
 #~ msgstr "깜깜한 동굴 입구로 헤엄쳐 들어가요. 안에서 두 손을 '헤엄' 선 위로 들면 딸깍 소리가 나고 벽이 밝아져요."

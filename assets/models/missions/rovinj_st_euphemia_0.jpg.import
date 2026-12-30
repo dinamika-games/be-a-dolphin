@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dkpaiqw7x3v4f"
-path="res://.godot/imported/rovinj_st_euphemia_0.jpg-1eb99f0e69bb39ff75466bef34ceeb50.ctex"
+path.s3tc="res://.godot/imported/rovinj_st_euphemia_0.jpg-1eb99f0e69bb39ff75466bef34ceeb50.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "80aea8f4fb92d26a53ec1732835821c4"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/missions/rovinj_st_euphemia_0.jpg"
-dest_files=["res://.godot/imported/rovinj_st_euphemia_0.jpg-1eb99f0e69bb39ff75466bef34ceeb50.ctex"]
+dest_files=["res://.godot/imported/rovinj_st_euphemia_0.jpg-1eb99f0e69bb39ff75466bef34ceeb50.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

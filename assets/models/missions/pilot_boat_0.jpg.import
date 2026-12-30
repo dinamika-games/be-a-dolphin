@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bxn1s17tdlk5e"
-path="res://.godot/imported/pilot_boat_0.jpg-a4501035ff33a4e1e5d5cc677a41f4ce.ctex"
+path.s3tc="res://.godot/imported/pilot_boat_0.jpg-a4501035ff33a4e1e5d5cc677a41f4ce.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "b93e6f56def849976257f66fc03067ac"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/missions/pilot_boat_0.jpg"
-dest_files=["res://.godot/imported/pilot_boat_0.jpg-a4501035ff33a4e1e5d5cc677a41f4ce.ctex"]
+dest_files=["res://.godot/imported/pilot_boat_0.jpg-a4501035ff33a4e1e5d5cc677a41f4ce.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

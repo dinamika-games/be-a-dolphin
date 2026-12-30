@@ -22,6 +22,16 @@ extends SceneTree
 ##   at level 1, the step checks must find that she cannot keep up; at its own
 ##   speed, and at the last level, not.
 ##
+## * Mira's own pace (mira_pace.gd): the estimate must give a way no less time
+##   than she needs at her top speed, at the first level and at the last, must
+##   take her for slower than the bot was before she sped up slowly, and must
+##   not let who she leads swim away from her; and a find twice as far inside a
+##   cave as a breath takes her must be flagged, one near the mouth not.
+##
+## * A gather (gather_walk.gd): the arrow points to the group nearest to where
+##   Mira is now, so on the way from the first bay of Nona's whistle towards the
+##   second the third becomes the nearest, and she must be taken to turn there.
+##
 ## Run with `godot --headless --path . --script dev/missions/test_checker.gd`.
 
 const MissionWalk := preload("res://dev/missions/mission_walk.gd")
@@ -39,10 +49,17 @@ const RING := Vector2(90.0, 130.0)
 const HERD_FROM := "fish_21"
 const HERD_TO := "srakane"
 const HERD_RADIUS := 40.0
+## The gather of Nona's whistle: from the first bay, with two left.
+const GATHER_FROM := "fish_5"
+const GATHER_LEFT := ["ilovik_meadow", "south_cape"]
 ## A boat Mira stays near (the yellow boat of The yellow boat).
 const KEEP_UP_BOAT := "yellow_boat"
 const StepChecks := preload("res://dev/missions/step_checks.gd")
+const GatherWalk := preload("res://dev/missions/gather_walk.gd")
 const HerdWalk := preload("res://dev/missions/herd_walk.gd")
+const MiraPace := preload("res://dev/missions/mira_pace.gd")
+## The share of her top speed under the bot when a stroke was half of it.
+const CRUISE_ONCE := 0.68
 
 var failures := 0
 var _map: MissionWalk = null
@@ -54,7 +71,10 @@ func _initialize() -> void:
     _canal(catalog[0])
     _harbour()
     _herd()
+    _gather()
     _keep_up()
+    _pace()
+    _breath()
     if failures == 0:
         print("PASS test_checker")
     quit(1 if failures > 0 else 0)
@@ -161,6 +181,24 @@ func _herd() -> void:
             )
 
 
+func _gather() -> void:
+    var region := _map.region_info("losinj").region
+    var left: Array[Vector2] = []
+    for place: String in GATHER_LEFT:
+        left.append(region.place(place))
+    var leg := GatherWalk.next(region, region.place(GATHER_FROM), left)
+    if not leg.turned:
+        _fail("gathering from %s: she is not taken to turn on the way" % GATHER_FROM)
+        return
+    var set_off := left[leg.group]
+    var other := left[1 - leg.group]
+    if leg.to.distance_to(other) >= leg.to.distance_to(set_off):
+        _fail("gathering: she turns at %s, where no other group is nearer" % leg.to)
+    var straight: Array[Vector2] = [set_off]
+    if GatherWalk.next(region, region.place(GATHER_FROM), straight).turned:
+        _fail("gathering the last group: there is no other to turn to")
+
+
 func _keep_up() -> void:
     var info := _map.region_info("losinj")
     var stay := StayNearStep.new()
@@ -193,6 +231,51 @@ func _keep_up() -> void:
                     )
                 )
     spec.cruise = cruise
+
+
+## The seconds the estimate counts for the leg from one side of the canal to the
+## other at `level`: of who swims it, `kind`, at `speed`.
+func _leg_seconds(level: int, kind: String, speed: float) -> float:
+    var info := _map.region_info("losinj")
+    var walk := Records.Walk.new()
+    walk.mission = _map.catalog[0]
+    walk.region = "losinj"
+    walk.at_level(level)
+    walk.at = info.region.place(NORTH)
+    _map.call("_leg", walk, info.region.place(SOUTH), kind, speed, "through the canal")
+    var metre: float = _map.costs["mira_m"]
+    return float(walk.features.get("mira_m", 0.0)) * metre + float(walk.features.get("slow_s", 0.0))
+
+
+func _pace() -> void:
+    var cruise := MiraPace.cruise()
+    var start := MiraPace.start()
+    print("  Mira cruises at %.2f of her top speed, and a start costs %.1f s" % [cruise, start])
+    if cruise <= Swimmer.DRIFT or cruise >= CRUISE_ONCE:
+        _fail("she cruises at %.2f of her top speed" % cruise)
+    if start <= 0.5:
+        _fail("she is at her pace at once (%.1f s)" % start)
+    # (Set by check_missions.gd from estimate.json: here a cost of its own.)
+    _map.costs = {"mira_m": 1.0 / MiraPace.CALIBRATED}
+    var region := _map.region_info("losinj").region
+    var metres := region.way_length(region.place(NORTH), region.place(SOUTH))
+    for level: int in [1, Experience.LEVELS]:
+        var top := Swimmer.TOP_SPEED * Experience.speed_at(level)
+        var alone := _leg_seconds(level, "mira", 0.0)
+        var wanted := metres / (top * cruise) + start
+        if absf(alone - wanted) > 0.02 * wanted:
+            _fail("level %d: %.0f m in %.0f s, not %.0f" % [level, metres, alone, wanted])
+        var led := _leg_seconds(level, "companions", 2.0 * top)
+        if led < metres / top:
+            _fail("level %d: she leads somebody faster than she swims" % level)
+    _map.costs = {}
+
+
+func _breath() -> void:
+    for one: Array in [[10.0, true], [2.0 * Caves.BREATH * Caves.SPEED * Swimmer.TOP_SPEED, false]]:
+        for level: int in [1, Experience.LEVELS]:
+            if StepChecks.lasts_in_cave(level, one[0]) != one[1]:
+                _fail("a find %.0f m inside a cave, level %d: judged wrongly" % [one[0], level])
 
 
 func _fail(message: String) -> void:

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bavx0140ge2kn"
-path="res://.godot/imported/striped_dolphin_0.jpg-7f186939d72d5090aadef6bc1c8a2078.ctex"
+path.s3tc="res://.godot/imported/striped_dolphin_0.jpg-7f186939d72d5090aadef6bc1c8a2078.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "0e8d7877bd1e597dd1983d92bb9fa23e"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/missions/striped_dolphin_0.jpg"
-dest_files=["res://.godot/imported/striped_dolphin_0.jpg-7f186939d72d5090aadef6bc1c8a2078.ctex"]
+dest_files=["res://.godot/imported/striped_dolphin_0.jpg-7f186939d72d5090aadef6bc1c8a2078.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

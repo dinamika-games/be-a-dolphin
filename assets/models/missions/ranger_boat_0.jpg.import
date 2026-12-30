@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dj8w5bp61j0gp"
-path="res://.godot/imported/ranger_boat_0.jpg-a12a5cedacd1353ceaf38fb7ab8f866d.ctex"
+path.s3tc="res://.godot/imported/ranger_boat_0.jpg-a12a5cedacd1353ceaf38fb7ab8f866d.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "3b2b85ce47e6eb9f560a4ec17a2b9da8"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/missions/ranger_boat_0.jpg"
-dest_files=["res://.godot/imported/ranger_boat_0.jpg-a12a5cedacd1353ceaf38fb7ab8f866d.ctex"]
+dest_files=["res://.godot/imported/ranger_boat_0.jpg-a12a5cedacd1353ceaf38fb7ab8f866d.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

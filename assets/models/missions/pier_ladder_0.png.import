@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://du2g7y6os3efq"
-path="res://.godot/imported/pier_ladder_0.png-3838568d5ee9e910df0f974e114f910c.ctex"
+path.s3tc="res://.godot/imported/pier_ladder_0.png-3838568d5ee9e910df0f974e114f910c.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "e5f8d8543d42d16befb6195812fded09"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/missions/pier_ladder_0.png"
-dest_files=["res://.godot/imported/pier_ladder_0.png-3838568d5ee9e910df0f974e114f910c.ctex"]
+dest_files=["res://.godot/imported/pier_ladder_0.png-3838568d5ee9e910df0f974e114f910c.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

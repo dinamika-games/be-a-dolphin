@@ -17,6 +17,9 @@ const GRID := 16.0
 ## `coast_distance` is exact this near the coast (metres).
 const NEAR_COAST := 8.0
 const EDGE_KEY := 1 << 20
+## `distance` changes by this much over a metre at most (one along either axis
+## of its grid; a little more, for the rounding).
+const STEEPEST := 1.4143
 ## The way by water keeps this far from the coast.
 const NAV_CLEARANCE := 14.0
 ## The sea is this deep at the coast and far out, in metres.
@@ -381,10 +384,12 @@ func _measure_piers() -> void:
 ## distances): the move as it is if the body and its nose `reach` ahead are at
 ## sea; otherwise the move turned along the coast, the nearer the better and
 ## to the side of the open sea first; otherwise it stays where it is. A body
-## that is on land already (an old save, a push) may move towards the sea.
+## that is on land already (an old save, a pier) may move towards the sea.
+## However short the move: moves under a millimetre once went unchecked, and two
+## creatures pressed together crept onto the land by many such pushes (Crowd).
 func move_by_water(from: Vector2, to: Vector2, reach: float) -> Vector2:
     var step := to - from
-    if step.length_squared() < 0.000001:
+    if step == Vector2.ZERO:
         return to
     if _is_free(to, step, reach):
         return to
@@ -463,7 +468,14 @@ func clear_line(a: Vector2, b: Vector2, clearance: float = NAV_CLEARANCE * 0.5) 
     var width := grid_size.x
     var last_x := grid_size.x - 2
     var last_y := grid_size.y - 2
-    for k in range(1, steps):
+    # Far from every coast the next samples need no asking: between the middles
+    # of two cells the distance changes by GRID at most, so over a metre in any
+    # direction by STEEPEST at most. (The same answer as asking them all, for a
+    # fraction of the samples: a boat's far target took most of a bot's step.)
+    var falls := STEEPEST * length / steps
+    var k := 0
+    while k + 1 < steps:
+        k += 1
         var point := a.lerp(b, float(k) / steps)
         var g := (
             Vector2((point.x + half_size.x) / GRID, (half_size.y - point.y) / GRID)
@@ -484,8 +496,11 @@ func clear_line(a: Vector2, b: Vector2, clearance: float = NAV_CLEARANCE * 0.5) 
         # Near a coast, land narrower than the grid (a thin cape: the
         # distances on either side of it are all at sea) is on the land
         # image; between two samples too.
-        if d < clearance + GRID and (is_land(point) or is_land(point - (b - a) / (2.0 * steps))):
-            return false
+        if d < clearance + GRID:
+            if is_land(point) or is_land(point - (b - a) / (2.0 * steps)):
+                return false
+        else:
+            k += maxi(0, floori((d - clearance - GRID) / falls) - 1)
     return true
 
 

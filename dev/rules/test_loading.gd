@@ -13,6 +13,8 @@ extends SceneTree
 ## * the pictures of the dolphin run on without a jump from the beat of the
 ##   tail into the leap and back;
 ## * work on other threads is all done, and its ticks draw nothing there;
+## * the other thread gives way to a late frame, once and not for long (no frames
+##   come while the window is not shown), and the main thread never waits for itself;
 ## * the land kept on the disk comes back as it was, and only under its key;
 ## * Esc twice, soon after one another, ends the game; not once, not slowly,
 ##   and not on the start screen.
@@ -38,6 +40,7 @@ func _run() -> void:
     _check_shrinking(cover)
     _check_pictures(cover)
     _check_threads()
+    _check_giving_way(cover)
     _check_store()
     _check_leaving()
     cover.free()
@@ -135,6 +138,28 @@ func _check_threads() -> void:
     _expect(all, "all the work is done")
     LoadingCover.all_while_ticking(work, 0)
     _expect(LoadingCover.while_ticking(func() -> int: return 42) == 42, "the result comes back")
+
+
+func _check_giving_way(cover: LoadingCover) -> void:
+    cover.set("_left", true)
+    cover.set("_drawn", Time.get_ticks_msec() - LoadingCover.LATE)
+    # (How long two ticks one after the other take: milliseconds.)
+    var ticks := func() -> Array[int]:
+        var took: Array[int] = []
+        for k in 2:
+            var from := Time.get_ticks_msec()
+            LoadingCover.tick()
+            took.append(Time.get_ticks_msec() - from)
+        return took
+    var here: Array[int] = ticks.call()
+    _expect(here[0] < 20, "the main thread does not wait for itself")
+    var thread := Thread.new()
+    thread.start(ticks)
+    var there: Array[int] = thread.wait_to_finish()
+    _expect(there[0] >= 20, "the other thread gives way to a late frame")
+    _expect(there[0] < 1000, "but not for long")
+    _expect(there[1] < 20, "and once for each frame")
+    cover.set("_left", false)
 
 
 func _check_store() -> void:

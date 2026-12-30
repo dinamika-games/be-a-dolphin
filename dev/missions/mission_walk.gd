@@ -19,8 +19,8 @@ const END_ROOM := 40.0
 const MEAN_GUST := 0.75
 ## How fast Mira swims on a long way under the bot, for what depends on her
 ## speed itself (the bura's share, where she meets who comes to her), not on
-## the cost of a metre fitted with the bot's detours (metres per second), at
-## the speed scale of the bot runs the costs were fitted to (Walk.pace).
+## the cost of a metre fitted with the bot's detours (metres per second), in
+## the bot runs the costs were fitted to (times Walk.pace: as she swims now).
 const MIRA_CRUISE := 9.0
 ## The places of the step fields, and the characters.
 const PLACE_FIELDS := ["place", "from", "to", "home", "gather_at", "to_place"]
@@ -40,8 +40,10 @@ const APPROACH := [12.0, 25.0, 40.0]
 ## narrower than the bot's ways is much shorter (_detour).
 const DETOUR := 1.6
 const StepChecks := preload("res://dev/missions/step_checks.gd")
+const GatherWalk := preload("res://dev/missions/gather_walk.gd")
 const HungerWalk := preload("res://dev/missions/hunger_walk.gd")
 const Records := preload("res://dev/missions/walk_records.gd")
+const MiraPace := preload("res://dev/missions/mira_pace.gd")
 const EarlierHomes := preload("res://dev/missions/earlier_homes.gd")
 ## The features that are seconds spent where Mira is, not ways (their costs
 ## turn them into seconds for the hunger walk); she does not hunt in tag or
@@ -519,7 +521,7 @@ func _step(walk: Records.Walk, step: MissionStep) -> void:
         var at := _point(walk, s.place)
         _leg(walk, at, "mira", 0.0, where)
         _add(walk, "items", s.count)
-        _add(walk, "collect_m", sqrt(s.count * PI) * s.spread * 0.75 + s.spread)
+        _add(walk, "collect_m", (sqrt(s.count * PI) * 0.75 + 1.0) * s.spread / walk.pace)
         if at != Vector2.INF:
             _check_spread(walk, at, s.spread, 4.0, "%s: the %s" % [where, s.thing])
             if not s.take and s.thing in DRIFTER_KINDS:
@@ -535,7 +537,7 @@ func _step(walk: Records.Walk, step: MissionStep) -> void:
         var s := step as FindStep
         var at := _point(walk, s.place)
         _leg(walk, at, "mira", 0.0, where)
-        _add(walk, "find_m", s.spread)
+        _add(walk, "find_m", s.spread / walk.pace)
         if at != Vector2.INF:
             _check_spread(walk, at, s.spread, 8.0, "%s: %s hiding" % [where, s.character])
             walk.moved[s.character] = at
@@ -584,20 +586,9 @@ func _step(walk: Records.Walk, step: MissionStep) -> void:
         _leg(walk, _point(walk, s.to), "shoal", Shoal.HERD_SPEED, "%s: herding" % where)
     elif step is GatherStep:
         var s := step as GatherStep
-        var left: Array[Vector2] = []
-        for place in s.places:
-            if region.has_place(place):
-                left.append(region.place(place))
-        var gathered := false
-        while not left.is_empty():
-            var nearest := 0
-            for j in left.size():
-                if left[j].distance_to(walk.at) < left[nearest].distance_to(walk.at):
-                    nearest = j
-            var kind := "gathered" if gathered else "mira"
-            _leg(walk, left[nearest], kind, 0.0, "%s: to a group" % where)
-            gathered = true
-            left.remove_at(nearest)
+        var swim := func(to: Vector2, kind: String) -> void:
+            _leg(walk, to, kind, 0.0, "%s: to a group" % where)
+        GatherWalk.walk(region, walk, s, spots, swim)
         _leg(walk, _point(walk, s.home), "gathered", 0.0, "%s: home with them" % where)
     elif step is RescueStep:
         var s := step as RescueStep
@@ -705,7 +696,8 @@ func _cave(walk: Records.Walk, s: CaveStep, where: String) -> void:
     if inside == INF:
         problems.append("%s: no passage to the %s in %s" % [where, s.find, s.cave])
         return
-    _add(walk, "cave_m", inside * 2.0)
+    _add(walk, "cave_m", inside * 2.0 / walk.cave_pace())
+    StepChecks.breath(walk, s, inside, where)
     var level := _level_before(walk.mission)
     if cave.data.level > level:
         walk.notes.append(
@@ -865,18 +857,23 @@ func _leg(walk: Records.Walk, to: Vector2, kind: String, speed: float, what: Str
     # (Alone she swims at the speed the estimate fitted to the bot: a metre
     # costs her less hunger the faster she swims, Hunger.step.)
     var alone := 1.0 / maxf(0.05, float(costs.get("mira_m", 1.0 / MIRA_CRUISE)))
-    var pace := alone * walk.pace if kind == "mira" or kind == "gathered" else speed
-    walk.hunger.swim(walk.region, points, pace, what)
-    if kind == "mira":
-        _add(walk, "mira_m", length / walk.pace)
-        if walk.mission.weather == "bura":
+    # (From rest she speeds up slowly. Who she leads or follows is no faster
+    # than she is: they wait for her.)
+    var cruise := alone * walk.pace
+    var by_herself := kind == "mira" or kind == "gathered"
+    var seconds := length / cruise + MiraPace.start()
+    if not by_herself:
+        seconds = length / clampf(speed, 0.5, cruise)
+    walk.hunger.swim(walk.region, points, length / seconds, what)
+    if by_herself:
+        # (In metres of the bot runs the costs were fitted to.)
+        _add(walk, "mira_m", seconds * alone)
+        if kind == "mira" and walk.mission.weather == "bura":
             var extra := _bura_extra(region, points, MIRA_CRUISE * walk.pace)
             _add(walk, "mira_m", extra * MIRA_CRUISE)
             walk.bura_s = walk.bura_s + extra
-    elif kind == "gathered":
-        _add(walk, "mira_m", length / walk.pace)
     else:
-        _add(walk, "slow_s", length / maxf(0.5, speed))
+        _add(walk, "slow_s", seconds)
     var narrow := _narrowest(region, points, length) if reach == "yes" else Narrowest.new(0.0, to)
     if kind != "mira" and reach == "yes":
         walk.narrowest = minf(walk.narrowest, narrow.metres)

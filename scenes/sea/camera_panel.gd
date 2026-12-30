@@ -569,7 +569,7 @@ func _draw_keys() -> void:
             else ([["W"], ["A", "D"]] if k == 0 else [["↑"], ["←", "→"]])
         )
         # TRANSLATORS: beside the keys: a superman (the player lies on the belly
-        # and lifts the chest and arms: the dolphin's stroke), and to bank (to tilt and turn)
+        # and lifts the chest and the head: the dolphin's stroke), and to bank (to tilt and turn)
         var words := [tr("a superman"), tr("bank")]
         var y := clip.position.y + (90.0 if count > 1 else 70.0)
         for row in 2:

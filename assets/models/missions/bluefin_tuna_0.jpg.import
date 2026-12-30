@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://5lkycqn8pn45"
-path="res://.godot/imported/bluefin_tuna_0.jpg-37d1d621e3f2aba1e7bbecfad9484269.ctex"
+path.s3tc="res://.godot/imported/bluefin_tuna_0.jpg-37d1d621e3f2aba1e7bbecfad9484269.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "85db7cfa8462692e520c92a157775621"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/missions/bluefin_tuna_0.jpg"
-dest_files=["res://.godot/imported/bluefin_tuna_0.jpg-37d1d621e3f2aba1e7bbecfad9484269.ctex"]
+dest_files=["res://.godot/imported/bluefin_tuna_0.jpg-37d1d621e3f2aba1e7bbecfad9484269.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -69,6 +69,7 @@ func build(of: World, noise: NoiseTexture2D) -> void:
     _material.set_shader_parameter("atlas", Models.made_texture(mesh))
     _material.set_shader_parameter("noise_map", noise)
     _material.render_priority = 1
+    LoadingCover.settle()
     # The far patches sway the cheap way (see the shader's `simple`).
     var far_material: ShaderMaterial = _material.duplicate()
     far_material.set_shader_parameter("simple", true)

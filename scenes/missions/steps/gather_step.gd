@@ -30,9 +30,7 @@ func begin(world: World, run: MissionRun) -> void:
     for place_id in places:
         var members: Array[Creature] = []
         for k in group:
-            var at := world.region.to_sea(
-                world.region.place(place_id) + Vector2.from_angle(k * TAU / group) * 8.0, 4.0
-            )
+            var at := member_at(world.region, place_id, k, group)
             var dolphin := world.spawn_dolphin(at)
             dolphin.home = at
             if pods.size() > groups.size():
@@ -42,6 +40,12 @@ func begin(world: World, run: MissionRun) -> void:
         groups.append(members)
     _state(run).groups = groups
     _state(run).called = []
+
+
+## Where the k-th dolphin of a group of `count` waits. (The arrow points to the
+## first; dev/missions/gather_walk.gd asks for it too.)
+static func member_at(region: Region, place_id: String, k: int, count: int) -> Vector2:
+    return region.to_sea(region.place(place_id) + Vector2.from_angle(k * TAU / count) * 8.0, 4.0)
 
 
 func update(world: World, run: MissionRun, _dt: float) -> bool:

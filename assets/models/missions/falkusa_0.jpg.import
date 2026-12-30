@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c88bjn4qfqur6"
-path="res://.godot/imported/falkusa_0.jpg-0522cfa6b68f79202addfb8aa89e03ad.ctex"
+path.s3tc="res://.godot/imported/falkusa_0.jpg-0522cfa6b68f79202addfb8aa89e03ad.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "0b8e74a93f1afb7c1f8a44adeaf2d07c"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/missions/falkusa_0.jpg"
-dest_files=["res://.godot/imported/falkusa_0.jpg-0522cfa6b68f79202addfb8aa89e03ad.ctex"]
+dest_files=["res://.godot/imported/falkusa_0.jpg-0522cfa6b68f79202addfb8aa89e03ad.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

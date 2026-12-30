@@ -108,7 +108,7 @@ func make(work: Callable) -> void:
 ## the picture, and the other thread waits for it: the few things that must be
 ## made where the drawing is, and stop it for a moment (the water).
 func do_unseen(work: Callable) -> void:
-    if _on_main_thread():
+    if on_main_thread():
         work.call()
         return
     _unseen = work
@@ -119,7 +119,7 @@ func do_unseen(work: Callable) -> void:
 ## Go on to the next part of the sea: the looks of what is made so far are made
 ## ready meanwhile (`_warm_up`). Call it on the other thread, between two parts.
 func note_looks() -> void:
-    if _on_main_thread():
+    if on_main_thread():
         return
     for piece in _pieces:
         var node: Node = piece[1]
@@ -219,7 +219,7 @@ func _answer(thread: Thread) -> void:
 
 ## The sea gets the child `node` as soon as possible, done with on the other thread.
 func put_now(node: Node) -> void:
-    if _on_main_thread():
+    if on_main_thread():
         _sea.add_child(node)
     else:
         _sea.add_child.call_deferred(node)
@@ -227,13 +227,13 @@ func put_now(node: Node) -> void:
 
 ## The sea gets the child `node`: now, or when all is made.
 func put(node: Node) -> void:
-    if _on_main_thread():
+    if on_main_thread():
         _sea.add_child(node)
     else:
         _pieces.append([_sea, node])
 
 
-static func _on_main_thread() -> bool:
+static func on_main_thread() -> bool:
     return OS.get_thread_caller_id() == OS.get_main_thread_id()
 
 
@@ -242,7 +242,7 @@ static func _on_main_thread() -> bool:
 ## its change.
 static func wait_for(noise: NoiseTexture2D) -> bool:
     while noise.get_image() == null:
-        if _on_main_thread():
+        if on_main_thread():
             return false
         OS.delay_msec(2)
     return true

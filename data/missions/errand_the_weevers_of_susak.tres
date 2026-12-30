@@ -8,6 +8,7 @@
 script = ExtResource("3_guide")
 companions = Array[String](["pipo", "lina", "dino"])
 place = "susak"
+gather_at = "fish_32"
 speed = 6.0
 radius = 25.0
 objective = "Lead the calves across the sand of Susak. Go round the weevers!"

@@ -258,7 +258,7 @@ list (`CHARACTERS` in `dev/translations/translations.py`).
 | pod | The dolphin's family group. Several pods live in the sea ("the cliff pod"). Use the usual zoological word if your language has one; otherwise use a family or group word. |
 | reputation, Trusted, Known… | What a pod or a town thinks of the dolphin (msgctxt `pod`). |
 | mission | A task someone gives the dolphin ("I'll do it!" / "Not now."). |
-| a superman, bank | Body moves in front of the camera. In a superman, the child lies on their belly and lifts chest and arms. To bank is to tilt to turn. Call them what a PE teacher would. |
+| a superman, bank | Body moves in front of the camera. In a superman, the child lies on their belly and lifts the chest and the head. To bank is to tilt to turn. Call them what a PE teacher would. |
 | level | The dolphin's level (it grows with experience). |
 | voyage | One saved game (a playthrough). |
 | show | Leaps and tricks for the people in a harbour, for points. |

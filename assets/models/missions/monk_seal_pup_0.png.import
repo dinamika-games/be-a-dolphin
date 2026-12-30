@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://scearps46qmq"
-path="res://.godot/imported/monk_seal_pup_0.png-ffee0880db2adbc55166a29c0753bbf6.ctex"
+path.s3tc="res://.godot/imported/monk_seal_pup_0.png-ffee0880db2adbc55166a29c0753bbf6.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "e5f8d8543d42d16befb6195812fded09"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/missions/monk_seal_pup_0.png"
-dest_files=["res://.godot/imported/monk_seal_pup_0.png-ffee0880db2adbc55166a29c0753bbf6.ctex"]
+dest_files=["res://.godot/imported/monk_seal_pup_0.png-ffee0880db2adbc55166a29c0753bbf6.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

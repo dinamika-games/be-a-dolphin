@@ -130,9 +130,12 @@ func go_to(point: Vector2) -> void:
 
 func step(dt: float, region: Region, rng: RandomNumberGenerator) -> void:
     _line_wait -= dt
-    # Pushed onto the land (by Mira, pressing on somebody small by the
-    # coast), somebody on the way first slips back into the sea.
-    if mode in [Mode.GO, Mode.ROUTE, Mode.FOLLOW] and region.is_land(position):
+    # On the land (home by a pier, which the distances to the coast do not
+    # know), a dolphin or somebody on the way first slips back into the sea.
+    if (
+        (mode in [Mode.GO, Mode.ROUTE, Mode.FOLLOW] or kind in ["dolphin", "shark"])
+        and region.is_land(position)
+    ):
         position = _off_the_land(position, region)
     var aim := position
     var wanted_speed := 0.0

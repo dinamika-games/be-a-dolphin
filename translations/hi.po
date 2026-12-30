@@ -29,13 +29,13 @@ msgstr "नाव की नोक के ठीक आगे तैरो। �
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/cave_step.gd
-msgid "In the dark cave, lift both hands over the Swim line: you click, and the walls light up."
-msgstr "अँधेरी गुफा में दोनों हाथ “तैरो” लाइन के ऊपर उठाओ: तुम क्लिक {you|करते|करती} हो, और दीवारें रोशन हो जाती हैं।"
+msgid "In the dark cave, lift your head over the Swim line: you click, and the walls light up."
+msgstr "अँधेरी गुफा में अपना सिर “तैरो” लाइन के ऊपर उठाओ: तुम क्लिक {you|करते|करती} हो, और दीवारें रोशन हो जाती हैं।"
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/choice_step.gd
-msgid "Swim to them and stop. Lift one elbow to pick an answer, then lift both hands to say it."
-msgstr "उनके पास तैरो और रुक जाओ। जवाब चुनने के लिए एक कोहनी उठाओ, फिर उसे कहने के लिए दोनों हाथ।"
+msgid "Swim to them and stop. Lift one hand to pick an answer, then lift your head to say it."
+msgstr "उनके पास तैरो और रुक जाओ। जवाब चुनने के लिए एक हाथ उठाओ, फिर उसे कहने के लिए अपना सिर।"
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/collect_step.gd
@@ -54,8 +54,8 @@ msgstr "तुम उन्हें अभी नहीं देख {you|स�
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/follow_step.gd
-msgid "Stay close. To turn left, lift your right elbow. To turn right, lift your left elbow."
-msgstr "पास रहो। बाएँ मुड़ने के लिए अपनी दाईं कोहनी उठाओ। दाएँ मुड़ने के लिए अपनी बाईं कोहनी उठाओ।"
+msgid "Stay close. To turn left, lift your right hand up to your head; to turn right, the left."
+msgstr "पास रहो। बाएँ मुड़ने के लिए अपना दायाँ हाथ सिर तक उठाओ; दाएँ मुड़ने के लिए, बायाँ।"
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/gather_step.gd
@@ -64,8 +64,8 @@ msgstr "हर टोली के पास तैरो: पास पहु�
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/guard_step.gd
-msgid "Swim at the shark's side. Close to it, lift both hands over the Swim line: you ram it."
-msgstr "शार्क की बगल की ओर तैरो। पास पहुँचकर दोनों हाथ “तैरो” लाइन के ऊपर उठाओ: तुम उसे टक्कर {you|मारते|मारती} हो।"
+msgid "Swim at the shark's side. Close to it, lift your head over the Swim line: you ram it."
+msgstr "शार्क की बगल की ओर तैरो। पास पहुँचकर अपना सिर “तैरो” लाइन के ऊपर उठाओ: तुम उसे टक्कर {you|मारते|मारती} हो।"
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/guide_step.gd
@@ -89,13 +89,13 @@ msgstr "जिधर तीर दिखाए, उधर तैरो। छो
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/hunt_step.gd
-msgid "Swim behind a fish. Close to it, lift both hands over the Swim line, and you catch it."
-msgstr "किसी मछली के पीछे तैरो। पास पहुँचकर दोनों हाथ “तैरो” लाइन के ऊपर उठाओ, तो तुम उसे पकड़ {you|लेते|लेती} हो।"
+msgid "Swim behind a fish. Close to it, lift your head over the Swim line, and you catch it."
+msgstr "किसी मछली के पीछे तैरो। पास पहुँचकर अपना सिर “तैरो” लाइन के ऊपर उठाओ, तो तुम उसे पकड़ {you|लेते|लेती} हो।"
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/leap_step.gd
-msgid "Swim close, then lift both hands high, over the Jump line: you leap out of the water!"
-msgstr "पास जाओ, फिर दोनों हाथ ऊँचे, “कूदो” लाइन के ऊपर उठाओ: तुम पानी से बाहर उछल {you|जाते|जाती} हो!"
+msgid "Swim close, then lift your head high, over the Jump line: you leap out of the water!"
+msgstr "पास जाओ, फिर अपना सिर ऊँचा, “कूदो” लाइन के ऊपर उठाओ: तुम पानी से बाहर उछल {you|जाते|जाती} हो!"
 
 #. the name of who is rescued, over them in the water
 #: scenes/missions/steps/rescue_step.gd scenes/rules/boats.gd
@@ -132,8 +132,8 @@ msgstr "उनके ठीक बगल में रहो। सेकंड 
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/swim_to_step.gd
-msgid "Follow the arrow. Lift both hands over the Swim line to swim, and lift one elbow to turn."
-msgstr "तीर के पीछे चलो। तैरने के लिए दोनों हाथ “तैरो” लाइन के ऊपर उठाओ, और मुड़ने के लिए एक कोहनी।"
+msgid "Follow the arrow. Move your head up and down to swim, and lift one hand to turn."
+msgstr "तीर के पीछे चलो। तैरने के लिए सिर ऊपर-नीचे करो, और मुड़ने के लिए एक हाथ उठाओ।"
 
 #: scenes/missions/steps/tag_step.gd
 msgid "Tag! Tags: {tags}"
@@ -141,8 +141,8 @@ msgstr "छू लिया! छुए: {tags}"
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/tag_step.gd
-msgid "The game starts at the arrow. Lift both hands over the Swim line to tag someone near you."
-msgstr "खेल तीर के पास शुरू होता है। पास वाले किसी को छूने के लिए दोनों हाथ “तैरो” लाइन के ऊपर उठाओ।"
+msgid "The game starts at the arrow. Lift your head over the Swim line to tag someone near you."
+msgstr "खेल तीर के पास शुरू होता है। पास वाले किसी को छूने के लिए अपना सिर “तैरो” लाइन के ऊपर उठाओ।"
 
 #. the name of a scored game at sea (a race is shown as "Race from {town}")
 #: scenes/rules/activities.gd
@@ -1029,12 +1029,12 @@ msgstr "{mira} की खोज: {thing}! इसे {who} के पास ल�
 msgid "No camera."
 msgstr "कैमरा नहीं है।"
 
-#. a word beside a line over the camera picture, with a swimming dolphin: lifting both hands above the line makes the dolphin swim (keep it short)
+#. a word beside a line over the camera picture, with a swimming dolphin: lifting the head above the line makes the dolphin swim (keep it short)
 #: scenes/sea/camera_panel.gd
 msgid "Swim"
 msgstr "तैरो"
 
-#. a word beside a higher line over the camera picture, with a leaping dolphin: lifting both hands above it makes the dolphin jump out of the water (keep it short)
+#. a word beside a higher line over the camera picture, with a leaping dolphin: lifting the head above it makes the dolphin jump out of the water (keep it short)
 #: scenes/sea/camera_panel.gd
 msgid "Jump"
 msgstr "कूदो"
@@ -1052,12 +1052,12 @@ msgctxt "the key"
 msgid "Space"
 msgstr "स्पेस"
 
-#. beside the keys: a superman (the player lies on the belly and lifts the chest and arms: the dolphin's stroke), and to bank (to tilt and turn)
+#. beside the keys: a superman (the player lies on the belly and lifts the chest and the head: the dolphin's stroke), and to bank (to tilt and turn)
 #: scenes/sea/camera_panel.gd
 msgid "a superman"
 msgstr "सुपरमैन"
 
-#. beside the keys: a superman (the player lies on the belly and lifts the chest and arms: the dolphin's stroke), and to bank (to tilt and turn)
+#. beside the keys: a superman (the player lies on the belly and lifts the chest and the head: the dolphin's stroke), and to bank (to tilt and turn)
 #: scenes/sea/camera_panel.gd
 msgid "bank"
 msgstr "झुको"
@@ -1359,13 +1359,13 @@ msgstr "{seconds} से., तुम्हारे छुए: {tags}"
 
 #. How to do it now, in a game of tag: the body's moves ("the Swim line": the line over the camera picture with the word "Swim")
 #: scenes/sea/hud.gd
-msgid "Swim close to someone, then lift both hands over the Swim line to tag them."
-msgstr "किसी के पास तैरो, फिर उसे छूने के लिए दोनों हाथ “तैरो” लाइन के ऊपर उठाओ।"
+msgid "Swim close to someone, then lift your head over the Swim line to tag them."
+msgstr "किसी के पास तैरो, फिर उसे छूने के लिए अपना सिर “तैरो” लाइन के ऊपर उठाओ।"
 
 #. How to do it now, in a game of tag: the body's moves ("the Swim line": the line over the camera picture with the word "Swim")
 #: scenes/sea/hud.gd
-msgid "Swim away from them! Lift one elbow to turn, and both hands to swim fast."
-msgstr "उनसे दूर भागो! मुड़ने के लिए एक कोहनी उठाओ, और तेज़ तैरने के लिए दोनों हाथ।"
+msgid "Swim away! Lift one hand to turn, and move your head up and down to swim fast."
+msgstr "दूर भागो! मुड़ने के लिए एक हाथ उठाओ, और तेज़ तैरने के लिए सिर ऊपर-नीचे करो।"
 
 #: scenes/sea/hud.gd scenes/sea/hud_fish.gd
 msgid "{metres} m"
@@ -1445,12 +1445,12 @@ msgid "For {name}: the second player picks"
 msgstr "{name} के लिए: दूसरा खिलाड़ी चुनता है"
 
 #: scenes/sea/hud_talk.gd
-msgid "← lift your right elbow"
-msgstr "← अपनी दाईं कोहनी उठाओ"
+msgid "← lift your right hand"
+msgstr "← अपना दायाँ हाथ उठाओ"
 
 #: scenes/sea/hud_talk.gd
-msgid "lift your left elbow →"
-msgstr "अपनी बाईं कोहनी उठाओ →"
+msgid "lift your left hand →"
+msgstr "अपना बायाँ हाथ उठाओ →"
 
 #: scenes/sea/hud_talk.gd
 msgid "A superman says yes."
@@ -1792,8 +1792,8 @@ msgstr "सुप्रभात, {mira}! आज तुम अकेले {you|
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/01_the_first_stroke.tres
-msgid "See the line with the word Swim on the camera picture? Lift your chest and both hands over it, then down again: that is one stroke."
-msgstr "कैमरे की तस्वीर पर “तैरो” शब्द वाली लाइन दिख रही है? अपनी छाती और दोनों हाथ उसके ऊपर उठाओ, फिर वापस नीचे: यह एक धक्का है।"
+msgid "Lift your chest and your head, then down again: that is one stroke. Up and down, again and again, and you swim faster and faster!"
+msgstr "अपनी छाती और सिर ऊपर उठाओ, फिर वापस नीचे: यह एक धक्का है। ऊपर-नीचे, बार-बार, और तुम और भी तेज़ {you|तैरते|तैरती} हो!"
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/01_the_first_stroke.tres
@@ -1802,8 +1802,8 @@ msgstr "धक्के के बाद तुम {you|फिसलते|फ�
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/01_the_first_stroke.tres
-msgid "To turn, lift one elbow higher than the other. Now swim out to Nona: the arrow shows you where she is!"
-msgstr "मुड़ने के लिए एक कोहनी दूसरी से ऊँची उठाओ। अब तैरकर नोना तक जाओ: तीर तुम्हें दिखाता है कि वह कहाँ है!"
+msgid "To turn, lift one hand as high as your head. The other hand rests on the floor. Now swim out to Nona: the arrow shows you where she is!"
+msgstr "मुड़ने के लिए एक हाथ अपने सिर जितना ऊँचा उठाओ। दूसरा हाथ फ़र्श पर रखा रहे। अब तैरकर नोना तक जाओ: तीर तुम्हें दिखाता है कि वह कहाँ है!"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/02_left_fin_right_fin.tres
@@ -1812,8 +1812,8 @@ msgstr "बंदरगाह के चारों ओर नोना के 
 
 #. How to do it now, shown under what to do: the body's moves ("the Swim line", "the Jump line": the lines over the camera picture).
 #: data/missions/02_left_fin_right_fin.tres
-msgid "When Nona turns right, lift your left elbow. When she turns left, lift your right elbow."
-msgstr "जब नोना दाएँ मुड़े, अपनी बाईं कोहनी उठाओ। जब वह बाएँ मुड़े, अपनी दाईं कोहनी उठाओ।"
+msgid "When Nona turns right, lift your left hand. When she turns left, lift your right hand."
+msgstr "जब नोना दाएँ मुड़े, अपना बायाँ हाथ उठाओ। जब वह बाएँ मुड़े, अपना दायाँ हाथ उठाओ।"
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother) when this part of the mission is done.
 #: data/missions/02_left_fin_right_fin.tres
@@ -1832,8 +1832,8 @@ msgstr "अच्छी डॉल्फ़िन सिर्फ़ तेज़
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother), offering the mission.
 #: data/missions/02_left_fin_right_fin.tres
-msgid "Your elbows are your fins. Lift your left elbow, and you turn right. Lift your right elbow, and you turn left."
-msgstr "तुम्हारी कोहनियाँ तुम्हारे पंख हैं। बाईं कोहनी उठाओ, तो तुम दाएँ मुड़ {you|जाते|जाती} हो। दाईं कोहनी उठाओ, तो तुम बाएँ मुड़ {you|जाते|जाती} हो।"
+msgid "Your hands are your fins. Lift your left hand as high as your head, and you turn right. Lift your right hand, and you turn left."
+msgstr "तुम्हारे हाथ तुम्हारे पंख हैं। बायाँ हाथ अपने सिर जितना ऊँचा उठाओ, तो तुम दाएँ मुड़ {you|जाते|जाती} हो। दायाँ हाथ उठाओ, तो तुम बाएँ मुड़ {you|जाते|जाती} हो।"
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother), offering the mission.
 #: data/missions/02_left_fin_right_fin.tres
@@ -1877,8 +1877,8 @@ msgstr "मलेट मछलियाँ रोवेन्स्का की
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/03_your_first_fish.tres
-msgid "Swim right behind a mullet. When you are close, lift both hands over the Swim line: you lunge and catch it!"
-msgstr "किसी मलेट के ठीक पीछे तैरो। पास पहुँचकर दोनों हाथ “तैरो” लाइन के ऊपर उठाओ: तुम झपटकर उसे पकड़ {you|लेते|लेती} हो!"
+msgid "Swim right behind a mullet. When you are close, lift your head over the Swim line: you lunge and catch it!"
+msgstr "किसी मलेट के ठीक पीछे तैरो। पास पहुँचकर अपना सिर “तैरो” लाइन के ऊपर उठाओ: तुम झपटकर उसे पकड़ {you|लेते|लेती} हो!"
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/03_your_first_fish.tres
@@ -1907,8 +1907,8 @@ msgstr "हे, {mira}! हम बंदरगाह के सामने प�
 
 #. Said by iva (Iva, a young female dolphin), offering the mission.
 #: data/missions/04_youre_it.tres
-msgid "Whoever is it chases the others. Swim close to someone and lunge: lift both hands over the Swim line. Then they are it!"
-msgstr "जिसकी बारी हो, वह बाक़ियों का पीछा करता है। किसी के पास तैरो और झपटो: दोनों हाथ “तैरो” लाइन के ऊपर उठाओ। फिर बारी उसकी!"
+msgid "Whoever is it chases the others. Swim close to someone and lunge: lift your head over the Swim line. Then they are it!"
+msgstr "जिसकी बारी हो, वह बाक़ियों का पीछा करता है। किसी के पास तैरो और झपटो: अपना सिर “तैरो” लाइन के ऊपर उठाओ। फिर बारी उसकी!"
 
 #. Said by iva (Iva, a young female dolphin), offering the mission.
 #: data/missions/04_youre_it.tres
@@ -2068,8 +2068,8 @@ msgstr "खुले समुद्र से एक ब्लू शार्�
 
 #. Said by brko (Brko, a male dolphin), offering the mission.
 #: data/missions/09_the_first_shark.tres
-msgid "Never go at its jaws! Swim at its side, and when you are close, lift both hands over the Swim line: you ram it."
-msgstr "कभी उसके जबड़ों की ओर मत जाना! उसकी बगल की ओर तैरो, और पास पहुँचकर दोनों हाथ “तैरो” लाइन के ऊपर उठाओ: तुम उसे टक्कर {you|मारते|मारती} हो।"
+msgid "Never go at its jaws! Swim at its side, and when you are close, lift your head over the Swim line: you ram it."
+msgstr "कभी उसके जबड़ों की ओर मत जाना! उसकी बगल की ओर तैरो, और पास पहुँचकर अपना सिर “तैरो” लाइन के ऊपर उठाओ: तुम उसे टक्कर {you|मारते|मारती} हो।"
 
 #. Said by brko (Brko, a male dolphin), offering the mission.
 #: data/missions/09_the_first_shark.tres
@@ -2123,8 +2123,8 @@ msgstr "पूरे बसंत में उसने मुझे एक भ
 
 #. Said by kora (Kora, an old female loggerhead turtle), offering the mission.
 #: data/missions/10_jegis_cave.tres
-msgid "Her cave is dark inside. Lift both hands over the Swim line, and you click: the echoes light up the walls."
-msgstr "उसकी गुफा अंदर से अँधेरी है। दोनों हाथ “तैरो” लाइन के ऊपर उठाओ, तो तुम क्लिक {you|करते|करती} हो: गूँज से दीवारें रोशन हो जाती हैं।"
+msgid "Her cave is dark inside. Lift your head over the Swim line, and you click: the echoes light up the walls."
+msgstr "उसकी गुफा अंदर से अँधेरी है। अपना सिर “तैरो” लाइन के ऊपर उठाओ, तो तुम क्लिक {you|करते|करती} हो: गूँज से दीवारें रोशन हो जाती हैं।"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/11_the_ghost_net.tres
@@ -4499,7 +4499,7 @@ msgstr "नोना कहती है: तो सार्डीन बाँ
 msgid "The winter sardines"
 msgstr "सर्दियों की सार्डीन"
 
-#. Said by nona (Nona, a female dolphin, Mira's grandmother), offering the mission.
+#. Said by kora (Kora, an old female loggerhead turtle), offering the mission.
 #: data/missions/77_the_winter_sardines.tres
 msgid "Before the pods can share the sardines, somebody must find them. Ask the gulls: they see the shoals from above."
 msgstr "झुंड सार्डीन बाँटें, उससे पहले किसी को उन्हें ढूँढना होगा। सीगलों से पूछो: वे ऊपर से मछली-दल देखती हैं।"
@@ -5644,6 +5644,11 @@ msgstr "मैंने उसे बहुत गर्मियों से �
 msgid "Push the crate off Oki's den."
 msgstr "ओकी के घर के ऊपर से बक्सा धकेलकर हटाओ।"
 
+#. Said by oki (Oki, a female octopus) when this part of the mission is done.
+#: data/missions/errand_okis_door.tres
+msgid "My door! Come back sometime. I will show you something."
+msgstr "मेरा दरवाज़ा! कभी फिर आना। मैं तुम्हें कुछ दिखाऊँगी।"
+
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_okis_door.tres
 msgid "Bring the crate to the yellow boat."
@@ -5653,16 +5658,6 @@ msgstr "बक्सा पीली नाव के पास ले जाओ
 #: data/missions/errand_okis_door.tres
 msgid "A fish crate! We'll take it ashore. Iva brought Lina home, by the way."
 msgstr "मछली का बक्सा! हम इसे किनारे ले जाएँगे। वैसे, ईवा लीना को घर ले आई।"
-
-#. What to do now (shown on the screen during the mission).
-#: data/missions/errand_okis_door.tres
-msgid "Tell Oki the door is open. Slowly!"
-msgstr "ओकी को बताओ कि दरवाज़ा खुल गया है। धीरे से!"
-
-#. Said by oki (Oki, a female octopus) when this part of the mission is done.
-#: data/missions/errand_okis_door.tres
-msgid "My door! Come back sometime. I will show you something."
-msgstr "मेरा दरवाज़ा! कभी फिर आना। मैं तुम्हें कुछ दिखाऊँगी।"
 
 #. The title of a mission.
 #: data/missions/errand_okis_door.tres
@@ -7778,11 +7773,6 @@ msgstr "चबूतरे पर बच्चों की रखवाली �
 msgid "Bring up the pieces of the old net off Unije: {picked} of {count}."
 msgstr "उनिये के पास पुराने जाल के टुकड़े ऊपर लाओ: {count} में से {picked}।"
 
-#. What to do now (shown on the screen during the mission).
-#: data/missions/pod_far_3_the_net_that_took_mali.tres
-msgid "Swim to Grom and tell him the net is gone."
-msgstr "ग्रोम के पास तैरो और उसे बताओ कि जाल हट गया।"
-
 #. Said by grom (Grom, a male dolphin who leads the far pod) when this part of the mission is done.
 #: data/missions/pod_far_3_the_net_that_took_mali.tres
 msgid "...Thank you, little one. Nobody ever did that. Not the cliff pod, not Nona's pod. Nobody."
@@ -9137,6 +9127,72 @@ msgstr "विस और बिशेवो"
 #: data/regions/vis/region.tres
 msgid "The pod of the far islands"
 msgstr "दूर के टापुओं वाला झुंड"
+
+#~ msgid "In the dark cave, lift both hands over the Swim line: you click, and the walls light up."
+#~ msgstr "अँधेरी गुफा में दोनों हाथ “तैरो” लाइन के ऊपर उठाओ: तुम क्लिक {you|करते|करती} हो, और दीवारें रोशन हो जाती हैं।"
+
+#~ msgid "Swim to them and stop. Lift one elbow to pick an answer, then lift both hands to say it."
+#~ msgstr "उनके पास तैरो और रुक जाओ। जवाब चुनने के लिए एक कोहनी उठाओ, फिर उसे कहने के लिए दोनों हाथ।"
+
+#~ msgid "Stay close. To turn left, lift your right elbow. To turn right, lift your left elbow."
+#~ msgstr "पास रहो। बाएँ मुड़ने के लिए अपनी दाईं कोहनी उठाओ। दाएँ मुड़ने के लिए अपनी बाईं कोहनी उठाओ।"
+
+#~ msgid "Swim at the shark's side. Close to it, lift both hands over the Swim line: you ram it."
+#~ msgstr "शार्क की बगल की ओर तैरो। पास पहुँचकर दोनों हाथ “तैरो” लाइन के ऊपर उठाओ: तुम उसे टक्कर {you|मारते|मारती} हो।"
+
+#~ msgid "Swim behind a fish. Close to it, lift both hands over the Swim line, and you catch it."
+#~ msgstr "किसी मछली के पीछे तैरो। पास पहुँचकर दोनों हाथ “तैरो” लाइन के ऊपर उठाओ, तो तुम उसे पकड़ {you|लेते|लेती} हो।"
+
+#~ msgid "Swim close, then lift both hands high, over the Jump line: you leap out of the water!"
+#~ msgstr "पास जाओ, फिर दोनों हाथ ऊँचे, “कूदो” लाइन के ऊपर उठाओ: तुम पानी से बाहर उछल {you|जाते|जाती} हो!"
+
+#~ msgid "Follow the arrow. Lift both hands over the Swim line to swim, and lift one elbow to turn."
+#~ msgstr "तीर के पीछे चलो। तैरने के लिए दोनों हाथ “तैरो” लाइन के ऊपर उठाओ, और मुड़ने के लिए एक कोहनी।"
+
+#~ msgid "The game starts at the arrow. Lift both hands over the Swim line to tag someone near you."
+#~ msgstr "खेल तीर के पास शुरू होता है। पास वाले किसी को छूने के लिए दोनों हाथ “तैरो” लाइन के ऊपर उठाओ।"
+
+#~ msgid "Swim close to someone, then lift both hands over the Swim line to tag them."
+#~ msgstr "किसी के पास तैरो, फिर उसे छूने के लिए दोनों हाथ “तैरो” लाइन के ऊपर उठाओ।"
+
+#~ msgid "Swim away from them! Lift one elbow to turn, and both hands to swim fast."
+#~ msgstr "उनसे दूर भागो! मुड़ने के लिए एक कोहनी उठाओ, और तेज़ तैरने के लिए दोनों हाथ।"
+
+#~ msgid "← lift your right elbow"
+#~ msgstr "← अपनी दाईं कोहनी उठाओ"
+
+#~ msgid "lift your left elbow →"
+#~ msgstr "अपनी बाईं कोहनी उठाओ →"
+
+#~ msgid "See the line with the word Swim on the camera picture? Lift your chest and both hands over it, then down again: that is one stroke."
+#~ msgstr "कैमरे की तस्वीर पर “तैरो” शब्द वाली लाइन दिख रही है? अपनी छाती और दोनों हाथ उसके ऊपर उठाओ, फिर वापस नीचे: यह एक धक्का है।"
+
+#~ msgid "To turn, lift one elbow higher than the other. Now swim out to Nona: the arrow shows you where she is!"
+#~ msgstr "मुड़ने के लिए एक कोहनी दूसरी से ऊँची उठाओ। अब तैरकर नोना तक जाओ: तीर तुम्हें दिखाता है कि वह कहाँ है!"
+
+#~ msgid "When Nona turns right, lift your left elbow. When she turns left, lift your right elbow."
+#~ msgstr "जब नोना दाएँ मुड़े, अपनी बाईं कोहनी उठाओ। जब वह बाएँ मुड़े, अपनी दाईं कोहनी उठाओ।"
+
+#~ msgid "Your elbows are your fins. Lift your left elbow, and you turn right. Lift your right elbow, and you turn left."
+#~ msgstr "तुम्हारी कोहनियाँ तुम्हारे पंख हैं। बाईं कोहनी उठाओ, तो तुम दाएँ मुड़ {you|जाते|जाती} हो। दाईं कोहनी उठाओ, तो तुम बाएँ मुड़ {you|जाते|जाती} हो।"
+
+#~ msgid "Swim right behind a mullet. When you are close, lift both hands over the Swim line: you lunge and catch it!"
+#~ msgstr "किसी मलेट के ठीक पीछे तैरो। पास पहुँचकर दोनों हाथ “तैरो” लाइन के ऊपर उठाओ: तुम झपटकर उसे पकड़ {you|लेते|लेती} हो!"
+
+#~ msgid "Whoever is it chases the others. Swim close to someone and lunge: lift both hands over the Swim line. Then they are it!"
+#~ msgstr "जिसकी बारी हो, वह बाक़ियों का पीछा करता है। किसी के पास तैरो और झपटो: दोनों हाथ “तैरो” लाइन के ऊपर उठाओ। फिर बारी उसकी!"
+
+#~ msgid "Never go at its jaws! Swim at its side, and when you are close, lift both hands over the Swim line: you ram it."
+#~ msgstr "कभी उसके जबड़ों की ओर मत जाना! उसकी बगल की ओर तैरो, और पास पहुँचकर दोनों हाथ “तैरो” लाइन के ऊपर उठाओ: तुम उसे टक्कर {you|मारते|मारती} हो।"
+
+#~ msgid "Her cave is dark inside. Lift both hands over the Swim line, and you click: the echoes light up the walls."
+#~ msgstr "उसकी गुफा अंदर से अँधेरी है। दोनों हाथ “तैरो” लाइन के ऊपर उठाओ, तो तुम क्लिक {you|करते|करती} हो: गूँज से दीवारें रोशन हो जाती हैं।"
+
+#~ msgid "Tell Oki the door is open. Slowly!"
+#~ msgstr "ओकी को बताओ कि दरवाज़ा खुल गया है। धीरे से!"
+
+#~ msgid "Swim to Grom and tell him the net is gone."
+#~ msgstr "ग्रोम के पास तैरो और उसे बताओ कि जाल हट गया।"
 
 #~ msgid "Swim into the dark mouth of the cave. Inside, lift both hands over the Swim line: you click, and the walls light up."
 #~ msgstr "गुफा के अँधेरे मुँह में तैरकर जाओ। अंदर दोनों हाथ “तैरो” लाइन के ऊपर उठाओ: तुम क्लिक {you|करते|करती} हो, और दीवारें रोशन हो जाती हैं।"

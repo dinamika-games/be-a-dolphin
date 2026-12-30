@@ -63,9 +63,13 @@ const HERD_TIME := 1.7
 ## A leap this near the mouth of a cave is reported (a stroke too fast, which
 ## carries her over the mouth instead of into it).
 const LEAP_NEAR := 12.0
+## Mira is under way at the start, at this share of her full speed (her `boost`
+## too: the speed she heads to, which builds up only slowly from rest).
+const UNDER_WAY := 0.3
 
 const Records := preload("res://dev/missions/walk_records.gd")
 const Invariants := preload("res://dev/rules/invariants.gd")
+const Learnt := preload("res://dev/missions/learnt.gd")
 
 var _trace := false
 
@@ -199,7 +203,8 @@ func _try(
 
 ## Every story mission before done (and every mission of the chapters
 ## before), for an errand every other mission; the flags of the path, the
-## reputation the mission needs, the experience of the story before.
+## reputation the mission needs, the experience of the story before (and its
+## steps picked: Learnt).
 func _prepare(world: World, mission: Mission, pick: int) -> void:
     var runner := world.runner
     for one in runner.catalog:
@@ -220,6 +225,7 @@ func _prepare(world: World, mission: Mission, pick: int) -> void:
                 var option: ChoiceOption = (step as ChoiceStep).options[pick]
                 if not runner.flags.has(option.flag):
                     runner.flags.append(option.flag)
+    Learnt.pick_all(world)
     world.reputation.points = int(Reputation.STARTS[mission.reputation - 1])
     world.update_reputation_ceiling()
     world.reputation.hold_floor()
@@ -456,7 +462,8 @@ func _place_movers(
     var swimmer := world.swimmer
     swimmer.position = start
     swimmer.heading = atan2(direction.x, direction.y)
-    swimmer.speed = 0.3
+    swimmer.speed = UNDER_WAY
+    swimmer.boost = UNDER_WAY
     var movers: Array[Callable] = [func() -> Vector2: return swimmer.position]
     var k := 0
     for creature in world.creatures:
@@ -535,7 +542,8 @@ func _try_cave(
     swimmer.position = start
     var toward := (mouth - start).normalized()
     swimmer.heading = atan2(toward.x, toward.y)
-    swimmer.speed = 0.3
+    swimmer.speed = UNDER_WAY
+    swimmer.boost = UNDER_WAY
     var time := 0.0
     var entered := -1.0
     var leaps_near := 0

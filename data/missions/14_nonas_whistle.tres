@@ -6,7 +6,7 @@
 
 [sub_resource type="Resource" id="Resource_kxp0g"]
 script = ExtResource("3_m4l3c")
-places = Array[String](["ilovik", "south_cape", "krivica"])
+places = Array[String](["fish_5", "ilovik_meadow", "south_cape"])
 home = "veli_losinj"
 objective = "Swim to every bay and call the dolphins there: {called} of {groups} bays."
 speaker = "nona"

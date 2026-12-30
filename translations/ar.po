@@ -29,13 +29,13 @@ msgstr "{you|اسبح|اسبحي} أمام مقدمة القارب تمامًا.
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/cave_step.gd
-msgid "In the dark cave, lift both hands over the Swim line: you click, and the walls light up."
-msgstr "في الكهف المظلم، {you|ارفع|ارفعي} كلتا {you|يديك|يديكِ} فوق خط «سباحة»: {you|تطلق|تطلقين} نقرات، فتضيء الجدران."
+msgid "In the dark cave, lift your head over the Swim line: you click, and the walls light up."
+msgstr "في الكهف المظلم، {you|ارفع|ارفعي} {you|رأسك|رأسكِ} فوق خط «سباحة»: {you|تطلق|تطلقين} نقرات، فتضيء الجدران."
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/choice_step.gd
-msgid "Swim to them and stop. Lift one elbow to pick an answer, then lift both hands to say it."
-msgstr "{you|اسبح|اسبحي} إليهم {you|وتوقّف|وتوقّفي}. {you|ارفع|ارفعي} مرفقًا واحدًا {you|لتختار|لتختاري} جوابًا، ثم كلتا {you|يديك|يديكِ} {you|لتقوله|لتقوليه}."
+msgid "Swim to them and stop. Lift one hand to pick an answer, then lift your head to say it."
+msgstr "{you|اسبح|اسبحي} إليهم {you|وتوقّف|وتوقّفي}. {you|ارفع|ارفعي} يدًا واحدة {you|لتختار|لتختاري} جوابًا، ثم {you|ارفع|ارفعي} {you|رأسك|رأسكِ} {you|لتقوله|لتقوليه}."
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/collect_step.gd
@@ -54,8 +54,8 @@ msgstr "لا {you|تستطيع|تستطيعين} رؤيتهم بعد. {you|اس�
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/follow_step.gd
-msgid "Stay close. To turn left, lift your right elbow. To turn right, lift your left elbow."
-msgstr "{you|ابقَ|ابقي} قريبًا. للاستدارة يسارًا، {you|ارفع|ارفعي} {you|مرفقك|مرفقكِ} الأيمن. للاستدارة يمينًا، {you|ارفع|ارفعي} {you|مرفقك|مرفقكِ} الأيسر."
+msgid "Stay close. To turn left, lift your right hand up to your head; to turn right, the left."
+msgstr "{you|ابقَ|ابقي} قريبًا. للاستدارة يسارًا، {you|ارفع|ارفعي} {you|يدك|يدكِ} اليمنى إلى مستوى {you|رأسك|رأسكِ}؛ وللاستدارة يمينًا، اليسرى."
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/gather_step.gd
@@ -64,8 +64,8 @@ msgstr "{you|اسبح|اسبحي} إلى كل مجموعة: عندما {you|تق
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/guard_step.gd
-msgid "Swim at the shark's side. Close to it, lift both hands over the Swim line: you ram it."
-msgstr "{you|اسبح|اسبحي} نحو جانب القرش. قربه، {you|ارفع|ارفعي} كلتا {you|يديك|يديكِ} فوق خط «سباحة»: {you|فتنطحه|فتنطحينه}."
+msgid "Swim at the shark's side. Close to it, lift your head over the Swim line: you ram it."
+msgstr "{you|اسبح|اسبحي} نحو جانب القرش. قربه، {you|ارفع|ارفعي} {you|رأسك|رأسكِ} فوق خط «سباحة»: {you|فتنطحه|فتنطحينه}."
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/guide_step.gd
@@ -89,13 +89,13 @@ msgstr "{you|اسبح|اسبحي} إلى حيث يشير السهم. على ال
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/hunt_step.gd
-msgid "Swim behind a fish. Close to it, lift both hands over the Swim line, and you catch it."
-msgstr "{you|اسبح|اسبحي} خلف سمكة. قربها، {you|ارفع|ارفعي} كلتا {you|يديك|يديكِ} فوق خط «سباحة»، {you|فتصطادها|فتصطادينها}."
+msgid "Swim behind a fish. Close to it, lift your head over the Swim line, and you catch it."
+msgstr "{you|اسبح|اسبحي} خلف سمكة. قربها، {you|ارفع|ارفعي} {you|رأسك|رأسكِ} فوق خط «سباحة»، {you|فتصطادها|فتصطادينها}."
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/leap_step.gd
-msgid "Swim close, then lift both hands high, over the Jump line: you leap out of the water!"
-msgstr "{you|اقترب|اقتربي}، ثم {you|ارفع|ارفعي} كلتا {you|يديك|يديكِ} عاليًا، فوق خط «قفز»: {you|فتقفز|فتقفزين} من الماء!"
+msgid "Swim close, then lift your head high, over the Jump line: you leap out of the water!"
+msgstr "{you|اقترب|اقتربي}، ثم {you|ارفع|ارفعي} {you|رأسك|رأسكِ} عاليًا، فوق خط «قفز»: {you|فتقفز|فتقفزين} من الماء!"
 
 #. the name of who is rescued, over them in the water
 #: scenes/missions/steps/rescue_step.gd scenes/rules/boats.gd
@@ -132,8 +132,8 @@ msgstr "{you|ابقَ|ابقي} بجانبهم تمامًا. الثواني تن
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/swim_to_step.gd
-msgid "Follow the arrow. Lift both hands over the Swim line to swim, and lift one elbow to turn."
-msgstr "{you|اتبع|اتبعي} السهم. {you|ارفع|ارفعي} كلتا {you|يديك|يديكِ} فوق خط «سباحة» {you|لتسبح|لتسبحي}، ومرفقًا واحدًا {you|لتستدير|لتستديري}."
+msgid "Follow the arrow. Move your head up and down to swim, and lift one hand to turn."
+msgstr "{you|اتبع|اتبعي} السهم. {you|حرّك|حرّكي} {you|رأسك|رأسكِ} إلى أعلى وأسفل {you|لتسبح|لتسبحي}، {you|وارفع|وارفعي} يدًا واحدة {you|لتستدير|لتستديري}."
 
 #: scenes/missions/steps/tag_step.gd
 msgid "Tag! Tags: {tags}"
@@ -141,8 +141,8 @@ msgstr "لمسة! اللمسات: {tags}"
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/tag_step.gd
-msgid "The game starts at the arrow. Lift both hands over the Swim line to tag someone near you."
-msgstr "اللعبة تبدأ عند السهم. {you|ارفع|ارفعي} كلتا {you|يديك|يديكِ} فوق خط «سباحة» {you|لتلمس|لتلمسي} أحدًا {you|قربك|قربكِ}."
+msgid "The game starts at the arrow. Lift your head over the Swim line to tag someone near you."
+msgstr "اللعبة تبدأ عند السهم. {you|ارفع|ارفعي} {you|رأسك|رأسكِ} فوق خط «سباحة» {you|لتلمس|لتلمسي} أحدًا {you|قربك|قربكِ}."
 
 #. the name of a scored game at sea (a race is shown as "Race from {town}")
 #: scenes/rules/activities.gd
@@ -1037,12 +1037,12 @@ msgstr "{mira|وجد|وجدت} {mira} {thing}! {you|أحضر|أحضري} الك�
 msgid "No camera."
 msgstr "لا توجد كاميرا."
 
-#. a word beside a line over the camera picture, with a swimming dolphin: lifting both hands above the line makes the dolphin swim (keep it short)
+#. a word beside a line over the camera picture, with a swimming dolphin: lifting the head above the line makes the dolphin swim (keep it short)
 #: scenes/sea/camera_panel.gd
 msgid "Swim"
 msgstr "سباحة"
 
-#. a word beside a higher line over the camera picture, with a leaping dolphin: lifting both hands above it makes the dolphin jump out of the water (keep it short)
+#. a word beside a higher line over the camera picture, with a leaping dolphin: lifting the head above it makes the dolphin jump out of the water (keep it short)
 #: scenes/sea/camera_panel.gd
 msgid "Jump"
 msgstr "قفز"
@@ -1060,12 +1060,12 @@ msgctxt "the key"
 msgid "Space"
 msgstr "مسافة"
 
-#. beside the keys: a superman (the player lies on the belly and lifts the chest and arms: the dolphin's stroke), and to bank (to tilt and turn)
+#. beside the keys: a superman (the player lies on the belly and lifts the chest and the head: the dolphin's stroke), and to bank (to tilt and turn)
 #: scenes/sea/camera_panel.gd
 msgid "a superman"
 msgstr "سوبرمان"
 
-#. beside the keys: a superman (the player lies on the belly and lifts the chest and arms: the dolphin's stroke), and to bank (to tilt and turn)
+#. beside the keys: a superman (the player lies on the belly and lifts the chest and the head: the dolphin's stroke), and to bank (to tilt and turn)
 #: scenes/sea/camera_panel.gd
 msgid "bank"
 msgstr "ميل"
@@ -1375,13 +1375,13 @@ msgstr "{seconds} ث، {you|لمساتك|لمساتكِ}: {tags}"
 
 #. How to do it now, in a game of tag: the body's moves ("the Swim line": the line over the camera picture with the word "Swim")
 #: scenes/sea/hud.gd
-msgid "Swim close to someone, then lift both hands over the Swim line to tag them."
-msgstr "{you|اقترب|اقتربي} من أحدهم، ثم {you|ارفع|ارفعي} كلتا {you|يديك|يديكِ} فوق خط «سباحة» {you|لتلمسه|لتلمسيه}."
+msgid "Swim close to someone, then lift your head over the Swim line to tag them."
+msgstr "{you|اقترب|اقتربي} من أحدهم، ثم {you|ارفع|ارفعي} {you|رأسك|رأسكِ} فوق خط «سباحة» {you|لتلمسه|لتلمسيه}."
 
 #. How to do it now, in a game of tag: the body's moves ("the Swim line": the line over the camera picture with the word "Swim")
 #: scenes/sea/hud.gd
-msgid "Swim away from them! Lift one elbow to turn, and both hands to swim fast."
-msgstr "{you|اهرب|اهربي} منهم! {you|ارفع|ارفعي} مرفقًا واحدًا {you|لتستدير|لتستديري}، وكلتا {you|يديك|يديكِ} {you|لتسبح|لتسبحي} بسرعة."
+msgid "Swim away! Lift one hand to turn, and move your head up and down to swim fast."
+msgstr "{you|اهرب|اهربي}! {you|ارفع|ارفعي} يدًا {you|لتستدير|لتستديري}، {you|وحرّك|وحرّكي} {you|رأسك|رأسكِ} إلى أعلى وأسفل {you|لتسبح|لتسبحي} بسرعة."
 
 #: scenes/sea/hud.gd scenes/sea/hud_fish.gd
 msgid "{metres} m"
@@ -1461,12 +1461,12 @@ msgid "For {name}: the second player picks"
 msgstr "لـ{name}: اللاعب الثاني يختار"
 
 #: scenes/sea/hud_talk.gd
-msgid "← lift your right elbow"
-msgstr "← {you|ارفع|ارفعي} {you|مرفقك|مرفقكِ} الأيمن"
+msgid "← lift your right hand"
+msgstr "← {you|ارفع|ارفعي} {you|يدك|يدكِ} اليمنى"
 
 #: scenes/sea/hud_talk.gd
-msgid "lift your left elbow →"
-msgstr "{you|ارفع|ارفعي} {you|مرفقك|مرفقكِ} الأيسر →"
+msgid "lift your left hand →"
+msgstr "{you|ارفع|ارفعي} {you|يدك|يدكِ} اليسرى →"
 
 #: scenes/sea/hud_talk.gd
 msgid "A superman says yes."
@@ -1808,8 +1808,8 @@ msgstr "صباح الخير يا {mira}! اليوم {you|تسبح|تسبحين} 
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/01_the_first_stroke.tres
-msgid "See the line with the word Swim on the camera picture? Lift your chest and both hands over it, then down again: that is one stroke."
-msgstr "هل {you|ترى|ترين} الخط المكتوب عليه «سباحة» في صورة الكاميرا؟ {you|ارفع|ارفعي} {you|صدرك|صدركِ} وكلتا {you|يديك|يديكِ} فوقه، ثم {you|عُد|عودي} إلى الأسفل: هذه ضربة واحدة."
+msgid "Lift your chest and your head, then down again: that is one stroke. Up and down, again and again, and you swim faster and faster!"
+msgstr "{you|ارفع|ارفعي} {you|صدرك|صدركِ} {you|ورأسك|ورأسكِ}، ثم {you|عُد|عودي} إلى الأسفل: هذه ضربة واحدة. إلى أعلى وأسفل، مرة بعد مرة، {you|فتسبح|فتسبحين} أسرع فأسرع!"
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/01_the_first_stroke.tres
@@ -1818,8 +1818,8 @@ msgstr "بعد الضربة {you|تنزلق|تنزلقين}. ضربة واحدة
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/01_the_first_stroke.tres
-msgid "To turn, lift one elbow higher than the other. Now swim out to Nona: the arrow shows you where she is!"
-msgstr "للاستدارة، {you|ارفع|ارفعي} مرفقًا أعلى من الآخر. والآن {you|اسبح|اسبحي} نحو نونا: السهم {you|يريك|يريكِ} مكانها!"
+msgid "To turn, lift one hand as high as your head. The other hand rests on the floor. Now swim out to Nona: the arrow shows you where she is!"
+msgstr "للاستدارة، {you|ارفع|ارفعي} يدًا واحدة إلى مستوى {you|رأسك|رأسكِ}. اليد الأخرى تبقى على الأرض. والآن {you|اسبح|اسبحي} نحو نونا: السهم {you|يريك|يريكِ} مكانها!"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/02_left_fin_right_fin.tres
@@ -1828,8 +1828,8 @@ msgstr "{you|اسبح|اسبحي} خلف نونا مباشرة حول المين
 
 #. How to do it now, shown under what to do: the body's moves ("the Swim line", "the Jump line": the lines over the camera picture).
 #: data/missions/02_left_fin_right_fin.tres
-msgid "When Nona turns right, lift your left elbow. When she turns left, lift your right elbow."
-msgstr "عندما تستدير نونا يمينًا، {you|ارفع|ارفعي} {you|مرفقك|مرفقكِ} الأيسر. وعندما تستدير يسارًا، {you|ارفع|ارفعي} {you|مرفقك|مرفقكِ} الأيمن."
+msgid "When Nona turns right, lift your left hand. When she turns left, lift your right hand."
+msgstr "عندما تستدير نونا يمينًا، {you|ارفع|ارفعي} {you|يدك|يدكِ} اليسرى. وعندما تستدير يسارًا، {you|ارفع|ارفعي} {you|يدك|يدكِ} اليمنى."
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother) when this part of the mission is done.
 #: data/missions/02_left_fin_right_fin.tres
@@ -1848,8 +1848,8 @@ msgstr "الدلفين الماهر يعرف كيف يستدير، لا كيف �
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother), offering the mission.
 #: data/missions/02_left_fin_right_fin.tres
-msgid "Your elbows are your fins. Lift your left elbow, and you turn right. Lift your right elbow, and you turn left."
-msgstr "{you|مرفقاك|مرفقاكِ} هما {you|زعنفتاك|زعنفتاكِ}. {you|ارفع|ارفعي} {you|مرفقك|مرفقكِ} الأيسر، {you|فتستدير|فتستديرين} يمينًا. {you|ارفع|ارفعي} {you|مرفقك|مرفقكِ} الأيمن، {you|فتستدير|فتستديرين} يسارًا."
+msgid "Your hands are your fins. Lift your left hand as high as your head, and you turn right. Lift your right hand, and you turn left."
+msgstr "{you|يداك|يداكِ} هما {you|زعنفتاك|زعنفتاكِ}. {you|ارفع|ارفعي} {you|يدك|يدكِ} اليسرى إلى مستوى {you|رأسك|رأسكِ}، {you|فتستدير|فتستديرين} يمينًا. {you|ارفع|ارفعي} {you|يدك|يدكِ} اليمنى، {you|فتستدير|فتستديرين} يسارًا."
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother), offering the mission.
 #: data/missions/02_left_fin_right_fin.tres
@@ -1893,8 +1893,8 @@ msgstr "سمك البوري يرعى في خليج روفينسكا. {you|اتب
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/03_your_first_fish.tres
-msgid "Swim right behind a mullet. When you are close, lift both hands over the Swim line: you lunge and catch it!"
-msgstr "{you|اسبح|اسبحي} خلف سمكة بوري مباشرة. عندما {you|تقترب|تقتربين}، {you|ارفع|ارفعي} كلتا {you|يديك|يديكِ} فوق خط «سباحة»: {you|فتندفع وتصطادها|فتندفعين وتصطادينها}!"
+msgid "Swim right behind a mullet. When you are close, lift your head over the Swim line: you lunge and catch it!"
+msgstr "{you|اسبح|اسبحي} خلف سمكة بوري مباشرة. عندما {you|تقترب|تقتربين}، {you|ارفع|ارفعي} {you|رأسك|رأسكِ} فوق خط «سباحة»: {you|فتندفع وتصطادها|فتندفعين وتصطادينها}!"
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/03_your_first_fish.tres
@@ -1923,8 +1923,8 @@ msgstr "مرحبًا يا {mira}! نحن نلعب المطاردة أمام ال
 
 #. Said by iva (Iva, a young female dolphin), offering the mission.
 #: data/missions/04_youre_it.tres
-msgid "Whoever is it chases the others. Swim close to someone and lunge: lift both hands over the Swim line. Then they are it!"
-msgstr "الملاحِق يطارد الآخرين. {you|اقترب|اقتربي} من أحدهم {you|واندفع|واندفعي}: {you|ارفع|ارفعي} كلتا {you|يديك|يديكِ} فوق خط «سباحة». عندها يصير هو الملاحِق!"
+msgid "Whoever is it chases the others. Swim close to someone and lunge: lift your head over the Swim line. Then they are it!"
+msgstr "الملاحِق يطارد الآخرين. {you|اقترب|اقتربي} من أحدهم {you|واندفع|واندفعي}: {you|ارفع|ارفعي} {you|رأسك|رأسكِ} فوق خط «سباحة». عندها يصير هو الملاحِق!"
 
 #. Said by iva (Iva, a young female dolphin), offering the mission.
 #: data/missions/04_youre_it.tres
@@ -2084,8 +2084,8 @@ msgstr "جاء قرش أزرق من البحر المفتوح. إنه يدور �
 
 #. Said by brko (Brko, a male dolphin), offering the mission.
 #: data/missions/09_the_first_shark.tres
-msgid "Never go at its jaws! Swim at its side, and when you are close, lift both hands over the Swim line: you ram it."
-msgstr "لا {you|تقترب|تقتربي} أبدًا من فكّيه! {you|اسبح|اسبحي} نحو جانبه، وعندما {you|تقترب|تقتربين}، {you|ارفع|ارفعي} كلتا {you|يديك|يديكِ} فوق خط «سباحة»: {you|فتنطحه|فتنطحينه}."
+msgid "Never go at its jaws! Swim at its side, and when you are close, lift your head over the Swim line: you ram it."
+msgstr "لا {you|تقترب|تقتربي} أبدًا من فكّيه! {you|اسبح|اسبحي} نحو جانبه، وعندما {you|تقترب|تقتربين}، {you|ارفع|ارفعي} {you|رأسك|رأسكِ} فوق خط «سباحة»: {you|فتنطحه|فتنطحينه}."
 
 #. Said by brko (Brko, a male dolphin), offering the mission.
 #: data/missions/09_the_first_shark.tres
@@ -2139,8 +2139,8 @@ msgstr "لم ترسل لي كلمة طوال الربيع. هل {you|تجدها 
 
 #. Said by kora (Kora, an old female loggerhead turtle), offering the mission.
 #: data/missions/10_jegis_cave.tres
-msgid "Her cave is dark inside. Lift both hands over the Swim line, and you click: the echoes light up the walls."
-msgstr "كهفها مظلم من الداخل. {you|ارفع|ارفعي} كلتا {you|يديك|يديكِ} فوق خط «سباحة»، {you|فتطلق|فتطلقين} نقرات: فيضيء الصدى الجدران."
+msgid "Her cave is dark inside. Lift your head over the Swim line, and you click: the echoes light up the walls."
+msgstr "كهفها مظلم من الداخل. {you|ارفع|ارفعي} {you|رأسك|رأسكِ} فوق خط «سباحة»، {you|فتطلق|فتطلقين} نقرات: فيضيء الصدى الجدران."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/11_the_ghost_net.tres
@@ -4515,7 +4515,7 @@ msgstr "نونا تقول: إذن يجب أن يُقسم السردين، وإل
 msgid "The winter sardines"
 msgstr "سردين الشتاء"
 
-#. Said by nona (Nona, a female dolphin, Mira's grandmother), offering the mission.
+#. Said by kora (Kora, an old female loggerhead turtle), offering the mission.
 #: data/missions/77_the_winter_sardines.tres
 msgid "Before the pods can share the sardines, somebody must find them. Ask the gulls: they see the shoals from above."
 msgstr "قبل أن تتقاسم الأسراب السردين، يجب أن يجده أحد. {you|اسأل|اسألي} النوارس: إنها ترى أسراب السمك من فوق."
@@ -5660,6 +5660,11 @@ msgstr "لم أرها منذ صيفيات كثيرة. {you|اسبح|اسبحي} 
 msgid "Push the crate off Oki's den."
 msgstr "{you|ادفع|ادفعي} الصندوق عن جحر أوكي."
 
+#. Said by oki (Oki, a female octopus) when this part of the mission is done.
+#: data/missions/errand_okis_door.tres
+msgid "My door! Come back sometime. I will show you something."
+msgstr "بابي! {you|عُد|عودي} يومًا ما. {you|سأريك|سأريكِ} شيئًا."
+
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_okis_door.tres
 msgid "Bring the crate to the yellow boat."
@@ -5669,16 +5674,6 @@ msgstr "{you|أحضر|أحضري} الصندوق إلى القارب الأصف�
 #: data/missions/errand_okis_door.tres
 msgid "A fish crate! We'll take it ashore. Iva brought Lina home, by the way."
 msgstr "صندوق سمك! سنأخذه إلى الشاطئ. بالمناسبة، أعادت إيفا لينا إلى البيت."
-
-#. What to do now (shown on the screen during the mission).
-#: data/missions/errand_okis_door.tres
-msgid "Tell Oki the door is open. Slowly!"
-msgstr "{you|أخبر|أخبري} أوكي أن الباب مفتوح. ببطء!"
-
-#. Said by oki (Oki, a female octopus) when this part of the mission is done.
-#: data/missions/errand_okis_door.tres
-msgid "My door! Come back sometime. I will show you something."
-msgstr "بابي! {you|عُد|عودي} يومًا ما. {you|سأريك|سأريكِ} شيئًا."
 
 #. The title of a mission.
 #: data/missions/errand_okis_door.tres
@@ -7794,11 +7789,6 @@ msgstr "{you|احمِ|احمي} الصغار على الرف البحري!"
 msgid "Bring up the pieces of the old net off Unije: {picked} of {count}."
 msgstr "{you|ارفع|ارفعي} قطع الشبكة القديمة قرب أونيه: {picked} من {count}."
 
-#. What to do now (shown on the screen during the mission).
-#: data/missions/pod_far_3_the_net_that_took_mali.tres
-msgid "Swim to Grom and tell him the net is gone."
-msgstr "{you|اسبح|اسبحي} إلى غروم {you|وأخبره|وأخبريه} أن الشبكة اختفت."
-
 #. Said by grom (Grom, a male dolphin who leads the far pod) when this part of the mission is done.
 #: data/missions/pod_far_3_the_net_that_took_mali.tres
 msgid "...Thank you, little one. Nobody ever did that. Not the cliff pod, not Nona's pod. Nobody."
@@ -9153,6 +9143,72 @@ msgstr "فيس وبيشيفو"
 #: data/regions/vis/region.tres
 msgid "The pod of the far islands"
 msgstr "سرب الجزر البعيدة"
+
+#~ msgid "In the dark cave, lift both hands over the Swim line: you click, and the walls light up."
+#~ msgstr "في الكهف المظلم، {you|ارفع|ارفعي} كلتا {you|يديك|يديكِ} فوق خط «سباحة»: {you|تطلق|تطلقين} نقرات، فتضيء الجدران."
+
+#~ msgid "Swim to them and stop. Lift one elbow to pick an answer, then lift both hands to say it."
+#~ msgstr "{you|اسبح|اسبحي} إليهم {you|وتوقّف|وتوقّفي}. {you|ارفع|ارفعي} مرفقًا واحدًا {you|لتختار|لتختاري} جوابًا، ثم كلتا {you|يديك|يديكِ} {you|لتقوله|لتقوليه}."
+
+#~ msgid "Stay close. To turn left, lift your right elbow. To turn right, lift your left elbow."
+#~ msgstr "{you|ابقَ|ابقي} قريبًا. للاستدارة يسارًا، {you|ارفع|ارفعي} {you|مرفقك|مرفقكِ} الأيمن. للاستدارة يمينًا، {you|ارفع|ارفعي} {you|مرفقك|مرفقكِ} الأيسر."
+
+#~ msgid "Swim at the shark's side. Close to it, lift both hands over the Swim line: you ram it."
+#~ msgstr "{you|اسبح|اسبحي} نحو جانب القرش. قربه، {you|ارفع|ارفعي} كلتا {you|يديك|يديكِ} فوق خط «سباحة»: {you|فتنطحه|فتنطحينه}."
+
+#~ msgid "Swim behind a fish. Close to it, lift both hands over the Swim line, and you catch it."
+#~ msgstr "{you|اسبح|اسبحي} خلف سمكة. قربها، {you|ارفع|ارفعي} كلتا {you|يديك|يديكِ} فوق خط «سباحة»، {you|فتصطادها|فتصطادينها}."
+
+#~ msgid "Swim close, then lift both hands high, over the Jump line: you leap out of the water!"
+#~ msgstr "{you|اقترب|اقتربي}، ثم {you|ارفع|ارفعي} كلتا {you|يديك|يديكِ} عاليًا، فوق خط «قفز»: {you|فتقفز|فتقفزين} من الماء!"
+
+#~ msgid "Follow the arrow. Lift both hands over the Swim line to swim, and lift one elbow to turn."
+#~ msgstr "{you|اتبع|اتبعي} السهم. {you|ارفع|ارفعي} كلتا {you|يديك|يديكِ} فوق خط «سباحة» {you|لتسبح|لتسبحي}، ومرفقًا واحدًا {you|لتستدير|لتستديري}."
+
+#~ msgid "The game starts at the arrow. Lift both hands over the Swim line to tag someone near you."
+#~ msgstr "اللعبة تبدأ عند السهم. {you|ارفع|ارفعي} كلتا {you|يديك|يديكِ} فوق خط «سباحة» {you|لتلمس|لتلمسي} أحدًا {you|قربك|قربكِ}."
+
+#~ msgid "Swim close to someone, then lift both hands over the Swim line to tag them."
+#~ msgstr "{you|اقترب|اقتربي} من أحدهم، ثم {you|ارفع|ارفعي} كلتا {you|يديك|يديكِ} فوق خط «سباحة» {you|لتلمسه|لتلمسيه}."
+
+#~ msgid "Swim away from them! Lift one elbow to turn, and both hands to swim fast."
+#~ msgstr "{you|اهرب|اهربي} منهم! {you|ارفع|ارفعي} مرفقًا واحدًا {you|لتستدير|لتستديري}، وكلتا {you|يديك|يديكِ} {you|لتسبح|لتسبحي} بسرعة."
+
+#~ msgid "← lift your right elbow"
+#~ msgstr "← {you|ارفع|ارفعي} {you|مرفقك|مرفقكِ} الأيمن"
+
+#~ msgid "lift your left elbow →"
+#~ msgstr "{you|ارفع|ارفعي} {you|مرفقك|مرفقكِ} الأيسر →"
+
+#~ msgid "See the line with the word Swim on the camera picture? Lift your chest and both hands over it, then down again: that is one stroke."
+#~ msgstr "هل {you|ترى|ترين} الخط المكتوب عليه «سباحة» في صورة الكاميرا؟ {you|ارفع|ارفعي} {you|صدرك|صدركِ} وكلتا {you|يديك|يديكِ} فوقه، ثم {you|عُد|عودي} إلى الأسفل: هذه ضربة واحدة."
+
+#~ msgid "To turn, lift one elbow higher than the other. Now swim out to Nona: the arrow shows you where she is!"
+#~ msgstr "للاستدارة، {you|ارفع|ارفعي} مرفقًا أعلى من الآخر. والآن {you|اسبح|اسبحي} نحو نونا: السهم {you|يريك|يريكِ} مكانها!"
+
+#~ msgid "When Nona turns right, lift your left elbow. When she turns left, lift your right elbow."
+#~ msgstr "عندما تستدير نونا يمينًا، {you|ارفع|ارفعي} {you|مرفقك|مرفقكِ} الأيسر. وعندما تستدير يسارًا، {you|ارفع|ارفعي} {you|مرفقك|مرفقكِ} الأيمن."
+
+#~ msgid "Your elbows are your fins. Lift your left elbow, and you turn right. Lift your right elbow, and you turn left."
+#~ msgstr "{you|مرفقاك|مرفقاكِ} هما {you|زعنفتاك|زعنفتاكِ}. {you|ارفع|ارفعي} {you|مرفقك|مرفقكِ} الأيسر، {you|فتستدير|فتستديرين} يمينًا. {you|ارفع|ارفعي} {you|مرفقك|مرفقكِ} الأيمن، {you|فتستدير|فتستديرين} يسارًا."
+
+#~ msgid "Swim right behind a mullet. When you are close, lift both hands over the Swim line: you lunge and catch it!"
+#~ msgstr "{you|اسبح|اسبحي} خلف سمكة بوري مباشرة. عندما {you|تقترب|تقتربين}، {you|ارفع|ارفعي} كلتا {you|يديك|يديكِ} فوق خط «سباحة»: {you|فتندفع وتصطادها|فتندفعين وتصطادينها}!"
+
+#~ msgid "Whoever is it chases the others. Swim close to someone and lunge: lift both hands over the Swim line. Then they are it!"
+#~ msgstr "الملاحِق يطارد الآخرين. {you|اقترب|اقتربي} من أحدهم {you|واندفع|واندفعي}: {you|ارفع|ارفعي} كلتا {you|يديك|يديكِ} فوق خط «سباحة». عندها يصير هو الملاحِق!"
+
+#~ msgid "Never go at its jaws! Swim at its side, and when you are close, lift both hands over the Swim line: you ram it."
+#~ msgstr "لا {you|تقترب|تقتربي} أبدًا من فكّيه! {you|اسبح|اسبحي} نحو جانبه، وعندما {you|تقترب|تقتربين}، {you|ارفع|ارفعي} كلتا {you|يديك|يديكِ} فوق خط «سباحة»: {you|فتنطحه|فتنطحينه}."
+
+#~ msgid "Her cave is dark inside. Lift both hands over the Swim line, and you click: the echoes light up the walls."
+#~ msgstr "كهفها مظلم من الداخل. {you|ارفع|ارفعي} كلتا {you|يديك|يديكِ} فوق خط «سباحة»، {you|فتطلق|فتطلقين} نقرات: فيضيء الصدى الجدران."
+
+#~ msgid "Tell Oki the door is open. Slowly!"
+#~ msgstr "{you|أخبر|أخبري} أوكي أن الباب مفتوح. ببطء!"
+
+#~ msgid "Swim to Grom and tell him the net is gone."
+#~ msgstr "{you|اسبح|اسبحي} إلى غروم {you|وأخبره|وأخبريه} أن الشبكة اختفت."
 
 #~ msgid "Swim into the dark mouth of the cave. Inside, lift both hands over the Swim line: you click, and the walls light up."
 #~ msgstr "{you|ادخل|ادخلي} فم الكهف المظلم. في الداخل، {you|ارفع|ارفعي} كلتا {you|يديك|يديكِ} فوق خط «سباحة»: {you|تطلق|تطلقين} نقرات، فتضيء الجدران."

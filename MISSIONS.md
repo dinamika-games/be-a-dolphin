@@ -177,9 +177,8 @@ errand · ch 1 · losinj: east_sea → veli_losinj · giver `lina` · rep 5, aft
 errand · ch 1 · losinj: octopus_rocks · giver `oki` · rep 5, after `two_calls`, requires `first_oki` · 30 xp / 8 · once
 > "You came first. Nobody ever comes first to an octopus."
 > "The crate is on my door. Push it off, and take it to the yellow boat, so it does not fall again."
-1. `collect` thing=crate, place=octopus_rocks, count=1, spread=8: "Push the crate off Oki's den."
-2. `swim_to` character=yellow_boat: "Bring the crate to the yellow boat." → yellow_boat: "A fish crate! We'll take it ashore. Iva brought Lina home, by the way."
-3. `swim_to` character=oki, radius=10: "Tell Oki the door is open. Slowly!" → oki: "My door! Come back sometime. I will show you something."
+1. `collect` thing=crate, place=octopus_rocks, count=1, spread=8: "Push the crate off Oki's den." → oki: "My door! Come back sometime. I will show you something."
+2. `swim_to` character=yellow_boat: "Bring the crate to the yellow boat." → yellow_boat: "A fish crate! We'll take it ashore. Iva brought Lina home, by the way." (2026-12-30: Oki thanks at once, without the 2 km back from the boat: the estimate was 1339 s.)
 
 New: crate (reuse `garbage_08_crate_fragment`).
 
@@ -257,7 +256,7 @@ errand · ch 1 · losinj: outer_coast · giver `jegi` · rep 8, after `jegis_cav
 errand · ch 1 · losinj: susak · giver `gull` · rep 8, after `the_ghost_net` · 30 xp / 8 · once
 > "The calves want to see the sandy shallows of Susak! But the weevers hide in the sand there, with their spines up."
 > "Lead them over the sand, and go round every weever."
-1. `guide` companions=[pipo, lina, dino], place=susak, speed=6, radius=25: "Lead the calves across the sand of Susak. Go round the weevers!" → gull: "Not one spine! The weever lies in the sand with only its eyes out. Go round it, or leap over it."
+1. `guide` companions=[pipo, lina, dino], place=susak, gather_at=fish_32, speed=6, radius=25: "Lead the calves across the sand of Susak. Go round the weevers!" → gull: "Not one spine! The weever lies in the sand with only its eyes out. Go round it, or leap over it." (2026-12-30: the calves wait 900 m from Susak, not at home in Veli Lošinj: the estimate was 949 s.)
 
 ### 48. After the bura · `litter_after_the_bura`
 errand · ch 1 · losinj: krivica · giver `yellow_boat` · rep 6, after `bura` · 20 xp / 6 · again after 300 s
@@ -362,6 +361,8 @@ New: model `young_loggerhead_tagged` (Perla, with her tag).
 ## The three pods, before and after the gathering
 
 (2026-12-26: the legs of the longest missions were shortened so that each stays under 900 s by the checker's estimate, which check_missions.gd now enforces: the hunts herd from the fishing grounds near Osor and the Srakane, the great gathering is given by Vela at Osor with the pods waiting near the Srakane, out_past_susak is given by the gull on Susak and Grom's loop leaves out the Srakane, Ruža is found on her way to the Srakane, the calves of the weevers swim home by themselves, and Brko's race ends at the south cape.)
+
+(2026-12-30: Mira swims slower and speeds up slowly now, and the checker counts it; so again: the great gathering calls the pods at `fish_14`, `fish_7` and the Srakane (1079 s before), the pieces of the net that took Mali need no swim back to Grom (1135 s), Ruža is found at `fish_24` (898 s), Brko's hake live off the south cape too, at `fish_1` (951 s), and Nona's whistle calls the groups at `fish_5`, Ilovik's meadow and the south cape (996 s).)
 
 The pods' missions carry on from `ruza_among_the_far_ones` (cliff 3) and `the_net_that_took_mali` (far 3), which already earn the standing "Trusted" (4, at 60 points) that `the_great_gathering` needs: one more each, where the old wounds are (Vela's lost hunting ground, Mali's rock), then a choice of where the three pods hunt together next, and what the other pod gives in return.
 
@@ -1275,7 +1276,7 @@ pod `vis` #5 · ch 3 · vis: vis_open_sea → stiniva · giver `bonaca` · rep 1
 ### 176. Nona's call · `nonas_call`
 story #75 · ch 3 · dubrovnik → losinj · giver `gull` · rep 14 · 150 xp / 12
 > "Nona sent me all the way down here. She says: come home. The sardines are few again, like in the winter of the quarrel, and Vela and Grom have started to argue."
-1. `swim_to` character=nona: "Swim home to Nona." → nona: "You have grown, {mira}. The gulls say the whole south knows your whistle now."
+1. `find` character=nona, place=ilovik, spread=40 (2026-12-30: she comes to meet Mira by Ilovik, not at her place off Veli Lošinj: the estimate was 1050 s): "Swim home to Nona." → nona: "You have grown, {mira}. The gulls say the whole south knows your whistle now."
    "I am old. The sardines are few, and the old wound opens. The pods will listen to you sooner than to me."
 
 The gull of Susak flies to Dubrovnik for this (same id in `dubrovnik`, `CharacterData.after = pero_in_the_harbour`).
@@ -1302,10 +1303,10 @@ errand · ch 3 · losinj: unije · giver `nona` · rep 14, after `jadras_story` 
 New: Jadra in region `losinj` (`CharacterData.after = jadras_story`).
 
 ### 180. The winter sardines · `the_winter_sardines`
-story #77 · ch 3 · losinj: susak, srakane, open_sea · giver `nona` · rep 14 · 150 xp / 12
+story #77 · ch 3 · losinj: susak, srakane, open_sea · giver `kora` (2026-12-30: from her meadow, 1 km nearer to Susak than Nona, and the gull dives 270 m before the Srakane: the estimate was 1096 s) · rep 14 · 150 xp / 12
 > "Before the pods can share the sardines, somebody must find them. Ask the gulls: they see the shoals from above."
 1. `swim_to` character=gull: "Ask the gull of Susak."
-2. `follow` leader=gull, route=[susak, srakane], keep_within=45: "Follow the gull to where it dives." → gull: "There, by the Srakane, the gulls dive: a shoal, but small. Enough for one pod, not for three." "Nona says: then the sardines must be shared, or the old quarrel comes back. Vela and Grom are both asking for you."
+2. `follow` leader=gull, route=[susak, fish_12], keep_within=45: "Follow the gull to where it dives." → gull: "There, by the Srakane, the gulls dive: a shoal, but small. Enough for one pod, not for three." "Nona says: then the sardines must be shared, or the old quarrel comes back. Vela and Grom are both asking for you."
 
 ### 181. The elders' quarrel · `the_elders_quarrel`  ⟡ choice
 story #78 · ch 3 · losinj: cikat, krivica · giver `nona` · rep 14 · 170 xp / 13
@@ -1329,14 +1330,14 @@ story #80 · ch 3 · losinj: unije · giver `vela` · rep 14, requires `elders_p
 > "Each pod in its own sea, and the bays for all. But the sharks don't know our borders. At Unije, where the seas meet, they come for the calves of both pods."
 > "Guard them with Grom and me, side by side."
 1. `swim_to` place=unije: "Swim out to Unije, where the two seas meet: Vela and Grom are on their way." (2026-12-26: at Unije, as Vela says, not off the outer coast, 4 km from her by water: the estimate was 1047 s.)
-2. `guard` place=unije, sharks=3, between=10: "Guard the calves of both pods with Vela and Grom: {chased} of {sharks} sharks chased off." → grom: "The cliff pod and the far pod, ramming sharks side by side. Each in our own sea, and together when it counts."
+2. `guard` place=unije, sharks=2, between=10 (2026-12-30: two, not three: the estimate was 960 s): "Guard the calves of both pods with Vela and Grom: {chased} of {sharks} sharks chased off." → grom: "The cliff pod and the far pod, ramming sharks side by side. Each in our own sea, and together when it counts."
 
 ### 184. The cliff pod's gift · `the_cliff_pods_gift`
 pod `cliff` #7 · ch 3 · losinj: cikat, outer_coast · giver `vela` · rep 14, standing 4, after `the_elders_quarrel` · 120 xp / 35 · once
 > "The cliff pod has an old song that only its own know. The old ones decided: you should know it too, {mira}."
 > "Follow me along the cliffs, and listen."
 1. NEW `find` character=vela, place=cikat, spread=40: "Meet Vela by Čikat."
-2. `follow` leader=vela, route=[cikat, outer_coast, cikat], keep_within=25: "Follow Vela along the cliffs of the outer coast, and learn the song of the cliff pod." → vela: "Now you are of the cliff pod too. You are the first dolphin of two pods since the quarrel."
+2. `follow` leader=vela, route=[cikat, outer_coast], keep_within=25 (2026-12-30: not back to Čikat: the estimate was 919 s): "Follow Vela along the cliffs of the outer coast, and learn the song of the cliff pod." → vela: "Now you are of the cliff pod too. You are the first dolphin of two pods since the quarrel."
 
 ### 185. Grom's gift · `groms_gift`
 pod `far` #7 · ch 3 · losinj: srakane · giver `grom` · rep 14, standing 4, after `the_elders_quarrel` · 120 xp / 35 · once

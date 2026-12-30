@@ -521,4 +521,5 @@ func _mesh(folder: String, model: String) -> ArrayMesh:
         mesh = Models.with_lods(tool.commit_to_arrays(), material)
         scene.free()
     _meshes[model] = mesh
+    LoadingCover.settle()
     return mesh

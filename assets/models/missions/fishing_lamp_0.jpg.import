@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b5aqcafy1qfm8"
-path="res://.godot/imported/fishing_lamp_0.jpg-7832251616b50e1423077ce22d92f630.ctex"
+path.s3tc="res://.godot/imported/fishing_lamp_0.jpg-7832251616b50e1423077ce22d92f630.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "88cf47ce1984c62a660d1f0de25f8011"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/missions/fishing_lamp_0.jpg"
-dest_files=["res://.godot/imported/fishing_lamp_0.jpg-7832251616b50e1423077ce22d92f630.ctex"]
+dest_files=["res://.godot/imported/fishing_lamp_0.jpg-7832251616b50e1423077ce22d92f630.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

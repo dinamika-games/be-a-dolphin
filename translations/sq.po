@@ -29,13 +29,13 @@ msgstr "Noto pikërisht para hundës së varkës. Vala e saj të shtyn përpara:
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/cave_step.gd
-msgid "In the dark cave, lift both hands over the Swim line: you click, and the walls light up."
-msgstr "Në shpellën e errët, ngri të dyja duart mbi vijën «Noto»: ti klikon dhe muret ndriçohen."
+msgid "In the dark cave, lift your head over the Swim line: you click, and the walls light up."
+msgstr "Në shpellën e errët, ngri kokën mbi vijën «Noto»: ti klikon dhe muret ndriçohen."
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/choice_step.gd
-msgid "Swim to them and stop. Lift one elbow to pick an answer, then lift both hands to say it."
-msgstr "Afrohu dhe ndalo. Ngri një bërryl për të zgjedhur një përgjigje, pastaj të dyja duart për ta thënë."
+msgid "Swim to them and stop. Lift one hand to pick an answer, then lift your head to say it."
+msgstr "Afrohu dhe ndalo. Ngri njërën dorë për të zgjedhur një përgjigje, pastaj ngri kokën për ta thënë."
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/collect_step.gd
@@ -54,8 +54,8 @@ msgstr "Ende nuk i sheh. Noto drejt rrathëve: ata rriten kur je afër."
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/follow_step.gd
-msgid "Stay close. To turn left, lift your right elbow. To turn right, lift your left elbow."
-msgstr "Rri afër. Për t'u kthyer majtas, ngri bërrylin e djathtë. Për t'u kthyer djathtas, ngri bërrylin e majtë."
+msgid "Stay close. To turn left, lift your right hand up to your head; to turn right, the left."
+msgstr "Rri afër. Për t'u kthyer majtas, ngri dorën e djathtë deri te koka; për t'u kthyer djathtas, të majtën."
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/gather_step.gd
@@ -64,8 +64,8 @@ msgstr "Noto te çdo grup: kur je afër, të ndjekin. Pastaj çoji të gjithë n
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/guard_step.gd
-msgid "Swim at the shark's side. Close to it, lift both hands over the Swim line: you ram it."
-msgstr "Noto drejt anës së peshkaqenit. Pranë tij, ngri të dyja duart mbi vijën «Noto»: e godet."
+msgid "Swim at the shark's side. Close to it, lift your head over the Swim line: you ram it."
+msgstr "Noto drejt anës së peshkaqenit. Pranë tij, ngri kokën mbi vijën «Noto»: e godet."
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/guide_step.gd
@@ -89,13 +89,13 @@ msgstr "Noto andej nga tregon shigjeta. Në hartën e vogël, peshqit e vegjël 
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/hunt_step.gd
-msgid "Swim behind a fish. Close to it, lift both hands over the Swim line, and you catch it."
-msgstr "Noto pas një peshku. Pranë tij, ngri të dyja duart mbi vijën «Noto» dhe e kap."
+msgid "Swim behind a fish. Close to it, lift your head over the Swim line, and you catch it."
+msgstr "Noto pas një peshku. Pranë tij, ngri kokën mbi vijën «Noto» dhe e kap."
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/leap_step.gd
-msgid "Swim close, then lift both hands high, over the Jump line: you leap out of the water!"
-msgstr "Afrohu, pastaj ngri të dyja duart lart, mbi vijën «Kërce»: kërcen jashtë ujit!"
+msgid "Swim close, then lift your head high, over the Jump line: you leap out of the water!"
+msgstr "Afrohu, pastaj ngri kokën lart, mbi vijën «Kërce»: kërcen jashtë ujit!"
 
 #. the name of who is rescued, over them in the water
 #: scenes/missions/steps/rescue_step.gd scenes/rules/boats.gd
@@ -132,8 +132,8 @@ msgstr "Rri pikërisht pranë tyre. Sekondat ulen vetëm kur je afër."
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/swim_to_step.gd
-msgid "Follow the arrow. Lift both hands over the Swim line to swim, and lift one elbow to turn."
-msgstr "Ndiq shigjetën. Ngri të dyja duart mbi vijën «Noto» që të notosh, dhe një bërryl që të kthehesh."
+msgid "Follow the arrow. Move your head up and down to swim, and lift one hand to turn."
+msgstr "Ndiq shigjetën. Lëvize kokën lart e poshtë që të notosh, dhe ngri njërën dorë që të kthehesh."
 
 #: scenes/missions/steps/tag_step.gd
 msgid "Tag! Tags: {tags}"
@@ -141,8 +141,8 @@ msgstr "Të kapa! Kapje: {tags}"
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/tag_step.gd
-msgid "The game starts at the arrow. Lift both hands over the Swim line to tag someone near you."
-msgstr "Loja fillon te shigjeta. Ngri të dyja duart mbi vijën «Noto» për të kapur dikë pranë teje."
+msgid "The game starts at the arrow. Lift your head over the Swim line to tag someone near you."
+msgstr "Loja fillon te shigjeta. Ngri kokën mbi vijën «Noto» për të kapur dikë pranë teje."
 
 #. the name of a scored game at sea (a race is shown as "Race from {town}")
 #: scenes/rules/activities.gd
@@ -1029,12 +1029,12 @@ msgstr "{mira} gjeti {thing}! Çoje te {who}."
 msgid "No camera."
 msgstr "Nuk ka kamerë."
 
-#. a word beside a line over the camera picture, with a swimming dolphin: lifting both hands above the line makes the dolphin swim (keep it short)
+#. a word beside a line over the camera picture, with a swimming dolphin: lifting the head above the line makes the dolphin swim (keep it short)
 #: scenes/sea/camera_panel.gd
 msgid "Swim"
 msgstr "Noto"
 
-#. a word beside a higher line over the camera picture, with a leaping dolphin: lifting both hands above it makes the dolphin jump out of the water (keep it short)
+#. a word beside a higher line over the camera picture, with a leaping dolphin: lifting the head above it makes the dolphin jump out of the water (keep it short)
 #: scenes/sea/camera_panel.gd
 msgid "Jump"
 msgstr "Kërce"
@@ -1052,12 +1052,12 @@ msgctxt "the key"
 msgid "Space"
 msgstr "Hapësira"
 
-#. beside the keys: a superman (the player lies on the belly and lifts the chest and arms: the dolphin's stroke), and to bank (to tilt and turn)
+#. beside the keys: a superman (the player lies on the belly and lifts the chest and the head: the dolphin's stroke), and to bank (to tilt and turn)
 #: scenes/sea/camera_panel.gd
 msgid "a superman"
 msgstr "superman"
 
-#. beside the keys: a superman (the player lies on the belly and lifts the chest and arms: the dolphin's stroke), and to bank (to tilt and turn)
+#. beside the keys: a superman (the player lies on the belly and lifts the chest and the head: the dolphin's stroke), and to bank (to tilt and turn)
 #: scenes/sea/camera_panel.gd
 msgid "bank"
 msgstr "anim"
@@ -1359,13 +1359,13 @@ msgstr "{seconds} s, kapjet e tua: {tags}"
 
 #. How to do it now, in a game of tag: the body's moves ("the Swim line": the line over the camera picture with the word "Swim")
 #: scenes/sea/hud.gd
-msgid "Swim close to someone, then lift both hands over the Swim line to tag them."
-msgstr "Afrohu dikujt, pastaj ngri të dyja duart mbi vijën «Noto» për ta kapur."
+msgid "Swim close to someone, then lift your head over the Swim line to tag them."
+msgstr "Afrohu dikujt, pastaj ngri kokën mbi vijën «Noto» për ta kapur."
 
 #. How to do it now, in a game of tag: the body's moves ("the Swim line": the line over the camera picture with the word "Swim")
 #: scenes/sea/hud.gd
-msgid "Swim away from them! Lift one elbow to turn, and both hands to swim fast."
-msgstr "Ik prej tyre! Ngri një bërryl që të kthehesh, dhe të dyja duart që të notosh shpejt."
+msgid "Swim away! Lift one hand to turn, and move your head up and down to swim fast."
+msgstr "Ik me not! Ngri njërën dorë që të kthehesh, dhe lëvize kokën lart e poshtë që të notosh shpejt."
 
 #: scenes/sea/hud.gd scenes/sea/hud_fish.gd
 msgid "{metres} m"
@@ -1445,12 +1445,12 @@ msgid "For {name}: the second player picks"
 msgstr "Për {name}: zgjedh lojtari i dytë"
 
 #: scenes/sea/hud_talk.gd
-msgid "← lift your right elbow"
-msgstr "← ngri bërrylin e djathtë"
+msgid "← lift your right hand"
+msgstr "← ngri dorën e djathtë"
 
 #: scenes/sea/hud_talk.gd
-msgid "lift your left elbow →"
-msgstr "ngri bërrylin e majtë →"
+msgid "lift your left hand →"
+msgstr "ngri dorën e majtë →"
 
 #: scenes/sea/hud_talk.gd
 msgid "A superman says yes."
@@ -1792,8 +1792,8 @@ msgstr "Mirëmëngjes, {mira}! Sot noton vetë."
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/01_the_first_stroke.tres
-msgid "See the line with the word Swim on the camera picture? Lift your chest and both hands over it, then down again: that is one stroke."
-msgstr "E sheh vijën me fjalën «Noto» në pamjen e kamerës? Ngri gjoksin dhe të dyja duart mbi të, pastaj uli sërish: kjo është një goditje."
+msgid "Lift your chest and your head, then down again: that is one stroke. Up and down, again and again, and you swim faster and faster!"
+msgstr "Ngri gjoksin dhe kokën, pastaj uli sërish: kjo është një goditje. Lart e poshtë, përsëri e përsëri, dhe noton gjithnjë e më shpejt!"
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/01_the_first_stroke.tres
@@ -1802,8 +1802,8 @@ msgstr "Pas një goditjeje rrëshqet. Një goditje çdo disa sekonda të mban du
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/01_the_first_stroke.tres
-msgid "To turn, lift one elbow higher than the other. Now swim out to Nona: the arrow shows you where she is!"
-msgstr "Për t'u kthyer, ngri një bërryl më lart se tjetri. Tani noto deri te Nona: shigjeta të tregon ku është!"
+msgid "To turn, lift one hand as high as your head. The other hand rests on the floor. Now swim out to Nona: the arrow shows you where she is!"
+msgstr "Për t'u kthyer, ngri njërën dorë në lartësinë e kokës. Dora tjetër pushon në dysheme. Tani noto deri te Nona: shigjeta të tregon ku është!"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/02_left_fin_right_fin.tres
@@ -1812,8 +1812,8 @@ msgstr "Noto pikërisht pas Nonës rreth portit. Kthehu kur kthehet ajo."
 
 #. How to do it now, shown under what to do: the body's moves ("the Swim line", "the Jump line": the lines over the camera picture).
 #: data/missions/02_left_fin_right_fin.tres
-msgid "When Nona turns right, lift your left elbow. When she turns left, lift your right elbow."
-msgstr "Kur Nona kthehet djathtas, ngri bërrylin e majtë. Kur kthehet majtas, ngri bërrylin e djathtë."
+msgid "When Nona turns right, lift your left hand. When she turns left, lift your right hand."
+msgstr "Kur Nona kthehet djathtas, ngri dorën e majtë. Kur kthehet majtas, ngri dorën e djathtë."
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother) when this part of the mission is done.
 #: data/missions/02_left_fin_right_fin.tres
@@ -1832,8 +1832,8 @@ msgstr "Një delfin i mirë di të kthehet, jo vetëm të notojë shpejt. Pendë
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother), offering the mission.
 #: data/missions/02_left_fin_right_fin.tres
-msgid "Your elbows are your fins. Lift your left elbow, and you turn right. Lift your right elbow, and you turn left."
-msgstr "Bërrylat janë pendët e tua. Ngri bërrylin e majtë dhe kthehesh djathtas. Ngri bërrylin e djathtë dhe kthehesh majtas."
+msgid "Your hands are your fins. Lift your left hand as high as your head, and you turn right. Lift your right hand, and you turn left."
+msgstr "Duart janë pendët e tua. Ngri dorën e majtë në lartësinë e kokës dhe kthehesh djathtas. Ngri dorën e djathtë dhe kthehesh majtas."
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother), offering the mission.
 #: data/missions/02_left_fin_right_fin.tres
@@ -1877,8 +1877,8 @@ msgstr "Qefujt kullosin në gjirin e Rovenskës. Ndiq shigjetën deri atje."
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/03_your_first_fish.tres
-msgid "Swim right behind a mullet. When you are close, lift both hands over the Swim line: you lunge and catch it!"
-msgstr "Noto pikërisht pas një qefulli. Kur je afër, ngri të dyja duart mbi vijën «Noto»: hidhesh dhe e kap!"
+msgid "Swim right behind a mullet. When you are close, lift your head over the Swim line: you lunge and catch it!"
+msgstr "Noto pikërisht pas një qefulli. Kur je afër, ngri kokën mbi vijën «Noto»: hidhesh dhe e kap!"
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/03_your_first_fish.tres
@@ -1907,8 +1907,8 @@ msgstr "Hej, {mira}! Po luajmë kapje përpara portit. Eja të luash!"
 
 #. Said by iva (Iva, a young female dolphin), offering the mission.
 #: data/missions/04_youre_it.tres
-msgid "Whoever is it chases the others. Swim close to someone and lunge: lift both hands over the Swim line. Then they are it!"
-msgstr "Kush kap, ndjek të tjerët. Afrohu dikujt dhe hidhu: ngri të dyja duart mbi vijën «Noto». Pastaj kap tjetri!"
+msgid "Whoever is it chases the others. Swim close to someone and lunge: lift your head over the Swim line. Then they are it!"
+msgstr "Kush kap, ndjek të tjerët. Afrohu dikujt dhe hidhu: ngri kokën mbi vijën «Noto». Pastaj kap tjetri!"
 
 #. Said by iva (Iva, a young female dolphin), offering the mission.
 #: data/missions/04_youre_it.tres
@@ -2068,8 +2068,8 @@ msgstr "Një peshkaqen blu erdhi nga deti i hapur. Po sillet rreth këlyshëve l
 
 #. Said by brko (Brko, a male dolphin), offering the mission.
 #: data/missions/09_the_first_shark.tres
-msgid "Never go at its jaws! Swim at its side, and when you are close, lift both hands over the Swim line: you ram it."
-msgstr "Mos shko kurrë drejt nofullave të tij! Noto drejt anës së tij, dhe kur je afër, ngri të dyja duart mbi vijën «Noto»: e godet."
+msgid "Never go at its jaws! Swim at its side, and when you are close, lift your head over the Swim line: you ram it."
+msgstr "Mos shko kurrë drejt nofullave të tij! Noto drejt anës së tij, dhe kur je afër, ngri kokën mbi vijën «Noto»: e godet."
 
 #. Said by brko (Brko, a male dolphin), offering the mission.
 #: data/missions/09_the_first_shark.tres
@@ -2123,8 +2123,8 @@ msgstr "Nuk më ka dërguar asnjë fjalë gjithë pranverën. A e gjen dhe më s
 
 #. Said by kora (Kora, an old female loggerhead turtle), offering the mission.
 #: data/missions/10_jegis_cave.tres
-msgid "Her cave is dark inside. Lift both hands over the Swim line, and you click: the echoes light up the walls."
-msgstr "Shpella e saj është e errët brenda. Ngri të dyja duart mbi vijën «Noto» dhe ti klikon: jehona ndriçon muret."
+msgid "Her cave is dark inside. Lift your head over the Swim line, and you click: the echoes light up the walls."
+msgstr "Shpella e saj është e errët brenda. Ngri kokën mbi vijën «Noto» dhe ti klikon: jehona ndriçon muret."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/11_the_ghost_net.tres
@@ -4499,7 +4499,7 @@ msgstr "Nona thotë: atëherë sardelet duhen ndarë, përndryshe grindja e vjet
 msgid "The winter sardines"
 msgstr "Sardelet e dimrit"
 
-#. Said by nona (Nona, a female dolphin, Mira's grandmother), offering the mission.
+#. Said by kora (Kora, an old female loggerhead turtle), offering the mission.
 #: data/missions/77_the_winter_sardines.tres
 msgid "Before the pods can share the sardines, somebody must find them. Ask the gulls: they see the shoals from above."
 msgstr "Para se tufat t'i ndajnë sardelet, dikush duhet t'i gjejë. Pyet pulëbardhat: ato i shohin grumbujt nga lart."
@@ -5644,6 +5644,11 @@ msgstr "Nuk e kam parë prej shumë verërash. Ndiq rrugën e vjetër në veri d
 msgid "Push the crate off Oki's den."
 msgstr "Shtyje arkën larg nga strofulla e Okit."
 
+#. Said by oki (Oki, a female octopus) when this part of the mission is done.
+#: data/missions/errand_okis_door.tres
+msgid "My door! Come back sometime. I will show you something."
+msgstr "Dera ime! Kthehu ndonjëherë. Do të të tregoj diçka."
+
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_okis_door.tres
 msgid "Bring the crate to the yellow boat."
@@ -5653,16 +5658,6 @@ msgstr "Çoja arkën varkës së verdhë."
 #: data/missions/errand_okis_door.tres
 msgid "A fish crate! We'll take it ashore. Iva brought Lina home, by the way."
 msgstr "Një arkë peshku! Do ta çojmë në breg. Meqë ra fjala, Iva e çoi Linën në shtëpi."
-
-#. What to do now (shown on the screen during the mission).
-#: data/missions/errand_okis_door.tres
-msgid "Tell Oki the door is open. Slowly!"
-msgstr "Thuaji Okit që dera është e hapur. Ngadalë!"
-
-#. Said by oki (Oki, a female octopus) when this part of the mission is done.
-#: data/missions/errand_okis_door.tres
-msgid "My door! Come back sometime. I will show you something."
-msgstr "Dera ime! Kthehu ndonjëherë. Do të të tregoj diçka."
 
 #. The title of a mission.
 #: data/missions/errand_okis_door.tres
@@ -7778,11 +7773,6 @@ msgstr "Ruaji këlyshët në rrafshinën nënujore!"
 msgid "Bring up the pieces of the old net off Unije: {picked} of {count}."
 msgstr "Nxirr copat e rrjetës së vjetër pranë Unijes: {picked} nga {count}."
 
-#. What to do now (shown on the screen during the mission).
-#: data/missions/pod_far_3_the_net_that_took_mali.tres
-msgid "Swim to Grom and tell him the net is gone."
-msgstr "Noto te Gromi dhe thuaji që rrjeta nuk është më."
-
 #. Said by grom (Grom, a male dolphin who leads the far pod) when this part of the mission is done.
 #: data/missions/pod_far_3_the_net_that_took_mali.tres
 msgid "...Thank you, little one. Nobody ever did that. Not the cliff pod, not Nona's pod. Nobody."
@@ -9137,6 +9127,72 @@ msgstr "Visi dhe Biševo"
 #: data/regions/vis/region.tres
 msgid "The pod of the far islands"
 msgstr "Tufa e ishujve të largët"
+
+#~ msgid "In the dark cave, lift both hands over the Swim line: you click, and the walls light up."
+#~ msgstr "Në shpellën e errët, ngri të dyja duart mbi vijën «Noto»: ti klikon dhe muret ndriçohen."
+
+#~ msgid "Swim to them and stop. Lift one elbow to pick an answer, then lift both hands to say it."
+#~ msgstr "Afrohu dhe ndalo. Ngri një bërryl për të zgjedhur një përgjigje, pastaj të dyja duart për ta thënë."
+
+#~ msgid "Stay close. To turn left, lift your right elbow. To turn right, lift your left elbow."
+#~ msgstr "Rri afër. Për t'u kthyer majtas, ngri bërrylin e djathtë. Për t'u kthyer djathtas, ngri bërrylin e majtë."
+
+#~ msgid "Swim at the shark's side. Close to it, lift both hands over the Swim line: you ram it."
+#~ msgstr "Noto drejt anës së peshkaqenit. Pranë tij, ngri të dyja duart mbi vijën «Noto»: e godet."
+
+#~ msgid "Swim behind a fish. Close to it, lift both hands over the Swim line, and you catch it."
+#~ msgstr "Noto pas një peshku. Pranë tij, ngri të dyja duart mbi vijën «Noto» dhe e kap."
+
+#~ msgid "Swim close, then lift both hands high, over the Jump line: you leap out of the water!"
+#~ msgstr "Afrohu, pastaj ngri të dyja duart lart, mbi vijën «Kërce»: kërcen jashtë ujit!"
+
+#~ msgid "Follow the arrow. Lift both hands over the Swim line to swim, and lift one elbow to turn."
+#~ msgstr "Ndiq shigjetën. Ngri të dyja duart mbi vijën «Noto» që të notosh, dhe një bërryl që të kthehesh."
+
+#~ msgid "The game starts at the arrow. Lift both hands over the Swim line to tag someone near you."
+#~ msgstr "Loja fillon te shigjeta. Ngri të dyja duart mbi vijën «Noto» për të kapur dikë pranë teje."
+
+#~ msgid "Swim close to someone, then lift both hands over the Swim line to tag them."
+#~ msgstr "Afrohu dikujt, pastaj ngri të dyja duart mbi vijën «Noto» për ta kapur."
+
+#~ msgid "Swim away from them! Lift one elbow to turn, and both hands to swim fast."
+#~ msgstr "Ik prej tyre! Ngri një bërryl që të kthehesh, dhe të dyja duart që të notosh shpejt."
+
+#~ msgid "← lift your right elbow"
+#~ msgstr "← ngri bërrylin e djathtë"
+
+#~ msgid "lift your left elbow →"
+#~ msgstr "ngri bërrylin e majtë →"
+
+#~ msgid "See the line with the word Swim on the camera picture? Lift your chest and both hands over it, then down again: that is one stroke."
+#~ msgstr "E sheh vijën me fjalën «Noto» në pamjen e kamerës? Ngri gjoksin dhe të dyja duart mbi të, pastaj uli sërish: kjo është një goditje."
+
+#~ msgid "To turn, lift one elbow higher than the other. Now swim out to Nona: the arrow shows you where she is!"
+#~ msgstr "Për t'u kthyer, ngri një bërryl më lart se tjetri. Tani noto deri te Nona: shigjeta të tregon ku është!"
+
+#~ msgid "When Nona turns right, lift your left elbow. When she turns left, lift your right elbow."
+#~ msgstr "Kur Nona kthehet djathtas, ngri bërrylin e majtë. Kur kthehet majtas, ngri bërrylin e djathtë."
+
+#~ msgid "Your elbows are your fins. Lift your left elbow, and you turn right. Lift your right elbow, and you turn left."
+#~ msgstr "Bërrylat janë pendët e tua. Ngri bërrylin e majtë dhe kthehesh djathtas. Ngri bërrylin e djathtë dhe kthehesh majtas."
+
+#~ msgid "Swim right behind a mullet. When you are close, lift both hands over the Swim line: you lunge and catch it!"
+#~ msgstr "Noto pikërisht pas një qefulli. Kur je afër, ngri të dyja duart mbi vijën «Noto»: hidhesh dhe e kap!"
+
+#~ msgid "Whoever is it chases the others. Swim close to someone and lunge: lift both hands over the Swim line. Then they are it!"
+#~ msgstr "Kush kap, ndjek të tjerët. Afrohu dikujt dhe hidhu: ngri të dyja duart mbi vijën «Noto». Pastaj kap tjetri!"
+
+#~ msgid "Never go at its jaws! Swim at its side, and when you are close, lift both hands over the Swim line: you ram it."
+#~ msgstr "Mos shko kurrë drejt nofullave të tij! Noto drejt anës së tij, dhe kur je afër, ngri të dyja duart mbi vijën «Noto»: e godet."
+
+#~ msgid "Her cave is dark inside. Lift both hands over the Swim line, and you click: the echoes light up the walls."
+#~ msgstr "Shpella e saj është e errët brenda. Ngri të dyja duart mbi vijën «Noto» dhe ti klikon: jehona ndriçon muret."
+
+#~ msgid "Tell Oki the door is open. Slowly!"
+#~ msgstr "Thuaji Okit që dera është e hapur. Ngadalë!"
+
+#~ msgid "Swim to Grom and tell him the net is gone."
+#~ msgstr "Noto te Gromi dhe thuaji që rrjeta nuk është më."
 
 #~ msgid "Swim into the dark mouth of the cave. Inside, lift both hands over the Swim line: you click, and the walls light up."
 #~ msgstr "Noto në grykën e errët të shpellës. Brenda, ngri të dyja duart mbi vijën «Noto»: ti klikon dhe muret ndriçohen."

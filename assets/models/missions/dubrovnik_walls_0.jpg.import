@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ddnfq2m64dgys"
-path="res://.godot/imported/dubrovnik_walls_0.jpg-4b67252e817b1ece871e2c37ac8c00ee.ctex"
+path.s3tc="res://.godot/imported/dubrovnik_walls_0.jpg-4b67252e817b1ece871e2c37ac8c00ee.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "7790576ce60e9c8d8c69336e8737ba95"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/missions/dubrovnik_walls_0.jpg"
-dest_files=["res://.godot/imported/dubrovnik_walls_0.jpg-4b67252e817b1ece871e2c37ac8c00ee.ctex"]
+dest_files=["res://.godot/imported/dubrovnik_walls_0.jpg-4b67252e817b1ece871e2c37ac8c00ee.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

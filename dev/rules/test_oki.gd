@@ -3,9 +3,20 @@ extends SceneTree
 ## Oki hides from a dolphin rushing in, offers its errand to one gliding in,
 ## and the bot finishes the errand: run with
 ## `godot --headless --path . --script dev/rules/test_oki.gd`.
+##
+## The bot starts a little way out from Oki, with the experience of a player to
+## whom Oki offers this errand (as play_mission.gd builds its worlds). It once
+## started at Veli Lošinj at the first level: since Mira swims slower, the 2 km
+## round the island took her longer than the first free shark takes to come,
+## and the bot turned back for it before it ever met Oki.
 
+const Learnt := preload("res://dev/missions/learnt.gd")
 const Invariants := preload("res://dev/rules/invariants.gd")
 const DT := 1.0 / 30.0
+## Far enough to come in from full strokes and glide the last 40 metres.
+const START_OUT := 120.0
+## Oki offers the errand from this step of the reputation on.
+const STEP := 7
 
 
 func _initialize() -> void:
@@ -17,14 +28,20 @@ func _initialize() -> void:
     for mission in world.runner.catalog:
         if mission.story:
             world.runner.done[mission.id] = 1
+            if mission.reputation <= STEP:
+                world.experience.add(mission.xp)
         elif mission.giver != "oki":
             world.runner.resting[mission.id] = 1.0e9
     world.runner.story = null
     # begin() offered the first story, done now: Mira must not take it.
     world.talk.queue.clear()
     world.conversation = null
-    world.reputation.points = Reputation.STARTS[6]
+    world.reputation.points = Reputation.STARTS[STEP - 1]
+    Learnt.pick_all(world)
     var oki := world.character("oki")
+    world.swimmer.position = world.region.to_sea(
+        oki.position + world.region.away_from_coast(oki.position) * START_OUT, 6.0
+    )
     var bot := Bot.new("typical")
     var hid := false
     var offered := false

@@ -185,6 +185,7 @@ func build(region: Region, islands: Islands, stairs: Array[Array] = []) -> void:
             instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
             instance.visibility_range_end = DRAWN_TO
             add_child(instance)
+            LoadingCover.tick()
 
 
 ## A boulder of about a unit across: a divided sphere pushed in and out by

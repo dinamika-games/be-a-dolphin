@@ -23,6 +23,7 @@ extends RefCounted
 ##   and a bite leaves Mira a cove to rest in, reachable.
 ## * Rescue to a boat: it is a boat. Bow ride: the boat sails, and no faster
 ##   than its bow wave can carry Mira at her level (KEEP_UP_MOST).
+## * Cave: the find is within a breath, there and back.
 
 ## How near a follower stops behind Mira (World.follow_mira keeps 6 m), and
 ## what the bot leaves between her and the place when it arrives.
@@ -37,7 +38,7 @@ const SHIP := 20.0
 ## Kinds that stay where they are without a route (Creature.from_data).
 const STILL_KINDS := ["eel", "octopus", "net", "boat"]
 ## Who Mira stays near or follows moves no faster than this (her way under
-## the bot, MissionWalk.MIRA_CRUISE, times Walk.pace), or she falls behind;
+## the bot, MissionWalk.MIRA_CRUISE, times Walk.pace: MiraPace), or she falls behind;
 ## never faster than this share of her top speed at her level (a bow wave
 ## carries her 0.1 of her top speed faster than the boat: Boats._ride).
 const MIRA_KEEPS_UP := 9.0
@@ -55,6 +56,7 @@ const SHARK_CIRCLE := Sharks.CIRCLE
 const SHARK_LENGTH := Sharks.LENGTH
 
 const Records := preload("res://dev/missions/walk_records.gd")
+const MiraPace := preload("res://dev/missions/mira_pace.gd")
 const HerdWalk := preload("res://dev/missions/herd_walk.gd")
 
 
@@ -177,6 +179,26 @@ static func _keeps_up(walk: Records.Walk, where: String, who: String, cruise: fl
                 % [where, who, cruise, walk.level, walk.top]
             )
         )
+
+
+## The find of a cave, `metres` inside, is within a breath.
+static func breath(walk: Records.Walk, s: CaveStep, metres: float, where: String) -> void:
+    if not lasts_in_cave(walk.level, metres):
+        walk.problems.append(
+            (
+                "%s: the %s is %.0f m inside %s: a breath does not last there and back"
+                % [where, s.find, metres, s.cave]
+            )
+        )
+
+
+## Whether a breath takes Mira `metres` into a cave before she turns back by
+## herself (Caves._breathe), at the pace of the bot, from rest, at `level`.
+static func lasts_in_cave(level: int, metres: float) -> bool:
+    var top := Swimmer.TOP_SPEED * maxf(1.0, Experience.speed_at(level)) * Caves.SPEED
+    var there := MiraPace.start() + metres / (top * MiraPace.cruise())
+    var back := metres / (top * Caves.BACK_SPEED)
+    return there + back * Caves.SPARE + Caves.SPARE_SECONDS < Caves.BREATH
 
 
 ## A companion or leader makes the turns of the water it swims: its turning

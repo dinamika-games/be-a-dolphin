@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bkxyby5yvfon4"
-path="res://.godot/imported/toy_duck_duck_base.png-0ec1a3513c626ff2af7a8d2f4ea9550d.ctex"
+path.s3tc="res://.godot/imported/toy_duck_duck_base.png-0ec1a3513c626ff2af7a8d2f4ea9550d.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "b628433d5c27530e862a97ae59f086e4"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/missions/toy_duck_duck_base.png"
-dest_files=["res://.godot/imported/toy_duck_duck_base.png-0ec1a3513c626ff2af7a8d2f4ea9550d.ctex"]
+dest_files=["res://.godot/imported/toy_duck_duck_base.png-0ec1a3513c626ff2af7a8d2f4ea9550d.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

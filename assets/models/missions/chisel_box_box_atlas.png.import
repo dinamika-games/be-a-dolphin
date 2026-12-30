@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://btutvafb7rgvp"
-path="res://.godot/imported/chisel_box_box_atlas.png-d880fdd3eaac2eac9376f599ddfb28a0.ctex"
+path.s3tc="res://.godot/imported/chisel_box_box_atlas.png-d880fdd3eaac2eac9376f599ddfb28a0.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "b932c88106ff71910d22e7e888bbc7d7"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/missions/chisel_box_box_atlas.png"
-dest_files=["res://.godot/imported/chisel_box_box_atlas.png-d880fdd3eaac2eac9376f599ddfb28a0.ctex"]
+dest_files=["res://.godot/imported/chisel_box_box_atlas.png-d880fdd3eaac2eac9376f599ddfb28a0.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

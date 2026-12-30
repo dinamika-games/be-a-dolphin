@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ck0s5hbm2jw6w"
-path="res://.godot/imported/moray_eel_0.png-0d63030d3ab455d066f69c6094cdc423.ctex"
+path.s3tc="res://.godot/imported/moray_eel_0.png-0d63030d3ab455d066f69c6094cdc423.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "e5f8d8543d42d16befb6195812fded09"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/missions/moray_eel_0.png"
-dest_files=["res://.godot/imported/moray_eel_0.png-0d63030d3ab455d066f69c6094cdc423.ctex"]
+dest_files=["res://.godot/imported/moray_eel_0.png-0d63030d3ab455d066f69c6094cdc423.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

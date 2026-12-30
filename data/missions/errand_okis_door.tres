@@ -12,6 +12,8 @@ place = "octopus_rocks"
 count = 1
 spread = 8.0
 objective = "Push the crate off Oki's den."
+speaker = "oki"
+done_lines = Array[String](["My door! Come back sometime. I will show you something."])
 
 [sub_resource type="Resource" id="Resource_s02"]
 script = ExtResource("4_swim_")
@@ -19,14 +21,6 @@ character = "yellow_boat"
 objective = "Bring the crate to the yellow boat."
 speaker = "yellow_boat"
 done_lines = Array[String](["A fish crate! We'll take it ashore. Iva brought Lina home, by the way."])
-
-[sub_resource type="Resource" id="Resource_s03"]
-script = ExtResource("4_swim_")
-character = "oki"
-radius = 10.0
-objective = "Tell Oki the door is open. Slowly!"
-speaker = "oki"
-done_lines = Array[String](["My door! Come back sometime. I will show you something."])
 
 [resource]
 script = ExtResource("1_missi")
@@ -40,4 +34,4 @@ requires_flags = Array[String](["first_oki"])
 offer = Array[String](["You came first. Nobody ever comes first to an octopus.", "The crate is on my door. Push it off, and take it to the yellow boat, so it does not fall again."])
 xp = 30
 reputation_points = 8
-steps = Array[ExtResource("2_step")]([SubResource("Resource_s01"), SubResource("Resource_s02"), SubResource("Resource_s03")])
+steps = Array[ExtResource("2_step")]([SubResource("Resource_s01"), SubResource("Resource_s02")])

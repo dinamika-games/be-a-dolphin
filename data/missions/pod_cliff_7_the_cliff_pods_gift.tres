@@ -15,7 +15,7 @@ objective = "Find Vela by Čikat: swim towards her whistle."
 [sub_resource type="Resource" id="Res_2"]
 script = ExtResource("4_s")
 leader = "vela"
-route = Array[String](["cikat", "outer_coast", "cikat"])
+route = Array[String](["cikat", "outer_coast"])
 keep_within = 25.0
 objective = "Follow Vela along the cliffs of the outer coast, and learn the song of the cliff pod."
 speaker = "vela"

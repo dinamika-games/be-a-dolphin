@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d85n8xdo8usy"
-path="res://.godot/imported/sea_kayak_0.jpg-950dbe0ad59e18e9e37cdb5633ee40ed.ctex"
+path.s3tc="res://.godot/imported/sea_kayak_0.jpg-950dbe0ad59e18e9e37cdb5633ee40ed.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "ad76212f5c64c5d4f39b48b82bba43dd"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/missions/sea_kayak_0.jpg"
-dest_files=["res://.godot/imported/sea_kayak_0.jpg-950dbe0ad59e18e9e37cdb5633ee40ed.ctex"]
+dest_files=["res://.godot/imported/sea_kayak_0.jpg-950dbe0ad59e18e9e37cdb5633ee40ed.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

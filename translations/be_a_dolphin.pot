@@ -28,12 +28,12 @@ msgstr ""
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/cave_step.gd
-msgid "In the dark cave, lift both hands over the Swim line: you click, and the walls light up."
+msgid "In the dark cave, lift your head over the Swim line: you click, and the walls light up."
 msgstr ""
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/choice_step.gd
-msgid "Swim to them and stop. Lift one elbow to pick an answer, then lift both hands to say it."
+msgid "Swim to them and stop. Lift one hand to pick an answer, then lift your head to say it."
 msgstr ""
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
@@ -53,7 +53,7 @@ msgstr ""
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/follow_step.gd
-msgid "Stay close. To turn left, lift your right elbow. To turn right, lift your left elbow."
+msgid "Stay close. To turn left, lift your right hand up to your head; to turn right, the left."
 msgstr ""
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
@@ -63,7 +63,7 @@ msgstr ""
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/guard_step.gd
-msgid "Swim at the shark's side. Close to it, lift both hands over the Swim line: you ram it."
+msgid "Swim at the shark's side. Close to it, lift your head over the Swim line: you ram it."
 msgstr ""
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
@@ -88,12 +88,12 @@ msgstr ""
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/hunt_step.gd
-msgid "Swim behind a fish. Close to it, lift both hands over the Swim line, and you catch it."
+msgid "Swim behind a fish. Close to it, lift your head over the Swim line, and you catch it."
 msgstr ""
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/leap_step.gd
-msgid "Swim close, then lift both hands high, over the Jump line: you leap out of the water!"
+msgid "Swim close, then lift your head high, over the Jump line: you leap out of the water!"
 msgstr ""
 
 #. the name of who is rescued, over them in the water
@@ -131,7 +131,7 @@ msgstr ""
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/swim_to_step.gd
-msgid "Follow the arrow. Lift both hands over the Swim line to swim, and lift one elbow to turn."
+msgid "Follow the arrow. Move your head up and down to swim, and lift one hand to turn."
 msgstr ""
 
 #: scenes/missions/steps/tag_step.gd
@@ -140,7 +140,7 @@ msgstr ""
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/tag_step.gd
-msgid "The game starts at the arrow. Lift both hands over the Swim line to tag someone near you."
+msgid "The game starts at the arrow. Lift your head over the Swim line to tag someone near you."
 msgstr ""
 
 #. the name of a scored game at sea (a race is shown as "Race from {town}")
@@ -1028,12 +1028,12 @@ msgstr ""
 msgid "No camera."
 msgstr ""
 
-#. a word beside a line over the camera picture, with a swimming dolphin: lifting both hands above the line makes the dolphin swim (keep it short)
+#. a word beside a line over the camera picture, with a swimming dolphin: lifting the head above the line makes the dolphin swim (keep it short)
 #: scenes/sea/camera_panel.gd
 msgid "Swim"
 msgstr ""
 
-#. a word beside a higher line over the camera picture, with a leaping dolphin: lifting both hands above it makes the dolphin jump out of the water (keep it short)
+#. a word beside a higher line over the camera picture, with a leaping dolphin: lifting the head above it makes the dolphin jump out of the water (keep it short)
 #: scenes/sea/camera_panel.gd
 msgid "Jump"
 msgstr ""
@@ -1051,12 +1051,12 @@ msgctxt "the key"
 msgid "Space"
 msgstr ""
 
-#. beside the keys: a superman (the player lies on the belly and lifts the chest and arms: the dolphin's stroke), and to bank (to tilt and turn)
+#. beside the keys: a superman (the player lies on the belly and lifts the chest and the head: the dolphin's stroke), and to bank (to tilt and turn)
 #: scenes/sea/camera_panel.gd
 msgid "a superman"
 msgstr ""
 
-#. beside the keys: a superman (the player lies on the belly and lifts the chest and arms: the dolphin's stroke), and to bank (to tilt and turn)
+#. beside the keys: a superman (the player lies on the belly and lifts the chest and the head: the dolphin's stroke), and to bank (to tilt and turn)
 #: scenes/sea/camera_panel.gd
 msgid "bank"
 msgstr ""
@@ -1358,12 +1358,12 @@ msgstr ""
 
 #. How to do it now, in a game of tag: the body's moves ("the Swim line": the line over the camera picture with the word "Swim")
 #: scenes/sea/hud.gd
-msgid "Swim close to someone, then lift both hands over the Swim line to tag them."
+msgid "Swim close to someone, then lift your head over the Swim line to tag them."
 msgstr ""
 
 #. How to do it now, in a game of tag: the body's moves ("the Swim line": the line over the camera picture with the word "Swim")
 #: scenes/sea/hud.gd
-msgid "Swim away from them! Lift one elbow to turn, and both hands to swim fast."
+msgid "Swim away! Lift one hand to turn, and move your head up and down to swim fast."
 msgstr ""
 
 #: scenes/sea/hud.gd scenes/sea/hud_fish.gd
@@ -1444,11 +1444,11 @@ msgid "For {name}: the second player picks"
 msgstr ""
 
 #: scenes/sea/hud_talk.gd
-msgid "← lift your right elbow"
+msgid "← lift your right hand"
 msgstr ""
 
 #: scenes/sea/hud_talk.gd
-msgid "lift your left elbow →"
+msgid "lift your left hand →"
 msgstr ""
 
 #: scenes/sea/hud_talk.gd
@@ -1789,7 +1789,7 @@ msgstr ""
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/01_the_first_stroke.tres
-msgid "See the line with the word Swim on the camera picture? Lift your chest and both hands over it, then down again: that is one stroke."
+msgid "Lift your chest and your head, then down again: that is one stroke. Up and down, again and again, and you swim faster and faster!"
 msgstr ""
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
@@ -1799,7 +1799,7 @@ msgstr ""
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/01_the_first_stroke.tres
-msgid "To turn, lift one elbow higher than the other. Now swim out to Nona: the arrow shows you where she is!"
+msgid "To turn, lift one hand as high as your head. The other hand rests on the floor. Now swim out to Nona: the arrow shows you where she is!"
 msgstr ""
 
 #. What to do now (shown on the screen during the mission).
@@ -1809,7 +1809,7 @@ msgstr ""
 
 #. How to do it now, shown under what to do: the body's moves ("the Swim line", "the Jump line": the lines over the camera picture).
 #: data/missions/02_left_fin_right_fin.tres
-msgid "When Nona turns right, lift your left elbow. When she turns left, lift your right elbow."
+msgid "When Nona turns right, lift your left hand. When she turns left, lift your right hand."
 msgstr ""
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother) when this part of the mission is done.
@@ -1829,7 +1829,7 @@ msgstr ""
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother), offering the mission.
 #: data/missions/02_left_fin_right_fin.tres
-msgid "Your elbows are your fins. Lift your left elbow, and you turn right. Lift your right elbow, and you turn left."
+msgid "Your hands are your fins. Lift your left hand as high as your head, and you turn right. Lift your right hand, and you turn left."
 msgstr ""
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother), offering the mission.
@@ -1874,7 +1874,7 @@ msgstr ""
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/03_your_first_fish.tres
-msgid "Swim right behind a mullet. When you are close, lift both hands over the Swim line: you lunge and catch it!"
+msgid "Swim right behind a mullet. When you are close, lift your head over the Swim line: you lunge and catch it!"
 msgstr ""
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
@@ -1904,7 +1904,7 @@ msgstr ""
 
 #. Said by iva (Iva, a young female dolphin), offering the mission.
 #: data/missions/04_youre_it.tres
-msgid "Whoever is it chases the others. Swim close to someone and lunge: lift both hands over the Swim line. Then they are it!"
+msgid "Whoever is it chases the others. Swim close to someone and lunge: lift your head over the Swim line. Then they are it!"
 msgstr ""
 
 #. Said by iva (Iva, a young female dolphin), offering the mission.
@@ -2065,7 +2065,7 @@ msgstr ""
 
 #. Said by brko (Brko, a male dolphin), offering the mission.
 #: data/missions/09_the_first_shark.tres
-msgid "Never go at its jaws! Swim at its side, and when you are close, lift both hands over the Swim line: you ram it."
+msgid "Never go at its jaws! Swim at its side, and when you are close, lift your head over the Swim line: you ram it."
 msgstr ""
 
 #. Said by brko (Brko, a male dolphin), offering the mission.
@@ -2120,7 +2120,7 @@ msgstr ""
 
 #. Said by kora (Kora, an old female loggerhead turtle), offering the mission.
 #: data/missions/10_jegis_cave.tres
-msgid "Her cave is dark inside. Lift both hands over the Swim line, and you click: the echoes light up the walls."
+msgid "Her cave is dark inside. Lift your head over the Swim line, and you click: the echoes light up the walls."
 msgstr ""
 
 #. What to do now (shown on the screen during the mission).
@@ -4496,7 +4496,7 @@ msgstr ""
 msgid "The winter sardines"
 msgstr ""
 
-#. Said by nona (Nona, a female dolphin, Mira's grandmother), offering the mission.
+#. Said by kora (Kora, an old female loggerhead turtle), offering the mission.
 #: data/missions/77_the_winter_sardines.tres
 msgid "Before the pods can share the sardines, somebody must find them. Ask the gulls: they see the shoals from above."
 msgstr ""
@@ -5641,6 +5641,11 @@ msgstr ""
 msgid "Push the crate off Oki's den."
 msgstr ""
 
+#. Said by oki (Oki, a female octopus) when this part of the mission is done.
+#: data/missions/errand_okis_door.tres
+msgid "My door! Come back sometime. I will show you something."
+msgstr ""
+
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_okis_door.tres
 msgid "Bring the crate to the yellow boat."
@@ -5649,16 +5654,6 @@ msgstr ""
 #. Said by yellow_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_okis_door.tres
 msgid "A fish crate! We'll take it ashore. Iva brought Lina home, by the way."
-msgstr ""
-
-#. What to do now (shown on the screen during the mission).
-#: data/missions/errand_okis_door.tres
-msgid "Tell Oki the door is open. Slowly!"
-msgstr ""
-
-#. Said by oki (Oki, a female octopus) when this part of the mission is done.
-#: data/missions/errand_okis_door.tres
-msgid "My door! Come back sometime. I will show you something."
 msgstr ""
 
 #. The title of a mission.
@@ -7773,11 +7768,6 @@ msgstr ""
 #. What to do now (shown on the screen during the mission).
 #: data/missions/pod_far_3_the_net_that_took_mali.tres
 msgid "Bring up the pieces of the old net off Unije: {picked} of {count}."
-msgstr ""
-
-#. What to do now (shown on the screen during the mission).
-#: data/missions/pod_far_3_the_net_that_took_mali.tres
-msgid "Swim to Grom and tell him the net is gone."
 msgstr ""
 
 #. Said by grom (Grom, a male dolphin who leads the far pod) when this part of the mission is done.

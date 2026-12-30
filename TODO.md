@@ -239,21 +239,12 @@ Done items are marked [x].
   thread all that can be. Check as well that the detector (2 threads, below
   normal priority) does not take the cores from the drawing on a slow
   computer.
-- [ ] **The loading screen must never stutter**: its animation should run in a
-  separate thread, so that the dolphin leaps smoothly no matter what the game
-  does meanwhile.
-  *Measured (2026-12-29, Lošinj, 34 s):* gaps of 2.8 s (the fish), 1.8 s (the
-  towns), 1.5 s (the shores), 1.2 s (the map) and 1.1 s (the boats). In the
-  longest, the time went into the drawing itself, so another thread of
-  the game would wait as well: the animation needs a process of its own (a
-  small window over the game's), or the work given to the card in small bits.
-  *Now:* the main thread makes the sea and draws the frames in between by hand
-  (`LoadingCover.tick`, `RenderingServer.force_draw`), so every step without a
-  tick is a stutter. To try: make the sea on other threads and leave the main
-  thread to the animation; or Godot's separate rendering thread, with the
-  dolphin moved by a shader's time. Uploading meshes and compiling shaders can
-  stall the drawing as well, whichever thread asks for it. Check: record the
-  longest gap between two frames of a whole load, and fail above a limit.
+- [x] **The loading screen must never stutter.**
+  *Done (2026-12-29):* the sea is made on another thread (`SeaMaker`), and the
+  main thread has only the frames of `LoadingCover`. What the graphics card
+  must do on the drawing thread (new shaders, the water) waits until the
+  dolphin is out of the picture. Measured (Lošinj): no frame over 80 ms while
+  it is seen. A load takes 47 s, against 32 s without the loading screen.
 - [x] **The dolphin 20 % slower**: the player is still overwhelmed.
   *Done (2026-12-29):* the full speed (`Swimmer.TOP_SPEED`) is 11.2 m/s, was
   14: 6.7 m/s at level 1, 12.3 at level 6; two players race slower, too. A
@@ -276,12 +267,67 @@ Done items are marked [x].
   is the mean speed of the head over 2.5 s, in head heights, at whatever height
   she lies; `Swimmer.boost` follows it by 0.12 a second (8 s to full speed). The
   head over the swim line is a stroke (it catches, tags, says yes), over the
-  jump line a leap. A hand at the height of the head steers to its side; a hand
+  jump line a leap. A hand at the height of the head steers to the other side; a hand
   not seen rests on the floor; with both up, their tilt steers. A weak hand
   (score 0.15 to 0.35) counts only where a hand just was.
   * Each game logs numbers of the vision (user://vision, `VisionLog`, no
     pictures); dev/vision/read_vision_log.py sums them up. Tune the thresholds
     of `HandSettings` by it.
-  * Left: the new hints and offers in the other 14 languages (English until
-    then, the translations check fails), DESIGN.md section 11, the mission
-    checker's times (the bots swim by the slow build-up now, too), the rule tests.
+  * Left: section 13.
+
+## 13. Loose ends of the new controls and the new loading (2026-12-30)
+
+One after the other, in this order (each may change what the next one looks at):
+
+- [x] **The loading in the other cases**: a journey to another region, and two
+  players' own game (the split screen), made on the other thread (`SeaMaker`).
+  Look at pictures against a sea made without the loading screen, for errors
+  and for stutters.
+  *Done (2026-12-30):* tried a journey (Lošinj to Istria), the arrival in each
+  other region, a race (Lošinj), a mission together (Vis) and a saved voyage in
+  Korčula: no errors, and the same sea as without the loading screen. Istria,
+  Dubrovnik and Šibenik stopped the dolphin for 80 to 120 ms now and then:
+  the other thread now waits for the graphics card after each large thing and
+  gives way to a late frame (`LoadingCover.settle`, `tick`), and the textures of
+  the mission models are compressed in video memory as the others are. The
+  main thread's own work is now at most 57 ms in a frame while the dolphin is
+  seen; on a busy computer a frame still waits longer for a free core.
+  Left: with the window hidden or the screen locked, the frames come once a
+  second, and the loading nearly stands still.
+- [x] **The times of the missions** with the slow build-up of the speed: the
+  static checker (`check_missions.gd`) over all missions, the whole-story chain
+  (shard 7) included.
+  *Done (2026-12-30):* the checker knew the lower top speed, but not the slow
+  build-up; now it takes Mira's pace from `Swimmer` itself (`mira_pace.gd`:
+  51 % of her top speed under the typical bot, 68 % before). Ten missions came
+  out over 900 s and four ran out of food: eleven missions have shorter ways
+  (MISSIONS.md), and three fishing grounds are new. All 204 pass, the longest
+  at 860 s. No bot has played them yet.
+- [x] **The rule tests that ran out of time**: caves, guard_and_tag,
+  two_players, together; run to their end, and fix what the new speed broke.
+  *Done (2026-12-30):* guard_and_tag, two_players and together pass as they
+  are. In the caves the slower Mira no longer came to the lost thing of the
+  cave `outer` and back on one breath: a breath lasts 125 s now (100 before),
+  as far as at the old speed (`Caves.BREATH`), and all the caves pass.
+- [x] **DESIGN.md** (and CONTRIBUTING.md) still describe the old controls: the
+  head swims, the hands steer to the other side, the tail follows the head, the
+  vision log, the loading on another thread, the food indicator.
+  *Done (2026-12-30):* both describe the game as it is now (DESIGN.md mostly in
+  section 11; CONTRIBUTING.md in "The camera controls" and "The loading
+  screen"). Left to decide: 28 story missions are estimated at over 8 minutes,
+  and the typical bot does about 8 supermans a minute on a straight way, more
+  than the 10 to 25 a mission of DESIGN.md, section 12.
+- [x] **The translations** of the 20 new hints in the 14 other languages.
+  *Done (2026-12-30):* all 20 in each language, left and right checked against
+  the English, and every text fits its box. In Italian, Spanish and Turkish a
+  "stroke" was a stroke of the arms; it is a beat of the tail now, as in French.
+  Left: no native speaker has read them.
+- [ ] **The full precommit check**, the bot runs included (`bot_times.json` is
+  stale). The run of 2026-12-29 failed in three steps, fixed on 2026-12-30
+  without a bot run, so a new full run has to confirm it:
+  - `mission_spots`: the built worlds held play for up to 99 s of experience
+    cards; the bot circled at the cave mouths at full speed; the checker took a
+    gather for a straight walk from group to group.
+  - `shy`: Oki's test began at level 1, 2 km away, too far at the new speed.
+  - `missions`: tiny pushes put Pipo on the land (a fault of the game), and one
+    program could not play the whole story in time (now ten parts).

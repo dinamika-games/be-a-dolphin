@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cbbpjljq7o1jt"
-path="res://.godot/imported/korkyra_coin_korkyra_coin_atlas.png-1756039dada0ecf1e656e42cca1f5d7a.ctex"
+path.s3tc="res://.godot/imported/korkyra_coin_korkyra_coin_atlas.png-1756039dada0ecf1e656e42cca1f5d7a.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "099ca8ed7a48fb7e883ce4b165bc1cb3"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/missions/korkyra_coin_korkyra_coin_atlas.png"
-dest_files=["res://.godot/imported/korkyra_coin_korkyra_coin_atlas.png-1756039dada0ecf1e656e42cca1f5d7a.ctex"]
+dest_files=["res://.godot/imported/korkyra_coin_korkyra_coin_atlas.png-1756039dada0ecf1e656e42cca1f5d7a.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

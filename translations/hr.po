@@ -29,13 +29,13 @@ msgstr "Plivaj tik ispred pramca broda. Njegov val te gura: ostani u njemu."
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/cave_step.gd
-msgid "In the dark cave, lift both hands over the Swim line: you click, and the walls light up."
-msgstr "U mračnoj špilji podigni obje ruke iznad crte „Plivaj“: klikćeš, a zidovi zasvijetle."
+msgid "In the dark cave, lift your head over the Swim line: you click, and the walls light up."
+msgstr "U mračnoj špilji podigni glavu iznad crte „Plivaj“: klikćeš, a zidovi zasvijetle."
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/choice_step.gd
-msgid "Swim to them and stop. Lift one elbow to pick an answer, then lift both hands to say it."
-msgstr "Doplivaj do njih i stani. Podigni jedan lakat da odabereš odgovor, a onda obje ruke da ga kažeš."
+msgid "Swim to them and stop. Lift one hand to pick an answer, then lift your head to say it."
+msgstr "Doplivaj do njih i stani. Podigni jednu ruku da odabereš odgovor, a onda glavu da ga kažeš."
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/collect_step.gd
@@ -54,8 +54,8 @@ msgstr "Još ih ne vidiš. Plivaj prema krugovima: postaju veći kad si blizu."
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/follow_step.gd
-msgid "Stay close. To turn left, lift your right elbow. To turn right, lift your left elbow."
-msgstr "Drži se blizu. Da skreneš lijevo, podigni desni lakat. Da skreneš desno, podigni lijevi lakat."
+msgid "Stay close. To turn left, lift your right hand up to your head; to turn right, the left."
+msgstr "Drži se blizu. Da skreneš lijevo, podigni desnu ruku do visine glave; da skreneš desno, lijevu."
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/gather_step.gd
@@ -64,8 +64,8 @@ msgstr "Doplivaj do svake skupine: kad si blizu, slijede te. Onda ih sve odvedi 
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/guard_step.gd
-msgid "Swim at the shark's side. Close to it, lift both hands over the Swim line: you ram it."
-msgstr "Plivaj morskom psu u bok. Blizu njega podigni obje ruke iznad crte „Plivaj“: udariš ga."
+msgid "Swim at the shark's side. Close to it, lift your head over the Swim line: you ram it."
+msgstr "Plivaj morskom psu u bok. Blizu njega podigni glavu iznad crte „Plivaj“: udariš ga."
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/guide_step.gd
@@ -89,13 +89,13 @@ msgstr "Plivaj kamo pokazuje strelica. Na maloj karti ribice pokazuju gdje žive
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/hunt_step.gd
-msgid "Swim behind a fish. Close to it, lift both hands over the Swim line, and you catch it."
-msgstr "Plivaj iza ribe. Blizu nje podigni obje ruke iznad crte „Plivaj“ i uloviš je."
+msgid "Swim behind a fish. Close to it, lift your head over the Swim line, and you catch it."
+msgstr "Plivaj iza ribe. Blizu nje podigni glavu iznad crte „Plivaj“ i uloviš je."
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/leap_step.gd
-msgid "Swim close, then lift both hands high, over the Jump line: you leap out of the water!"
-msgstr "Doplivaj blizu, pa podigni obje ruke visoko, iznad crte „Skoči“: iskočiš iz vode!"
+msgid "Swim close, then lift your head high, over the Jump line: you leap out of the water!"
+msgstr "Doplivaj blizu, pa podigni glavu visoko, iznad crte „Skoči“: iskočiš iz vode!"
 
 #. the name of who is rescued, over them in the water
 #: scenes/missions/steps/rescue_step.gd scenes/rules/boats.gd
@@ -132,8 +132,8 @@ msgstr "Ostani tik uz njih. Sekunde se odbrojavaju samo dok si blizu."
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/swim_to_step.gd
-msgid "Follow the arrow. Lift both hands over the Swim line to swim, and lift one elbow to turn."
-msgstr "Prati strelicu. Podigni obje ruke iznad crte „Plivaj“ da plivaš, a jedan lakat da se okreneš."
+msgid "Follow the arrow. Move your head up and down to swim, and lift one hand to turn."
+msgstr "Prati strelicu. Miči glavu gore-dolje da plivaš, a podigni jednu ruku da se okreneš."
 
 #: scenes/missions/steps/tag_step.gd
 msgid "Tag! Tags: {tags}"
@@ -141,8 +141,8 @@ msgstr "Lovice! Ulovljeno: {tags}"
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/tag_step.gd
-msgid "The game starts at the arrow. Lift both hands over the Swim line to tag someone near you."
-msgstr "Igra počinje kod strelice. Podigni obje ruke iznad crte „Plivaj“ da uloviš nekoga blizu sebe."
+msgid "The game starts at the arrow. Lift your head over the Swim line to tag someone near you."
+msgstr "Igra počinje kod strelice. Podigni glavu iznad crte „Plivaj“ da uloviš nekoga blizu sebe."
 
 #. the name of a scored game at sea (a race is shown as "Race from {town}")
 #: scenes/rules/activities.gd
@@ -1031,12 +1031,12 @@ msgstr "{mira} nalazi {thing}! Odnesi to, {who} čeka."
 msgid "No camera."
 msgstr "Nema kamere."
 
-#. a word beside a line over the camera picture, with a swimming dolphin: lifting both hands above the line makes the dolphin swim (keep it short)
+#. a word beside a line over the camera picture, with a swimming dolphin: lifting the head above the line makes the dolphin swim (keep it short)
 #: scenes/sea/camera_panel.gd
 msgid "Swim"
 msgstr "Plivaj"
 
-#. a word beside a higher line over the camera picture, with a leaping dolphin: lifting both hands above it makes the dolphin jump out of the water (keep it short)
+#. a word beside a higher line over the camera picture, with a leaping dolphin: lifting the head above it makes the dolphin jump out of the water (keep it short)
 #: scenes/sea/camera_panel.gd
 msgid "Jump"
 msgstr "Skoči"
@@ -1054,12 +1054,12 @@ msgctxt "the key"
 msgid "Space"
 msgstr "Razmak"
 
-#. beside the keys: a superman (the player lies on the belly and lifts the chest and arms: the dolphin's stroke), and to bank (to tilt and turn)
+#. beside the keys: a superman (the player lies on the belly and lifts the chest and the head: the dolphin's stroke), and to bank (to tilt and turn)
 #: scenes/sea/camera_panel.gd
 msgid "a superman"
 msgstr "superman"
 
-#. beside the keys: a superman (the player lies on the belly and lifts the chest and arms: the dolphin's stroke), and to bank (to tilt and turn)
+#. beside the keys: a superman (the player lies on the belly and lifts the chest and the head: the dolphin's stroke), and to bank (to tilt and turn)
 #: scenes/sea/camera_panel.gd
 msgid "bank"
 msgstr "nagib"
@@ -1363,13 +1363,13 @@ msgstr "{seconds} s, ulovljeno: {tags}"
 
 #. How to do it now, in a game of tag: the body's moves ("the Swim line": the line over the camera picture with the word "Swim")
 #: scenes/sea/hud.gd
-msgid "Swim close to someone, then lift both hands over the Swim line to tag them."
-msgstr "Doplivaj blizu nekoga, pa podigni obje ruke iznad crte „Plivaj“ da ga uloviš."
+msgid "Swim close to someone, then lift your head over the Swim line to tag them."
+msgstr "Doplivaj blizu nekoga, pa podigni glavu iznad crte „Plivaj“ da ga uloviš."
 
 #. How to do it now, in a game of tag: the body's moves ("the Swim line": the line over the camera picture with the word "Swim")
 #: scenes/sea/hud.gd
-msgid "Swim away from them! Lift one elbow to turn, and both hands to swim fast."
-msgstr "Bježi od njih! Podigni jedan lakat da se okreneš, a obje ruke da plivaš brzo."
+msgid "Swim away! Lift one hand to turn, and move your head up and down to swim fast."
+msgstr "Bježi! Podigni jednu ruku da se okreneš, a miči glavu gore-dolje da plivaš brzo."
 
 #: scenes/sea/hud.gd scenes/sea/hud_fish.gd
 msgid "{metres} m"
@@ -1449,12 +1449,12 @@ msgid "For {name}: the second player picks"
 msgstr "{name}: bira drugi igrač"
 
 #: scenes/sea/hud_talk.gd
-msgid "← lift your right elbow"
-msgstr "← podigni desni lakat"
+msgid "← lift your right hand"
+msgstr "← podigni desnu ruku"
 
 #: scenes/sea/hud_talk.gd
-msgid "lift your left elbow →"
-msgstr "podigni lijevi lakat →"
+msgid "lift your left hand →"
+msgstr "podigni lijevu ruku →"
 
 #: scenes/sea/hud_talk.gd
 msgid "A superman says yes."
@@ -1796,8 +1796,8 @@ msgstr "Dobro jutro, {mira}! Danas plivaš bez ičije pomoći."
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/01_the_first_stroke.tres
-msgid "See the line with the word Swim on the camera picture? Lift your chest and both hands over it, then down again: that is one stroke."
-msgstr "Vidiš li na slici kamere crtu s riječju „Plivaj“? Podigni prsa i obje ruke iznad nje, pa opet dolje: to je jedan zamah."
+msgid "Lift your chest and your head, then down again: that is one stroke. Up and down, again and again, and you swim faster and faster!"
+msgstr "Podigni prsa i glavu, pa opet dolje: to je jedan zamah. Gore-dolje, opet i opet, i plivaš sve brže i brže!"
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/01_the_first_stroke.tres
@@ -1806,8 +1806,8 @@ msgstr "Nakon zamaha kližeš. Jedan zamah svakih nekoliko sekundi i plivaš dal
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/01_the_first_stroke.tres
-msgid "To turn, lift one elbow higher than the other. Now swim out to Nona: the arrow shows you where she is!"
-msgstr "Za okret podigni jedan lakat više od drugoga. A sad doplivaj do None: strelica ti pokazuje gdje je!"
+msgid "To turn, lift one hand as high as your head. The other hand rests on the floor. Now swim out to Nona: the arrow shows you where she is!"
+msgstr "Za okret podigni jednu ruku do visine glave. Druga ruka miruje na podu. A sad doplivaj do None: strelica ti pokazuje gdje je!"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/02_left_fin_right_fin.tres
@@ -1816,8 +1816,8 @@ msgstr "Plivaj tik iza None oko luke. Okreni se kad se ona okrene."
 
 #. How to do it now, shown under what to do: the body's moves ("the Swim line", "the Jump line": the lines over the camera picture).
 #: data/missions/02_left_fin_right_fin.tres
-msgid "When Nona turns right, lift your left elbow. When she turns left, lift your right elbow."
-msgstr "Kad se Nona okrene desno, podigni lijevi lakat. Kad se okrene lijevo, podigni desni lakat."
+msgid "When Nona turns right, lift your left hand. When she turns left, lift your right hand."
+msgstr "Kad se Nona okrene desno, podigni lijevu ruku. Kad se okrene lijevo, podigni desnu ruku."
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother) when this part of the mission is done.
 #: data/missions/02_left_fin_right_fin.tres
@@ -1836,8 +1836,8 @@ msgstr "Dobar delfin zna se okretati, ne samo brzo plivati. Lijeva peraja, desna
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother), offering the mission.
 #: data/missions/02_left_fin_right_fin.tres
-msgid "Your elbows are your fins. Lift your left elbow, and you turn right. Lift your right elbow, and you turn left."
-msgstr "Tvoji laktovi su tvoje peraje. Podigni lijevi lakat i okrenut ćeš se desno. Podigni desni lakat i okrenut ćeš se lijevo."
+msgid "Your hands are your fins. Lift your left hand as high as your head, and you turn right. Lift your right hand, and you turn left."
+msgstr "Tvoje ruke su tvoje peraje. Podigni lijevu ruku do visine glave i okrenut ćeš se desno. Podigni desnu ruku i okrenut ćeš se lijevo."
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother), offering the mission.
 #: data/missions/02_left_fin_right_fin.tres
@@ -1881,8 +1881,8 @@ msgstr "Ciple pasu u uvali Rovenska. Prati strelicu do tamo."
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/03_your_first_fish.tres
-msgid "Swim right behind a mullet. When you are close, lift both hands over the Swim line: you lunge and catch it!"
-msgstr "Plivaj tik iza cipla. Kad si blizu, podigni obje ruke iznad crte „Plivaj“: zaletiš se i uloviš ga!"
+msgid "Swim right behind a mullet. When you are close, lift your head over the Swim line: you lunge and catch it!"
+msgstr "Plivaj tik iza cipla. Kad si blizu, podigni glavu iznad crte „Plivaj“: zaletiš se i uloviš ga!"
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/03_your_first_fish.tres
@@ -1911,8 +1911,8 @@ msgstr "Hej, {mira}! Igramo lovice ispred luke. Dođi se igrati!"
 
 #. Said by iva (Iva, a young female dolphin), offering the mission.
 #: data/missions/04_youre_it.tres
-msgid "Whoever is it chases the others. Swim close to someone and lunge: lift both hands over the Swim line. Then they are it!"
-msgstr "Tko lovi, juri ostale. Doplivaj blizu nekoga i zaleti se: podigni obje ruke iznad crte „Plivaj“. Onda taj lovi!"
+msgid "Whoever is it chases the others. Swim close to someone and lunge: lift your head over the Swim line. Then they are it!"
+msgstr "Tko lovi, juri ostale. Doplivaj blizu nekoga i zaleti se: podigni glavu iznad crte „Plivaj“. Onda taj lovi!"
 
 #. Said by iva (Iva, a young female dolphin), offering the mission.
 #: data/missions/04_youre_it.tres
@@ -2072,8 +2072,8 @@ msgstr "Plavi morski pas došao je s pučine. Kruži oko mladunaca u kanalu."
 
 #. Said by brko (Brko, a male dolphin), offering the mission.
 #: data/missions/09_the_first_shark.tres
-msgid "Never go at its jaws! Swim at its side, and when you are close, lift both hands over the Swim line: you ram it."
-msgstr "Nikad ne idi prema njegovim čeljustima! Plivaj mu u bok, a kad si blizu, podigni obje ruke iznad crte „Plivaj“: udariš ga."
+msgid "Never go at its jaws! Swim at its side, and when you are close, lift your head over the Swim line: you ram it."
+msgstr "Nikad ne idi prema njegovim čeljustima! Plivaj mu u bok, a kad si blizu, podigni glavu iznad crte „Plivaj“: udariš ga."
 
 #. Said by brko (Brko, a male dolphin), offering the mission.
 #: data/missions/09_the_first_shark.tres
@@ -2127,8 +2127,8 @@ msgstr "Cijelo proljeće nije mi se javila. Hoćeš li je pronaći i donijeti mi
 
 #. Said by kora (Kora, an old female loggerhead turtle), offering the mission.
 #: data/missions/10_jegis_cave.tres
-msgid "Her cave is dark inside. Lift both hands over the Swim line, and you click: the echoes light up the walls."
-msgstr "U njezinoj je špilji mrak. Podigni obje ruke iznad crte „Plivaj“ i klikćeš: jeka osvijetli zidove."
+msgid "Her cave is dark inside. Lift your head over the Swim line, and you click: the echoes light up the walls."
+msgstr "U njezinoj je špilji mrak. Podigni glavu iznad crte „Plivaj“ i klikćeš: jeka osvijetli zidove."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/11_the_ghost_net.tres
@@ -4503,7 +4503,7 @@ msgstr "Nona kaže: onda se srdele moraju podijeliti, ili se vraća stara svađa
 msgid "The winter sardines"
 msgstr "Zimske srdele"
 
-#. Said by nona (Nona, a female dolphin, Mira's grandmother), offering the mission.
+#. Said by kora (Kora, an old female loggerhead turtle), offering the mission.
 #: data/missions/77_the_winter_sardines.tres
 msgid "Before the pods can share the sardines, somebody must find them. Ask the gulls: they see the shoals from above."
 msgstr "Prije nego što jata podijele srdele, netko ih mora pronaći. Pitaj galebove: oni odozgo vide jata riba."
@@ -5648,6 +5648,11 @@ msgstr "Nisam je vidjela mnogo ljeta. Plivaj starim putem na sjever i pronađi j
 msgid "Push the crate off Oki's den."
 msgstr "Odgurni gajbu s Okijine jazbine."
 
+#. Said by oki (Oki, a female octopus) when this part of the mission is done.
+#: data/missions/errand_okis_door.tres
+msgid "My door! Come back sometime. I will show you something."
+msgstr "Moja vrata! Dođi opet nekad. Pokazat ću ti nešto."
+
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_okis_door.tres
 msgid "Bring the crate to the yellow boat."
@@ -5657,16 +5662,6 @@ msgstr "Odnesi gajbu žutom brodu."
 #: data/missions/errand_okis_door.tres
 msgid "A fish crate! We'll take it ashore. Iva brought Lina home, by the way."
 msgstr "Gajba za ribu! Odnijet ćemo je na kopno. Usput, Iva je dovela Linu kući."
-
-#. What to do now (shown on the screen during the mission).
-#: data/missions/errand_okis_door.tres
-msgid "Tell Oki the door is open. Slowly!"
-msgstr "Reci Oki da su vrata otvorena. Polako!"
-
-#. Said by oki (Oki, a female octopus) when this part of the mission is done.
-#: data/missions/errand_okis_door.tres
-msgid "My door! Come back sometime. I will show you something."
-msgstr "Moja vrata! Dođi opet nekad. Pokazat ću ti nešto."
 
 #. The title of a mission.
 #: data/missions/errand_okis_door.tres
@@ -7782,11 +7777,6 @@ msgstr "Čuvaj mladunce na pličini!"
 msgid "Bring up the pieces of the old net off Unije: {picked} of {count}."
 msgstr "Izvadi komade stare mreže kod Unija: {picked} od {count}."
 
-#. What to do now (shown on the screen during the mission).
-#: data/missions/pod_far_3_the_net_that_took_mali.tres
-msgid "Swim to Grom and tell him the net is gone."
-msgstr "Doplivaj do Groma i javi mu da mreže više nema."
-
 #. Said by grom (Grom, a male dolphin who leads the far pod) when this part of the mission is done.
 #: data/missions/pod_far_3_the_net_that_took_mali.tres
 msgid "...Thank you, little one. Nobody ever did that. Not the cliff pod, not Nona's pod. Nobody."
@@ -9141,6 +9131,72 @@ msgstr "Vis i Biševo"
 #: data/regions/vis/region.tres
 msgid "The pod of the far islands"
 msgstr "Jato dalekih otoka"
+
+#~ msgid "In the dark cave, lift both hands over the Swim line: you click, and the walls light up."
+#~ msgstr "U mračnoj špilji podigni obje ruke iznad crte „Plivaj“: klikćeš, a zidovi zasvijetle."
+
+#~ msgid "Swim to them and stop. Lift one elbow to pick an answer, then lift both hands to say it."
+#~ msgstr "Doplivaj do njih i stani. Podigni jedan lakat da odabereš odgovor, a onda obje ruke da ga kažeš."
+
+#~ msgid "Stay close. To turn left, lift your right elbow. To turn right, lift your left elbow."
+#~ msgstr "Drži se blizu. Da skreneš lijevo, podigni desni lakat. Da skreneš desno, podigni lijevi lakat."
+
+#~ msgid "Swim at the shark's side. Close to it, lift both hands over the Swim line: you ram it."
+#~ msgstr "Plivaj morskom psu u bok. Blizu njega podigni obje ruke iznad crte „Plivaj“: udariš ga."
+
+#~ msgid "Swim behind a fish. Close to it, lift both hands over the Swim line, and you catch it."
+#~ msgstr "Plivaj iza ribe. Blizu nje podigni obje ruke iznad crte „Plivaj“ i uloviš je."
+
+#~ msgid "Swim close, then lift both hands high, over the Jump line: you leap out of the water!"
+#~ msgstr "Doplivaj blizu, pa podigni obje ruke visoko, iznad crte „Skoči“: iskočiš iz vode!"
+
+#~ msgid "Follow the arrow. Lift both hands over the Swim line to swim, and lift one elbow to turn."
+#~ msgstr "Prati strelicu. Podigni obje ruke iznad crte „Plivaj“ da plivaš, a jedan lakat da se okreneš."
+
+#~ msgid "The game starts at the arrow. Lift both hands over the Swim line to tag someone near you."
+#~ msgstr "Igra počinje kod strelice. Podigni obje ruke iznad crte „Plivaj“ da uloviš nekoga blizu sebe."
+
+#~ msgid "Swim close to someone, then lift both hands over the Swim line to tag them."
+#~ msgstr "Doplivaj blizu nekoga, pa podigni obje ruke iznad crte „Plivaj“ da ga uloviš."
+
+#~ msgid "Swim away from them! Lift one elbow to turn, and both hands to swim fast."
+#~ msgstr "Bježi od njih! Podigni jedan lakat da se okreneš, a obje ruke da plivaš brzo."
+
+#~ msgid "← lift your right elbow"
+#~ msgstr "← podigni desni lakat"
+
+#~ msgid "lift your left elbow →"
+#~ msgstr "podigni lijevi lakat →"
+
+#~ msgid "See the line with the word Swim on the camera picture? Lift your chest and both hands over it, then down again: that is one stroke."
+#~ msgstr "Vidiš li na slici kamere crtu s riječju „Plivaj“? Podigni prsa i obje ruke iznad nje, pa opet dolje: to je jedan zamah."
+
+#~ msgid "To turn, lift one elbow higher than the other. Now swim out to Nona: the arrow shows you where she is!"
+#~ msgstr "Za okret podigni jedan lakat više od drugoga. A sad doplivaj do None: strelica ti pokazuje gdje je!"
+
+#~ msgid "When Nona turns right, lift your left elbow. When she turns left, lift your right elbow."
+#~ msgstr "Kad se Nona okrene desno, podigni lijevi lakat. Kad se okrene lijevo, podigni desni lakat."
+
+#~ msgid "Your elbows are your fins. Lift your left elbow, and you turn right. Lift your right elbow, and you turn left."
+#~ msgstr "Tvoji laktovi su tvoje peraje. Podigni lijevi lakat i okrenut ćeš se desno. Podigni desni lakat i okrenut ćeš se lijevo."
+
+#~ msgid "Swim right behind a mullet. When you are close, lift both hands over the Swim line: you lunge and catch it!"
+#~ msgstr "Plivaj tik iza cipla. Kad si blizu, podigni obje ruke iznad crte „Plivaj“: zaletiš se i uloviš ga!"
+
+#~ msgid "Whoever is it chases the others. Swim close to someone and lunge: lift both hands over the Swim line. Then they are it!"
+#~ msgstr "Tko lovi, juri ostale. Doplivaj blizu nekoga i zaleti se: podigni obje ruke iznad crte „Plivaj“. Onda taj lovi!"
+
+#~ msgid "Never go at its jaws! Swim at its side, and when you are close, lift both hands over the Swim line: you ram it."
+#~ msgstr "Nikad ne idi prema njegovim čeljustima! Plivaj mu u bok, a kad si blizu, podigni obje ruke iznad crte „Plivaj“: udariš ga."
+
+#~ msgid "Her cave is dark inside. Lift both hands over the Swim line, and you click: the echoes light up the walls."
+#~ msgstr "U njezinoj je špilji mrak. Podigni obje ruke iznad crte „Plivaj“ i klikćeš: jeka osvijetli zidove."
+
+#~ msgid "Tell Oki the door is open. Slowly!"
+#~ msgstr "Reci Oki da su vrata otvorena. Polako!"
+
+#~ msgid "Swim to Grom and tell him the net is gone."
+#~ msgstr "Doplivaj do Groma i javi mu da mreže više nema."
 
 #~ msgid "Swim into the dark mouth of the cave. Inside, lift both hands over the Swim line: you click, and the walls light up."
 #~ msgstr "Uplivaj u mračni ulaz špilje. Unutra podigni obje ruke iznad crte „Plivaj“: klikćeš, a zidovi zasvijetle."

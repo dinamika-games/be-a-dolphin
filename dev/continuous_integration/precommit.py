@@ -20,7 +20,7 @@ import subprocess
 import sys
 import threading
 import time
-from typing import Callable, Dict, List, Optional, Tuple
+from typing import Callable, Dict, List, Optional, Tuple, Union
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 SOLUTION = "BeADolphin.sln"
@@ -78,16 +78,39 @@ class _StepOutput(io.TextIOBase):
             self.real.flush()
 
 
+def without_camera(cmd: List[str]) -> List[str]:
+    """No check may open the camera: the Vision autoload does even headless, unless
+    it is told not to. Whatever command starts Godot is told so here."""
+    if "--headless" not in cmd or "--import" in cmd or "--no-camera" in cmd:
+        return cmd
+    return [*cmd, *([] if "--" in cmd else ["--"]), "--no-camera"]
+
+
+# The exit code of a program cut off for taking too long, as of `timeout`.
+TIMED_OUT = 124
+
+
 def run(cmd: List[str], timeout: float = 1800.0) -> Tuple[int, str]:
+    cmd = without_camera(cmd)
     with _SLOTS:
-        completed = subprocess.run(
-            cmd,
-            cwd=REPO_ROOT,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.STDOUT,
-            text=True,
-            timeout=timeout,
-        )
+        try:
+            completed = subprocess.run(
+                cmd,
+                cwd=REPO_ROOT,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+                text=True,
+                timeout=timeout,
+            )
+        except subprocess.TimeoutExpired as error:
+            # What the program said so far tells a run that hung from one that
+            # was only slow. (It comes as bytes, even with text=True.)
+            so_far: Union[str, bytes, None] = error.stdout
+            if isinstance(so_far, bytes):
+                so_far = so_far.decode("utf-8", errors="replace")
+            return TIMED_OUT, (
+                f"{so_far or ''}\nCUT OFF after {timeout:.0f} s, so not confirmed: {' '.join(cmd)}"
+            )
     return completed.returncode, completed.stdout
 
 
@@ -273,10 +296,11 @@ def smoke_scenes(args: argparse.Namespace) -> bool:
 def coast(args: argparse.Namespace) -> bool:
     # Mira swims at the coasts of every region in many ways, and straight at
     # the thinnest land, and never goes onto the land, through it, nor gets
-    # stuck: she slides along them.
-    return run_and_show(
-        [args.godot, "--headless", "--path", ".", "--script", "dev/rules/test_coast.gd"]
-    )
+    # stuck: she slides along them. Nor does any creature, however it is pushed.
+    ok = True
+    for script in ["dev/rules/test_coast.gd", "dev/rules/test_ashore.gd"]:
+        ok &= run_and_show([args.godot, "--headless", "--path", ".", "--script", script])
+    return ok
 
 
 def coast_holes(args: argparse.Namespace) -> bool:
@@ -560,19 +584,27 @@ def write_spots(args: argparse.Namespace) -> bool:
 def mission_setups(args: argparse.Namespace) -> bool:
     # The world play_mission.gd --built makes for each mission offers it at
     # once (seconds, no simulating): else the bot runs would only say "not
-    # offered" after half an hour.
-    return run_and_show(
-        [
-            args.godot,
-            "--headless",
-            "--path",
-            ".",
-            "--script",
-            "dev/missions/play_mission.gd",
-            "--",
-            "--setup-only",
-        ]
-    )
+    # offered" after half an hour. The same for the worlds in which the parts
+    # of the story begin (the step missions).
+    ok = True
+    for script, more in [
+        ("dev/missions/play_mission.gd", []),
+        ("dev/missions/play_missions.gd", [f"--parts={STORY_PARTS}"]),
+    ]:
+        ok &= run_and_show(
+            [
+                args.godot,
+                "--headless",
+                "--path",
+                ".",
+                "--script",
+                script,
+                "--",
+                "--setup-only",
+                *more,
+            ]
+        )
+    return ok
 
 
 def mission_spots(args: argparse.Namespace) -> bool:
@@ -604,21 +636,30 @@ def mission_spots(args: argparse.Namespace) -> bool:
     return _parallel(one, list(range(shards)), shards)
 
 
+# The story is played in this many independent parts side by side (about eight
+# story missions each): the whole of it is over ten hours of the game, for
+# which one program took far longer than any timeout, on one core of twelve.
+STORY_PARTS = 10
+# A part stops by itself after 9000 s of the game, or 12,400 s for the bot with
+# few strokes (play_missions.gd, LONGEST_CHAPTER): up to 186,000 steps, at about
+# 0.04 s each on a slow, busy computer, and 0.12 s on 2026-12-30.
+STORY_PART_TIMEOUT = 6 * 3600.0
+
+
 def missions(args: argparse.Namespace) -> bool:
     # A bot plays every story mission, with the errands between, for each pace
     # of supermans (DESIGN.md, section 16); and both ways through the choices
-    # (MISSIONS.md: it answers always the first, or always the second).
+    # (MISSIONS.md: it answers always the first, or always the second). In
+    # parts, each from a built world on to the first mission of the next part
+    # (play_missions.gd says what a part does not see).
     # The runs with every errand (--every) are not here yet: the bot does not
     # finish all the errands in time (see dev/missions/play_missions.gd).
-    runs = [
-        ("few", "first", False),
-        ("typical", "first", False),
-        ("many", "first", False),
-        ("typical", "second", False),
-    ]
+    paths = [("few", "first"), ("typical", "first"), ("many", "first"), ("typical", "second")]
+    # (Path by path: the first ones to fail show soon.)
+    runs = [(pace, choices, part) for pace, choices in paths for part in range(STORY_PARTS)]
 
-    def one(run_args: Tuple[str, str, bool]) -> Tuple[str, bool, str]:
-        pace, choices, every = run_args
+    def one(run_args: Tuple[str, str, int]) -> Tuple[str, bool, str]:
+        pace, choices, part = run_args
         code, output = run(
             [
                 args.godot,
@@ -630,11 +671,11 @@ def missions(args: argparse.Namespace) -> bool:
                 "--",
                 f"--pace={pace}",
                 f"--choices={choices}",
-                *(["--every"] if every else []),
+                f"--part={part}/{STORY_PARTS}",
             ],
-            3600,
+            STORY_PART_TIMEOUT,
         )
-        name = f"missions, pace {pace}, choices {choices}{', every mission' if every else ''}"
+        name = f"missions, pace {pace}, choices {choices}, part {part}/{STORY_PARTS}"
         return name, not godot_failed(code, output), output
 
     return _parallel(one, runs, args.jobs)

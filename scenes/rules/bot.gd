@@ -112,14 +112,20 @@ func decide(world: World, dt: float) -> void:
         swimmer.speed < float(SLOWER_THAN[pace])
         and since > float(NOT_SOONER[pace])
         and not ((_wants_to_talk(world) or world.runner.choice_asked() != null) and near_goal)
-        and not _near_shy(world)
+        and not _near_shy(world, goal)
     ):
         supermans = 1
-    # Before the mouth of the cave a mission sends it into: in with a stroke;
-    # none while so fast that the stroke would be a leap over the mouth (it
-    # glides round until slow enough).
-    if world.caves.calling_mouth(world, 12.0) != Vector2.INF:
-        supermans = 1 if since > 1.0 and not swimmer.would_leap() else 0
+    # Before the mouth of the cave a mission sends it into: in with a stroke
+    # once it swims into the mouth (however fast: the stroke dives her in).
+    # Beside the mouth, no stroke that would be a leap over it. (A stroke a
+    # second there, whichever way she faced, once: that many are the full
+    # effort, so she sped up, and circled by the mouth too fast to turn in.)
+    if world.caves.would_dive(world):
+        supermans = 1 if since > 1.0 else 0
+    elif (
+        world.caves.calling_mouth(world, Caves.STROKE_NEAR) != Vector2.INF and swimmer.would_leap()
+    ):
+        supermans = 0
     _show_off(world)
 
 
@@ -149,10 +155,14 @@ func _show_off(world: World) -> void:
             return
 
 
-## Near somebody shy (Oki), a player glides in without kicking.
-func _near_shy(world: World) -> bool:
+## Near somebody shy (Oki) it swims to, a player glides in without kicking.
+## (Swimming away from Oki, or past, a player kicks: left to glide, she only
+## drifted out of the 43 metres, for a minute.)
+func _near_shy(world: World, goal: Vector2) -> bool:
     for creature in world.creatures:
         if creature.kind == "octopus" and creature.present:
+            if creature.position.distance_to(goal) > World.SHY_NEAR:
+                continue
             if creature.position.distance_to(world.swimmer.position) < World.SHY_NEAR + 25.0:
                 return true
     return false

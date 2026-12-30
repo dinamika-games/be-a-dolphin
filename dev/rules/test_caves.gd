@@ -6,6 +6,9 @@ extends SceneTree
 ## * every passage is reachable from the mouth, and what the cave holds can be
 ##   reached and swum back from on one breath, at a child's pace;
 ## * Mira dives in when she swims into a mouth, not when she glides past it;
+## * a player who follows the arrow of a mission (Caves.approach) from out at sea
+##   is soon in the cave, by the camera and by the bot's strokes, however easily
+##   she leaps, at the pace Mira swims at;
 ## * a player who goes for what the cave holds (but the air) finds it and comes out, never
 ##   passing through a wall nor getting stuck;
 ## * a player who stays deep in the cave is turned back in time and comes out;
@@ -22,6 +25,10 @@ extends SceneTree
 const DT := 1.0 / 30.0
 ## A child's pace in a cave: the speed (share of the full one) she keeps.
 const PACE := 0.45
+## Following the arrow from out at sea, she is in the cave within this long
+## (the slowest took 33 s on 2026-12-30), at the level of the middle of the story.
+const ARROW_SECONDS := 60.0
+const ARROW_LEVEL := 13
 const TOUCH := 1.3
 const TOUCHING_AT_MOST := 0.3
 
@@ -73,6 +80,7 @@ func _initialize() -> void:
             var cave := other_caves.caves[k]
             _check_layout(cave, other_region, other_caves.arches)
             _check_entering(other, cave)
+            _check_arrow(other, cave)
             _check_exploring(other, cave)
             _check_lingering(other, cave)
             for j in 4:
@@ -170,6 +178,79 @@ func _check_entering(data: RegionData, cave: Cave) -> void:
         if outside and past.caves.inside != null:
             dived_here = dived_here or past.swimmer.position.distance_to(mouth) < 0.5
     _check(not dived_here, "%s: she dives in gliding past" % cave.id)
+
+
+## A player follows the arrow of a cave's mission from out at sea (only the
+## caves and the swimmer step, so this takes seconds): with the camera (an even
+## effort, a stroke now and then, no leap by a stroke), and with the strokes of
+## the bot by the mouth (Caves.would_dive), with a leap as it is at first and as
+## it is with three steps of it picked. The bot once stroked every second by the
+## mouth, whichever way she faced; since the strokes tell the effort, that was
+## full speed, and she circled there too fast to turn in.
+func _check_arrow(data: RegionData, cave: Cave) -> void:
+    var world := World.new(data, [], 6)
+    var own := world.caves.cave(cave.id)
+    var mouth := own.nodes[own.data.mouths[0]]
+    var out := own.outward[0]
+    world.experience.level = maxi(ARROW_LEVEL, own.data.level)
+    world.caves.call_to(own.id, "")
+    for with_camera: bool in [true, false]:
+        for picks: int in [0, 3]:
+            for angle: float in [0.0, -50.0, 50.0]:
+                for from: float in [120.0, 38.0]:
+                    var mira := Swimmer.new()
+                    world.swimmer = mira
+                    world.caves.inside = null
+                    world.caves._left_at = Vector2.INF
+                    mira.position = world.region.to_sea(
+                        mouth + out.rotated(deg_to_rad(angle)) * from, 6.0
+                    )
+                    var to := mouth - mira.position
+                    mira.heading = atan2(to.x, to.y)
+                    mira.leaps_when_fast = not with_camera
+                    var who := "camera" if with_camera else "strokes"
+                    _check(
+                        _follow_arrow(world, own, with_camera, picks) < ARROW_SECONDS,
+                        (
+                            "%s: not in after %.0f s from %.0f m, %.0f degrees (%s, %d leap steps)"
+                            % [own.id, ARROW_SECONDS, from, angle, who, picks]
+                        )
+                    )
+
+
+## The seconds until she is in the cave (ARROW_SECONDS: not in time).
+func _follow_arrow(world: World, cave: Cave, with_camera: bool, picks: int) -> float:
+    var mira := world.swimmer
+    var region := world.region
+    var t := 0.0
+    while t < ARROW_SECONDS:
+        mira.speed_scale = world.experience.speed_scale()
+        mira.agility = world.experience.agility()
+        mira.leap_scale = 1.0 + Experience.LEAP_PER_STEP * picks
+        var aim := world.caves.approach(world, cave.id, "")
+        if not region.clear_line(mira.position, aim, 4.0):
+            aim = region.way(mira.position, aim)[0]
+        var stroke := false
+        if with_camera:
+            mira.effort = PACE
+            stroke = mira.since_kick > 4.0
+        elif world.caves.would_dive(world):
+            stroke = mira.since_kick > 1.0
+        else:
+            var by_mouth := world.caves.calling_mouth(world, Caves.STROKE_NEAR) != Vector2.INF
+            stroke = (
+                mira.speed < float(Bot.SLOWER_THAN["typical"])
+                and mira.since_kick > float(Bot.NOT_SOONER["typical"])
+                and not (by_mouth and mira.would_leap())
+            )
+        world.caves.step(world, DT, 1 if stroke else 0)
+        if world.caves.inside != null:
+            break
+        if stroke:
+            mira.kick()
+        mira.step(DT, world.caves.walls(), mira.steer_towards(aim), false)
+        t += DT
+    return t
 
 
 ## A player who goes for what the cave holds (as the bot does) finds all of

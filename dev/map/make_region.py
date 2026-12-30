@@ -158,6 +158,7 @@ REGIONS: Dict[str, dict] = {
             "fish_2": (14.35983, 44.50337),
             "fish_3": (14.56008, 44.45903),
             "fish_5": (14.56382, 44.52133),
+            "fish_65": (14.57454, 44.49891),
             "fish_6": (14.21861, 44.55842),
             "fish_7": (14.30494, 44.59104),
             "fish_8": (14.52652, 44.54828),
@@ -355,6 +356,7 @@ REGIONS: Dict[str, dict] = {
             # Fishing grounds where the hunger walk found Mira running empty
             # (dev/missions/hunger_walk.gd): a shoal on the way.
             "fish_4": (15.20492, 43.86568),
+            "fish_66": (15.15889, 43.87872),
         },
     },
     # Šibenik and the Krka (MISSIONS.md, chapter 2, 90-101): the channel of
@@ -577,6 +579,7 @@ REGIONS: Dict[str, dict] = {
             "fish_50": (17.57474, 42.75959),
             "fish_51": (17.88971, 42.68747),
             "fish_52": (17.80858, 42.65578),
+            "fish_67": (17.91817, 42.64564),
             # Fishing grounds where the hunger walk found Mira running empty.
             "fish_36": (17.67538, 42.69383),
             "fish_37": (17.42173, 42.74622),

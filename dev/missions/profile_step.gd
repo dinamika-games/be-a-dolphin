@@ -10,6 +10,7 @@ extends SceneTree
 ##   $GODOT --headless --path . --script dev/missions/profile_step.gd -- \\
 ##     [--mission=<id>] [--seconds=300] [--dt=0.0667] [--pace=typical]
 
+const Learnt := preload("res://dev/missions/learnt.gd")
 const REGION := "res://data/regions/losinj/region.tres"
 
 
@@ -35,6 +36,7 @@ func _initialize() -> void:
                 if one.story and one.number < mission.number:
                     world.runner.done[one.id] = 1
                     world.experience.add(one.xp)
+            Learnt.pick_all(world)
             world.reputation.points = int(Reputation.STARTS[mission.reputation - 1])
     world.update_reputation_ceiling()
     world.reputation.hold_floor()

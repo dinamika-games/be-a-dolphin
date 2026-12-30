@@ -155,6 +155,7 @@ static func made_mesh(file: String) -> Mesh:
     var found := scene.find_children("*", "MeshInstance3D", true, false)
     var mesh: Mesh = (found[0] as MeshInstance3D).mesh if not found.is_empty() else null
     scene.free()
+    LoadingCover.settle()
     return mesh
 
 
@@ -184,6 +185,7 @@ static func merged_mesh(path: String) -> ArrayMesh:
     var mesh := with_lods(tool.commit_to_arrays(), material)
     scene.free()
     _merged[path] = mesh
+    LoadingCover.settle()
     return mesh
 
 
