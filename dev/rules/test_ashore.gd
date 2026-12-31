@@ -13,7 +13,10 @@ extends "res://dev/rules/rule_test.gd"
 ## * Region.clear_line leaves out samples far from every coast: over many lines
 ##   it says what asking every sample says.
 ## * Region.to_sea never gives a place on the land, near any place of any region
-##   (a dolphin of a pod began on the strip by Osor, too narrow for the grid).
+##   (a dolphin of a pod began on the strip by Osor, too narrow for the grid);
+## * a dolphin that flees, its nose at the rock, gets off the coast (the turn
+##   from the coast cancelled the turn to the clear way: Pero swam against the
+##   rock by Stiniva, and Dino by Veli Lošinj, to the end of a game of tag).
 ##
 ## Run with `godot --headless --path . --script dev/rules/test_ashore.gd`.
 
@@ -25,6 +28,14 @@ const PUSHES := 400
 const PLACES := 60
 const LINES := 3000
 const AROUND := 72
+## Where the two were held: the region, where, their heading, whom they fled.
+const HELD: Array[Array] = [
+    ["vis", Vector2(944.7, 113.9), Vector2(0.98, 0.2), Vector2(978.7, -74.0)],
+    ["losinj", Vector2(1131.5, -2306.6), Vector2(-1.0, 0.0), Vector2(1426.5, -2098.8)],
+]
+## In this long (seconds) they must be this far from there (metres).
+const FREE_IN := 8.0
+const FREE_AT := 15.0
 
 
 func _initialize() -> void:
@@ -33,6 +44,7 @@ func _initialize() -> void:
     _check_slips_back(region)
     _check_lines(region)
     _check_to_sea()
+    _check_flees_off_the_coast()
     if failures == 0:
         print("PASS test_ashore")
     finish()
@@ -126,6 +138,33 @@ func _check_to_sea() -> void:
                 var from := region.place(place) + Vector2.from_angle(k * TAU / AROUND) * 40.0
                 var at := region.to_sea(from, 6.0)
                 _check(not region.is_land(at), "%s: to_sea(%s) by %s is land" % [id, from, place])
+
+
+func _check_flees_off_the_coast() -> void:
+    var rng := RandomNumberGenerator.new()
+    rng.seed = 1
+    for held in HELD:
+        var region := Region.load_region(held[0] as String)
+        var from: Vector2 = held[1]
+        var nose: Vector2 = held[2]
+        var dolphin := Creature.new()
+        dolphin.position = from
+        dolphin.heading = atan2(nose.x, nose.y)
+        dolphin.target = held[3]
+        dolphin.mode = Creature.Mode.FLEE
+        dolphin.top = 7.0
+        dolphin.speed = 7.0
+        var farthest := 0.0
+        for k in int(FREE_IN * 15.0):
+            dolphin.step(1.0 / 15.0, region, rng)
+            farthest = maxf(farthest, dolphin.position.distance_to(from))
+        _check(
+            farthest > FREE_AT,
+            (
+                "%s: fleeing at %s, held at the coast (%.1f m in %.0f s)"
+                % [held[0], from, farthest, FREE_IN]
+            )
+        )
 
 
 ## Region.clear_line, asking every sample.

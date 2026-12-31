@@ -35,6 +35,10 @@ const ROUTE_GIVES_UP := 60.0
 const COAST_TURN := 14.0
 ## How often it asks again whether the line to where it swims is clear (seconds).
 const LINE_CHECK := 0.5
+## Fleeing with the coast behind, it holds its way this long (seconds): enough
+## to turn about. A turn away from "away" beyond this (radians) is held.
+const FLEE_HOLD := 1.5
+const FLEE_SHARP := 1.2
 
 var id := ""
 var name := ""
@@ -99,6 +103,10 @@ var _stroke_wait := 0.0
 var _line_clear := false
 var _line_to := Vector2.INF
 var _line_wait := 0.0
+## Fleeing along the coast or past the one it flees: that way, and how much
+## longer it holds it (seconds).
+var _flee_way := Vector2.ZERO
+var _flee_wait := 0.0
 ## On a route: the nearest it came to its next place, and since when.
 var _route_nearest := INF
 var _route_since := 0.0
@@ -130,6 +138,7 @@ func go_to(point: Vector2) -> void:
 
 func step(dt: float, region: Region, rng: RandomNumberGenerator) -> void:
     _line_wait -= dt
+    _flee_wait -= dt
     # On the land (home by a pier, which the distances to the coast do not
     # know), a dolphin or somebody on the way first slips back into the sea.
     if (
@@ -196,8 +205,12 @@ func step(dt: float, region: Region, rng: RandomNumberGenerator) -> void:
 
 ## Away from the target; with the coast behind, the way nearest to away
 ## that leads on through water (along the coast, or, cornered, past the one
-## it flees), rather than into it.
+## it flees), rather than into it. It holds a sharp turn for a while: turning
+## to and fro between two ways as near, it would stay pressed to the rock. In
+## an inlet too narrow for any such way, it first gets off the coast.
 func _flee_aim(region: Region) -> Vector2:
+    if _flee_wait > 0.0:
+        return position + _flee_way * 30.0
     var away := (position - target).normalized()
     if away == Vector2.ZERO:
         away = forward()
@@ -207,8 +220,11 @@ func _flee_aim(region: Region) -> Vector2:
             region.distance(position + way * 20.0) > 4.0
             and region.clear_line(position, position + way * 20.0, 2.0)
         ):
+            if absf(turn) > FLEE_SHARP:
+                _flee_way = way
+                _flee_wait = FLEE_HOLD
             return position + way * 30.0
-    return position + away * 30.0
+    return position + region.away_from_coast(position) * 30.0
 
 
 func _next_on_way(region: Region, to: Vector2) -> Vector2:
@@ -247,7 +263,9 @@ func _steer(dt: float, region: Region, aim: Vector2, wanted_speed: float) -> voi
     var look := maxf(COAST_TURN, length)
     var ahead := position + forward() * look
     var room := region.distance(ahead)
-    if room < look * 0.5:
+    # (Not one that flees: its aim keeps off the coast by itself, and the two
+    # turns, to opposite sides, would hold it against the rock.)
+    if room < look * 0.5 and mode != Mode.FLEE:
         var away := region.away_from_coast(ahead)
         var side := -signf(forward().cross(away))
         turn += (side if side != 0.0 else 1.0) * 1.5

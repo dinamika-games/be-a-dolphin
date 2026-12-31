@@ -46,7 +46,7 @@ const KEEP_UP_MOST := 0.9
 ## A leap needs Mira at Swimmer.LEAP_FROM of her top speed: a run of this
 ## many metres in open water.
 const LEAP_RUN := 12.0
-## Rivals in tag flee up to about this far (TagGame.FLEE_GAP * 2.5); this
+## Rivals in tag flee up to about this far (TagGame.FLED); this
 ## share of the water around the place must be open.
 const FLEE_ROOM := 35.0
 const OPEN_SHARE := 0.6

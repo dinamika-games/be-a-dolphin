@@ -14,6 +14,10 @@ const NO_TAG_BACK := 3.0
 const CATCH_EVERY := 18.0
 ## The rivals flee this far ahead of Mira, and chase this close.
 const FLEE_GAP := 14.0
+## Farther than this from who is it, they only idle on: they stay in the game,
+## and near its place, instead of fleeing on for hundreds of metres.
+const FLED := FLEE_GAP * 2.5
+const FLED_SPEED := 1.5
 
 var running := false
 var players: Array[Creature] = []
@@ -64,8 +68,8 @@ func step(dt: float, swimmer: Swimmer) -> bool:
             player.mode = Creature.Mode.FLEE
             player.target = mira
             player.top = clampf(pace * 0.8, 2.5, 11.0)
-            if player.position.distance_to(mira) > FLEE_GAP * 2.5:
-                player.top = 1.5
+            if player.position.distance_to(mira) > FLED:
+                player.top = FLED_SPEED
         elif player == it:
             player.mode = Creature.Mode.FOLLOW
             player.target = mira
@@ -85,7 +89,7 @@ func step(dt: float, swimmer: Swimmer) -> bool:
         else:
             player.mode = Creature.Mode.FLEE
             player.target = it.position if it != null else mira
-            player.top = 7.0
+            player.top = 7.0 if player.position.distance_to(player.target) < FLED else FLED_SPEED
     if time_left <= 0.0:
         stop()
         return true
