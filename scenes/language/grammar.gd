@@ -12,7 +12,8 @@ extends RefCounted
 ##   last two may be left out: two girls then take the third form, else the
 ##   girl's; two dolphins with a boy the boy's). A text speaks to the first
 ##   player in the story, and to both in the two players' game (`addressed`
-##   for one of them alone).
+##   for one of them alone). A text which names only one of the two and has no
+##   form for both speaks to that one: "{mira}! {you|Našao|Našla} si me".
 ## * the form for a player spoken about: [code]{mira|našao|našla}[/code] for
 ##   the first player's dolphin ([code]{mira}[/code], a boy or a girl, as the
 ##   player chose), [code]{niko|...}[/code] for the second's.
@@ -77,6 +78,7 @@ static func format(text: String, args: Dictionary = {}) -> String:
 static func address(text: String) -> String:
     if not "|" in text:
         return text
+    var named := _named(text)
     var result := ""
     var at := 0
     for match in _player_choice.search_all(text):
@@ -84,10 +86,20 @@ static func address(text: String) -> String:
         at = match.get_end()
         var forms := match.get_string(2).split("|")
         var player: int = PLAYERS[match.get_string(1)]
+        if player < 0 and forms.size() < 3 and addressed < 0:
+            player = named
         result += _pick(
             forms, _addressed_index() if player < 0 else (1 if is_female(player) else 0)
         )
     return result + text.substr(at)
+
+
+## The one player whose name is in a text, or -1 for none or both.
+static func _named(text: String) -> int:
+    var first := "{mira}" in text
+    if first == ("{niko}" in text):
+        return -1
+    return 0 if first else 1
 
 
 ## Translate a text spoken to one player alone (`addressed`), e.g., the

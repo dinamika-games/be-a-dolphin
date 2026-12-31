@@ -2281,7 +2281,7 @@ msgstr "サメに横から体当たり：{chased} / {sharks}頭おいはらっ�
 #. Said by brko (Brko, a male dolphin) when this part of the mission is done.
 #: data/missions/09_the_first_shark.tres
 msgid "It's gone! You are brave, little one. Braver than I was at your age."
-msgstr "行っちゃった！ ゆうかんだな、ちびすけ。おれがきみくらいのころより、ずっとゆうかんだ。"
+msgstr "行っちゃった！ ゆうかんだな、おちびさん。おれがきみくらいのころより、ずっとゆうかんだ。"
 
 #. The title of a mission.
 #: data/missions/09_the_first_shark.tres
@@ -2596,7 +2596,7 @@ msgstr "がけのすきまにいる、年よりのキルニャをさがそう。
 #. Said by kirnja (Kirnja, an old male grouper) when this part of the mission is done.
 #: data/missions/18_old_kirnja.tres
 msgid "Hrrm. A dolphin who asks before {she} eats. The fish? They went south, little one. Every shoal, through the Kornati. Something turned them back at the door."
-msgstr "ふむ。食べる前に、たずねるイルカか。魚？ 南へ行ったよ、ちびすけ。どの群れも、コルナティをとおってな。だが、なにかが入り口で、やつらを追い返したんじゃ。"
+msgstr "ふむ。食べる前に、たずねるイルカか。魚？ 南へ行ったよ、おちびさん。どの群れも、コルナティをとおってな。だが、なにかが入り口で、やつらを追い返したんじゃ。"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/18_old_kirnja.tres
@@ -3188,7 +3188,7 @@ msgstr "ヴランカのひなたちへ！"
 #. Said after the player chose this answer.
 #: data/missions/33_the_hungry_ones.tres
 msgid "Thank you! Stina's pod is quick: they'll catch the next one."
-msgstr "ありがとう！ スティナのむれはすばやいから、つぎの群れをつかまえるさ。"
+msgstr "ありがとう！ スティナのむれはすばやいから、つぎの群れをつかまえるよ。"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/33_the_hungry_ones.tres
@@ -3348,7 +3348,7 @@ msgstr "キルニャのところへ泳いで、伝えよう。"
 #. Said by kirnja (Kirnja, an old male grouper) when this part of the mission is done.
 #: data/missions/36_what_the_fish_say.tres
 msgid "Quiet, you say. The fish feel what you do not see. Go back with your clicks, little one."
-msgstr "しずか、か。魚は、きみに見えないものを感じるんじゃ。カチカチ音をもってもどってみな、ちびすけ。"
+msgstr "しずか、か。魚は、きみに見えないものを感じるんじゃ。カチカチ音をもってもどってみな、おちびさん。"
 
 #. The title of a mission.
 #: data/missions/36_what_the_fish_say.tres
@@ -4504,7 +4504,7 @@ msgstr "城かべの下のカヤック"
 #. Said by kayak_group (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
 #: data/missions/70_the_kayaks_under_the_walls.tres
 msgid "We paddle round the walls of Dubrovnik today. A paddle slipped out of a girl's hands under the fortress of Lovrijenac, and the current takes it away."
-msgstr "きょうはドゥブロヴニクの城かべを、カヤックで回るの。ロヴリイェナツのとりでの下で、女の子の手からパドルがすべり落ちて、海流に流されていっちゃった。"
+msgstr "きょうはドゥブロヴニクの城かべを、カヤックで回るんだ。ロヴリイェナツのとりでの下で、女の子の手からパドルがすべり落ちて、海流に流されていっちゃった。"
 
 #. Said by kayak_group (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
 #: data/missions/70_the_kayaks_under_the_walls.tres
@@ -4889,7 +4889,7 @@ msgstr "冬の大きな魚の群れが、とうとうスラカネの沖にやっ
 #. Said by nona (Nona, a female dolphin, Mira's grandmother), offering the mission.
 #: data/missions/81_heart_of_the_pod.tres
 msgid "Call them all: the cliff pod, the far pod, our own, and the friends you made in the south, who came north to see you. Then lead the hunt. This one is yours, {mira}."
-msgstr "みんなをよびなさい。がけのむれ、遠くのむれ、わたしたちのむれ、それに南でできた友だち。きみに会いに北まで来てくれたんだよ。そして、かりをリードするんだ。これは、きみのかりだよ、{mira}。"
+msgstr "みんなをよびなさい。がけのむれ、遠くのむれ、わたしたちのむれ、それに南でできた友だち。きみに会いに北まで来てくれたんだよ。そして、かりをリードするんだよ。これは、きみのかりだよ、{mira}。"
 
 #. An answer the player picks with an elbow (short, a few words).
 #: data/missions/82_the_summer_route.tres
@@ -5724,7 +5724,7 @@ msgstr "プーラのゴミ"
 #. Said by turtle_hospital (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
 #: data/missions/errand_litter_of_pula.tres
 msgid "A big harbour makes a lot of litter. A turtle thinks a floating bag is a jellyfish, and eats it."
-msgstr "大きなみなとからは、ゴミがたくさん出るの。カメはうかんでいるふくろをクラゲだと思って、食べちゃうのよ。"
+msgstr "大きなみなとからは、ゴミがたくさん出るんだ。カメはうかんでいるふくろをクラゲだと思って、食べちゃうんだよ。"
 
 #. Said by turtle_hospital (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
 #: data/missions/errand_litter_of_pula.tres
@@ -5944,12 +5944,12 @@ msgstr "ペルラをウミガメびょういんまでつれて帰ろう。つか
 #. Said by turtle_hospital (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_perla_in_volme.tres
 msgid "There she is! Not a scratch on her shell. Thank you, {mira}."
-msgstr "いた！ こうらにきず1つないわ。ありがとう、{mira}。"
+msgstr "いた！ こうらにきず1つないよ。ありがとう、{mira}。"
 
 #. Said by turtle_hospital (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_perla_in_volme.tres
 msgid "The bay of Paltana is the harbour of two villages, Banjole and Volme. Perla wanted to see both!"
-msgstr "パルタナのいりえは、バニョレとヴォルメ、2つの村のみなとなの。ペルラは、どっちも見たかったのね！"
+msgstr "パルタナのいりえは、バニョレとヴォルメ、2つの村のみなとなんだ。ペルラは、どっちも見たかったんだね！"
 
 #. The title of a mission.
 #: data/missions/errand_perla_in_volme.tres
@@ -5959,12 +5959,12 @@ msgstr "ヴォルメのいりえのペルラ"
 #. Said by turtle_hospital (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
 #: data/missions/errand_perla_in_volme.tres
 msgid "A lady from Volme called us: a young turtle with a radio on her shell swims round and round in their little harbour. That's Perla!"
-msgstr "ヴォルメの女の人から電話があったの。こうらに無線をつけた子ガメが、小さなみなとでぐるぐる泳いでいるって。ペルラだよ！"
+msgstr "ヴォルメの女の人から電話があったんだ。こうらに無線をつけた子ガメが、小さなみなとでぐるぐる泳いでいるって。ペルラだよ！"
 
 #. Said by turtle_hospital (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
 #: data/missions/errand_perla_in_volme.tres
 msgid "Volme is the next bay past Banjole. Find her, and lead her back to us?"
-msgstr "ヴォルメは、バニョレのとなりのいりえよ。見つけて、つれて帰ってきてくれる？"
+msgstr "ヴォルメは、バニョレのとなりのいりえだよ。見つけて、つれて帰ってきてくれる？"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_perlas_tag.tres
@@ -5984,7 +5984,7 @@ msgstr "ウミガメびょういんの人たちを、ペルラのところへつ
 #. Said by turtle_hospital (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_perlas_tag.tres
 msgid "Fat and happy! Her tag says she swam all the way round Istria. Off you go, Perla."
-msgstr "まるまるして、元気いっぱい！ タグによると、イストラをぐるっと一周泳いだのね。さあ、行ってらっしゃい、ペルラ。"
+msgstr "まるまるして、元気いっぱい！ タグによると、イストラをぐるっと一周泳いだんだね。さあ、行ってらっしゃい、ペルラ。"
 
 #. The title of a mission.
 #: data/missions/errand_perlas_tag.tres
@@ -5994,12 +5994,12 @@ msgstr "ペルラのタグ"
 #. Said by turtle_hospital (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
 #: data/missions/errand_perlas_tag.tres
 msgid "Perla carries a little radio on her shell. It tells us where she swims. Today it says: near Kamenjak!"
-msgstr "ペルラは、こうらに小さな無線をつけているの。どこを泳いでいるか教えてくれるのよ。きょうは、カメニャクの近くだって！"
+msgstr "ペルラは、こうらに小さな無線をつけているんだ。どこを泳いでいるか教えてくれるんだよ。きょうは、カメニャクの近くだって！"
 
 #. Said by turtle_hospital (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
 #: data/missions/errand_perlas_tag.tres
 msgid "Find her, and lead our boat to her? We want to see if she is fat and happy."
-msgstr "見つけて、わたしたちの船をつれていってくれる？ まるまるして元気か、見たいの。"
+msgstr "見つけて、わたしたちの船をつれていってくれる？ まるまるして元気か、見たいんだ。"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_pipo_and_the_seahorse.tres
@@ -6906,7 +6906,7 @@ msgstr "なくした水中メガネ"
 #. Said by sailing_kornati (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
 #: data/missions/errand_the_lost_mask.tres
 msgid "My diving mask sank where we anchored last night, by Piškera! I can't see a thing under water without it."
-msgstr "ゆうべ、ピシュケラのそばでいかりを下ろしたところで、水中メガネがしずんじゃったの！ あれがないと、水の中で何も見えないのよ。"
+msgstr "ゆうべ、ピシュケラのそばでいかりを下ろしたところで、水中メガネがしずんじゃったんだ！ あれがないと、水の中で何も見えないんだよ。"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_the_moray_of_the_walls.tres
@@ -7001,7 +7001,7 @@ msgstr "あらしの船乗り"
 #. Said by sailing_kornati (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
 #: data/missions/errand_the_sailor_from_the_storm.tres
 msgid "Dolphin! A gust knocked our friend into the water when you passed with the calves! He has his life jacket on, but the waves carry him away from us."
-msgstr "イルカさん！ きみが子どもたちと通ったとき、強い風で友だちが水に落ちちゃったの！ ライフジャケットは着ているけど、波に流されていくのよ。"
+msgstr "イルカさん！ きみが子どもたちと通ったとき、強い風で友だちが水に落ちちゃったんだ！ ライフジャケットは着ているけど、波に流されていくんだよ。"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_the_sea_microphone.tres
@@ -7182,7 +7182,7 @@ msgstr "ウミガメびょういんまで泳いで、伝えよう。"
 #. Said by turtle_hospital (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_the_turtle_hospital.tres
 msgid "She went straight out. Every turtle we let go is a little party for us."
-msgstr "まっすぐ沖へ行ったね。カメを海に帰すたびに、わたしたちには小さなパーティーなの。"
+msgstr "まっすぐ沖へ行ったね。カメを海に帰すたびに、わたしたちには小さなパーティーなんだ。"
 
 #. The title of a mission.
 #. The name of a character of the sea (a boat): a proper name stays as it is.
@@ -7193,12 +7193,12 @@ msgstr "ウミガメびょういん"
 #. Said by turtle_hospital (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
 #: data/missions/errand_the_turtle_hospital.tres
 msgid "Hello, dolphin! We care for sick sea turtles here, by the old fort. This is Perla. She swallowed a fishing hook, and now she is well again."
-msgstr "こんにちは、イルカさん！ ここは古いとりでのそばで、病気のウミガメのおせわをしているの。この子はペルラ。つりばりをのみこんじゃったけど、もう元気になったのよ。"
+msgstr "こんにちは、イルカさん！ ここは古いとりでのそばで、病気のウミガメのおせわをしているんだ。この子はペルラ。つりばりをのみこんじゃったけど、もう元気になったんだよ。"
 
 #. Said by turtle_hospital (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
 #: data/missions/errand_the_turtle_hospital.tres
 msgid "Today she goes home to the open sea. Will you swim with her, so she is not alone?"
-msgstr "きょう、ペルラは沖のふるさとへ帰るの。ひとりぼっちにならないように、いっしょに泳いでくれる？"
+msgstr "きょう、ペルラは沖のふるさとへ帰るんだ。ひとりぼっちにならないように、いっしょに泳いでくれる？"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_the_turtle_of_proizd.tres
@@ -7323,12 +7323,12 @@ msgstr "黄色いアヒル"
 #. Said by sailing_3 (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
 #: data/missions/errand_the_yellow_duck.tres
 msgid "Hello, dolphin! Our little one dropped her duck overboard, and now she won't stop crying."
-msgstr "こんにちは、イルカさん！ うちのちびちゃんが、アヒルを海に落としちゃって、なきやまないの。"
+msgstr "こんにちは、イルカさん！ うちのちびちゃんが、アヒルを海に落としちゃって、なきやまないんだ。"
 
 #. Said by sailing_3 (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
 #: data/missions/errand_the_yellow_duck.tres
 msgid "It must be floating somewhere in the bay of Čikat. Could you find it?"
-msgstr "チカトのいりえのどこかに、ういているはずなの。見つけてくれる？"
+msgstr "チカトのいりえのどこかに、ういているはずなんだ。見つけてくれる？"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_the_young_vulture.tres
@@ -7998,7 +7998,7 @@ msgstr "ウニイェの沖で、古いあみのかけらを引き上げよう：
 #. Said by grom (Grom, a male dolphin who leads the far pod) when this part of the mission is done.
 #: data/missions/pod_far_3_the_net_that_took_mali.tres
 msgid "...Thank you, little one. Nobody ever did that. Not the cliff pod, not Nona's pod. Nobody."
-msgstr "……ありがとう、ちびすけ。そんなことをしてくれた者は、今までだれもいなかった。がけのむれも、ノナのむれも。だれも。"
+msgstr "……ありがとう、おちびさん。そんなことをしてくれた者は、今までだれもいなかった。がけのむれも、ノナのむれも。だれも。"
 
 #. The title of a mission.
 #: data/missions/pod_far_3_the_net_that_took_mali.tres
@@ -8063,7 +8063,7 @@ msgstr "スラカネのかり"
 #. Said by grom (Grom, a male dolphin who leads the far pod), offering the mission.
 #: data/missions/pod_far_5_hunt_at_the_srakane.tres
 msgid "You chose my sea. Then lead the hunt, little one. Bring the sardines to the Srakane, and the three pods will be waiting."
-msgstr "きみはおれの海をえらんだ。じゃあ、かりをリードしてくれ、ちびすけ。イワシをスラカネまでつれてこい。3つのむれがまっているぞ。"
+msgstr "きみはおれの海をえらんだ。じゃあ、かりをリードしてくれ、おちびさん。イワシをスラカネまでつれてこい。3つのむれがまっているぞ。"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/pod_far_6_games_on_the_shelf.tres
@@ -8478,7 +8478,7 @@ msgstr "つりばりがとれて、クラゲみたいにかるくなったよ！
 #. Said by the character turtle_hospital (people on a boat; gender not given: avoid gendered forms, else masculine) when it has no mission for the player.
 #: data/regions/istria/region.tres
 msgid "Hello, dolphin! We care for the sick sea turtles here, in the old fort."
-msgstr "こんにちは、イルカさん！ ここの古いとりでで、病気のウミガメのおせわをしているのよ。"
+msgstr "こんにちは、イルカさん！ ここの古いとりでで、病気のウミガメのおせわをしているんだよ。"
 
 #. The name of a character of the sea (a boat): a proper name stays as it is.
 #: data/regions/istria/region.tres
@@ -8683,7 +8683,7 @@ msgstr "キルニャ"
 #. Said by the character kirnja (Kirnja, an old male grouper) when it has no mission for the player.
 #: data/regions/kornati/region.tres
 msgid "Hrrm. The cliffs remember everything, little one."
-msgstr "ふむ。がけは何でもおぼえておるぞ、ちびすけ。"
+msgstr "ふむ。がけは何でもおぼえておるぞ、おちびさん。"
 
 #. Said by the character ranger_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when it has no mission for the player.
 #: data/regions/kornati/region.tres
@@ -8713,7 +8713,7 @@ msgstr "50回の夏、この島々で魚をとってきたんだ、イルカさ�
 #. Said by the character sailing_kornati (people on a boat; gender not given: avoid gendered forms, else masculine) when it has no mission for the player.
 #: data/regions/kornati/region.tres
 msgid "What a beach! We sail here every summer."
-msgstr "すてきなはまべ！ 毎年夏、ヨットでここに来るのよ。"
+msgstr "すてきなはまべ！ 毎年夏、ヨットでここに来るんだよ。"
 
 #. The name of a character of the sea (a fish): a proper name stays as it is.
 #: data/regions/kornati/region.tres
@@ -9153,7 +9153,7 @@ msgstr "遠くのむれは、もうきみのくちぶえを知っているぞ、
 #. Said by the character grom (Grom, a male dolphin who leads the far pod) when it has no mission for the player.
 #: data/regions/losinj/region.tres
 msgid "I trust you, little one. Do not make me sorry."
-msgstr "きみをしんじるぞ、ちびすけ。こうかいさせるなよ。"
+msgstr "きみをしんじるぞ、おちびさん。こうかいさせるなよ。"
 
 #. Said by the character grom (Grom, a male dolphin who leads the far pod) when it has no mission for the player.
 #: data/regions/losinj/region.tres

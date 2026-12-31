@@ -972,7 +972,7 @@ msgstr "Gara {number}"
 
 #: scenes/rules/two_player_game.gd scenes/sea/hud_game.gd
 msgid "Well swum, both of you!"
-msgstr "Notuat bukur, të dy!"
+msgstr "Notuat bukur, {you|të dy|të dy|të dy|të dyja}!"
 
 #: scenes/rules/two_player_game.gd
 msgid "{mira} is through every ring!"
@@ -988,7 +988,7 @@ msgstr "{niko} fiton garën! Notove bukur, {mira}!"
 
 #: scenes/rules/two_player_game.gd
 msgid "Both at once! A tie!"
-msgstr "Të dy njëherësh! Barazim!"
+msgstr "{you|Të dy|Të dy|Të dy|Të dyja} njëherësh! Barazim!"
 
 #: scenes/rules/weather.gd
 msgid "The sun is going down. At night the sea glows where you swim!"
@@ -1854,7 +1854,7 @@ msgstr "Ndërsa ziheshin, i vogli Mali hyri në një rrjetë peshkimi. Ai nuk u 
 #. the story of the dolphins, one line with each picture, told while the sea loads
 #: scenes/start/loading_cover.gd
 msgid "The pod broke in three: one in the bays, one by the cliffs, one far out in the open sea."
-msgstr "Tufa u nda në tre: një në gjire, një pranë shkëmbinjve, një larg në det të hapur."
+msgstr "Tufa u nda në tri: një në gjire, një pranë shkëmbinjve, një larg në det të hapur."
 
 #. the story of the dolphins, one line with each picture, told while the sea loads
 #: scenes/start/loading_cover.gd
@@ -3652,7 +3652,7 @@ msgstr "Çoja Valit."
 #. Said by val (Val, a young male striped dolphin) when this part of the mission is done.
 #: data/missions/46_val_is_hungry.tres
 msgid "Sardines! At home we eat the little squid that come up at night. These are good too. Thank you, big grey dolphin."
-msgstr "Sardele! Në shtëpi hamë kallamarët e vegjël që dalin natën. Edhe këta janë të mirë. Faleminderit, delfin i madh gri."
+msgstr "Sardele! Në shtëpi hamë kallamarët e vegjël që dalin natën. Edhe këto janë të mira. Faleminderit, delfin i madh gri."
 
 #. The title of a mission.
 #: data/missions/46_val_is_hungry.tres
@@ -4185,7 +4185,7 @@ msgstr "Thuaji Bonacës kë do të ndihmosh të parin."
 #. Said by iva (Iva, a young female dolphin), before the player chooses one of two answers.
 #: data/missions/60_jugo.tres data/missions/errand_two_calls.tres
 msgid "Who do you help first?"
-msgstr "Kë ndihmon të parin?"
+msgstr "Kë ndihmon së pari?"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/60_jugo.tres
@@ -5773,7 +5773,7 @@ msgstr "Çoja varkës së gjelbër."
 #. Said by ranger_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_litter_of_the_kornati.tres
 msgid "Clean again, until the next wind. And then we'll call you again!"
-msgstr "Sërish e pastër, deri në erën tjetër. Dhe atëherë do të të thërrasim prapë!"
+msgstr "Sërish i pastër, deri në erën tjetër. Dhe atëherë do të të thërrasim prapë!"
 
 #. The title of a mission.
 #: data/missions/errand_litter_of_the_kornati.tres
@@ -7392,7 +7392,7 @@ msgstr "Atëherë do të rri me Linën derisa të vish."
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_two_calls.tres
 msgid "Tell Iva whom you help first."
-msgstr "Thuaji Ivës kë do të ndihmosh të parin."
+msgstr "Thuaji Ivës kë do të ndihmosh të parën."
 
 #. Said by iva (Iva, a young female dolphin) when this part of the mission is done.
 #: data/missions/errand_two_calls.tres
@@ -7412,7 +7412,7 @@ msgstr "{mira}, shpejt! Lina ka frikë nga kandilat e detit në kanal dhe nuk no
 #. Said by iva (Iva, a young female dolphin), offering the mission.
 #: data/missions/errand_two_calls.tres
 msgid "And Oki's den is blocked: a crate fell over the door in the bura. Who do you help first? I'll go to the other one."
-msgstr "Dhe strofulla e Okit është e bllokuar: një arkë ra mbi derë gjatë murlanit. Kë ndihmon të parin? Unë do të shkoj te tjetra."
+msgstr "Dhe strofulla e Okit është e bllokuar: një arkë ra mbi derë gjatë murlanit. Kë ndihmon të parën? Unë do të shkoj te tjetra."
 
 #. An answer the player picks with an elbow (short, a few words).
 #: data/missions/pod_all_2_the_next_hunt.tres
@@ -8082,7 +8082,7 @@ msgstr "Tregoja Kišës gjahun tënd."
 #. Said by kisa (Kiša, a young female dolphin) when this part of the mission is done.
 #: data/missions/pod_far_6_games_on_the_shelf.tres
 msgid "Three! I only have two. Grom laughed out loud, {mira}. Grom never laughs."
-msgstr "Tre! Unë kam vetëm dy. Grom qeshi me zë të lartë, {mira}. Grom nuk qesh kurrë."
+msgstr "Tri! Unë kam vetëm dy. Grom qeshi me zë të lartë, {mira}. Grom nuk qesh kurrë."
 
 #. The title of a mission.
 #: data/missions/pod_far_6_games_on_the_shelf.tres

@@ -3093,7 +3093,7 @@ msgstr "훠이, 도미야, 훠이! 여기 물맛을 봐요. 강의 민물이 짠
 #. What to do now (shown on the screen during the mission).
 #: data/missions/31_the_mussel_farmers.tres
 msgid "Swim to the farmer and ask why so many fish came this year."
-msgstr "양식장 아저씨에게 헤엄쳐 가서 올해는 왜 물고기가 이렇게 많이 왔는지 물어봐요."
+msgstr "양식장 주인에게 헤엄쳐 가서 올해는 왜 물고기가 이렇게 많이 왔는지 물어봐요."
 
 #. Said by mussel_farmer (the mussel farmer, a person (gender not given: avoid gendered forms, else masculine)) when this part of the mission is done.
 #: data/missions/31_the_mussel_farmers.tres
@@ -3128,7 +3128,7 @@ msgstr "{mira}! 해파리를 따라 여기까지 왔는데, 밧줄이 그만... 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/32_lada_at_the_river_mouth.tres
 msgid "Lead the farmer to Lada."
-msgstr "양식장 아저씨를 라다에게 데려가요."
+msgstr "양식장 주인을 라다에게 데려가요."
 
 #. Said by mussel_farmer (the mussel farmer, a person (gender not given: avoid gendered forms, else masculine)) when this part of the mission is done.
 #: data/missions/32_lada_at_the_river_mouth.tres
@@ -5259,7 +5259,7 @@ msgstr "떨어져 나간 부표 찾기: {count}개 중 {picked}개."
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_floats_of_ston.tres
 msgid "Bring them to the oyster farmer."
-msgstr "굴 양식장 아저씨에게 가져다줘요."
+msgstr "굴 양식장 주인에게 가져다줘요."
 
 #. Said by ston_farmer (the oyster farmer of Ston, a person (gender not given: avoid gendered forms, else masculine)) when this part of the mission is done.
 #: data/missions/errand_floats_of_ston.tres
@@ -5279,7 +5279,7 @@ msgstr "바람이 또 부표 몇 개를 가져가 버렸어요. 찾아 줄래요
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_floats_of_the_mussel_farm.tres
 msgid "Bring them to the mussel farmer."
-msgstr "홍합 양식장 아저씨에게 가져다줘요."
+msgstr "홍합 양식장 주인에게 가져다줘요."
 
 #. Said by mussel_farmer (the mussel farmer, a person (gender not given: avoid gendered forms, else masculine)) when this part of the mission is done.
 #: data/missions/errand_floats_of_the_mussel_farm.tres
@@ -8398,7 +8398,7 @@ msgstr "믈레트 보호 대원들"
 #. The name of a character of the sea (a boat): a proper name stays as it is.
 #: data/regions/dubrovnik/region.tres
 msgid "The oyster farmer of Ston"
-msgstr "스톤의 굴 양식장 아저씨"
+msgstr "스톤의 굴 양식장 주인"
 
 #. The name of a character of the sea (a boat): a proper name stays as it is.
 #: data/regions/dubrovnik/region.tres
@@ -8503,7 +8503,7 @@ msgstr "로비니 앞바다에는 오래된 배들이 있어요. 우리는 그 �
 #. The name of a character of the sea (a boat): a proper name stays as it is.
 #: data/regions/istria/region.tres
 msgid "The mussel farmer of Lim"
-msgstr "림의 홍합 양식장 아저씨"
+msgstr "림의 홍합 양식장 주인"
 
 #. Said by the character lim_farmer (the mussel farmer of Lim, a person (gender not given: avoid gendered forms, else masculine)) when it has no mission for the player.
 #: data/regions/istria/region.tres
@@ -9203,7 +9203,7 @@ msgstr "강물에 해파리가 정말 많아요!"
 #. The name of a character of the sea (a boat): a proper name stays as it is.
 #: data/regions/sibenik/region.tres
 msgid "The mussel farmer"
-msgstr "홍합 양식장 아저씨"
+msgstr "홍합 양식장 주인"
 
 #. Said by the character mussel_farmer (the mussel farmer, a person (gender not given: avoid gendered forms, else masculine)) when it has no mission for the player.
 #: data/regions/sibenik/region.tres

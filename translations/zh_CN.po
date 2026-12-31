@@ -1845,7 +1845,7 @@ msgstr "后来，有一个冬天没有沙丁鱼。饥饿的海豚为最后一群
 #. the story of the dolphins, one line with each picture, told while the sea loads
 #: scenes/start/loading_cover.gd
 msgid "While they fought, little Mali swam into a fishing net. He never came home."
-msgstr "就在它们打架的时候，小马利游进了一张渔网。它再也没有回家。"
+msgstr "就在它们打架的时候，小马利游进了一张渔网。他再也没有回家。"
 
 #. the story of the dolphins, one line with each picture, told while the sea loads
 #: scenes/start/loading_cover.gd
@@ -4704,7 +4704,7 @@ msgstr "游到苏萨克的海鸥那里，问问她。"
 #. What to do now (shown on the screen during the mission).
 #: data/missions/77_the_winter_sardines.tres
 msgid "Follow the gull to where it dives."
-msgstr "跟着海鸥，到它潜下去的地方。"
+msgstr "跟着海鸥，到她潜下去的地方。"
 
 #. Said by gull (the gull, a female gull) when this part of the mission is done.
 #: data/missions/77_the_winter_sardines.tres
@@ -7418,7 +7418,7 @@ msgstr "在斯拉卡内！"
 #. Said after the player chose this answer.
 #: data/missions/pod_all_2_the_next_hunt.tres
 msgid "The far pod's sea. Grom will be proud, and Vela will want to show you her games."
-msgstr "远方海豚群的海。格罗姆会很骄傲，薇拉会想给你看她们的游戏。"
+msgstr "远方海豚群的海。格罗姆会很骄傲，薇拉会想给你看她的游戏。"
 
 #. An answer the player picks with an elbow (short, a few words).
 #: data/missions/pod_all_2_the_next_hunt.tres
@@ -7428,7 +7428,7 @@ msgstr "在奥索尔海峡！"
 #. Said after the player chose this answer.
 #: data/missions/pod_all_2_the_next_hunt.tres
 msgid "The cliff pod's channel. Vela will be proud, and Grom will want to show you his games."
-msgstr "悬崖海豚群的海峡。薇拉会很骄傲，格罗姆会想给你看他们的游戏。"
+msgstr "悬崖海豚群的海峡。薇拉会很骄傲，格罗姆会想给你看他的游戏。"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/pod_all_2_the_next_hunt.tres
@@ -7958,7 +7958,7 @@ msgstr "远方海豚群在我的岛外面捕猎。格罗姆带领它们。被那
 #. Said by gull (the gull, a female gull), offering the mission.
 #: data/missions/pod_far_1_out_past_susak.tres
 msgid "He does not talk to bay dolphins. But he respects those who keep up. Find him, and swim with them!"
-msgstr "他不和海湾的海豚说话。可是他尊重能跟上的海豚。找到他，和他们一起游吧！"
+msgstr "他不和海湾的海豚说话。可是他尊重能跟上的海豚。找到他，和它们一起游吧！"
 
 #. The player's answer that takes the mission (short).
 #: data/missions/pod_far_1_out_past_susak.tres

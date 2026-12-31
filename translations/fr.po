@@ -4803,7 +4803,7 @@ msgstr "La dispute des anciens"
 #. Said by nona (Nona, a female dolphin, Mira's grandmother), offering the mission.
 #: data/missions/78_the_elders_quarrel.tres
 msgid "Once, the pods let you choose where they hunt. Now Vela and Grom ask your advice on the old quarrel itself, {mira}. No dolphin so young was ever asked that."
-msgstr "Une fois, les groupes t'ont laissé choisir où ils chassent. Maintenant, Vela et Grom te demandent conseil sur la vieille dispute elle-même, {mira}. On n'a jamais demandé ça à un dauphin aussi jeune."
+msgstr "Une fois, les groupes t'ont {you|laissé|laissée} choisir où ils chassent. Maintenant, Vela et Grom te demandent conseil sur la vieille dispute elle-même, {mira}. On n'a jamais demandé ça à un dauphin aussi jeune."
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother), offering the mission.
 #: data/missions/78_the_elders_quarrel.tres
@@ -4973,7 +4973,7 @@ msgstr "Un poisson pour Nona"
 #. Said by nona (Nona, a female dolphin, Mira's grandmother), offering the mission.
 #: data/missions/errand_a_fish_for_nona.tres
 msgid "My teeth are old, little one. Would you bring me a fish?"
-msgstr "Mes dents sont vieilles, ma puce. Tu veux bien m'apporter un poisson ?"
+msgstr "Mes dents sont vieilles, mon trésor. Tu veux bien m'apporter un poisson ?"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_a_garfish_for_toni.tres
@@ -5848,7 +5848,7 @@ msgstr "Trouve Jadra près des Brijuni : écoute son sifflement."
 #. Said by jadra (Jadra, an old female dolphin) when this part of the mission is done.
 #: data/missions/errand_nonas_old_friend.tres
 msgid "Nona's whistle! In the mouth of a calf! Then you must be her grandchild, {mira}. Welcome to Istria."
-msgstr "Le sifflement de Nona ! Dans la bouche d'un petit ! Alors tu dois être {mira|son petit-fils|sa petite-fille}, {mira}. Bienvenue en Istrie."
+msgstr "Le sifflement de Nona ! Dans la bouche d'un petit ! Alors tu dois être {you|son petit-fils|sa petite-fille}, {mira}. Bienvenue en Istrie."
 
 #. The title of a mission.
 #: data/missions/errand_nonas_old_friend.tres
@@ -7467,7 +7467,7 @@ msgstr "Les trois groupes veulent de nouveau chasser ensemble à la prochaine lu
 #. Said by nona (Nona, a female dolphin, Mira's grandmother), offering the mission.
 #: data/missions/pod_all_2_the_next_hunt.tres
 msgid "They both said: let {mira} decide. You choose, little one. Whichever you choose, the other pod will be glad too."
-msgstr "Ils ont dit tous les deux : c'est {mira} qui décide. À toi de choisir, ma puce. Quel que soit ton choix, l'autre groupe sera content aussi."
+msgstr "Ils ont dit tous les deux : c'est {mira} qui décide. À toi de choisir, mon trésor. Quel que soit ton choix, l'autre groupe sera content aussi."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/pod_all_3_the_peace_of_the_pods.tres
@@ -7567,7 +7567,7 @@ msgstr "Trois groupes"
 #. Said by nona (Nona, a female dolphin, Mira's grandmother), offering the mission.
 #: data/missions/pod_cliff_1_three_pods.tres
 msgid "Sit with me, little one. I must tell you something old."
-msgstr "Viens près de moi, ma puce. Je dois te raconter une vieille histoire."
+msgstr "Viens près de moi, mon trésor. Je dois te raconter une vieille histoire."
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother), offering the mission.
 #: data/missions/pod_cliff_1_three_pods.tres
@@ -8262,7 +8262,7 @@ msgstr "Suis Bonaca autour des îlots de Ravnik et reviens à Stiniva."
 #. Said by bonaca (Bonaca, a female dolphin who leads the pod of the far islands) when this part of the mission is done.
 #: data/missions/pod_vis_1_keep_up_with_bonaca.tres
 msgid "You keep up, and you don't show off. The pod of the far islands will answer your whistle."
-msgstr "Tu suis le rythme, et tu ne fais pas {you|le malin|ta maligne}. Le groupe des îles lointaines répondra à ton sifflement."
+msgstr "Tu suis le rythme, et tu ne fais pas {you|le malin|la maligne}. Le groupe des îles lointaines répondra à ton sifflement."
 
 #. The title of a mission.
 #: data/missions/pod_vis_1_keep_up_with_bonaca.tres
@@ -8657,7 +8657,7 @@ msgstr "Zora"
 #. Said by the character zora (Zora, a young female dolphin, Stina's daughter) when it has no mission for the player.
 #: data/regions/kornati/region.tres data/regions/sibenik/region.tres
 msgid "Race you to the crowns! ...Mama says I may not."
-msgstr "Le premier aux couronnes ! … Maman dit que je n'ai pas le droit."
+msgstr "{you|Le premier|La première} aux couronnes ! … Maman dit que je n'ai pas le droit."
 
 #. The name of a character of the sea (a dolphin): a proper name stays as it is.
 #: data/regions/kornati/region.tres data/regions/sibenik/region.tres
@@ -8812,7 +8812,7 @@ msgstr "Nona"
 #. Said by the character nona (Nona, a female dolphin, Mira's grandmother) when it has no mission for the player.
 #: data/regions/losinj/region.tres
 msgid "The sea is wide, little one. Learn it bay by bay."
-msgstr "La mer est grande, ma puce. Apprends-la baie après baie."
+msgstr "La mer est grande, mon trésor. Apprends-la baie après baie."
 
 #. Said by the character nona (Nona, a female dolphin, Mira's grandmother) when it has no mission for the player.
 #: data/regions/losinj/region.tres
@@ -9097,7 +9097,7 @@ msgstr "Vela"
 #. Said by the character vela (Vela, a female dolphin who leads the cliff pod) when it has no mission for the player.
 #: data/regions/losinj/region.tres
 msgid "Island calf. The channel is ours: go back to your bays."
-msgstr "Petit des îles. Le chenal est à nous : retourne dans tes baies."
+msgstr "{you|Petit|Petite} des îles. Le chenal est à nous : retourne dans tes baies."
 
 #. Said by the character vela (Vela, a female dolphin who leads the cliff pod) when it has no mission for the player.
 #: data/regions/losinj/region.tres
@@ -9132,7 +9132,7 @@ msgstr "Vela dit que je n'ai pas le droit de parler aux dauphins des îles."
 #. Said by the character ruza (Ruža, a young female dolphin) when it has no mission for the player.
 #: data/regions/losinj/region.tres
 msgid "Race you to the cliffs, {mira}!"
-msgstr "Le premier aux falaises, {mira} !"
+msgstr "{you|Le premier|La première} aux falaises, {mira} !"
 
 #. The name of a character of the sea (a dolphin): a proper name stays as it is.
 #: data/regions/losinj/region.tres
@@ -9162,7 +9162,7 @@ msgstr "Je te fais confiance, petit dauphin. Ne me fais pas regretter."
 #. Said by the character grom (Grom, a male dolphin who leads the far pod) when it has no mission for the player.
 #: data/regions/losinj/region.tres
 msgid "Mali would have liked you, {mira}."
-msgstr "Mali t'aurait bien aimé, {mira}."
+msgstr "Mali t'aurait bien {you|aimé|aimée}, {mira}."
 
 #. The name of a character of the sea (a dolphin): a proper name stays as it is.
 #: data/regions/losinj/region.tres

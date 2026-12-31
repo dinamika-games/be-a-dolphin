@@ -520,7 +520,7 @@ msgstr "झुंड उदास है। हमारे साथ खेल�
 
 #: scenes/rules/pod_mood.gd
 msgid "The pod is glad! The young ones want to swim with {mira}."
-msgstr "झुंड ख़ुश है! छोटे डॉल्फ़िन {mira} के साथ तैरना चाहते हैं।"
+msgstr "झुंड ख़ुश है! छोटी डॉल्फ़िन {mira} के साथ तैरना चाहती हैं।"
 
 #: scenes/rules/pod_sleep.gd
 msgid "Good morning! Time for a break: stand up, stretch and drink some water."
@@ -2009,7 +2009,7 @@ msgstr "तैरकर नोना तक जाओ। तीर दिखा�
 #. Said by nona (Nona, a female dolphin, Mira's grandmother) when this part of the mission is done.
 #: data/missions/01_the_first_stroke.tres
 msgid "There you are! One strong beat, and a long glide: that is how dolphins swim."
-msgstr "{you|आ गए|आ गई} तुम! एक ज़ोरदार धक्का, और लंबा फिसलना: डॉल्फ़िन ऐसे ही तैरती हैं।"
+msgstr "{you|आ गए|आ गईं} तुम! एक ज़ोरदार धक्का, और लंबा फिसलना: डॉल्फ़िन ऐसे ही तैरती हैं।"
 
 #. The title of a mission.
 #: data/missions/01_the_first_stroke.tres
@@ -2455,7 +2455,7 @@ msgstr "पूरा झुंड, एक साथ, तुम्हारे �
 #. Said by nona (Nona, a female dolphin, Mira's grandmother) when this part of the mission is done.
 #: data/missions/14_nonas_whistle.tres
 msgid "I am old and tired. From now on, the young ones will follow your whistle."
-msgstr "मैं बूढ़ी और थकी हुई हूँ। अब से छोटे डॉल्फ़िन तुम्हारी सीटी के पीछे चलेंगे।"
+msgstr "मैं बूढ़ी और थकी हुई हूँ। अब से छोटी डॉल्फ़िन तुम्हारी सीटी के पीछे चलेंगी।"
 
 #. The title of a mission.
 #: data/missions/14_nonas_whistle.tres
@@ -2821,12 +2821,12 @@ msgstr "तो फिर तेज़ी से! लहरों में उ�
 #. What to do now (shown on the screen during the mission).
 #: data/missions/24_the_bura_of_the_kornati.tres
 msgid "Tell Stina which way you lead the calves."
-msgstr "स्तीना को बताओ कि तुम बच्चों को किस रास्ते से ले जाओगी।"
+msgstr "स्तीना को बताओ कि तुम बच्चों को किस रास्ते से ले {you|जाओगे|जाओगी}।"
 
 #. Said by stina (Stina, a female dolphin who leads the Kornati pod), before the player chooses one of two answers.
 #: data/missions/24_the_bura_of_the_kornati.tres
 msgid "Which way do you lead the calves?"
-msgstr "तुम बच्चों को किस रास्ते से ले जाओगी?"
+msgstr "तुम बच्चों को किस रास्ते से ले {you|जाओगे|जाओगी}?"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/24_the_bura_of_the_kornati.tres
@@ -3022,7 +3022,7 @@ msgstr "मैं आगे उड़ूँगी और तुम मेरे 
 #. Said by vranka (Vranka, a female shag), offering the mission.
 #: data/missions/29_towards_the_river.tres
 msgid "Watch for my shadow on the water!"
-msgstr "पानी पर मेरी परछाईं देखती रहना!"
+msgstr "पानी पर मेरी परछाईं {you|देखते|देखती} रहना!"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/30_the_fortress_channel.tres
@@ -3197,12 +3197,12 @@ msgstr "शुक्रिया! स्तीना का झुंड फु�
 #. What to do now (shown on the screen during the mission).
 #: data/missions/33_the_hungry_ones.tres
 msgid "Tell Vranka where you lead the shoal."
-msgstr "व्रान्का को बताओ कि तुम मछली-दल को कहाँ ले जाओगी।"
+msgstr "व्रान्का को बताओ कि तुम मछली-दल को कहाँ ले {you|जाओगे|जाओगी}।"
 
 #. Said by vranka (Vranka, a female shag), before the player chooses one of two answers.
 #: data/missions/33_the_hungry_ones.tres
 msgid "Where do you lead the shoal?"
-msgstr "तुम मछली-दल को कहाँ ले जाओगी?"
+msgstr "तुम मछली-दल को कहाँ ले {you|जाओगे|जाओगी}?"
 
 #. Said by stina (Stina, a female dolphin who leads the Kornati pod) when this part of the mission is done.
 #: data/missions/33_the_hungry_ones.tres
@@ -3652,7 +3652,7 @@ msgstr "उन्हें वाल के पास ले जाओ।"
 #. Said by val (Val, a young male striped dolphin) when this part of the mission is done.
 #: data/missions/46_val_is_hungry.tres
 msgid "Sardines! At home we eat the little squid that come up at night. These are good too. Thank you, big grey dolphin."
-msgstr "सार्डीन! घर पर हम छोटी स्क्विड खाते हैं जो रात में ऊपर आती हैं। ये भी अच्छी हैं। शुक्रिया, बड़ी भूरी डॉल्फ़िन।"
+msgstr "सार्डीन! घर पर हम छोटी स्क्विड खाते हैं जो रात में ऊपर आती हैं। ये भी अच्छी हैं। शुक्रिया, {you|बड़े भूरे|बड़ी भूरी} डॉल्फ़िन।"
 
 #. The title of a mission.
 #: data/missions/46_val_is_hungry.tres
@@ -3667,7 +3667,7 @@ msgstr "मैंने दो दिन से कुछ नहीं खाय
 #. Said by val (Val, a young male striped dolphin), offering the mission.
 #: data/missions/46_val_is_hungry.tres
 msgid "Will you show me how you hunt here?"
-msgstr "क्या तुम मुझे {you|दिखाओगे|दिखाओगी} कि यहाँ तुम कैसे शिकार करते हो?"
+msgstr "क्या तुम मुझे {you|दिखाओगे|दिखाओगी} कि यहाँ तुम कैसे शिकार {you|करते|करती} हो?"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/47_the_way_south.tres
@@ -3762,7 +3762,7 @@ msgstr "स्तिनिवा के पास दूर के टापु�
 #. Said by bonaca (Bonaca, a female dolphin who leads the pod of the far islands) when this part of the mission is done.
 #: data/missions/50_bonaca.tres
 msgid "A grey one from the north, and a striped one from the deep. The sea is full of surprises this summer. I am Bonaca: it means a calm sea."
-msgstr "उत्तर से एक भूरी, और गहरे पानी से एक धारीदार। इस गर्मी में समुद्र अचरजों से भरा है। मैं बोनात्सा हूँ: इसका मतलब है शांत समुद्र।"
+msgstr "उत्तर से एक {you|भूरा|भूरी}, और गहरे पानी से एक धारीदार। इस गर्मी में समुद्र अचरजों से भरा है। मैं बोनात्सा हूँ: इसका मतलब है शांत समुद्र।"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/50_bonaca.tres
@@ -3918,7 +3918,7 @@ msgstr "पीली नाव को बताओ कि तुमने क्
 #. Said by yellow_boat (people on a boat; gender not given: avoid gendered forms, else masculine), before the player chooses one of two answers.
 #: data/missions/54_the_secret_of_the_bear_cave.tres
 msgid "Do you tell the yellow boat about Medi?"
-msgstr "क्या तुम पीली नाव को मेदी के बारे में बताओगी?"
+msgstr "क्या तुम पीली नाव को मेदी के बारे में {you|बताओगे|बताओगी}?"
 
 #. The title of a mission.
 #: data/missions/54_the_secret_of_the_bear_cave.tres
@@ -4088,7 +4088,7 @@ msgstr "वाल को उसके परिवार तक ले चलो
 #. Said by val_pod (Val's family, striped dolphins (several; we)) when this part of the mission is done.
 #: data/missions/59_vals_family.tres
 msgid "Thank you, grey one. Striped dolphins do not forget."
-msgstr "शुक्रिया, भूरी डॉल्फ़िन। धारीदार डॉल्फ़िन भूलती नहीं।"
+msgstr "शुक्रिया, {you|भूरे|भूरी} डॉल्फ़िन। धारीदार डॉल्फ़िन भूलती नहीं।"
 
 #. An answer the player picks with an elbow (short, a few words).
 #: data/missions/59_vals_family.tres
@@ -5568,7 +5568,7 @@ msgstr "हम्म। मेरी चट्टान के नीचे क�
 #. Said by kirnja (Kirnja, an old male grouper), offering the mission.
 #: data/missions/errand_kirnjas_cave.tres
 msgid "It bothers me. Take it to the green boat, will you?"
-msgstr "वह मुझे परेशान करता है। उसे हरी नाव तक ले जाओगी?"
+msgstr "वह मुझे परेशान करता है। उसे हरी नाव तक ले {you|जाओगे|जाओगी}?"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_lina_plays_tag.tres
@@ -5968,7 +5968,7 @@ msgstr "वोल्मे की एक महिला ने हमें फ
 #. Said by turtle_hospital (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
 #: data/missions/errand_perla_in_volme.tres
 msgid "Volme is the next bay past Banjole. Find her, and lead her back to us?"
-msgstr "वोल्मे बान्योले के बाद वाली खाड़ी है। उसे ढूँढकर हमारे पास वापस ले आओगी?"
+msgstr "वोल्मे बान्योले के बाद वाली खाड़ी है। उसे ढूँढकर हमारे पास वापस ले {you|आओगे|आओगी}?"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_perlas_tag.tres
@@ -6498,7 +6498,7 @@ msgstr "मिट्टी का दीया"
 #. Said by vis_divers (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
 #: data/missions/errand_the_clay_lamp.tres
 msgid "Where there was one jar, there is more. Divers saw a little clay lamp near the jar's place. Bring it to us?"
-msgstr "जहाँ एक मटका था, वहाँ और भी हैं। गोताख़ोरों ने मटके वाली जगह के पास मिट्टी का एक छोटा दीया देखा। उसे हमारे पास ले आओगी?"
+msgstr "जहाँ एक मटका था, वहाँ और भी हैं। गोताख़ोरों ने मटके वाली जगह के पास मिट्टी का एक छोटा दीया देखा। उसे हमारे पास ले {you|आओगे|आओगी}?"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_the_coral_of_zlarin.tres
@@ -6870,7 +6870,7 @@ msgstr "माएस्त्राल के पास वापस तैर�
 #. Said by maestral (Maestral, an old male dolphin) when this part of the mission is done.
 #: data/missions/errand_the_little_ferry.tres
 msgid "You glided! The captains of Orebić sailed all the oceans of the world in their day. But none of them rode a bow wave like that."
-msgstr "तुम फिसलीं! ओरेबिच के कप्तान अपने ज़माने में दुनिया के सारे महासागरों में घूमे। पर उनमें से किसी ने ऐसी लहर-सवारी नहीं की।"
+msgstr "तुम {you|फिसले|फिसलीं}! ओरेबिच के कप्तान अपने ज़माने में दुनिया के सारे महासागरों में घूमे। पर उनमें से किसी ने ऐसी लहर-सवारी नहीं की।"
 
 #. The title of a mission.
 #: data/missions/errand_the_little_ferry.tres
@@ -6930,7 +6930,7 @@ msgstr "दीवारों की मोरे ईल"
 #. Said by murina (Murina, an old female moray eel), offering the mission.
 #: data/missions/errand_the_moray_of_the_walls.tres
 msgid "A dolphin from the north? Do you know Jegi, the old conger of Lošinj? We were young together, in the same wreck, long ago."
-msgstr "उत्तर से एक डॉल्फ़िन? क्या तुम येगी को {you|जानते|जानती} हो, लोशिन्य की बूढ़ी कॉन्गर ईल? बहुत पहले हम साथ जवान हुए थे, एक ही डूबे जहाज़ में।"
+msgstr "उत्तर से एक डॉल्फ़िन? क्या तुम येगी को {you|जानते|जानती} हो, लोशिन्य की बूढ़ी कॉन्गर ईल? बहुत पहले हम साथ जवान हुई थीं, एक ही डूबे जहाज़ में।"
 
 #. Said by murina (Murina, an old female moray eel), offering the mission.
 #: data/missions/errand_the_moray_of_the_walls.tres
@@ -7035,7 +7035,7 @@ msgstr "हमने डॉल्फ़िनों को सुनने क�
 #. Said by ranger_boat (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
 #: data/missions/errand_the_sea_microphone.tres
 msgid "Swim near the buoy and whistle, so we can test it?"
-msgstr "बोया के पास तैरकर सीटी बजाओगी, ताकि हम इसे जाँच सकें?"
+msgstr "बोया के पास तैरकर सीटी {you|बजाओगे|बजाओगी}, ताकि हम इसे जाँच सकें?"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_the_sibenik_ferry_wave.tres
@@ -7867,7 +7867,7 @@ msgstr "कीशा के लिए चपटी मछलियाँ"
 #. Said by kisa (Kiša, a young female dolphin), offering the mission.
 #: data/missions/pod_errand_flatfish_for_kisa.tres
 msgid "The flatfish hide in the sand of the shelf. Grom can find them; I can't yet. Show me?"
-msgstr "चपटी मछलियाँ चबूतरे की रेत में छिपती हैं। ग्रोम उन्हें ढूँढ लेता है; मैं अभी नहीं ढूँढ पाती। मुझे दिखाओगी?"
+msgstr "चपटी मछलियाँ चबूतरे की रेत में छिपती हैं। ग्रोम उन्हें ढूँढ लेता है; मैं अभी नहीं ढूँढ पाती। मुझे {you|दिखाओगे|दिखाओगी}?"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/pod_errand_tag_of_three_pods.tres
@@ -8827,7 +8827,7 @@ msgstr "ब्रको"
 #. Said by the character brko (Brko, a male dolphin) when it has no mission for the player.
 #: data/regions/losinj/region.tres
 msgid "Hm. A calf. Come back when you can catch a fish."
-msgstr "हम्म। एक बच्ची। जब मछली पकड़ना आ जाए, तब आना।"
+msgstr "हम्म। एक {you|बच्चा|बच्ची}। जब मछली पकड़ना आ जाए, तब आना।"
 
 #. Said by the character brko (Brko, a male dolphin) when it has no mission for the player.
 #: data/regions/losinj/region.tres
@@ -9097,7 +9097,7 @@ msgstr "वेला"
 #. Said by the character vela (Vela, a female dolphin who leads the cliff pod) when it has no mission for the player.
 #: data/regions/losinj/region.tres
 msgid "Island calf. The channel is ours: go back to your bays."
-msgstr "टापू की बच्ची। नहर हमारी है: अपनी खाड़ियों में लौट जाओ।"
+msgstr "टापू {you|के बच्चे|की बच्ची}। नहर हमारी है: अपनी खाड़ियों में लौट जाओ।"
 
 #. Said by the character vela (Vela, a female dolphin who leads the cliff pod) when it has no mission for the player.
 #: data/regions/losinj/region.tres
@@ -9162,7 +9162,7 @@ msgstr "मुझे तुम पर भरोसा है, {you|नन्ह�
 #. Said by the character grom (Grom, a male dolphin who leads the far pod) when it has no mission for the player.
 #: data/regions/losinj/region.tres
 msgid "Mali would have liked you, {mira}."
-msgstr "माली को तुम पसंद आतीं, {mira}।"
+msgstr "माली को तुम पसंद {you|आते|आतीं}, {mira}।"
 
 #. The name of a character of the sea (a dolphin): a proper name stays as it is.
 #: data/regions/losinj/region.tres

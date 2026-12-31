@@ -119,7 +119,9 @@ difference). Where your language needs different words for a girl and a boy,
   one boy, one girl, two dolphins with a boy among them and two girls; the
   last two may be left out where no text for two needs them (two girls then
   take the third form, or the girl's if there is none; two dolphins with a
-  boy the boy's).
+  boy the boy's). A text which names only `{mira}` (or only `{niko}`) and has
+  just the first two forms speaks to that one dolphin, also in the two
+  players' game.
 - `{mira|boy|girl}` for the first player's dolphin **spoken about**,
   `{niko|boy|girl}` for the second's: exactly two forms.
 

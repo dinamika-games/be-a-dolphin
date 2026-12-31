@@ -379,6 +379,20 @@ func _check_grammar() -> void:
     Grammar.females.assign([true, false])
     _check(Grammar.address(text).begins_with("Došli ste"), "Grammar: a girl and a boy together")
     _check(Grammar.address("{you|a|b}") == "a", "Grammar: two dolphins without their own form")
+    var by_name := "{mira}! {you|Našao|Našla} si me."
+    _check(Grammar.address(by_name) == "{mira}! Našla si me.", "Grammar: the girl of two, by name")
+    _check(Grammar.address("{niko}! {you|a|b}") == "{niko}! a", "Grammar: the boy of two, by name")
+    _check(
+        Grammar.address("{mira}, {niko}! {you|a|b}") == "{mira}, {niko}! a",
+        "Grammar: both of two, by name"
+    )
+    _check(
+        Grammar.address("{mira}! {you|a|b|c|d}") == "{mira}! c",
+        "Grammar: one named, with a form for two"
+    )
+    Grammar.females.assign([false, true])
+    _check(Grammar.address(by_name) == "{mira}! Našao si me.", "Grammar: the boy first, by name")
+    _check(Grammar.address("{niko}! {you|a|b}") == "{niko}! b", "Grammar: the girl second, by name")
     Grammar.females.assign([true, true])
     _check(Grammar.address("{you|a|b|c}") == "c", "Grammar: two girls without their own form")
     _check(Grammar.address("{you|a|b}") == "b", "Grammar: two girls with the forms for one")

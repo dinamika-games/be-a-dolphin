@@ -615,7 +615,7 @@ msgstr "Ora i guardiaparco vogliono bene a {mira}. Passa vicino alla loro barca!
 #. what the pod calls the player at each step of the reputation (a title, as "Wave rider")
 #: scenes/rules/reputation.gd
 msgid "Calf"
-msgstr "Cucciolo"
+msgstr "{you|Cucciolo|Cucciola}"
 
 #. what the pod calls the player at each step of the reputation (a title, as "Wave rider")
 #: scenes/rules/reputation.gd
@@ -1244,7 +1244,7 @@ msgstr "Uno squalo! I bagnanti escono dall'acqua."
 
 #: scenes/sea/hud.gd
 msgid "Explorer bonus!"
-msgstr "Bonus esploratore!"
+msgstr "Bonus esplorazione!"
 
 #: scenes/sea/hud.gd
 msgid "Down to the wreck!"
@@ -4271,7 +4271,7 @@ msgstr "Guida la caccia: spingi le sardine nella baia di Komiža."
 #. Said by bonaca (Bonaca, a female dolphin who leads the pod of the far islands) when this part of the mission is done.
 #: data/missions/63_bonacas_test.tres
 msgid "The whole pod followed you. They didn't even look at me. I'm not hurt, {mira}: I'm proud."
-msgstr "Tutto il branco ti ha seguito. Non mi hanno neanche guardata. Non ci resto male, {mira}: sono orgogliosa."
+msgstr "Tutto il branco ti ha {you|seguito|seguita}. Non mi hanno neanche guardata. Non ci resto male, {mira}: sono orgogliosa."
 
 #. The title of a mission.
 #: data/missions/63_bonacas_test.tres
@@ -6820,7 +6820,7 @@ msgstr "Guida la scuola di kayak da Stiniva a Komiža."
 #. Said by kayak_group (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_the_kayak_children.tres
 msgid "Every one of them waved at you. Every single one."
-msgstr "Ti hanno salutato tutti. Ma proprio tutti."
+msgstr "Ti hanno {you|salutato|salutata} tutti. Ma proprio tutti."
 
 #. The title of a mission.
 #: data/missions/errand_the_kayak_children.tres
@@ -7020,7 +7020,7 @@ msgstr "Resta vicino alla boa e fischia: ancora {seconds} s."
 #. Said by ranger_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_the_sea_microphone.tres
 msgid "We heard you! Your whistle is in our library now, next to Stina's and Zora's."
-msgstr "Ti abbiamo sentito! Ora il tuo fischio è nella nostra biblioteca, accanto a quelli di Stina e di Zora."
+msgstr "Ti abbiamo {you|sentito|sentita}! Ora il tuo fischio è nella nostra biblioteca, accanto a quelli di Stina e di Zora."
 
 #. The title of a mission.
 #: data/missions/errand_the_sea_microphone.tres

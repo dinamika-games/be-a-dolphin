@@ -90,7 +90,7 @@ msgstr "{you|اسبح|اسبحي} إلى حيث يشير السهم. على ال
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/hunt_step.gd
 msgid "Swim up to a fish. As soon as you are close enough, you catch it."
-msgstr "{you|اسبح|اسبحي} نحو سمكة. ما إن {you|تقترب|تقتربي} منها بما يكفي حتى {you|تصطادها|تصطاديها}."
+msgstr "{you|اسبح|اسبحي} نحو سمكة. ما إن {you|تقترب|تقتربين} منها بما يكفي حتى {you|تصطادها|تصطاديها}."
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/leap_step.gd
@@ -266,7 +266,7 @@ msgstr "جيب هواء تحت السقف! {mira|يتنفس|تتنفس} {mira}."
 
 #: scenes/rules/caves.gd
 msgid "An old conger asleep in the dark. Shh, let it sleep!"
-msgstr "ثعبان بحر عجوز نائم في الظلام. هسس، دعه ينام!"
+msgstr "ثعبان بحر عجوز نائم في الظلام. هسس، {you|دعه|دعيه} ينام!"
 
 #: scenes/rules/caves.gd
 msgid "Lobsters in a crack of the rock, waving their feelers."
@@ -619,7 +619,7 @@ msgstr "الحراس يحبون {mira} الآن. {you|اسبح|اسبحي} بج�
 #. what the pod calls the player at each step of the reputation (a title, as "Wave rider")
 #: scenes/rules/reputation.gd
 msgid "Calf"
-msgstr "دلفين صغير"
+msgstr "{you|دلفين صغير|دلفينة صغيرة}"
 
 #. what the pod calls the player at each step of the reputation (a title, as "Wave rider")
 #: scenes/rules/reputation.gd
@@ -980,7 +980,7 @@ msgstr "السباق {number}"
 
 #: scenes/rules/two_player_game.gd scenes/sea/hud_game.gd
 msgid "Well swum, both of you!"
-msgstr "أحسنتما السباحة كلاكما!"
+msgstr "أحسنتما السباحة {you|كلاكما|كلتاكما|كلاكما|كلتاكما}!"
 
 #: scenes/rules/two_player_game.gd
 msgid "{mira} is through every ring!"
@@ -1199,7 +1199,7 @@ msgstr "مكان جديد!"
 
 #: scenes/sea/hud.gd
 msgid "Together you chased the shark off!"
-msgstr "معًا طردتم القرش!"
+msgstr "معًا طردتما القرش!"
 
 #: scenes/sea/hud.gd
 msgid "The shark turns back to the open sea!"
@@ -1256,7 +1256,7 @@ msgstr "قرش! السبّاحون يخرجون من الماء."
 
 #: scenes/sea/hud.gd
 msgid "Explorer bonus!"
-msgstr "مكافأة المستكشف!"
+msgstr "مكافأة {you|المستكشف|المستكشفة}!"
 
 #: scenes/sea/hud.gd
 msgid "Down to the wreck!"
@@ -2065,7 +2065,7 @@ msgstr "عندما تستدير نونا يمينًا، {you|ارفع|ارفعي
 #. Said by nona (Nona, a female dolphin, Mira's grandmother) when this part of the mission is done.
 #: data/missions/02_left_fin_right_fin.tres
 msgid "You turn like a real dolphin now. Left fin, right fin!"
-msgstr "{you|صرت تستدير|صرتِ تستديرين} مثل دلفين حقيقي. زعنفة يسرى، زعنفة يمنى!"
+msgstr "{you|صرت تستدير|صرتِ تستديرين} مثل {you|دلفين حقيقي|دلفينة حقيقية}. زعنفة يسرى، زعنفة يمنى!"
 
 #. The title of a mission.
 #: data/missions/02_left_fin_right_fin.tres
@@ -2125,7 +2125,7 @@ msgstr "سمك البوري يرعى في خليج روفينسكا. {you|اتب
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/03_your_first_fish.tres
 msgid "Swim right up to a mullet. As soon as you are close enough, you snap it up!"
-msgstr "{you|اسبح|اسبحي} نحو سمكة بوري. ما إن {you|تقترب|تقتربي} منها بما يكفي حتى {you|تلتقطها|تلتقطيها}!"
+msgstr "{you|اسبح|اسبحي} نحو سمكة بوري. ما إن {you|تقترب|تقتربين} منها بما يكفي حتى {you|تلتقطها|تلتقطيها}!"
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/03_your_first_fish.tres
@@ -3108,7 +3108,7 @@ msgstr "{you|سُق|سوقي} سمك الدنيس بعيدًا عن مزرعة �
 #. Said by mussel_farmer (the mussel farmer, a person (gender not given: avoid gendered forms, else masculine)) when this part of the mission is done.
 #: data/missions/31_the_mussel_farmers.tres
 msgid "Shoo, bream, shoo! Taste the water here: the fresh river floats on top of the salty sea, like oil on water. Mussels love it."
-msgstr "هشّ يا دنيس، هشّ! ذُق الماء هنا: ماء النهر العذب يطفو فوق البحر المالح، مثل الزيت على الماء. بلح البحر يحب ذلك."
+msgstr "هشّ يا دنيس، هشّ! {you|ذُق|ذوقي} الماء هنا: ماء النهر العذب يطفو فوق البحر المالح، مثل الزيت على الماء. بلح البحر يحب ذلك."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/31_the_mussel_farmers.tres
@@ -3844,7 +3844,7 @@ msgstr "{you|ادخل|ادخلي} كهف الدب {you|وابحث|وابحثي} 
 #. Said by medi (Medi, a female Mediterranean monk seal (not a fish)) when this part of the mission is done.
 #: data/missions/52_the_bear_cave.tres
 msgid "Who's there? Go away! ...Oh. A dolphin. Dolphins don't hurt seals. Come in, but quietly."
-msgstr "من هناك؟ {you|اذهب|اذهبي}! ...أوه. دلفين. الدلافين لا تؤذي الفقمات. {you|ادخل|ادخلي}، لكن بهدوء."
+msgstr "من هناك؟ {you|اذهب|اذهبي}! ...أوه. {you|دلفين|دلفينة}. الدلافين لا تؤذي الفقمات. {you|ادخل|ادخلي}، لكن بهدوء."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/52_the_bear_cave.tres
@@ -5864,7 +5864,7 @@ msgstr "{you|ابحث|ابحثي} عن يادرا قرب بريوني: {you|أص
 #. Said by jadra (Jadra, an old female dolphin) when this part of the mission is done.
 #: data/missions/errand_nonas_old_friend.tres
 msgid "Nona's whistle! In the mouth of a calf! Then you must be her grandchild, {mira}. Welcome to Istria."
-msgstr "صفير نونا! في فم صغير! إذن لا بد {you|أنك حفيدها|أنكِ حفيدتها} يا {mira}. أهلًا {you|بك|بكِ} في إستريا."
+msgstr "صفير نونا! في فم {you|صغير|صغيرة}! إذن لا بد {you|أنك حفيدها|أنكِ حفيدتها} يا {mira}. أهلًا {you|بك|بكِ} في إستريا."
 
 #. The title of a mission.
 #: data/missions/errand_nonas_old_friend.tres

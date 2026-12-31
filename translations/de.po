@@ -258,7 +258,7 @@ msgstr "{mira} kann wieder atmen. Jetzt kennt {mira} den Weg!"
 
 #: scenes/rules/caves.gd
 msgid "{mira} runs out of breath and turns back. Follow the light!"
-msgstr "{mira} geht die Luft aus und kehrt um. Folge dem Licht!"
+msgstr "{mira} hat keine Luft mehr und kehrt um. Folge dem Licht!"
 
 #: scenes/rules/caves.gd
 msgid "A pocket of air under the roof! {mira} breathes."
@@ -4281,7 +4281,7 @@ msgstr "Bonacas Prüfung"
 #. Said by bonaca (Bonaca, a female dolphin who leads the pod of the far islands), offering the mission.
 #: data/missions/63_bonacas_test.tres
 msgid "In the far islands, the one who leads the hunt is the one the pod follows. Lead our hunt today, {mira}."
-msgstr "Auf den fernen Inseln folgt die Gruppe dem, der die Jagd anführt. Führ heute unsere Jagd an, {mira}."
+msgstr "Auf den fernen Inseln folgt die Gruppe dem Delfin, der die Jagd anführt. Führ heute unsere Jagd an, {mira}."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/64_the_far_rock.tres
@@ -4753,7 +4753,7 @@ msgstr "Die Klippengruppe will, dass die Schwärme zu ihnen kommen. Wir jagen do
 #. An answer the player picks with an elbow (short, a few words).
 #: data/missions/78_the_elders_quarrel.tres
 msgid "Share by days: one day each."
-msgstr "Nach Tagen teilen: jeder einen Tag."
+msgstr "Nach Tagen teilen: jede Gruppe einen Tag."
 
 #. Said after the player chose this answer.
 #: data/missions/78_the_elders_quarrel.tres
@@ -4763,7 +4763,7 @@ msgstr "Abwechseln. Das machen Kälber mit Spielzeug. Nona sagt, vielleicht kön
 #. An answer the player picks with an elbow (short, a few words).
 #: data/missions/78_the_elders_quarrel.tres
 msgid "Share by places: each its own sea."
-msgstr "Nach Orten teilen: jedem sein Meer."
+msgstr "Nach Orten teilen: jeder Gruppe ihr Meer."
 
 #. Said after the player chose this answer.
 #: data/missions/78_the_elders_quarrel.tres
@@ -4823,7 +4823,7 @@ msgstr "Der Tag der Klippengruppe: Treib die Sardinen weiter, in die Bucht von �
 #. Said by vela (Vela, a female dolphin who leads the cliff pod) when this part of the mission is done.
 #: data/missions/79_shared_by_days.tres
 msgid "One day each, and both pods fed. The young ones of both pods already ask whose day it is, to visit."
-msgstr "Jeder einen Tag, und beide Gruppen sind satt. Die Jungen beider Gruppen fragen schon, wessen Tag es ist, um sich zu besuchen."
+msgstr "Jede einen Tag, und beide Gruppen sind satt. Die Jungen beider Gruppen fragen schon, wessen Tag es ist, um sich zu besuchen."
 
 #. The title of a mission.
 #: data/missions/79_shared_by_days.tres
@@ -5808,7 +5808,7 @@ msgstr "Medis Strand"
 #. Said by medi (Medi, a female Mediterranean monk seal (not a fish)), offering the mission.
 #: data/missions/errand_medis_beach.tres
 msgid "My pup is growing, and I must stay with her. Would you bring me a fish? Just one. And don't tell!"
-msgstr "Mein Junges wächst, und ich muss bei ihr bleiben. Bringst du mir einen Fisch? Nur einen. Und nichts verraten!"
+msgstr "Meine Kleine wächst, und ich muss bei ihr bleiben. Bringst du mir einen Fisch? Nur einen. Und nichts verraten!"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_news_from_ilovik.tres
@@ -7887,7 +7887,7 @@ msgstr "Fangen der drei Gruppen"
 #. Said by ruza (Ruža, a young female dolphin), offering the mission.
 #: data/missions/pod_errand_tag_of_three_pods.tres
 msgid "Kiša and I made up a new game: tag of the three pods! One from each pod. You're it, {mira}!"
-msgstr "Kiša und ich haben ein neues Spiel erfunden: Fangen der drei Gruppen! Einer aus jeder Gruppe. Du bist dran, {mira}!"
+msgstr "Kiša und ich haben ein neues Spiel erfunden: Fangen der drei Gruppen! Ein Delfin aus jeder Gruppe. Du bist dran, {mira}!"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/pod_errand_tag_with_pero.tres

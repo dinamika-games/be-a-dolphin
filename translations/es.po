@@ -1044,7 +1044,7 @@ msgstr "¡Qué juego! ¡Todos, a saltar!"
 
 #: scenes/rules/world.gd
 msgid "{mira} found {thing}! Bring it to {who}."
-msgstr "¡{mira} encontró {thing}! Llévaselo a {who}."
+msgstr "¡{mira} encontró {thing}! Lleva el tesoro a {who}."
 
 #: scenes/sea/camera_panel.gd
 msgid "No camera."
@@ -3762,7 +3762,7 @@ msgstr "Encuentra a la jefa de la manada de las islas lejanas cerca de Stiniva."
 #. Said by bonaca (Bonaca, a female dolphin who leads the pod of the far islands) when this part of the mission is done.
 #: data/missions/50_bonaca.tres
 msgid "A grey one from the north, and a striped one from the deep. The sea is full of surprises this summer. I am Bonaca: it means a calm sea."
-msgstr "Uno gris del norte y uno a rayas de las profundidades. El mar está lleno de sorpresas este verano. Soy Bonaca: significa mar en calma."
+msgstr "{you|Uno|Una} gris del norte y uno a rayas de las profundidades. El mar está lleno de sorpresas este verano. Soy Bonaca: significa mar en calma."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/50_bonaca.tres
@@ -7105,7 +7105,7 @@ msgstr "¡Salta con la familia de Val!"
 #. Said by val_pod (Val's family, striped dolphins (several; we)) when this part of the mission is done.
 #: data/missions/errand_the_striped_ones_visit.tres
 msgid "A grey one who leaps like a striped one. Come and leap with us whenever you like."
-msgstr "Un gris que salta como uno de rayas. Ven a saltar con nosotros cuando quieras."
+msgstr "{you|Un|Una} gris que salta como {you|uno|una} de rayas. Ven a saltar con nosotros cuando quieras."
 
 #. The title of a mission.
 #: data/missions/errand_the_striped_ones_visit.tres
