@@ -12,6 +12,13 @@ const REACH := 6.0
 const NO_TAG_BACK := 3.0
 ## A rival who is it catches Mira at most this often.
 const CATCH_EVERY := 18.0
+## Once it may catch her, it swims this much faster than Mira; before, it only
+## trails her.
+const CHASE_PACE := 1.25
+## Then it does not slow down as it comes near: whoever follows swims at a speed
+## by the gap to where it keeps (Creature.Mode.FOLLOW), so with nothing to keep
+## it stayed some 6 m behind her, and never caught her.
+const CHASE_KEEP := -100.0
 ## The rivals flee this far ahead of Mira, and chase this close.
 const FLEE_GAP := 14.0
 ## Farther than this from who is it, they only idle on: they stay in the game,
@@ -50,6 +57,7 @@ func stop() -> void:
     for player in players:
         player.it = false
         player.waiting = false
+        player.keep = 0.0
     players = []
 
 
@@ -73,13 +81,10 @@ func step(dt: float, swimmer: Swimmer) -> bool:
         elif player == it:
             player.mode = Creature.Mode.FOLLOW
             player.target = mira
-            player.keep = 0.0
-            player.top = clampf(pace * 1.05, 3.0, 12.0)
-            if (
-                player.position.distance_to(mira) < 3.0
-                and _no_tag_back <= 0.0
-                and _since_caught >= CATCH_EVERY
-            ):
+            var may_catch := _no_tag_back <= 0.0 and _since_caught >= CATCH_EVERY
+            player.keep = CHASE_KEEP if may_catch else 0.0
+            player.top = pace * CHASE_PACE if may_catch else clampf(pace * 1.05, 3.0, 12.0)
+            if may_catch and player.position.distance_to(mira) < 3.0:
                 mira_is_it = true
                 it = null
                 times_mira_tagged += 1

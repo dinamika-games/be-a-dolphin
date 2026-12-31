@@ -14,6 +14,9 @@ extends "res://dev/rules/rule_test.gd"
 ##   chases the nearest when she is it, and flees when not. She must tag at
 ##   least once (a reward always: MISSIONS.md), and no rival may sit on the
 ##   coast for long.
+## * The chase: a dolphin who is it catches a Mira who swims away, slow or
+##   fast, but not before TagGame.CATCH_EVERY, and then she is it (it trailed
+##   her 6 m behind to the end of every game).
 ##
 ## Run with `godot --headless --path . --script dev/rules/test_guard_and_tag.gd`
 ## [-- --shard=<i>/<n>]: shard i of n (from 0) plays every n-th place from the
@@ -32,6 +35,10 @@ const QUICK_PLACES := 3
 const GUARD_LONGEST := 240.0
 const BITE_COSTS := 120.0
 const MOST_BITES := 2
+## Mira is caught at the latest this long after it may (seconds), whether she
+## strokes this seldom or this often (seconds between two strokes).
+const CAUGHT_WITHIN := 20.0
+const STROKES_EVERY: Array[float] = [4.0, 1.6, 0.8]
 ## Somebody this near the coast for this long in all is stuck on it.
 const ON_COAST := 1.5
 const ON_COAST_LONGEST := 15.0
@@ -80,6 +87,7 @@ func _initialize() -> void:
     )
     if shard == shards - 1:
         _free_shark_waits(catalog)
+        _is_caught()
     if failures == 0:
         print("PASS test_guard_and_tag")
     finish()
@@ -165,12 +173,20 @@ func _guard(catalog: Array[Mission], mission: Mission, step: GuardStep) -> void:
         world.creatures.erase(shark)
 
 
-## A whole game of tag: she must tag at least once, nobody stuck on the coast.
+## A whole game of tag: she must tag at least once and be tagged, nobody
+## stuck on the coast.
 func _tag(catalog: Array[Mission], mission: Mission, step: TagStep) -> void:
     var world := _world(catalog, step.place)
     if world == null:
         _fail("%s: no place %s" % [mission.id, step.place])
         return
+    # (A visitor is in the sea only once its mission runs: Visitors.)
+    for spec in world.data.characters:
+        if spec.id in step.rivals:
+            if spec.after != "":
+                world.runner.done[spec.after] = 1
+            if spec.until != "":
+                world.runner.done.erase(spec.until)
     var players: Array[Creature] = []
     var around := world.region.place(step.place)
     for k in step.rivals.size():
@@ -185,7 +201,10 @@ func _tag(catalog: Array[Mission], mission: Mission, step: TagStep) -> void:
             world.creatures.append(rival)
     world.tag.start(players, step.seconds)
     var on_coast := {}
+    # (Hit by a boat, she rests in a cove far off: nobody need catch her then.)
+    var taken_away := false
     while world.tag.running:
+        taken_away = taken_away or world.phase != World.Phase.SWIM
         world.hunger.full = 1.0
         var swimmer := world.swimmer
         var aim := world.tag.target(swimmer.position)
@@ -215,6 +234,8 @@ func _tag(catalog: Array[Mission], mission: Mission, step: TagStep) -> void:
                 % [mission.id, step.place, step.seconds]
             )
         )
+    elif world.tag.times_mira_tagged < 1 and not taken_away:
+        _fail("%s, tag at %s: nobody ever tagged Mira back" % [mission.id, step.place])
     elif stuck != "":
         _fail("%s, tag at %s:%s" % [mission.id, step.place, stuck])
     else:
@@ -268,6 +289,40 @@ func _free_shark_waits(catalog: Array[Mission]) -> void:
         _fail("no free shark came after the guide, though one was due")
         return
     print("  the free shark waits while Mira leads, and comes after")
+
+
+## Mira, away in the open sea from the one she just tagged.
+func _is_caught() -> void:
+    var data := Regions.data(Regions.HOME)
+    var region := Region.load_region(Regions.HOME)
+    var rng := RandomNumberGenerator.new()
+    rng.seed = 1
+    for every: float in STROKES_EVERY:
+        var swimmer := Swimmer.new()
+        swimmer.position = region.place(data.open_sea)
+        var rival := Creature.new()
+        rival.position = swimmer.position - swimmer.forward() * 8.0
+        rival.heading = swimmer.heading
+        var tag := TagGame.new()
+        var players: Array[Creature] = [rival]
+        tag.start(players, 75.0)
+        tag.lunge(swimmer, World.LUNGE_REACH)
+        var time := 0.0
+        while tag.running and tag.times_mira_tagged == 0:
+            if swimmer.since_kick >= every:
+                swimmer.kick()
+            swimmer.step(DT, region, swimmer.steer_towards(swimmer.position * 2.0), false)
+            rival.step(DT, region, rng)
+            tag.step(DT, swimmer)
+            time += DT
+        if tag.times_mira_tagged == 0 or time > TagGame.CATCH_EVERY + CAUGHT_WITHIN:
+            _fail("a stroke every %.1f s: Mira is not caught in %.0f s" % [every, time])
+        elif time < TagGame.CATCH_EVERY - DT:
+            _fail("a stroke every %.1f s: Mira is caught after %.0f s already" % [every, time])
+        elif not tag.mira_is_it or rival.it:
+            _fail("Mira was caught, and is not it")
+        else:
+            print("  a stroke every %.1f s: caught after %.0f s" % [every, time])
 
 
 func _fail(message: String) -> void:
