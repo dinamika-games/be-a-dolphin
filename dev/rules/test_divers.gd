@@ -1,4 +1,4 @@
-extends SceneTree
+extends "res://dev/rules/rule_test.gd"
 
 ## The snorkellers and the scuba divers keep their distance from Mira
 ## (Divers.steer, Divers.accelerate, Divers.keep_off; only to look at, but
@@ -13,6 +13,8 @@ extends SceneTree
 ## load, with their periods). The swimmers too: a child in armbands is never
 ## without a grown-up, and with a baby or armbands a group keeps to the
 ## shallows of every region; a child keeps beside its parent.
+## In the fast tier (`quick`), only every third swims at the coast (for 40 s, not
+## 120) and out of the water.
 ## Run with `godot --headless --path . --script dev/rules/test_divers.gd`.
 
 const DT := 1.0 / 30.0
@@ -31,7 +33,8 @@ const WIDER := {
     "carer": 0.9,
 }
 
-var failures := 0
+## region id -> World (_laid_world).
+var _worlds := {}
 
 
 func _initialize() -> void:
@@ -53,7 +56,7 @@ func _initialize() -> void:
     _check_beside()
     if failures == 0:
         print("PASS test_divers")
-    quit(1 if failures > 0 else 0)
+    finish()
 
 
 ## Mira swims at 5 m/s straight through where one floats.
@@ -162,9 +165,10 @@ func _check_shark() -> void:
 ## shore (climbs out) and every diver comes up beside the dive boat, in time,
 ## swimming the way the view does (flee, accelerate, keep_off).
 func _check_swim_out() -> void:
+    var swimmers := 0
     for id: String in REGIONS:
         var data: RegionData = load("res://data/regions/%s/region.tres" % id)
-        var world := World.new(data, MissionRunner.load_catalog(), 1)
+        var world := _laid_world(data)
         var region := world.region
         var boat := Vector3.INF
         for creature in world.creatures:
@@ -173,6 +177,9 @@ func _check_swim_out() -> void:
         for member in world.traffic.members:
             var creature: Creature = member["creature"]
             if creature.kind not in ["bather", "diver"]:
+                continue
+            swimmers += 1
+            if quick and swimmers % 3 != 1:
                 continue
             # (A bather as the slowest of those out at sea: on a mattress.)
             var kind := "scuba" if creature.kind == "diver" else "mattress"
@@ -229,19 +236,23 @@ func _check_touch() -> void:
 ## coast for two minutes, never comes onto the land nor nearer than half the
 ## clearance (unless it began nearer).
 func _check_coasts() -> void:
+    var swimmers := 0
     for id: String in REGIONS:
         var data: RegionData = load("res://data/regions/%s/region.tres" % id)
-        var world := World.new(data, MissionRunner.load_catalog(), 1)
+        var world := _laid_world(data)
         var region := world.region
         for member in world.traffic.members:
             var creature: Creature = member["creature"]
             if creature.kind not in ["bather", "diver"]:
                 continue
+            swimmers += 1
+            if quick and swimmers % 3 != 1:
+                continue
             var start := creature.position
             var at := Vector3(start.x, 0.0, -start.y)
             var nearest := minf(region.distance(start), Divers.CLEAR * 0.5)
             var velocity := Vector3.ZERO
-            for k in 120 * 15:
+            for k in (40 if quick else 120) * 15:
                 var flat := Vector2(at.x, -at.z)
                 var shore := -region.away_from_coast(flat) * 1.5
                 velocity = Divers.accelerate(
@@ -260,6 +271,13 @@ func _check_coasts() -> void:
                         )
                     )
                     break
+
+
+## The world of a region as it is laid, made once (the checks only look).
+func _laid_world(data: RegionData) -> World:
+    if not _worlds.has(data.id):
+        _worlds[data.id] = World.new(data, MissionRunner.load_catalog(), 1)
+    return _worlds[data.id]
 
 
 func _check_figures() -> void:
@@ -321,7 +339,7 @@ func _check_groups() -> void:
 func _check_shallows() -> void:
     for id: String in REGIONS:
         var data: RegionData = load("res://data/regions/%s/region.tres" % id)
-        var world := World.new(data, MissionRunner.load_catalog(), 1)
+        var world := _laid_world(data)
         var region := world.region
         for member in world.traffic.members:
             var creature: Creature = member["creature"]

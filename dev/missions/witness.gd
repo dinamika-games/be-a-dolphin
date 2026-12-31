@@ -2,7 +2,7 @@ extends RefCounted
 
 ## The answers to the choices under which a mission opens: a witness of the
 ## path check_missions.gd proves to exist (it searches every combination of
-## the answers). play_mission.gd builds its world along it, so that a mission
+## the answers). built_world.gd builds its world along it, so that a mission
 ## gated by a flag of a second answer is offered as in the game.
 
 

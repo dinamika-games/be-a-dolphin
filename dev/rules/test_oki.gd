@@ -1,26 +1,29 @@
-extends SceneTree
+extends "res://dev/rules/rule_test.gd"
 
 ## Oki hides from a dolphin rushing in, offers its errand to one gliding in,
-## and the bot finishes the errand: run with
+## and the errand can be done: run with
 ## `godot --headless --path . --script dev/rules/test_oki.gd`.
 ##
-## The bot starts a little way out from Oki, with the experience of a player to
-## whom Oki offers this errand (as play_mission.gd builds its worlds). It once
-## started at Veli Lošinj at the first level: since Mira swims slower, the 2 km
-## round the island took her longer than the first free shark takes to come,
-## and the bot turned back for it before it ever met Oki.
+## Mira glides in from a little way out, with the experience of a player to whom
+## Oki offers this errand (as built_world.gd builds its worlds); then she is put
+## where the arrow points (follow_the_arrow). In the fast tier (`quick`), with
+## nobody but Oki in the sea.
 
 const Learnt := preload("res://dev/missions/learnt.gd")
 const Invariants := preload("res://dev/rules/invariants.gd")
 const DT := 1.0 / 30.0
-## Far enough to come in from full strokes and glide the last 40 metres.
-const START_OUT := 120.0
+## She comes gliding from here, this fast (a share of her top speed).
+const START_OUT := 30.0
+const GLIDES := 0.2
+## In the fast tier, the steps of the first world are longer.
+const QUICK_DT := 0.1
+## Offered and done within this long (seconds of the game, no way swum).
+const LONGEST := 300.0
 ## Oki offers the errand from this step of the reputation on.
 const STEP := 7
 
 
 func _initialize() -> void:
-    var failures := 0
     var data: RegionData = load("res://data/regions/losinj/region.tres")
     var world := World.new(data, MissionRunner.load_catalog(), 3)
     world.begin()
@@ -42,16 +45,32 @@ func _initialize() -> void:
     world.swimmer.position = world.region.to_sea(
         oki.position + world.region.away_from_coast(oki.position) * START_OUT, 6.0
     )
-    var bot := Bot.new("typical")
     var hid := false
     var offered := false
     var finished := -1.0
     var invariants := Invariants.new()
     invariants.begin(world)
-    while world.time < 1500.0 and finished < 0.0:
-        bot.decide(world, DT)
-        world.step(DT, bot.supermans, bot.bank, bot.holding)
-        var broken := invariants.failure(world, DT, roundi(world.time / DT))
+    var okis := world.runner.catalog.filter(
+        func(mission: Mission) -> bool: return mission.giver == "oki" and not mission.story
+    )
+    quieten(world, [oki])
+    if quick:
+        world.runner.catalog = okis
+        world.runner.closed = false
+    var dt := QUICK_DT if quick else DT
+    while world.time < LONGEST and finished < 0.0:
+        var moved := false
+        if offered or world.conversation != null:
+            moved = follow_the_arrow(world, dt)
+        else:
+            world.swimmer.speed = GLIDES
+            world.step(dt, 0, world.swimmer.steer_towards(oki.position), false)
+        var broken := ""
+        if moved:
+            invariants = Invariants.new()
+            invariants.begin(world)
+        else:
+            broken = invariants.failure(world, dt, roundi(world.time / dt))
         if broken != "":
             failures += 1
             print("FAIL: oki: " + broken)
@@ -68,14 +87,15 @@ func _initialize() -> void:
                         finished = world.time
     if not offered:
         failures += 1
-        print("FAIL: Oki never offered its errand to the bot")
+        print("FAIL: Oki never offered its errand to a dolphin gliding in")
     if finished < 0.0:
         failures += 1
-        print("FAIL: the bot did not finish Oki's errand in 1500 s")
+        print("FAIL: Oki's errand was not done in %.0f s" % LONGEST)
 
     # A dolphin rushing at Oki makes it hide.
     var rush := World.new(data, MissionRunner.load_catalog(), 4)
     rush.begin()
+    quieten(rush, [rush.character("oki")])
     var rock := rush.character("oki").position
     rush.swimmer.position = rush.region.to_sea(rock + Vector2(30, 0), 4.0)
     for k in 90:
@@ -95,4 +115,4 @@ func _initialize() -> void:
             % [offered, finished, hid, failures]
         )
     )
-    quit(1 if failures > 0 else 0)
+    finish()

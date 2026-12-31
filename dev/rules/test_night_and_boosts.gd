@@ -1,4 +1,4 @@
-extends SceneTree
+extends "res://dev/rules/rule_test.gd"
 
 ## The pod at night, the currents and the boosts:
 ##
@@ -13,12 +13,12 @@ extends SceneTree
 ## * Boosts: every region has them, away from the places; one taken makes
 ##   Mira swifter (or her sonar reach far), ends after its time, comes back,
 ##   and is saved.
+## In the fast tier (`quick`), without the other creatures and the fish, and
+## the break card is waited for in longer steps.
 ## Run with `godot --headless --path . --script dev/rules/test_night_and_boosts.gd`.
 
 const DT := 1.0 / 15.0
 const REGIONS := ["losinj", "istria", "kornati", "sibenik", "vis", "dubrovnik", "korcula"]
-
-var failures := 0
 
 
 func _initialize() -> void:
@@ -31,7 +31,7 @@ func _initialize() -> void:
     _check_boosts(data)
     if failures == 0:
         print("PASS test_night_and_boosts")
-    quit(1 if failures > 0 else 0)
+    finish()
 
 
 func _check_sleep(data: RegionData) -> void:
@@ -72,8 +72,9 @@ func _check_sleep(data: RegionData) -> void:
         "no break was suggested after the night"
     )
     # The break waits however long the players rest.
-    for k in 2000:
-        world.step(DT, 0, 0.0, false)
+    var step := 0.5 if quick else DT
+    for k in roundi(2000 * DT / step):
+        world.step(step, 0, 0.0, false)
     _check(
         world.conversation != null and world.conversation.purpose == "break",
         "the break card went away by itself"
@@ -241,6 +242,7 @@ func _world(data: RegionData) -> World:
     world.talk.queue.clear()
     world.conversation = null
     world.weather.clock = Weather.MORNING
+    quieten(world, PodSleep.sleepers(world))
     return world
 
 

@@ -1,11 +1,9 @@
-extends SceneTree
+extends "res://dev/rules/rule_test.gd"
 
 ## The camera panel never covers a dolphin (PanelPlace): it leaves a dolphin
 ## that comes near, picks a clear spot, and comes home once the way is clear.
 ## And the Hud's parts beside it never run under it or under each other
 ## (HudLayout), in every language.
-
-var failures := 0
 
 
 func _initialize() -> void:
@@ -65,7 +63,7 @@ func _initialize() -> void:
         print("PASS test_panel_place")
     else:
         print("FAIL test_panel_place: %d failures" % failures)
-    quit(1 if failures > 0 else 0)
+    finish()
 
 
 func _check(ok: bool, message: String) -> void:

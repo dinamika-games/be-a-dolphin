@@ -1,6 +1,6 @@
 extends RefCounted
 
-## The homes the missions done before a mission moved, as play_mission.gd
+## The homes the missions done before a mission moved, as built_world.gd
 ## builds the world (_move_homes) and as the game moves them: GuideStep.stay
 ## makes the place somebody was led to their home (Pero lives by Lokrum after
 ## "Pero in the harbour"); who a FindStep hid goes home after the mission. Before a story

@@ -1,4 +1,4 @@
-extends SceneTree
+extends "res://dev/rules/rule_test.gd"
 
 ## All the stone stairs down into the water stand on the shore, in every
 ## region: those of the veterinarians (Vets) and of the quays (Sights). The
@@ -19,7 +19,7 @@ var _checked := 0
 func _initialize() -> void:
     var from := Time.get_ticks_msec()
     var ids := DirAccess.get_directories_at(REGIONS)
-    for arg in OS.get_cmdline_user_args():
+    for arg in arguments:
         if arg.begins_with("--region="):
             ids = arg.get_slice("=", 1).split(",")
     for id in ids:
@@ -27,14 +27,15 @@ func _initialize() -> void:
     if _checked == 0:
         _failures.append("no stairs found at all")
     for failure in _failures:
-        printerr("FAIL ", failure)
+        failures += 1
+        print("FAIL: ", failure)
     print(
         (
             "%s: %d stairs, %d faults, in %.1f s"
             % [", ".join(ids), _checked, _failures.size(), (Time.get_ticks_msec() - from) / 1000.0]
         )
     )
-    quit(1 if not _failures.is_empty() else 0)
+    finish()
 
 
 func _check_region(id: String) -> void:

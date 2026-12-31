@@ -1,4 +1,4 @@
-extends SceneTree
+extends "res://dev/rules/rule_test.gd"
 
 ## The busier crowd (Traffic, TODO.md item 5): every region has bathers,
 ## kayaks, divers and boats, each at sea and each route reached by water;
@@ -6,12 +6,14 @@ extends SceneTree
 ## night the lampare and the night divers are out and the bathers home; a
 ## shark sends the bathers near it out of the water for a while; nobody of
 ## the traffic is a character or offers anything.
+## In the fast tier (`quick`), only every ninth boat goes round its route.
 ## Run with `godot --headless --path . --script dev/rules/test_traffic.gd`.
 
 const DT := 1.0 / 15.0
 const REGIONS := ["losinj", "istria", "kornati", "sibenik", "korcula", "vis", "dubrovnik"]
 
-var failures := 0
+## region id -> World (_laid_world).
+var _worlds := {}
 
 
 func _initialize() -> void:
@@ -22,13 +24,13 @@ func _initialize() -> void:
     _check_routes()
     if failures == 0:
         print("PASS test_traffic")
-    quit(1 if failures > 0 else 0)
+    finish()
 
 
 func _check_laid() -> void:
     for id: String in REGIONS:
         var data: RegionData = load("res://data/regions/%s/region.tres" % id)
-        var world := World.new(data, MissionRunner.load_catalog(), 1)
+        var world := _laid_world(data)
         var kinds := {}
         for member in world.traffic.members:
             var creature: Creature = member["creature"]
@@ -48,6 +50,13 @@ func _check_laid() -> void:
         _check(kinds.get("bather", 0) > 0, "%s has no bathers" % id)
         _check(kinds.get("diver", 0) > 0, "%s has no divers" % id)
         print("%s: %s" % [id, kinds])
+
+
+## The world of a region as it is laid, made once.
+func _laid_world(data: RegionData) -> World:
+    if not _worlds.has(data.id):
+        _worlds[data.id] = World.new(data, MissionRunner.load_catalog(), 1)
+    return _worlds[data.id]
 
 
 func _check_hours(data: RegionData) -> void:
@@ -99,12 +108,16 @@ func _check_shark(data: RegionData) -> void:
 ## 180 s (as test_boats asks), and comes round in the time its route takes
 ## at its speed, and half again (only the traffic is moved: quick).
 func _check_routes() -> void:
+    var boats := 0
     for id: String in REGIONS:
         var data: RegionData = load("res://data/regions/%s/region.tres" % id)
-        var world := World.new(data, MissionRunner.load_catalog(), 1)
+        var world := _laid_world(data)
         for member in world.traffic.members:
             var creature: Creature = member["creature"]
             if creature.route.size() < 2:
+                continue
+            boats += 1
+            if quick and boats % 9 != 1:
                 continue
             var name: String = creature.get_meta("traffic")
             var length := 0.0

@@ -83,14 +83,14 @@ static var pier_kinds: Array[PierKind] = [
     PierKind.new(24.0, 3.35, 0.0, 0.0),
     PierKind.new(20.0, 2.05, 6.0, 6.05),
 ]
-## Counting the costly questions (dev/missions/profile_step.gd): on, `calls`
+## Counting the costly questions: on, `calls`
 ## counts how often each is asked.
 static var profiling := false
 static var calls := {}
 ## No pier near (on_pier).
 static var _no_piers := PackedInt32Array()
 
-## For tools and tests that build many worlds (play_mission.gd --setup-only,
+## For tools and tests that build many worlds (test_setups,
 ## test_caves, test_guard_and_tag): each region is loaded once and shared. A
 ## region is read only once loaded (nothing but _load_region writes it, and
 ## on_pier's cache of the piers), so the worlds play the same as with a region
@@ -471,7 +471,7 @@ func clear_line(a: Vector2, b: Vector2, clearance: float = NAV_CLEARANCE * 0.5) 
     # Far from every coast the next samples need no asking: between the middles
     # of two cells the distance changes by GRID at most, so over a metre in any
     # direction by STEEPEST at most. (The same answer as asking them all, for a
-    # fraction of the samples: a boat's far target took most of a bot's step.)
+    # fraction of the samples: a boat's far target took most of a step.)
     var falls := STEEPEST * length / steps
     var k := 0
     while k + 1 < steps:

@@ -1,4 +1,4 @@
-extends SceneTree
+extends "res://dev/rules/rule_test.gd"
 
 ## The sessions and the second player: a session keeps its dolphins and the
 ## sea, is listed, opened and deleted; the texts take the player's name and
@@ -7,8 +7,6 @@ extends SceneTree
 ## `godot --headless --path . --script dev/rules/test_sessions.gd`.
 
 const DIRECTORY := "user://test_sessions_rules"
-
-var failures := 0
 
 
 func _initialize() -> void:
@@ -36,6 +34,7 @@ func _initialize() -> void:
     var data: RegionData = load("res://data/regions/losinj/region.tres")
     var world := World.new(data, MissionRunner.load_catalog(), 3)
     world.begin()
+    quieten(world)
     Session.current = session
     words = Talk.names()
     _check(
@@ -183,7 +182,7 @@ func _initialize() -> void:
         print("PASS test_sessions")
     else:
         print("FAIL test_sessions: %d failures" % failures)
-    quit(1 if failures > 0 else 0)
+    finish()
 
 
 ## A step of the world in which no one talks (a conversation would stop both).

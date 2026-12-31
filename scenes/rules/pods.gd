@@ -124,7 +124,7 @@ func all_at_least(needed: int) -> bool:
 ## waits for the great gathering, and that for the trust of every pod, so for
 ## the numbered missions of each pod that does not trust Mira enough yet.
 ## (With the white shell of any errand, nothing said that the story went on
-## there; the bot did small errands for an hour and a half instead.)
+## there; a player did small errands for an hour and a half instead.)
 static func lead_to_story(runner: MissionRunner, offer: Mission) -> bool:
     var next := runner.next_story()
     if next == null or offer.story:

@@ -1,22 +1,21 @@
-extends SceneTree
+extends "res://dev/rules/rule_test.gd"
 
-## The static checker of the missions (CONTRIBUTING.md, "Testing in tiers"):
+## The static checker of the missions (CONTRIBUTING.md, "Testing"):
 ## in seconds, without playing, it reads every mission, the regions and the
-## ways by water, and finds what would make a bot run fail or drag:
+## ways by water, and finds what a player could not finish, or would drag:
 ##
 ## 1. References: places, characters, caves, fish, givers, flags, `after`,
 ##    `region` exist, and where the step runs.
 ## 2. Ways: from where Mira is (by the giver, or where the step before left
 ##    her) to each target there is a way by water, across the journeys too.
 ## 3. Width: the water along a way is wide enough for who swims it (a guided
-##    calf, a herded shoal, the dolphins gathered); a tight leg is a spot for
-##    directed fuzzing (dev/missions/fuzz_spots.gd).
+##    calf, a herded shoal, the dolphins gathered); through each tight spot a
+##    mini-bot swims, from a few headings (dev/rules/mini_bot.gd).
 ## 4. Time: an estimate of each mission, from the lengths of its ways and the
 ##    speeds (Mira's, the companions', the shoal's), the seconds the data fix
 ##    (tag, stay near, bow ride) and fixed costs per step; flagged outside
-##    3 to 8 minutes (DESIGN.md), an error past TOO_LONG. The costs are
-##    calibrated against bot runs (`--calibrate`, from bot_times.json, into
-##    estimate.json).
+##    3 to 8 minutes (DESIGN.md), an error past TOO_LONG. The costs
+##    (estimate.json) were once fitted to whole plays of 113 missions.
 ## 5. Stuck spots: the things, the hidden, the people to rescue and the cave
 ##    mouths lie at sea and can be reached; the small life to count is there.
 ## 6. Weather: the time the bura's push adds to each leg (with the lee).
@@ -25,85 +24,38 @@ extends SceneTree
 ##    and errands, on each path of the choices), and the flags of the choices
 ##    used by some mission.
 ## 8. Hunger: Mira's fullness carried through each mission, eating at the
-##    fishing grounds near the way as the bot does (hunger_walk.gd); where
+##    fishing grounds near the way (hunger_walk.gd); where
 ##    she runs empty is an error.
 ##
 ## Errors fail the run (exit 1); warnings and the estimate only print.
 ##
 ## Run:
 ##   $GODOT --headless --path . --script dev/missions/check_missions.gd -- \\
-##     [--mission=<id>[,<id>...]] [--legs] [--spots=<file.json>] [--calibrate]
+##     [--mission=<id>[,<id>...]] [--legs]
 ##     [--shard=<i>/<n>] [--pace=few|typical|many]
-## `--legs` prints each leg of each mission; `--spots` writes the spots to
-## fuzz (tight legs and cave entries) as JSON; `--calibrate` fits the costs
-## of estimate.json to the bot times of bot_times.json and writes them back.
-## `--pace` asks how long another bot than the typical one would take.
+## `--legs` prints each leg of each mission; `--pace` asks how long a child of
+## fewer or more strokes than the typical one would take.
 
 const ESTIMATE := "res://dev/missions/estimate.json"
-const BOT_TIMES := "res://dev/missions/bot_times.json"
 ## DESIGN.md: a mission takes three to eight minutes.
 const SHORTEST := 180.0
 const LONGEST := 480.0
-## The bot gives up a mission after 1200 s (play_mission.gd LONGEST_MISSION),
-## and the estimate errs by about a tenth: longer than this, story or
-## errand, is an error (hunt_in_the_channel, out_past_susak and four others
-## of 900 to 2300 s never finished under the bot).
+## Longer than this, story or errand, is an error: no child stays with it.
 const TOO_LONG := 900.0
-## The time estimate counts these (seconds per unit, estimate.json).
-const FEATURES := [
-    "intercept",
-    "mira_m",
-    "slow_s",
-    "timed_s",
-    "collect_m",
-    "find_m",
-    "cave_m",
-    "items",
-    "leaps",
-    "catches",
-    "sharks",
-    "rescues",
-    "bow",
-    "steps",
-    "lines",
-    "choices",
-    "journeys",
-]
-## Spots of one kind nearer than this are one spot to fuzz.
+## Spots of one kind nearer than this are one spot.
 const SPOT_APART := 60.0
+## A mini-bot swims this far of the way before and after a tight spot (metres),
+## at least this fast in all (metres a second), and starts this much askew.
+const SPOT_REACH := 60.0
+const SPOT_LEAST_SPEED := 2.0
+const SPOT_ASKEW: Array[float] = [-1.0, 0.0, 1.0]
 const WEATHERS := ["", "bura", "jugo", "night"]
 
 const MiraPace := preload("res://dev/missions/mira_pace.gd")
 const MissionWalk := preload("res://dev/missions/mission_walk.gd")
 const Records := preload("res://dev/missions/walk_records.gd")
-const Provenance := preload("res://dev/missions/provenance.gd")
-
-
-## One path through the story (_check_path): the answers, and what is done
-## and gained on it so far.
-class Path:
-    ## Bit k: the second answer to choices[k].
-    var mask := 0
-    var choices: Array[String] = []
-    var flags: Array[String] = []
-    ## Mission id -> true.
-    var done := {}
-    var points := 0
-    ## Pod id -> standing.
-    var standing := {}
-    var opened: Array[String] = [Regions.HOME]
-
-    ## The answer of the path to the choice of a mission (0 or 1).
-    func pick(mission: Mission) -> int:
-        var k := choices.find(mission.id)
-        return (mask >> k) & 1 if k >= 0 else 0
-
-
-## A problem of the chain: on how many paths, and the first.
-class PathProblem:
-    var paths := 0
-    var first := ""
-
+const ChainWalk := preload("res://dev/missions/chain_walk.gd")
+const MiniBot := preload("res://dev/rules/mini_bot.gd")
 
 var _catalog: Array[Mission] = []
 var _by_id := {}
@@ -113,31 +65,24 @@ var _map: MissionWalk = null
 var _costs := {}
 var _hunger_share := 0.0
 var _errors := 0
-## The problems of the paths of the chain: problem -> PathProblem.
-var _path_problems := {}
+var _pods_of_the_game: Array[String] = []
 var _warnings := 0
 
 
 func _initialize() -> void:
     var only := PackedStringArray()
-    var spots_path := ""
-    var calibrate := false
     var legs := false
     # (Side by side: shard i of n checks every n-th mission from the i-th, and
     # shard n of n only what is of the whole catalog: the chain, the places.)
     var shard := -1
     var shards := 0
-    for arg in OS.get_cmdline_user_args():
+    for arg in arguments:
         if arg.begins_with("--mission="):
             only = arg.trim_prefix("--mission=").split(",")
         elif arg == "--legs":
             legs = true
         elif arg.begins_with("--pace="):
             MiraPace.pace = arg.trim_prefix("--pace=")
-        elif arg.begins_with("--spots="):
-            spots_path = arg.trim_prefix("--spots=")
-        elif arg == "--calibrate":
-            calibrate = true
         elif arg.begins_with("--shard="):
             var parts := arg.trim_prefix("--shard=").split("/")
             shard = int(parts[0])
@@ -159,35 +104,25 @@ func _initialize() -> void:
             continue
         features[mission.id] = _check_mission(mission)
     if only.is_empty() and (shards == 0 or shard == shards):
-        _check_chain()
+        var chain := ChainWalk.new(_catalog, _map, _all_flags(), _all_pods())
+        chain.check()
+        _errors += chain.errors
+        _warnings += chain.warnings
         _check_places()
-        _check_bot_times()
-    if spots_path != "":
-        var spots := _distinct_spots()
-        var json := []
-        for spot in spots:
-            json.append(spot.to_json())
-        var file := FileAccess.open(spots_path, FileAccess.WRITE)
-        file.store_string(JSON.stringify(json, "  "))
-        print(
-            (
-                "%d spots to fuzz (of %d legs and caves) written to %s"
-                % [spots.size(), _map.spots.size(), spots_path]
-            )
-        )
-    if calibrate:
-        _calibrate(features)
+    if shards == 0 or shard < shards:
+        _swim_through_spots()
     print(
         (
             "\n%d missions, %d errors, %d warnings, in %.1f s"
             % [features.size(), _errors, _warnings, (Time.get_ticks_msec() - started) / 1000.0]
         )
     )
-    quit(1 if _errors > 0 else 0)
+    failures = _errors
+    finish()
 
 
 ## One spot of each kind at each place (within SPOT_APART): the Ilovik
-## channel is on the way of a dozen missions, and is fuzzed once for Mira
+## channel is on the way of a dozen missions, and is swum once for Mira
 ## alone, once for companions.
 func _distinct_spots() -> Array[Records.Spot]:
     var result: Array[Records.Spot] = []
@@ -206,11 +141,88 @@ func _distinct_spots() -> Array[Records.Spot]:
     return result
 
 
+## A mini-bot through each tight spot of the missions checked, along the way
+## of its leg, from SPOT_REACH before it to as far after it: not through is an
+## error. (The caves: dev/rules/test_caves.gd.)
+func _swim_through_spots() -> void:
+    var swum := 0
+    var started := Time.get_ticks_msec()
+    for spot in _distinct_spots():
+        if spot.is_cave() or spot.way.size() < 2:
+            continue
+        var region: Region = _map.region_info(spot.region).region
+        var ends := _around(spot)
+        var metres := region.way_length(ends[0], ends[1])
+        if metres < 1.0:
+            continue
+        swum += 1
+        for askew in SPOT_ASKEW:
+            var mira := Swimmer.new()
+            mira.position = region.to_sea(ends[0], 2.0)
+            var ahead := ends[1] - ends[0]
+            mira.heading = atan2(ahead.x, ahead.y) + askew
+            var longest := 30.0 + metres / SPOT_LEAST_SPEED
+            var took := MiniBot.new().swim(mira, region, ends[1], 12.0, longest)
+            if took < INF:
+                continue
+            _errors += 1
+            print(
+                (
+                    (
+                        "ERROR: %s, step %d (%s): stuck at (%.0f, %.0f) in %s,"
+                        + " by the tight spot (%.0f, %.0f)"
+                    )
+                    % [
+                        spot.mission,
+                        spot.step,
+                        spot.kind,
+                        mira.position.x,
+                        mira.position.y,
+                        spot.region,
+                        spot.at.x,
+                        spot.at.y
+                    ]
+                )
+            )
+            break
+    print(
+        (
+            "  %d tight spots swum through by a mini-bot in %.1f s"
+            % [swum, (Time.get_ticks_msec() - started) / 1000.0]
+        )
+    )
+
+
+## The points SPOT_REACH before and after the spot along the way of its leg.
+func _around(spot: Records.Spot) -> Array[Vector2]:
+    var way := spot.way
+    var length := 0.0
+    var middle := 0.0
+    var nearest := INF
+    for j in range(1, way.size()):
+        var on := Geometry2D.get_closest_point_to_segment(spot.at, way[j - 1], way[j])
+        if on.distance_to(spot.at) < nearest:
+            nearest = on.distance_to(spot.at)
+            middle = length + way[j - 1].distance_to(on)
+        length += way[j - 1].distance_to(way[j])
+    return [_along(way, middle - SPOT_REACH), _along(way, middle + SPOT_REACH)]
+
+
+static func _along(way: PackedVector2Array, metres: float) -> Vector2:
+    var left := maxf(0.0, metres)
+    for j in range(1, way.size()):
+        var piece := way[j - 1].distance_to(way[j])
+        if left <= piece and piece > 0.0:
+            return way[j - 1].lerp(way[j], left / piece)
+        left -= piece
+    return way[way.size() - 1]
+
+
 # --- One mission -----------------------------------------------------------
 
 
 ## Checks one mission on each path of its choices; returns the features of
-## the slower path (for the estimate and the calibration).
+## the slower path (for the estimate).
 func _check_mission(mission: Mission) -> Dictionary:
     var problems: Array[String] = []
     var notes: Array[String] = []
@@ -294,7 +306,7 @@ func _check_mission(mission: Mission) -> Dictionary:
     return slowest
 
 
-func _unique(lines: Array[String]) -> Array[String]:
+static func _unique(lines: Array[String]) -> Array[String]:
     var result: Array[String] = []
     for line in lines:
         if not result.has(line):
@@ -329,7 +341,15 @@ func _check_header(mission: Mission, problems: Array[String], notes: Array[Strin
 
 
 ## The pods: Mira's and the other two (Pods.ALL), and those of the regions.
+## (Read once: the data of the regions, not held by anyone, is read from the
+## disk each time, and the chain asks on every path.)
 func _all_pods() -> Array[String]:
+    if _pods_of_the_game.is_empty():
+        _pods_of_the_game = _read_pods()
+    return _pods_of_the_game
+
+
+func _read_pods() -> Array[String]:
     var result: Array[String] = []
     result.assign(Pods.ALL)
     for region_id in Regions.ids():
@@ -370,183 +390,13 @@ func _estimate(features: Dictionary) -> float:
     return total * (1.0 + _hunger_share)
 
 
-## Fits the costs to the bot times (bot_times.json: the median of each
-## mission's runs, typical pace), held near the costs before (they are not all told apart by fifty
-## missions), none below zero; writes estimate.json and prints the misses.
-func _calibrate(features: Dictionary) -> void:
-    var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(BOT_TIMES))
-    var bot: Dictionary = (parsed as Dictionary)["missions"]
-    var ids: Array[String] = []
-    for id: String in bot:
-        if features.has(id):
-            ids.append(id)
-    ids.sort()
-    var n := FEATURES.size()
-    var prior: Array[float] = []
-    for feature: String in FEATURES:
-        prior.append(maxf(0.01, float(_costs.get(feature, 1.0))))
-    var fixed: Array[bool] = []
-    fixed.resize(n)
-    fixed.fill(false)
-    var costs: Array[float] = prior.duplicate()
-    for round_number in n:
-        costs = _solve(features, bot, ids, prior, fixed)
-        var any := false
-        for j in n:
-            if costs[j] < 0.0 and not fixed[j]:
-                fixed[j] = true
-                any = true
-        if not any:
-            break
-    print("\nCalibrated on %d missions (bot median, estimate before -> after):" % ids.size())
-    var before := _costs.duplicate()
-    for j in n:
-        _costs[FEATURES[j]] = snappedf(maxf(0.0, costs[j]), 0.0001)
-    var errors_before: Array[float] = []
-    var errors_after: Array[float] = []
-    for id in ids:
-        var t := float((bot[id] as Dictionary)["median"])
-        var after := _estimate(features[id])
-        var was := 0.0
-        for feature: String in features[id]:
-            was += float(before.get(feature, 0.0)) * float(features[id][feature])
-        was *= 1.0 + _hunger_share
-        errors_before.append(absf(was - t) / t)
-        errors_after.append(absf(after - t) / t)
-        print("  %-32s %5.0f s   %5.0f -> %5.0f" % [id, t, was, after])
-    errors_before.sort()
-    errors_after.sort()
-    print(
-        (
-            "Median miss %.0f %% -> %.0f %%, 80th percentile %.0f %% -> %.0f %%"
-            % [
-                100.0 * errors_before[errors_before.size() / 2],
-                100.0 * errors_after[errors_after.size() / 2],
-                100.0 * errors_before[errors_before.size() * 4 / 5],
-                100.0 * errors_after[errors_after.size() * 4 / 5],
-            ]
-        )
-    )
-    var estimate: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(ESTIMATE))
-    estimate["costs"] = _costs
-    estimate["calibrated"] = (
-        "%s on %d missions of bot_times.json" % [Time.get_date_string_from_system(), ids.size()]
-    )
-    var file := FileAccess.open(ESTIMATE, FileAccess.WRITE)
-    file.store_string(JSON.stringify(estimate, "  ", false) + "\n")
-    print("Wrote %s" % ESTIMATE)
+# --- The places ------------------------------------------------------------
 
 
-## Least squares of the misses weighed by 1 / the bot's time (between the
-## plain misses, which the long missions rule, and the relative ones, which
-## pull every estimate low), plus a pull to the prior costs
-## (relative too), with the costs `fixed` held at zero: the normal equations
-## (a, n by n, row by row), solved by elimination.
-func _solve(
-    features: Dictionary,
-    bot: Dictionary,
-    ids: Array[String],
-    prior: Array[float],
-    fixed: Array[bool]
-) -> Array[float]:
-    const PULL := 20.0
-    var n := FEATURES.size()
-    var a := PackedFloat64Array()
-    a.resize(n * n)
-    var b := PackedFloat64Array()
-    b.resize(n)
-    for id in ids:
-        var t := float((bot[id] as Dictionary)["median"])
-        var x := PackedFloat64Array()
-        for feature: String in FEATURES:
-            x.append(float(features[id].get(feature, 0.0)) * (1.0 + _hunger_share) / sqrt(t))
-        for j in n:
-            b[j] += x[j] * sqrt(t)
-            for k in n:
-                a[j * n + k] += x[j] * x[k]
-    for j in n:
-        a[j * n + j] += PULL / (prior[j] * prior[j])
-        b[j] += PULL / prior[j]
-    for j in n:
-        if fixed[j]:
-            for k in n:
-                a[j * n + k] = 0.0
-                a[k * n + j] = 0.0
-            a[j * n + j] = 1.0
-            b[j] = 0.0
-    for col in n:
-        var pivot := col
-        for row in range(col + 1, n):
-            if absf(a[row * n + col]) > absf(a[pivot * n + col]):
-                pivot = row
-        for k in n:
-            var swap := a[col * n + k]
-            a[col * n + k] = a[pivot * n + k]
-            a[pivot * n + k] = swap
-        var swap_b := b[col]
-        b[col] = b[pivot]
-        b[pivot] = swap_b
-        for row in range(col + 1, n):
-            var factor := a[row * n + col] / a[col * n + col]
-            for k in range(col, n):
-                a[row * n + k] -= factor * a[col * n + k]
-            b[row] -= factor * b[col]
-    var result: Array[float] = []
-    result.resize(n)
-    for col in range(n - 1, -1, -1):
-        var sum := b[col]
-        for k in range(col + 1, n):
-            sum -= a[col * n + k] * result[k]
-        result[col] = sum / a[col * n + col]
-    return result
-
-
-# --- The chain of the chapters ---------------------------------------------
-
-
-## The story missions of each chapter, in order, gated and reachable, on each
-## path of the choices; and the flags of the choices used.
-## Whether the bot times (bot_times.json) were measured on the coasts, the rules
-## and the missions as they are now (Provenance): a stale one is named, with
-## what changed, rather than taken for a fact about the game as it is.
-func _check_bot_times() -> void:
-    if not FileAccess.file_exists(BOT_TIMES):
-        return
-    var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(BOT_TIMES))
-    var entries: Dictionary = (parsed as Dictionary).get("missions", {})
-    var unknown := 0
-    var stale: Array[String] = []
-    for id: String in entries:
-        var mission: Mission = _by_id.get(id)
-        var entry: Dictionary = entries[id]
-        if mission == null:
-            stale.append("%s (no such mission)" % id)
-            continue
-        if not entry.has("provenance"):
-            unknown += 1
-            continue
-        var regions: Array[String] = [_map.start_region(mission)]
-        for region_id: String in [mission.region, mission.opens_region]:
-            if region_id != "" and not regions.has(region_id):
-                regions.append(region_id)
-        var why := Provenance.stale(entry["provenance"], mission, regions)
-        if why != "":
-            stale.append("%s (%s)" % [id, why])
-    var current := entries.size() - unknown - stale.size()
-    print(
-        (
-            "  bot times: %d measured on the game as it is, %d stale, %d of unknown provenance"
-            % [current, stale.size(), unknown]
-        )
-    )
-    if not stale.is_empty():
-        print("    note: stale bot times (play them again): %s" % ", ".join(stale))
-
-
-## Every place of every region is reached from its open sea by the bot's ways
+## Every place of every region is reached from its open sea by the game's ways
 ## (not only through water narrower than they keep), and no pocket of water
 ## Mira can swim into is shut off from them: a harbour shut by a spit of the
-## coast, a strait the map makes too narrow. The bot, in such a pocket, finds
+## coast, a strait the map makes too narrow. Mira, in such a pocket, finds
 ## no way out and circles.
 func _check_places() -> void:
     for region_id in Regions.ids():
@@ -563,12 +413,15 @@ func _check_places() -> void:
         if not shut.is_empty():
             print(
                 (
-                    "    warning: %s: the bot's ways do not reach %s from the open sea"
+                    "    warning: %s: the game's ways do not reach %s from the open sea"
                     % [region_id, ", ".join(shut)]
                 )
             )
             _warnings += 1
-        var pockets := _pockets(info, sea)
+        # (Only a warning, and as long as all the rest: not in the fast tier.)
+        var pockets: Array[Array] = []
+        if not quick:
+            pockets = _pockets(info, sea)
         if not pockets.is_empty():
             pockets.sort_custom(func(a: Array, b: Array) -> bool: return int(a[1]) > int(b[1]))
             var largest: Array[String] = []
@@ -576,14 +429,14 @@ func _check_places() -> void:
                 largest.append("%s m² at %s" % [pocket[1], pocket[0]])
             print(
                 (
-                    "    warning: %s: %d pockets of water the bot's ways cannot leave (%s)"
+                    "    warning: %s: %d pockets of water the game's ways cannot leave (%s)"
                     % [region_id, pockets.size(), ", ".join(largest)]
                 )
             )
             _warnings += 1
 
 
-## The open cells of the bot's ways (Region's grid, the diagonals only past no
+## The open cells of the game's ways (Region's grid, the diagonals only past no
 ## coast) not joined to the open sea's, in the same water as it (Mira can swim
 ## in): [where, area] of each larger than one cell.
 func _pockets(info: Records.RegionInfo, sea: Vector2) -> Array[Array]:
@@ -648,270 +501,4 @@ func _pockets(info: Records.RegionInfo, sea: Vector2) -> Array[Array]:
         result.append(
             ["(%.0f, %.0f)" % [middle.x, middle.y], cells.size() * int(Region.GRID * Region.GRID)]
         )
-    return result
-
-
-func _check_chain() -> void:
-    print("\nThe chain of the chapters:")
-    var problems: Array[String] = []
-    var notes: Array[String] = []
-    var stories: Array[Mission] = []
-    for mission in _catalog:
-        if mission.story:
-            stories.append(mission)
-    var numbers := {}
-    for mission in stories:
-        if numbers.has(mission.number):
-            problems.append(
-                (
-                    "%s and %s share the number %d"
-                    % [numbers[mission.number], mission.id, mission.number]
-                )
-            )
-        numbers[mission.number] = mission.id
-        if mission.after != "" and _by_id.has(mission.after):
-            var after: Mission = _by_id[mission.after]
-            if after.story and after.number >= mission.number:
-                problems.append("%s waits for %s, which comes after it" % [mission.id, after.id])
-    # The `after` of the errands: no circle.
-    for mission in _catalog:
-        var seen := {}
-        var at := mission
-        while at != null and at.after != "":
-            if seen.has(at.id):
-                problems.append("the `after` of %s goes round in a circle" % mission.id)
-                break
-            seen[at.id] = true
-            at = _by_id.get(at.after)
-    # The flags: each set by a choice is used by some mission.
-    var used := {}
-    for mission in _catalog:
-        for flag in mission.requires_flags + mission.excludes_flags:
-            used[flag] = true
-    var flags := _all_flags()
-    for flag: String in flags:
-        if flag == "":
-            problems.append("a choice of %s sets no flag" % flags[flag])
-        elif not used.has(flag):
-            notes.append("the flag %s (of %s) opens or closes no mission" % [flag, flags[flag]])
-    var ever := {}
-    # Every combination of the answers (each choice of the game answered
-    # either way, independently): a complete search, as there are few choices.
-    var choices := _choice_missions()
-    var combinations := 1 << choices.size()
-    var played := {}
-    for mask in combinations:
-        var done := _check_path(mask, choices, stories)
-        ever.merge(done)
-        var stories_done := 0
-        for id: String in done:
-            if (_by_id[id] as Mission).story:
-                stories_done += 1
-        played[stories_done] = int(played.get(stories_done, 0)) + 1
-    for problem: String in _path_problems:
-        var seen: PathProblem = _path_problems[problem]
-        problems.append(
-            "%s (on %d of %d paths, first %s)" % [problem, seen.paths, combinations, seen.first]
-        )
-    print(
-        (
-            "  %d combinations of the answers to the %d choices (%s); story missions played: %s"
-            % [combinations, choices.size(), ", ".join(choices), played]
-        )
-    )
-    for mission in _catalog:
-        if not ever.has(mission.id):
-            notes.append(
-                "%s is never offered, whatever the answers, by the end of the story" % mission.id
-            )
-    for problem in _unique(problems):
-        print("    ERROR: %s" % problem)
-        _errors += 1
-    for note in _unique(notes):
-        print("    warning: %s" % note)
-        _warnings += 1
-
-
-## The missions with a choice, in the order of the catalog (bit k of a
-## combination of answers is the answer to the k-th).
-func _choice_missions() -> Array[String]:
-    var result: Array[String] = []
-    for mission in _catalog:
-        for step in mission.steps:
-            if step is ChoiceStep and not result.has(mission.id):
-                result.append(mission.id)
-    return result
-
-
-## One path through the story (the choices answered as `mask` says): each
-## story mission's reputation is reached by the rewards before it, the story
-## and the errands then open (their step, region, `after` and flags). Returns
-## the missions done on the way, and the errands open after the story.
-func _check_path(mask: int, choices: Array[String], stories: Array[Mission]) -> Dictionary:
-    var state := Path.new()
-    state.mask = mask
-    state.choices = choices
-    var done := state.done
-    var flags := state.flags
-    var opened := state.opened
-    var answers: Array[String] = []
-    for k in choices.size():
-        answers.append("%s %s" % [choices[k], "second" if mask & (1 << k) else "first"])
-    var path := "answers (%s)" % ", ".join(answers)
-    var found: Array[String] = []
-    var played := 0
-    var last_chapter := 0
-    for story in stories:
-        if not _allowed(story, flags):
-            continue
-        _open_errands(state, story.reputation)
-        var needed := int(Reputation.STARTS[story.reputation - 1])
-        if state.points < needed:
-            found.append(
-                (
-                    "%s needs %d points (step %d); the story and the errands open give %d"
-                    % [story.id, needed, story.reputation, state.points]
-                )
-            )
-        if story.after != "" and not done.has(story.after):
-            found.append("%s waits for %s, never done before it" % [story.id, story.after])
-        done[story.id] = true
-        played += 1
-        last_chapter = maxi(last_chapter, story.chapter)
-        state.points = maxi(state.points, needed) + story.reputation_points
-        if story.opens_region != "" and not opened.has(story.opens_region):
-            opened.append(story.opens_region)
-        _choose(story, state.pick(story), flags)
-    var before_end := done.size()
-    _open_errands(state, int(Reputation.TOPS_AFTER.get(last_chapter, Reputation.STARTS.size())))
-    if mask == 0:
-        print(
-            (
-                (
-                    "  answering every choice first: %d story missions, %d errands open on the way,"
-                    + " %d more after it"
-                )
-                % [played, before_end - played, done.size() - before_end]
-            )
-        )
-    # (The same problem on many paths is told once, with how many and the first.)
-    for problem in found:
-        var key := problem
-        if not _path_problems.has(key):
-            var first := PathProblem.new()
-            first.first = path
-            _path_problems[key] = first
-        (_path_problems[key] as PathProblem).paths += 1
-    return done
-
-
-## Takes every errand open now on the path of `state` (_check_path), until no
-## more open (their points open more), with the reputation step capped at
-## `cap` (the step of the next story mission: the step Reputation shows).
-func _open_errands(state: Path, cap: int) -> void:
-    var done := state.done
-    var flags := state.flags
-    var opened := state.opened
-    var standing := state.standing
-    var more := true
-    while more:
-        more = false
-        for errand in _catalog:
-            if errand.story or done.has(errand.id):
-                continue
-            if errand.pod != "" and not _pod_open(errand, standing, done, flags):
-                continue
-            var step := mini(_step_of(state.points), cap)
-            var region := errand.region if errand.region != "" else _map.start_region(errand)
-            if (
-                errand.reputation <= step
-                and opened.has(region)
-                and (errand.after == "" or done.has(errand.after))
-                and _allowed(errand, flags)
-            ):
-                done[errand.id] = true
-                var gained := (
-                    errand.reputation_points if errand.pod == "" else _pod_reward(errand, standing)
-                )
-                state.points += gained
-                if errand.opens_region != "" and not opened.has(errand.opens_region):
-                    opened.append(errand.opens_region)
-                _choose(errand, state.pick(errand), flags)
-                more = true
-
-
-## Whether a mission of a pod is open by the standing and the order of the
-## pod's missions (MissionRunner._is_open; "all": every pod met so far).
-func _pod_open(
-    mission: Mission, standing: Dictionary, done: Dictionary, flags: Array[String]
-) -> bool:
-    var pods: Array = [mission.pod]
-    if mission.pod == "all":
-        pods = standing.keys()
-    for pod: String in pods:
-        if pod != Pods.OWN and _pod_step(int(standing.get(pod, 0))) < mission.standing:
-            return false
-    if mission.number > 0:
-        for other in _catalog:
-            if (
-                other.pod == mission.pod
-                and not other.story
-                and 0 < other.number
-                and other.number < mission.number
-                and not done.has(other.id)
-                and _allowed(other, flags)
-            ):
-                return false
-    return true
-
-
-## What a mission of a pod gives (Pods.reward): its points to the pod (every
-## pod for "all"), and to Mira's reputation all of them for her own pod or
-## all, else half. Returns the reputation points.
-func _pod_reward(mission: Mission, standing: Dictionary) -> int:
-    var pods: Array = [mission.pod]
-    if mission.pod == "all":
-        pods = _all_pods()
-    for pod: String in pods:
-        if pod != Pods.OWN:
-            standing[pod] = int(standing.get(pod, 0)) + mission.reputation_points
-    if pods.has(Pods.OWN):
-        return mission.reputation_points
-    return mission.reputation_points / 2
-
-
-func _pod_step(points: int) -> int:
-    var result := 1
-    for k in Pods.STARTS.size():
-        if points >= int(Pods.STARTS[k]):
-            result = k + 1
-    return result
-
-
-func _allowed(mission: Mission, flags: Array[String]) -> bool:
-    for flag in mission.requires_flags:
-        if not flags.has(flag):
-            return false
-    for flag in mission.excludes_flags:
-        if flags.has(flag):
-            return false
-    return true
-
-
-func _choose(mission: Mission, pick: int, flags: Array[String]) -> void:
-    for step in mission.steps:
-        if step is ChoiceStep and (step as ChoiceStep).options.size() == 2:
-            var choice := step as ChoiceStep
-            for option in choice.options:
-                var at := flags.find(option.flag)
-                if at >= 0:
-                    flags.remove_at(at)
-            flags.append(choice.options[pick].flag)
-
-
-func _step_of(points: int) -> int:
-    var result := 1
-    for k in Reputation.STARTS.size():
-        if points >= int(Reputation.STARTS[k]):
-            result = k + 1
     return result

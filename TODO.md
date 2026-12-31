@@ -1,8 +1,8 @@
 # TODO: closer to GTA2's depth
 
 The list of what is still missing for a sea as rich as GTA2's city (2026-12-27).
-Each item is built as a system of the rules (`scenes/rules/`), so the bot and
-the headless tests see it too, with a rule test (`dev/rules/test_*.gd`, in
+Each item is built as a system of the rules (`scenes/rules/`), so the
+headless tests see it too, with a rule test (`dev/rules/test_*.gd`, in
 `precommit.py`), its state saved (WorldSave), its news on the screen (HUD
 toasts) and a paragraph in CONTRIBUTING.md. As everywhere: for children aged
 7–10, nothing earned is ever lost, and nothing punishes; others only like Mira
@@ -322,15 +322,10 @@ One after the other, in this order (each may change what the next one looks at):
   the English, and every text fits its box. In Italian, Spanish and Turkish a
   "stroke" was a stroke of the arms; it is a beat of the tail now, as in French.
   Left: no native speaker has read them.
-- [ ] **The full precommit check**, the bot runs included (`bot_times.json` is
-  stale). The run of 2026-12-29 failed in three steps, fixed on 2026-12-30
-  without a bot run, so a new full run has to confirm it:
-  - `mission_spots`: the built worlds held play for up to 99 s of experience
-    cards; the bot circled at the cave mouths at full speed; the checker took a
-    gather for a straight walk from group to group.
-  - `shy`: Oki's test began at level 1, 2 km away, too far at the new speed.
-  - `missions`: tiny pushes put Pipo on the land (a fault of the game), and one
-    program could not play the whole story in time (now ten parts).
+- [x] **The tests in under a minute** (2026-12-31): the bot, its playthroughs
+  and the fuzzing are gone; the static checker, scripted players and mini-bots
+  (`dev/rules/mini_bot.gd`) took their place; `precommit.py` is one run of 60 s
+  at most (CONTRIBUTING.md, "Testing").
 
 ## 14. From playing it (2026-12-30)
 

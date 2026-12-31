@@ -12,7 +12,7 @@ const FILE := "user://records.json"
 const KEPT := 5
 
 ## Where the records are kept (the tests keep theirs elsewhere); "" keeps
-## them only in memory, as the runs without a session do (the bot, the test
+## them only in memory, as the runs without a session do (the test
 ## scenes), which must not fill the children's leaderboards.
 static var file := FILE
 static var _memory := {}

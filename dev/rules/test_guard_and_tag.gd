@@ -1,8 +1,8 @@
-extends SceneTree
+extends "res://dev/rules/rule_test.gd"
 
 ## The sharks and the tag at every place a mission sends Mira to guard or to
 ## play tag (GuardStep, TagStep), each played against the rule alone: no
-## mission, no bot, a scripted Mira of a few lines in the real region. In
+## mission, a scripted Mira of a few lines in the real region. In
 ## seconds, it shows what the static checker (dev/missions/check_missions.gd)
 ## cannot: that the rules play out there.
 ##
@@ -19,8 +19,13 @@ extends SceneTree
 ## [-- --shard=<i>/<n>]: shard i of n (from 0) plays every n-th place from the
 ## i-th, the last also the free shark; each place plays the same either way (a
 ## world of its own), so the shards side by side (precommit.py) are the whole.
+## The fast tier plays the first QUICK_PLACES places of each kind and the free shark, with
+## nobody else in the sea.
 
 const DT := 1.0 / 15.0
+## ... and in the fast tier.
+const QUICK_DT := 0.1
+const QUICK_PLACES := 3
 ## A shark is chased off within this long (seconds), and this much longer for
 ## each bite, up to the second (a bite sends Mira to rest in a cove and back:
 ## two of them took 240 s at the crowns of Mana, just before the third ram).
@@ -31,22 +36,19 @@ const MOST_BITES := 2
 const ON_COAST := 1.5
 const ON_COAST_LONGEST := 15.0
 
-var failures := 0
+var _dt := DT
 
 
 func _initialize() -> void:
+    _dt = QUICK_DT if quick else DT
     # A world for each place; the coast of a region (read only once loaded)
     # is loaded once and shared, not for each (13 s for Lošinj).
     Region.reuse = true
-    var shard := 0
-    var shards := 1
-    for arg in OS.get_cmdline_user_args():
-        if arg.begins_with("--shard="):
-            var parts := arg.trim_prefix("--shard=").split("/")
-            shard = int(parts[0])
-            shards = int(parts[1])
+    var shard := shard_of_arguments()[0]
+    var shards := shard_of_arguments()[1]
     var catalog := MissionRunner.load_catalog()
     var seen := {}
+    var kinds := {}
     var played := 0
     var started := Time.get_ticks_msec()
     for mission in catalog:
@@ -60,6 +62,10 @@ func _initialize() -> void:
                 continue
             seen[key] = true
             if (seen.size() - 1) % shards != shard:
+                continue
+            var kind := key.get_slice(":", 0)
+            kinds[kind] = int(kinds.get(kind, 0)) + 1
+            if quick and kinds[kind] > QUICK_PLACES:
                 continue
             played += 1
             if step is GuardStep:
@@ -76,7 +82,7 @@ func _initialize() -> void:
         _free_shark_waits(catalog)
     if failures == 0:
         print("PASS test_guard_and_tag")
-    quit(1 if failures > 0 else 0)
+    finish()
 
 
 func _world(catalog: Array[Mission], place: String) -> World:
@@ -87,6 +93,7 @@ func _world(catalog: Array[Mission], place: String) -> World:
     # (Nobody's mission: no free shark meanwhile, nor hunger.)
     world.sharks.next = 1.0e9
     world.swimmer.position = world.region.to_sea(world.region.place(place), 6.0)
+    quieten(world)
     return world
 
 
@@ -119,10 +126,10 @@ func _guard(catalog: Array[Mission], mission: Mission, step: GuardStep) -> void:
                 strokes = 1
             elif swimmer.speed < 0.45 and swimmer.since_kick > 1.6:
                 strokes = 1
-            world.step(DT, strokes, swimmer.steer_towards(aim), false)
-            time += DT
+            world.step(_dt, strokes, swimmer.steer_towards(aim), false)
+            time += _dt
             if world.region.distance(shark.position) < ON_COAST:
-                on_coast += DT
+                on_coast += _dt
             var so_far := int(world.counters.get("bites", 0)) - bites
             allowed = GUARD_LONGEST + BITE_COSTS * mini(so_far, MOST_BITES)
         var bitten := int(world.counters.get("bites", 0)) - bites
@@ -174,6 +181,8 @@ func _tag(catalog: Array[Mission], mission: Mission, step: TagStep) -> void:
         rival.present = true
         rival.position = world.region.to_sea(around + Vector2.from_angle(k * 2.1) * 12.0, 3.0)
         players.append(rival)
+        if quick:
+            world.creatures.append(rival)
     world.tag.start(players, step.seconds)
     var on_coast := {}
     while world.tag.running:
@@ -191,10 +200,10 @@ func _tag(catalog: Array[Mission], mission: Mission, step: TagStep) -> void:
             strokes = 1
         elif swimmer.speed < 0.45 and swimmer.since_kick > 1.6:
             strokes = 1
-        world.step(DT, strokes, swimmer.steer_towards(aim), false)
+        world.step(_dt, strokes, swimmer.steer_towards(aim), false)
         for player in players:
             if world.region.distance(player.position) < ON_COAST:
-                on_coast[player.id] = float(on_coast.get(player.id, 0.0)) + DT
+                on_coast[player.id] = float(on_coast.get(player.id, 0.0)) + _dt
     var stuck := ""
     for id: String in on_coast:
         if float(on_coast[id]) > ON_COAST_LONGEST:
@@ -239,11 +248,12 @@ func _free_shark_waits(catalog: Array[Mission]) -> void:
     mission.steps = [guide]
     world.runner.catalog.append(mission)
     world.runner.accept(mission, world)
+    quieten(world, [world.character("kisa"), world.character("pipo")])
     world.sharks.next = 1.0
     # (No story mission, which holds the sharks back too, starts meanwhile.)
     for k in 60 * 15:
         world.runner.story = null
-        world.step(DT, 0, 0.0, false)
+        world.step(_dt, 0, 0.0, false)
     if world.sharks.free != null:
         _fail("a free shark came while Mira led Kiša and Pipo")
         return
@@ -253,7 +263,7 @@ func _free_shark_waits(catalog: Array[Mission]) -> void:
     world.runner.errands.clear()
     for k in 5 * 15:
         world.runner.story = null
-        world.step(DT, 0, 0.0, false)
+        world.step(_dt, 0, 0.0, false)
     if world.sharks.free == null:
         _fail("no free shark came after the guide, though one was due")
         return

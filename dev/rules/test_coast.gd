@@ -1,4 +1,4 @@
-extends SceneTree
+extends "res://dev/rules/rule_test.gd"
 
 ## Mira swims at the coasts of every region from many places, at every pier
 ## from both sides and at its end, and straight at the thinnest land (spits
@@ -12,6 +12,11 @@ extends SceneTree
 ## (`-- --region=<id>` for one region).
 
 const DT := 1.0 / 30.0
+## In the fast tier (`quick`), only every n-th run, and shorter.
+const QUICK_EVERY := 19
+## Thin land is looked for at every third stretch of coast.
+const QUICK_STRIDE := 3
+const QUICK_SECONDS := 15.0
 const STARTS := 60
 const SECONDS := 60.0
 ## In any 15 seconds, she must swim at least this far (metres of her path).
@@ -26,22 +31,21 @@ const THIN := 8.0
 
 func _initialize() -> void:
     var only := ""
-    for arg in OS.get_cmdline_user_args():
+    for arg in arguments:
         if arg.begins_with("--region="):
             only = arg.trim_prefix("--region=")
-    var failures := 0
     for id in DirAccess.get_directories_at(Region.DIRECTORY):
         if not FileAccess.file_exists("%s/%s/coast.json" % [Region.DIRECTORY, id]):
             continue
         if only == "" or id == only:
             failures += _check_region(Region.load_region(id))
-    quit(1 if failures > 0 else 0)
+    finish()
 
 
 func _check_region(region: Region) -> int:
     var rng := RandomNumberGenerator.new()
     rng.seed = 7
-    var failures := 0
+    var found := 0
     var slid := 0
     var banks: Array[float] = [0.0, 1.0, -1.0, 0.3, -0.3, 2.0]
     # Where she starts, and straight at what.
@@ -61,7 +65,13 @@ func _check_region(region: Region) -> int:
                 runs.append([from, middle])
     var thin := _thin_land(region)
     runs.append_array(thin)
+    var seconds := QUICK_SECONDS if quick else SECONDS
+    var swum := 0
     for k in runs.size():
+        # (Not a multiple of the six ways to steer: all of them have their turn.)
+        if quick and k % (QUICK_EVERY) != 0:
+            continue
+        swum += 1
         var start: Vector2 = runs[k][0]
         var bank_kind: float = banks[k % banks.size()]
         var swimmer := Swimmer.new()
@@ -74,7 +84,7 @@ func _check_region(region: Region) -> int:
         var window_time := 0.0
         var bank := bank_kind
         var stuck := false
-        while t < SECONDS:
+        while t < seconds:
             kick_wait -= DT
             if kick_wait <= 0.0:
                 swimmer.kick()
@@ -103,7 +113,7 @@ func _check_region(region: Region) -> int:
                         ]
                     )
                 )
-                failures += 1
+                found += 1
                 break
             if before.distance_to(swimmer.position) < swimmer.metres_per_second() * DT * 0.9:
                 slid += 1
@@ -122,17 +132,17 @@ func _check_region(region: Region) -> int:
                     % [region.id, start.round(), bank_kind, swimmer.position.round()]
                 )
             )
-            failures += 1
+            found += 1
     print(
         (
             (
-                "%-8s %d runs at the coast, the piers and %d at thin land, %d steps slid,"
-                % [region.id, runs.size(), thin.size(), slid]
+                "%-8s %d runs at the coast, the piers and the %d thin lands, %d steps slid,"
+                % [region.id, swum, thin.size(), slid]
             )
-            + " %d failures" % failures
+            + " %d failures" % found
         )
     )
-    return failures
+    return found
 
 
 ## Runs straight across the thinnest land: from 12 m off each stretch of
@@ -141,7 +151,7 @@ func _thin_land(region: Region) -> Array[Array]:
     var result: Array[Array] = []
     var last := Vector2.INF
     for ring in region.islands:
-        for i in ring.size():
+        for i in range(0, ring.size(), QUICK_STRIDE if quick else 1):
             var a := ring[i]
             var b := ring[(i + 1) % ring.size()]
             if a.distance_to(b) < 1.0:

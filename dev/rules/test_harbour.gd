@@ -1,4 +1,4 @@
-extends SceneTree
+extends "res://dev/rules/rule_test.gd"
 
 ## The people of the harbours remember what Mira does (Harbour, DESIGN.md
 ## section 3): snatching fish by the fishermen's boat makes them cross, at
@@ -11,8 +11,6 @@ extends SceneTree
 
 const DT := 1.0 / 15.0
 
-var failures := 0
-
 
 func _initialize() -> void:
     var data: RegionData = load("res://data/regions/losinj/region.tres")
@@ -23,7 +21,7 @@ func _initialize() -> void:
     _check_save(data)
     if failures == 0:
         print("PASS test_harbour")
-    quit(1 if failures > 0 else 0)
+    finish()
 
 
 ## Snatched fish by the boat: cross, up to three marks, fading within

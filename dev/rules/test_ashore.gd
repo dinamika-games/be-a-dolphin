@@ -1,6 +1,6 @@
-extends SceneTree
+extends "res://dev/rules/rule_test.gd"
 
-## Nobody of the sea gets onto the land, by the rules alone (no bot, no
+## Nobody of the sea gets onto the land, by the rules alone (no
 ## mission), and the quick question for a clear line answers as the slow one:
 ##
 ## * two creatures pressed together by the coast push each other by less than a
@@ -26,8 +26,6 @@ const PLACES := 60
 const LINES := 3000
 const AROUND := 72
 
-var failures := 0
-
 
 func _initialize() -> void:
     var region := Region.load_region(REGION)
@@ -37,7 +35,7 @@ func _initialize() -> void:
     _check_to_sea()
     if failures == 0:
         print("PASS test_ashore")
-    quit(1 if failures > 0 else 0)
+    finish()
 
 
 ## Points at sea a few pushes from the land, all round the harbour, pushed

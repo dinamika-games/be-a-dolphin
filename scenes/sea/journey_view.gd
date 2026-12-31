@@ -48,7 +48,7 @@ static func depart(sea: Sea, to_id: String) -> void:
     if sea.split != null:
         journey["partner"] = sea.split.partner.to_dict()
     Journey.pending = journey
-    if sea.saves and sea.bot == null:
+    if sea.saves:
         sea.session.world = journey["world"]
         if journey.has("partner"):
             sea.session.partner = journey["partner"]

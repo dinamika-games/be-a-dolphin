@@ -7,15 +7,15 @@ extends RefCounted
 ## there after Fish.Kind.back seconds. So the food is known exactly: a
 ## few places with a stock each, like stations for fuel.
 ##
-## A play carries how full she is from the offer to the end, draining it by
-## the rule of the game (Hunger.step: faster the faster she swims), and lets
-## her eat as the bot does: below Bot.HUNT_BELOW she hunts the fish within
-## Bot.HUNT_ON_THE_WAY of where she is (a player with a companion in tow does
-## not swim back a kilometre), detours there and back by water, and eats
-## until she is well fed (0.8) or the shoal is out of fish.
+## A play carries how full she is from the offer to the end, draining it by the
+## rule of the game (Hunger.step: faster the faster she swims), and lets her
+## eat as a player does: below HUNT she hunts the fish within REACH of where
+## she is (a player with a companion in tow does not swim back a kilometre),
+## detours there and back by water, and eats until she is well fed (0.8) or the
+## shoal is out of fish.
 ##
-## How full she is offered the mission is not known: the bot hunts until 0.8
-## while no mission points anywhere, so no hungrier than Bot.HUNT_BELOW. Nor
+## How full she is offered the mission is not known: a player hunts until 0.8
+## while no mission points anywhere, so no hungrier than HUNT. Nor
 ## is the hungriest start the worst: hungry, she eats at the first grounds
 ## and leaves full; well fed, she passes them by and may run empty where
 ## there are none (the_ghost_net: offered at 0.89, empty by Ilovik). So the
@@ -34,11 +34,11 @@ extends RefCounted
 ## (kirnjas_cave at 40 %): that is a warning; from WELL_FED, an error.
 const STARTS := [0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
 const WELL_FED := 0.6
-## The bot hunts below this (Bot._goal) and stops this full.
-const HUNT := Bot.HUNT_BELOW
+## She hunts below this, and stops this full.
+const HUNT := 0.4
 const FED := 0.8
-## How far she looks for fish while a mission points on (Bot.HUNT_ON_THE_WAY).
-const REACH := Bot.HUNT_ON_THE_WAY
+## How far she looks for fish while a mission points on (metres).
+const REACH := 300.0
 ## She is looked at every this many metres of a way.
 const SAMPLE := 20.0
 ## Her speed in a lunge, as a share of the top speed. (On a detour to the fish
@@ -246,7 +246,7 @@ static func _hunt(map: RefCounted, run: Run, region_id: String, at: Vector2) -> 
         var ground: Ground = data.grounds[k]
         if not region.has_place(ground.place):
             continue
-        # (The whole shoal within reach: at the edge, the bot sees its fish
+        # (The whole shoal within reach: at the edge, she sees its fish
         # only now and then, as they swim round. By water: a shoal near
         # across a cape is a kilometre round it, and nobody swims there.)
         var there := region.place(ground.place)
@@ -290,7 +290,7 @@ static func _hunt(map: RefCounted, run: Run, region_id: String, at: Vector2) -> 
         run.full = minf(1.0, run.full + kind.food)
         run.eaten += 1
     by_ground[pick] = back
-    # Fed at the shoal, she stops hunting there, as the bot does (Bot._goal),
+    # Fed at the shoal, she stops hunting there
     # until she is hungry again; not after the way back, which drained her
     # below FED and sent her out again every 20 m for one more sardine.
     run.hunting = run.full <= FED

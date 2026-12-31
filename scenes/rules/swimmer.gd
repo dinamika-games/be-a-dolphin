@@ -3,7 +3,7 @@ extends RefCounted
 
 ## Mira's rules (DESIGN.md, section 11): how a superman kicks her forward, how
 ## she glides, how she banks and turns, lunges, leaps, wobbles after a bump,
-## and keeps off the coast. No drawing here, so that a bot can swim headless.
+## and keeps off the coast. No drawing here, so that a test can swim headless.
 ##
 ## The heading is in radians from the north, clockwise (0 north, PI/2 east).
 
@@ -23,7 +23,7 @@ const EASY_PACE := 11.2 / TOP_SPEED
 const BUILD := 0.12
 ## ...and each superman gives a small push at once, to be felt.
 const KICK := 0.04
-## Without the camera (the keyboard, a bot), the supermans tell the effort: this
+## Without the camera (the keyboard, a test), the supermans tell the effort: this
 ## many a second are the full one, and the first after a rest counts as at the
 ## least rate.
 const FULL_RATE := 0.4

@@ -1,9 +1,9 @@
 extends RefCounted
 
-## What must hold after every step of the world, whatever the player (or the
-## bot, or the fuzzer) does: checked at every step of every bot run, fuzz run
-## and random play, not only at the end, so that a run breaking one stops at
-## the step it broke at, with what was seen (CONTRIBUTING.md, "Invariants").
+## What must hold after every step of the world, whatever the player does:
+## checked at every step of the rule tests which play and of the random play,
+## not only at the end, so that a run breaking one stops at the step it broke
+## at, with what was seen (CONTRIBUTING.md, "Invariants").
 ##
 ## Each is cheap: a few comparisons per creature. Some hold of one step (Mira
 ## is not ashore), others of two steps after each other (experience never

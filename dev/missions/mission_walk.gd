@@ -4,10 +4,10 @@ extends RefCounted
 ## on the regions as data (the places, the ways by water, the caves, the
 ## small life), step by step, and sums up the features of its time. What it
 ## finds goes into the lists of problems and notes it is given, and the
-## risky spots into `spots` (for fuzz_spots.gd).
+## risky spots into `spots` (for check_missions.gd to swim through).
 
 ## The half width of free water (metres from the coast, Region.distance, on
-## its grid of 16 m) that each kind of leg needs. The ways of the bot keep 7 m
+## its grid of 16 m) that each kind of leg needs. The ways of the game keep 7 m
 ## (Region.clear_line), enough for Mira, for who follows 6 m behind her and for
 ## who she tows; the pod gathered keeps 8 to 18 m behind her, a little wider;
 ## a herded shoal spreads over about two thirds of its radius of 18 m.
@@ -17,10 +17,10 @@ const NEEDS := {"mira": 4.0, "companions": 7.0, "towed": 5.0, "gathered": 9.0, "
 const END_ROOM := 40.0
 ## The bura's push, in the mean of its gusts (Weather.push).
 const MEAN_GUST := 0.75
-## How fast Mira swims on a long way under the bot, for what depends on her
+## How fast Mira swims on a long way, for what depends on her
 ## speed itself (the bura's share, where she meets who comes to her), not on
-## the cost of a metre fitted with the bot's detours (metres per second), in
-## the bot runs the costs were fitted to (times Walk.pace: as she swims now).
+## the cost of a metre fitted with a player's detours (metres per second), in
+## the plays the costs were fitted to (times Walk.pace: as she swims now).
 const MIRA_CRUISE := 9.0
 ## The places of the step fields, and the characters.
 const PLACE_FIELDS := ["place", "from", "to", "home", "gather_at", "to_place"]
@@ -37,10 +37,11 @@ const WATER := 1.0
 ## Caves.approach sends Mira to these distances out in front of a mouth.
 const APPROACH := [12.0, 25.0, 40.0]
 ## A way by water this many times the straight line is asked whether water
-## narrower than the bot's ways is much shorter (_detour).
+## narrower than the game's ways is much shorter (_detour).
 const DETOUR := 1.6
 const StepChecks := preload("res://dev/missions/step_checks.gd")
 const GatherWalk := preload("res://dev/missions/gather_walk.gd")
+const KeptRegion := preload("res://dev/fast/kept_region.gd")
 const HungerWalk := preload("res://dev/missions/hunger_walk.gd")
 const Records := preload("res://dev/missions/walk_records.gd")
 const MiraPace := preload("res://dev/missions/mira_pace.gd")
@@ -75,12 +76,16 @@ class Narrowest:
         at = where
 
 
+## The same for every walk of one program that shares the regions
+## (Region.reuse): they are only read, and take three seconds to make.
+static var _shared_regions := {}
+
 var catalog: Array[Mission] = []
 ## The costs of the estimate (estimate.json), seconds per unit of each feature.
 var costs := {}
 ## Prints each leg (--legs).
 var legs := false
-## The tight legs and the caves, for fuzz_spots.gd.
+## The tight legs and the caves.
 var spots: Array[Records.Spot] = []
 ## region id -> what the checks need of it (Records.RegionInfo).
 var _regions := {}
@@ -98,6 +103,8 @@ func _init(missions: Array[Mission]) -> void:
 
 
 func region_info(region_id: String) -> Records.RegionInfo:
+    if not _regions.has(region_id) and Region.reuse and _shared_regions.has(region_id):
+        _regions[region_id] = _shared_regions[region_id]
     if not _regions.has(region_id):
         var info := Records.RegionInfo.new()
         info.data = Regions.data(region_id)
@@ -108,16 +115,18 @@ func region_info(region_id: String) -> Records.RegionInfo:
         rng.seed = 1
         info.caves = Caves.new(info.region)
         info.drifters = Drifters.new(info.region, info.data, rng)
-        info.water = _label_water(info.region)
+        info.water = KeptRegion.made_of(info.region, "water", self, _label_water)
         info.fine = _fine_nav(info.region)
         _regions[region_id] = info
+        if Region.reuse:
+            _shared_regions[region_id] = info
     return _regions[region_id]
 
 
 ## The bodies of water of a region at Mira's scale: each cell of the grid of
 ## distances (Region.GRID) at sea gets the number of the body it belongs to
 ## (joined to its eight neighbours), the land -1. A channel too narrow for the
-## ways of the bot (Region.NAV_CLEARANCE) still joins two bodies here.
+## ways of the game (Region.NAV_CLEARANCE) still joins two bodies here.
 func _label_water(region: Region) -> PackedInt32Array:
     var size := region.grid_size
     var labels := PackedInt32Array()
@@ -151,7 +160,7 @@ func _label_water(region: Region) -> PackedInt32Array:
 
 ## The ways at Mira's scale: the grid of distances, open where it is water
 ## (WATER), for the length of a way through a channel too narrow for the
-## ways of the bot.
+## ways of the game.
 func _fine_nav(region: Region) -> AStarGrid2D:
     var nav := AStarGrid2D.new()
     nav.region = Rect2i(Vector2i.ZERO, region.grid_size)
@@ -170,8 +179,8 @@ func _fine_nav(region: Region) -> AStarGrid2D:
 
 ## The way at Mira's scale from a to b (through the narrowest channels), as
 ## points from a to b.
-## A way round, while water too narrow for the bot's ways (a strait the map
-## at its scale makes narrow) would be much shorter: the bot swims round, and
+## A way round, while water too narrow for the game's ways (a strait the map
+## at its scale makes narrow) would be much shorter: she swims round, and
 ## may turn back hungry before it arrives. Such a strait is widened in
 ## dev/map/make_region.py ("open").
 func _detour(
@@ -242,7 +251,7 @@ func _water_cell(info: Records.RegionInfo, point: Vector2) -> Vector2i:
 
 
 ## Whether Mira can swim from a to b: "yes", "narrow" (only through water too
-## narrow for the bot's ways: the way falls back to a straight line, and she
+## narrow for the game's ways: the way falls back to a straight line, and she
 ## slides along the coast) or "no".
 func _reach(info: Records.RegionInfo, a: Vector2, b: Vector2) -> String:
     var region: Region = info.region
@@ -252,7 +261,7 @@ func _reach(info: Records.RegionInfo, a: Vector2, b: Vector2) -> String:
     return "narrow" if from >= 0 and from == _water_of(info, b) else "no"
 
 
-## The region a mission is offered in, where Mira starts (as play_mission.gd
+## The region a mission is offered in, where Mira starts (as built_world.gd
 ## builds it): the giver's, for a giver of several regions the one the mission
 ## names (even one it only visits) or of its first place, never one the giver
 ## only visits otherwise.
@@ -263,7 +272,7 @@ func start_region(mission: Mission) -> String:
 
 
 func _find_start_region(mission: Mission) -> String:
-    # (As play_mission.gd builds it: the mission's region first, wherever the
+    # (As built_world.gd builds it: the mission's region first, wherever the
     # giver is there, if only visiting: Val, in Vis after "Val's family".)
     if mission.region != "" and Regions.of_character(mission.giver).has(mission.region):
         return mission.region
@@ -385,8 +394,6 @@ func walk(
         walk.index = k
         _go_to_region(walk, _step_region(walk.region, step))
         _check_names(walk, step)
-        # (Where the step begins, for fuzz_spots.gd to replay it from there.)
-        walk.step_at = walk.at
         walk.narrowest = INF
         _step(walk, step)
         StepChecks.check(self, walk, step, "step %d (%s)" % [k, _kind(step)])
@@ -712,7 +719,7 @@ func _cave(walk: Records.Walk, s: CaveStep, where: String) -> void:
 
 ## The points Caves.approach sends Mira to before a mouth (out along its
 ## line, up to 40 m) lie at sea, and straight before it by water: a point
-## ashore, or reached only round the cape, sends the bot along the coast or
+## ashore, or reached only round the cape, sends Mira along the coast or
 ## round the island (a start at the cave of Zlarin went round it).
 func _check_approach(walk: Records.Walk, mouth: Vector2, out: Vector2, what: String) -> void:
     var region: Region = region_info(walk.region).region
@@ -840,7 +847,7 @@ func _leg(walk: Records.Walk, to: Vector2, kind: String, speed: float, what: Str
         points = _fine_way(info, from, to)
         walk.notes.append(
             (
-                "%s: from %s to %s only through water narrower than the bot's ways (%.0f m)"
+                "%s: from %s to %s only through water narrower than the game's ways (%.0f m)"
                 % [what, _fmt(from), _fmt(to), Region.NAV_CLEARANCE * 2.0]
             )
         )
@@ -854,7 +861,7 @@ func _leg(walk: Records.Walk, to: Vector2, kind: String, speed: float, what: Str
         length += points[j - 1].distance_to(points[j])
     if reach == "yes" and length > DETOUR * from.distance_to(to) + 200.0:
         _detour(walk, info, from, to, length, what)
-    # (Alone she swims at the speed the estimate fitted to the bot: a metre
+    # (Alone she swims at the speed the estimate fitted: a metre
     # costs her less hunger the faster she swims, Hunger.step.)
     var alone := 1.0 / maxf(0.05, float(costs.get("mira_m", 1.0 / MIRA_CRUISE)))
     # (From rest she speeds up slowly. Who she leads or follows is no faster
@@ -866,7 +873,7 @@ func _leg(walk: Records.Walk, to: Vector2, kind: String, speed: float, what: Str
         seconds = length / clampf(speed, 0.5, cruise)
     walk.hunger.swim(walk.region, points, length / seconds, what)
     if by_herself:
-        # (In metres of the bot runs the costs were fitted to.)
+        # (In metres of the plays the costs were fitted to.)
         _add(walk, "mira_m", seconds * alone)
         if kind == "mira" and walk.mission.weather == "bura":
             var extra := _bura_extra(region, points, MIRA_CRUISE * walk.pace)
@@ -921,7 +928,7 @@ func _fmt(point: Vector2) -> String:
     return "(%.0f, %.0f)" % [point.x, point.y]
 
 
-## A spot to fuzz at `at`, of the step being walked (added to `spots`).
+## A risky spot at `at`, of the step being walked (added to `spots`).
 func _spot(walk: Records.Walk, kind: String, at: Vector2) -> Records.Spot:
     var spot := Records.Spot.new()
     spot.kind = kind
@@ -930,7 +937,6 @@ func _spot(walk: Records.Walk, kind: String, at: Vector2) -> Records.Spot:
     spot.step = walk.index
     spot.region = walk.region
     spot.at = at
-    spot.step_at = walk.step_at
     spots.append(spot)
     return spot
 

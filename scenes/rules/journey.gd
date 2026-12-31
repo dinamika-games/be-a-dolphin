@@ -188,7 +188,7 @@ static func region_to_start_at(what: String) -> String:
     return region_id if region_id != "" else Regions.HOME
 
 
-## What the bot (and a player) does when the story waits in another region:
+## Where to go when the story waits in another region:
 ## the start of the route towards the giver of the next story mission; INF
 ## when the story is here or there is none.
 static func story_exit(world: World) -> Vector2:
@@ -204,7 +204,7 @@ static func story_exit(world: World) -> Vector2:
     return Vector2.INF
 
 
-## For a player who wants every mission (Bot.prefers_new): the start of the
+## For a player who wants every mission (NextUp): the start of the
 ## route towards a region where a mission open and not done yet is offered;
 ## INF if there is none elsewhere.
 static func errand_exit(world: World) -> Vector2:

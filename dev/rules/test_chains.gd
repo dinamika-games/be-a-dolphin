@@ -1,4 +1,4 @@
-extends SceneTree
+extends "res://dev/rules/rule_test.gd"
 
 ## Chain reactions (Chains, TODO.md item 2): a fish caught brings gulls over
 ## the spot, the gulls bring the nearest free fishing boat, which goes home
@@ -10,8 +10,6 @@ extends SceneTree
 
 const DT := 1.0 / 15.0
 
-var failures := 0
-
 
 func _initialize() -> void:
     var data: RegionData = load("res://data/regions/losinj/region.tres")
@@ -22,7 +20,7 @@ func _initialize() -> void:
     _check_storm(data)
     if failures == 0:
         print("PASS test_chains")
-    quit(1 if failures > 0 else 0)
+    finish()
 
 
 ## `moored`: the fishing boat first lies at its place (a boat without a route).

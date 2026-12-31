@@ -6,7 +6,7 @@ extends SceneTree
 ##   xvfb-run -a -s "-screen 0 1920x1080x24" env -u WAYLAND_DISPLAY \
 ##     $GODOT --path . --resolution 1920x1080 --script dev/pictures/screenshot.gd -- \
 ##     <scene> <prefix> <seconds,seconds,...> [the arguments of the scene]
-## e.g. -- res://scenes/level/level.tscn shot 1,10 --no-camera --autopilot
+## e.g. -- res://scenes/level/level.tscn shot 1,10 --no-camera
 ## It writes <prefix>_<seconds>.png for each time.
 
 

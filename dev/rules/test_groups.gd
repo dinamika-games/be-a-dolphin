@@ -1,4 +1,4 @@
-extends SceneTree
+extends "res://dev/rules/rule_test.gd"
 
 ## Groups that give work (TODO.md item 8): the fishermen, the sailors, the
 ## rangers and the towns offer errands (Mission.group) only once they like
@@ -11,8 +11,6 @@ extends SceneTree
 
 const STEP := 5
 
-var failures := 0
-
 
 func _initialize() -> void:
     var data: RegionData = load("res://data/regions/losinj/region.tres")
@@ -22,7 +20,7 @@ func _initialize() -> void:
     _check_board(data)
     if failures == 0:
         print("PASS test_groups")
-    quit(1 if failures > 0 else 0)
+    finish()
 
 
 func _check_liking(data: RegionData) -> void:

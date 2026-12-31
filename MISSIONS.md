@@ -75,7 +75,7 @@ The flags, by choice:
 | 181 The elders' quarrel | share by days or by places | `elders_days` / `elders_places` |
 | 187 The summer route | home or south | `summer_home` / `summer_south` |
 
-**The bot plays both ways**: with `--choices=first` it takes the first answer every time, with `--choices=second` the second, and CI runs both. The missions are written so that every mission lies on one of these two paths (no mission needs the first answer of one choice and the second of another).
+**Both ways are checked**: the static checker walks every combination of the answers. The missions are written so that every mission lies on one of these two paths (no mission needs the first answer of one choice and the second of another).
 
 ## New step types and fields
 
@@ -101,7 +101,6 @@ class_name ChoiceOption extends Resource
 * `begin` opens a conversation with the speaker (the same `Conversation` as an offer: two answers, bank to pick, a superman to confirm); `update` is done when an answer is confirmed. The runner then sets the flag, gives the points, says the lines and **splices the option's `steps` in after the choice** (they run as ordinary steps of the mission; `run.state` keeps which option was picked, so a save in the middle resumes on the right branch).
 * `target` is the speaker (the arrow points to them until the choice is made; the choice starts when Mira stops by them, as a conversation does).
 * The pod's book shows the objective with the chosen answer ("You chose: Lina first").
-* **The bot**: `Bot.choices` is `"first"`, `"second"` or `"seeded"` (by `--seed`); `dev/missions/play_missions.gd` takes `--choices=` and CI runs `first` and `second`. The bot answers after the usual 2 s of stillness.
 
 ### Flags
 
@@ -119,9 +118,9 @@ class_name ChoiceOption extends Resource
 
 ### Small new steps
 
-* **`RescueStep`** (DESIGN.md section 16 names it): `who` (the model: `child`, the castaway; `adult`, a fisherman or a kayaker; `vulture`, a young griffon vulture: the model `griffon_vulture`, wings spread and still), `place`, `spread`, `to_character` (a boat) or `to_place` (a shore or stairs), `count` (people, one after the other). A person falls in at the place (floating in a life jacket; nobody drowns, DESIGN.md section 4), Mira swims to them, they hold on, and she tows them, slowly, to the boat. It reuses `Castaway` and `CastawayMotion`. Bot: swim to the person, then to the target at the towing speed.
-* **`LeapStep`**: `place` or `character`, `count`, `within` (default 30 m). Leap `count` times near them (a show for the people on the walls, a salute, teaching the calves). Bot: two supermans in a row at speed (the leap rule of `Swimmer`).
-* **`BowRideStep`**: `boat` (a character), `seconds`. Ride the bow wave of a boat under way, `seconds` in all (DESIGN.md section 9). The arrow points just ahead of the bow; the boat does not hurt Mira while she rides its wave (she is in front of it, not in its path). Bot: come alongside, ahead of the bow, and hold its heading.
+* **`RescueStep`** (DESIGN.md section 16 names it): `who` (the model: `child`, the castaway; `adult`, a fisherman or a kayaker; `vulture`, a young griffon vulture: the model `griffon_vulture`, wings spread and still), `place`, `spread`, `to_character` (a boat) or `to_place` (a shore or stairs), `count` (people, one after the other). A person falls in at the place (floating in a life jacket; nobody drowns, DESIGN.md section 4), Mira swims to them, they hold on, and she tows them, slowly, to the boat. It reuses `Castaway` and `CastawayMotion`.
+* **`LeapStep`**: `place` or `character`, `count`, `within` (default 30 m). Leap `count` times near them (a show for the people on the walls, a salute, teaching the calves).
+* **`BowRideStep`**: `boat` (a character), `seconds`. Ride the bow wave of a boat under way, `seconds` in all (DESIGN.md section 9). The arrow points just ahead of the bow; the boat does not hurt Mira while she rides its wave (she is in front of it, not in its path).
 * **`CollectStep.take := true`**: false for things that are only visited and counted, never picked up (seahorses, living pen shells, the buoys of a quiet zone): swimming over one counts it, it stays.
 * **`CaveStep.find` for any character**: the cave's find kind `character` with `CaveStep.character` (as `jegi` is now), for Medi in the Bear Cave.
 * **Two more pods**, for the Kornati (`kornati`, led by Stina) and for the far islands (`vis`, led by Bonaca): `Pods` has the cliff pod and the far pod written into it (`OTHERS`, `points`, `TITLES`), so it must read its pods from the regions' `pod_homes` instead; then `RegionData.pod_homes` places them, and their missions are `pod_kornati_*` and `pod_vis_*` with `pod`, `standing` and `after`. A `ChoiceOption.pod_points` or a `GatherStep.pods` may then name them.
@@ -1157,7 +1156,7 @@ New: places `soline`, `veliko_jezero`, `st_mary_islet`; landmark `mljet_st_mary_
 story #67 · ch 3 · dubrovnik: odysseus_cave · giver `mljet_rangers` · rep 14 · 150 xp / 12
 > "There is an old story: the sailor Odysseus was shipwrecked on Mljet, and stayed here seven years. His cave is on the south side, with a hole in its roof."
 > "You can only swim in from the sea. Go and see!"
-1. `cave` cave=odysseus, find=air: "Swim into the cave of Odysseus." (Departure: a dead end with air under the hole in its roof, not a way through: on the coast of Mljet at 1:12 a way through the cape would open in a corner, where the bot swims past the mouth.) → (narrator) "Light falls in from the hole in the roof, onto a pool of blue. Pero whispers, as if someone might still live here."
+1. `cave` cave=odysseus, find=air: "Swim into the cave of Odysseus." (Departure: a dead end with air under the hole in its roof, not a way through: on the coast of Mljet at 1:12 a way through the cape would open in a corner, where a player swims past the mouth.) → (narrator) "Light falls in from the hole in the roof, onto a pool of blue. Pero whispers, as if someone might still live here."
 2. `swim_to` character=mljet_rangers: "Tell the rangers." → mljet_rangers: "Whether Odysseus was ever here, nobody knows. But it's a good story, and a good cave."
 
 New: cave `odysseus`; place `odysseus_cave`.

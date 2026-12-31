@@ -1,7 +1,7 @@
-extends SceneTree
+extends "res://dev/rules/rule_test.gd"
 
 ## The coast of every region has no hole for Mira to swim through into the
-## land (and out under the world), checked from the map alone, without a bot,
+## land (and out under the world), checked from the map alone,
 ## in seconds:
 ##
 ## * The rings of the islands are whole: no ring crosses itself or another
@@ -20,9 +20,16 @@ extends SceneTree
 ## * Water sealed off from the open sea (a pocket she could only reach through
 ##   a hole) is counted, for a look.
 ##
+## In the fast tier (`quick`), a region found whole is not looked at again until
+## its files, this test or the code of Region change (Passed); and the pockets,
+## which fail nothing and take ten times as long as all the rest, are not
+## counted.
+##
 ## Run with `godot --headless --path . --script dev/rules/test_coast_holes.gd`
 ## (`-- --region=<id>` for one region).
 
+const KeptRegions := preload("res://dev/fast/kept_regions.gd")
+const Passed := preload("res://dev/fast/passed.gd")
 const CELL := 16.0
 ## The land is sampled this often across it, and this far at most.
 const STEP := 0.5
@@ -39,12 +46,10 @@ const BORDER_EDGE := 100.0
 const BORDER_NEAR := 8.0
 const ON_BORDER := 0.01
 
-var failures := 0
-
 
 func _initialize() -> void:
     var only := ""
-    for arg in OS.get_cmdline_user_args():
+    for arg in arguments:
         if arg.begins_with("--region="):
             only = arg.trim_prefix("--region=")
     var started := Time.get_ticks_msec()
@@ -53,12 +58,28 @@ func _initialize() -> void:
         if FileAccess.file_exists("%s/%s/coast.json" % [Region.DIRECTORY, id]):
             if only == "" or id == only:
                 ids.append(id)
-    for id in ids:
-        _check_region(Region.load_region(id))
+    var shard := shard_of_arguments()
+    for k in ids.size():
+        if k % shard[1] == shard[0]:
+            _check_once(ids[k])
     print("%d regions in %.1f s" % [ids.size(), (Time.get_ticks_msec() - started) / 1000.0])
     if failures == 0:
         print("PASS test_coast_holes")
-    quit(1 if failures > 0 else 0)
+    finish()
+
+
+## A region, unless it was found whole before and is the same (in the fast tier).
+func _check_once(id: String) -> void:
+    var own := PackedStringArray(["res://dev/rules/test_coast_holes.gd"])
+    var passed := Passed.new("coast_" + id, KeptRegions.key_of(id) + Passed.key_of(own))
+    if quick and passed.has("whole"):
+        print("%-8s the same as when it was found whole" % id)
+        return
+    var before := failures
+    _check_region(Region.load_region(id))
+    if quick and failures == before:
+        passed.add("whole")
+        passed.save()
 
 
 func _check_region(region: Region) -> void:
@@ -80,7 +101,7 @@ func _check_region(region: Region) -> void:
     var crossings := _crossings(region, segments, ring_of, index_in_ring, cells)
     var holes := _holes(region, segments, ring_of, cells)
     var places := _places(region)
-    var pockets := _pockets(region)
+    var pockets := -1 if quick else _pockets(region)
     var askew := _askew_cuts(region)
     print(
         (

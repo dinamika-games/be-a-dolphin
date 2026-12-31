@@ -2,48 +2,40 @@ extends RefCounted
 
 ## How fast Mira swims on a long way, for the static checker
 ## (check_missions.gd): the body of the game itself (Swimmer.step) swims
-## straight ahead in an open sea without land, with the strokes of the typical
-## bot, so that the checker follows every change of how she speeds up. (No
-## world, no mission and no bot run: a few thousand steps of one Swimmer.)
+## straight ahead in an open sea without land, with the strokes of a typical
+## child, so that the checker follows every change of how she speeds up. (No
+## world, no mission: a few thousand steps of one Swimmer.)
 
-## Metres a second on a long way in the bot runs the costs of the estimate were
-## fitted to (estimate.json): the speed scale 1.06 (the mean over
-## bot_times.json, at 2 % a level from full speed then), of 14 m/s, at 0.68 of
+## Metres a second on a long way in the plays the costs of the estimate were
+## fitted to (estimate.json, 2026-12-24): the speed scale 1.06 (the mean over
+## them, at 2 % a level from full speed then), of 14 m/s, at 0.68 of
 ## it. (The body and the strokes of then, swum as here, give 0.68, and the cost
-## of a metre fitted then, 0.0991 s, gives it as well.) After `--calibrate` with
-## new bot runs, put their speed here.
+## of a metre fitted then, 0.0991 s, gives it as well.)
 const CALIBRATED := 1.06 * 14.0 * 0.68
 const DT := 1.0 / 30.0
+## She strokes again when slower than this, for each pace, and not sooner than
+## this after the last stroke: as children were seen to play.
+const SLOWER_THAN := {"few": 0.3, "typical": 0.45, "many": 0.65}
+const NOT_SOONER := {"few": 5.0, "typical": 3.0, "many": 1.6}
 ## The way to speed up is left out of the mean, which is over the rest (seconds).
 const SETTLES := 60.0
 const LASTS := 360.0
 
 ## Whose strokes: "typical", as the costs were fitted; `--pace=few` of
-## check_missions.gd asks how long the slowest bot would take.
+## check_missions.gd asks how long the slowest child would take.
 static var pace := "typical"
 ## Kept once swum: below zero before.
 static var _cruise := -1.0
 static var _start := -1.0
 
 
-## Her mean speed on a long way under the bot, as a share of her top speed.
+## Her mean speed on a long way, as a share of her top speed.
 static func cruise() -> float:
     if _cruise < 0.0:
         var swimmer := Swimmer.new()
         _swim(swimmer, SETTLES, true)
         _cruise = _swim(swimmer, LASTS - SETTLES, true) / (LASTS - SETTLES)
     return _cruise
-
-
-## How many times longer a way takes the bot of this pace than the typical one,
-## at least 1 (for the limits of play_missions.gd).
-static func slower(than_typical: String) -> float:
-    var cruises := PackedFloat32Array()
-    for one: String in ["typical", than_typical]:
-        var swimmer := Swimmer.new()
-        _swim(swimmer, SETTLES, true, one)
-        cruises.append(_swim(swimmer, LASTS - SETTLES, true, one))
-    return maxf(1.0, cruises[0] / cruises[1])
 
 
 ## The seconds she loses whenever she starts from rest: a child whose effort is
@@ -57,7 +49,7 @@ static func start() -> float:
 
 
 ## Her speed on a long way at a speed scale (Experience.speed_at), as a share of
-## that of the bot runs the costs were fitted to.
+## that of the plays the costs were fitted to.
 static func of(speed_scale: float) -> float:
     return speed_scale * Swimmer.TOP_SPEED * cruise() / CALIBRATED
 
@@ -70,8 +62,8 @@ static func _swim(swimmer: Swimmer, seconds: float, strokes: bool, whose: String
     for k in roundi(seconds / DT):
         if (
             strokes
-            and swimmer.speed < float(Bot.SLOWER_THAN[whose])
-            and swimmer.since_kick > float(Bot.NOT_SOONER[whose])
+            and swimmer.speed < float(SLOWER_THAN[whose])
+            and swimmer.since_kick > float(NOT_SOONER[whose])
         ):
             swimmer.kick()
         # (Always in the middle, so that the sea may be small.)

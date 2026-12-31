@@ -1,11 +1,9 @@
-extends SceneTree
+extends "res://dev/rules/rule_test.gd"
 
 ## The three pods: their members swim around their homes, their missions open
 ## by standing and in order, they reward the standing of their pod, the
 ## gathering makes peace, and the standing is saved: run with
 ## `godot --headless --path . --script dev/rules/test_pods.gd`.
-
-var failures := 0
 
 
 func _initialize() -> void:
@@ -93,7 +91,7 @@ func _initialize() -> void:
     _check(_away(loaded.pods.members["far"], far_home) > 0, "the visits are not restored")
 
     print("pods: %d failures" % failures)
-    quit(1 if failures > 0 else 0)
+    finish()
 
 
 func _finish(world: World, id: String) -> void:

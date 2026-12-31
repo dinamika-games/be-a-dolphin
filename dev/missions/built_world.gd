@@ -1,7 +1,7 @@
 extends RefCounted
 
 ## The world just before a mission, built (not from a snapshot), for
-## play_mission.gd and for the parts of play_missions.gd: every story mission
+## dev/rules/test_setups.gd: every story mission
 ## before it done, the reputation it needs, the experience the story missions
 ## before it give (its steps picked: Learnt), the characters where the missions
 ## done moved them, and Mira near who gives it.
@@ -97,7 +97,7 @@ static func _move_homes(world: World) -> void:
                     character.home = character.position
 
 
-## The answers of a mission's choices, as the bot gives them (`--choices`),
+## The answers of a mission's choices (`choices`),
 ## set as flags: the missions after it are those of that path.
 static func _choose(world: World, mission: Mission, choices: String, answers: Dictionary) -> void:
     for step in mission.steps:

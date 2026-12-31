@@ -1,4 +1,4 @@
-extends SceneTree
+extends "res://dev/rules/rule_test.gd"
 
 ## The choices of the missions and their flags (MISSIONS.md, "Choices, for
 ## children"): a choice is asked when Mira stops by the speaker, the answer
@@ -8,13 +8,11 @@ extends SceneTree
 ## over, a story mission waits for its `after`, a pod mission closed by them
 ## does not hold back the next; the flags are saved with the session, and a
 ## choice made is not asked again when the mission starts over after a load.
-## The bot answers first or second as told: run with
+## Mira is put where the arrow points, and answers first or second. Run with
 ## `godot --headless --path . --script dev/rules/test_choices.gd`.
 
 const Invariants := preload("res://dev/rules/invariants.gd")
 const DT := 1.0 / 30.0
-
-var failures := 0
 
 
 func _initialize() -> void:
@@ -22,18 +20,23 @@ func _initialize() -> void:
 
     for answer: int in [0, 1]:
         var world := _world(data)
+        var characters: Array[Creature] = []
+        characters.assign(world.characters.values())
+        quieten(world, characters)
         var mission := _choice_mission()
         world.runner.catalog.append(mission)
         world.runner.accept(mission, world)
-        var bot := Bot.new("typical", "first" if answer == 0 else "second")
         var asked := false
         var ended_at := Vector2.INF
         var invariants := Invariants.new()
         invariants.begin(world)
         while world.time < 600.0 and not world.runner.is_done(mission.id):
-            bot.decide(world, DT)
-            world.step(DT, bot.supermans, bot.bank, bot.holding)
-            var broken := invariants.failure(world, DT, roundi(world.time / DT))
+            var broken := ""
+            if follow_the_arrow(world, DT, -1.0 if answer == 0 else 1.0):
+                invariants = Invariants.new()
+                invariants.begin(world)
+            else:
+                broken = invariants.failure(world, DT, roundi(world.time / DT))
             if broken != "":
                 _check(false, "answer %d" % answer + ": " + broken)
                 break
@@ -148,7 +151,7 @@ func _initialize() -> void:
     _check(loaded.pods.points["cliff"] == 0, "a choice made gives its points again after a load")
 
     print("choices: %d failures" % failures)
-    quit(1 if failures > 0 else 0)
+    finish()
 
 
 ## A world where every story is told and no errand is offered.

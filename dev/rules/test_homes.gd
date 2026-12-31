@@ -1,13 +1,11 @@
-extends SceneTree
+extends "res://dev/rules/rule_test.gd"
 
 ## Who a FindStep hid goes home after the mission, and who a GuideStep leads
-## to stay lives there (FindStep, MissionRunner._complete, WorldSave). No bot:
+## to stay lives there (FindStep, MissionRunner._complete, WorldSave):
 ## Mira is put beside whom she finds and where she leads. Run with
 ## `godot --headless --path . --script dev/rules/test_homes.gd`.
 
 const DT := 1.0 / 15.0
-
-var failures := 0
 
 
 func _initialize() -> void:
@@ -54,7 +52,7 @@ func _initialize() -> void:
     )
 
     print("homes: %d failures" % failures)
-    quit(1 if failures > 0 else 0)
+    finish()
 
 
 func _world(data: RegionData) -> World:

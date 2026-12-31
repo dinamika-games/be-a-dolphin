@@ -1,4 +1,4 @@
-extends SceneTree
+extends "res://dev/rules/rule_test.gd"
 
 ## The answers of a conversation (Conversation, SwimControls), with a camera
 ## made up: the left hand up fills the left answer, the right hand the right
@@ -8,8 +8,6 @@ extends SceneTree
 ## `godot --headless --path . --script dev/rules/test_answers.gd`.
 
 const DT := 1.0 / 30.0
-
-var failures := 0
 
 
 ## A camera which sees what the test says: `hand` is -1 for the left hand up, 1
@@ -87,7 +85,7 @@ func _initialize() -> void:
 
     vision.free()
     print("PASS test_answers" if failures == 0 else "FAIL test_answers")
-    quit(0 if failures == 0 else 1)
+    finish()
 
 
 func _asked() -> Conversation:

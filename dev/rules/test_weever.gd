@@ -1,18 +1,17 @@
-extends SceneTree
+extends "res://dev/rules/rule_test.gd"
 
 ## A weever in the sand: Mira swimming over it faints from its spines and is
-## treated by a veterinarian; leaping over it does not hurt; the bot swims
-## round it: run with `godot --headless --path . --script dev/rules/test_weever.gd`.
+## treated by a veterinarian; leaping over it does not hurt: run with `godot
+## --headless --path . --script dev/rules/test_weever.gd`.
 
 const DT := 1.0 / 30.0
-
-var failures := 0
 
 
 func _initialize() -> void:
     var data: RegionData = load("res://data/regions/losinj/region.tres")
     var world := World.new(data, MissionRunner.load_catalog(), 7)
     world.begin()
+    quieten(world)
     var weevers := world.drifters.weevers
     _check(weevers.size() > 5, "only %d weevers" % weevers.size())
     for at in weevers:
@@ -38,26 +37,14 @@ func _initialize() -> void:
     # Leaping over one does not hurt.
     var leap := World.new(data, MissionRunner.load_catalog(), 8)
     leap.begin()
+    quieten(leap)
     leap.swimmer.position = leap.drifters.weevers[0]
     leap.swimmer.leap_time = 0.3
     leap.step(DT, 0, 0.0, false)
     _check(leap.phase == World.Phase.SWIM, "a leap over a weever hurts")
 
-    # The bot, sent across one, swims round it.
-    var round_it := World.new(data, MissionRunner.load_catalog(), 9)
-    round_it.begin()
-    var bot := Bot.new("typical")
-    var w := round_it.drifters.weevers[0]
-    var across := round_it.region.away_from_coast(w).orthogonal()
-    round_it.swimmer.position = round_it.region.to_sea(w - across * 25.0, 2.0)
-    round_it.swimmer.heading = atan2(across.x, across.y)
-    for k in 30 * 30:
-        bot.decide(round_it, DT)
-        round_it.step(DT, bot.supermans, bot.bank, bot.holding)
-    _check(int(round_it.counters.get("weever_stings", 0)) == 0, "the bot swam onto a weever")
-
     print("weever: %d weevers, %d failures" % [weevers.size(), failures])
-    quit(1 if failures > 0 else 0)
+    finish()
 
 
 func _check(ok: bool, message: String) -> void:

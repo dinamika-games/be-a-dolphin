@@ -1,6 +1,6 @@
-extends SceneTree
+extends "res://dev/rules/rule_test.gd"
 
-## Where a hunt sends Mira (HuntStep, FishGrounds, HudFish), without the bot:
+## Where a hunt sends Mira (HuntStep, FishGrounds, HudFish):
 ##
 ## * a hunt without a place ("Bring me a fish") always points at fish that can
 ##   be caught, from wherever it can start: from the home of its giver and from
@@ -13,8 +13,6 @@ extends SceneTree
 ## Run with `godot --headless --path . --script dev/rules/test_fish_grounds.gd -- --no-camera`.
 
 const REGION := "losinj"
-
-var failures := 0
 
 
 func _initialize() -> void:
@@ -40,7 +38,7 @@ func _initialize() -> void:
     _check_place(world)
     _check_hud(world, run)
     print("test_fish_grounds: ", "OK" if failures == 0 else "%d failures" % failures)
-    quit(mini(failures, 1))
+    finish()
 
 
 func _expect(right: bool, what: String) -> void:

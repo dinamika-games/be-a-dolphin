@@ -17,7 +17,7 @@ const MELT := 3.0
 ## Each mouth reaches this far out to sea.
 const OUT_TO_SEA := 12.0
 ## The swimmer turns away from a coast far ahead (Swimmer.COAST_TURN): in the
-## narrow, winding passages that would fight the player's (and the bot's)
+## narrow, winding passages that would fight the player's
 ## steering at every bend, so the distances seem this great: she slides along
 ## the walls instead.
 const ROOMY := 50.0
@@ -40,6 +40,9 @@ var lengths: Array[PackedFloat32Array] = []
 var inward := Vector2.UP
 ## The direction out of the cave at each of data.mouths.
 var outward := PackedVector2Array()
+## The distances by the passages between every two nodes, a row for each (made
+## when first asked for: the way is asked for several times in every step).
+var _between: Array[PackedFloat32Array] = []
 
 
 static func build(cave: CaveData, sea: Region) -> Cave:
@@ -137,16 +140,32 @@ func node_at(point: Vector2) -> int:
     return best
 
 
-## The distances by the passages from `point` to every node (Dijkstra over
-## the links; the first nodes are those of the capsule `point` is in).
+## The distances by the passages from `point` to every node: by the nearer of
+## the ends of the capsule `point` is in.
 func distances_from(point: Vector2) -> PackedFloat32Array:
+    if _between.is_empty():
+        for k in nodes.size():
+            _between.append(_search(k))
     var result := PackedFloat32Array()
     result.resize(nodes.size())
     result.fill(INF)
     var capsule := capsule_at(point)
-    for k: int in [ends_a[capsule], ends_b[capsule]]:
-        if k >= 0:
-            result[k] = point.distance_to(nodes[k])
+    for end: int in [ends_a[capsule], ends_b[capsule]]:
+        if end < 0:
+            continue
+        var there := point.distance_to(nodes[end])
+        var row := _between[end]
+        for k in row.size():
+            result[k] = minf(result[k], there + row[k])
+    return result
+
+
+## The distances from a node to every node (Dijkstra over the links).
+func _search(start: int) -> PackedFloat32Array:
+    var result := PackedFloat32Array()
+    result.resize(nodes.size())
+    result.fill(INF)
+    result[start] = 0.0
     var done := PackedByteArray()
     done.resize(nodes.size())
     for _round in nodes.size():

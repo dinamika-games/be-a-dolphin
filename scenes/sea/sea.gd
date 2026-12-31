@@ -15,7 +15,7 @@ extends Node3D
 ##
 ## Run with `-- --no-camera` to swim with the keyboard. The test scenes
 ## (scenes/tests/) instance this scene with the settings below: a new voyage,
-## the bot at the fins, or Mira right in front of something to look at.
+## or Mira right in front of something to look at.
 
 const START := "res://scenes/start/start.tscn"
 const SAVE_EVERY := 15.0
@@ -62,10 +62,6 @@ const WAKE_SHADER := preload("res://scenes/sea/view/wake.gdshader")
 @export var saves := true
 ## How many play: 1 or 2, or 0 for as many as chose to swim on the start screen.
 @export_range(0, 2) var players := 0
-## The bot plays by itself (and never saves), at this pace: few, typical or
-## many supermans.
-@export var autopilot := false
-@export_enum("few", "typical", "many") var pace := "typical"
 ## Start right in front of something to look at: a place, a character, one
 ## of the small life (jelly, seahorse, pen_shell, lobster, weever, gorgonian,
 ## crevice, octopus), litter, castaway for a child just fallen off a sailing boat,
@@ -84,7 +80,6 @@ const WAKE_SHADER := preload("res://scenes/sea/view/wake.gdshader")
 
 var world: World = null
 var controls: SwimControls = null
-var bot: Bot = null
 var camera := Camera3D.new()
 ## Whether all is made (the loading screen waits for it).
 var is_made := false
@@ -177,8 +172,6 @@ func _make(arriving: Dictionary) -> void:
     world.begin()
     if start_at != "" and arriving.is_empty():
         StartAt.place(world, start_at, _small_life)
-    if autopilot:
-        bot = Bot.new(pace)
     _hold_weather()
     _weather.draw(world.weather, 0.0)
     # (First, for its light on all the rest.)
@@ -322,7 +315,7 @@ func _unhandled_input(event: InputEvent) -> void:
 ## would cost four times as much to fill. On a slow computer the 3D is drawn
 ## smaller still (FrameKeeper).
 func _set_up_resolution() -> void:
-    _keeper = FrameKeeper.new(saves and not autopilot)
+    _keeper = FrameKeeper.new(saves)
     _apply_resolution()
 
 
@@ -398,11 +391,6 @@ func _process(delta: float) -> void:
     var supermans := controls.take_supermans(world.conversation)
     var bank := controls.bank()
     var holding := controls.holding()
-    if bot != null:
-        bot.decide(world, dt)
-        supermans += bot.supermans
-        bank = bot.bank
-        holding = bot.holding
     _hold_weather()
     controls.drive(world.swimmer)
     world.step(dt, supermans, bank, holding, controls.take_jumps())
@@ -463,7 +451,7 @@ func _on_event(event: Dictionary) -> void:
 func save_voyage() -> void:
     _unsaved = 0.0
     # (Two players play a game of their own: nothing of it is kept.)
-    if not saves or autopilot or session.two_players:
+    if not saves or session.two_players:
         return
     # (Leaving for another region, the voyage is saved there: JourneyView.)
     if not Journey.pending.is_empty():

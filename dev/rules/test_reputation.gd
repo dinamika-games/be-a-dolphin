@@ -1,10 +1,8 @@
-extends SceneTree
+extends "res://dev/rules/rule_test.gd"
 
 ## Reputation waits for the story but loses nothing: above the step the next
 ## story mission needs, the points are kept, and they count once the story
 ## goes on: run with `godot --headless --path . --script dev/rules/test_reputation.gd`.
-
-var failures := 0
 
 
 func _initialize() -> void:
@@ -57,7 +55,7 @@ func _initialize() -> void:
     _check(again.reputation.step() == reputation.step(), "the step changes on loading")
 
     print("test_reputation: %s" % ("OK" if failures == 0 else "%d failures" % failures))
-    quit(0 if failures == 0 else 1)
+    finish()
 
 
 func _check(ok: bool, what: String) -> void:

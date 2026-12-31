@@ -1,16 +1,16 @@
-extends SceneTree
+extends "res://dev/rules/rule_test.gd"
 
 ## Mutation tests of the static checker (check_missions.gd, mission_walk.gd):
 ## the map is broken in memory the way it once was broken for real, and the
 ## checker must say so; and on the map as it is, it must not. Each case puts
 ## the map back after it.
 ##
-## * The canal of Osor open to the bot on one side only (the "open" circle of
-##   make_region.py on one bank): the bot's way from one side to the other
+## * The canal of Osor open to the ways on one side only (the "open" circle of
+##   make_region.py on one bank): the way from one side to the other
 ##   goes round Lošinj, kilometres; the checker must find "a strait to widen"
-##   (or the way only through water narrower than the bot's ways).
+##   (or the way only through water narrower than the game's ways).
 ## * A harbour shut by a sliver of the coast (the thin-land fix closing the
-##   mouth of a harbour on the bot's grid): the checker must find the harbour
+##   mouth of a harbour on the grid of the ways): the checker must find the harbour
 ##   not reached from the open sea (_check_places, by MissionWalk._reach).
 ##
 ## * The herd at the Srakane (hunt_at_the_srakane) under the rule it once
@@ -24,7 +24,7 @@ extends SceneTree
 ##
 ## * Mira's own pace (mira_pace.gd): the estimate must give a way no less time
 ##   than she needs at her top speed, at the first level and at the last, must
-##   take her for slower than the bot was before she sped up slowly, and must
+##   take her for slower than she was before she sped up slowly, and must
 ##   not let who she leads swim away from her; and a find twice as far inside a
 ##   cave as a breath takes her must be flagged, one near the mouth not.
 ##
@@ -58,16 +58,18 @@ const StepChecks := preload("res://dev/missions/step_checks.gd")
 const GatherWalk := preload("res://dev/missions/gather_walk.gd")
 const HerdWalk := preload("res://dev/missions/herd_walk.gd")
 const MiraPace := preload("res://dev/missions/mira_pace.gd")
-## The share of her top speed under the bot when a stroke was half of it.
+## The share of her top speed on a long way when a stroke was half of it.
 const CRUISE_ONCE := 0.68
 
-var failures := 0
 var _map: MissionWalk = null
 
 
 func _initialize() -> void:
     var catalog := MissionRunner.load_catalog()
     _map = MissionWalk.new(catalog)
+    # (In the fast tier, a region remembers its ways, and some are shut here.)
+    var region := _map.region_info("losinj").region
+    region.set("remembers", false)
     _canal(catalog[0])
     _harbour()
     _herd()
@@ -75,9 +77,10 @@ func _initialize() -> void:
     _keep_up()
     _pace()
     _breath()
+    region.set("remembers", true)
     if failures == 0:
         print("PASS test_checker")
-    quit(1 if failures > 0 else 0)
+    finish()
 
 
 ## A leg from one side of the canal to the other, as the checker walks it:
@@ -88,7 +91,6 @@ func _leg_notes(mission: Mission) -> Array[String]:
     walk.mission = mission
     walk.region = "losinj"
     walk.at = info.region.place(NORTH)
-    walk.step_at = walk.at
     _map.call("_leg", walk, info.region.place(SOUTH), "mira", 0.0, "through the canal")
     return walk.notes
 
@@ -103,14 +105,14 @@ func _canal(mission: Mission) -> void:
     var after := _leg_notes(mission)
     _open(region, shut)
     if not _flags_canal(after):
-        _fail("the canal shut to the bot on one side: not flagged (%s)" % "; ".join(after))
+        _fail("the canal shut on one side: not flagged (%s)" % "; ".join(after))
     else:
-        print("  the canal shut to the bot (%d cells): flagged" % shut.size())
+        print("  the canal shut (%d cells): flagged" % shut.size())
 
 
 func _flags_canal(notes: Array[String]) -> bool:
     for note in notes:
-        if note.contains("a strait to widen") or note.contains("narrower than the bot's ways"):
+        if note.contains("a strait to widen") or note.contains("narrower than the game's ways"):
             return true
     return false
 
@@ -132,7 +134,7 @@ func _harbour() -> void:
         print("  %s shut (%d cells): flagged (%s)" % [HARBOUR, shut.size(), reach])
 
 
-## Shuts the open cells of the bot's grid between `inner` and `outer` metres
+## Shuts the open cells of the grid of the ways between `inner` and `outer` metres
 ## of `around`; returns them, to open again.
 func _shut_cells(region: Region, around: Vector2, inner: float, outer: float) -> Array[Vector2i]:
     var nav: AStarGrid2D = region._nav
@@ -162,7 +164,7 @@ func _herd() -> void:
     var from := region.place(HERD_FROM)
     var to := region.place(HERD_TO)
     # (A shoal that does not flee along a coast it is pressed against stuck
-    # under the bot, by how the bot came at it; this walk's Mira does not come
+    # in whole plays, by how she came at it; this walk's Mira does not come
     # at it so, and the walk cannot show that one.)
     for one: Array in [["as it is", false, false], ["straight", true, true]]:
         var problems: Array[String] = []

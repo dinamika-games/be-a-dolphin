@@ -1,12 +1,10 @@
-extends SceneTree
+extends "res://dev/rules/rule_test.gd"
 
 ## What the screen says when no mission is running (NextUp): first whoever has
 ## something for Mira, the story before the rest; near the giver, how to start
 ## the talk; nothing while a mission runs; and the nearest fish when nobody
 ## needs her. Run with
 ## `godot --headless --path . --script dev/rules/test_next_up.gd`.
-
-var failures := 0
 
 
 func _initialize() -> void:
@@ -44,7 +42,7 @@ func _initialize() -> void:
     next_up.step(world)
     _check(next_up.giver == null and next_up.target != Vector2.INF, "then to the fish")
     print("PASS test_next_up" if failures == 0 else "FAIL test_next_up")
-    quit(0 if failures == 0 else 1)
+    finish()
 
 
 func _check(ok: bool, message: String) -> void:

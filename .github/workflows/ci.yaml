@@ -53,10 +53,7 @@ jobs:
       - name: Restore
         run: dotnet restore
 
-      # NOTE (mristin): We check the formatting and lint first, as a fast fail.
-      - name: Check the formatting and lint
-        run: venv/bin/python dev/continuous_integration/precommit.py --select format lint
-
-      # NOTE (mristin): While prototyping, only the typing; drop --prototype once the game works (the guidelines, section 1).
+      # NOTE (mristin): Nothing is kept from an earlier run here (the import, the regions), so it takes
+      # longer than the minute it takes on a computer where it ran before.
       - name: Run the checks
-        run: venv/bin/python dev/continuous_integration/precommit.py --prototype --skip format lint
+        run: venv/bin/python dev/continuous_integration/precommit.py --limit 1800

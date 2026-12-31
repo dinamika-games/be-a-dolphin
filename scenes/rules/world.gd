@@ -7,7 +7,7 @@ extends RefCounted
 ## hunger, experience and reputation; the pod, the characters, the boats, the
 ## fish and the sharks; tag, rescues, things to bring; the conversations; and
 ## the missions. `step` advances it all by dt seconds from what the player did,
-## so the scene only draws it and a bot can play it headless.
+## so the scene only draws it and a test can play it headless.
 ##
 ## What happened in a step goes into `events` (for the sound, the effects and
 ## the toasts of the screen); the scene takes them with `take_events`.
@@ -342,7 +342,7 @@ func step(dt: float, supermans: int, player_bank: float, holding: bool, jumps: i
 
 
 ## With `profiling` on, the microseconds since the last lap go to
-## `profile[name]` (dev/missions/profile_step.gd); off, it costs a test.
+## `profile[name]`; off, it costs a test.
 func _lap(name: String) -> void:
     if not profiling:
         return
@@ -970,8 +970,13 @@ func _step_things() -> void:
 
 
 func _find_places() -> void:
+    var at := swimmer.position
     for place: String in region.places:
-        if not found.has(place) and region.place(place).distance_to(swimmer.position) < FIND_NEAR:
+        # (In every step, over a hundred places: most are far off to one side.)
+        var where: Vector2 = region.places[place]
+        if absf(where.x - at.x) >= FIND_NEAR or found.has(place):
+            continue
+        if where.distance_to(at) < FIND_NEAR:
             found[place] = true
             if found.size() > 1:
                 experience.add(XP_PER_PLACE)

@@ -1,14 +1,14 @@
-extends SceneTree
+extends "res://dev/rules/rule_test.gd"
 
 ## Property-based and metamorphic tests of the rules (CONTRIBUTING.md,
-## "Testing in tiers"): what must hold whatever the player does, checked
+## "Testing"): what must hold whatever the player does, checked
 ## over random play, and relations between runs that must hold whatever the
 ## outcome is.
 ##
 ## * Invariants: random play (random strokes, banks and holds, with stretches
-##   where the bot plays, so that missions are taken and steps run) checked
-##   after every step of the world, by the invariants every bot and fuzz run
-##   checks too (dev/rules/invariants.gd: Mira never ashore nor jumping,
+##   where she swims where the arrow points and answers whoever asks, so that
+##   missions are taken and steps run) checked after every step of the world,
+##   by the invariants (dev/rules/invariants.gd: Mira never ashore nor jumping,
 ##   scores in their bounds and never falling, a mission done always
 ##   rewarded, creatures never in the land, and the rest). A failing run is
 ##   shrunk to the shortest that still fails the same way (by leaving out
@@ -19,21 +19,22 @@ extends SceneTree
 ##   where she gets to within a few metres, and how full she is within a
 ##   hundredth.
 ##
+## In the fast tier (`quick`), one play of 8 s; the metamorphic relations in full.
+##
 ## Run with `godot --headless --path . --script dev/rules/test_properties.gd --
 ## [--episodes=4] [--seconds=180] [--seed=1]`.
 
 const DT := 1.0 / 15.0
 ## One choice of the random player lasts this many steps (a second).
 const SEGMENT := 15
-## The share of the segments the bot plays.
-const BOT_SHARE := 0.5
+## The share of the segments she follows the arrow, a stroke at the start of each.
+const AIMED_SHARE := 0.5
 ## Shrinking replays at most this often.
 const REPLAYS := 60
 const REGION := "losinj"
-## The invariants, checked after each step (shared with the bot and fuzz runs).
+## The invariants, checked after each step (shared with the other rule tests).
 const Invariants := preload("res://dev/rules/invariants.gd")
 
-var failures := 0
 var _catalog: Array[Mission] = []
 
 
@@ -50,10 +51,10 @@ class Action:
 
 
 func _initialize() -> void:
-    var episodes := 4
-    var seconds := 180.0
+    var episodes := 1 if quick else 4
+    var seconds := 8.0 if quick else 180.0
     var seed_value := 1
-    for arg in OS.get_cmdline_user_args():
+    for arg in arguments:
         if arg.begins_with("--episodes="):
             episodes = int(arg.trim_prefix("--episodes="))
         elif arg.begins_with("--seconds="):
@@ -69,7 +70,7 @@ func _initialize() -> void:
     print("in %.0f s" % ((Time.get_ticks_msec() - started) / 1000.0))
     if failures == 0:
         print("PASS test_properties")
-    quit(1 if failures > 0 else 0)
+    finish()
 
 
 # --- Invariants over random play ------------------------------------------
@@ -86,22 +87,24 @@ func _episode(seed_value: int, steps: int) -> void:
     var world := _world(seed_value)
     var rng := RandomNumberGenerator.new()
     rng.seed = seed_value * 7919
-    var bot := Bot.new("typical", "seeded", seed_value)
     var actions: Array[Action] = []
     var checker := Invariants.new()
     checker.begin(world)
-    var by_bot := false
+    var aimed := false
     var choice := Action.new(0, 0.0, false)
     for n in steps:
         if n % SEGMENT == 0:
-            by_bot = rng.randf() < BOT_SHARE
+            aimed = rng.randf() < AIMED_SHARE
             choice = Action.new(
                 1 if rng.randf() < 0.4 else 0, rng.randf_range(-1.0, 1.0), rng.randf() < 0.2
             )
         var action := choice
-        if by_bot:
-            bot.decide(world, DT)
-            action = Action.new(bot.supermans, bot.bank, bot.holding)
+        if aimed:
+            var to := world.target()
+            var bank := world.swimmer.steer_towards(to) if to != Vector2.INF else 0.0
+            if world.conversation != null:
+                bank = 1.0
+            action = Action.new(1 if n % SEGMENT == 0 else 0, bank, false)
         elif n % SEGMENT != 0:
             # (A stroke only at the start of a segment.)
             action = Action.new(0, choice.bank, choice.holding)

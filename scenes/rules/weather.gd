@@ -78,8 +78,8 @@ func step(world: World, dt: float) -> void:
     _tell(world)
 
 
-## The free weather of this quarter of the day (from the seed, so that a bot
-## run is the same each time).
+## The free weather of this quarter of the day (from the seed, so that a test
+## is the same each time).
 func free_weather() -> String:
     if day == 0:
         return "calm"

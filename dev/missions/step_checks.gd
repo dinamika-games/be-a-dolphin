@@ -3,8 +3,8 @@ extends RefCounted
 ## Whether each step can be done at all, for check_missions.gd: each kind of
 ## step reduces to a few inequalities and counts on the data and the rules
 ## (speeds, distances, room), checked without simulating. They prove the step
-## doable as far as the rules go; how the bot and the creatures steer there
-## is for fuzz_spots.gd and the rule tests (dev/rules/test_guard_and_tag.gd).
+## doable as far as the rules go; how the creatures steer there
+## is for the rule tests (dev/rules/test_guard_and_tag.gd).
 ##
 ## The checks:
 ## * Guide: the companions swim (a speed), stop near enough Mira to be within
@@ -14,7 +14,7 @@ extends RefCounted
 ##   cruise), waits within reach, and makes the turns.
 ## * Stay near: Mira keeps up with who she stays near, at the level the story
 ##   before gives (an error past KEEP_UP_MOST of her top speed there, a note
-##   past the bot's pace); `within` is larger than their body.
+##   past a child's pace); `within` is larger than their body.
 ## * Leap: room around the place to gather speed for a leap.
 ## * Herd and find: the radius and the reach are not finer than the rules
 ##   steer to; the herd itself is played by its rules (herd_walk.gd).
@@ -26,7 +26,7 @@ extends RefCounted
 ## * Cave: the find is within a breath, there and back.
 
 ## How near a follower stops behind Mira (World.follow_mira keeps 6 m), and
-## what the bot leaves between her and the place when it arrives.
+## what is left between her and the place when it arrives.
 const FOLLOW_KEEP := 6.0
 const ARRIVAL_SLACK := 4.0
 ## A creature turns this fast unless it is a boat (Creature.turn_rate; a
@@ -37,8 +37,8 @@ const SHIP_TURN := 10.0
 const SHIP := 20.0
 ## Kinds that stay where they are without a route (Creature.from_data).
 const STILL_KINDS := ["eel", "octopus", "net", "boat"]
-## Who Mira stays near or follows moves no faster than this (her way under
-## the bot, MissionWalk.MIRA_CRUISE, times Walk.pace: MiraPace), or she falls behind;
+## Who Mira stays near or follows moves no faster than this (her cruise
+## on a long way, MissionWalk.MIRA_CRUISE, times Walk.pace: MiraPace), or she falls behind;
 ## never faster than this share of her top speed at her level (a bow wave
 ## carries her 0.1 of her top speed faster than the boat: Boats._ride).
 const MIRA_KEEPS_UP := 9.0
@@ -115,7 +115,7 @@ static func check(map: RefCounted, walk: Records.Walk, step: MissionStep, where:
                 if spec.cruise > keeps:
                     notes.append(
                         (
-                            "%s: %s sails at %.1f m/s; Mira keeps up with %.1f under the bot"
+                            "%s: %s sails at %.1f m/s; Mira cruises at %.1f"
                             % [where, s.character, spec.cruise, keeps]
                         )
                     )
@@ -193,7 +193,7 @@ static func breath(walk: Records.Walk, s: CaveStep, metres: float, where: String
 
 
 ## Whether a breath takes Mira `metres` into a cave before she turns back by
-## herself (Caves._breathe), at the pace of the bot, from rest, at `level`.
+## herself (Caves._breathe), at her cruise, from rest, at `level`.
 static func lasts_in_cave(level: int, metres: float) -> bool:
     var top := Swimmer.TOP_SPEED * maxf(1.0, Experience.speed_at(level)) * Caves.SPEED
     var there := MiraPace.start() + metres / (top * MiraPace.cruise())

@@ -1,14 +1,17 @@
-extends SceneTree
+extends "res://dev/rules/rule_test.gd"
 
 ## The boats (Boats): every boat goes round its route, none stuck on a coast;
 ## a boat under way that runs into Mira sends her to the veterinarian; a
 ## boat at rest does not, nor one she leaps over; she is warned of a boat
 ## coming at her; the ski boats tow on open water clear of the missions'
-## places; and the bot gets out of the way of one: run with
+## places; and she gets out of the way of one by swimming aside: run with
 ## `godot --headless --path . --script dev/rules/test_boats.gd`.
 
 const Invariants := preload("res://dev/rules/invariants.gd")
 const DT := 1.0 / 15.0
+## Only the boats are moved round their routes, in these steps (as far from
+## Mira in the game: World.OUT_OF_SIGHT_EVERY). With `--shard=i/n`, every n-th.
+const ROUTE_DT := 0.25
 ## Every boat goes round its route within this long (seconds of the game) ...
 const ROUTE_TIME := 3600.0
 ## ... and moves this far (metres) in this long, at least.
@@ -20,18 +23,17 @@ const STALL_TIME := 180.0
 const TOW_LANE_CLEAR := 25.0
 const TOW_LANE_AWAY := 60.0
 
-var failures := 0
-
 
 func _initialize() -> void:
     var data: RegionData = load("res://data/regions/losinj/region.tres")
-    _check_tow_lanes()
     _check_routes(data)
-    _check_hit(data)
-    _check_rest_and_leap(data)
-    _check_bot(data)
+    if shard_of_arguments()[0] == 0:
+        _check_tow_lanes()
+        _check_hit(data)
+        _check_rest_and_leap(data)
+        _check_swims_aside(data)
     print("boats: %d failures" % failures)
-    quit(1 if failures > 0 else 0)
+    finish()
 
 
 ## Each ski boat (Watersports) tows on open water, along a straight lane clear
@@ -81,7 +83,7 @@ func _check_routes(data: RegionData) -> void:
     var world := World.new(data, MissionRunner.load_catalog(), 3)
     world.begin()
     _past_offer(world)
-    var away := world.region.place("jegi_cave")
+    var route_boats := 0
     var boats: Array[Creature] = []
     var legs := {}
     var last := {}
@@ -89,7 +91,13 @@ func _check_routes(data: RegionData) -> void:
     var sailed := {}
     var stuck := {}
     for creature in world.creatures:
+        # (Those of the traffic: test_traffic.gd.)
+        if creature.has_meta("traffic"):
+            continue
         if creature.kind == "boat" and creature.mode == Creature.Mode.ROUTE:
+            route_boats += 1
+            if route_boats % shard_of_arguments()[1] != shard_of_arguments()[0]:
+                continue
             boats.append(creature)
             legs[creature] = 0
             last[creature] = creature.route_next
@@ -98,11 +106,15 @@ func _check_routes(data: RegionData) -> void:
     var t := 0.0
     var since_look := 0.0
     while t < ROUTE_TIME:
-        # Mira out of everybody's way.
-        world.swimmer.position = away
-        world.step(DT, 0, 0.0, false)
-        t += DT
-        since_look += DT
+        for creature in boats:
+            if int(legs[creature]) <= creature.route.size():
+                creature.step(ROUTE_DT, world.region, world.rng)
+            else:
+                sailed[creature] = STALL_DISTANCE
+        if boats.all(func(b: Creature) -> bool: return int(legs[b]) > b.route.size()):
+            break
+        t += ROUTE_DT
+        since_look += ROUTE_DT
         for creature in boats:
             # A boat out of the sea (out of its hours: Traffic) is not stuck.
             if not creature.present:
@@ -138,6 +150,7 @@ func _check_hit(data: RegionData) -> void:
     _past_offer(world)
     var ferry := world.character("ferry_02")
     ferry.speed = ferry.cruise
+    quieten(world, [ferry])
     world.swimmer.position = ferry.position + ferry.forward() * 2.0
     world.step(DT, 0, 0.0, false)
     _check(world.phase == World.Phase.FAINT, "no faint when a boat hits her: %d" % world.phase)
@@ -185,47 +198,35 @@ func _check_rest_and_leap(data: RegionData) -> void:
     _check(leap.phase == World.Phase.SWIM, "a leap over a boat hurt her")
 
 
-## The bot, right in the way of the passenger ferry, swims out of it.
-func _check_bot(data: RegionData) -> void:
-    var hits := 0
-    for seed_value in 5:
-        var world := World.new(data, MissionRunner.load_catalog(), 20 + seed_value)
+## Mira right in the way of the passenger ferry, WARN_AHEAD before it hits her,
+## swims out of it: straight aside, with a child's strokes, from rest.
+func _check_swims_aside(data: RegionData) -> void:
+    for side: float in [-1.0, 1.0]:
+        var world := World.new(data, MissionRunner.load_catalog(), 20)
         world.begin()
-        var bot := Bot.new("typical")
         _past_offer(world)
         var ferry := world.character("ferry_07")
         ferry.speed = ferry.cruise
-        world.swimmer.position = world.region.to_sea(
-            ferry.position + ferry.forward() * (ferry.length * 0.5 + 30.0), 2.0
-        )
-        world.swimmer.heading = ferry.heading + PI * 0.5
+        quieten(world, [ferry])
+        var warned := ferry.length * 0.5 + ferry.cruise * Boats.WARN_AHEAD
+        world.swimmer.position = world.region.to_sea(ferry.position + ferry.forward() * warned, 2.0)
+        world.swimmer.heading = ferry.heading + side * PI * 0.5
         var invariants := Invariants.new()
         invariants.begin(world)
-        for k in 60 * 15:
-            bot.decide(world, DT)
-            world.step(DT, bot.supermans, bot.bank, bot.holding)
+        for k in 12 * 15:
+            world.step(DT, 1 if k % 15 == 0 else 0, 0.0, false)
             var broken := invariants.failure(world, DT, roundi(world.time / DT))
             if broken != "":
-                _check(false, "the ferry, seed %d" % seed_value + ": " + broken)
+                _check(false, "beside the ferry: " + broken)
                 break
-        hits += int(world.counters.get("boat_hits", 0))
-    _check(hits == 0, "the bot was hit by the ferry %d times of 5" % hits)
+        _check(int(world.counters.get("boat_hits", 0)) == 0, "the ferry hit her swimming aside")
 
 
-## Plays past the first offer (boats do not hurt her while she listens).
+## Without the first offer (boats do not hurt her while she listens).
 func _past_offer(world: World) -> void:
-    var bot := Bot.new("typical")
-    var invariants := Invariants.new()
-    invariants.begin(world)
-    for k in 120 * 15:
-        if world.conversation == null and k > 30:
-            return
-        bot.decide(world, DT)
-        world.step(DT, bot.supermans, bot.bank, bot.holding)
-        var broken := invariants.failure(world, DT, roundi(world.time / DT))
-        if broken != "":
-            _check(false, "past the offer" + ": " + broken)
-            break
+    world.talk.queue.clear()
+    world.conversation = null
+    world.runner.closed = true
 
 
 func _check(ok: bool, message: String) -> void:

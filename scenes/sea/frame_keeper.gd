@@ -27,7 +27,7 @@ var _fast := 0.0
 
 
 ## With `remembers` it starts at the size of the last time and keeps its own
-## (the game itself; a test scene or the bot always starts at the full size).
+## (the game itself; a test scene always starts at the full size).
 func _init(remembers: bool) -> void:
     _remembers = remembers
     if remembers:

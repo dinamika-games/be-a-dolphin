@@ -19,7 +19,7 @@ extends Node
 ## effects, and changes mood at the end of a song, or at once with a cross-fade
 ## when asked to (an activity starting). M switches the music off and on, N
 ## the effects; [code]-- --no-music[/code] starts without the music and
-## [code]-- --mute[/code] without both. Headless (the tests, the bot runs)
+## [code]-- --mute[/code] without both. Headless (the tests)
 ## nothing is loaded or played.
 
 const SFX_DIR := "res://assets/audio/sfx"
@@ -132,7 +132,7 @@ var _low_pass: AudioEffectLowPassFilter = null
 func _ready() -> void:
     process_mode = Node.PROCESS_MODE_ALWAYS
     # NOTE (mristin):
-    # Headless (the tests, the bot runs), nobody hears anything, and streams
+    # Headless (the tests), nobody hears anything, and streams
     # still playing when a test quits would show as leaks.
     var args := OS.get_cmdline_user_args()
     muted = "--mute" in args or DisplayServer.get_name() == "headless"

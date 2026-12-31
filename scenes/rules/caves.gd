@@ -75,7 +75,7 @@ var inside: Cave = null
 ## Her breath, in [0, 1], and whether she is turning back for air.
 var breath := 1.0
 var turning_back := false
-## The way out (or, for a bot, to what the cave holds), the points to swim by.
+## The way out (or to what the cave holds: aim), the points to swim by.
 var way := PackedVector2Array()
 ## The clicks, newest first: where and when, and for each capsule of the
 ## cave where the echo comes into it and how far it ran by then.
@@ -232,7 +232,7 @@ func approach(world: World, id: String, find: String) -> Vector2:
 
 
 ## The mouth of the cave a mission sends Mira into, when she is this near it
-## at sea (else Vector2.INF): for the bot, to swim in with a stroke
+## at sea (else Vector2.INF): to swim in with a stroke
 ## (would_dive).
 func calling_mouth(world: World, near: float) -> Vector2:
     var into := cave(calling)
@@ -305,7 +305,7 @@ func click(world: World) -> void:
     world.event("click", {"at": at})
 
 
-## Where a bot (or a player who lets the game steer) swims next: to what the
+## Where a player who lets the game steer swims next: to what the
 ## cave holds that it did not find yet, then out.
 func aim(world: World) -> Vector2:
     var swimmer := world.swimmer

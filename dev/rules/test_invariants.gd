@@ -1,13 +1,16 @@
-extends SceneTree
+extends "res://dev/rules/rule_test.gd"
 
-## The invariants every bot and fuzz run checks at each step
-## (dev/rules/invariants.gd), tested themselves, without the bot:
+## The invariants every rule test checks at each step
+## (dev/rules/invariants.gd), tested themselves:
 ##
-## * Random play (strokes, banks and holds at random, no bot) in every region
+## * Random play (strokes, banks and holds at random) in every region
 ##   breaks none of them: they flag no rule that holds.
 ## * Each, broken on purpose (a mutation of the world between two steps:
 ##   Mira put ashore, experience taken away, a mission undone, ...), is
 ##   flagged, by its own name: they would flag the rule that broke.
+##
+## In the fast tier (`quick`), two seconds of random play in every region, and the
+## mutations in the smallest sea after a few steps.
 ##
 ## Run with `godot --headless --path . --script dev/rules/test_invariants.gd
 ## -- [--seconds=240]`.
@@ -43,13 +46,12 @@ const MUTATIONS: Array[String] = [
     "an offer of a mission done",
 ]
 
-var failures := 0
 var _catalog: Array[Mission] = []
 
 
 func _initialize() -> void:
-    var seconds := 240.0
-    for arg in OS.get_cmdline_user_args():
+    var seconds := 2.0 if quick else 240.0
+    for arg in arguments:
         if arg.begins_with("--seconds="):
             seconds = float(arg.trim_prefix("--seconds="))
     _catalog = MissionRunner.load_catalog()
@@ -61,7 +63,7 @@ func _initialize() -> void:
     print("in %.0f s" % ((Time.get_ticks_msec() - started) / 1000.0))
     if failures == 0:
         print("PASS test_invariants")
-    quit(1 if failures > 0 else 0)
+    finish()
 
 
 func _world(region_id: String, seed_value: int) -> World:
@@ -99,7 +101,7 @@ func _random_play(region_id: String, steps: int) -> void:
 func _mutations() -> void:
     var flagged := 0
     for expected in MUTATIONS:
-        var world := _world(Regions.HOME, 5)
+        var world := _world("korcula" if quick else Regions.HOME, 5)
         # A mission done, something found, a counter: there to be lost.
         world.runner.done[_catalog[0].id] = 1
         world.found["test"] = true
@@ -107,7 +109,7 @@ func _mutations() -> void:
         # (begin() offered the first story, just marked done: not to be heard.)
         world.talk.queue.clear()
         world.conversation = null
-        for n in 30:
+        for n in 5 if quick else 30:
             world.step(DT, 1 if n == 0 else 0, 0.0, false)
         var invariants := Invariants.new()
         invariants.begin(world)

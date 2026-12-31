@@ -1,4 +1,4 @@
-extends SceneTree
+extends "res://dev/rules/rule_test.gd"
 
 ## Mira swims at the high cliffs (Cliffs.STRETCHES) from many places along
 ## them, at ordinary coasts and in the narrowest waters: straight at the
@@ -15,6 +15,10 @@ extends SceneTree
 
 const DT := 1.0 / 30.0
 const SECONDS := 25.0
+## In the fast tier (`quick`), only every n-th start (all the ways and banks
+## have their turn), and shorter.
+const QUICK_EVERY := 11
+const QUICK_SECONDS := 8.0
 ## The corners of the near plane (0.3 m, 58°, 16:9) are this far from the eye.
 const NEAR_CORNER := 0.45
 ## The camera may move at most this far in one step (metres, seen from Mira:
@@ -25,6 +29,9 @@ const LARGEST_STEP := 1.2
 const MIRA_NEAR := 4.0
 ## Points along the line from the camera to Mira tested for a block.
 const SIGHT_SAMPLES := 24
+## Blocks farther than this from Mira are left out of the sums: the camera is
+## never half as far from her, nor does any rule here ask for a wider gap.
+const NEAR_ROOM := 60.0
 
 
 func _initialize() -> void:
@@ -34,12 +41,12 @@ func _initialize() -> void:
     cliffs.build()
     if cliffs.placed.is_empty():
         printerr("FAIL no cliff blocks (is assets/models/cliff_set.glb there?)")
-        quit(1)
+        failures += 1
+        finish()
         return
     var rng := RandomNumberGenerator.new()
     rng.seed = 5
     var runs := 0
-    var failures := 0
     var nearest := INF
     var blocked := 0
     var pulled := 0
@@ -77,14 +84,12 @@ func _initialize() -> void:
     # How she swims: at the coast, away, along it either way; banks.
     var ways: Array[float] = [0.0, PI, PI * 0.5, -PI * 0.5, PI * 0.25, -PI * 0.75]
     var banks: Array[float] = [0.0, 0.4, -0.4, 1.0, -1.0, 2.0]
-    var shard := 0
-    var shards := 1
-    for arg in OS.get_cmdline_user_args():
-        if arg.begins_with("--shard="):
-            var parts := arg.trim_prefix("--shard=").split("/")
-            shard = int(parts[0])
-            shards = maxi(int(parts[1]), 1)
+    var seconds := QUICK_SECONDS if quick else SECONDS
+    var shard := shard_of_arguments()[0]
+    var shards := shard_of_arguments()[1]
     for k in range(shard, starts.size(), shards):
+        if quick and k % QUICK_EVERY != 0:
+            continue
         if shards > 1:
             # (Its own luck, whatever swims before it in this shard.)
             rng.seed = 5 + k
@@ -97,13 +102,15 @@ func _initialize() -> void:
         var bank := 0.0 if bank_kind == 2.0 else bank_kind
         var camera := ChaseCamera.new(region, cliffs, swimmer.heading)
         var old_heading := swimmer.heading
+        var near_at := Vector2.INF
+        var near: Array[Array] = []
         var was := Vector3.INF
         var mira_was := Vector3.ZERO
         var t := 0.0
         var kick_wait := 0.0
         var failed := false
         runs += 1
-        while t < SECONDS and not failed:
+        while t < seconds and not failed:
             kick_wait -= DT
             if kick_wait <= 0.0:
                 swimmer.kick()
@@ -131,7 +138,11 @@ func _initialize() -> void:
                 -swimmer.position.y + cos(old_heading) * ChaseCamera.BACK
             )
             var old_gap := INF
-            for block in cliffs.placed:
+            # (Only the blocks near her count: the others change no answer.)
+            if near_at.distance_to(swimmer.position) > NEAR_ROOM * 0.5:
+                near_at = swimmer.position
+                near = _near_blocks(cliffs, near_at)
+            for block in near:
                 old_gap = minf(old_gap, _to_box(old_eye, block[0], block[1]))
             if old_gap < NEAR_CORNER:
                 old_inside += 1
@@ -140,11 +151,11 @@ func _initialize() -> void:
             var plan := Vector2(eye.x, -eye.z)
             var problem := ""
             var gap := INF
-            for block in cliffs.placed:
+            for block in near:
                 gap = minf(gap, _to_box(eye, block[0], block[1]))
             nearest = minf(nearest, gap)
             var mira_gap := INF
-            for block in cliffs.placed:
+            for block in near:
                 mira_gap = minf(mira_gap, _to_box(mira + Vector3.UP * 0.3, block[0], block[1]))
             var mira_coast := region.coast_distance(swimmer.position)
             if mira_gap <= 0.0:
@@ -161,7 +172,7 @@ func _initialize() -> void:
                 problem = (
                     "jumped %.2f m (seen from Mira)" % (eye - mira).distance_to(was - mira_was)
                 )
-            if _sight_blocked(eye, mira, cliffs):
+            if _sight_blocked(eye, mira, near):
                 blocked += 1
             if Vector2(eye.x - mira.x, eye.z - mira.z).length() < ChaseCamera.BACK - 0.5:
                 pulled += 1
@@ -197,7 +208,7 @@ func _initialize() -> void:
         )
     )
     cliffs.free()
-    quit(1 if failures > 0 else 0)
+    finish()
 
 
 ## The `share` percentile of `times`.
@@ -221,11 +232,26 @@ static func _to_box(point: Vector3, place: Transform3D, box: AABB) -> float:
     return sqrt(outside)
 
 
+## The blocks that come within NEAR_ROOM of a place, on the plan.
+static func _near_blocks(cliffs: Cliffs, at: Vector2) -> Array[Array]:
+    var result: Array[Array] = []
+    for block in cliffs.placed:
+        var place: Transform3D = block[0]
+        var box: AABB = block[1]
+        var middle := place * box.get_center()
+        var reach := 0.0
+        for axis in 3:
+            reach += box.size[axis] * 0.5 * place.basis[axis].length()
+        if Vector2(middle.x, -middle.z).distance_to(at) - reach < NEAR_ROOM:
+            result.append(block)
+    return result
+
+
 ## Whether a block stands between the camera and Mira (a point inside one).
-static func _sight_blocked(eye: Vector3, mira: Vector3, cliffs: Cliffs) -> bool:
+static func _sight_blocked(eye: Vector3, mira: Vector3, near: Array[Array]) -> bool:
     for k in range(1, SIGHT_SAMPLES):
         var point := eye.lerp(mira + Vector3.UP * 0.3, float(k) / SIGHT_SAMPLES)
-        for block in cliffs.placed:
+        for block in near:
             if _to_box(point, block[0], block[1]) <= 0.0:
                 return true
     return false

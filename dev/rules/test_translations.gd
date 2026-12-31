@@ -1,4 +1,4 @@
-extends SceneTree
+extends "res://dev/rules/rule_test.gd"
 
 ## The translations as the game loads them (translations/README.md; the texts
 ## themselves are checked by `dev/translations/translations.py check`): every
@@ -32,8 +32,6 @@ const PLURALS := {
     "ru": [[1, 0], [21, 0], [2, 1], [5, 2], [11, 2], [111, 2]],
 }
 
-var failures := 0
-
 
 func _initialize() -> void:
     _check_listed()
@@ -46,7 +44,7 @@ func _initialize() -> void:
     _check_grammar()
     if failures == 0:
         print("PASS test_translations")
-    quit(1 if failures > 0 else 0)
+    finish()
 
 
 ## Every language but English has its .po in project.godot, loading with its locale.
@@ -269,7 +267,7 @@ func _check_direction() -> void:
         # and the screens are not mirrored; its text runs from the right.
         var placed := Button.new()
         placed.position = Vector2(100, 50)
-        root.add_child(placed)
+        tree().root.add_child(placed)
         _check(placed.position == Vector2(100, 50), "Arabic mirrors %s" % placed.position)
         _check(not placed.is_layout_rtl(), "Arabic mirrors the layout of the screens")
         Languages.direct(placed)  # As the autoload does for every control added.

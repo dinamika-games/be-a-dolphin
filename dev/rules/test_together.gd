@@ -1,4 +1,4 @@
-extends SceneTree
+extends "res://dev/rules/rule_test.gd"
 
 ## Two players, one pod (DESIGN.md, section 10): strokes within 0.3 s of each
 ## other make both dolphins leap together with a burst, strokes a second
@@ -12,8 +12,6 @@ extends SceneTree
 
 const DT := 1.0 / 15.0
 
-var failures := 0
-
 
 func _initialize() -> void:
     var data: RegionData = load("res://data/regions/losinj/region.tres")
@@ -26,7 +24,7 @@ func _initialize() -> void:
     _check_save(data)
     if failures == 0:
         print("PASS test_together")
-    quit(1 if failures > 0 else 0)
+    finish()
 
 
 func _check_leap_together(data: RegionData) -> void:
@@ -212,6 +210,7 @@ func _world(data: RegionData) -> World:
     world.conversation = null
     # Daytime, so that the pod is awake and nobody asks Mira to sleep.
     world.weather.clock = Weather.MORNING
+    quieten(world)
     return world
 
 

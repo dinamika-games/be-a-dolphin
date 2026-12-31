@@ -5,7 +5,7 @@ extends MissionStep
 ## mouth, find the way by sonar to what the cave holds there (`find`, one of
 ## its CaveData.find_kinds), and the step is done (then the speaker says
 ## `done_lines`, in the dark). The arrow points to the mouth; in the cave
-## the bot (and the way-finding of the caves) goes for it first.
+## the way-finding of the caves goes for it first.
 
 @export var cave := ""
 @export var find := ""

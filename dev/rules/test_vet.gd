@@ -1,4 +1,4 @@
-extends SceneTree
+extends "res://dev/rules/rule_test.gd"
 
 ## Bites and stings hurt Mira; out of health she faints, wakes by the nearest
 ## veterinarian, is held there and treated, healed, and turned out to sea;
@@ -11,10 +11,10 @@ const DT := 1.0 / 30.0
 
 
 func _initialize() -> void:
-    var failures := 0
     var data: RegionData = load("res://data/regions/losinj/region.tres")
     var world := World.new(data, MissionRunner.load_catalog(), 3)
     world.runner.story = null
+    quieten(world)
 
     if world.care.vets.size() != data.vets.size():
         printerr("FAIL %d veterinarians of %d" % [world.care.vets.size(), data.vets.size()])
@@ -106,4 +106,4 @@ func _initialize() -> void:
             ]
         )
     )
-    quit(1 if failures > 0 else 0)
+    finish()

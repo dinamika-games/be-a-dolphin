@@ -1,4 +1,4 @@
-extends SceneTree
+extends "res://dev/rules/rule_test.gd"
 
 ## The regions and the journeys between them (Regions, Journey; DESIGN.md
 ## section 2): a region opens with the mission that opens it and stays open; a
@@ -9,8 +9,6 @@ extends SceneTree
 ## `godot --headless --path . --script dev/rules/test_journeys.gd`.
 
 const DT := 1.0 / 15.0
-
-var failures := 0
 
 
 func _initialize() -> void:
@@ -80,7 +78,7 @@ func _initialize() -> void:
     var to := Journey.due(world)
     _check(to == "istria", "no journey due on the route: '%s'" % to)
     if to != "istria":
-        quit(1)
+        finish()
         return
     var istria := Journey.travel(world, to)
     _check(istria.data.id == "istria", "the journey did not reach Istria")
@@ -139,7 +137,7 @@ func _initialize() -> void:
                     )
 
     print("test_journeys: %s" % ("OK" if failures == 0 else "%d failures" % failures))
-    quit(0 if failures == 0 else 1)
+    finish()
 
 
 func _check(ok: bool, what: String) -> void:

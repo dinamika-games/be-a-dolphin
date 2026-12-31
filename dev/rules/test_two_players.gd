@@ -1,7 +1,7 @@
-extends SceneTree
+extends "res://dev/rules/rule_test.gd"
 
 ## Two players as a game of their own (TwoPlayerGame; DESIGN.md, section 10;
-## TODO.md, item 10.1), without the bot:
+## TODO.md, item 10.1):
 ##
 ## * the pair's session keeps only its two dolphins, in a file the voyages'
 ##   list does not show; their game is never saved;
@@ -23,7 +23,6 @@ extends SceneTree
 const DT := 1.0 / 15.0
 const DIRECTORY := "user://test_two_players"
 
-var failures := 0
 ## One world of a mission together in each region (a world takes some 18 s
 ## to make): region id -> World.
 var _worlds := {}
@@ -41,7 +40,7 @@ func _initialize() -> void:
     _check_missions(catalog)
     if failures == 0:
         print("PASS test_two_players")
-    quit(1 if failures > 0 else 0)
+    finish()
 
 
 func _check_pair() -> void:
@@ -88,15 +87,28 @@ func _check_nothing_earned() -> void:
         offered = offered or world.runner.offer_from(id, 15) != null
     _check(not offered, "somebody offers a mission to two players")
     _check(world.activities.closed and world.activities.rings().is_empty(), "activities are open")
-    # At the start of a route, no journey.
+    # At the start of a route, no journey, though the story has opened them all
+    # (one player would go: else this would show nothing).
+    for mission in world.runner.catalog:
+        if mission.opens_region != "":
+            world.runner.done[mission.id] = 1
+    var game := world.game
+    var routes := 0
     for other: String in world.data.exits:
-        world.set_meta("journey_armed", {other: true})
         world.swimmer.position = world.region.place(world.data.exits[other])
+        world.set_meta("journey_armed", {other: true})
         _check(Journey.due(world) == "", "two players journey to %s" % other)
+        world.set_meta("journey_armed", {other: true})
+        world.game = null
+        routes += 1 if Journey.due(world) == other else 0
+        world.game = game
+    _check(routes > 0, "no route is open, not even to one player")
+    _fresh_runner(world)
 
 
 func _check_race(catalog: Array[Mission]) -> void:
     var world := _game(catalog, {"kind": TwoPlayerGame.RACE, "region": "losinj"})
+    quieten(world)
     var partner := world.join_partner()
     var game := world.game
     _check(partner.tether == INF, "the partner is carried back to Mira in a race")
@@ -184,7 +196,10 @@ func _check_courses() -> void:
 
 
 func _check_edge() -> void:
-    for region: String in ["losinj", "korcula"]:
+    var regions: Array[String] = ["korcula"]
+    if not quick:
+        regions.append("losinj")
+    for region in regions:
         var world := _region_world(region)
         # (The mission out of the way: only the edge counts.)
         var partner := world.partner
@@ -205,7 +220,7 @@ func _check_edge() -> void:
             var turned := 0
             var farthest := -INF
             for k in int(60.0 / DT):
-                world.step(DT, 1 if k % 10 == 0 else 0, 0.0, false)
+                _step_at_the_edge(world, 1 if k % 10 == 0 else 0)
                 partner.swimmer.position = world.region.place(world.data.home)
                 var events := world.take_events()
                 if _count(events, "turned_back") > 0:
@@ -217,7 +232,7 @@ func _check_edge() -> void:
             for k in int(TwoPlayerGame.TURN_LONGEST / DT) + 1:
                 if world.swimmer.turn_back_to == Vector2.INF:
                     break
-                world.step(DT, 1 if k % 10 == 0 else 0, 0.0, false)
+                _step_at_the_edge(world, 1 if k % 10 == 0 else 0)
                 partner.swimmer.position = world.region.place(world.data.home)
                 farthest = maxf(farthest, world.game.outside(world, world.swimmer.position))
             _check(turned >= 1, "%s: Mira was not turned back towards %s" % [region, side])
@@ -248,6 +263,19 @@ func _check_edge() -> void:
             _check(who == 1, "%s: the partner was not turned back" % region)
             _check("Niko" in world.remark_text, "%s: the text was %s" % [region, world.remark_text])
             _check(partner.swimmer.turn_back_to != Vector2.INF, "the partner is not steered back")
+
+
+## A step of the world; in the fast tier, of Mira and the game only: they are
+## what turns her back.
+func _step_at_the_edge(world: World, strokes: int) -> void:
+    if not quick:
+        world.step(DT, strokes, 0.0, false)
+        return
+    world.time += DT
+    for k in strokes:
+        world.swimmer.kick()
+    world.swimmer.step(DT, world.caves.walls(), 0.0, false)
+    world.game.step(world, DT)
 
 
 func _check_missions(catalog: Array[Mission]) -> void:

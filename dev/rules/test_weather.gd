@@ -1,4 +1,4 @@
-extends SceneTree
+extends "res://dev/rules/rule_test.gd"
 
 ## The day and the weather (Weather, DESIGN.md section 2): a day passes in
 ## twenty minutes, three quarters of them in daylight; the first day is calm,
@@ -9,8 +9,6 @@ extends SceneTree
 ## Run with `godot --headless --path . --script dev/rules/test_weather.gd`.
 
 const DT := 1.0 / 15.0
-
-var failures := 0
 
 
 func _initialize() -> void:
@@ -23,7 +21,7 @@ func _initialize() -> void:
     _check_save(data)
     if failures == 0:
         print("PASS test_weather")
-    quit(1 if failures > 0 else 0)
+    finish()
 
 
 ## A day of 1200 s, 900 of them in daylight; the clock wraps into the next day.

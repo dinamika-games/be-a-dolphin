@@ -1,7 +1,7 @@
-extends SceneTree
+extends "res://dev/rules/rule_test.gd"
 
 ## The steps of the missions after chapter 1 (MISSIONS.md, "New step types and
-## fields"), each played by the bot in a mission of its own: a rescue of a
+## fields"), each in a mission of its own: a rescue of a
 ## child to a boat and of a young vulture to a shore (RescueStep), leaps near
 ## a place (LeapStep), a ride on a ferry's bow wave (BowRideStep, never hit by
 ## it), and things only counted, not taken (CollectStep.take: the seahorses
@@ -9,15 +9,21 @@ extends SceneTree
 ## the step ends), and the yellow duck found and brought to its sailing boat
 ## (a thing of a mission with a model, ThingModels.MISSION_THINGS): run with
 ## `godot --headless --path . --script dev/rules/test_steps.gd`.
+## Nobody swims the ways: Mira is put where the arrow points (follow_the_arrow),
+## and the rules of the steps do the rest. In the fast tier (`quick`), with
+## nobody else in the sea.
 
 const Invariants := preload("res://dev/rules/invariants.gd")
 const DT := 1.0 / 15.0
+## ... and in the fast tier.
+const QUICK_DT := 0.1
 const LONGEST := 900.0
 
-var failures := 0
+var _dt := DT
 
 
 func _initialize() -> void:
+    _dt = QUICK_DT if quick else DT
     var data: RegionData = load("res://data/regions/losinj/region.tres")
 
     var child := RescueStep.new()
@@ -94,10 +100,10 @@ func _initialize() -> void:
     _check(world.picked("toy_duck") == 1, "%d ducks found, not 1" % world.picked("toy_duck"))
 
     print("steps: %d failures" % failures)
-    quit(1 if failures > 0 else 0)
+    finish()
 
 
-## The bot plays an errand of these steps, from Veli Lošinj (or from beside
+## An errand of these steps, from Veli Lošinj (or from beside
 ## somebody); every story is told and no other errand is offered.
 func _play(data: RegionData, name: String, steps: Array[MissionStep], beside: String = "") -> World:
     var world := World.new(data, MissionRunner.load_catalog(), 11)
@@ -122,6 +128,11 @@ func _play(data: RegionData, name: String, steps: Array[MissionStep], beside: St
         world.swimmer.position = world.region.to_sea(
             who.position + Vector2(-who.forward().y, who.forward().x) * 40.0, 6.0
         )
+    # (The boats the steps are about.)
+    var boats: Array[Creature] = []
+    for id: String in ["fishing_boat", "ferry_06", "sailing_3"]:
+        boats.append(world.character(id))
+    quieten(world, boats)
     var mission := Mission.new()
     mission.id = "test_" + name
     mission.title = name
@@ -129,13 +140,16 @@ func _play(data: RegionData, name: String, steps: Array[MissionStep], beside: St
     mission.steps = steps
     world.runner.catalog.append(mission)
     world.runner.accept(mission, world)
-    var bot := Bot.new("typical", "first")
     var invariants := Invariants.new()
     invariants.begin(world)
     while world.time < LONGEST and not world.runner.is_done(mission.id):
-        bot.decide(world, DT)
-        world.step(DT, bot.supermans, bot.bank, bot.holding)
-        var broken := invariants.failure(world, DT, roundi(world.time / DT))
+        var moved := follow_the_arrow(world, _dt)
+        var broken := ""
+        if moved:
+            invariants = Invariants.new()
+            invariants.begin(world)
+        else:
+            broken = invariants.failure(world, _dt, roundi(world.time / _dt))
         if broken != "":
             _check(false, name + ": " + broken)
             break

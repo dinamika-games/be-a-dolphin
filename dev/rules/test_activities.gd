@@ -1,4 +1,4 @@
-extends SceneTree
+extends "res://dev/rules/rule_test.gd"
 
 ## The activities and their leaderboards (Activities, Leaderboards; TODO.md item
 ## 3): every region has starts of races, herding and frenzies, at sea, apart
@@ -12,8 +12,6 @@ extends SceneTree
 
 const DT := 1.0 / 15.0
 const REGIONS := ["losinj", "istria", "kornati", "sibenik", "korcula", "vis", "dubrovnik"]
-
-var failures := 0
 
 
 func _initialize() -> void:
@@ -31,7 +29,7 @@ func _initialize() -> void:
     Leaderboards.clear()
     if failures == 0:
         print("PASS test_activities")
-    quit(1 if failures > 0 else 0)
+    finish()
 
 
 func _check_starts() -> void:

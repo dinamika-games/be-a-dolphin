@@ -1,4 +1,4 @@
-extends SceneTree
+extends "res://dev/rules/rule_test.gd"
 
 ## The things to find (TODO.md item 4): every region has its secrets (Secrets),
 ## the same every time, at sea, apart, clear of the places of the missions,
@@ -15,8 +15,6 @@ extends SceneTree
 const DT := 1.0 / 15.0
 const REGIONS := ["losinj", "istria", "kornati", "sibenik", "korcula", "vis", "dubrovnik"]
 
-var failures := 0
-
 
 func _initialize() -> void:
     _check_models()
@@ -27,7 +25,7 @@ func _initialize() -> void:
     _check_save(data)
     if failures == 0:
         print("PASS test_finds")
-    quit(1 if failures > 0 else 0)
+    finish()
 
 
 func _check_laid() -> void:

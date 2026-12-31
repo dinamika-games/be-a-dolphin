@@ -1,4 +1,4 @@
-extends SceneTree
+extends "res://dev/rules/rule_test.gd"
 
 ## The systems that react to each other (TODO.md, item 1): the pod's mood
 ## (PodMood) rises with tag and rescues and sinks when the pod feeds Mira,
@@ -13,8 +13,6 @@ extends SceneTree
 
 const DT := 1.0 / 15.0
 
-var failures := 0
-
 
 func _initialize() -> void:
     var data: RegionData = load("res://data/regions/losinj/region.tres")
@@ -26,7 +24,7 @@ func _initialize() -> void:
     _check_save(data)
     if failures == 0:
         print("PASS test_reactions")
-    quit(1 if failures > 0 else 0)
+    finish()
 
 
 func _check_mood(data: RegionData) -> void:

@@ -18,7 +18,7 @@ as the source and the fallback.
   the same entries in the same order, each keeping its translation; a
   translation no longer asked for is kept at the end as an obsolete entry
   (``#~``), for reference.
-* ``check`` (precommit step ``translations``) fails if the template is not what
+* ``check`` (run by precommit.py) fails if the template is not what
   ``extract`` would write, or if a .po does not parse, has the wrong header or
   plural forms, is not merged with the template, or changes a placeholder
   (``{mira}``, ``%s``, ``%d``...) or a line break of a translated entry. An
@@ -362,6 +362,8 @@ class Token:
 
 
 def _unescape(body: str) -> str:
+    if "\\" not in body:
+        return body
     result = []
     k = 0
     while k < len(body):
@@ -383,6 +385,9 @@ def _unescape(body: str) -> str:
         result.append(c)
         k += 1
     return "".join(result)
+
+
+_WORD_RE = re.compile(r"\w+")
 
 
 def tokenize(text: str, csharp: bool = False) -> Iterator[Token]:
@@ -428,6 +433,10 @@ def tokenize(text: str, csharp: bool = False) -> Iterator[Token]:
             quote = c * 3 if triple else c
             j = k + len(quote)
             raw = prefix in ("r", "@")
+            # (Most strings have no escape: straight to their end.)
+            end = text.find(quote, j)
+            if prefix != "@" and end >= 0 and text.find("\\", j, end) < 0:
+                j = end
             while j < len(text) and not text.startswith(quote, j):
                 if text[j] == "\\" and not raw:
                     j += 1
@@ -443,9 +452,7 @@ def tokenize(text: str, csharp: bool = False) -> Iterator[Token]:
             yield Token("string", value, start_line, prefix)
             continue
         if c.isalpha() or c == "_":
-            j = k
-            while j < len(text) and (text[j].isalnum() or text[j] == "_"):
-                j += 1
+            j = _WORD_RE.match(text, k).end()  # type: ignore
             yield Token("name", text[k:j], line)
             k = j
             continue

@@ -5,8 +5,8 @@ extends RefCounted
 ## group she has not called, in a straight line from where she is *now*
 ## (GatherStep.target). On the way round a cape another group may become the
 ## nearest, and the arrow turns to it; so she does not swim every way from one
-## group to the next to its end. (Once walked as if she did: the fuzzing then
-## set her before a narrow passage which the game never sends her through.)
+## group to the next to its end. (Once walked as if she did: a tight spot was
+## then named which the game never sends her through.)
 
 const Records := preload("res://dev/missions/walk_records.gd")
 ## A group is called this near (GatherStep.update).
@@ -15,7 +15,7 @@ const CALLED := 30.0
 const ASK_EVERY := 10.0
 ## She is taken to turn once another group is this much nearer (metres), not at
 ## the very point where both are as near: there a few metres to the side decide,
-## and the fuzzing starts side by side before a spot of the new leg.
+## which leg it is.
 const CLEARLY := 20.0
 ## The arrow turns this often at most before a group is called; more is an
 ## error: she would go back and forth between two bays.
@@ -61,8 +61,7 @@ static func next(region: Region, at: Vector2, left: Array[Vector2]) -> Leg:
 
 ## Walks to every group: `swim` (mission_walk.gd's _leg) is called with where
 ## each leg ends and its kind. A tight spot found on a leg she turns away from
-## keeps the whole way to the group in `spots`, for the fuzzing sets her on it
-## before the spot, where the arrow still points to that group.
+## keeps the whole way to the group in `spots`.
 static func walk(
     region: Region, mira: Records.Walk, step: GatherStep, spots: Array[Records.Spot], swim: Callable
 ) -> void:

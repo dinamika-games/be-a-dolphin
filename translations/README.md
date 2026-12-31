@@ -283,7 +283,7 @@ $GODOT --headless --path . --script dev/rules/test_translations.gd -- --no-camer
 The last check runs Godot. If it reports a character no font draws (a rare
 CJK character, say), prefer a common character. Only the maintainer rebuilds
 the fonts (`venv/bin/python dev/translations/make_fonts.py`, which keeps the
-characters of the .po files). The precommit step `translations` runs both
+characters of the .po files). `precommit.py` runs both
 checks.
 
 Every message names the entry it is about. Fix every `FAIL` line. The line

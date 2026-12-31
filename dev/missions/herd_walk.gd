@@ -1,11 +1,11 @@
 extends RefCounted
 
-## A herd, played by its rules without the bot (for step_checks.gd): the shoal
+## A herd, played by its rules alone (for step_checks.gd): the shoal
 ## of the step (Shoal.step, the rule) pushed by a Mira of a few lines who
 ## swims where the step sends her (HerdStep.target: behind the shoal as seen
 ## from the next corner of its way, and once there on to the corner), at a
 ## herding pace, along the coast where it is in the way. It shows, in a few
-## thousand steps, what only bot runs showed before:
+## thousand steps, what only whole plays showed before:
 ## * the shoal pushed into a cape, or pinned against a coast so that it creeps
 ##   along it (the hunts from the fishing grounds, the Srakane): "sticks";
 ## * where Mira's place behind the shoal is ashore, so she pushes from the

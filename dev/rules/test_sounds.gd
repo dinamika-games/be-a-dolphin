@@ -1,4 +1,4 @@
-extends SceneTree
+extends "res://dev/rules/rule_test.gd"
 
 ## The sounds of the sea (SeaSounds, Sounds; DESIGN.md, section 15): every
 ## file the code names exists; every song of assets/audio/music/ belongs to
@@ -13,8 +13,6 @@ const SOURCES := [
     "res://scenes/sound/whistles.gd",
 ]
 
-var failures := 0
-
 
 func _initialize() -> void:
     _check_files()
@@ -28,7 +26,7 @@ func _initialize() -> void:
     _check_engines()
     if failures == 0:
         print("PASS test_sounds")
-    quit(1 if failures > 0 else 0)
+    finish()
 
 
 ## Every "group/name" the code names is a file in assets/audio/sfx/.

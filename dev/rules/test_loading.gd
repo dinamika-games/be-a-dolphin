@@ -1,4 +1,4 @@
-extends SceneTree
+extends "res://dev/rules/rule_test.gd"
 
 ## The loading screen, the size of the pictures and the way out (LoadingCover,
 ## DrawnSize, Leave):
@@ -23,20 +23,18 @@ extends SceneTree
 
 const SETTINGS := "user://test_loading.cfg"
 
-var failures := 0
-
 
 func _initialize() -> void:
     _run()
 
 
 func _run() -> void:
-    await process_frame
+    await tree().process_frame
     Languages.settings_path = SETTINGS
     DirAccess.remove_absolute(ProjectSettings.globalize_path(SETTINGS))
     _check_sizes()
     _check_keeper()
-    var cover := LoadingCover.open(self, "Diving in...", "")
+    var cover := LoadingCover.open(tree(), "Diving in...", "")
     _check_shrinking(cover)
     _check_pictures(cover)
     _check_threads()
@@ -45,11 +43,11 @@ func _run() -> void:
     _check_leaving()
     cover.free()
     _expect(not LoadingCover.is_making(), "no cover, nothing is being made")
-    _expect(not root.gui_disable_input, "the input is back after the loading")
+    _expect(not tree().root.gui_disable_input, "the input is back after the loading")
     DirAccess.remove_absolute(ProjectSettings.globalize_path(SETTINGS))
     Languages.settings_path = Languages.SETTINGS
     print("test_loading: ", "OK" if failures == 0 else "%d failures" % failures)
-    quit(mini(failures, 1))
+    finish()
 
 
 func _expect(right: bool, what: String) -> void:

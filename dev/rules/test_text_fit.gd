@@ -1,4 +1,4 @@
-extends SceneTree
+extends "res://dev/rules/rule_test.gd"
 
 ## Every text of the game is seen whole in its box, in every language
 ## (TODO.md, section 11): each text the template of the translations holds
@@ -8,8 +8,15 @@ extends SceneTree
 ## its names as long as the dolphin maker allows and its numbers wide, is
 ## measured with the Hud's font in the boxes it is drawn in (TextFit, by
 ## which the Hud draws) and fails if it does not fit at the smallest size.
+## In the fast tier (`quick`), a text found to fit its box is not measured again
+## until the text, the boxes or the fonts change (Passed).
 ## Run with `godot --headless --path . --script dev/rules/test_text_fit.gd`.
 
+const Passed := preload("res://dev/fast/passed.gd")
+## What a text is measured by, with the fonts of the languages.
+const MEASURED_BY: Array[String] = [
+    "res://scenes/sea/text_fit.gd", "res://scenes/language/languages.gd"
+]
 const TEMPLATE := "res://translations/be_a_dolphin.pot"
 ## A long name a child may give a dolphin (Session.MAX_NAME letters), wide.
 const LONG_NAME := "Wilhelmina Marie"
@@ -101,10 +108,10 @@ const HUD_TEXTS := {
     "N ↑": ["TOAST"],
 }
 
-var failures := 0
 var _font: Font
 var _placeholder := RegEx.create_from_string("\\{([A-Za-z_]+)[}|]")
 var _measured := 0
+var _fits: Passed
 var _all: Array[Dictionary] = []
 ## The boxes of TextFit by their names.
 var _boxes: Dictionary = (load("res://scenes/sea/text_fit.gd") as Script).get_script_constant_map()
@@ -120,9 +127,17 @@ func _initialize() -> void:
     _all = _entries()
     _check(_all.size() > 1000, "the template has too few texts (%d)" % _all.size())
     var plan := _plan(_all)
-    for locale: String in Languages.NAMES:
+    var shard := shard_of_arguments()
+    var key := Passed.key_of(PackedStringArray(MEASURED_BY + _font_files()))
+    for k in Languages.NAMES.size():
+        if k % shard[1] != shard[0]:
+            continue
+        var locale: String = Languages.NAMES.keys()[k]
         Languages.use(locale)
+        _fits = Passed.new("text_fit_" + locale, key)
         _check_locale(locale, plan)
+        if quick:
+            _fits.save()
     Languages.use(Languages.SOURCE)
     Grammar.longest_forms = false
     var seconds := (Time.get_ticks_msec() - started) / 1000.0
@@ -136,13 +151,20 @@ func _initialize() -> void:
         print("PASS test_text_fit")
     else:
         print("FAIL test_text_fit: %d texts do not fit" % failures)
-    quit(1 if failures > 0 else 0)
+    finish()
 
 
 func _check(ok: bool, message: String) -> void:
     if not ok:
         failures += 1
         print("  FAIL: ", message)
+
+
+func _font_files() -> Array[String]:
+    var result: Array[String] = []
+    for font: Array in Languages.FONTS:
+        result.append(font[0])
+    return result
 
 
 ## The entries of the template: msgctxt, msgid, msgid_plural, notes, files.
@@ -300,6 +322,10 @@ func _longer(key: String) -> String:
 ## Whether the text fits the box (TextFit, as the Hud draws it).
 func _measure(locale: String, box_name: String, text: String) -> void:
     var box: Dictionary = _boxes[box_name]
+    var item := "%s %s" % [box_name, text.c_escape()]
+    if quick and _fits.has(item):
+        return
+    var before := failures
     _measured += 1
     if box.has("height"):
         var laid := TextFit.paragraph(_font, text, box)
@@ -338,6 +364,8 @@ func _measure(locale: String, box_name: String, text: String) -> void:
                 % [locale, box_name, wide, box["smallest"], box["width"], text]
             )
         )
+    if failures == before:
+        _fits.add(item)
 
 
 ## The boxes grown to their tallest stay on the screen, above its lower

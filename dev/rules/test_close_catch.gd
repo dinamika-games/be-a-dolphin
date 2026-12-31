@@ -1,14 +1,13 @@
-extends SceneTree
+extends "res://dev/rules/rule_test.gd"
 
 ## A fish is caught by coming close, without a superman (World._snap_up), and
 ## not from afar, not while somebody talks, and not out of a herded shoal; a
 ## player who swims at half effort, or a little less, and steers at a mullet
-## gets it. Run with
+## gets it. In the fast tier (`quick`), with nobody else in the sea. Run with
 ## `godot --headless --path . --script dev/rules/test_close_catch.gd -- --no-camera`.
 
 const DT := 1.0 / 30.0
 
-var failures := 0
 var world: World
 
 
@@ -17,6 +16,7 @@ func _initialize() -> void:
     world = World.new(data, MissionRunner.load_catalog(), 7)
     world.talk.queue.clear()
     world.conversation = null
+    quieten(world)
     var at := world.swimmer.position
     var ahead := world.swimmer.forward()
 
@@ -39,7 +39,7 @@ func _initialize() -> void:
         _check(took < 60.0, "at effort %.2f a mullet cannot be caught" % effort)
 
     print("PASS test_close_catch" if failures == 0 else "FAIL test_close_catch")
-    quit(0 if failures == 0 else 1)
+    finish()
 
 
 ## One fish in the whole sea, there.

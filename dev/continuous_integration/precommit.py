@@ -1,38 +1,76 @@
 #!/usr/bin/env python3
-"""Run the checks before a commit; CI runs the same. Steps: see STEPS.
+"""Check everything before a commit, in under a minute; CI runs the same.
 
-While prototyping, run only the formatting, lint and typing:
+    venv/bin/python dev/continuous_integration/precommit.py [--overwrite] [--only <words>]
 
-    venv/bin/python dev/continuous_integration/precommit.py --prototype [--overwrite]
+It checks the formatting and the lint, the LFS pointers, the texts, the C# and
+the tests of the vision, runs a few scenes, and runs what is in TESTS (the rule
+tests with the mini-bots, the checker of the missions, the loading of every
+script and scene). It builds the C# before, if any of it has changed, and has
+Godot import the project, if an asset or the name of a class has. The rule tests
+share a few programs (dev/fast/host.gd), which take the next test when they are
+done with one: starting Godot takes longer than most tests.
 
-The steps of the tests come with the tests, once the game works (the
-guidelines, section 1); the translations are checked from the start (the step
-translations), so that a text changed in the code or the data is caught.
+What depends on a file alone (its formatting, its lint) is not checked again
+until the file changes: .cache/rules/passed.json holds what passed, never what
+failed. After a change of the C#, of an asset or of a coast, and the first time,
+more is to be done: give it --limit 300 then.
+
+A test passes only when it got to its end with no failure and no script error.
+Whatever has not finished at the time limit (--limit) is cut off and reported as
+NOT FINISHED, and fails the run. The exit code is 1 if anything failed.
 """
 
 import argparse
-import concurrent.futures
+import hashlib
+import json
 import os
 import pathlib
 import re
-import io
+import shutil
+import signal
 import subprocess
 import sys
+import tempfile
 import threading
 import time
-from typing import Callable, Dict, List, Optional, Tuple, Union
+from typing import Callable, Dict, List, NamedTuple, Optional, Set, Tuple
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
+CACHE = REPO_ROOT / ".cache" / "rules"
+TIMES = CACHE / "fast_times.json"
+FAILED = CACHE / "failed"
+BUILT = CACHE / "fast_built.json"
+CLASSES = REPO_ROOT / ".godot/global_script_class_cache.cfg"
+PASSED = CACHE / "passed.json"
 SOLUTION = "BeADolphin.sln"
-
 # The GDScript lives here; venv/ and addons/ are not ours.
 GDSCRIPT_DIRECTORIES = ["scenes", "dev"]
+# Files of GDScript formatted or linted by one program.
+CHUNK = 40
+# These scenes are really run and drawn for some frames (a scene of Lošinj takes
+# the computer two minutes at 800 MHz: every scene is loaded in test_scripts.gd).
+SMOKE_SCENES = [
+    "scenes/tests/start_test/start_test.tscn",
+    "scenes/tests/sea_test/korcula_badija_test.tscn",
+]
+SMOKE_FRAMES = 30
+HOST = "dev/fast/host.gd"
+GAME_DLL = REPO_ROOT / ".godot/mono/temp/bin/Debug/BeADolphin.dll"
+VISION_DLL = REPO_ROOT / "tests/BeADolphin.Tests/bin/Debug/net8.0/BeADolphin.Tests.dll"
 
-# Where the static checker of the missions writes the spots to fuzz.
-SPOTS = ".cache/missions/spots.json"
+# Godot says some errors only in its output.
+# (Not the one the editor says of itself, importing with a new home folder.)
+GODOT_ERROR_RE = re.compile(
+    r"^(SCRIPT ERROR|ERROR(?!: EditorSettings not instantiated yet)|Parse Error)", re.MULTILINE
+)
+TOUCHING_RE = re.compile(r"touching a wall in (\d+) of (\d+) frames")
+# As TOUCHING_AT_MOST in dev/rules/test_caves.gd, which checks it unsharded.
+CAVES_TOUCHING_AT_MOST = 0.3
+# What is wrong, in the output of a part that failed; and what only adds to it.
+WRONG_RE = re.compile(r"^\s*(SCRIPT ERROR|ERROR|Parse Error|FAIL|\(cut off|\(Godot ended)")
+DETAIL_RE = re.compile(r"^\s*(warning:|ERROR:|at:|GDScript|\[\d+\])")
 
-# Godot reports some errors only on the output, but still exits with zero.
-GODOT_ERROR_RE = re.compile(r"^(SCRIPT ERROR|ERROR|Parse Error)", re.MULTILINE)
 
 BINARY_SUFFIXES = {
     ".onnx",
@@ -55,89 +93,408 @@ BINARY_SUFFIXES = {
 }
 
 
-# At most this many programs at once, whichever steps and shards start them
-# (set from --jobs in main): the steps run side by side, and some of them
-# fan out again, so the cores are shared here, not per step.
-_SLOTS = threading.BoundedSemaphore(os.cpu_count() or 2)
+def rule_tests() -> List[str]:
+    """Every line for the host: a script, and its arguments."""
+    lines: List[str] = []
+    for path in sorted((REPO_ROOT / "dev" / "rules").glob("test_*.gd")):
+        name = path.relative_to(REPO_ROOT).as_posix()
+        shards = SHARDS.get(path.stem, 1)
+        lines += [name + (f" --shard={k}/{shards}" if shards > 1 else "") for k in range(shards)]
+    # The static checker, in one piece: what it needs of the regions takes three
+    # seconds to make in each program.
+    return lines + ["dev/missions/check_missions.gd", "dev/missions/test_checker.gd"]
 
 
-class _StepOutput(io.TextIOBase):
-    """Stdout for the steps run side by side: what a step prints is kept, per
-    thread, and printed in one piece when the step is done."""
-
-    def __init__(self, real: io.TextIOBase) -> None:
-        self.real = real
-        self.local = threading.local()
-
-    def write(self, text: str) -> int:
-        buffer: Optional[io.StringIO] = getattr(self.local, "buffer", None)
-        return (buffer or self.real).write(text)
-
-    def flush(self) -> None:
-        if getattr(self.local, "buffer", None) is None:
-            self.real.flush()
+# Those cut into parts which run side by side (`--shard=i/n`).
+SHARDS: Dict[str, int] = {
+    "test_boats": 2,
+    "test_caves": 9,
+    "test_castaway": 3,
+    "test_coast_holes": 2,
+    "test_mini_bots": 3,
+    "test_text_fit": 3,
+}
 
 
-def without_camera(cmd: List[str]) -> List[str]:
-    """No check may open the camera: the Vision autoload does even headless, unless
-    it is told not to. Whatever command starts Godot is told so here."""
-    if "--headless" not in cmd or "--import" in cmd or "--no-camera" in cmd:
-        return cmd
-    return [*cmd, *([] if "--" in cmd else ["--"]), "--no-camera"]
+def what_is_wrong(output: str) -> str:
+    """The lines that say what failed, each below what it is about (a mission)."""
+    result: List[str] = []
+    about = ""
+    before = ""
+    for line in output.split("\n"):
+        if WRONG_RE.match(line):
+            if about:
+                result.append(about)
+                about = ""
+            result.append(line)
+        elif WRONG_RE.match(before) and line.strip().startswith("at: "):
+            result.append(line)  # (Godot says there in which file and line.)
+        elif line.strip() and not DETAIL_RE.match(line):
+            about = line
+        before = line
+    return "\n".join(result) if result else output.strip()[-6000:]
 
 
-# The exit code of a program cut off for taking too long, as of `timeout`.
-TIMED_OUT = 124
+class Outcome(NamedTuple):
+    name: str
+    verdict: str  # PASS, FAIL or NOT FINISHED
+    seconds: float
+    output: str
 
 
-def run(cmd: List[str], timeout: float = 1800.0) -> Tuple[int, str]:
-    cmd = without_camera(cmd)
-    with _SLOTS:
-        try:
-            completed = subprocess.run(
+class Run:
+    """The outcomes so far, and the programs to stop at the time limit."""
+
+    def __init__(self, limit: float, jobs: int) -> None:
+        self.started = time.monotonic()
+        self.limit = limit
+        self.jobs = jobs
+        self.lock = threading.Lock()
+        self.outcomes: List[Outcome] = []
+        self.programs: List[subprocess.Popen] = []
+        self.queue: List[str] = []
+        self.loaded: List[str] = []
+        self.data = tempfile.mkdtemp(prefix="be_a_dolphin_fast_")
+
+    def left(self) -> float:
+        return self.limit - (time.monotonic() - self.started)
+
+    def is_over(self) -> bool:
+        return self.left() <= 0.0
+
+    def report(self, name: str, verdict: str, seconds: float, output: str = "") -> None:
+        with self.lock:
+            self.outcomes.append(Outcome(name, verdict, seconds, output))
+            print(f"{verdict:12s} {seconds:5.1f} s  {name}", flush=True)
+            if verdict != "PASS" and output:
+                print("    " + what_is_wrong(output).replace("\n", "\n    "), flush=True)
+                FAILED.mkdir(parents=True, exist_ok=True)
+                kept = FAILED / (re.sub(r"\W+", "_", name) + ".txt")
+                kept.write_text(output, encoding="utf-8")
+                print(f"    (all it said: {kept.relative_to(REPO_ROOT)})", flush=True)
+
+    def start(self, cmd: List[str], data: str = "", **more: object) -> subprocess.Popen:
+        # The saves and the settings of the tests are not those of the player.
+        env = dict(os.environ, XDG_DATA_HOME=data or self.data, DOTNET_CLI_TELEMETRY_OPTOUT="1")
+        env["MSBUILDDISABLENODEREUSE"] = "1"
+        with self.lock:
+            program = subprocess.Popen(
                 cmd,
                 cwd=REPO_ROOT,
                 stdout=subprocess.PIPE,
                 stderr=subprocess.STDOUT,
                 text=True,
-                timeout=timeout,
+                encoding="utf-8",
+                errors="replace",
+                env=env,
+                start_new_session=True,
+                **more,  # type: ignore
             )
-        except subprocess.TimeoutExpired as error:
-            # What the program said so far tells a run that hung from one that
-            # was only slow. (It comes as bytes, even with text=True.)
-            so_far: Union[str, bytes, None] = error.stdout
-            if isinstance(so_far, bytes):
-                so_far = so_far.decode("utf-8", errors="replace")
-            return TIMED_OUT, (
-                f"{so_far or ''}\nCUT OFF after {timeout:.0f} s, so not confirmed: {' '.join(cmd)}"
-            )
-    return completed.returncode, completed.stdout
+            self.programs.append(program)
+        return program
+
+    def stop(self) -> None:
+        with self.lock:
+            for program in self.programs:
+                if program.poll() is None:
+                    kill(program)
+
+    def next_line(self) -> Optional[str]:
+        with self.lock:
+            return self.queue.pop(0) if self.queue else None
 
 
-def run_and_show(cmd: List[str]) -> bool:
-    code, output = run(cmd)
-    if code != 0:
-        print(output)
-    return code == 0
+def kill(program: subprocess.Popen) -> None:
+    """Ends a program with all it started (each is in a session of its own)."""
+    if hasattr(os, "killpg"):
+        os.killpg(program.pid, signal.SIGKILL)
+    else:
+        program.kill()
 
 
-def godot_failed(code: int, output: str) -> bool:
-    return code != 0 or GODOT_ERROR_RE.search(output) is not None
+def command(run: Run, name: str, cmd: List[str], godot: bool = False, data: str = "") -> bool:
+    """A program that is a test by itself."""
+    started = time.monotonic()
+    program = run.start(cmd, data)
+    output, _ = program.communicate()
+    failed = program.returncode != 0 or (godot and GODOT_ERROR_RE.search(output) is not None)
+    verdict = "FAIL" if failed else "PASS"
+    if run.is_over() and program.returncode != 0:
+        verdict = "NOT FINISHED"
+    run.report(name, verdict, time.monotonic() - started, output)
+    return verdict == "PASS"
 
 
-def format_code(args: argparse.Namespace) -> bool:
-    check = [] if args.overwrite else ["--check"]
-    ok = run_and_show([sys.executable, "-m", "gdtoolkit.formatter", *check, *GDSCRIPT_DIRECTORIES])
-    ok &= run_and_show(
-        ["dotnet", "format", SOLUTION, *([] if args.overwrite else ["--verify-no-changes"])]
+def distrust(said: List[str], kept: List[str]) -> bool:
+    """Whether Godot said an error; then what was kept meanwhile is removed."""
+    if GODOT_ERROR_RE.search("".join(said)) is None:
+        return False
+    for path in kept:
+        (REPO_ROOT / path).unlink(missing_ok=True)
+    return True
+
+
+def host(run: Run, godot: str, number: int) -> None:
+    """Start a host and give it tests until there are none left."""
+    cmd = [godot, "--headless", "--path", ".", "--script", HOST, "--", "--no-camera"]
+    cmd.append(f"--first={2 * number}")
+    program = run.start(cmd, stdin=subprocess.PIPE)
+    assert program.stdout is not None and program.stdin is not None
+    running: Optional[str] = None
+    has_begun = False
+    since = time.monotonic()
+    said: List[str] = []
+    kept: List[str] = []
+    for line in program.stdout:
+        if line.startswith("@fast ready"):
+            if not has_begun and distrust(said, kept):
+                # (Some script does not compile: no test would tell anything.)
+                kill(program)
+                run.report("the start of a host", "FAIL", time.monotonic() - since, "".join(said))
+                break
+            has_begun = True
+            kept = []
+            running = run.next_line()
+            since = time.monotonic()
+            said = []
+            try:
+                program.stdin.write((running or "quit") + "\n")
+                program.stdin.flush()
+            except BrokenPipeError:
+                break
+        elif line.startswith("@fast end "):
+            failures = int(line.split()[2])
+            output = "".join(said)
+            passed = not distrust(said, kept) and failures == 0
+            assert running is not None
+            run.report(running, "PASS" if passed else "FAIL", time.monotonic() - since, output)
+            running = None
+        elif line.startswith("@fast loaded"):
+            run.loaded.append(line[len("@fast loaded: ") :].strip())
+        elif line.startswith("@fast kept "):
+            kept.append(line[len("@fast kept ") :].strip())
+        elif not line.startswith("@fast"):
+            said.append(line)
+    program.wait()
+    distrust(said, kept)
+    if program.returncode != 0 and not has_begun:
+        if not run.is_over() and GODOT_ERROR_RE.search("".join(said)) is None:
+            run.report("the start of a host", "FAIL", time.monotonic() - since, "".join(said))
+        return
+    if running is not None:
+        verdict = "NOT FINISHED" if run.is_over() else "FAIL"
+        said.append("(cut off)" if run.is_over() else f"(Godot ended: {program.returncode})")
+        run.report(running, verdict, time.monotonic() - since, "".join(said))
+    elif program.returncode != 0 and not run.is_over():
+        run.report("a host of the tests", "FAIL", time.monotonic() - since, "".join(said))
+
+
+def of_the_sources() -> str:
+    """A hash of all the C#."""
+    paths = [*REPO_ROOT.glob("*.csproj"), *REPO_ROOT.glob("scenes/**/*.cs")]
+    paths += [*REPO_ROOT.glob("tests/*/*.cs"), *REPO_ROOT.glob("tests/*/*.csproj")]
+    return hash_of(paths)
+
+
+def is_stale() -> bool:
+    """Whether what was built is not known to be of the C# as it is now.
+
+    (By the content: a file put back as it was before has its old time.)
+    """
+    if not (GAME_DLL.exists() and VISION_DLL.exists() and BUILT.exists()):
+        return True
+    built = json.loads(BUILT.read_text(encoding="utf-8"))
+    return bool(built != [of_the_sources(), GAME_DLL.stat().st_mtime, VISION_DLL.stat().st_mtime])
+
+
+def hash_of(paths: List[pathlib.Path]) -> str:
+    """A hash of the content of these files and of their names."""
+    whole = hashlib.sha256()
+    for path in sorted(paths):
+        whole.update(path.relative_to(REPO_ROOT).as_posix().encode() + b"\0" + path.read_bytes())
+    return whole.hexdigest()
+
+
+class Passed:
+    """What passed before, by the check and a hash of all it depends on."""
+
+    def __init__(self) -> None:
+        self.lock = threading.Lock()
+        self.before: Dict[str, List[str]] = {}
+        if PASSED.exists():
+            self.before = json.loads(PASSED.read_text(encoding="utf-8"))
+        self.now: Dict[str, Set[str]] = {}
+
+    def has(self, check: str, key: str) -> bool:
+        if key not in self.before.get(check, []):
+            return False
+        self.add(check, key)
+        return True
+
+    def add(self, check: str, key: str) -> None:
+        with self.lock:
+            self.now.setdefault(check, set()).add(key)
+
+    def save(self) -> None:
+        # (A check not asked for in this run, by --only, keeps what it had.)
+        kept = {**self.before, **{check: sorted(keys) for check, keys in self.now.items()}}
+        CACHE.mkdir(parents=True, exist_ok=True)
+        new = PASSED.with_suffix(".new")
+        new.write_text(json.dumps(kept), encoding="utf-8")
+        new.replace(PASSED)
+
+
+# These Godot reads as they are, without importing them.
+NOT_IMPORTED = {".gd", ".uid", ".import", ".tscn", ".tres", ".json", ".cs", ".md", ".py"}
+
+
+def imported() -> str:
+    """A hash of what `godot --import` reads: the assets, and the names of the classes."""
+    seen: List[str] = []
+    for directory in ["assets", "scenes", "translations", "data", "addons"]:
+        for path in sorted((REPO_ROOT / directory).rglob("*")):
+            if path.suffix in NOT_IMPORTED:
+                continue
+            if path.is_file():
+                stat = path.stat()
+                seen.append(f"{path.relative_to(REPO_ROOT)} {stat.st_size} {stat.st_mtime_ns}")
+    for path in gdscript():
+        named = re.search(r"^class_name (\w+)", path.read_text(encoding="utf-8"), re.MULTILINE)
+        if named is not None:
+            seen.append(f"{path.relative_to(REPO_ROOT)} {named.group(1)}")
+    if not CLASSES.exists():
+        seen.append("never imported")
+    return hashlib.sha256("\n".join(seen).encode()).hexdigest()
+
+
+def gdscript() -> List[pathlib.Path]:
+    return sorted(p for d in GDSCRIPT_DIRECTORIES for p in (REPO_ROOT / d).rglob("*.gd"))
+
+
+# --- The checks of the files ---------------------------------------------------
+
+# A check by itself: its name, and what does it (True if it passed).
+Chore = Tuple[str, Callable[[], bool]]
+
+
+GD_FORMAT = "format of the GDScript"
+CS_FORMAT = "format of the C#"
+
+
+def not_passed(passed: Passed, check: str, config: str) -> List[Tuple[pathlib.Path, str]]:
+    """The GDScript changed since it passed the check, each with its key."""
+    rules = hash_of(
+        [p for p in [REPO_ROOT / config, REPO_ROOT / "dev/requirements.txt"] if p.exists()]
     )
-    ok &= run_and_show([sys.executable, "-m", "black", "--line-length", "100", *check, "dev"])
+    left: List[Tuple[pathlib.Path, str]] = []
+    for path in gdscript():
+        key = hashlib.sha256(rules.encode() + path.read_bytes()).hexdigest()
+        if not passed.has(check, key):
+            left.append((path, key))
+    return left
+
+
+def cs_key() -> str:
+    """What the format of the C# depends on."""
+    config = REPO_ROOT / ".editorconfig"
+    return of_the_sources() + (hash_of([config]) if config.exists() else "")
+
+
+def file_checks(run: Run, passed: Passed, wanted: Callable[[str], bool]) -> List[Chore]:
+    """The formatting, the lint and the rest which needs no engine."""
+    chores: List[Chore] = []
+
+    def by_file(check: str, tool: List[str], config: str) -> None:
+        """The GDScript changed since it passed, CHUNK files to a program."""
+        if not wanted(check):
+            return
+        left = not_passed(passed, check, config)
+        for k in range(0, len(left), CHUNK):
+            part = left[k : k + CHUNK]
+            name = f"{check} {k // CHUNK}" if len(left) > CHUNK else check
+
+            def one(name: str = name, part: List[Tuple[pathlib.Path, str]] = part) -> bool:
+                cmd = [sys.executable, "-m", *tool, *[str(path) for path, _ in part]]
+                if not command(run, name, cmd):
+                    return False
+                for _, key in part:
+                    passed.add(check, key)
+                return True
+
+            chores.append((name, one))
+        if not left:
+            run.report(f"{check} (no file changed)", "PASS", 0.0)
+
+    def whole(check: str, key: str, cmd: List[str]) -> None:
+        """A program over all its files, not run again while they are the same."""
+        if not wanted(check):
+            return
+        if passed.has(check, key):
+            run.report(f"{check} (no file changed)", "PASS", 0.0)
+            return
+
+        def one() -> bool:
+            ok = command(run, check, cmd)
+            if ok:
+                passed.add(check, key)
+            return ok
+
+        chores.append((check, one))
+
+    by_file(GD_FORMAT, ["gdtoolkit.formatter", "--check"], "gdformatrc")
+    by_file("lint of the GDScript", ["gdtoolkit.linter"], "gdlintrc")
+    whole(
+        CS_FORMAT,
+        cs_key(),
+        ["dotnet", "format", SOLUTION, "--verify-no-changes", "--no-restore"],
+    )
+    python = [p for p in (REPO_ROOT / "dev").rglob("*.py")]
+    whole(
+        "format of the Python",
+        hash_of([*python, REPO_ROOT / "dev/requirements.txt"]),
+        [sys.executable, "-m", "black", "--line-length", "100", "--check", "dev"],
+    )
+    if wanted("lfs"):
+        chores.append(("lfs", lambda: command(run, "lfs", ["git", "lfs", "fsck", "--pointers"])))
+    for name, check in [("assets in LFS", assets), ("set-ups of the worlds", world_setups)]:
+        if wanted(name):
+            started = time.monotonic()
+            wrong = check()
+            verdict = "FAIL" if wrong else "PASS"
+            run.report(name, verdict, time.monotonic() - started, "FAIL " + "\nFAIL ".join(wrong))
+    return chores
+
+
+def overwrite(passed: Passed) -> bool:
+    """Formats everything which is not known to be formatted."""
+    cmds = [[sys.executable, "-m", "black", "--line-length", "100", "dev"]]
+    left = [str(path) for path, _ in not_passed(passed, GD_FORMAT, "gdformatrc")]
+    if left:
+        cmds.append([sys.executable, "-m", "gdtoolkit.formatter", *left])
+    if not passed.has(CS_FORMAT, cs_key()):
+        cmds.append(["dotnet", "format", SOLUTION])
+    ok = True
+    for cmd in cmds:
+        ok &= subprocess.run(cmd, cwd=REPO_ROOT, check=False).returncode == 0
     return ok
 
 
-def lint(args: argparse.Namespace) -> bool:
-    ok = run_and_show([sys.executable, "-m", "gdtoolkit.linter", *GDSCRIPT_DIRECTORIES])
-    return world_setups() and ok
+def assets() -> List[str]:
+    """Every binary goes through LFS."""
+    attributes = (REPO_ROOT / ".gitattributes").read_text(encoding="utf-8")
+    listed = subprocess.run(
+        ["git", "ls-files", "-z"], cwd=REPO_ROOT, stdout=subprocess.PIPE, text=True, check=True
+    ).stdout
+    wrong: List[str] = []
+    for name in sorted(set(listed.split("\0"))):
+        suffix = pathlib.Path(name).suffix.lower()
+        if (
+            suffix in BINARY_SUFFIXES
+            and f"*{suffix} " not in attributes
+            and f"*{suffix}\t" not in attributes
+        ):
+            wrong.append(f"{name}: add *{suffix} to the LFS patterns in .gitattributes")
+    return wrong
 
 
 _FUNC_RE = re.compile(r"^\s*(?:static\s+)?func\s+(\w+)")
@@ -146,7 +503,7 @@ _DONE_RE = re.compile(r"\b(\w+)\.runner\.done\[.*\]\s*=(?!=)")
 _CLEAR_RE = re.compile(r"\b(\w+)\.talk\.queue\.clear\(\)")
 
 
-def world_setups() -> bool:
+def world_setups() -> List[str]:
     """A test that marks missions done after World.begin() clears the talk.
 
     begin() offers the first story (the tutorial starts by itself); marked done
@@ -158,7 +515,7 @@ def world_setups() -> bool:
     `w.talk.queue.clear()` after the last such line. The invariant "an offer of
     a mission done" (dev/rules/invariants.gd) catches the rest at run time.
     """
-    ok = True
+    wrong: List[str] = []
     for script in sorted((REPO_ROOT / "dev").rglob("*.gd")):
         lines = script.read_text(encoding="utf-8").splitlines()
         functions: List[Tuple[str, int, int]] = []
@@ -194,674 +551,182 @@ def world_setups() -> bool:
                     last_clear[m.group(1)] = k
             for world, k in last_done.items():
                 if last_clear.get(world, -1) < k:
-                    print(
+                    wrong.append(
                         f"{script.relative_to(REPO_ROOT)}:{k + 1}: {name}() marks missions done "
                         f"after {world}.begin(), which offered the first story: clear "
                         f"{world}.talk.queue and {world}.conversation after it, or set up "
-                        f"before begin()",
-                        file=sys.stderr,
+                        f"before begin()"
                     )
-                    ok = False
-    return ok
+    return wrong
 
 
-def lfs(args: argparse.Namespace) -> bool:
-    # Fails if a file matching an LFS pattern was committed as a plain blob.
-    return run_and_show(["git", "lfs", "fsck", "--pointers"])
+# --- The build -----------------------------------------------------------------
 
 
-def assets(args: argparse.Namespace) -> bool:
-    """Every binary goes through LFS."""
-    ok = True
-    attributes = (REPO_ROOT / ".gitattributes").read_text(encoding="utf-8")
-    tracked = set(run(["git", "ls-files"])[1].splitlines())
-    for name in sorted(tracked):
-        suffix = pathlib.Path(name).suffix.lower()
-        if (
-            suffix in BINARY_SUFFIXES
-            and f"*{suffix} " not in attributes
-            and f"*{suffix}\t" not in attributes
-        ):
-            print(f"{name}: add *{suffix} to the LFS patterns in .gitattributes", file=sys.stderr)
-            ok = False
-    return ok
-
-
-def build(args: argparse.Namespace) -> bool:
-    return run_and_show(["dotnet", "build", SOLUTION, "--nologo"])
-
-
-def vision(args: argparse.Namespace) -> bool:
-    # The meter of the strokes, jumps and banks on made-up heads and hands
-    # (tests/BeADolphin.Tests): the camera is never opened.
-    return run_and_show(["dotnet", "run", "--project", "tests/BeADolphin.Tests", "--nologo"])
-
-
-def godot_import(args: argparse.Namespace) -> bool:
-    code, output = run([args.godot, "--headless", "--path", ".", "--import"])
-    if godot_failed(code, output):
-        print(output)
-        return False
-    return True
-
-
-def check_scripts(args: argparse.Namespace) -> bool:
-    scripts = sorted(
-        p
-        for directory in GDSCRIPT_DIRECTORIES
-        for p in (REPO_ROOT / directory).rglob("*.gd")
-        if not {"venv", "addons", ".godot"} & set(p.parts)
-    )
-
-    def one(script: pathlib.Path) -> Tuple[pathlib.Path, bool, str]:
-        code, output = run(
-            [args.godot, "--headless", "--path", ".", "--check-only", "--script", str(script)],
-            120,
-        )
-        return script.relative_to(REPO_ROOT), not godot_failed(code, output), output
-
-    return _parallel(one, scripts, args.jobs)
-
-
-def smoke_scenes(args: argparse.Namespace) -> bool:
-    # Every test scene starts and runs for a while without an error; the
-    # autopilot plays for a minute.
-    scenes = sorted(
-        path.relative_to(REPO_ROOT) for path in (REPO_ROOT / "scenes" / "tests").glob("**/*.tscn")
-    )
-
-    def one(scene: pathlib.Path) -> Tuple[str, bool, str]:
-        frames = "1800" if scene.stem == "autopilot_test" else "150"
-        code, output = run(
-            [
-                args.godot,
-                "--headless",
-                "--fixed-fps",
-                "30",
-                "--path",
-                ".",
-                "--quit-after",
-                frames,
-                f"res://{scene.as_posix()}",
-                "--",
-                "--no-camera",
-            ],
-            600,
-        )
-        return scene.as_posix(), not godot_failed(code, output), output
-
-    return _parallel(one, scenes, args.jobs)
-
-
-def coast(args: argparse.Namespace) -> bool:
-    # Mira swims at the coasts of every region in many ways, and straight at
-    # the thinnest land, and never goes onto the land, through it, nor gets
-    # stuck: she slides along them. Nor does any creature, however it is pushed.
-    ok = True
-    for script in ["dev/rules/test_coast.gd", "dev/rules/test_ashore.gd"]:
-        ok &= run_and_show([args.godot, "--headless", "--path", ".", "--script", script])
-    return ok
-
-
-def coast_holes(args: argparse.Namespace) -> bool:
-    # The coasts as the rules hold them (the land image) have no hole where the
-    # coast as drawn has land, the rings never cross, every place is at sea:
-    # from the map alone, without swimming.
-    return run_and_show(
-        [args.godot, "--headless", "--path", ".", "--script", "dev/rules/test_coast_holes.gd"]
-    )
-
-
-def _shards(args: argparse.Namespace, script: str, shards: int) -> List[Tuple[str, bool, str]]:
-    """The rule test in shards side by side (`-- --shard=i/n`, i from 0): a
-    name, whether it passed and the output of each, in order."""
-
-    def one(shard: int) -> Tuple[str, bool, str]:
-        code, output = run(
-            [
-                args.godot,
-                "--headless",
-                "--path",
-                ".",
-                "--script",
-                script,
-                "--",
-                f"--shard={shard}/{shards}",
-            ]
-        )
-        return f"{script}, shard {shard}/{shards}", not godot_failed(code, output), output
-
-    with concurrent.futures.ThreadPoolExecutor(max_workers=shards) as executor:
-        return list(executor.map(one, range(shards)))
-
-
-def _report_shards(results: List[Tuple[str, bool, str]]) -> bool:
-    ok = True
-    for name, passed, output in results:
-        print(f"{'PASS' if passed else 'FAIL'} {name}", flush=True)
-        if not passed:
-            print(output)
-            ok = False
-    return ok
-
-
-# The slow rule tests run in shards side by side: each takes the cores' time
-# of ten to twenty minutes in one piece, and over half an hour while all the
-# other steps share the cores (six, with two threads each), past the timeout.
-GUARD_AND_TAG_SHARDS = 3
-CAVES_SHARDS = 3
-
-
-def guard_and_tag(args: argparse.Namespace) -> bool:
-    # At every place a mission guards or plays tag, a scripted Mira against the
-    # rule alone (no bot, no mission): every shark is chased off in time, she
-    # tags at least once, nobody grinds along the coast.
-    return _report_shards(_shards(args, "dev/rules/test_guard_and_tag.gd", GUARD_AND_TAG_SHARDS))
-
-
-def shy(args: argparse.Namespace) -> bool:
-    # Oki the octopus hides from a dolphin rushing in and gives its errand to
-    # one gliding in, and the bot finishes it.
-    return run_and_show(
-        [args.godot, "--headless", "--path", ".", "--script", "dev/rules/test_oki.gd"]
-    )
-
-
-_TOUCHING_RE = re.compile(r"touching a wall in (\d+) of (\d+) frames")
-
-# As TOUCHING_AT_MOST in dev/rules/test_caves.gd, which checks it unsharded.
-CAVES_TOUCHING_AT_MOST = 0.3
-
-
-def caves(args: argparse.Namespace) -> bool:
-    # Every cave can be found through and swum out of on one breath, its walls
-    # are never passed, and Mira swims under the arches, not through them.
-    # The players who steer anyhow touch a wall less than a third of the time
-    # over all the caves: summed over the shards.
-    results = _shards(args, "dev/rules/test_caves.gd", CAVES_SHARDS)
-    ok = _report_shards(results)
-    touching = 0
-    frames = 0
-    for name, _, output in results:
-        found = _TOUCHING_RE.search(output)
-        if found is None:
-            print(f"{name}: no count of the frames touching a wall")
-            return False
-        touching += int(found.group(1))
-        frames += int(found.group(2))
-    share = touching / max(1, frames)
-    print(f"steering anyhow, touching a wall {share * 100:.0f} % of the time")
-    if share >= CAVES_TOUCHING_AT_MOST:
-        print("FAIL: the players touch the walls too often")
-        ok = False
-    return ok
-
-
-def boats(args: argparse.Namespace) -> bool:
-    # Every boat goes round its route; one under way that hits Mira sends her
-    # to the veterinarian, one at rest or leapt over does not; the bot keeps
-    # out of their way.
-    return run_and_show(
-        [args.godot, "--headless", "--path", ".", "--script", "dev/rules/test_boats.gd"]
-    )
-
-
-def answers(args: argparse.Namespace) -> bool:
-    # A hand held up for five seconds gives the answer on its own side.
-    return run_and_show(
-        [args.godot, "--headless", "--path", ".", "--script", "dev/rules/test_answers.gd"]
-    )
-
-
-def close_catch(args: argparse.Namespace) -> bool:
-    # A fish is caught by coming close, without a superman.
-    return run_and_show(
-        [args.godot, "--headless", "--path", ".", "--script", "dev/rules/test_close_catch.gd"]
-    )
-
-
-def next_up(args: argparse.Namespace) -> bool:
-    # With no mission running, the screen leads to whoever has something for
-    # Mira, or to the fish.
-    return run_and_show(
-        [args.godot, "--headless", "--path", ".", "--script", "dev/rules/test_next_up.gd"]
-    )
-
-
-def weather(args: argparse.Namespace) -> bool:
-    # The day passes in twenty minutes, the bura and the jugo come and go (and
-    # with their missions), a night mission brings the night; the bura pushes
-    # Mira downwind and never onto the land; the time and the weather are saved.
-    return run_and_show(
-        [args.godot, "--headless", "--path", ".", "--script", "dev/rules/test_weather.gd"]
-    )
-
-
-def harbour(args: argparse.Namespace) -> bool:
-    # The people of the harbours remember what Mira does: the fishermen grow
-    # cross and calm down again, fond ones toss her a fish, fond sailors
-    # cheer, the shows by the boats are scored and the best is kept; saved.
-    return run_and_show(
-        [args.godot, "--headless", "--path", ".", "--script", "dev/rules/test_harbour.gd"]
-    )
-
-
-def sounds(args: argparse.Namespace) -> bool:
-    # Every sound file the code names exists, every song is in a mood, every
-    # event the rules raise has an effect or is silent on purpose, and the
-    # beds and the music follow the place, the time and the weather.
-    return run_and_show(
-        [args.godot, "--headless", "--path", ".", "--script", "dev/rules/test_sounds.gd"]
-    )
-
-
-def loading(args: argparse.Namespace) -> bool:
-    # The loading screen shrinks when its frames are dear, the dolphin's pictures
-    # run on without a jump, the land kept on the disk comes back, Esc twice ends.
-    return run_and_show(
-        [args.godot, "--headless", "--path", ".", "--script", "dev/rules/test_loading.gd"]
-    )
-
-
-def fish(args: argparse.Namespace) -> bool:
-    # A hunt leads to fish that can be caught, wherever it starts.
-    return run_and_show(
-        [args.godot, "--headless", "--path", ".", "--script", "dev/rules/test_fish_grounds.gd"]
-    )
-
-
-def translations(args: argparse.Namespace) -> bool:
-    # The template of the texts is what the code and the data say, every .po
-    # parses, is merged and keeps the placeholders and the plural forms
-    # (translations.py check: COMPLETE_LOCALES holds a language to being
-    # complete); the game loads every .po, reads its plurals as gettext does,
-    # and its fonts draw every character (test_translations.gd); every text
-    # of the template, in every language, is seen whole in the boxes it is
-    # drawn in (test_text_fit.gd, by TextFit, by which the Hud draws).
-    ok = run_and_show([sys.executable, "dev/translations/translations.py", "check"])
-    for script in ["dev/rules/test_translations.gd", "dev/rules/test_text_fit.gd"]:
-        code, output = run([args.godot, "--headless", "--path", ".", "--script", script])
-        if godot_failed(code, output):
-            print(output)
-            ok = False
-    return ok
-
-
-# The systems of TODO.md (closer to GTA2), each with its rule test: they
-# react to each other, set off chains, keep scores and lay things to find.
-SYSTEM_TESTS = [
-    "dev/rules/test_reactions.gd",
-    "dev/rules/test_chains.gd",
-    "dev/rules/test_activities.gd",
-    "dev/rules/test_finds.gd",
-    "dev/rules/test_traffic.gd",
-    "dev/rules/test_divers.gd",
-    "dev/rules/test_groups.gd",
-    "dev/rules/test_together.gd",
-    "dev/rules/test_night_and_boosts.gd",
-]
-
-
-def systems(args: argparse.Namespace) -> bool:
-    ok = True
-    for script in SYSTEM_TESTS:
-        ok &= run_and_show([args.godot, "--headless", "--path", ".", "--script", script])
-    return ok
-
-
-# The regions for the check of the stairs, in groups of about the same time.
-STAIRS_REGIONS = ["losinj", "dubrovnik,sibenik,vis", "istria,kornati,korcula"]
-
-
-def stairs(args: argparse.Namespace) -> bool:
-    # All the stairs down into the water stand on the shore (some seconds).
-    known = {path.name for path in (REPO_ROOT / "data" / "regions").iterdir() if path.is_dir()}
-    if set(",".join(STAIRS_REGIONS).split(",")) != known:
-        print(f"STAIRS_REGIONS are not the regions of data/regions: {sorted(known)}")
-        return False
-
-    def one(regions: str) -> Tuple[str, bool, str]:
-        script = "dev/rules/test_stairs.gd"
-        code, output = run(
-            [args.godot, "--headless", "--path", ".", "--script", script, "--"]
-            + [f"--region={regions}"]
-        )
-        return f"stairs of {regions}", code == 0 and "SCRIPT ERROR" not in output, output
-
-    return _parallel(one, STAIRS_REGIONS, len(STAIRS_REGIONS))
-
-
-def players(args: argparse.Namespace) -> bool:
-    # The sessions (saved, opened, changed, deleted; the second dolphin), the
-    # camera panel, which never covers a dolphin, and the two players' own
-    # game (the race, the mission together, the edge of the region).
-    ok = True
-    for script in [
-        "dev/rules/test_sessions.gd",
-        "dev/rules/test_panel_place.gd",
-        "dev/rules/test_two_players.gd",
-    ]:
-        ok &= run_and_show([args.godot, "--headless", "--path", ".", "--script", script])
-    return ok
-
-
-def castaway(args: argparse.Namespace) -> bool:
-    # A child fallen off each sailing boat, at stops all along its route, is
-    # rescued by the bot (the rescue counts only beside the boat).
-    return run_and_show(
-        [args.godot, "--headless", "--path", ".", "--script", "dev/rules/test_castaway.gd"]
-    )
-
-
-def properties(args: argparse.Namespace) -> bool:
-    # Invariants over random play, shrunk when broken; metamorphic relations
-    # of the swimmer (the mirror, half the step).
-    return run_and_show(
-        [args.godot, "--headless", "--path", ".", "--script", "dev/rules/test_properties.gd"]
-    )
-
-
-def homes(args: argparse.Namespace) -> bool:
-    # Who a mission hid goes home after it; who it led to stay lives there.
-    return run_and_show(
-        [args.godot, "--headless", "--path", ".", "--script", "dev/rules/test_homes.gd"]
-    )
-
-
-def invariants(args: argparse.Namespace) -> bool:
-    # The invariants every bot and fuzz run checks at each step
-    # (dev/rules/invariants.gd) hold over random play in every region, and
-    # flag each rule broken on purpose (no bot).
-    return run_and_show(
-        [args.godot, "--headless", "--path", ".", "--script", "dev/rules/test_invariants.gd"]
-    )
-
-
-def checker_mutations(args: argparse.Namespace) -> bool:
-    # The static checker flags the map broken the ways it once was.
-    return run_and_show(
-        [args.godot, "--headless", "--path", ".", "--script", "dev/missions/test_checker.gd"]
-    )
-
-
-def mission_check(args: argparse.Namespace) -> bool:
-    # The static checker of the missions (minutes): references, ways by water,
-    # widths, the time estimate, the chain; in shards side by side (shard n of
-    # n: what is of the whole catalog, the chain and the places).
-    shards = max(1, args.jobs - 1)
-
-    def one(shard: int) -> Tuple[str, bool, str]:
-        code, output = run(
-            [
-                args.godot,
-                "--headless",
-                "--path",
-                ".",
-                "--script",
-                "dev/missions/check_missions.gd",
-                "--",
-                f"--shard={shard}/{shards}",
-            ]
-        )
-        return f"missions checked, shard {shard}/{shards}", not godot_failed(code, output), output
-
-    return _parallel(one, list(range(shards + 1)), shards + 1)
-
-
-def write_spots(args: argparse.Namespace) -> bool:
-    # The whole checker in one run, which writes the spots to fuzz (one spot
-    # of each kind at each place, over all the missions).
-    return run_and_show(
-        [
-            args.godot,
-            "--headless",
-            "--path",
-            ".",
-            "--script",
-            "dev/missions/check_missions.gd",
-            "--",
-            f"--spots={SPOTS}",
-        ]
-    )
-
-
-def mission_setups(args: argparse.Namespace) -> bool:
-    # The world play_mission.gd --built makes for each mission offers it at
-    # once (seconds, no simulating): else the bot runs would only say "not
-    # offered" after half an hour. The same for the worlds in which the parts
-    # of the story begin (the step missions).
-    ok = True
-    for script, more in [
-        ("dev/missions/play_mission.gd", []),
-        ("dev/missions/play_missions.gd", [f"--parts={STORY_PARTS}"]),
-    ]:
-        ok &= run_and_show(
-            [
-                args.godot,
-                "--headless",
-                "--path",
-                ".",
-                "--script",
-                script,
-                "--",
-                "--setup-only",
-                *more,
-            ]
-        )
-    return ok
-
-
-def mission_spots(args: argparse.Namespace) -> bool:
-    # Directed fuzzing (minutes): the bot through each risky spot the checker
-    # found (dev/missions/fuzz_spots.gd), in shards side by side.
-    # (The spots of the missions as they are now: the checker takes seconds.)
-    if not write_spots(args):
-        return False
-    shards = max(1, args.jobs)
-
-    def one(shard: int) -> Tuple[str, bool, str]:
-        code, output = run(
-            [
-                args.godot,
-                "--headless",
-                "--path",
-                ".",
-                "--script",
-                "dev/missions/fuzz_spots.gd",
-                "--",
-                f"--spots={SPOTS}",
-                f"--shard={shard}/{shards}",
-            ],
-            3600,
-        )
-        print(output, flush=True)
-        return f"spots, shard {shard}/{shards}", not godot_failed(code, output), ""
-
-    return _parallel(one, list(range(shards)), shards)
-
-
-# The story is played in this many independent parts side by side (about eight
-# story missions each): the whole of it is over ten hours of the game, for
-# which one program took far longer than any timeout, on one core of twelve.
-STORY_PARTS = 10
-# A part stops by itself after 9000 s of the game, or 12,400 s for the bot with
-# few strokes (play_missions.gd, LONGEST_CHAPTER): up to 186,000 steps, at about
-# 0.04 s each on a slow, busy computer, and 0.12 s on 2026-12-30.
-STORY_PART_TIMEOUT = 6 * 3600.0
-
-
-def missions(args: argparse.Namespace) -> bool:
-    # A bot plays every story mission, with the errands between, for each pace
-    # of supermans (DESIGN.md, section 16); and both ways through the choices
-    # (MISSIONS.md: it answers always the first, or always the second). In
-    # parts, each from a built world on to the first mission of the next part
-    # (play_missions.gd says what a part does not see).
-    # The runs with every errand (--every) are not here yet: the bot does not
-    # finish all the errands in time (see dev/missions/play_missions.gd).
-    paths = [("few", "first"), ("typical", "first"), ("many", "first"), ("typical", "second")]
-    # (Path by path: the first ones to fail show soon.)
-    runs = [(pace, choices, part) for pace, choices in paths for part in range(STORY_PARTS)]
-
-    def one(run_args: Tuple[str, str, int]) -> Tuple[str, bool, str]:
-        pace, choices, part = run_args
-        code, output = run(
-            [
-                args.godot,
-                "--headless",
-                "--path",
-                ".",
-                "--script",
-                "dev/missions/play_missions.gd",
-                "--",
-                f"--pace={pace}",
-                f"--choices={choices}",
-                f"--part={part}/{STORY_PARTS}",
-            ],
-            STORY_PART_TIMEOUT,
-        )
-        name = f"missions, pace {pace}, choices {choices}, part {part}/{STORY_PARTS}"
-        return name, not godot_failed(code, output), output
-
-    return _parallel(one, runs, args.jobs)
-
-
-def _parallel(one: Callable, items: List, jobs: int) -> bool:
-    ok = True
-    with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as executor:
-        for item, passed, output in executor.map(one, items):
-            print(f"{'PASS' if passed else 'FAIL'} {item}", flush=True)
-            if not passed:
-                print(output)
-                ok = False
-    return ok
-
-
-# In the order they run: the fast ones first, so a typo fails in seconds.
-STEPS: Dict[str, Callable[[argparse.Namespace], bool]] = {
-    "format": format_code,
-    "lint": lint,
-    "lfs": lfs,
-    "assets": assets,
-    "build": build,
-    "vision": vision,
-    "import": godot_import,
-    "check_scripts": check_scripts,
-    "smoke_scenes": smoke_scenes,
-    "coast": coast,
-    "coast_holes": coast_holes,
-    "stairs": stairs,
-    "guard_and_tag": guard_and_tag,
-    "shy": shy,
-    "caves": caves,
-    "boats": boats,
-    "answers": answers,
-    "close_catch": close_catch,
-    "next_up": next_up,
-    "weather": weather,
-    "harbour": harbour,
-    "sounds": sounds,
-    "loading": loading,
-    "fish": fish,
-    "translations": translations,
-    "systems": systems,
-    "players": players,
-    "castaway": castaway,
-    "homes": homes,
-    "invariants": invariants,
-    "properties": properties,
-    "checker_mutations": checker_mutations,
-    "mission_check": mission_check,
-    "mission_setups": mission_setups,
-    "mission_spots": mission_spots,
-    "missions": missions,
-}
-
-# While prototyping: only the formatting, lint and typing, to iterate fast (section 1).
-PROTOTYPE_STEPS = [
-    "format",
-    "lint",
-    "build",
-    "vision",
-    "check_scripts",
-    "stairs",
-    "translations",
-    "checker_mutations",
-    "mission_check",
-    "mission_setups",
-]
-
-# The steps which --overwrite fixes; every other step only checks.
-OVERWRITABLE = {"format"}
-
-# These run first, one after the other, and stop the run at the first failure:
-# a typo fails in seconds. Every step after them runs side by side.
-GATES = ["format", "lint", "lfs", "assets", "build", "import", "check_scripts"]
+def keep_built() -> None:
+    BUILT.parent.mkdir(parents=True, exist_ok=True)
+    now = [of_the_sources(), GAME_DLL.stat().st_mtime, VISION_DLL.stat().st_mtime]
+    BUILT.write_text(json.dumps(now), encoding="utf-8")
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--overwrite",
-        action="store_true",
-        help="Apply the auto-fixes (formatting) instead of only checking.",
-    )
-    parser.add_argument(
-        "--prototype", action="store_true", help="Run only the formatting, lint and typing."
-    )
-    parser.add_argument(
-        "--select", nargs="+", choices=list(STEPS), default=None, help="Run only these steps."
-    )
-    parser.add_argument(
-        "--skip", nargs="+", choices=list(STEPS), default=[], help="Skip these steps."
-    )
+    parser.add_argument("--only", nargs="+", default=[], help="Only what has such a word in it.")
+    parser.add_argument("--overwrite", action="store_true", help="Format everything before.")
+    cores = max(1, (os.cpu_count() or 2) * 3 // 4)
+    parser.add_argument("--jobs", type=int, default=cores, help="So many programs at once.")
+    parser.add_argument("--limit", type=float, default=60.0, help="Seconds, at most.")
+    parser.add_argument("--shuffle", type=int, default=None, help="In an order by this seed.")
     parser.add_argument("--godot", default=os.environ.get("GODOT", "godot"))
-    parser.add_argument("--jobs", type=int, default=os.cpu_count() or 2)
     args = parser.parse_args()
-    global _SLOTS
-    _SLOTS = threading.BoundedSemaphore(max(1, args.jobs))
-    selected = args.select or (PROTOTYPE_STEPS if args.prototype else list(STEPS))
-    # Always in the order of STEPS, whatever the order on the command line.
-    names = [s for s in STEPS if s in selected and s not in args.skip]
-    for name in [s for s in names if s in GATES]:
-        print(f"=== {name}", flush=True)
-        if not STEPS[name](args):
-            fix = " Run again with --overwrite to fix it." if name in OVERWRITABLE else ""
-            print(f"The step {name} failed.{fix}", file=sys.stderr)
-            return 1
-    rest = [s for s in names if s not in GATES]
-    if not rest:
-        return 0
-    output = _StepOutput(sys.stdout)
-    sys.stdout = output
+    if shutil.which(args.godot) is None:
+        print(f"No Godot at {args.godot}: set GODOT, or give --godot", file=sys.stderr)
+        return 1
+    if hasattr(os, "nice"):
+        os.nice(19)  # (The game may be open: the tests keep out of its way.)
+    passed = Passed()
+    if args.overwrite and not overwrite(passed):
+        return 1
 
-    def one(name: str) -> Tuple[str, bool, str]:
-        output.local.buffer = io.StringIO()
-        started = time.monotonic()
-        try:
-            passed = STEPS[name](args)
-        except Exception as error:  # (A timeout, say: the other steps go on.)
-            print(f"{type(error).__name__}: {error}")
-            passed = False
-        text = output.local.buffer.getvalue()
-        output.local.buffer = None
-        return f"{name} ({time.monotonic() - started:.0f} s)", passed, text
+    def wanted(name: str) -> bool:
+        return not args.only or any(word in name for word in args.only)
 
-    failed = []
-    # (A thread per step: they wait for a slot only to start a program.)
-    with concurrent.futures.ThreadPoolExecutor(max_workers=len(rest)) as executor:
-        for done in concurrent.futures.as_completed(
-            {executor.submit(one, name): name for name in rest}
-        ):
-            label, passed, text = done.result()
-            print(f"=== {label}: {'PASS' if passed else 'FAIL'}", flush=True)
-            if not passed:
-                print(text, flush=True)
-                failed.append(label)
-    sys.stdout = output.real
-    for label in failed:
-        print(f"The step {label} failed.", file=sys.stderr)
-    return 1 if failed else 0
+    run = Run(args.limit, args.jobs)
+    before: Dict[str, float] = {}
+    if TIMES.exists():
+        before = json.loads(TIMES.read_text(encoding="utf-8"))
+    # The longest first, so that no core waits for a long one at the end.
+    run.queue = [line for line in TESTS if wanted(line)]
+    run.queue.sort(key=lambda line: -before.get(line, 1000.0))
+    if args.shuffle is not None:
+        import random
 
+        random.Random(args.shuffle).shuffle(run.queue)
+    asked = list(run.queue)
+
+    timer = threading.Timer(args.limit, run.stop)
+    timer.daemon = True
+    timer.start()
+    try:
+        built = True
+        if is_stale():
+            # (No compiler server: it would stay, on every core at full priority.)
+            # (Not incremental: that goes by the time of the files, see is_stale.)
+            build = ["dotnet", "build", SOLUTION, "--nologo", "--no-incremental"]
+            build += ["-p:UseSharedCompilation=false", "-nodeReuse:false"]
+            built = command(run, "build", build)
+            if built:
+                keep_built()
+        if built and not passed.has("import", imported()):
+            cmd = [args.godot, "--headless", "--path", ".", "--import"]
+            built = command(run, "import", cmd, godot=True)
+            if built:
+                passed.add("import", imported())
+        if built:
+            chores = file_checks(run, passed, wanted)
+            if wanted("texts"):
+                texts = [sys.executable, "dev/translations/translations.py", "check"]
+                chores.append(("texts", lambda: command(run, "texts", texts)))
+            if wanted("vision"):
+                chores.append(
+                    ("vision", lambda: command(run, "vision", ["dotnet", str(VISION_DLL)]))
+                )
+            for scene in SMOKE_SCENES:
+                if wanted(scene):
+                    chores.append((scene, lambda scene=scene: smoke(run, args.godot, scene)))
+            # (The scenes first: they take the longest, on whatever computer.)
+            chores.sort(
+                key=lambda chore: (chore[0] not in SMOKE_SCENES, -before.get(chore[0], 1000.0))
+            )
+            asked += [name for name, _ in chores]
+            share_out(run, args.godot, args.jobs, chores)
+    finally:
+        timer.cancel()
+        run.stop()
+        shutil.rmtree(run.data, ignore_errors=True)
+        passed.save()
+
+    walls = [m for o in run.outcomes for m in [TOUCHING_RE.search(o.output)] if m]
+    if walls and not args.only:
+        # (Over all the caves: each shard has only some of them.)
+        share = sum(int(m.group(1)) for m in walls) / max(1, sum(int(m.group(2)) for m in walls))
+        verdict = "PASS" if share < CAVES_TOUCHING_AT_MOST else "FAIL"
+        said = f"FAIL: the players touch the walls {share:.0%} of the time"
+        run.report("the caves are wide enough", verdict, 0.0, said)
+
+    # What never began is not passed either.
+    told = {outcome.name for outcome in run.outcomes}
+    for name in asked:
+        if name not in told:
+            run.report(name, "NOT FINISHED", 0.0)
+    return summary(run, before)
+
+
+def smoke(run: Run, godot: str, scene: str) -> bool:
+    """A scene really runs and draws, without an error."""
+    cmd = [godot, "--headless", "--fixed-fps", "30", "--path", ".", "--quit-after"]
+    cmd += [str(SMOKE_FRAMES), f"res://{scene}", "--", "--no-camera"]
+    # (The land made for a region is kept there by the game, under a hash of what
+    # it is made from: LandStore.)
+    data = CACHE / "smoke"
+    data.mkdir(parents=True, exist_ok=True)
+    return command(run, scene, cmd, godot=True, data=str(data))
+
+
+def share_out(run: Run, godot: str, jobs: int, chores: List[Chore]) -> None:
+    """Never more programs at once than `jobs`: some run hosts of the rule tests
+    from the start, the others the chores first, and then a host if there is
+    enough left to do."""
+    hosts = jobs if not chores else max(1, jobs - min(len(chores), max(1, jobs // 3)))
+    hosts = min(hosts, len(run.queue))
+
+    def work(number: int) -> None:
+        while number >= hosts:
+            with run.lock:
+                chore = chores.pop(0) if chores else None
+            if chore is None or run.is_over():
+                break
+            chore[1]()
+        # (A host takes ten seconds to start.)
+        if number < hosts or len(run.queue) > 2 * jobs:
+            if run.queue and not run.is_over():
+                host(run, godot, number)
+
+    threads = [threading.Thread(target=work, args=(k,)) for k in range(max(jobs, 1))]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join()
+
+
+def summary(run: Run, before: Dict[str, float]) -> int:
+    took = time.monotonic() - run.started
+    print("\nThe slowest:")
+    for outcome in sorted(run.outcomes, key=lambda o: -o.seconds)[:10]:
+        print(f"  {outcome.seconds:5.1f} s  {outcome.name}")
+    for loaded in run.loaded:
+        print(f"A host started: {loaded}")
+    # (Kept for the order of the next run; not those cut off.)
+    before.update({o.name: round(o.seconds, 2) for o in run.outcomes if o.verdict == "PASS"})
+    CACHE.mkdir(parents=True, exist_ok=True)
+    TIMES.write_text(json.dumps(before, indent=1, sort_keys=True), encoding="utf-8")
+    bad = [outcome for outcome in run.outcomes if outcome.verdict != "PASS"]
+    for outcome in bad:
+        print(f"{outcome.verdict}: {outcome.name}")
+    print(
+        f"{len(run.outcomes) - len(bad)} of {len(run.outcomes)} parts passed in {took:.1f} s"
+        f" by {run.jobs} programs at once."
+    )
+    if any(outcome.verdict == "NOT FINISHED" for outcome in bad):
+        print(
+            "Not all was done in time. After a change of the coasts, of region.gd, of"
+            " text_fit.gd,\nof an asset or of the C#, much is made anew once: run it with"
+            " --limit 300 then."
+        )
+    return 1 if bad or not run.outcomes else 0
+
+
+TESTS = rule_tests()
 
 if __name__ == "__main__":
     sys.exit(main())

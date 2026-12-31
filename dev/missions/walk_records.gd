@@ -1,7 +1,7 @@
 extends RefCounted
 
 ## The records of the static checker (check_missions.gd, mission_walk.gd,
-## step_checks.gd, hunger_walk.gd, fuzz_spots.gd), as classes rather than
+## step_checks.gd, hunger_walk.gd), as classes rather than
 ## dictionaries: a field misspelt or of the wrong type is an error when the
 ## script loads, not a null at run time. Only what really is a map (an id to
 ## somebody, a feature to its amount) stays a Dictionary.
@@ -126,10 +126,8 @@ class Walk:
     var features := {"intercept": 1.0}
     ## The seconds the bura's push adds.
     var bura_s := 0.0
-    ## The step being walked, and where Mira was when it began (fuzz_spots.gd
-    ## replays it from there).
+    ## The step being walked.
     var index := 0
-    var step_at := Vector2.INF
     ## The narrowest water (to the coast) of the step's legs swum with others.
     var narrowest := INF
     ## Whether the time being spent is a game of tag (no hunting).
@@ -160,10 +158,10 @@ class Walk:
         return MiraPace.of(maxf(1.0, Experience.speed_at(level)))
 
 
-## A risky spot for fuzz_spots.gd: a leg tighter than who swims it needs
-## (kind "mira", "companions", "towed", "gathered", "shoal"), a leg only
-## through water narrower than the bot's ways ("narrow_" + kind), or the
-## entry into a cave ("cave").
+## A risky spot, swum through by a mini-bot (check_missions.gd): a leg tighter
+## than who swims it needs (kind "mira", "companions", "towed", "gathered",
+## "shoal"), a leg only through water narrower than the game's ways ("narrow_"
+## + kind), or the entry into a cave ("cave").
 class Spot:
     var kind := ""
     var mission := ""
@@ -178,55 +176,6 @@ class Spot:
     var way := PackedVector2Array()
     var width := 0.0
     var need := 0.0
-    ## Where Mira was when the step began (INF if a file of spots lacks it).
-    var step_at := Vector2.INF
 
     func is_cave() -> bool:
         return kind == "cave"
-
-    ## As JSON, as check_missions.gd writes it with `--spots=`.
-    func to_json() -> Dictionary:
-        var result := {
-            "kind": kind,
-            "mission": mission,
-            "pick": pick,
-            "step": step,
-            "region": region,
-            "at": _pair(at),
-        }
-        if is_cave():
-            result["out"] = _pair(out)
-        else:
-            var points := []
-            for point in way:
-                points.append([snappedf(point.x, 0.1), snappedf(point.y, 0.1)])
-            result["way"] = points
-            result["width"] = width
-            result["need"] = need
-        result["step_at"] = _pair(step_at)
-        return result
-
-    static func from_json(value: Dictionary) -> Spot:
-        var spot := Spot.new()
-        spot.kind = str(value["kind"])
-        spot.mission = str(value["mission"])
-        spot.pick = int(value["pick"])
-        spot.step = int(value["step"])
-        spot.region = str(value["region"])
-        spot.at = _vector(value["at"])
-        if spot.is_cave():
-            spot.out = _vector(value["out"])
-        else:
-            for point: Array in value["way"]:
-                spot.way.append(_vector(point))
-            spot.width = float(value["width"])
-            spot.need = float(value["need"])
-        if value.has("step_at"):
-            spot.step_at = _vector(value["step_at"])
-        return spot
-
-    static func _pair(point: Vector2) -> Array:
-        return [point.x, point.y]
-
-    static func _vector(pair: Array) -> Vector2:
-        return Vector2(float(pair[0]), float(pair[1]))
