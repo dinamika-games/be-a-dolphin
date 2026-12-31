@@ -1665,6 +1665,10 @@ msgstr "Держи руку поднятой, пока карточка не з�
 msgid "To swim on, lift a hand and keep it up."
 msgstr "Чтобы плыть дальше, подними руку и держи её."
 
+#: scenes/sea/journey_view.gd scenes/start/start.gd
+msgid "Diving in..."
+msgstr "Ныряем..."
+
 #. the words at the two ends of a slider that changes how the player's dolphin looks
 #: scenes/start/dolphin_maker.gd
 msgid "Dark"
@@ -1863,8 +1867,8 @@ msgstr "Теперь сардин снова мало, и каждая стая 
 
 #. the story of the dolphins, one line with each picture, told while the sea loads
 #: scenes/start/loading_cover.gd
-msgid "Can a young dolphin bring the three pods together again?"
-msgstr "Сможет ли молодой дельфин снова собрать три стаи вместе?"
+msgid "Can {mira} bring the three pods together again?"
+msgstr "Сможет ли {mira} снова собрать три стаи вместе?"
 
 #: scenes/start/start.gd
 msgid "Be a Dolphin"
@@ -1913,10 +1917,6 @@ msgstr "Новое путешествие"
 #: scenes/start/start.gd
 msgid "Level {level} · {day}. {month}. {year}"
 msgstr "Уровень {level} · {day}.{month}.{year}"
-
-#: scenes/start/start.gd
-msgid "Diving in..."
-msgstr "Ныряем..."
 
 #: scenes/start/start.gd
 msgid "Two players: what do you play?"

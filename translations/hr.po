@@ -1665,6 +1665,10 @@ msgstr "Drži ruku gore dok se kartica ne napuni."
 msgid "To swim on, lift a hand and keep it up."
 msgstr "Za dalje plivanje podigni ruku i drži je gore."
 
+#: scenes/sea/journey_view.gd scenes/start/start.gd
+msgid "Diving in..."
+msgstr "Uranjamo..."
+
 #. the words at the two ends of a slider that changes how the player's dolphin looks
 #: scenes/start/dolphin_maker.gd
 msgid "Dark"
@@ -1863,8 +1867,8 @@ msgstr "Sada je srdela opet malo, i svako jato govori da mu druga uzimaju ribu."
 
 #. the story of the dolphins, one line with each picture, told while the sea loads
 #: scenes/start/loading_cover.gd
-msgid "Can a young dolphin bring the three pods together again?"
-msgstr "Može li mladi dupin opet spojiti tri jata?"
+msgid "Can {mira} bring the three pods together again?"
+msgstr "Može li {mira} opet spojiti tri jata?"
 
 #: scenes/start/start.gd
 msgid "Be a Dolphin"
@@ -1913,10 +1917,6 @@ msgstr "Novo putovanje"
 #: scenes/start/start.gd
 msgid "Level {level} · {day}. {month}. {year}"
 msgstr "Nivo {level} · {day}. {month}. {year}."
-
-#: scenes/start/start.gd
-msgid "Diving in..."
-msgstr "Uranjamo..."
 
 #: scenes/start/start.gd
 msgid "Two players: what do you play?"

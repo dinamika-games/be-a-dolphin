@@ -1661,6 +1661,10 @@ msgstr "कार्ड भरने तक हाथ ऊपर रखो।"
 msgid "To swim on, lift a hand and keep it up."
 msgstr "आगे तैरने के लिए एक हाथ उठाओ और उसे ऊपर ही रखो।"
 
+#: scenes/sea/journey_view.gd scenes/start/start.gd
+msgid "Diving in..."
+msgstr "गोता लगा रहे हैं..."
+
 #. the words at the two ends of a slider that changes how the player's dolphin looks
 #: scenes/start/dolphin_maker.gd
 msgid "Dark"
@@ -1859,8 +1863,8 @@ msgstr "अब सार्डीन फिर कम हैं, और हर �
 
 #. the story of the dolphins, one line with each picture, told while the sea loads
 #: scenes/start/loading_cover.gd
-msgid "Can a young dolphin bring the three pods together again?"
-msgstr "क्या एक छोटी डॉल्फ़िन तीनों झुंडों को फिर से मिला सकती है?"
+msgid "Can {mira} bring the three pods together again?"
+msgstr "क्या {mira} तीनों झुंडों को फिर से मिला {mira|सकता|सकती} है?"
 
 #: scenes/start/start.gd
 msgid "Be a Dolphin"
@@ -1909,10 +1913,6 @@ msgstr "नया सफ़र"
 #: scenes/start/start.gd
 msgid "Level {level} · {day}. {month}. {year}"
 msgstr "लेवल {level} · {day}. {month}. {year}"
-
-#: scenes/start/start.gd
-msgid "Diving in..."
-msgstr "गोता लगा रहे हैं..."
 
 #: scenes/start/start.gd
 msgid "Two players: what do you play?"

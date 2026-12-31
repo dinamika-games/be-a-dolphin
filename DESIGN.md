@@ -391,7 +391,7 @@ What follows holds for the two players' game as it held for the voyages of two b
 4. **The free space and the set-up**: a picture of the mat, the camera on the floor, and the player lying with elbows out; the game checks that it sees the head and both hands.
 5. **The warm-up** (1 min): "the dolphin wakes up": on hands and knees, round and hollow the back slowly (cat and cow), then lie down.
 6. **How to Play**: an animation without words: the child lies down, moves the head up and down, and the dolphin swims; lifts the left hand to the head, and the dolphin banks right; lifts the head over the swim line near a fish, and the dolphin catches it.
-7. **The sea**, with the pod's book and the map one button away. While it is made, **the loading screen** shows a dolphin that swims across the waves and leaps, a row of bubbles that fill, and what is being made. In its upper half, the story of the three pods (section 3) goes by in six pictures with a line each, a few at each loading, going on at the next where it stopped.
+7. **The sea**, with the pod's book and the map one button away. While it is made, **the loading screen** shows a dolphin that swims across the waves and leaps, a row of bubbles that fill, and what is being made. At the first loading of a voyage, the story of the three pods (section 3) is told in its upper half, in six pictures with a line each, the last of which names the player's dolphin; the screen stays until the story is told, and the bubbles fill evenly with it. Every other loading only says "Diving in...".
 8. **The cool-down** at the end of a session: "the sleeping dolphin" (the child's pose, kneeling with the arms forward, for 30 s), with calm music.
 
 ### The view at sea

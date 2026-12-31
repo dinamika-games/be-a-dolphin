@@ -1677,6 +1677,10 @@ msgstr "{you|أبقِ|أبقي} {you|يدك|يدكِ} مرفوعة حتى تمت
 msgid "To swim on, lift a hand and keep it up."
 msgstr "لمتابعة السباحة، {you|ارفع يدك وأبقِها|ارفعي يدكِ وأبقيها|ارفعا يدًا وأبقياها} مرفوعة."
 
+#: scenes/sea/journey_view.gd scenes/start/start.gd
+msgid "Diving in..."
+msgstr "نغوص الآن..."
+
 #. the words at the two ends of a slider that changes how the player's dolphin looks
 #: scenes/start/dolphin_maker.gd
 msgid "Dark"
@@ -1875,8 +1879,8 @@ msgstr "والآن السردين قليل من جديد، وكل سرب يقو�
 
 #. the story of the dolphins, one line with each picture, told while the sea loads
 #: scenes/start/loading_cover.gd
-msgid "Can a young dolphin bring the three pods together again?"
-msgstr "هل يستطيع دلفين صغير أن يجمع الأسراب الثلاثة من جديد؟"
+msgid "Can {mira} bring the three pods together again?"
+msgstr "هل {mira|يستطيع|تستطيع} {mira} أن {mira|يجمع|تجمع} الأسراب الثلاثة من جديد؟"
 
 #: scenes/start/start.gd
 msgid "Be a Dolphin"
@@ -1925,10 +1929,6 @@ msgstr "رحلة جديدة"
 #: scenes/start/start.gd
 msgid "Level {level} · {day}. {month}. {year}"
 msgstr "المستوى {level} · {day}. {month}. {year}"
-
-#: scenes/start/start.gd
-msgid "Diving in..."
-msgstr "نغوص الآن..."
 
 #: scenes/start/start.gd
 msgid "Two players: what do you play?"

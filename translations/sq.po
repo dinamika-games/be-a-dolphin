@@ -1661,6 +1661,10 @@ msgstr "Mbaje dorën lart derisa karta të mbushet."
 msgid "To swim on, lift a hand and keep it up."
 msgstr "Për të vazhduar notin, ngri një dorë dhe mbaje lart."
 
+#: scenes/sea/journey_view.gd scenes/start/start.gd
+msgid "Diving in..."
+msgstr "Po zhytemi..."
+
 #. the words at the two ends of a slider that changes how the player's dolphin looks
 #: scenes/start/dolphin_maker.gd
 msgid "Dark"
@@ -1859,8 +1863,8 @@ msgstr "Tani sardelet janë përsëri të pakta, dhe secila tufë thotë se të 
 
 #. the story of the dolphins, one line with each picture, told while the sea loads
 #: scenes/start/loading_cover.gd
-msgid "Can a young dolphin bring the three pods together again?"
-msgstr "A mundet një delfin i ri t'i bashkojë përsëri tri tufat?"
+msgid "Can {mira} bring the three pods together again?"
+msgstr "A mundet {mira} t'i bashkojë përsëri tri tufat?"
 
 #: scenes/start/start.gd
 msgid "Be a Dolphin"
@@ -1909,10 +1913,6 @@ msgstr "Udhëtim i ri"
 #: scenes/start/start.gd
 msgid "Level {level} · {day}. {month}. {year}"
 msgstr "Niveli {level} · {day}.{month}.{year}"
-
-#: scenes/start/start.gd
-msgid "Diving in..."
-msgstr "Po zhytemi..."
 
 #: scenes/start/start.gd
 msgid "Two players: what do you play?"

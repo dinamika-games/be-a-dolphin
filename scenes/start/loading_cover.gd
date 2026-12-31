@@ -9,8 +9,11 @@ extends CanvasLayer
 ## sea is made (loading_pearls.gdshader), with a small text beside them of what
 ## is being made (`stage`).
 ##
-## In the upper half, the story of the three pods goes by in pictures with a line
-## each (STORY), a few at each loading, going on at the next where it stopped.
+## At the first loading of a voyage, the story of the three pods is told in the
+## upper half, in pictures with a line each (STORY), the last of which names the
+## player's dolphin. The screen stays until the story is told to its end: a sea
+## made sooner waits, standing still (`_hold`), and the bubbles fill with the
+## story, as many with each picture.
 ##
 ## The dolphin is the 3D one of the game in pictures (DOLPHIN_SHEET).
 ##
@@ -107,18 +110,20 @@ const STORY := [
     "While they fought, little Mali swam into a fishing net. He never came home.",
     "The pod broke in three: one in the bays, one by the cliffs, one far out in the open sea.",
     "Now the sardines are few again, and each pod says the others take its fish.",
-    "Can a young dolphin bring the three pods together again?",
+    "Can {mira} bring the three pods together again?",
 ]
 const STORY_PICTURES := "res://assets/sprites/story/story_%d.png"
-## Each stays this long (seconds) and comes and goes in this long.
+## Each stays this long (seconds; longer, all alike, where the sea took longer to
+## make last time), and comes and goes in this long.
 const STORY_TIME := 7.0
 const STORY_FADE := 0.6
 ## The picture (16:9) and the line beside it, or alone (pixels): clear of the
-## dolphin's leap in the middle.
+## dolphin's leap in the middle. Without the story, the word stands there.
 const STORY_PICTURE := Rect2(70.0, 40.0, 640.0, 360.0)
 const STORY_LINE := Rect2(760.0, 130.0, 1090.0, 180.0)
 const STORY_LINE_ALONE := Rect2(260.0, 130.0, 1400.0, 180.0)
 const STORY_FONT := 40
+const WORD_ALONE := Rect2(260.0, 110.0, 1400.0, 120.0)
 ## The surface of the water, and the depth the dolphin swims at (pixels).
 const SURFACE := 560.0
 const SWIM_DEPTH := 720.0
@@ -205,21 +210,27 @@ var _pearls := ShaderMaterial.new()
 var _waves := ShaderMaterial.new()
 ## The texts of the stages (each drawn once, beforehand, and shown by its scale).
 var _stages := {}
-## The parts of the story (Node2D), and which was the first at this loading.
+## The parts of the story (Node2D; none: it is not told), and how long each stays.
 var _story: Array[Node2D] = []
-var _story_from := 0
+var _part_time := STORY_TIME
+## How long the new scene took to make (seconds), once it is made.
+var _made_in := -1.0
+## The scene that waits for the end of the story, and how it was before.
+var _held_scene: Node = null
+var _held_mode := Node.PROCESS_MODE_INHERIT
+var _held_drawing := SubViewport.UPDATE_ALWAYS
 
 
 ## Cover the screen with `text` while a new scene is made: the sea of the
 ## region `key` (to know how much there is to make, from the last time; ""
-## neither knows nor remembers).
-static func open(tree: SceneTree, text: String, key: String) -> LoadingCover:
+## neither knows nor remembers). With `story`, the story is told, all of it.
+static func open(tree: SceneTree, text: String, key: String, story: bool = false) -> LoadingCover:
     if _shown != null:
         _shown.queue_free()
     var cover := LoadingCover.new()
     cover._key = key
     cover._from = tree.current_scene
-    cover._build(text)
+    cover._build(text, story)
     tree.root.add_child(cover)
     tree.node_added.connect(cover._on_node_added)
     _shown = cover
@@ -437,6 +448,7 @@ func _ready() -> void:
         var settings := ConfigFile.new()
         settings.load(Languages.settings_path)
         _expected = float(settings.get_value(SETTINGS_SECTION, _key, 0.0))
+    _part_time = maxf(STORY_TIME, _expected / STORY.size())
     # While the main thread makes the sea, the frames are drawn by hand: no
     # waiting for the screen between them, and nothing of the 3D drawn under
     # the cover (it is made, not yet seen).
@@ -456,7 +468,13 @@ func _process(delta: float) -> void:
     if _fading < 0.0:
         var scene := get_tree().current_scene
         if scene != null and scene != _from and (scene is not Sea or (scene as Sea).is_made):
-            _done()
+            var seconds := (Time.get_ticks_msec() - _started) / 1000.0
+            if _made_in < 0.0:
+                _made_in = seconds
+            if is_told(seconds):
+                _done()
+            elif _held_scene == null:
+                _hold(scene)
         return
     _fading += delta
     for child in get_children():
@@ -464,6 +482,31 @@ func _process(delta: float) -> void:
             (child as CanvasItem).modulate.a = 1.0 - clampf(_fading / FADE, 0.0, 1.0)
     if _fading >= FADE:
         queue_free()
+
+
+## Whether the story is told to its end `seconds` after the start (or is not told).
+func is_told(seconds: float) -> bool:
+    return _story.is_empty() or seconds >= _part_time * STORY.size()
+
+
+## The new scene is made before the story is told: it stands still, and nothing of
+## it is drawn under the cover, until `_release`.
+func _hold(scene: Node) -> void:
+    _held_scene = scene
+    _held_mode = scene.process_mode
+    scene.process_mode = Node.PROCESS_MODE_DISABLED
+    if scene is Sea:
+        var view := (scene as Sea).view
+        _held_drawing = view.render_target_update_mode
+        view.render_target_update_mode = SubViewport.UPDATE_DISABLED
+
+
+func _release() -> void:
+    if is_instance_valid(_held_scene):
+        _held_scene.process_mode = _held_mode
+        if _held_scene is Sea:
+            (_held_scene as Sea).view.render_target_update_mode = _held_drawing
+    _held_scene = null
 
 
 ## Move on by `step` in one of the game's own frames. Between two crossings the
@@ -485,7 +528,7 @@ func _swim_on(step: float) -> void:
     else:
         _away = 0.0
         _swum = next
-    _move(_started + roundi(_swum * 1000.0))
+    _move(_started + roundi(_swum * 1000.0), Time.get_ticks_msec())
 
 
 ## One of the game's own frames: draw smaller only if they cannot keep up with
@@ -532,6 +575,7 @@ func _draw_at(level: int) -> void:
 func _exit_tree() -> void:
     if _shown == self:
         _shown = null
+    _release()
     _let_go()
 
 
@@ -553,26 +597,27 @@ func _let_go() -> void:
 func _done() -> void:
     _log_stage("")
     _shown = null
+    _release()
     _let_go()
     if _level != DrawnSize.remembered("loading"):
         DrawnSize.remember("loading", _level)
     if _key != "":
         var settings := ConfigFile.new()
         settings.load(Languages.settings_path)
-        var seconds := (Time.get_ticks_msec() - _started) / 1000.0
-        settings.set_value(SETTINGS_SECTION, _key, seconds)
-        # The story goes on next time after the last part seen to its end.
-        settings.set_value(SETTINGS_SECTION, "story", _part_at(seconds))
+        # (Without the wait for the end of the story.)
+        settings.set_value(SETTINGS_SECTION, _key, _made_in)
         settings.save(Languages.settings_path)
     _fading = 0.0
 
 
-## How much of the scene is made (0 to 1): the time against the last time's
-## (never quite all until it is done), or a guess the first time.
-func progress() -> float:
+## How much of the scene is made (0 to 1) `seconds` after the start: the time
+## against the last time's (never quite all until it is done), or a guess the first
+## time; with the story, how much of it is told.
+func progress(seconds: float) -> float:
     if _fading >= 0.0:
         return 1.0
-    var seconds := (Time.get_ticks_msec() - _started) / 1000.0
+    if not _story.is_empty():
+        return minf(seconds / (_part_time * STORY.size()), 0.97)
     if _expected <= 0.0:
         return 1.0 - exp(-seconds / FIRST_SECONDS)
     return minf(seconds / _expected, 0.97)
@@ -581,7 +626,7 @@ func progress() -> float:
 # --- The look ---------------------------------------------------------------------------
 
 
-func _build(text: String) -> void:
+func _build(text: String, story: bool) -> void:
     _level = DrawnSize.remembered("loading")
     _picture.size = DrawnSize.of(SCREEN, _level)
     # (What is in it is placed as on the whole screen.)
@@ -615,10 +660,11 @@ func _build(text: String) -> void:
     word.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     var beside := ResourceLoader.exists(STORY_PICTURES % 1)
     var line := STORY_LINE if beside else STORY_LINE_ALONE
-    word.position = Vector2(line.position.x, 30.0)
-    word.size = Vector2(line.size.x, 90.0)
+    word.position = Vector2(line.position.x, 30.0) if story else WORD_ALONE.position
+    word.size = Vector2(line.size.x, 90.0) if story else WORD_ALONE.size
     add_child(word)
-    _build_story(line)
+    if story:
+        _build_story(line)
     # The bubbles and the wake behind the dolphin.
     _wake.shader = preload("res://scenes/start/loading_wake.gdshader")
     _wake_strip.size = Vector2(640.0, 240.0)
@@ -666,9 +712,6 @@ func _build(text: String) -> void:
 
 ## The parts of the story, all made now and shown one after the other (`_tell`).
 func _build_story(line: Rect2) -> void:
-    var settings := ConfigFile.new()
-    settings.load(Languages.settings_path)
-    _story_from = int(settings.get_value(SETTINGS_SECTION, "story", 0)) % STORY.size()
     for k in STORY.size():
         var part := Node2D.new()
         var path := STORY_PICTURES % (k + 1)
@@ -691,7 +734,7 @@ func _build_story(line: Rect2) -> void:
             picture.size = STORY_PICTURE.size
             part.add_child(picture)
         var label := Label.new()
-        label.text = tr(STORY[k])
+        label.text = Grammar.format(tr(STORY[k]), Session.words())
         label.theme = StartStyle.theme()
         label.add_theme_font_size_override("font_size", STORY_FONT)
         label.add_theme_constant_override("outline_size", 10)
@@ -706,20 +749,23 @@ func _build_story(line: Rect2) -> void:
         _story.append(part)
 
 
-## Which part of the story is told `seconds` after the start.
+## Which part of the story is told `seconds` after the start: the last one stays
+## until the sea is made.
 func _part_at(seconds: float) -> int:
-    return (_story_from + int(seconds / STORY_TIME)) % STORY.size()
+    return mini(int(seconds / _part_time), STORY.size() - 1)
 
 
 func _tell(seconds: float) -> void:
+    if _story.is_empty():
+        return
     var now := _part_at(seconds)
-    var into := fmod(seconds, STORY_TIME)
+    var into := seconds - now * _part_time
     for k in _story.size():
         _story[k].scale = Vector2.ONE if k == now else HIDDEN
-    _story[now].modulate.a = (
-        smoothstep(0.0, STORY_FADE, into)
-        * (1.0 - smoothstep(STORY_TIME - STORY_FADE, STORY_TIME, into))
-    )
+    var shown := smoothstep(0.0, STORY_FADE, into)
+    if now < STORY.size() - 1:
+        shown *= 1.0 - smoothstep(_part_time - STORY_FADE, _part_time, into)
+    _story[now].modulate.a = shown
 
 
 ## A small text, left and in the middle of its place. (A label moves only when
@@ -837,10 +883,13 @@ static func _crossings() -> PackedFloat32Array:
     return result
 
 
-func _move(now: int) -> void:
+## Everything where it is at `now` on the dolphin's clock; the story and the bubbles
+## of progress at `clock` (else the same), which never stands still.
+func _move(now: int, clock: int = -1) -> void:
     var seconds := (now - _started) / 1000.0
+    var passed := ((clock if clock >= 0 else now) - _started) / 1000.0
     if _fading < 0.0:
-        _tell(seconds)
+        _tell(passed)
     var at := _path(seconds)
     var ahead := _path(seconds + 0.02)
     _dolphin.position = at
@@ -861,7 +910,7 @@ func _move(now: int) -> void:
         var since := fposmod(phase - float(pair[1]), CROSSING) if seconds > pair[1] else SPLASH
         for material: ShaderMaterial in pair[0]:
             material.set_shader_parameter("since", minf(since, SPLASH))
-    _pearls.set_shader_parameter("progress", progress())
+    _pearls.set_shader_parameter("progress", progress(passed))
     _pearls.set_shader_parameter("flow", _flowed)
     _waves.set_shader_parameter("flow", _flowed)
 

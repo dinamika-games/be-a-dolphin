@@ -1661,6 +1661,10 @@ msgstr "Kart dolana kadar elini yukarıda tut."
 msgid "To swim on, lift a hand and keep it up."
 msgstr "Yüzmeye devam etmek için bir elini kaldır ve yukarıda tut."
 
+#: scenes/sea/journey_view.gd scenes/start/start.gd
+msgid "Diving in..."
+msgstr "Dalıyoruz..."
+
 #. the words at the two ends of a slider that changes how the player's dolphin looks
 #: scenes/start/dolphin_maker.gd
 msgid "Dark"
@@ -1859,8 +1863,8 @@ msgstr "Şimdi sardalyalar yine az ve her sürü, balıklarını ötekilerin ald
 
 #. the story of the dolphins, one line with each picture, told while the sea loads
 #: scenes/start/loading_cover.gd
-msgid "Can a young dolphin bring the three pods together again?"
-msgstr "Genç bir yunus üç sürüyü yeniden bir araya getirebilir mi?"
+msgid "Can {mira} bring the three pods together again?"
+msgstr "{mira} üç sürüyü yeniden bir araya getirebilir mi?"
 
 #: scenes/start/start.gd
 msgid "Be a Dolphin"
@@ -1909,10 +1913,6 @@ msgstr "Yeni yolculuk"
 #: scenes/start/start.gd
 msgid "Level {level} · {day}. {month}. {year}"
 msgstr "Seviye {level} · {day}.{month}.{year}"
-
-#: scenes/start/start.gd
-msgid "Diving in..."
-msgstr "Dalıyoruz..."
 
 #: scenes/start/start.gd
 msgid "Two players: what do you play?"

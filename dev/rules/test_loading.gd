@@ -16,6 +16,9 @@ extends "res://dev/rules/rule_test.gd"
 ## * the other thread gives way to a late frame, once and not for long (no frames
 ##   come while the window is not shown), and the main thread never waits for itself;
 ## * the land kept on the disk comes back as it was, and only under its key;
+## * the story of the pods is told from its first picture to its last, which names
+##   the player's dolphin, and the bubbles fill evenly with it; a sea made sooner
+##   stands still until then; no other loading tells it;
 ## * Esc twice, soon after one another, ends the game; not once, not slowly,
 ##   and not on the start screen.
 ##
@@ -41,7 +44,10 @@ func _run() -> void:
     _check_giving_way(cover)
     _check_store()
     _check_leaving()
+    _expect((cover.get("_story") as Array).is_empty(), "no story at the other loadings")
+    _expect(cover.is_told(0.0), "without a story there is nothing to wait for")
     cover.free()
+    _check_story()
     _expect(not LoadingCover.is_making(), "no cover, nothing is being made")
     _expect(not tree().root.gui_disable_input, "the input is back after the loading")
     DirAccess.remove_absolute(ProjectSettings.globalize_path(SETTINGS))
@@ -175,6 +181,46 @@ func _check_store() -> void:
     DirAccess.remove_absolute(place + "/here.bin")
     DirAccess.remove_absolute(place)
     LandStore.directory = LandStore.DIRECTORY
+
+
+func _check_story() -> void:
+    var before := Session.current
+    var player := Session.new_player(0)
+    player["name"] = "Kalypso"
+    var players: Array[Dictionary] = [player]
+    Session.current = Session.make(players)
+    var cover := LoadingCover.open(tree(), "Diving in...", "", true)
+    var parts: Array[Node2D] = cover.get("_story")
+    var count := LoadingCover.STORY.size()
+    _expect(parts.size() == count, "every part of the story is there")
+    for k in count:
+        _expect(parts[k].get_child_count() == 3, "the part %d has its picture and line" % (k + 1))
+        cover.call("_tell", (k + 0.5) * LoadingCover.STORY_TIME)
+        for other in count:
+            var is_shown := parts[other].scale == Vector2.ONE
+            _expect(is_shown == (other == k), "only the part %d shows in its time" % (k + 1))
+        _expect(is_equal_approx(parts[k].modulate.a, 1.0), "the part %d is clear" % (k + 1))
+        # As many bubbles with each picture.
+        var filled := cover.progress(k * LoadingCover.STORY_TIME)
+        _expect(is_equal_approx(filled, float(k) / count), "the bubbles fill evenly")
+    var last := parts[count - 1].get_child(2) as Label
+    _expect("Kalypso" in last.text, "the last line names the dolphin: " + last.text)
+    _expect(not "{" in last.text, "nothing is left to fill in: " + last.text)
+    var whole := count * LoadingCover.STORY_TIME
+    _expect(not cover.is_told(whole - 0.1), "the screen stays until the story is told")
+    _expect(cover.is_told(whole), "and no longer")
+    cover.call("_tell", whole + 60.0)
+    _expect(is_equal_approx(parts[count - 1].modulate.a, 1.0), "a slow sea: the last one stays")
+    _expect(cover.progress(whole + 60.0) < 1.0, "and the bubbles are not all full")
+    # The sea waits, and goes on after it.
+    var scene := Node.new()
+    cover.call("_hold", scene)
+    _expect(scene.process_mode == Node.PROCESS_MODE_DISABLED, "the sea waits for the story")
+    cover.call("_release")
+    _expect(scene.process_mode == Node.PROCESS_MODE_INHERIT, "and goes on")
+    scene.free()
+    cover.free()
+    Session.current = before
 
 
 func _check_leaving() -> void:

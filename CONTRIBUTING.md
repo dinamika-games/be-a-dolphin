@@ -368,7 +368,7 @@ While the loading screen is shown, `SeaMaker` (`scenes/sea/sea_maker.gd`) makes 
 * **Wait for a noise texture** with `SeaMaker.wait_for(noise)`; on the main thread it does not wait but returns false, and the caller awaits the texture's change.
 * **Long work that touches no nodes** may use all the cores (`LoadingCover.while_ticking`, `all_while_ticking`: the land of the islands).
 
-The story in its upper half (`LoadingCover.STORY`) shows `assets/sprites/story/story_1.png` to `story_6.png` beside its lines, if they are there.
+The story in its upper half (`LoadingCover.STORY`, with `assets/sprites/story/story_1.png` to `story_6.png`) is told only at the first loading of a voyage (its session has no sea saved yet: `start.gd`), for `STORY_TIME` seconds a picture at least. A sea made sooner stands still and is not drawn until the story is told (`_hold`). To see it: `loading_preview.gd -- <prefix> <seconds,...> --story [--locale=de]`.
 
 Keep the frames of the loading screen cheap: all but the texts is drawn into a picture that shrinks (`DrawnSize`) while the frames cannot keep up with the screen, and grows again when they do, but not to a size that was too slow. What is small (the bubbles, the splashes) is made of small squares placed by a vertex shader, never looked for at every pixel of the screen. The camera rests until the sea is made. With the window hidden or the screen locked, the frames come only about once a second, and the loading nearly stands still: keep the window in sight when you measure.
 

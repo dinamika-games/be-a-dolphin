@@ -414,7 +414,9 @@ func _play(session: Session) -> void:
         if session.two_players
         else Journey.region_of(session.world)
     )
-    LoadingCover.open(get_tree(), tr("Diving in..."), region)
+    # The first time in this voyage, it tells the story of the pods.
+    var is_new := not session.two_players and session.world.is_empty()
+    LoadingCover.open(get_tree(), tr("Diving in..."), region, is_new)
     await get_tree().process_frame
     await get_tree().process_frame
     LoadingCover.go_to(get_tree(), SEA)

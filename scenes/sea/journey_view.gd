@@ -60,7 +60,7 @@ static func depart(sea: Sea, to_id: String) -> void:
     # Then the dolphin of the loading cover swims while the next region is made.
     sea.get_tree().create_timer(COME).timeout.connect(
         func() -> void:
-            LoadingCover.open(sea.get_tree(), title, to_id)
+            LoadingCover.open(sea.get_tree(), sea.tr("Diving in..."), to_id)
             sea.get_tree().create_timer(0.05).timeout.connect(sea.get_tree().reload_current_scene)
     )
 

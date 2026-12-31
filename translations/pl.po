@@ -1665,6 +1665,10 @@ msgstr "Trzymaj rękę w górze, aż karta się zapełni."
 msgid "To swim on, lift a hand and keep it up."
 msgstr "Aby płynąć dalej, unieś rękę i trzymaj ją w górze."
 
+#: scenes/sea/journey_view.gd scenes/start/start.gd
+msgid "Diving in..."
+msgstr "Nurkujemy..."
+
 #. the words at the two ends of a slider that changes how the player's dolphin looks
 #: scenes/start/dolphin_maker.gd
 msgid "Dark"
@@ -1863,8 +1867,8 @@ msgstr "Teraz sardynek znów jest mało, a każde stado mówi, że inne zabieraj
 
 #. the story of the dolphins, one line with each picture, told while the sea loads
 #: scenes/start/loading_cover.gd
-msgid "Can a young dolphin bring the three pods together again?"
-msgstr "Czy młody delfin może znów połączyć trzy stada?"
+msgid "Can {mira} bring the three pods together again?"
+msgstr "Czy {mira} może znów połączyć trzy stada?"
 
 #: scenes/start/start.gd
 msgid "Be a Dolphin"
@@ -1913,10 +1917,6 @@ msgstr "Nowa wyprawa"
 #: scenes/start/start.gd
 msgid "Level {level} · {day}. {month}. {year}"
 msgstr "Poziom {level} · {day}.{month}.{year}"
-
-#: scenes/start/start.gd
-msgid "Diving in..."
-msgstr "Nurkujemy..."
 
 #: scenes/start/start.gd
 msgid "Two players: what do you play?"

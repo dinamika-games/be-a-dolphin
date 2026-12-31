@@ -1657,6 +1657,10 @@ msgstr "把手一直举着，直到卡片填满。"
 msgid "To swim on, lift a hand and keep it up."
 msgstr "想继续游，就举起一只手，一直举着。"
 
+#: scenes/sea/journey_view.gd scenes/start/start.gd
+msgid "Diving in..."
+msgstr "正在跳进水里……"
+
 #. the words at the two ends of a slider that changes how the player's dolphin looks
 #: scenes/start/dolphin_maker.gd
 msgid "Dark"
@@ -1855,8 +1859,8 @@ msgstr "现在沙丁鱼又少了，每个海豚群都说是别的群抢了自己
 
 #. the story of the dolphins, one line with each picture, told while the sea loads
 #: scenes/start/loading_cover.gd
-msgid "Can a young dolphin bring the three pods together again?"
-msgstr "一只年轻的海豚能让三个海豚群重新团聚吗？"
+msgid "Can {mira} bring the three pods together again?"
+msgstr "{mira}能让三个海豚群重新团聚吗？"
 
 #: scenes/start/start.gd
 msgid "Be a Dolphin"
@@ -1905,10 +1909,6 @@ msgstr "新旅程"
 #: scenes/start/start.gd
 msgid "Level {level} · {day}. {month}. {year}"
 msgstr "{level}级 · {year}年{month}月{day}日"
-
-#: scenes/start/start.gd
-msgid "Diving in..."
-msgstr "正在跳进水里……"
 
 #: scenes/start/start.gd
 msgid "Two players: what do you play?"

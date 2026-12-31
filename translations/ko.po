@@ -1657,6 +1657,10 @@ msgstr "카드가 가득 찰 때까지 손을 들고 있어요."
 msgid "To swim on, lift a hand and keep it up."
 msgstr "계속 헤엄치려면 한 손을 들고 그대로 있어요."
 
+#: scenes/sea/journey_view.gd scenes/start/start.gd
+msgid "Diving in..."
+msgstr "풍덩 들어가는 중..."
+
 #. the words at the two ends of a slider that changes how the player's dolphin looks
 #: scenes/start/dolphin_maker.gd
 msgid "Dark"
@@ -1855,8 +1859,8 @@ msgstr "이제 정어리가 다시 줄었고, 무리마다 다른 무리가 물�
 
 #. the story of the dolphins, one line with each picture, told while the sea loads
 #: scenes/start/loading_cover.gd
-msgid "Can a young dolphin bring the three pods together again?"
-msgstr "어린 돌고래가 세 무리를 다시 하나로 모을 수 있을까요?"
+msgid "Can {mira} bring the three pods together again?"
+msgstr "{mira}, 세 무리를 다시 하나로 모을 수 있을까요?"
 
 #: scenes/start/start.gd
 msgid "Be a Dolphin"
@@ -1905,10 +1909,6 @@ msgstr "새 항해"
 #: scenes/start/start.gd
 msgid "Level {level} · {day}. {month}. {year}"
 msgstr "레벨 {level} · {year}. {month}. {day}."
-
-#: scenes/start/start.gd
-msgid "Diving in..."
-msgstr "풍덩 들어가는 중..."
 
 #: scenes/start/start.gd
 msgid "Two players: what do you play?"

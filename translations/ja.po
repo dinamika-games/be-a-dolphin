@@ -1657,6 +1657,10 @@ msgstr "カードがいっぱいになるまで、手を上げたままにしよ
 msgid "To swim on, lift a hand and keep it up."
 msgstr "つづけるには、かた手を上げて、そのままにしよう。"
 
+#: scenes/sea/journey_view.gd scenes/start/start.gd
+msgid "Diving in..."
+msgstr "とびこみ中……"
+
 #. the words at the two ends of a slider that changes how the player's dolphin looks
 #: scenes/start/dolphin_maker.gd
 msgid "Dark"
@@ -1855,8 +1859,8 @@ msgstr "いま、イワシはまた少なくなり、どのむれも、ほかの
 
 #. the story of the dolphins, one line with each picture, told while the sea loads
 #: scenes/start/loading_cover.gd
-msgid "Can a young dolphin bring the three pods together again?"
-msgstr "わかいイルカは、三つのむれをもう一度ひとつにできるかな？"
+msgid "Can {mira} bring the three pods together again?"
+msgstr "{mira}は、三つのむれをもう一度ひとつにできるかな？"
 
 #: scenes/start/start.gd
 msgid "Be a Dolphin"
@@ -1905,10 +1909,6 @@ msgstr "新しいぼうけん"
 #: scenes/start/start.gd
 msgid "Level {level} · {day}. {month}. {year}"
 msgstr "レベル{level} · {year}年{month}月{day}日"
-
-#: scenes/start/start.gd
-msgid "Diving in..."
-msgstr "とびこみ中……"
 
 #: scenes/start/start.gd
 msgid "Two players: what do you play?"

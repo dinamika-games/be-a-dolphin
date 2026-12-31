@@ -349,9 +349,8 @@ One after the other, in this order (each may change what the next one looks at):
   *Done:* `HudMapNames`.
 - [x] **The story while loading**: the story of the fighting pods in the upper
   half of the loading screen, with prompts to generate its pictures.
-  *Done:* six lines in all languages (`LoadingCover.STORY`). To do: the pictures,
-  by `~/Downloads/be-a-dolphin/prompts/STORY_PROMPTS.md`, into
-  `assets/sprites/story/`.
+  *Done:* six pictures (`assets/sprites/story/`) with a line each in all
+  languages (`LoadingCover.STORY`), told whole at the first loading of a voyage.
 - [x] **Long movements of the neck**: short, jerky ones must not count: the
   line for swimming becomes a thick band to go above and below.
   *Done:* only a pass through the whole band counts (`HandSettings.BandMiddle`...).

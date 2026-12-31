@@ -1660,6 +1660,10 @@ msgstr ""
 msgid "To swim on, lift a hand and keep it up."
 msgstr ""
 
+#: scenes/sea/journey_view.gd scenes/start/start.gd
+msgid "Diving in..."
+msgstr ""
+
 #. the words at the two ends of a slider that changes how the player's dolphin looks
 #: scenes/start/dolphin_maker.gd
 msgid "Dark"
@@ -1858,7 +1862,7 @@ msgstr ""
 
 #. the story of the dolphins, one line with each picture, told while the sea loads
 #: scenes/start/loading_cover.gd
-msgid "Can a young dolphin bring the three pods together again?"
+msgid "Can {mira} bring the three pods together again?"
 msgstr ""
 
 #: scenes/start/start.gd
@@ -1907,10 +1911,6 @@ msgstr ""
 
 #: scenes/start/start.gd
 msgid "Level {level} · {day}. {month}. {year}"
-msgstr ""
-
-#: scenes/start/start.gd
-msgid "Diving in..."
 msgstr ""
 
 #: scenes/start/start.gd

@@ -6,7 +6,7 @@ extends SceneTree
 ##
 ## Run (with a window: the viewport must render):
 ##   $GODOT --path . --windowed --script dev/pictures/loading_preview.gd -- \
-##     <prefix> <seconds,seconds,...> [--level=N] --no-camera
+##     <prefix> <seconds,seconds,...> [--level=N] [--story] [--locale=de] --no-camera
 ## It writes <prefix>_<seconds>.png for each time.
 
 const FRAMES := 30
@@ -27,7 +27,12 @@ func _initialize() -> void:
 
 func _shoot(prefix: String, times: PackedStringArray, level: int) -> void:
     await process_frame
-    var cover := LoadingCover.open(self, "Diving in...", "")
+    var args := OS.get_cmdline_user_args()
+    for arg in args:
+        if arg.begins_with("--locale="):
+            TranslationServer.set_locale(arg.get_slice("=", 1))
+    var word := String(TranslationServer.translate("Diving in..."))
+    var cover := LoadingCover.open(self, word, "", args.has("--story"))
     LoadingCover.stage("islands")
     # Drawn by hand from here on, at the times asked.
     cover.set_process(false)
