@@ -122,6 +122,11 @@ difference). Where your language needs different words for a girl and a boy,
   boy the boy's). A text which names only `{mira}` (or only `{niko}`) and has
   just the first two forms speaks to that one dolphin, also in the two
   players' game.
+  **The texts of a mission** (its title, what to do, how, and what is said on
+  the way, but not its offer) are also read by two children who play it
+  together: every word that speaks to them needs its form for two there
+  (`{you|Schwimm|Schwimm|Schwimmt} zum Netz.`), unless the text names one of
+  them. With one player nothing changes. In Hindi, *tum* serves for both.
 - `{mira|boy|girl}` for the first player's dolphin **spoken about**,
   `{niko|boy|girl}` for the second's: exactly two forms.
 

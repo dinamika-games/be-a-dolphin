@@ -577,6 +577,9 @@ func _choose_mission(region: String) -> void:
     rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     scroll.add_child(rows)
     var first: Button = null
+    # The titles speak to both, as they will in the game.
+    var before := Session.current
+    Session.current = _pair
     for mission in TwoPlayerGame.missions_of(region, MissionRunner.load_catalog()):
         var button := StartStyle.button(tr(mission.title), "", Vector2(LIST.size.x - 40.0, 90))
         button.alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -587,6 +590,7 @@ func _choose_mission(region: String) -> void:
         rows.add_child(button)
         if first == null:
             first = button
+    Session.current = before
     var back := _page_back(_choose_region.bind(TwoPlayerGame.MISSION))
     (first if first != null else back).grab_focus.call_deferred()
 

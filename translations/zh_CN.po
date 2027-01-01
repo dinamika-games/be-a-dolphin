@@ -25,12 +25,12 @@ msgstr "等一下吧。"
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/bow_ride_step.gd
 msgid "Swim just in front of the boat's bow. Its wave pushes you along: stay in it."
-msgstr "游在船头的正前方。船头浪会推着你前进：要一直待在浪里。"
+msgstr "游在船头的正前方。船头浪会推着{you|你|你|你们}前进：要一直待在浪里。"
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/cave_step.gd
 msgid "In the dark cave, lift your head over the Swim line: you click, and the walls light up."
-msgstr "在黑黑的洞里，把头抬过“游泳”线：你会发出咔嗒声，洞壁就亮起来了。"
+msgstr "在黑黑的洞里，把头抬过“游泳”线：{you|你|你|你们}会发出咔嗒声，洞壁就亮起来了。"
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/choice_step.gd
@@ -60,27 +60,27 @@ msgstr "紧紧跟着。要向左转，就把右手举到头那么高；要向右
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/gather_step.gd
 msgid "Swim to each group: when you are close, they follow you. Then lead them all home."
-msgstr "游到每一群那里：你一靠近，它们就会跟着你。然后把它们全都带回家。"
+msgstr "游到每一群那里：{you|你|你|你们}一靠近，它们就会跟着{you|你|你|你们}。然后把它们全都带回家。"
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/guard_step.gd
 msgid "Swim at the shark's side. Close to it, lift your head over the Swim line: you ram it."
-msgstr "朝鲨鱼的侧面游。靠近时，把头抬过“游泳”线：你就会撞它。"
+msgstr "朝鲨鱼的侧面游。靠近时，把头抬过“游泳”线：{you|你|你|你们}就会撞它。"
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/guide_step.gd
 msgid "They swim slower than you. Glide, and wait for them when they fall behind."
-msgstr "对方比你游得慢。慢慢滑行，对方落在后面时就等一等。"
+msgstr "对方比{you|你|你|你们}游得慢。慢慢滑行，对方落在后面时就等一等。"
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/guide_step.gd
 msgid "Swim to them first. When you are close, they follow you."
-msgstr "先游过去找到对方。你一靠近，对方就会跟着你。"
+msgstr "先游过去找到对方。{you|你|你|你们}一靠近，对方就会跟着{you|你|你|你们}。"
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/herd_step.gd
 msgid "The fish flee from you. Follow the arrow round behind them, and push them to the place."
-msgstr "鱼会躲开你。跟着箭头绕到鱼群后面，把它们赶到那个地方去。"
+msgstr "鱼会躲开{you|你|你|你们}。跟着箭头绕到鱼群后面，把它们赶到那个地方去。"
 
 #. How to find the fish, shown under what to do. The small map in the corner has a little fish drawn wherever fish live.
 #: scenes/missions/steps/hunt_step.gd
@@ -90,12 +90,12 @@ msgstr "朝箭头指的方向游。小地图上的小鱼标出了鱼住的地方
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/hunt_step.gd
 msgid "Swim up to a fish. As soon as you are close enough, you catch it."
-msgstr "游向一条鱼。只要够近，你就能抓住它。"
+msgstr "游向一条鱼。只要够近，{you|你|你|你们}就能抓住它。"
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/leap_step.gd
 msgid "Swim close, then lift your head high, over the Jump line: you leap out of the water!"
-msgstr "游近一点，然后把头高高抬过“跳跃”线：你就会跳出水面！"
+msgstr "游近一点，然后把头高高抬过“跳跃”线：{you|你|你|你们}就会跳出水面！"
 
 #. the name of who is rescued, over them in the water
 #: scenes/missions/steps/rescue_step.gd scenes/rules/boats.gd
@@ -118,17 +118,17 @@ msgstr "抓紧啦！现在慢慢把他们送回去。"
 
 #: scenes/missions/steps/rescue_step.gd scenes/rules/boats.gd
 msgid "They're waving at you!"
-msgstr "他们在向你招手！"
+msgstr "他们在向{you|你|你|你们}招手！"
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/rescue_step.gd
 msgid "Swim to them: they hold on to you. Then swim slowly to the arrow, so they keep up."
-msgstr "游到对方身边：对方会抓住你。然后慢慢朝箭头游，让对方跟得上。"
+msgstr "游到对方身边：对方会抓住{you|你|你|你们}。然后慢慢朝箭头游，让对方跟得上。"
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/stay_near_step.gd
 msgid "Stay right beside them. The seconds count down only while you are close."
-msgstr "紧紧待在对方旁边。只有你靠近的时候，秒数才会减少。"
+msgstr "紧紧待在对方旁边。只有{you|你|你|你们}靠近的时候，秒数才会减少。"
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/swim_to_step.gd
@@ -186,11 +186,11 @@ msgstr "另一条船把他们救上去了。谁也没受伤。"
 
 #: scenes/rules/boosts.gd
 msgid "A swift bubble! For a minute you swim faster and glide longer."
-msgstr "飞快泡泡！一分钟里，你游得更快，滑得更远。"
+msgstr "飞快泡泡！一分钟里，{you|你|你|你们}游得更快，滑得更远。"
 
 #: scenes/rules/boosts.gd
 msgid "A sonar bubble! For a minute your clicks reach far: look for the glints."
-msgstr "声呐泡泡！一分钟里，你的咔嗒声能传得很远：找找闪光的东西吧。"
+msgstr "声呐泡泡！一分钟里，{you|你|你|你们}的咔嗒声能传得很远：找找闪光的东西吧。"
 
 #. what hurt the player's dolphin (shown as she faints), then what to do next time
 #: scenes/rules/care.gd
@@ -294,7 +294,7 @@ msgstr "{mira}找到了一盏旧船灯！把它带给潜水员吧。"
 
 #: scenes/rules/currents.gd
 msgid "A current! Swim along the streaks and it carries you, fast."
-msgstr "一股海流！顺着水纹游，它会带着你飞快前进。"
+msgstr "一股海流！顺着水纹游，它会带着{you|你|你|你们}飞快前进。"
 
 #. a find in a wreck (put into sentences as {thing}: "{mira} found {thing} in the wreck!"), then a true fact about it for children
 #. A treasure, put into sentences as {thing} (e.g. "{mira} found {thing}!").
@@ -990,7 +990,7 @@ msgstr "同时到达！平手！"
 
 #: scenes/rules/weather.gd
 msgid "The sun is going down. At night the sea glows where you swim!"
-msgstr "太阳要落山了。夜里，你游过的地方海水会发光！"
+msgstr "太阳要落山了。夜里，{you|你|你|你们}游过的地方海水会发光！"
 
 #: scenes/rules/weather.gd
 msgid "Good morning, {mira}! The sun is up."
@@ -1030,7 +1030,7 @@ msgstr "小心，沙子里有蜘蛛鱼！它的刺有毒：绕过去，或者跳
 
 #: scenes/rules/world.gd
 msgid "The pod herds a shoal to you. Eat, little one, but learn to hunt!"
-msgstr "海豚群把鱼群赶到你身边。吃吧，小家伙，不过也要学着自己捕鱼哦！"
+msgstr "海豚群把鱼群赶到{you|你|你|你们}身边。吃吧，{you|小家伙|小家伙|小家伙们}，不过也要学着自己捕鱼哦！"
 
 #: scenes/rules/world.gd
 msgid "{name} hid in the rocks. Come slowly, and wait."
@@ -1159,7 +1159,7 @@ msgstr "完成：{title}"
 
 #: scenes/sea/hud.gd
 msgid "The pod fed you."
-msgstr "海豚群喂了你。"
+msgstr "海豚群喂了{you|你|你|你们}。"
 
 #: scenes/sea/hud.gd
 msgid "The pod fed you. Reputation sinks."
@@ -1286,7 +1286,7 @@ msgstr "海豚群很难过。"
 
 #: scenes/sea/hud.gd
 msgid "The pod leaps with you!"
-msgstr "海豚群和你一起跳！"
+msgstr "海豚群和{you|你|你|你们}一起跳！"
 
 #: scenes/sea/hud.gd
 msgid "Gulls! They saw the fish."
@@ -1306,11 +1306,11 @@ msgstr "布拉风把垃圾吹进了海里。"
 
 #: scenes/sea/hud.gd
 msgid "A badge from the rangers!"
-msgstr "巡护员送你一枚徽章！"
+msgstr "巡护员送{you|你|你|你们}一枚徽章！"
 
 #: scenes/sea/hud.gd
 msgid "The rangers slow the boat down."
-msgstr "巡护员把船开慢了。"
+msgstr "巡护员让那条船慢下来了。"
 
 #: scenes/sea/hud.gd
 msgid "{town}: {name}!"
@@ -1427,7 +1427,7 @@ msgstr "{name}：到达，{seconds}秒"
 
 #: scenes/sea/hud_game.gd
 msgid "Through the rings, in your colour!"
-msgstr "穿过你颜色的圈！"
+msgstr "穿过{you|你|你|你们各自}颜色的圈！"
 
 #: scenes/sea/hud_game.gd
 msgid "{name} wins!"
@@ -2000,12 +2000,12 @@ msgstr "正在加载模型……"
 #. What to do now (shown on the screen during the mission).
 #: data/missions/01_the_first_stroke.tres
 msgid "Swim out to Nona. The arrow shows where she is."
-msgstr "游到诺娜那里去。箭头告诉你她在哪儿。"
+msgstr "游到诺娜那里去。箭头告诉{you|你|你|你们}她在哪儿。"
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother) when this part of the mission is done.
 #: data/missions/01_the_first_stroke.tres
 msgid "There you are! One strong beat, and a long glide: that is how dolphins swim."
-msgstr "你来啦！用力摆一下，再长长地滑行：海豚就是这样游泳的。"
+msgstr "{you|你|你|你们}来啦！用力摆一下，再长长地滑行：海豚就是这样游泳的。"
 
 #. The title of a mission.
 #: data/missions/01_the_first_stroke.tres
@@ -2035,7 +2035,7 @@ msgstr "要转弯，就把一只手举到头那么高。另一只手放在地板
 #. What to do now (shown on the screen during the mission).
 #: data/missions/02_left_fin_right_fin.tres
 msgid "Swim right behind Nona around the harbour. Turn when she turns."
-msgstr "紧跟在诺娜后面，绕港口游一圈。她转弯，你也转弯。"
+msgstr "紧跟在诺娜后面，绕港口游一圈。她转弯，{you|你|你|你们}也转弯。"
 
 #. How to do it now, shown under what to do: the body's moves ("the Swim line", "the Jump line": the lines over the camera picture).
 #: data/missions/02_left_fin_right_fin.tres
@@ -2045,7 +2045,7 @@ msgstr "诺娜向右转时，举起左手。她向左转时，举起右手。"
 #. Said by nona (Nona, a female dolphin, Mira's grandmother) when this part of the mission is done.
 #: data/missions/02_left_fin_right_fin.tres
 msgid "You turn like a real dolphin now. Left fin, right fin!"
-msgstr "你现在转弯像真正的海豚一样啦。左鳍，右鳍！"
+msgstr "{you|你|你|你们}现在转弯像真正的海豚一样啦。左鳍，右鳍！"
 
 #. The title of a mission.
 #: data/missions/02_left_fin_right_fin.tres
@@ -2090,7 +2090,7 @@ msgstr "游回露娜那里，告诉她。"
 #. The title of a mission.
 #: data/missions/03_your_first_fish.tres
 msgid "Your first fish"
-msgstr "你的第一条鱼"
+msgstr "{you|你|你|你们}的第一条鱼"
 
 #. Said by luna (Luna, a female dolphin, Mira's mother), offering the mission.
 #: data/missions/03_your_first_fish.tres
@@ -2155,7 +2155,7 @@ msgstr "我的草地！海草绿绿的，和我小时候一样。"
 #. Said by kora (Kora, an old female loggerhead turtle) when this part of the mission is done.
 #: data/missions/05_koras_meadow.tres
 msgid "Thank you, young one. Come and visit me here."
-msgstr "谢谢你，孩子。常来这里看我吧。"
+msgstr "谢谢{you|你|你|你们}{you|，孩子|，孩子|，孩子们}。常来这里看我吧。"
 
 #. The title of a mission.
 #: data/missions/05_koras_meadow.tres
@@ -2190,7 +2190,7 @@ msgstr "我只是在追小鱼嘛！"
 #. What to do now (shown on the screen during the mission).
 #: data/missions/06_where_is_pipo.tres
 msgid "Bring Pipo back to Mara. He follows you: wait for him."
-msgstr "把皮波带回玛拉身边。他会跟着你：要等等他。"
+msgstr "把皮波带回玛拉身边。他会跟着{you|你|你|你们}：要等等他。"
 
 #. Said by mara (Mara, a female dolphin, Pipo's mother) when this part of the mission is done.
 #: data/missions/06_where_is_pipo.tres
@@ -2281,7 +2281,7 @@ msgstr "从侧面撞鲨鱼：赶走了{chased}/{sharks}条。"
 #. Said by brko (Brko, a male dolphin) when this part of the mission is done.
 #: data/missions/09_the_first_shark.tres
 msgid "It's gone! You are brave, little one. Braver than I was at your age."
-msgstr "它走啦！小家伙，你真勇敢。比我小时候还勇敢。"
+msgstr "它走啦！{you|小家伙|小家伙|小家伙们}，{you|你|你|你们}真勇敢。比我小时候还勇敢。"
 
 #. The title of a mission.
 #: data/missions/09_the_first_shark.tres
@@ -2396,7 +2396,7 @@ msgstr "游到沙丁鱼后面，把它们赶到海豚群那里，就在大洛希
 #. Said by brko (Brko, a male dolphin) when this part of the mission is done.
 #: data/missions/12_the_great_shoal.tres
 msgid "A feast for the whole pod! You lead a hunt like a grown dolphin."
-msgstr "整个海豚群的大餐！你带领捕猎，就像大海豚一样。"
+msgstr "整个海豚群的大餐！{you|你|你|你们}带领捕猎，就像大海豚一样。"
 
 #. The title of a mission.
 #: data/missions/12_the_great_shoal.tres
@@ -2451,7 +2451,7 @@ msgstr "整个海豚群都在你身后。{mira}，我就知道你行。"
 #. Said by nona (Nona, a female dolphin, Mira's grandmother) when this part of the mission is done.
 #: data/missions/14_nonas_whistle.tres
 msgid "I am old and tired. From now on, the young ones will follow your whistle."
-msgstr "我老了，累了。从现在起，年轻的海豚们会跟着你的哨声。"
+msgstr "我老了，累了。从现在起，年轻的海豚们会跟着{you|你|你|你们}的哨声。"
 
 #. The title of a mission.
 #: data/missions/14_nonas_whistle.tres
@@ -2481,7 +2481,7 @@ msgstr "空的！整个海湾，一条沙丁鱼都没有。科尔纳蒂的海鸥
 #. Said by gull (the gull, a female gull) when this part of the mission is done.
 #: data/missions/15_news_from_the_south.tres
 msgid "Tell your grandmother. A hungry pod is a quarrel waiting to happen."
-msgstr "告诉你奶奶吧。饿肚子的海豚群，很快就会吵架的。"
+msgstr "告诉{you|你|你|你们}奶奶吧。饿肚子的海豚群，很快就会吵架的。"
 
 #. The title of a mission.
 #: data/missions/15_news_from_the_south.tres
@@ -2596,7 +2596,7 @@ msgstr "在悬崖的石缝里找到老基尔尼亚。"
 #. Said by kirnja (Kirnja, an old male grouper) when this part of the mission is done.
 #: data/missions/18_old_kirnja.tres
 msgid "Hrrm. A dolphin who asks before {she} eats. The fish? They went south, little one. Every shoal, through the Kornati. Something turned them back at the door."
-msgstr "嗯哼。一只先问一问才吃东西的海豚。鱼？它们往南去了，小家伙。每一群鱼都穿过科尔纳蒂往南游。在门口，有什么东西让它们掉头了。"
+msgstr "嗯哼。{you|一只|一只|两只}先问一问才吃东西的海豚。鱼？它们往南去了，{you|小家伙|小家伙|小家伙们}。每一群鱼都穿过科尔纳蒂往南游。在门口，有什么东西让它们掉头了。"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/18_old_kirnja.tres
@@ -2631,12 +2631,12 @@ msgstr "游到莱夫尔纳卡旁边的绿色小船那里。"
 #. Said by ranger_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/19_the_green_boat.tres
 msgid "Hello! We are the rangers of the Kornati. We know the yellow boat of Lošinj. They told us about a dolphin who helps!"
-msgstr "你好！我们是科尔纳蒂的巡护员。我们认识洛希尼的黄色小船。他们跟我们说过一只爱帮忙的海豚！"
+msgstr "{you|你|你|你们}好！我们是科尔纳蒂的巡护员。我们认识洛希尼的黄色小船。他们跟我们说过{you|一只|一只|两只}爱帮忙的海豚！"
 
 #. Said by ranger_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/19_the_green_boat.tres
 msgid "Swim beside us for a while, so we can photograph your fin. Then our two boats will both know you."
-msgstr "在我们旁边游一会儿，让我们给你的背鳍拍张照。这样我们两条船就都认识你了。"
+msgstr "在我们旁边游一会儿，让我们给{you|你|你|你们}的背鳍拍张照。这样我们两条船就都认识{you|你|你|你们}了。"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/19_the_green_boat.tres
@@ -2646,7 +2646,7 @@ msgstr "在绿色小船旁边游：还要{seconds}秒。"
 #. Said by ranger_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/19_the_green_boat.tres
 msgid "There it is, your nick! The yellow boat has it in their book too. You are the first dolphin in both."
-msgstr "找到了，你的小缺口！黄色小船的本子上也有它。你是两本图册里的第一只海豚。"
+msgstr "找到了，{you|你|你|你们}的小缺口！黄色小船的本子上{you|也有它|也有它|也有它们}。{you|你|你|你们}是两本图册里{you|的第一只|的第一只|最早的两只}海豚。"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/19_the_green_boat.tres
@@ -2656,7 +2656,7 @@ msgstr "游到绿色小船那里，把空海湾的事告诉巡护员。"
 #. Said by ranger_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/19_the_green_boat.tres
 msgid "We see it too. Fewer fish every week. If you find out why, tell us first!"
-msgstr "我们也看到了。鱼一个星期比一个星期少。要是你发现了原因，先告诉我们！"
+msgstr "我们也看到了。鱼一个星期比一个星期少。要是{you|你|你|你们}发现了原因，先告诉我们！"
 
 #. The title of a mission.
 #. The name of a character of the sea (a boat): a proper name stays as it is.
@@ -2682,7 +2682,7 @@ msgstr "在莱夫尔纳卡抓鲷鱼：{caught}/{count}。"
 #. What to do now (shown on the screen during the mission).
 #: data/missions/20_the_shags_of_the_kornati.tres
 msgid "Swim to Vranka and show her your catch."
-msgstr "游到弗兰卡那里，给她看看你抓到的鱼。"
+msgstr "游到弗兰卡那里，给她看看{you|你|你|你们}抓到的鱼。"
 
 #. Said by vranka (Vranka, a female shag) when this part of the mission is done.
 #: data/missions/20_the_shags_of_the_kornati.tres
@@ -2817,12 +2817,12 @@ msgstr "那就快点！在浪里别让它们走散。"
 #. What to do now (shown on the screen during the mission).
 #: data/missions/24_the_bura_of_the_kornati.tres
 msgid "Tell Stina which way you lead the calves."
-msgstr "告诉斯蒂娜你走哪条路带小海豚。"
+msgstr "告诉斯蒂娜{you|你|你|你们}走哪条路带小海豚。"
 
 #. Said by stina (Stina, a female dolphin who leads the Kornati pod), before the player chooses one of two answers.
 #: data/missions/24_the_bura_of_the_kornati.tres
 msgid "Which way do you lead the calves?"
-msgstr "你走哪条路带小海豚？"
+msgstr "{you|你|你|你们}走哪条路带小海豚？"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/24_the_bura_of_the_kornati.tres
@@ -2857,7 +2857,7 @@ msgstr "在萨利的比赛中，在希梅的船旁边游。"
 #. Said by sime (Šime, an old fisherman (a man)) when this part of the mission is done.
 #: data/missions/25_the_race_of_sali.tres
 msgid "Second! Second is very good for an old man and his old boat. Did you hear them cheer for you?"
-msgstr "第二名！对一个老头和他的旧船来说，第二名已经很好啦。你听见大家为你欢呼了吗？"
+msgstr "第二名！对一个老头和他的旧船来说，第二名已经很好啦。{you|你|你|你们}听见大家为{you|你|你|你们}欢呼了吗？"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/25_the_race_of_sali.tres
@@ -2892,7 +2892,7 @@ msgstr "跟着佐拉去盐湖，再绕到悬崖那边。"
 #. Said by zora (Zora, a young female dolphin, Stina's daughter) when this part of the mission is done.
 #: data/missions/26_zoras_salt_lake.tres
 msgid "Listen! Can you hear it? The lake is just behind these cliffs: it fills from the sea through cracks in the rock. And... I heard something else. Far away."
-msgstr "听！你听见了吗？湖就在这些悬崖后面：海水从岩石的缝里流进去，把它装满。还有……我听见了别的声音。很远很远。"
+msgstr "听！{you|你|你|你们}听见了吗？湖就在这些悬崖后面：海水从岩石的缝里流进去，把它装满。还有……我听见了别的声音。很远很远。"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/26_zoras_salt_lake.tres
@@ -2927,7 +2927,7 @@ msgstr "在皮什凯拉附近找到小海龟拉达。"
 #. Said by lada (Lada, a young female loggerhead turtle) when this part of the mission is done.
 #: data/missions/27_lada_the_young_turtle.tres
 msgid "Are you the dolphin Kora sent? There's no seagrass here, only stone!"
-msgstr "你就是柯拉派来的海豚吗？这里没有海草，只有石头！"
+msgstr "{you|你|你|你们}就是柯拉派来的海豚吗？这里没有海草，只有石头！"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/27_lada_the_young_turtle.tres
@@ -2937,7 +2937,7 @@ msgstr "带拉达去拉夫尼扎坎的海草地。"
 #. Said by lada (Lada, a young female loggerhead turtle) when this part of the mission is done.
 #: data/missions/27_lada_the_young_turtle.tres
 msgid "Seagrass! Kora said you were kind. She didn't say you were fast."
-msgstr "海草！柯拉说你很善良。她可没说你游得这么快。"
+msgstr "海草！柯拉说{you|你|你|你们}很善良。她可没说{you|你|你|你们}游得这么快。"
 
 #. The title of a mission.
 #. The name of a character of the sea (a turtle): a proper name stays as it is.
@@ -3143,7 +3143,7 @@ msgstr "和拉达一起顺着水道游到大海。"
 #. Said by lada (Lada, a young female loggerhead turtle) when this part of the mission is done.
 #: data/missions/32_lada_at_the_river_mouth.tres
 msgid "Thank you! I'll stay here by the sea door, where the jellyfish come in, and far from the ropes."
-msgstr "谢谢你！我就待在这个通往大海的门口，水母会游进来，这里也离绳子很远。"
+msgstr "谢谢{you|你|你|你们}！我就待在这个通往大海的门口，水母会游进来，这里也离绳子很远。"
 
 #. The title of a mission.
 #: data/missions/32_lada_at_the_river_mouth.tres
@@ -3188,17 +3188,17 @@ msgstr "给弗兰卡的孩子！"
 #. Said after the player chose this answer.
 #: data/missions/33_the_hungry_ones.tres
 msgid "Thank you! Stina's pod is quick: they'll catch the next one."
-msgstr "谢谢你！斯蒂娜的海豚群很快：下一群鱼它们会抓到的。"
+msgstr "谢谢{you|你|你|你们}！斯蒂娜的海豚群很快：下一群鱼它们会抓到的。"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/33_the_hungry_ones.tres
 msgid "Tell Vranka where you lead the shoal."
-msgstr "告诉弗兰卡你把鱼群带到哪里。"
+msgstr "告诉弗兰卡{you|你|你|你们}把鱼群带到哪里。"
 
 #. Said by vranka (Vranka, a female shag), before the player chooses one of two answers.
 #: data/missions/33_the_hungry_ones.tres
 msgid "Where do you lead the shoal?"
-msgstr "你把鱼群带到哪里去？"
+msgstr "{you|你|你|你们}把鱼群带到哪里去？"
 
 #. Said by stina (Stina, a female dolphin who leads the Kornati pod) when this part of the mission is done.
 #: data/missions/33_the_hungry_ones.tres
@@ -3233,7 +3233,7 @@ msgstr "把它带给采海绵的潜水员。"
 #. Said by krapanj_divers (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/34_the_sponge_divers.tres
 msgid "Grandfather's helmet! Thank you, dolphin. If ever you need divers, you call us. Divers help those who help."
-msgstr "爷爷的头盔！谢谢你，海豚。要是你需要潜水员，就叫我们。潜水员会帮助帮过他们的人。"
+msgstr "爷爷的头盔！谢谢{you|你|你|你们}{you|，海豚|，海豚|，海豚们}。要是{you|你|你|你们}需要潜水员，就叫我们。潜水员会帮助帮过他们的人。"
 
 #. The title of a mission.
 #: data/missions/34_the_sponge_divers.tres
@@ -3268,12 +3268,12 @@ msgstr "带波多躲开渡轮，从水道游出去。"
 #. An answer the player picks with an elbow (short, a few words).
 #: data/missions/35_bodo_up_the_river.tres
 msgid "Now! Stay right behind me."
-msgstr "就现在！紧跟在我后面。"
+msgstr "就现在！紧跟在{you|我|我|我们}后面。"
 
 #. Said after the player chose this answer.
 #: data/missions/35_bodo_up_the_river.tres
 msgid "Right behind you!"
-msgstr "紧跟着你！"
+msgstr "紧跟着{you|你|你|你们}！"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/35_bodo_up_the_river.tres
@@ -3348,7 +3348,7 @@ msgstr "游到基尔尼亚那里，告诉他。"
 #. Said by kirnja (Kirnja, an old male grouper) when this part of the mission is done.
 #: data/missions/36_what_the_fish_say.tres
 msgid "Quiet, you say. The fish feel what you do not see. Go back with your clicks, little one."
-msgstr "你说很安静。鱼能感觉到你看不见的东西。小家伙，回去用你的咔嗒声听听。"
+msgstr "{you|你|你|你们}说很安静。鱼能感觉到{you|你|你|你们}看不见的东西。{you|小家伙|小家伙|小家伙们}，回去用{you|你|你|你们}的咔嗒声听听。"
 
 #. The title of a mission.
 #: data/missions/36_what_the_fish_say.tres
@@ -3488,7 +3488,7 @@ msgstr "游到萨利，去找采海绵的潜水员。"
 #. Said by krapanj_divers (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/41_the_divers_come.tres
 msgid "We said: if ever you need divers, call us. Show us the way!"
-msgstr "我们说过：要是你需要潜水员，就叫我们。给我们带路吧！"
+msgstr "我们说过：要是{you|你|你|你们}需要潜水员，就叫我们。给我们带路吧！"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/41_the_divers_come.tres
@@ -3578,7 +3578,7 @@ msgstr "游回家找诺娜。"
 #. Said by nona (Nona, a female dolphin, Mira's grandmother) when this part of the mission is done.
 #: data/missions/44_home_for_a_while.tres
 msgid "You followed the fish through the islands, found a net nobody could see, and fed a pod that was not yours."
-msgstr "你跟着鱼穿过群岛，找到了谁也看不见的渔网，还喂饱了别人的海豚群。"
+msgstr "{you|你|你|你们}跟着鱼穿过群岛，找到了谁也看不见的渔网，还喂饱了别人的海豚群。"
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother) when this part of the mission is done.
 #: data/missions/44_home_for_a_while.tres
@@ -3608,7 +3608,7 @@ msgstr "在南边海角外找到那只条纹海豚。"
 #. Said by val (Val, a young male striped dolphin) when this part of the mission is done.
 #: data/missions/45_a_stranger_in_the_bay.tres
 msgid "Hello? You're not my family. You're... bigger. And grey. Where am I?"
-msgstr "你好？你不是我的家人。你……更大。还是灰色的。我在哪里？"
+msgstr "{you|你|你|你们}好？{you|你|你|你们}不是我的家人。{you|你|你|你们}……更大。还是灰色的。我在哪里？"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/45_a_stranger_in_the_bay.tres
@@ -3648,7 +3648,7 @@ msgstr "把它们带给瓦尔。"
 #. Said by val (Val, a young male striped dolphin) when this part of the mission is done.
 #: data/missions/46_val_is_hungry.tres
 msgid "Sardines! At home we eat the little squid that come up at night. These are good too. Thank you, big grey dolphin."
-msgstr "沙丁鱼！在家里，我们吃晚上游上来的小鱿鱼。这些也很好吃。谢谢你，灰色的大海豚。"
+msgstr "沙丁鱼！在家里，我们吃晚上游上来的小鱿鱼。这些也很好吃。谢谢{you|你|你|你们}，灰色的大{you|海豚|海豚|海豚们}。"
 
 #. The title of a mission.
 #: data/missions/46_val_is_hungry.tres
@@ -3758,7 +3758,7 @@ msgstr "在斯蒂尼瓦附近找到远方岛屿海豚群的首领。"
 #. Said by bonaca (Bonaca, a female dolphin who leads the pod of the far islands) when this part of the mission is done.
 #: data/missions/50_bonaca.tres
 msgid "A grey one from the north, and a striped one from the deep. The sea is full of surprises this summer. I am Bonaca: it means a calm sea."
-msgstr "一只从北方来的灰海豚，一只从深海来的条纹海豚。今年夏天，大海真是充满了惊喜。我叫博纳察：意思是平静的大海。"
+msgstr "{you|一只从北方|一只从北方|两只从北方}来的灰海豚，一只从深海来的条纹海豚。今年夏天，大海真是充满了惊喜。我叫博纳察：意思是平静的大海。"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/50_bonaca.tres
@@ -3768,7 +3768,7 @@ msgstr "游到博纳察那里，问问她瓦尔的家人在哪里。"
 #. Said by bonaca (Bonaca, a female dolphin who leads the pod of the far islands) when this part of the mission is done.
 #: data/missions/50_bonaca.tres
 msgid "The striped ones pass here at the end of every summer, out in the deep. They will come. Stay with us until then, both of you."
-msgstr "每年夏天结束的时候，条纹海豚都会从这里外面的深海游过。它们会来的。在那之前，你们俩就和我们待在一起吧。"
+msgstr "每年夏天结束的时候，条纹海豚都会从这里外面的深海游过。它们会来的。在那之前，{you|你们俩|你们俩|你们三个}就和我们待在一起吧。"
 
 #. The title of a mission.
 #. The name of a character of the sea (a dolphin): a proper name stays as it is.
@@ -3799,7 +3799,7 @@ msgstr "游回船夫那里。"
 #. Said by cave_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/51_the_blue_cave.tres
 msgid "You saw it from below! We only ever see it from above. Was it bluer?"
-msgstr "你从下面看见它啦！我们只能从上面看。是不是更蓝？"
+msgstr "{you|你|你|你们}从下面看见它啦！我们只能从上面看。是不是更蓝？"
 
 #. The title of a mission.
 #: data/missions/51_the_blue_cave.tres
@@ -3824,7 +3824,7 @@ msgstr "游进熊洞，找到在黑暗里呼吸的是谁。"
 #. Said by medi (Medi, a female Mediterranean monk seal (not a fish)) when this part of the mission is done.
 #: data/missions/52_the_bear_cave.tres
 msgid "Who's there? Go away! ...Oh. A dolphin. Dolphins don't hurt seals. Come in, but quietly."
-msgstr "谁在那儿？走开！……哦。是一只海豚。海豚不会伤害海豹。进来吧，可是要轻轻的。"
+msgstr "谁在那儿？走开！……哦。是{you|一只|一只|两只}海豚。海豚不会伤害海豹。进来吧，可是要轻轻的。"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/52_the_bear_cave.tres
@@ -3859,7 +3859,7 @@ msgstr "把它们带给洞口的梅迪。慢慢地！"
 #. Said by medi (Medi, a female Mediterranean monk seal (not a fish)) when this part of the mission is done.
 #: data/missions/53_medis_fish.tres
 msgid "Thank you. Inside my cave there is a little beach of pebbles, where I sleep. Nobody knows. Only you."
-msgstr "谢谢你。我的洞里有一片小小的鹅卵石海滩，我在那里睡觉。谁也不知道。只有你知道。"
+msgstr "谢谢{you|你|你|你们}。我的洞里有一片小小的鹅卵石海滩，我在那里睡觉。谁也不知道。只有{you|你|你|你们}知道。"
 
 #. The title of a mission.
 #: data/missions/53_medis_fish.tres
@@ -3894,7 +3894,7 @@ msgstr "好：保护她的洞。"
 #. Said after the player chose this answer.
 #: data/missions/54_the_secret_of_the_bear_cave.tres
 msgid "Thank you for trusting us. We'll ask for her cave to be closed to boats, and we will never go in ourselves."
-msgstr "谢谢你相信我们。我们会请求不让船进她的洞，我们自己也永远不进去。"
+msgstr "谢谢{you|你|你|你们}相信我们。我们会请求不让船进她的洞，我们自己也永远不进去。"
 
 #. An answer the player picks with an elbow (short, a few words).
 #: data/missions/54_the_secret_of_the_bear_cave.tres
@@ -3909,12 +3909,12 @@ msgstr "那我们就什么也没听见。海豚守住的秘密，是好秘密。
 #. What to do now (shown on the screen during the mission).
 #: data/missions/54_the_secret_of_the_bear_cave.tres
 msgid "Tell the yellow boat what you decided."
-msgstr "告诉黄色小船你的决定。"
+msgstr "告诉黄色小船{you|你|你|你们}的决定。"
 
 #. Said by yellow_boat (people on a boat; gender not given: avoid gendered forms, else masculine), before the player chooses one of two answers.
 #: data/missions/54_the_secret_of_the_bear_cave.tres
 msgid "Do you tell the yellow boat about Medi?"
-msgstr "你要把梅迪的事告诉黄色小船吗？"
+msgstr "{you|你|你|你们}要把梅迪的事告诉黄色小船吗？"
 
 #. The title of a mission.
 #: data/missions/54_the_secret_of_the_bear_cave.tres
@@ -4084,7 +4084,7 @@ msgstr "带瓦尔去找他的家人。"
 #. Said by val_pod (Val's family, striped dolphins (several; we)) when this part of the mission is done.
 #: data/missions/59_vals_family.tres
 msgid "Thank you, grey one. Striped dolphins do not forget."
-msgstr "谢谢你，灰海豚。条纹海豚不会忘记的。"
+msgstr "谢谢{you|你|你|你们}，{you|灰海豚|灰海豚|灰海豚们}。条纹海豚不会忘记的。"
 
 #. An answer the player picks with an elbow (short, a few words).
 #: data/missions/59_vals_family.tres
@@ -4094,7 +4094,7 @@ msgstr "跟你的家人走吧。"
 #. Said after the player chose this answer.
 #: data/missions/59_vals_family.tres
 msgid "You're right. But I'll come back, with all of them. You'll see!"
-msgstr "你说得对。不过我会回来的，带着他们所有人。你等着瞧！"
+msgstr "{you|你|你|你们}说得对。不过我会回来的，带着他们所有人。{you|你|你|你们}等着瞧！"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/59_vals_family.tres
@@ -4114,12 +4114,12 @@ msgstr "妈妈说可以，只留一个夏天！等冬天的鱼群来了，他们
 #. What to do now (shown on the screen during the mission).
 #: data/missions/59_vals_family.tres
 msgid "Tell Val what you think."
-msgstr "告诉瓦尔你怎么想。"
+msgstr "告诉瓦尔{you|你|你|你们}怎么想。"
 
 #. Said by val (Val, a young male striped dolphin), before the player chooses one of two answers.
 #: data/missions/59_vals_family.tres
 msgid "They want me to come with them now. But I want to stay with you for the summer. What do you think?"
-msgstr "他们想让我现在就跟他们走。可是我想和你一起过夏天。你觉得呢？"
+msgstr "他们想让我现在就跟他们走。可是我想和{you|你|你|你们}一起过夏天。{you|你|你|你们}觉得呢？"
 
 #. The title of a mission.
 #. The name of a character of the sea (a dolphin): a proper name stays as it is.
@@ -4175,13 +4175,13 @@ msgstr "去吧！我的海豚群会托住渔民。"
 #. What to do now (shown on the screen during the mission).
 #: data/missions/60_jugo.tres
 msgid "Tell Bonaca whom you help first."
-msgstr "告诉博纳察你先帮谁。"
+msgstr "告诉博纳察{you|你|你|你们}先帮谁。"
 
 #. Said by bonaca (Bonaca, a female dolphin who leads the pod of the far islands), before the player chooses one of two answers.
 #. Said by iva (Iva, a young female dolphin), before the player chooses one of two answers.
 #: data/missions/60_jugo.tres data/missions/errand_two_calls.tres
 msgid "Who do you help first?"
-msgstr "你先帮谁？"
+msgstr "{you|你|你|你们}先帮谁？"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/60_jugo.tres
@@ -4241,7 +4241,7 @@ msgstr "带游览船去蓝洞。"
 #. Said by cave_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/62_the_tour_boat.tres
 msgid "They're in the Blue Cave, cheering. Nobody went near the Bear Cave. Medi owes you one."
-msgstr "他们在蓝洞里欢呼呢。谁也没去熊洞附近。梅迪欠你一个人情。"
+msgstr "他们在蓝洞里欢呼呢。谁也没去熊洞附近。梅迪欠{you|你|你|你们}一个人情。"
 
 #. The title of a mission.
 #. The name of a character of the sea (a boat): a proper name stays as it is.
@@ -4494,7 +4494,7 @@ msgstr "带上船桨，和皮艇一起游到老港口。"
 #. Said by kayak_group (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/70_the_kayaks_under_the_walls.tres
 msgid "The walls go all the way round the old town, two kilometres of them. And today, a dolphin swam all the way round with us!"
-msgstr "城墙绕着老城一整圈，有两公里长。今天，有一只海豚陪我们游了一整圈！"
+msgstr "城墙绕着老城一整圈，有两公里长。今天，有{you|一只|一只|两只}海豚陪我们游了一整圈！"
 
 #. The title of a mission.
 #: data/missions/70_the_kayaks_under_the_walls.tres
@@ -4529,7 +4529,7 @@ msgstr "带佩罗出港，游到洛克鲁姆。小心大船！"
 #. Said by harbour_pilot (the harbour pilot, a person (gender not given: avoid gendered forms, else masculine)) when this part of the mission is done.
 #: data/missions/71_pero_in_the_harbour.tres
 msgid "Out, and not a scratch! Don't let him do that again, dolphin."
-msgstr "出来了，一点儿伤也没有！海豚，别再让他这样了。"
+msgstr "出来了，一点儿伤也没有！{you|海豚|海豚|海豚们}，别再让他这样了。"
 
 #. The title of a mission.
 #: data/missions/71_pero_in_the_harbour.tres
@@ -4714,7 +4714,7 @@ msgstr "在那儿，斯拉卡内旁边，海鸥们在潜水：有一群鱼，可
 #. Said by gull (the gull, a female gull) when this part of the mission is done.
 #: data/missions/77_the_winter_sardines.tres
 msgid "Nona says: then the sardines must be shared, or the old quarrel comes back. Vela and Grom are both asking for you."
-msgstr "诺娜说：那沙丁鱼就得分着吃，不然以前的争吵又会回来。薇拉和格罗姆都在找你。"
+msgstr "诺娜说：那沙丁鱼就得分着吃，不然以前的争吵又会回来。薇拉和格罗姆都在找{you|你|你|你们}。"
 
 #. The title of a mission.
 #: data/missions/77_the_winter_sardines.tres
@@ -4769,7 +4769,7 @@ msgstr "海峡给悬崖海豚群，外海给远方海豚群，海湾大家都能
 #. What to do now (shown on the screen during the mission).
 #: data/missions/78_the_elders_quarrel.tres
 msgid "Tell the elders what you think."
-msgstr "告诉长辈们你怎么想。"
+msgstr "告诉长辈们{you|你|你|你们}怎么想。"
 
 #. Said by grom (Grom, a male dolphin who leads the far pod), before the player chooses one of two answers.
 #: data/missions/78_the_elders_quarrel.tres
@@ -4874,7 +4874,7 @@ msgstr "带领大捕猎：把冬天的鱼群赶到章鱼礁石那里。"
 #. Said by nona (Nona, a female dolphin, Mira's grandmother) when this part of the mission is done.
 #: data/missions/81_heart_of_the_pod.tres
 msgid "Four pods, one hunt, behind one young dolphin."
-msgstr "四个海豚群，一场捕猎，跟在一只小海豚后面。"
+msgstr "四个海豚群，一场捕猎，跟在{you|一只|一只|两只}小海豚后面。"
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother) when this part of the mission is done.
 #: data/missions/81_heart_of_the_pod.tres
@@ -4909,7 +4909,7 @@ msgstr "往南，去找朋友！"
 #. Said after the player chose this answer.
 #: data/missions/82_the_summer_route.tres
 msgid "South! I haven't swum that far since I was young. Lead the way."
-msgstr "往南！我从年轻时起就没游过那么远了。你带路吧。"
+msgstr "往南！我从年轻时起就没游过那么远了。{you|你|你|你们}带路吧。"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/82_the_summer_route.tres
@@ -4924,7 +4924,7 @@ msgstr "海豚群在哪里过夏天？"
 #. What to do now (shown on the screen during the mission).
 #: data/missions/82_the_summer_route.tres
 msgid "Swim to your mother and tell her."
-msgstr "游到妈妈那里，告诉她。"
+msgstr "游到{you|妈妈|妈妈|露娜}那里，告诉她。"
 
 #. Said by luna (Luna, a female dolphin, Mira's mother) when this part of the mission is done.
 #: data/missions/82_the_summer_route.tres
@@ -4979,12 +4979,12 @@ msgstr "在水面附近抓一条颌针鱼：{caught}/{count}。"
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_a_garfish_for_toni.tres
 msgid "Show Toni your garfish."
-msgstr "给托尼看你的颌针鱼。"
+msgstr "给托尼看{you|你|你|你们}的颌针鱼。"
 
 #. Said by toni (Toni, a young male dolphin) when this part of the mission is done.
 #: data/missions/errand_a_garfish_for_toni.tres
 msgid "No way! Okay... you win."
-msgstr "不会吧！好吧……你赢了。"
+msgstr "不会吧！好吧……{you|你|你|你们}赢了。"
 
 #. The title of a mission.
 #: data/missions/errand_a_garfish_for_toni.tres
@@ -5024,7 +5024,7 @@ msgstr "为契卡特海滩上的人们跳起来：跳{count}次。"
 #. Said by divers (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_a_show_for_mali_losinj.tres
 msgid "The whole beach clapped! Mali Lošinj will talk about you all summer."
-msgstr "整个海滩都在鼓掌！小洛希尼一整个夏天都会说起你。"
+msgstr "整个海滩都在鼓掌！小洛希尼一整个夏天都会说起{you|你|你|你们}。"
 
 #. The title of a mission.
 #: data/missions/errand_a_show_for_mali_losinj.tres
@@ -5049,7 +5049,7 @@ msgstr "在罗文斯卡海湾为大洛希尼的人们跳起来：跳{count}次�
 #. Said by yellow_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_a_show_for_veli_losinj.tres
 msgid "The old harbour cheered! Veli Lošinj says you are its dolphin now."
-msgstr "老港口在欢呼！大洛希尼说，现在你是它的海豚了。"
+msgstr "老港口在欢呼！大洛希尼说，现在{you|你|你|你们}是它的海豚了。"
 
 #. The title of a mission.
 #: data/missions/errand_a_show_for_veli_losinj.tres
@@ -5194,7 +5194,7 @@ msgstr "爷爷又笑又哭。他说现在大家都得相信他了！"
 #. Said by nina (Nina, a girl who fishes with her grandfather) when this part of the mission is done.
 #: data/missions/errand_dolphins_in_grebastica.tres
 msgid "He says there is one more thing dolphins used to do here: look for the seahorses in the seagrass. Will you?"
-msgstr "他说以前海豚在这里还会做一件事：在海草里找海马。你愿意吗？"
+msgstr "他说以前海豚在这里还会做一件事：在海草里找海马。{you|你|你|你们}愿意吗？"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_dolphins_in_grebastica.tres
@@ -5264,7 +5264,7 @@ msgstr "把它们带给养牡蛎的人。"
 #. Said by ston_farmer (the oyster farmer of Ston, a person (gender not given: avoid gendered forms, else masculine)) when this part of the mission is done.
 #: data/missions/errand_floats_of_ston.tres
 msgid "All four! You know the way of floats better than the wind does."
-msgstr "四个都找到啦！你比风还清楚浮子会去哪儿。"
+msgstr "四个都找到啦！{you|你|你|你们}比风还清楚浮子会去哪儿。"
 
 #. The title of a mission.
 #: data/missions/errand_floats_of_ston.tres
@@ -5284,7 +5284,7 @@ msgstr "把它们带给养贻贝的人。"
 #. Said by mussel_farmer (the mussel farmer, a person (gender not given: avoid gendered forms, else masculine)) when this part of the mission is done.
 #: data/missions/errand_floats_of_the_mussel_farm.tres
 msgid "Back on the line they go, every one. A farmer could get used to a dolphin."
-msgstr "一个一个都挂回绳子上啦。有只海豚帮忙，真让人离不开。"
+msgstr "一个一个都挂回绳子上啦。{you|有只|有只|有两只}海豚帮忙，真让人离不开。"
 
 #. The title of a mission.
 #: data/missions/errand_floats_of_the_mussel_farm.tres
@@ -5309,7 +5309,7 @@ msgstr "把无须鳕带给布尔科。"
 #. Said by brko (Brko, a male dolphin) when this part of the mission is done.
 #: data/missions/errand_hake_for_brko.tres
 msgid "Two hake! You hunt like a grown dolphin."
-msgstr "两条无须鳕！你捕鱼就像大海豚一样。"
+msgstr "两条无须鳕！{you|你|你|你们}捕鱼就像大海豚一样。"
 
 #. The title of a mission.
 #: data/missions/errand_hake_for_brko.tres
@@ -5374,7 +5374,7 @@ msgstr "把它们带给雅德拉。"
 #. Said by jadra (Jadra, an old female dolphin) when this part of the mission is done.
 #: data/missions/errand_jadras_hunt.tres
 msgid "Halfway, she stopped to show off a leap, and the turtle paddled past her. A young loggerhead called Kora. Ask her sometime!"
-msgstr "游到一半，她停下来炫耀跳跃，结果海龟就划水超过她了。是一只叫柯拉的小红海龟。哪天你问问她吧！"
+msgstr "游到一半，她停下来炫耀跳跃，结果海龟就划水超过她了。是一只叫柯拉的小红海龟。哪天{you|你|你|你们}问问她吧！"
 
 #. The title of a mission.
 #: data/missions/errand_jadras_hunt.tres
@@ -5459,7 +5459,7 @@ msgstr "带柯拉去海峡里的水母那里。"
 #. Said by kora (Kora, an old female loggerhead turtle) when this part of the mission is done.
 #: data/missions/errand_jellyfish_for_kora.tres
 msgid "Delicious. And the fewer there are, the fewer will sting you, young one."
-msgstr "真好吃。水母越少，蜇你的就越少，孩子。"
+msgstr "真好吃。水母越少，蜇{you|你|你|你们}的就越少{you|，孩子|，孩子|，孩子们}。"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_jellyfish_for_kora.tres
@@ -5524,7 +5524,7 @@ msgstr "绕着南边海角跟上布尔科。"
 #. Said by brko (Brko, a male dolphin) when this part of the mission is done.
 #: data/missions/errand_keep_up_with_brko.tres
 msgid "Hm. You kept up. Don't tell the others I was out of breath."
-msgstr "嗯。你跟上了。别告诉别人我喘不过气了。"
+msgstr "嗯。{you|你|你|你们}跟上了。别告诉别人我喘不过气了。"
 
 #. The title of a mission.
 #: data/missions/errand_keep_up_with_brko.tres
@@ -5634,7 +5634,7 @@ msgstr "把它带给黄色小船。"
 #. Said by yellow_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_litter_after_the_bura.tres
 msgid "Four more pieces that no turtle will swallow. Thank you!"
-msgstr "又有四块垃圾不会被海龟吞下去了。谢谢你！"
+msgstr "又有四块垃圾不会被海龟吞下去了。谢谢{you|你|你|你们}！"
 
 #. The title of a mission.
 #: data/missions/errand_litter_after_the_bura.tres
@@ -5659,7 +5659,7 @@ msgstr "把垃圾带给黄色小船。"
 #. Said by yellow_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_litter_for_the_yellow_boat.tres
 msgid "The sea is cleaner by three pieces of plastic. Thank you!"
-msgstr "大海少了三块塑料，更干净了。谢谢你！"
+msgstr "大海少了三块塑料，更干净了。谢谢{you|你|你|你们}！"
 
 #. The title of a mission.
 #: data/missions/errand_litter_for_the_yellow_boat.tres
@@ -5714,7 +5714,7 @@ msgstr "把它带到海龟医院。"
 #. Said by turtle_hospital (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_litter_of_pula.tres
 msgid "Four bags fewer. Perla's cousins say thank you."
-msgstr "少了四个袋子。佩尔拉的表兄妹们说谢谢你。"
+msgstr "少了四个袋子。佩尔拉的表兄妹们说谢谢{you|你|你|你们}。"
 
 #. The title of a mission.
 #: data/missions/errand_litter_of_pula.tres
@@ -5744,7 +5744,7 @@ msgstr "把它带给船夫。"
 #. Said by cave_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_litter_of_stiniva.tres
 msgid "We'll take it to the port. The cove is clean again, dolphin."
-msgstr "我们会把它送到港口。海豚，小海湾又干净了。"
+msgstr "我们会把它送到港口。{you|海豚|海豚|海豚们}，小海湾又干净了。"
 
 #. The title of a mission.
 #: data/missions/errand_litter_of_stiniva.tres
@@ -5769,7 +5769,7 @@ msgstr "把它带给绿色小船。"
 #. Said by ranger_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_litter_of_the_kornati.tres
 msgid "Clean again, until the next wind. And then we'll call you again!"
-msgstr "又干净了，直到下一次刮风。到时候我们再叫你！"
+msgstr "又干净了，直到下一次刮风。到时候我们再叫{you|你|你|你们}！"
 
 #. The title of a mission.
 #: data/missions/errand_litter_of_the_kornati.tres
@@ -6099,7 +6099,7 @@ msgstr "带一条给迈斯特拉。"
 #. Said by maestral (Maestral, an old male dolphin) when this part of the mission is done.
 #: data/missions/errand_round_the_islets_with_maestral.tres
 msgid "Ha! Not bad for a visitor. In the old days the people of Korčula danced with swords in the square, the Moreška. You swim like one of their dancers."
-msgstr "哈！作为客人，还不错。以前，科尔丘拉的人在广场上拿着剑跳舞，叫莫雷什卡剑舞。你游起来就像他们的舞者一样。"
+msgstr "哈！作为客人，还不错。以前，科尔丘拉的人在广场上拿着剑跳舞，叫莫雷什卡剑舞。{you|你|你|你们}游起来就像他们的舞者一样。"
 
 #. The title of a mission.
 #: data/missions/errand_round_the_islets_with_maestral.tres
@@ -6199,7 +6199,7 @@ msgstr "在契卡特的海草地里找海马：{picked}/{count}。"
 #. Said by yellow_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_seahorse_count.tres
 msgid "Three! Did you know? A seahorse father carries the eggs in his pouch until they hatch."
-msgstr "三只！你知道吗？海马爸爸把卵装在自己的育儿袋里，直到宝宝孵出来。"
+msgstr "三只！{you|你|你|你们}知道吗？海马爸爸把卵装在自己的育儿袋里，直到宝宝孵出来。"
 
 #. The title of a mission.
 #: data/missions/errand_seahorse_count.tres
@@ -6224,7 +6224,7 @@ msgstr "把鲨鱼从弗鲁列赶走：{chased}/{sharks}。"
 #. Said by zora (Zora, a young female dolphin, Stina's daughter) when this part of the mission is done.
 #: data/missions/errand_shark_at_vrulje.tres
 msgid "I helped! I swam next to you! ...From far away."
-msgstr "我帮忙了！我在你旁边游了！……离得远远的。"
+msgstr "我帮忙了！我在{you|你|你|你们}旁边游了！……离得远远的。"
 
 #. The title of a mission.
 #: data/missions/errand_shark_at_vrulje.tres
@@ -6359,7 +6359,7 @@ msgstr "古希腊船上的酒罐！他们把这个岛叫作“黑科孚岛”，
 #. Said by korcula_divers (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_the_amphorae_of_przina.tres
 msgid "Children will see these in the museum of Korčula. We'll say a dolphin found them."
-msgstr "孩子们会在科尔丘拉的博物馆里看到它们。我们会说是一只海豚找到的。"
+msgstr "孩子们会在科尔丘拉的博物馆里看到它们。我们会说是{you|一只|一只|两只}海豚找到的。"
 
 #. The title of a mission.
 #: data/missions/errand_the_amphorae_of_przina.tres
@@ -6414,7 +6414,7 @@ msgstr "乘邮船的船头浪：还要{seconds}秒。"
 #. Said by toni (Toni, a young male dolphin) when this part of the mission is done.
 #: data/missions/errand_the_bow_wave.tres
 msgid "You surfed it! Real dolphins have done that since there were boats."
-msgstr "你冲浪了！自从有了船，真正的海豚就会这样玩。"
+msgstr "{you|你|你|你们}冲浪了！自从有了船，真正的海豚就会这样玩。"
 
 #. The title of a mission.
 #: data/missions/errand_the_bow_wave.tres
@@ -6464,7 +6464,7 @@ msgstr "把它带回卡拉克帆船。"
 #. Said by carrack (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_the_carracks_compass.tres
 msgid "Its needle points north again. Towards your home, dolphin."
-msgstr "它的针又指向北方了。指向你的家，海豚。"
+msgstr "它的针又指向北方了。指向{you|你|你|你们}的家{you|，海豚|，海豚|，海豚们}。"
 
 #. The title of a mission.
 #: data/missions/errand_the_carracks_compass.tres
@@ -6539,7 +6539,7 @@ msgstr "在巴迪亚岸边跳起来：{leaps}/{count}。"
 #. Said by kate (Kate, a girl rowing with her grandmother) when this part of the mission is done.
 #: data/missions/errand_the_deer_of_badija.tres
 msgid "Look, look! A deer! Two deer! They came down to the water to see you!"
-msgstr "看，快看！一只鹿！两只鹿！它们跑到水边来看你了！"
+msgstr "看，快看！一只鹿！两只鹿！它们跑到水边来看{you|你|你|你们}了！"
 
 #. Said by kate (Kate, a girl rowing with her grandmother) when this part of the mission is done.
 #: data/missions/errand_the_deer_of_badija.tres
@@ -6610,7 +6610,7 @@ msgstr "三个脚趾，有海豚的头那么大，印在水边平平的岩石上
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_the_dinosaur_shore.tres
 msgid "Tell Jadra what you saw."
-msgstr "告诉雅德拉你看见了什么。"
+msgstr "告诉雅德拉{you|你|你|你们}看见了什么。"
 
 #. Said by jadra (Jadra, an old female dolphin) when this part of the mission is done.
 #: data/missions/errand_the_dinosaur_shore.tres
@@ -6866,7 +6866,7 @@ msgstr "游回迈斯特拉那里。"
 #. Said by maestral (Maestral, an old male dolphin) when this part of the mission is done.
 #: data/missions/errand_the_little_ferry.tres
 msgid "You glided! The captains of Orebić sailed all the oceans of the world in their day. But none of them rode a bow wave like that."
-msgstr "你滑行了！以前，奥雷比奇的船长们航行过世界上所有的大洋。可是他们谁也没有像你这样乘过船头浪。"
+msgstr "{you|你|你|你们}滑行了！以前，奥雷比奇的船长们航行过世界上所有的大洋。可是他们谁也没有像{you|你|你|你们}这样乘过船头浪。"
 
 #. The title of a mission.
 #: data/missions/errand_the_little_ferry.tres
@@ -6916,7 +6916,7 @@ msgstr "游到老港口的海鸥那里，请她把穆琳娜的口信带到北方
 #. Said by gull (the gull, a female gull) when this part of the mission is done.
 #: data/missions/errand_the_moray_of_the_walls.tres
 msgid "To Lošinj? I'll be there before you, dolphin. Teeth, yes. Jegi will laugh."
-msgstr "去洛希尼？海豚，我会比你先到。牙齿，好的。洁吉会笑的。"
+msgstr "去洛希尼？{you|海豚|海豚|海豚们}，我会比{you|你|你|你们}先到。牙齿，好的。洁吉会笑的。"
 
 #. The title of a mission.
 #: data/missions/errand_the_moray_of_the_walls.tres
@@ -6941,7 +6941,7 @@ msgstr "把鲷鱼从利姆河口赶到大海去。"
 #. Said by lim_farmer (the mussel farmer of Lim, a person (gender not given: avoid gendered forms, else masculine)) when this part of the mission is done.
 #: data/missions/errand_the_mussels_of_lim.tres
 msgid "Out they go! The Lim channel is like a river of sea water, cutting deep into Istria. Our oysters thank you."
-msgstr "它们出去啦！利姆水道就像一条海水河，深深地切进伊斯特拉。我们的牡蛎谢谢你。"
+msgstr "它们出去啦！利姆水道就像一条海水河，深深地切进伊斯特拉。我们的牡蛎谢谢{you|你|你|你们}。"
 
 #. The title of a mission.
 #: data/missions/errand_the_mussels_of_lim.tres
@@ -7016,7 +7016,7 @@ msgstr "待在浮标旁边吹口哨：还要{seconds}秒。"
 #. Said by ranger_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_the_sea_microphone.tres
 msgid "We heard you! Your whistle is in our library now, next to Stina's and Zora's."
-msgstr "我们听见你了！你的哨声现在存进了我们的声音库，就在斯蒂娜和佐拉的旁边。"
+msgstr "我们听见{you|你|你|你们}了！{you|你|你|你们}的哨声现在存进了我们的声音库，就在斯蒂娜和佐拉的旁边。"
 
 #. The title of a mission.
 #: data/missions/errand_the_sea_microphone.tres
@@ -7152,7 +7152,7 @@ msgstr "把男孩送回洛普德的海滩。"
 #. Said by kayak_group (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_the_swimmer_of_lopud.tres
 msgid "He's on the sand, wrapped in a towel, waving at you. His mum too!"
-msgstr "他在沙滩上，裹着毛巾，正在向你招手。他妈妈也在招手！"
+msgstr "他在沙滩上，裹着毛巾，正在向{you|你|你|你们}招手。他妈妈也在招手！"
 
 #. The title of a mission.
 #: data/missions/errand_the_swimmer_of_lopud.tres
@@ -7308,7 +7308,7 @@ msgstr "把小鸭子带给帆船。"
 #. Said by sailing_3 (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_the_yellow_duck.tres
 msgid "Look who brought it back! She says thank you, and she will never drop it again."
-msgstr "看谁把它带回来了！她说谢谢你，她再也不会把它弄掉了。"
+msgstr "看谁把它带回来了！她说谢谢{you|你|你|你们}，她再也不会把它弄掉了。"
 
 #. Said by sailing_3 (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_the_yellow_duck.tres
@@ -7368,7 +7368,7 @@ msgstr "先救莉娜！"
 #. Said after the player chose this answer.
 #: data/missions/errand_two_calls.tres
 msgid "Then I'll sit with Oki and tell her you're coming."
-msgstr "那我去陪着奥基，告诉她你马上就来。"
+msgstr "那我去陪着奥基，告诉她{you|你|你|你们}马上就来。"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_two_calls.tres
@@ -7383,12 +7383,12 @@ msgstr "先救奥基！"
 #. Said after the player chose this answer.
 #: data/missions/errand_two_calls.tres
 msgid "Then I'll stay with Lina until you come."
-msgstr "那我陪着莉娜，等你来。"
+msgstr "那我陪着莉娜，等{you|你|你|你们}来。"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_two_calls.tres
 msgid "Tell Iva whom you help first."
-msgstr "告诉伊娃你先帮谁。"
+msgstr "告诉伊娃{you|你|你|你们}先帮谁。"
 
 #. Said by iva (Iva, a young female dolphin) when this part of the mission is done.
 #: data/missions/errand_two_calls.tres
@@ -7418,7 +7418,7 @@ msgstr "在斯拉卡内！"
 #. Said after the player chose this answer.
 #: data/missions/pod_all_2_the_next_hunt.tres
 msgid "The far pod's sea. Grom will be proud, and Vela will want to show you her games."
-msgstr "远方海豚群的海。格罗姆会很骄傲，薇拉会想给你看她的游戏。"
+msgstr "远方海豚群的海。格罗姆会很骄傲，薇拉会想给{you|你|你|你们}看她的游戏。"
 
 #. An answer the player picks with an elbow (short, a few words).
 #: data/missions/pod_all_2_the_next_hunt.tres
@@ -7428,7 +7428,7 @@ msgstr "在奥索尔海峡！"
 #. Said after the player chose this answer.
 #: data/missions/pod_all_2_the_next_hunt.tres
 msgid "The cliff pod's channel. Vela will be proud, and Grom will want to show you his games."
-msgstr "悬崖海豚群的海峡。薇拉会很骄傲，格罗姆会想给你看他的游戏。"
+msgstr "悬崖海豚群的海峡。薇拉会很骄傲，格罗姆会想给{you|你|你|你们}看他的游戏。"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/pod_all_2_the_next_hunt.tres
@@ -7473,7 +7473,7 @@ msgstr "把三个海豚群的小海豚带到柯拉的草地：{called}/{groups}�
 #. Said by kora (Kora, an old female loggerhead turtle) when this part of the mission is done.
 #: data/missions/pod_all_3_the_peace_of_the_pods.tres
 msgid "...and so the three pods became friends again, because one young dolphin swam to all of them. Now you know. Never forget it, little ones."
-msgstr "……就这样，三个海豚群又成了朋友，因为一只小海豚游到了它们每一个那里。现在你们知道了。永远别忘了，孩子们。"
+msgstr "……就这样，三个海豚群又成了朋友，因为{you|一只|一只|两只}小海豚游到了它们每一个那里。现在你们知道了。永远别忘了，孩子们。"
 
 #. The title of a mission.
 #: data/missions/pod_all_3_the_peace_of_the_pods.tres
@@ -7548,7 +7548,7 @@ msgstr "游到奥索尔旁边，去找悬崖海豚群的薇拉。"
 #. Said by vela (Vela, a female dolphin who leads the cliff pod) when this part of the mission is done.
 #: data/missions/pod_cliff_1_three_pods.tres
 msgid "Nona's grandchild. Nona sends a calf to speak for her?"
-msgstr "诺娜的孙辈。诺娜派一只小海豚来替她说话？"
+msgstr "诺娜的孙辈。诺娜派{you|一只|一只|两只}小海豚来替她说话？"
 
 #. Said by vela (Vela, a female dolphin who leads the cliff pod) when this part of the mission is done.
 #: data/missions/pod_cliff_1_three_pods.tres
@@ -7673,7 +7673,7 @@ msgstr "和悬崖海豚群一起在悬崖下捕无须鳕：{caught}/{count}。"
 #. Said by vela (Vela, a female dolphin who leads the cliff pod) when this part of the mission is done.
 #: data/missions/pod_cliff_4_where_the_cliff_pod_hunted.tres
 msgid "The vultures still circle above, as when I was a calf. Thank you for bringing an old dolphin home."
-msgstr "秃鹫还在上面盘旋，就像我小时候一样。谢谢你把一只老海豚带回了家。"
+msgstr "秃鹫还在上面盘旋，就像我小时候一样。谢谢{you|你|你|你们}把一只老海豚带回了家。"
 
 #. The title of a mission.
 #: data/missions/pod_cliff_4_where_the_cliff_pod_hunted.tres
@@ -7748,7 +7748,7 @@ msgstr "跟着薇拉沿着外海岸的悬崖游，学唱悬崖海豚群的歌。
 #. Said by vela (Vela, a female dolphin who leads the cliff pod) when this part of the mission is done.
 #: data/missions/pod_cliff_7_the_cliff_pods_gift.tres
 msgid "Now you are of the cliff pod too. You are the first dolphin of two pods since the quarrel."
-msgstr "现在你也是悬崖海豚群的一员了。自从吵架以来，你是第一只属于两个海豚群的海豚。"
+msgstr "现在{you|你|你|你们}也是悬崖海豚群的{you|一员|一员|成员}了。自从吵架以来，{you|你|你|你们}是{you|第一只|第一只|最早}属于两个海豚群的海豚。"
 
 #. The title of a mission.
 #: data/missions/pod_cliff_7_the_cliff_pods_gift.tres
@@ -7803,7 +7803,7 @@ msgstr "把它们带给佩罗。"
 #. Said by pero (Pero, a young male dolphin, Bonaca's son) when this part of the mission is done.
 #: data/missions/pod_errand_fish_for_pero.tres
 msgid "Mmm! One day I'll catch fish for you."
-msgstr "嗯！总有一天我也会给你抓鱼。"
+msgstr "嗯！总有一天我也会给{you|你|你|你们}抓鱼。"
 
 #. The title of a mission.
 #: data/missions/pod_errand_fish_for_pero.tres
@@ -7933,7 +7933,7 @@ msgstr "在苏萨克外面的浅海台地上找到格罗姆和远方海豚群。
 #. Said by grom (Grom, a male dolphin who leads the far pod) when this part of the mission is done.
 #: data/missions/pod_far_1_out_past_susak.tres
 msgid "Nona's grandchild. If you want to talk, swim. Keep up with us, if you can."
-msgstr "诺娜的孙辈。要是你想说话，就游吧。能跟上的话，就跟上我们。"
+msgstr "诺娜的孙辈。要是{you|你|你|你们}想说话，就游吧。能跟上的话，就跟上我们。"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/pod_far_1_out_past_susak.tres
@@ -7998,7 +7998,7 @@ msgstr "把乌涅外面那张旧网的碎片拿上来：{picked}/{count}。"
 #. Said by grom (Grom, a male dolphin who leads the far pod) when this part of the mission is done.
 #: data/missions/pod_far_3_the_net_that_took_mali.tres
 msgid "...Thank you, little one. Nobody ever did that. Not the cliff pod, not Nona's pod. Nobody."
-msgstr "……谢谢你，小家伙。从来没有谁这样做过。悬崖海豚群没有，诺娜的海豚群也没有。谁也没有。"
+msgstr "……谢谢{you|你|你|你们}，{you|小家伙|小家伙|小家伙们}。从来没有谁这样做过。悬崖海豚群没有，诺娜的海豚群也没有。谁也没有。"
 
 #. The title of a mission.
 #: data/missions/pod_far_3_the_net_that_took_mali.tres
@@ -8103,7 +8103,7 @@ msgstr "玩马利的游戏：和格罗姆还有小海豚们一起跳！"
 #. Said by grom (Grom, a male dolphin who leads the far pod) when this part of the mission is done.
 #: data/missions/pod_far_7_groms_gift.tres
 msgid "Round and round. ...Thank you. Now Mali's game is played again, by the calves of two pods."
-msgstr "一圈又一圈。……谢谢你。现在两个海豚群的小海豚们又玩起马利的游戏了。"
+msgstr "一圈又一圈。……谢谢{you|你|你|你们}。现在两个海豚群的小海豚们又玩起马利的游戏了。"
 
 #. The title of a mission.
 #: data/missions/pod_far_7_groms_gift.tres
@@ -8123,7 +8123,7 @@ msgstr "跟着斯蒂娜沿着海岸游到萨利。"
 #. Said by stina (Stina, a female dolphin who leads the Kornati pod) when this part of the mission is done.
 #: data/missions/pod_kornati_1_the_kornati_whistle.tres
 msgid "You whistle it badly. But you whistle it. The Kornati pod will answer you now."
-msgstr "你吹得不好。可是你会吹了。现在科尔纳蒂海豚群会回应你了。"
+msgstr "{you|你|你|你们}吹得不好。可是{you|你|你|你们}会吹了。现在科尔纳蒂海豚群会回应{you|你|你|你们}了。"
 
 #. The title of a mission.
 #: data/missions/pod_kornati_1_the_kornati_whistle.tres
@@ -8148,7 +8148,7 @@ msgstr "把它们带给斯蒂娜。"
 #. Said by stina (Stina, a female dolphin who leads the Kornati pod) when this part of the mission is done.
 #: data/missions/pod_kornati_2_fish_for_the_kornati_mothers.tres
 msgid "Four fish, from a stranger. The mothers have asked me who you are. I told them: a friend."
-msgstr "四条鱼，来自一个外来的海豚。妈妈们问我你是谁。我告诉她们：一个朋友。"
+msgstr "四条鱼，来自{you|一只外来的|一只外来的|两只外来的}海豚。妈妈们问我{you|你|你|你们}是谁。我告诉她们：{you|一个朋友|一个朋友|两个朋友}。"
 
 #. The title of a mission.
 #: data/missions/pod_kornati_2_fish_for_the_kornati_mothers.tres
@@ -8258,7 +8258,7 @@ msgstr "跟着博纳察绕拉夫尼克的小岛游一圈，再回到斯蒂尼瓦
 #. Said by bonaca (Bonaca, a female dolphin who leads the pod of the far islands) when this part of the mission is done.
 #: data/missions/pod_vis_1_keep_up_with_bonaca.tres
 msgid "You keep up, and you don't show off. The pod of the far islands will answer your whistle."
-msgstr "你能跟上，还不炫耀。远方岛屿的海豚群会回应你的哨声。"
+msgstr "{you|你|你|你们}能跟上，还不炫耀。远方岛屿的海豚群会回应{you|你|你|你们}的哨声。"
 
 #. The title of a mission.
 #: data/missions/pod_vis_1_keep_up_with_bonaca.tres
@@ -8283,7 +8283,7 @@ msgstr "把它们带给博纳察。"
 #. Said by bonaca (Bonaca, a female dolphin who leads the pod of the far islands) when this part of the mission is done.
 #: data/missions/pod_vis_2_fish_for_the_vis_old_ones.tres
 msgid "The old ones say you hunt like a dolphin of the far islands. That is the highest praise they know."
-msgstr "老海豚们说你捕鱼像远方岛屿的海豚一样。这是它们知道的最高的夸奖。"
+msgstr "老海豚们说{you|你|你|你们}捕鱼像远方岛屿的海豚一样。这是它们知道的最高的夸奖。"
 
 #. The title of a mission.
 #: data/missions/pod_vis_2_fish_for_the_vis_old_ones.tres
@@ -8303,7 +8303,7 @@ msgstr "保护维斯的小海豚：赶走了{chased}/{sharks}条鲨鱼。"
 #. Said by bonaca (Bonaca, a female dolphin who leads the pod of the far islands) when this part of the mission is done.
 #: data/missions/pod_vis_3_the_vis_calves.tres
 msgid "Pero swam to you as soon as the first shark came. He trusts you more than me, I think."
-msgstr "第一条鲨鱼一来，佩罗就游到你身边了。我想，他信任你比信任我还多。"
+msgstr "第一条鲨鱼一来，佩罗就游到{you|你|你|你们}身边了。我想，他信任{you|你|你|你们}比信任我还多。"
 
 #. The title of a mission.
 #: data/missions/pod_vis_3_the_vis_calves.tres
@@ -8343,7 +8343,7 @@ msgstr "帮佩罗把沙丁鱼赶到斯蒂尼瓦。"
 #. Said by pero (Pero, a young male dolphin, Bonaca's son) when this part of the mission is done.
 #: data/missions/pod_vis_5_pero_leads_the_hunt.tres
 msgid "I led it! Well, we led it. Well, you mostly led it. But I led it too! Like you did, when you were small?"
-msgstr "我带领的！好吧，是我们带领的。好吧，大部分是你带领的。可是我也带领了！就像你小时候那样？"
+msgstr "我带领的！好吧，是我们带领的。好吧，大部分是{you|你|你|你们}带领的。可是我也带领了！就像{you|你|你|你们}小时候那样？"
 
 #. Said by pero (Pero, a young male dolphin, Bonaca's son) when this part of the mission is done.
 #: data/missions/pod_vis_5_pero_leads_the_hunt.tres

@@ -61,6 +61,13 @@ static func draw_conversation(hud: Hud, talk: Conversation) -> void:
             Hud.GOLD,
             HORIZONTAL_ALIGNMENT_CENTER
         )
+    # Only one of two players answers: how to do it speaks to that one alone.
+    var addressed := Grammar.addressed
+    Grammar.addressed = 1 if talk.for_partner else 0
+    var left := hud.tr("← lift your left hand")
+    var right := hud.tr("lift your right hand →")
+    var keep_up := hud.tr("Keep your hand up until the card is full.")
+    Grammar.addressed = addressed
     var cards := HudLayout.answer_cards(drop)
     for k in 2:
         var card := cards[k]
@@ -84,14 +91,14 @@ static func draw_conversation(hud: Hud, talk: Conversation) -> void:
         )
         hud.write_fit(
             card.position + Vector2(0, card.size.y + 36),
-            hud.tr("← lift your left hand") if k == 0 else hud.tr("lift your right hand →"),
+            left if k == 0 else right,
             TextFit.ELBOW,
             Color.WHITE,
             HORIZONTAL_ALIGNMENT_CENTER
         )
     hud.write_fit(
         rect.position + Vector2(0, 360 + drop),
-        hud.tr("Keep your hand up until the card is full."),
+        keep_up,
         TextFit.TALK_HINT,
         Hud.GOLD,
         HORIZONTAL_ALIGNMENT_CENTER

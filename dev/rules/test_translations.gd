@@ -42,6 +42,7 @@ func _initialize() -> void:
     _check_direction()
     _check_at_once()
     _check_grammar()
+    _check_forms_for_two()
     if failures == 0:
         print("PASS test_translations")
     finish()
@@ -432,3 +433,39 @@ func _check_grammar() -> void:
         _check(translation is AddressedTranslation, "Grammar: %s is not wrapped" % each)
     Grammar.addressed = before_addressed
     Grammar.females.assign(before_females)
+
+
+## The texts of the missions two players can choose speak to both: a choice of
+## the forms for whom they speak to needs one for two, unless the text names
+## one of the two (translations/README.md).
+func _check_forms_for_two() -> void:
+    var texts: Dictionary[String, bool] = {}
+    for mission in MissionRunner.load_catalog():
+        if TwoPlayerGame.region_of(mission) == "":
+            continue
+        # (Of two players, only the first plays tag: "You're it!".)
+        if not mission.steps.any(func(step: MissionStep) -> bool: return step is TagStep):
+            texts[mission.title] = true
+        for step in mission.steps:
+            texts[step.objective] = true
+            texts[step.hint] = true
+            for line in step.done_lines:
+                texts[line] = true
+            if step is ChoiceStep:
+                for line in (step as ChoiceStep).lines:
+                    texts[line] = true
+    _check(texts.size() > 500, "Two players: only %d texts of missions" % texts.size())
+    var choice := RegEx.create_from_string("\\{you\\|([^{}]|\\{[A-Za-z_]+\\})*\\}")
+    for locale: String in Languages.NAMES:
+        # (In Hindi the form for one, "tum", is right for two as well.)
+        if locale == Languages.SOURCE or locale == "hi":
+            continue
+        var translation: Translation = load("res://translations/%s.po" % locale)
+        for text in texts:
+            if text == "" or ("{mira}" in text) != ("{niko}" in text):
+                continue
+            for found in choice.search_all(String(translation.get_message(text))):
+                _check(
+                    found.get_string().count("|") >= 3,
+                    "%s: no form for two in %s of: %s" % [locale, found.get_string(), text]
+                )

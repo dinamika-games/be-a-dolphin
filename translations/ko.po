@@ -1030,7 +1030,7 @@ msgstr "조심해요, 모래 속에 독가시 물고기가 있어요! 가시에 
 
 #: scenes/rules/world.gd
 msgid "The pod herds a shoal to you. Eat, little one, but learn to hunt!"
-msgstr "무리가 물고기 떼를 몰아 줘요. 먹어요, 꼬마 친구. 하지만 사냥하는 법도 배워야 해요!"
+msgstr "무리가 물고기 떼를 몰아 줘요. 먹어요, {you|꼬마 친구|꼬마 친구|꼬마 친구들}. 하지만 사냥하는 법도 배워야 해요!"
 
 #: scenes/rules/world.gd
 msgid "{name} hid in the rocks. Come slowly, and wait."
@@ -1427,7 +1427,7 @@ msgstr "{name}: 도착, {seconds}초"
 
 #: scenes/sea/hud_game.gd
 msgid "Through the rings, in your colour!"
-msgstr "내 색깔 고리를 통과해요!"
+msgstr "{you|내|내|각자} 색깔 고리를 통과해요!"
 
 #: scenes/sea/hud_game.gd
 msgid "{name} wins!"
@@ -2155,7 +2155,7 @@ msgstr "내 풀밭이야! 바다풀이 내가 어릴 때처럼 초록색이에�
 #. Said by kora (Kora, an old female loggerhead turtle) when this part of the mission is done.
 #: data/missions/05_koras_meadow.tres
 msgid "Thank you, young one. Come and visit me here."
-msgstr "고마워요, 꼬마 친구. 여기로 나를 보러 와요."
+msgstr "고마워요, {you|꼬마 친구|꼬마 친구|꼬마 친구들}. 여기로 나를 보러 와요."
 
 #. The title of a mission.
 #: data/missions/05_koras_meadow.tres
@@ -2281,7 +2281,7 @@ msgstr "옆에서 상어를 들이받아요: {sharks}마리 중 {chased}마리 �
 #. Said by brko (Brko, a male dolphin) when this part of the mission is done.
 #: data/missions/09_the_first_shark.tres
 msgid "It's gone! You are brave, little one. Braver than I was at your age."
-msgstr "가 버렸어요! 꼬마 친구, 정말 용감해요. 내가 그 나이 때보다 더 용감해요."
+msgstr "가 버렸어요! {you|꼬마 친구|꼬마 친구|꼬마 친구들}, 정말 용감해요. 내가 그 나이 때보다 더 용감해요."
 
 #. The title of a mission.
 #: data/missions/09_the_first_shark.tres
@@ -2451,7 +2451,7 @@ msgstr "온 무리가 함께 뒤따라오네요. 그럴 줄 알았어요, {mira}
 #. Said by nona (Nona, a female dolphin, Mira's grandmother) when this part of the mission is done.
 #: data/missions/14_nonas_whistle.tres
 msgid "I am old and tired. From now on, the young ones will follow your whistle."
-msgstr "나는 늙고 지쳤어요. 이제부터 어린 돌고래들은 이 휘파람을 따라갈 거예요. 꼬마의 휘파람을요."
+msgstr "나는 늙고 지쳤어요. 이제부터 어린 돌고래들은 이 휘파람을 따라갈 거예요. {you|꼬마의|꼬마의|꼬마들의} 휘파람을요."
 
 #. The title of a mission.
 #: data/missions/14_nonas_whistle.tres
@@ -2596,7 +2596,7 @@ msgstr "절벽 틈에서 늙은 키르냐를 찾아요."
 #. Said by kirnja (Kirnja, an old male grouper) when this part of the mission is done.
 #: data/missions/18_old_kirnja.tres
 msgid "Hrrm. A dolphin who asks before {she} eats. The fish? They went south, little one. Every shoal, through the Kornati. Something turned them back at the door."
-msgstr "흐음. 먹기 전에 먼저 물어보는 돌고래라니. 물고기? 남쪽으로 갔단다, 꼬마야. 물고기 떼가 모두 코르나티를 지나서. 그런데 무언가가 문 앞에서 그들을 돌려보냈지."
+msgstr "흐음. 먹기 전에 먼저 물어보는 {you|돌고래라니|돌고래라니|돌고래들이라니}. 물고기? 남쪽으로 갔단다, {you|꼬마야|꼬마야|꼬마들아}. 물고기 떼가 모두 코르나티를 지나서. 그런데 무언가가 문 앞에서 그들을 돌려보냈지."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/18_old_kirnja.tres
@@ -2631,7 +2631,7 @@ msgstr "레브르나카 옆 초록 배로 헤엄쳐 가요."
 #. Said by ranger_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/19_the_green_boat.tres
 msgid "Hello! We are the rangers of the Kornati. We know the yellow boat of Lošinj. They told us about a dolphin who helps!"
-msgstr "안녕! 우리는 코르나티 보호 대원이에요. 로시니의 노란 배를 알아요. 도와주는 돌고래 이야기를 들었어요!"
+msgstr "안녕! 우리는 코르나티 보호 대원이에요. 로시니의 노란 배를 알아요. {you|도와주는 돌고래|도와주는 돌고래|도와주는 돌고래들} 이야기를 들었어요!"
 
 #. Said by ranger_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/19_the_green_boat.tres
@@ -2646,7 +2646,7 @@ msgstr "초록 배 옆에서 헤엄쳐요: {seconds}초 더."
 #. Said by ranger_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/19_the_green_boat.tres
 msgid "There it is, your nick! The yellow boat has it in their book too. You are the first dolphin in both."
-msgstr "여기 있다, 지느러미 홈! 노란 배 도감에도 있어요. 두 도감 모두에 실린 첫 돌고래예요."
+msgstr "여기 있다, 지느러미 홈! 노란 배 도감에도 있어요. 두 도감 모두에 실린 {you|첫 돌고래예요|첫 돌고래예요|첫 돌고래들이에요}."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/19_the_green_boat.tres
@@ -2927,7 +2927,7 @@ msgstr "피시케라 근처에서 어린 거북 라다를 찾아요."
 #. Said by lada (Lada, a young female loggerhead turtle) when this part of the mission is done.
 #: data/missions/27_lada_the_young_turtle.tres
 msgid "Are you the dolphin Kora sent? There's no seagrass here, only stone!"
-msgstr "코라가 보낸 돌고래예요? 여기는 바다풀이 없어요. 돌뿐이에요!"
+msgstr "코라가 보낸 {you|돌고래예요|돌고래예요|돌고래들이에요}? 여기는 바다풀이 없어요. 돌뿐이에요!"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/27_lada_the_young_turtle.tres
@@ -3233,7 +3233,7 @@ msgstr "해면 잠수부들에게 가져다줘요."
 #. Said by krapanj_divers (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/34_the_sponge_divers.tres
 msgid "Grandfather's helmet! Thank you, dolphin. If ever you need divers, you call us. Divers help those who help."
-msgstr "할아버지 헬멧이다! 고마워요, 돌고래야. 잠수부가 필요하면 언제든 불러요. 잠수부는 도와준 친구를 꼭 도와요."
+msgstr "할아버지 헬멧이다! 고마워요, {you|돌고래야|돌고래야|돌고래들아}. 잠수부가 필요하면 언제든 불러요. 잠수부는 도와준 친구를 꼭 도와요."
 
 #. The title of a mission.
 #: data/missions/34_the_sponge_divers.tres
@@ -3268,7 +3268,7 @@ msgstr "보도를 데리고 여객선을 지나 물길 밖으로 나가요."
 #. An answer the player picks with an elbow (short, a few words).
 #: data/missions/35_bodo_up_the_river.tres
 msgid "Now! Stay right behind me."
-msgstr "지금! 내 바로 뒤에 붙어요."
+msgstr "지금! {you|내|내|우리} 바로 뒤에 붙어요."
 
 #. Said after the player chose this answer.
 #: data/missions/35_bodo_up_the_river.tres
@@ -3348,7 +3348,7 @@ msgstr "키르냐에게 헤엄쳐 가서 알려요."
 #. Said by kirnja (Kirnja, an old male grouper) when this part of the mission is done.
 #: data/missions/36_what_the_fish_say.tres
 msgid "Quiet, you say. The fish feel what you do not see. Go back with your clicks, little one."
-msgstr "조용하다고. 물고기는 네 눈에 안 보이는 것을 느낀단다. 딸깍 소리를 내면서 다시 가 보렴, 꼬마야."
+msgstr "조용하다고. 물고기는 {you|네|네|너희} 눈에 안 보이는 것을 느낀단다. 딸깍 소리를 내면서 다시 가 보렴, {you|꼬마야|꼬마야|꼬마들아}."
 
 #. The title of a mission.
 #: data/missions/36_what_the_fish_say.tres
@@ -3648,7 +3648,7 @@ msgstr "발에게 가져다줘요."
 #. Said by val (Val, a young male striped dolphin) when this part of the mission is done.
 #: data/missions/46_val_is_hungry.tres
 msgid "Sardines! At home we eat the little squid that come up at night. These are good too. Thank you, big grey dolphin."
-msgstr "정어리다! 우리 집에서는 밤에 올라오는 작은 오징어를 먹어요. 이것도 맛있어요. 고마워요, 큰 회색 돌고래야."
+msgstr "정어리다! 우리 집에서는 밤에 올라오는 작은 오징어를 먹어요. 이것도 맛있어요. 고마워요, 큰 회색 {you|돌고래야|돌고래야|돌고래들아}."
 
 #. The title of a mission.
 #: data/missions/46_val_is_hungry.tres
@@ -3758,7 +3758,7 @@ msgstr "스티니바 근처에서 먼 섬 무리의 대장을 찾아요."
 #. Said by bonaca (Bonaca, a female dolphin who leads the pod of the far islands) when this part of the mission is done.
 #: data/missions/50_bonaca.tres
 msgid "A grey one from the north, and a striped one from the deep. The sea is full of surprises this summer. I am Bonaca: it means a calm sea."
-msgstr "북쪽에서 온 회색 돌고래와 깊은 바다에서 온 줄무늬돌고래라. 올여름 바다는 놀라운 일투성이네요. 나는 보나차예요. 잔잔한 바다라는 뜻이죠."
+msgstr "북쪽에서 온 {you|회색 돌고래와|회색 돌고래와|회색 돌고래들과} 깊은 바다에서 온 줄무늬돌고래라. 올여름 바다는 놀라운 일투성이네요. 나는 보나차예요. 잔잔한 바다라는 뜻이죠."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/50_bonaca.tres
@@ -3768,7 +3768,7 @@ msgstr "보나차에게 헤엄쳐 가서 발의 가족에 대해 물어봐요."
 #. Said by bonaca (Bonaca, a female dolphin who leads the pod of the far islands) when this part of the mission is done.
 #: data/missions/50_bonaca.tres
 msgid "The striped ones pass here at the end of every summer, out in the deep. They will come. Stay with us until then, both of you."
-msgstr "줄무늬돌고래들은 여름이 끝날 때마다 먼 깊은 바다로 여기를 지나가요. 올 거예요. 그때까지 둘 다 우리와 함께 지내요."
+msgstr "줄무늬돌고래들은 여름이 끝날 때마다 먼 깊은 바다로 여기를 지나가요. 올 거예요. 그때까지 {you|둘 다|둘 다|모두} 우리와 함께 지내요."
 
 #. The title of a mission.
 #. The name of a character of the sea (a dolphin): a proper name stays as it is.
@@ -3824,7 +3824,7 @@ msgstr "곰 동굴에 들어가서 어둠 속에서 숨 쉬는 게 누군지 찾
 #. Said by medi (Medi, a female Mediterranean monk seal (not a fish)) when this part of the mission is done.
 #: data/missions/52_the_bear_cave.tres
 msgid "Who's there? Go away! ...Oh. A dolphin. Dolphins don't hurt seals. Come in, but quietly."
-msgstr "거기 누구야? 저리 가! ...아. 돌고래구나. 돌고래는 물범을 해치지 않죠. 들어와요, 하지만 조용히요."
+msgstr "거기 누구야? 저리 가! ...아. {you|돌고래구나|돌고래구나|돌고래들이구나}. 돌고래는 물범을 해치지 않죠. 들어와요, 하지만 조용히요."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/52_the_bear_cave.tres
@@ -3859,7 +3859,7 @@ msgstr "동굴 입구에 있는 메디에게 가져다줘요. 천천히요!"
 #. Said by medi (Medi, a female Mediterranean monk seal (not a fish)) when this part of the mission is done.
 #: data/missions/53_medis_fish.tres
 msgid "Thank you. Inside my cave there is a little beach of pebbles, where I sleep. Nobody knows. Only you."
-msgstr "고마워요. 내 동굴 안에는 내가 자는 작은 자갈 해변이 있어요. 아무도 몰라요. 이제 우리 둘만의 비밀이에요."
+msgstr "고마워요. 내 동굴 안에는 내가 자는 작은 자갈 해변이 있어요. 아무도 몰라요. 이제 우리 {you|둘만의|둘만의|셋만의} 비밀이에요."
 
 #. The title of a mission.
 #: data/missions/53_medis_fish.tres
@@ -4084,7 +4084,7 @@ msgstr "발을 가족에게 데려다줘요."
 #. Said by val_pod (Val's family, striped dolphins (several; we)) when this part of the mission is done.
 #: data/missions/59_vals_family.tres
 msgid "Thank you, grey one. Striped dolphins do not forget."
-msgstr "고마워요, 회색 친구. 줄무늬돌고래는 잊지 않아요."
+msgstr "고마워요, {you|회색 친구|회색 친구|회색 친구들}. 줄무늬돌고래는 잊지 않아요."
 
 #. An answer the player picks with an elbow (short, a few words).
 #: data/missions/59_vals_family.tres
@@ -4494,7 +4494,7 @@ msgstr "노를 가져다주고, 카약들과 함께 옛 항구까지 헤엄쳐�
 #. Said by kayak_group (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/70_the_kayaks_under_the_walls.tres
 msgid "The walls go all the way round the old town, two kilometres of them. And today, a dolphin swam all the way round with us!"
-msgstr "성벽이 옛 시가지를 빙 둘러싸고 있어요. 2킬로미터나 돼요. 그리고 오늘은 돌고래가 우리랑 같이 한 바퀴를 다 돌았어요!"
+msgstr "성벽이 옛 시가지를 빙 둘러싸고 있어요. 2킬로미터나 돼요. 그리고 오늘은 {you|돌고래가|돌고래가|돌고래들이} 우리랑 같이 한 바퀴를 다 돌았어요!"
 
 #. The title of a mission.
 #: data/missions/70_the_kayaks_under_the_walls.tres
@@ -4529,7 +4529,7 @@ msgstr "페로를 데리고 항구를 빠져나가 로크룸으로 가요. 배�
 #. Said by harbour_pilot (the harbour pilot, a person (gender not given: avoid gendered forms, else masculine)) when this part of the mission is done.
 #: data/missions/71_pero_in_the_harbour.tres
 msgid "Out, and not a scratch! Don't let him do that again, dolphin."
-msgstr "긁힌 데 하나 없이 나왔네요! 다시는 저러지 못하게 해 줘요, 돌고래야."
+msgstr "긁힌 데 하나 없이 나왔네요! 다시는 저러지 못하게 해 줘요, {you|돌고래야|돌고래야|돌고래들아}."
 
 #. The title of a mission.
 #: data/missions/71_pero_in_the_harbour.tres
@@ -4714,7 +4714,7 @@ msgstr "저기, 스라카네 옆에서 갈매기들이 잠수하고 있어. 물�
 #. Said by gull (the gull, a female gull) when this part of the mission is done.
 #: data/missions/77_the_winter_sardines.tres
 msgid "Nona says: then the sardines must be shared, or the old quarrel comes back. Vela and Grom are both asking for you."
-msgstr "노나가 그러는데, 그럼 정어리를 나눠야 한대. 안 그러면 옛날 싸움이 다시 시작될 거래. 벨라랑 그롬이 둘 다 너를 찾고 있어."
+msgstr "노나가 그러는데, 그럼 정어리를 나눠야 한대. 안 그러면 옛날 싸움이 다시 시작될 거래. 벨라랑 그롬이 둘 다 {you|너를|너를|너희를} 찾고 있어."
 
 #. The title of a mission.
 #: data/missions/77_the_winter_sardines.tres
@@ -4874,7 +4874,7 @@ msgstr "큰 사냥 이끌기: 겨울 물고기 떼를 문어 바위로 몰아가
 #. Said by nona (Nona, a female dolphin, Mira's grandmother) when this part of the mission is done.
 #: data/missions/81_heart_of_the_pod.tres
 msgid "Four pods, one hunt, behind one young dolphin."
-msgstr "네 무리가 한 어린 돌고래를 따라 함께 사냥했어요."
+msgstr "네 무리가 {you|한 어린|한 어린|두 어린} 돌고래를 따라 함께 사냥했어요."
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother) when this part of the mission is done.
 #: data/missions/81_heart_of_the_pod.tres
@@ -4924,7 +4924,7 @@ msgstr "무리가 여름을 어디서 보낼까요?"
 #. What to do now (shown on the screen during the mission).
 #: data/missions/82_the_summer_route.tres
 msgid "Swim to your mother and tell her."
-msgstr "엄마에게 헤엄쳐 가서 알려요."
+msgstr "{you|엄마|엄마|루나}에게 헤엄쳐 가서 알려요."
 
 #. Said by luna (Luna, a female dolphin, Mira's mother) when this part of the mission is done.
 #: data/missions/82_the_summer_route.tres
@@ -4984,7 +4984,7 @@ msgstr "토니에게 학꽁치를 보여 줘요."
 #. Said by toni (Toni, a young male dolphin) when this part of the mission is done.
 #: data/missions/errand_a_garfish_for_toni.tres
 msgid "No way! Okay... you win."
-msgstr "말도 안 돼! 좋아... 네가 이겼어."
+msgstr "말도 안 돼! 좋아... {you|네가|네가|너희가} 이겼어."
 
 #. The title of a mission.
 #: data/missions/errand_a_garfish_for_toni.tres
@@ -5049,7 +5049,7 @@ msgstr "로벤스카 만에서 벨리로시니 사람들을 위해 뛰어오르�
 #. Said by yellow_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_a_show_for_veli_losinj.tres
 msgid "The old harbour cheered! Veli Lošinj says you are its dolphin now."
-msgstr "옛 항구가 떠나갈 듯 환호했어요! 벨리로시니 사람들이 이제 자기네 돌고래래요."
+msgstr "옛 항구가 떠나갈 듯 환호했어요! 벨리로시니 사람들이 이제 자기네 {you|돌고래래요|돌고래래요|돌고래들이래요}."
 
 #. The title of a mission.
 #: data/missions/errand_a_show_for_veli_losinj.tres
@@ -5284,7 +5284,7 @@ msgstr "홍합 양식장 주인에게 가져다줘요."
 #. Said by mussel_farmer (the mussel farmer, a person (gender not given: avoid gendered forms, else masculine)) when this part of the mission is done.
 #: data/missions/errand_floats_of_the_mussel_farm.tres
 msgid "Back on the line they go, every one. A farmer could get used to a dolphin."
-msgstr "하나도 빠짐없이 다시 줄에 달았어요. 돌고래가 있으니까 양식장 일이 훨씬 편하네요."
+msgstr "하나도 빠짐없이 다시 줄에 달았어요. {you|돌고래가|돌고래가|돌고래들이} 있으니까 양식장 일이 훨씬 편하네요."
 
 #. The title of a mission.
 #: data/missions/errand_floats_of_the_mussel_farm.tres
@@ -5459,7 +5459,7 @@ msgstr "코라를 해협에 있는 해파리들에게 데려가요."
 #. Said by kora (Kora, an old female loggerhead turtle) when this part of the mission is done.
 #: data/missions/errand_jellyfish_for_kora.tres
 msgid "Delicious. And the fewer there are, the fewer will sting you, young one."
-msgstr "맛있다. 그리고 해파리가 줄어들수록 쏘일 일도 줄어요, 꼬마야."
+msgstr "맛있다. 그리고 해파리가 줄어들수록 쏘일 일도 줄어요, {you|꼬마야|꼬마야|꼬마들아}."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_jellyfish_for_kora.tres
@@ -5744,7 +5744,7 @@ msgstr "뱃사공들에게 가져다줘요."
 #. Said by cave_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_litter_of_stiniva.tres
 msgid "We'll take it to the port. The cove is clean again, dolphin."
-msgstr "항구로 가져갈게요. 작은 만이 다시 깨끗해졌어요, 돌고래야."
+msgstr "항구로 가져갈게요. 작은 만이 다시 깨끗해졌어요, {you|돌고래야|돌고래야|돌고래들아}."
 
 #. The title of a mission.
 #: data/missions/errand_litter_of_stiniva.tres
@@ -6359,7 +6359,7 @@ msgstr "그리스 배의 포도주 항아리예요! 옛날 그리스 사람들�
 #. Said by korcula_divers (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_the_amphorae_of_przina.tres
 msgid "Children will see these in the museum of Korčula. We'll say a dolphin found them."
-msgstr "아이들이 코르출라 박물관에서 이 항아리를 보게 될 거예요. 돌고래가 찾았다고 말해 줄게요."
+msgstr "아이들이 코르출라 박물관에서 이 항아리를 보게 될 거예요. {you|돌고래가|돌고래가|돌고래들이} 찾았다고 말해 줄게요."
 
 #. The title of a mission.
 #: data/missions/errand_the_amphorae_of_przina.tres
@@ -6464,7 +6464,7 @@ msgstr "카라크 범선에 가져다줘요."
 #. Said by carrack (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_the_carracks_compass.tres
 msgid "Its needle points north again. Towards your home, dolphin."
-msgstr "바늘이 다시 북쪽을 가리켜요. 돌고래야, 고향 쪽이에요."
+msgstr "바늘이 다시 북쪽을 가리켜요. {you|돌고래야|돌고래야|돌고래들아}, 고향 쪽이에요."
 
 #. The title of a mission.
 #: data/missions/errand_the_carracks_compass.tres
@@ -6539,7 +6539,7 @@ msgstr "바디야 바닷가에서 뛰어오르기: {count}번 중 {leaps}번."
 #. Said by kate (Kate, a girl rowing with her grandmother) when this part of the mission is done.
 #: data/missions/errand_the_deer_of_badija.tres
 msgid "Look, look! A deer! Two deer! They came down to the water to see you!"
-msgstr "봐요, 봐요! 사슴이에요! 사슴 두 마리! 돌고래를 보러 물가로 내려왔어요!"
+msgstr "봐요, 봐요! 사슴이에요! 사슴 두 마리! {you|돌고래를|돌고래를|돌고래들을} 보러 물가로 내려왔어요!"
 
 #. Said by kate (Kate, a girl rowing with her grandmother) when this part of the mission is done.
 #: data/missions/errand_the_deer_of_badija.tres
@@ -6916,7 +6916,7 @@ msgstr "옛 항구의 갈매기에게 헤엄쳐 가서 무리나의 소식을 �
 #. Said by gull (the gull, a female gull) when this part of the mission is done.
 #: data/missions/errand_the_moray_of_the_walls.tres
 msgid "To Lošinj? I'll be there before you, dolphin. Teeth, yes. Jegi will laugh."
-msgstr "로시니까지? 너보다 먼저 가 있을게, 돌고래야. 이빨 얘기, 알았어. 예기가 웃겠네."
+msgstr "로시니까지? {you|너보다|너보다|너희보다} 먼저 가 있을게, {you|돌고래야|돌고래야|돌고래들아}. 이빨 얘기, 알았어. 예기가 웃겠네."
 
 #. The title of a mission.
 #: data/missions/errand_the_moray_of_the_walls.tres
@@ -7473,7 +7473,7 @@ msgstr "세 무리의 아기 돌고래들을 코라의 풀밭으로 데려가기
 #. Said by kora (Kora, an old female loggerhead turtle) when this part of the mission is done.
 #: data/missions/pod_all_3_the_peace_of_the_pods.tres
 msgid "...and so the three pods became friends again, because one young dolphin swam to all of them. Now you know. Never forget it, little ones."
-msgstr "...그렇게 세 무리는 다시 친구가 됐단다. 어린 돌고래 하나가 모두에게 헤엄쳐 갔기 때문이지. 이제 알았지? 절대 잊지 마라, 아가들아."
+msgstr "...그렇게 세 무리는 다시 친구가 됐단다. 어린 돌고래 {you|하나가|하나가|둘이} 모두에게 헤엄쳐 갔기 때문이지. 이제 알았지? 절대 잊지 마라, 아가들아."
 
 #. The title of a mission.
 #: data/missions/pod_all_3_the_peace_of_the_pods.tres
@@ -7548,7 +7548,7 @@ msgstr "오소르 옆에 있는 절벽 무리의 벨라에게 헤엄쳐 가요."
 #. Said by vela (Vela, a female dolphin who leads the cliff pod) when this part of the mission is done.
 #: data/missions/pod_cliff_1_three_pods.tres
 msgid "Nona's grandchild. Nona sends a calf to speak for her?"
-msgstr "노나의 손주로군요. 노나가 대신 말하라고 아기를 보냈다고요?"
+msgstr "노나의 {you|손주로군요|손주로군요|손주들이로군요}. 노나가 대신 말하라고 {you|아기를|아기를|아기들을} 보냈다고요?"
 
 #. Said by vela (Vela, a female dolphin who leads the cliff pod) when this part of the mission is done.
 #: data/missions/pod_cliff_1_three_pods.tres
@@ -7748,7 +7748,7 @@ msgstr "벨라를 따라 바깥 해안 절벽을 헤엄치며 절벽 무리의 �
 #. Said by vela (Vela, a female dolphin who leads the cliff pod) when this part of the mission is done.
 #: data/missions/pod_cliff_7_the_cliff_pods_gift.tres
 msgid "Now you are of the cliff pod too. You are the first dolphin of two pods since the quarrel."
-msgstr "이제 절벽 무리이기도 해요. 다툼 이후로 두 무리에 속한 첫 돌고래예요."
+msgstr "이제 절벽 무리이기도 해요. 다툼 이후로 두 무리에 속한 {you|첫 돌고래예요|첫 돌고래예요|첫 돌고래들이에요}."
 
 #. The title of a mission.
 #: data/missions/pod_cliff_7_the_cliff_pods_gift.tres
@@ -7933,7 +7933,7 @@ msgstr "수사크 너머 바닷속 언덕에서 그롬과 먼 바다 무리를 �
 #. Said by grom (Grom, a male dolphin who leads the far pod) when this part of the mission is done.
 #: data/missions/pod_far_1_out_past_susak.tres
 msgid "Nona's grandchild. If you want to talk, swim. Keep up with us, if you can."
-msgstr "노나의 손주로군요. 이야기하고 싶으면 헤엄쳐요. 따라올 수 있으면 따라와 봐요."
+msgstr "노나의 {you|손주로군요|손주로군요|손주들이로군요}. 이야기하고 싶으면 헤엄쳐요. 따라올 수 있으면 따라와 봐요."
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/pod_far_1_out_past_susak.tres
@@ -7998,7 +7998,7 @@ msgstr "우니예 앞바다에서 낡은 그물 조각 건져 올리기: {count}
 #. Said by grom (Grom, a male dolphin who leads the far pod) when this part of the mission is done.
 #: data/missions/pod_far_3_the_net_that_took_mali.tres
 msgid "...Thank you, little one. Nobody ever did that. Not the cliff pod, not Nona's pod. Nobody."
-msgstr "...고마워요, 꼬마야. 아무도 그런 적이 없었어요. 절벽 무리도, 노나의 무리도. 아무도요."
+msgstr "...고마워요, {you|꼬마야|꼬마야|꼬마들아}. 아무도 그런 적이 없었어요. 절벽 무리도, 노나의 무리도. 아무도요."
 
 #. The title of a mission.
 #: data/missions/pod_far_3_the_net_that_took_mali.tres
@@ -8148,7 +8148,7 @@ msgstr "스티나에게 가져다줘요."
 #. Said by stina (Stina, a female dolphin who leads the Kornati pod) when this part of the mission is done.
 #: data/missions/pod_kornati_2_fish_for_the_kornati_mothers.tres
 msgid "Four fish, from a stranger. The mothers have asked me who you are. I told them: a friend."
-msgstr "낯선 돌고래가 물고기를 네 마리나. 엄마들이 누구냐고 물었어요. 친구라고 했어요."
+msgstr "낯선 {you|돌고래가|돌고래가|돌고래들이} 물고기를 네 마리나. 엄마들이 누구냐고 물었어요. {you|친구라고|친구라고|친구들이라고} 했어요."
 
 #. The title of a mission.
 #: data/missions/pod_kornati_2_fish_for_the_kornati_mothers.tres

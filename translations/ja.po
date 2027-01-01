@@ -70,7 +70,7 @@ msgstr "サメの横へ泳いでいこう。近くで、あたまを「およぐ
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/guide_step.gd
 msgid "They swim slower than you. Glide, and wait for them when they fall behind."
-msgstr "きみより泳ぐのがおそいよ。すーっとすべって、おくれたらまってあげてね。"
+msgstr "{you|きみ|きみ|きみたち}より泳ぐのがおそいよ。すーっとすべって、おくれたらまってあげてね。"
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/guide_step.gd
@@ -80,7 +80,7 @@ msgstr "まず、そばまで泳いでいこう。近づくと、ついてくる
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/herd_step.gd
 msgid "The fish flee from you. Follow the arrow round behind them, and push them to the place."
-msgstr "魚はきみからにげていくよ。やじるしについてうしろに回りこみ、その場所へおいこもう。"
+msgstr "魚は{you|きみ|きみ|きみたち}からにげていくよ。やじるしについてうしろに回りこみ、その場所へおいこもう。"
 
 #. How to find the fish, shown under what to do. The small map in the corner has a little fish drawn wherever fish live.
 #: scenes/missions/steps/hunt_step.gd
@@ -118,12 +118,12 @@ msgstr "つかまって！ ゆっくり、つれて帰ろう。"
 
 #: scenes/missions/steps/rescue_step.gd scenes/rules/boats.gd
 msgid "They're waving at you!"
-msgstr "きみに手をふっているよ！"
+msgstr "{you|きみ|きみ|きみたち}に手をふっているよ！"
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/rescue_step.gd
 msgid "Swim to them: they hold on to you. Then swim slowly to the arrow, so they keep up."
-msgstr "そばまで泳ぐと、きみにつかまるよ。それから、やじるしのほうへゆっくり泳いで、おくれないようにしよう。"
+msgstr "そばまで泳ぐと、{you|きみ|きみ|きみたち}につかまるよ。それから、やじるしのほうへゆっくり泳いで、おくれないようにしよう。"
 
 #. How to do it now, shown under what to do: the body's moves. "The Swim line", "the Jump line": the lines over the camera picture with the words "Swim" and "Jump" (use the same words).
 #: scenes/missions/steps/stay_near_step.gd
@@ -1030,7 +1030,7 @@ msgstr "気をつけて、すなの中にウィーバー！ トゲにどくが�
 
 #: scenes/rules/world.gd
 msgid "The pod herds a shoal to you. Eat, little one, but learn to hunt!"
-msgstr "むれが魚たちをきみのところへおいこむ。食べてね、ちびちゃん。でも、かりもおぼえよう！"
+msgstr "むれが魚たちを{you|きみ|きみ|きみたち}のところへおいこむ。食べてね、{you|ちびちゃん|ちびちゃん|ちびちゃんたち}。でも、かりもおぼえよう！"
 
 #: scenes/rules/world.gd
 msgid "{name} hid in the rocks. Come slowly, and wait."
@@ -1427,7 +1427,7 @@ msgstr "{name}：ゴール、{seconds}びょう"
 
 #: scenes/sea/hud_game.gd
 msgid "Through the rings, in your colour!"
-msgstr "きみの色のわっかをくぐろう！"
+msgstr "{you|きみ|きみ|じぶん}の色のわっかをくぐろう！"
 
 #: scenes/sea/hud_game.gd
 msgid "{name} wins!"
@@ -2035,7 +2035,7 @@ msgstr "まがるときは、かた手をあたまと同じ高さまで上げる
 #. What to do now (shown on the screen during the mission).
 #: data/missions/02_left_fin_right_fin.tres
 msgid "Swim right behind Nona around the harbour. Turn when she turns."
-msgstr "ノナのすぐうしろについて、みなとを回ろう。ノナがまがったら、きみもまがろう。"
+msgstr "ノナのすぐうしろについて、みなとを回ろう。ノナがまがったら、{you|きみ|きみ|きみたち}もまがろう。"
 
 #. How to do it now, shown under what to do: the body's moves ("the Swim line", "the Jump line": the lines over the camera picture).
 #: data/missions/02_left_fin_right_fin.tres
@@ -2155,7 +2155,7 @@ msgstr "わたしの草原！ 海草が、わかいころみたいに緑だよ�
 #. Said by kora (Kora, an old female loggerhead turtle) when this part of the mission is done.
 #: data/missions/05_koras_meadow.tres
 msgid "Thank you, young one. Come and visit me here."
-msgstr "ありがとう、わかいの。ここへあそびにおいで。"
+msgstr "ありがとう、{you|わかいの|わかいの|わかい子たち}。ここへあそびにおいで。"
 
 #. The title of a mission.
 #: data/missions/05_koras_meadow.tres
@@ -2281,7 +2281,7 @@ msgstr "サメに横から体当たり：{chased} / {sharks}頭おいはらっ�
 #. Said by brko (Brko, a male dolphin) when this part of the mission is done.
 #: data/missions/09_the_first_shark.tres
 msgid "It's gone! You are brave, little one. Braver than I was at your age."
-msgstr "行っちゃった！ ゆうかんだな、おちびさん。おれがきみくらいのころより、ずっとゆうかんだ。"
+msgstr "行っちゃった！ ゆうかんだな、{you|おちびさん|おちびさん|おちびさんたち}。おれが{you|きみ|きみ|きみたち}くらいのころより、ずっとゆうかんだ。"
 
 #. The title of a mission.
 #: data/missions/09_the_first_shark.tres
@@ -2451,7 +2451,7 @@ msgstr "むれがみんないっしょに、きみのうしろにいる。わか
 #. Said by nona (Nona, a female dolphin, Mira's grandmother) when this part of the mission is done.
 #: data/missions/14_nonas_whistle.tres
 msgid "I am old and tired. From now on, the young ones will follow your whistle."
-msgstr "わたしは年をとって、つかれたよ。これからは、わかい子たちがきみのくちぶえについていくんだよ。"
+msgstr "わたしは年をとって、つかれたよ。これからは、わかい子たちが{you|きみ|きみ|きみたち}のくちぶえについていくんだよ。"
 
 #. The title of a mission.
 #: data/missions/14_nonas_whistle.tres
@@ -2596,7 +2596,7 @@ msgstr "がけのすきまにいる、年よりのキルニャをさがそう。
 #. Said by kirnja (Kirnja, an old male grouper) when this part of the mission is done.
 #: data/missions/18_old_kirnja.tres
 msgid "Hrrm. A dolphin who asks before {she} eats. The fish? They went south, little one. Every shoal, through the Kornati. Something turned them back at the door."
-msgstr "ふむ。食べる前に、たずねるイルカか。魚？ 南へ行ったよ、おちびさん。どの群れも、コルナティをとおってな。だが、なにかが入り口で、やつらを追い返したんじゃ。"
+msgstr "ふむ。食べる前に、たずねるイルカか。魚？ 南へ行ったよ、{you|おちびさん|おちびさん|おちびさんたち}。どの群れも、コルナティをとおってな。だが、なにかが入り口で、やつらを追い返したんじゃ。"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/18_old_kirnja.tres
@@ -2636,7 +2636,7 @@ msgstr "こんにちは！ ぼくたちはコルナティのレンジャーだ�
 #. Said by ranger_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/19_the_green_boat.tres
 msgid "Swim beside us for a while, so we can photograph your fin. Then our two boats will both know you."
-msgstr "しばらくよこを泳いで、ヒレの写真をとらせて。そうすれば、2つの船のどっちも、きみのことがわかるよ。"
+msgstr "しばらくよこを泳いで、ヒレの写真をとらせて。そうすれば、2つの船のどっちも、{you|きみ|きみ|きみたち}のことがわかるよ。"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/19_the_green_boat.tres
@@ -2646,7 +2646,7 @@ msgstr "緑の船のよこを泳ごう：あと{seconds}びょう"
 #. Said by ranger_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/19_the_green_boat.tres
 msgid "There it is, your nick! The yellow boat has it in their book too. You are the first dolphin in both."
-msgstr "あった、きみのきずだ！ 黄色い船の本にものっているよ。どっちの本にものった、はじめてのイルカだ。"
+msgstr "あった、{you|きみ|きみ|きみたち}のきずだ！ 黄色い船の本にものっているよ。どっちの本にものった、はじめてのイルカだ。"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/19_the_green_boat.tres
@@ -2857,7 +2857,7 @@ msgstr "サリのレースで、シメの船のよこを泳ごう。"
 #. Said by sime (Šime, an old fisherman (a man)) when this part of the mission is done.
 #: data/missions/25_the_race_of_sali.tres
 msgid "Second! Second is very good for an old man and his old boat. Did you hear them cheer for you?"
-msgstr "2位だ！ 年よりと古い船にしては、2位はとってもいいぞ。みんながきみをおうえんしていたの、聞こえたかい？"
+msgstr "2位だ！ 年よりと古い船にしては、2位はとってもいいぞ。みんなが{you|きみ|きみ|きみたち}をおうえんしていたの、聞こえたかい？"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/25_the_race_of_sali.tres
@@ -2927,7 +2927,7 @@ msgstr "ピシュケラの近くで、子ガメのラダをさがそう。"
 #. Said by lada (Lada, a young female loggerhead turtle) when this part of the mission is done.
 #: data/missions/27_lada_the_young_turtle.tres
 msgid "Are you the dolphin Kora sent? There's no seagrass here, only stone!"
-msgstr "コラがよこしてくれたイルカさん？ ここには海草がないの、石ばっかり！"
+msgstr "コラがよこしてくれた{you|イルカさん|イルカさん|イルカさんたち}？ ここには海草がないの、石ばっかり！"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/27_lada_the_young_turtle.tres
@@ -2937,7 +2937,7 @@ msgstr "ラダをラヴニ・ジャカンの海草までつれていこう。"
 #. Said by lada (Lada, a young female loggerhead turtle) when this part of the mission is done.
 #: data/missions/27_lada_the_young_turtle.tres
 msgid "Seagrass! Kora said you were kind. She didn't say you were fast."
-msgstr "海草だ！ コラはきみがやさしいって言ってた。でも、こんなにはやいとは言ってなかったよ。"
+msgstr "海草だ！ コラは{you|きみ|きみ|きみたち}がやさしいって言ってた。でも、こんなにはやいとは言ってなかったよ。"
 
 #. The title of a mission.
 #. The name of a character of the sea (a turtle): a proper name stays as it is.
@@ -3233,7 +3233,7 @@ msgstr "カイメンとりのダイバーさんにとどけよう。"
 #. Said by krapanj_divers (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/34_the_sponge_divers.tres
 msgid "Grandfather's helmet! Thank you, dolphin. If ever you need divers, you call us. Divers help those who help."
-msgstr "おじいちゃんのヘルメットだ！ ありがとう、イルカさん。ダイバーが入り用なときは、いつでもよんでくれ。ダイバーは、助けてくれた者を助けるんだ。"
+msgstr "おじいちゃんのヘルメットだ！ ありがとう、{you|イルカさん|イルカさん|イルカさんたち}。ダイバーが入り用なときは、いつでもよんでくれ。ダイバーは、助けてくれた者を助けるんだ。"
 
 #. The title of a mission.
 #: data/missions/34_the_sponge_divers.tres
@@ -3348,7 +3348,7 @@ msgstr "キルニャのところへ泳いで、伝えよう。"
 #. Said by kirnja (Kirnja, an old male grouper) when this part of the mission is done.
 #: data/missions/36_what_the_fish_say.tres
 msgid "Quiet, you say. The fish feel what you do not see. Go back with your clicks, little one."
-msgstr "しずか、か。魚は、きみに見えないものを感じるんじゃ。カチカチ音をもってもどってみな、おちびさん。"
+msgstr "しずか、か。魚は、{you|きみ|きみ|きみたち}に見えないものを感じるんじゃ。カチカチ音をもってもどってみな、{you|おちびさん|おちびさん|おちびさんたち}。"
 
 #. The title of a mission.
 #: data/missions/36_what_the_fish_say.tres
@@ -3608,7 +3608,7 @@ msgstr "南のみさきの向こうの沖で、スジイルカをさがそう。
 #. Said by val (Val, a young male striped dolphin) when this part of the mission is done.
 #: data/missions/45_a_stranger_in_the_bay.tres
 msgid "Hello? You're not my family. You're... bigger. And grey. Where am I?"
-msgstr "こんにちは？ きみはぼくの家族じゃないね。きみは……大きい。それに、はい色。ここはどこ？"
+msgstr "こんにちは？ {you|きみ|きみ|きみたち}はぼくの家族じゃないね。{you|きみ|きみ|きみたち}は……大きい。それに、はい色。ここはどこ？"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/45_a_stranger_in_the_bay.tres
@@ -3648,7 +3648,7 @@ msgstr "ヴァルのところへもっていこう。"
 #. Said by val (Val, a young male striped dolphin) when this part of the mission is done.
 #: data/missions/46_val_is_hungry.tres
 msgid "Sardines! At home we eat the little squid that come up at night. These are good too. Thank you, big grey dolphin."
-msgstr "イワシだ！ ぼくの家では、夜に上がってくる小さなイカを食べるんだ。これもおいしいね。ありがとう、大きなはい色のイルカさん。"
+msgstr "イワシだ！ ぼくの家では、夜に上がってくる小さなイカを食べるんだ。これもおいしいね。ありがとう、大きなはい色の{you|イルカさん|イルカさん|イルカさんたち}。"
 
 #. The title of a mission.
 #: data/missions/46_val_is_hungry.tres
@@ -3758,7 +3758,7 @@ msgstr "スティニヴァの近くで、遠くの島々のむれのリーダー
 #. Said by bonaca (Bonaca, a female dolphin who leads the pod of the far islands) when this part of the mission is done.
 #: data/missions/50_bonaca.tres
 msgid "A grey one from the north, and a striped one from the deep. The sea is full of surprises this summer. I am Bonaca: it means a calm sea."
-msgstr "北から来たはい色の子と、ふかい海から来たしまもようの子。この夏の海は、おどろきでいっぱいね。わたしはボナツァ。「おだやかな海」という意味よ。"
+msgstr "北から来た{you|はい色の子|はい色の子|はい色の子たち}と、ふかい海から来たしまもようの子。この夏の海は、おどろきでいっぱいね。わたしはボナツァ。「おだやかな海」という意味よ。"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/50_bonaca.tres
@@ -3768,7 +3768,7 @@ msgstr "ボナツァのところへ泳いで、ヴァルの家族のことを聞
 #. Said by bonaca (Bonaca, a female dolphin who leads the pod of the far islands) when this part of the mission is done.
 #: data/missions/50_bonaca.tres
 msgid "The striped ones pass here at the end of every summer, out in the deep. They will come. Stay with us until then, both of you."
-msgstr "しまもようの子たちは、毎年夏のおわりに、ここの沖のふかいところを通るの。きっと来るわ。それまで、ふたりともわたしたちといっしょにいなさい。"
+msgstr "しまもようの子たちは、毎年夏のおわりに、ここの沖のふかいところを通るの。きっと来るわ。それまで、{you|ふたりとも|ふたりとも|みんな、}わたしたちといっしょにいなさい。"
 
 #. The title of a mission.
 #. The name of a character of the sea (a dolphin): a proper name stays as it is.
@@ -3859,7 +3859,7 @@ msgstr "どうくつの入り口にいるメディのところへもっていこ
 #. Said by medi (Medi, a female Mediterranean monk seal (not a fish)) when this part of the mission is done.
 #: data/missions/53_medis_fish.tres
 msgid "Thank you. Inside my cave there is a little beach of pebbles, where I sleep. Nobody knows. Only you."
-msgstr "ありがとう。わたしのどうくつのおくには、小石の小さなはまべがあって、そこでねむるの。だれも知らない。きみだけよ。"
+msgstr "ありがとう。わたしのどうくつのおくには、小石の小さなはまべがあって、そこでねむるの。だれも知らない。{you|きみ|きみ|きみたち}だけよ。"
 
 #. The title of a mission.
 #: data/missions/53_medis_fish.tres
@@ -4084,7 +4084,7 @@ msgstr "ヴァルを家族のところへつれていこう。"
 #. Said by val_pod (Val's family, striped dolphins (several; we)) when this part of the mission is done.
 #: data/missions/59_vals_family.tres
 msgid "Thank you, grey one. Striped dolphins do not forget."
-msgstr "ありがとう、はい色の子。スジイルカは、わすれないよ。"
+msgstr "ありがとう、{you|はい色の子|はい色の子|はい色の子たち}。スジイルカは、わすれないよ。"
 
 #. An answer the player picks with an elbow (short, a few words).
 #: data/missions/59_vals_family.tres
@@ -4119,7 +4119,7 @@ msgstr "どう思うか、ヴァルに伝えよう。"
 #. Said by val (Val, a young male striped dolphin), before the player chooses one of two answers.
 #: data/missions/59_vals_family.tres
 msgid "They want me to come with them now. But I want to stay with you for the summer. What do you think?"
-msgstr "みんな、今すぐいっしょに来てほしいって。でもぼく、夏のあいだはきみといっしょにいたいんだ。どう思う？"
+msgstr "みんな、今すぐいっしょに来てほしいって。でもぼく、夏のあいだは{you|きみ|きみ|きみたち}といっしょにいたいんだ。どう思う？"
 
 #. The title of a mission.
 #. The name of a character of the sea (a dolphin): a proper name stays as it is.
@@ -4241,7 +4241,7 @@ msgstr "かんこう船を青のどうくつへつれていこう。"
 #. Said by cave_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/62_the_tour_boat.tres
 msgid "They're in the Blue Cave, cheering. Nobody went near the Bear Cave. Medi owes you one."
-msgstr "みんな青のどうくつで大よろこびしているよ。クマのどうくつにはだれも近づかなかった。メディもきみにかんしゃだね。"
+msgstr "みんな青のどうくつで大よろこびしているよ。クマのどうくつにはだれも近づかなかった。メディも{you|きみ|きみ|きみたち}にかんしゃだね。"
 
 #. The title of a mission.
 #. The name of a character of the sea (a boat): a proper name stays as it is.
@@ -4529,7 +4529,7 @@ msgstr "ペロをつれて、みなとから出てロクルムまで行こう。
 #. Said by harbour_pilot (the harbour pilot, a person (gender not given: avoid gendered forms, else masculine)) when this part of the mission is done.
 #: data/missions/71_pero_in_the_harbour.tres
 msgid "Out, and not a scratch! Don't let him do that again, dolphin."
-msgstr "外に出た、きず1つなしだ！ もうあんなことをさせないでくれよ、イルカさん。"
+msgstr "外に出た、きず1つなしだ！ もうあんなことをさせないでくれよ、{you|イルカさん|イルカさん|イルカさんたち}。"
 
 #. The title of a mission.
 #: data/missions/71_pero_in_the_harbour.tres
@@ -4714,7 +4714,7 @@ msgstr "ほら、スラカネのそばで、カモメたちがとびこんでい
 #. Said by gull (the gull, a female gull) when this part of the mission is done.
 #: data/missions/77_the_winter_sardines.tres
 msgid "Nona says: then the sardines must be shared, or the old quarrel comes back. Vela and Grom are both asking for you."
-msgstr "ノナが言ってたわ。それならイワシを分けあわないと、むかしのけんかがもどってくるって。ヴェラもグロムも、きみをよんでいるわよ。"
+msgstr "ノナが言ってたわ。それならイワシを分けあわないと、むかしのけんかがもどってくるって。ヴェラもグロムも、{you|きみ|きみ|きみたち}をよんでいるわよ。"
 
 #. The title of a mission.
 #: data/missions/77_the_winter_sardines.tres
@@ -4874,7 +4874,7 @@ msgstr "大がりをリードしよう：冬の魚の群れを、タコの岩ま
 #. Said by nona (Nona, a female dolphin, Mira's grandmother) when this part of the mission is done.
 #: data/missions/81_heart_of_the_pod.tres
 msgid "Four pods, one hunt, behind one young dolphin."
-msgstr "4つのむれが、1つのかりで、1頭のわかいイルカのうしろに。"
+msgstr "4つのむれが、1つのかりで、{you|1頭|1頭|2頭}のわかいイルカのうしろに。"
 
 #. Said by nona (Nona, a female dolphin, Mira's grandmother) when this part of the mission is done.
 #: data/missions/81_heart_of_the_pod.tres
@@ -4924,7 +4924,7 @@ msgstr "むれは、夏をどこですごす？"
 #. What to do now (shown on the screen during the mission).
 #: data/missions/82_the_summer_route.tres
 msgid "Swim to your mother and tell her."
-msgstr "お母さんのところへ泳いで、伝えよう。"
+msgstr "{you|お母さん|お母さん|ルナ}のところへ泳いで、伝えよう。"
 
 #. Said by luna (Luna, a female dolphin, Mira's mother) when this part of the mission is done.
 #: data/missions/82_the_summer_route.tres
@@ -4984,7 +4984,7 @@ msgstr "つかまえたダツをトニに見せよう。"
 #. Said by toni (Toni, a young male dolphin) when this part of the mission is done.
 #: data/missions/errand_a_garfish_for_toni.tres
 msgid "No way! Okay... you win."
-msgstr "うそでしょ！ わかったよ……きみのかち。"
+msgstr "うそでしょ！ わかったよ……{you|きみ|きみ|きみたち}のかち。"
 
 #. The title of a mission.
 #: data/missions/errand_a_garfish_for_toni.tres
@@ -5024,7 +5024,7 @@ msgstr "チカトのはまべの人たちのためにジャンプしよう：ジ
 #. Said by divers (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_a_show_for_mali_losinj.tres
 msgid "The whole beach clapped! Mali Lošinj will talk about you all summer."
-msgstr "はまべじゅうがはくしゅしたよ！ マリ・ロシニの人たちは、夏じゅうきみのうわさをするよ。"
+msgstr "はまべじゅうがはくしゅしたよ！ マリ・ロシニの人たちは、夏じゅう{you|きみ|きみ|きみたち}のうわさをするよ。"
 
 #. The title of a mission.
 #: data/missions/errand_a_show_for_mali_losinj.tres
@@ -5049,7 +5049,7 @@ msgstr "ロヴェンスカのいりえで、ヴェリ・ロシニの人たちの
 #. Said by yellow_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_a_show_for_veli_losinj.tres
 msgid "The old harbour cheered! Veli Lošinj says you are its dolphin now."
-msgstr "古いみなとが大かんせいだったよ！ ヴェリ・ロシニの人たちは、きみはもう町のイルカだって言ってるよ。"
+msgstr "古いみなとが大かんせいだったよ！ ヴェリ・ロシニの人たちは、{you|きみ|きみ|きみたち}はもう町のイルカだって言ってるよ。"
 
 #. The title of a mission.
 #: data/missions/errand_a_show_for_veli_losinj.tres
@@ -5264,7 +5264,7 @@ msgstr "カキをそだてる人にとどけよう。"
 #. Said by ston_farmer (the oyster farmer of Ston, a person (gender not given: avoid gendered forms, else masculine)) when this part of the mission is done.
 #: data/missions/errand_floats_of_ston.tres
 msgid "All four! You know the way of floats better than the wind does."
-msgstr "4つともだ！ うきの行き先は、風よりきみのほうがよく知っているね。"
+msgstr "4つともだ！ うきの行き先は、風より{you|きみ|きみ|きみたち}のほうがよく知っているね。"
 
 #. The title of a mission.
 #: data/missions/errand_floats_of_ston.tres
@@ -5459,7 +5459,7 @@ msgstr "コラを、沖のクラゲのところへつれていこう。"
 #. Said by kora (Kora, an old female loggerhead turtle) when this part of the mission is done.
 #: data/missions/errand_jellyfish_for_kora.tres
 msgid "Delicious. And the fewer there are, the fewer will sting you, young one."
-msgstr "おいしい。それに、クラゲがへれば、きみがさされることもへるのよ、わかいの。"
+msgstr "おいしい。それに、クラゲがへれば、{you|きみ|きみ|きみたち}がさされることもへるのよ、{you|わかいの|わかいの|わかい子たち}。"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_jellyfish_for_kora.tres
@@ -5744,7 +5744,7 @@ msgstr "船頭さんたちにとどけよう。"
 #. Said by cave_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_litter_of_stiniva.tres
 msgid "We'll take it to the port. The cove is clean again, dolphin."
-msgstr "みなとへもっていくよ。いりえがまたきれいになったね、イルカさん。"
+msgstr "みなとへもっていくよ。いりえがまたきれいになったね、{you|イルカさん|イルカさん|イルカさんたち}。"
 
 #. The title of a mission.
 #: data/missions/errand_litter_of_stiniva.tres
@@ -6099,7 +6099,7 @@ msgstr "1ぴき、マエストラルにもっていこう。"
 #. Said by maestral (Maestral, an old male dolphin) when this part of the mission is done.
 #: data/missions/errand_round_the_islets_with_maestral.tres
 msgid "Ha! Not bad for a visitor. In the old days the people of Korčula danced with swords in the square, the Moreška. You swim like one of their dancers."
-msgstr "ははっ！ よそから来たにしては、なかなかだ。むかしコルチュラの人たちは、広場でけんをもっておどったんだ。モレシュカというんだよ。きみはそのおどり手みたいに泳ぐな。"
+msgstr "ははっ！ よそから来たにしては、なかなかだ。むかしコルチュラの人たちは、広場でけんをもっておどったんだ。モレシュカというんだよ。{you|きみ|きみ|きみたち}はそのおどり手みたいに泳ぐな。"
 
 #. The title of a mission.
 #: data/missions/errand_round_the_islets_with_maestral.tres
@@ -6464,7 +6464,7 @@ msgstr "キャラック船にもってかえろう。"
 #. Said by carrack (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_the_carracks_compass.tres
 msgid "Its needle points north again. Towards your home, dolphin."
-msgstr "はりが、また北をさしている。きみのふるさとのほうだよ、イルカさん。"
+msgstr "はりが、また北をさしている。{you|きみ|きみ|きみたち}のふるさとのほうだよ、{you|イルカさん|イルカさん|イルカさんたち}。"
 
 #. The title of a mission.
 #: data/missions/errand_the_carracks_compass.tres
@@ -6539,7 +6539,7 @@ msgstr "バディヤの岸の前でジャンプしよう：{leaps} / {count}"
 #. Said by kate (Kate, a girl rowing with her grandmother) when this part of the mission is done.
 #: data/missions/errand_the_deer_of_badija.tres
 msgid "Look, look! A deer! Two deer! They came down to the water to see you!"
-msgstr "見て、見て！ シカ！ シカが2頭！ きみを見に、水べまでおりてきたよ！"
+msgstr "見て、見て！ シカ！ シカが2頭！ {you|きみ|きみ|きみたち}を見に、水べまでおりてきたよ！"
 
 #. Said by kate (Kate, a girl rowing with her grandmother) when this part of the mission is done.
 #: data/missions/errand_the_deer_of_badija.tres
@@ -6916,7 +6916,7 @@ msgstr "古いみなとのカモメのところへ泳いで、ムリナの伝言
 #. Said by gull (the gull, a female gull) when this part of the mission is done.
 #: data/missions/errand_the_moray_of_the_walls.tres
 msgid "To Lošinj? I'll be there before you, dolphin. Teeth, yes. Jegi will laugh."
-msgstr "ロシニへ？ きみより先に着いちゃうわよ、イルカさん。歯ね、わかった。ジェギがわらうわね。"
+msgstr "ロシニへ？ {you|きみ|きみ|きみたち}より先に着いちゃうわよ、{you|イルカさん|イルカさん|イルカさんたち}。歯ね、わかった。ジェギがわらうわね。"
 
 #. The title of a mission.
 #: data/missions/errand_the_moray_of_the_walls.tres
@@ -7016,7 +7016,7 @@ msgstr "ブイのそばでくちぶえをふこう：あと{seconds}びょう"
 #. Said by ranger_boat (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_the_sea_microphone.tres
 msgid "We heard you! Your whistle is in our library now, next to Stina's and Zora's."
-msgstr "聞こえたよ！ きみのくちぶえは、もうぼくたちのコレクションに入ったよ。スティナとゾラのとなりにね。"
+msgstr "聞こえたよ！ {you|きみ|きみ|きみたち}のくちぶえは、もうぼくたちのコレクションに入ったよ。スティナとゾラのとなりにね。"
 
 #. The title of a mission.
 #: data/missions/errand_the_sea_microphone.tres
@@ -7152,7 +7152,7 @@ msgstr "男の子を、ロプドのはまべまでつれて帰ろう。"
 #. Said by kayak_group (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_the_swimmer_of_lopud.tres
 msgid "He's on the sand, wrapped in a towel, waving at you. His mum too!"
-msgstr "すなの上で、タオルにくるまって、きみに手をふっているよ。お母さんもね！"
+msgstr "すなの上で、タオルにくるまって、{you|きみ|きみ|きみたち}に手をふっているよ。お母さんもね！"
 
 #. The title of a mission.
 #: data/missions/errand_the_swimmer_of_lopud.tres
@@ -7368,7 +7368,7 @@ msgstr "リナが先！"
 #. Said after the player chose this answer.
 #: data/missions/errand_two_calls.tres
 msgid "Then I'll sit with Oki and tell her you're coming."
-msgstr "じゃあ、わたしはオキのそばにいて、きみが来るって伝えておくね。"
+msgstr "じゃあ、わたしはオキのそばにいて、{you|きみ|きみ|きみたち}が来るって伝えておくね。"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_two_calls.tres
@@ -7383,7 +7383,7 @@ msgstr "オキが先！"
 #. Said after the player chose this answer.
 #: data/missions/errand_two_calls.tres
 msgid "Then I'll stay with Lina until you come."
-msgstr "じゃあ、きみが来るまで、わたしはリナといっしょにいるね。"
+msgstr "じゃあ、{you|きみ|きみ|きみたち}が来るまで、わたしはリナといっしょにいるね。"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_two_calls.tres
@@ -7418,7 +7418,7 @@ msgstr "スラカネで！"
 #. Said after the player chose this answer.
 #: data/missions/pod_all_2_the_next_hunt.tres
 msgid "The far pod's sea. Grom will be proud, and Vela will want to show you her games."
-msgstr "遠くのむれの海だね。グロムはほこらしく思うだろうし、ヴェラは自分たちのあそびをきみに見せたがるよ。"
+msgstr "遠くのむれの海だね。グロムはほこらしく思うだろうし、ヴェラは自分たちのあそびを{you|きみ|きみ|きみたち}に見せたがるよ。"
 
 #. An answer the player picks with an elbow (short, a few words).
 #: data/missions/pod_all_2_the_next_hunt.tres
@@ -7428,7 +7428,7 @@ msgstr "オソルの水路で！"
 #. Said after the player chose this answer.
 #: data/missions/pod_all_2_the_next_hunt.tres
 msgid "The cliff pod's channel. Vela will be proud, and Grom will want to show you his games."
-msgstr "がけのむれの水路だね。ヴェラはほこらしく思うだろうし、グロムは自分たちのあそびをきみに見せたがるよ。"
+msgstr "がけのむれの水路だね。ヴェラはほこらしく思うだろうし、グロムは自分たちのあそびを{you|きみ|きみ|きみたち}に見せたがるよ。"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/pod_all_2_the_next_hunt.tres
@@ -7473,7 +7473,7 @@ msgstr "3つのむれの子どもたちを、コラの草原へつれていこ�
 #. Said by kora (Kora, an old female loggerhead turtle) when this part of the mission is done.
 #: data/missions/pod_all_3_the_peace_of_the_pods.tres
 msgid "...and so the three pods became friends again, because one young dolphin swam to all of them. Now you know. Never forget it, little ones."
-msgstr "……こうして、3つのむれはまた友だちになったの。1頭のわかいイルカが、みんなのところへ泳いでいったからよ。これでわかったわね。ぜったいにわすれないでね、ちびちゃんたち。"
+msgstr "……こうして、3つのむれはまた友だちになったの。{you|1頭|1頭|2頭}のわかいイルカが、みんなのところへ泳いでいったからよ。これでわかったわね。ぜったいにわすれないでね、ちびちゃんたち。"
 
 #. The title of a mission.
 #: data/missions/pod_all_3_the_peace_of_the_pods.tres
@@ -7548,7 +7548,7 @@ msgstr "オソルのそばにいる、がけのむれのヴェラのところへ
 #. Said by vela (Vela, a female dolphin who leads the cliff pod) when this part of the mission is done.
 #: data/missions/pod_cliff_1_three_pods.tres
 msgid "Nona's grandchild. Nona sends a calf to speak for her?"
-msgstr "ノナのまごね。ノナは、自分のかわりに子どもをよこしたの？"
+msgstr "ノナの{you|まご|まご|まごたち}ね。ノナは、自分のかわりに子どもをよこしたの？"
 
 #. Said by vela (Vela, a female dolphin who leads the cliff pod) when this part of the mission is done.
 #: data/missions/pod_cliff_1_three_pods.tres
@@ -7748,7 +7748,7 @@ msgstr "ヴェラについて外がわの海岸のがけぞいを泳ぎ、がけ
 #. Said by vela (Vela, a female dolphin who leads the cliff pod) when this part of the mission is done.
 #: data/missions/pod_cliff_7_the_cliff_pods_gift.tres
 msgid "Now you are of the cliff pod too. You are the first dolphin of two pods since the quarrel."
-msgstr "これできみも、がけのむれの仲間よ。けんかのあと、2つのむれの仲間になったのは、きみがはじめてよ。"
+msgstr "これで{you|きみ|きみ|きみたち}も、がけのむれの仲間よ。けんかのあと、2つのむれの仲間になったのは、{you|きみ|きみ|きみたち}がはじめてよ。"
 
 #. The title of a mission.
 #: data/missions/pod_cliff_7_the_cliff_pods_gift.tres
@@ -7803,7 +7803,7 @@ msgstr "ペロにとどけよう。"
 #. Said by pero (Pero, a young male dolphin, Bonaca's son) when this part of the mission is done.
 #: data/missions/pod_errand_fish_for_pero.tres
 msgid "Mmm! One day I'll catch fish for you."
-msgstr "んー！ いつか、ぼくがきみに魚をつかまえてあげるね。"
+msgstr "んー！ いつか、ぼくが{you|きみ|きみ|きみたち}に魚をつかまえてあげるね。"
 
 #. The title of a mission.
 #: data/missions/pod_errand_fish_for_pero.tres
@@ -7933,7 +7933,7 @@ msgstr "スサクの向こうの海のたなで、グロムと遠くのむれを
 #. Said by grom (Grom, a male dolphin who leads the far pod) when this part of the mission is done.
 #: data/missions/pod_far_1_out_past_susak.tres
 msgid "Nona's grandchild. If you want to talk, swim. Keep up with us, if you can."
-msgstr "ノナのまごか。話がしたいなら、泳げ。ついてこられるならな。"
+msgstr "ノナの{you|まご|まご|まごたち}か。話がしたいなら、泳げ。ついてこられるならな。"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/pod_far_1_out_past_susak.tres
@@ -7998,7 +7998,7 @@ msgstr "ウニイェの沖で、古いあみのかけらを引き上げよう：
 #. Said by grom (Grom, a male dolphin who leads the far pod) when this part of the mission is done.
 #: data/missions/pod_far_3_the_net_that_took_mali.tres
 msgid "...Thank you, little one. Nobody ever did that. Not the cliff pod, not Nona's pod. Nobody."
-msgstr "……ありがとう、おちびさん。そんなことをしてくれた者は、今までだれもいなかった。がけのむれも、ノナのむれも。だれも。"
+msgstr "……ありがとう、{you|おちびさん|おちびさん|おちびさんたち}。そんなことをしてくれた者は、今までだれもいなかった。がけのむれも、ノナのむれも。だれも。"
 
 #. The title of a mission.
 #: data/missions/pod_far_3_the_net_that_took_mali.tres
@@ -8123,7 +8123,7 @@ msgstr "スティナについて、岸ぞいにサリまで泳ごう。"
 #. Said by stina (Stina, a female dolphin who leads the Kornati pod) when this part of the mission is done.
 #: data/missions/pod_kornati_1_the_kornati_whistle.tres
 msgid "You whistle it badly. But you whistle it. The Kornati pod will answer you now."
-msgstr "へたっぴなふきかたね。でも、ちゃんとふけている。これからはコルナティのむれが、きみにこたえるわ。"
+msgstr "へたっぴなふきかたね。でも、ちゃんとふけている。これからはコルナティのむれが、{you|きみ|きみ|きみたち}にこたえるわ。"
 
 #. The title of a mission.
 #: data/missions/pod_kornati_1_the_kornati_whistle.tres
@@ -8148,7 +8148,7 @@ msgstr "スティナにとどけよう。"
 #. Said by stina (Stina, a female dolphin who leads the Kornati pod) when this part of the mission is done.
 #: data/missions/pod_kornati_2_fish_for_the_kornati_mothers.tres
 msgid "Four fish, from a stranger. The mothers have asked me who you are. I told them: a friend."
-msgstr "よそから来た子が、魚を4ひきも。お母さんたちが、きみはだれかって聞いてきたわ。友だちよって答えたの。"
+msgstr "{you|よそから来た子|よそから来た子|よそから来た子たち}が、魚を4ひきも。お母さんたちが、{you|きみ|きみ|きみたち}はだれかって聞いてきたわ。友だちよって答えたの。"
 
 #. The title of a mission.
 #: data/missions/pod_kornati_2_fish_for_the_kornati_mothers.tres
@@ -8258,7 +8258,7 @@ msgstr "ボナツァについて、ラヴニクの小島を回って、スティ
 #. Said by bonaca (Bonaca, a female dolphin who leads the pod of the far islands) when this part of the mission is done.
 #: data/missions/pod_vis_1_keep_up_with_bonaca.tres
 msgid "You keep up, and you don't show off. The pod of the far islands will answer your whistle."
-msgstr "ちゃんとついてきて、見せびらかしもしない。遠くの島々のむれは、きみのくちぶえにこたえるわ。"
+msgstr "ちゃんとついてきて、見せびらかしもしない。遠くの島々のむれは、{you|きみ|きみ|きみたち}のくちぶえにこたえるわ。"
 
 #. The title of a mission.
 #: data/missions/pod_vis_1_keep_up_with_bonaca.tres
@@ -8283,7 +8283,7 @@ msgstr "ボナツァにとどけよう。"
 #. Said by bonaca (Bonaca, a female dolphin who leads the pod of the far islands) when this part of the mission is done.
 #: data/missions/pod_vis_2_fish_for_the_vis_old_ones.tres
 msgid "The old ones say you hunt like a dolphin of the far islands. That is the highest praise they know."
-msgstr "年よりたちが、きみは遠くの島々のイルカみたいにかりをするって。それが、みんなの知っているいちばんのほめことばなのよ。"
+msgstr "年よりたちが、{you|きみ|きみ|きみたち}は遠くの島々のイルカみたいにかりをするって。それが、みんなの知っているいちばんのほめことばなのよ。"
 
 #. The title of a mission.
 #: data/missions/pod_vis_2_fish_for_the_vis_old_ones.tres
@@ -8303,7 +8303,7 @@ msgstr "ヴィスの子どもたちをまもろう：{chased} / {sharks}頭の�
 #. Said by bonaca (Bonaca, a female dolphin who leads the pod of the far islands) when this part of the mission is done.
 #: data/missions/pod_vis_3_the_vis_calves.tres
 msgid "Pero swam to you as soon as the first shark came. He trusts you more than me, I think."
-msgstr "さいしょのサメが来たとたん、ペロはきみのところへ泳いでいったわ。わたしよりきみをしんらいしているのね、きっと。"
+msgstr "さいしょのサメが来たとたん、ペロは{you|きみ|きみ|きみたち}のところへ泳いでいったわ。わたしより{you|きみ|きみ|きみたち}をしんらいしているのね、きっと。"
 
 #. The title of a mission.
 #: data/missions/pod_vis_3_the_vis_calves.tres
@@ -8343,7 +8343,7 @@ msgstr "ペロが、イワシをスティニヴァへおいこむのを手つだ
 #. Said by pero (Pero, a young male dolphin, Bonaca's son) when this part of the mission is done.
 #: data/missions/pod_vis_5_pero_leads_the_hunt.tres
 msgid "I led it! Well, we led it. Well, you mostly led it. But I led it too! Like you did, when you were small?"
-msgstr "ぼくがリードした！ えっと、ぼくたちでリードした。えっと、ほとんどきみがリードした。でも、ぼくもリードしたよ！ きみも小さいころ、こうだった？"
+msgstr "ぼくがリードした！ えっと、ぼくたちでリードした。えっと、ほとんど{you|きみ|きみ|きみたち}がリードした。でも、ぼくもリードしたよ！ {you|きみ|きみ|きみたち}も小さいころ、こうだった？"
 
 #. Said by pero (Pero, a young male dolphin, Bonaca's son) when this part of the mission is done.
 #: data/missions/pod_vis_5_pero_leads_the_hunt.tres

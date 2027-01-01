@@ -675,6 +675,9 @@ func _draw_missions(world: World) -> void:
     var y := 50.0
     var tag := world.tag
     if tag.running:
+        # Of two players, only the first plays tag.
+        var addressed := Grammar.addressed
+        Grammar.addressed = 0
         var line := (
             tr("You're it! Lunge at someone!")
             if tag.mira_is_it
@@ -703,6 +706,7 @@ func _draw_missions(world: World) -> void:
                 )
             )
         )
+        Grammar.addressed = addressed
         return
     # The title, and what to do under it (on two lines if it needs them); under
     # the first, how to do it (TODO.md, section 11), but not over a conversation.
