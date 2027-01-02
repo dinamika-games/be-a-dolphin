@@ -6058,28 +6058,23 @@ msgstr "我不是小海豚啦！好吧，还有一点点是。玩捉人，这次
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_ride_with_the_sailors.tres
-msgid "Ride the sailing boat's bow wave."
-msgstr "乘帆船的船头浪。"
+msgid "Swim to the sailing boat."
+msgstr "游到帆船那里去。"
 
 #. Said by sailing_1 (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_ride_with_the_sailors.tres
-msgid "What a ride! The children on board will talk of nothing else."
-msgstr "太好玩了！船上的孩子们再也不会说别的事了。"
+msgid "Look, a dolphin! Hooray!"
+msgstr "快看，海豚！太棒啦！"
+
+#. Said by sailing_1 (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
+#: data/missions/errand_ride_with_the_sailors.tres
+msgid "Our children will talk of nothing else today!"
+msgstr "我们的孩子今天再也不会说别的事了！"
 
 #. The title of a mission.
 #: data/missions/errand_ride_with_the_sailors.tres
-msgid "Ride with the sailors"
-msgstr "和水手们一起乘浪"
-
-#. Said by sailing_1 (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
-#: data/missions/errand_ride_with_the_sailors.tres
-msgid "Our children want to see a dolphin ride our bow wave, just in front of the boat!"
-msgstr "我们的孩子想看海豚乘我们船头的浪，就在船的正前方！"
-
-#. Said by sailing_1 (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
-#: data/missions/errand_ride_with_the_sailors.tres
-msgid "Will you ride with us for a while?"
-msgstr "你愿意和我们一起乘一会儿浪吗？"
+msgid "Show yourself to the sailors"
+msgstr "去和水手们见个面"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_round_the_islets_with_maestral.tres
@@ -9349,6 +9344,21 @@ msgstr "维斯和比舍沃"
 #: data/regions/vis/region.tres
 msgid "The pod of the far islands"
 msgstr "远方岛屿的海豚群"
+
+#~ msgid "Ride the sailing boat's bow wave."
+#~ msgstr "乘帆船的船头浪。"
+
+#~ msgid "What a ride! The children on board will talk of nothing else."
+#~ msgstr "太好玩了！船上的孩子们再也不会说别的事了。"
+
+#~ msgid "Ride with the sailors"
+#~ msgstr "和水手们一起乘浪"
+
+#~ msgid "Our children want to see a dolphin ride our bow wave, just in front of the boat!"
+#~ msgstr "我们的孩子想看海豚乘我们船头的浪，就在船的正前方！"
+
+#~ msgid "Will you ride with us for a while?"
+#~ msgstr "你愿意和我们一起乘一会儿浪吗？"
 
 #~ msgid "A superman swims on."
 #~ msgstr "做小燕飞继续游。"

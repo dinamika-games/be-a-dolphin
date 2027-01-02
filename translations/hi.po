@@ -6062,28 +6062,23 @@ msgstr "मैं अब बच्चा नहीं हूँ! अच्छा
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_ride_with_the_sailors.tres
-msgid "Ride the sailing boat's bow wave."
-msgstr "पाल वाली नाव की आगे वाली लहर पर सवारी करो।"
+msgid "Swim to the sailing boat."
+msgstr "पाल वाली नाव तक तैरो।"
 
 #. Said by sailing_1 (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_ride_with_the_sailors.tres
-msgid "What a ride! The children on board will talk of nothing else."
-msgstr "क्या सवारी थी! नाव पर बच्चे अब बस इसी की बातें करेंगे।"
+msgid "Look, a dolphin! Hooray!"
+msgstr "देखो, डॉल्फ़िन! हुर्रे!"
+
+#. Said by sailing_1 (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
+#: data/missions/errand_ride_with_the_sailors.tres
+msgid "Our children will talk of nothing else today!"
+msgstr "हमारे बच्चे आज बस इसी की बातें करेंगे!"
 
 #. The title of a mission.
 #: data/missions/errand_ride_with_the_sailors.tres
-msgid "Ride with the sailors"
-msgstr "नाविकों के साथ सवारी"
-
-#. Said by sailing_1 (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
-#: data/missions/errand_ride_with_the_sailors.tres
-msgid "Our children want to see a dolphin ride our bow wave, just in front of the boat!"
-msgstr "हमारे बच्चे देखना चाहते हैं कि डॉल्फ़िन हमारी आगे वाली लहर पर सवारी करे, ठीक नाव के सामने!"
-
-#. Said by sailing_1 (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
-#: data/missions/errand_ride_with_the_sailors.tres
-msgid "Will you ride with us for a while?"
-msgstr "क्या तुम थोड़ी देर हमारे साथ सवारी {you|करोगे|करोगी}?"
+msgid "Show yourself to the sailors"
+msgstr "नाविकों को दिखो"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_round_the_islets_with_maestral.tres
@@ -9353,6 +9348,21 @@ msgstr "विस और बिशेवो"
 #: data/regions/vis/region.tres
 msgid "The pod of the far islands"
 msgstr "दूर के टापुओं वाला झुंड"
+
+#~ msgid "Ride the sailing boat's bow wave."
+#~ msgstr "पाल वाली नाव की आगे वाली लहर पर सवारी करो।"
+
+#~ msgid "What a ride! The children on board will talk of nothing else."
+#~ msgstr "क्या सवारी थी! नाव पर बच्चे अब बस इसी की बातें करेंगे।"
+
+#~ msgid "Ride with the sailors"
+#~ msgstr "नाविकों के साथ सवारी"
+
+#~ msgid "Our children want to see a dolphin ride our bow wave, just in front of the boat!"
+#~ msgstr "हमारे बच्चे देखना चाहते हैं कि डॉल्फ़िन हमारी आगे वाली लहर पर सवारी करे, ठीक नाव के सामने!"
+
+#~ msgid "Will you ride with us for a while?"
+#~ msgstr "क्या तुम थोड़ी देर हमारे साथ सवारी {you|करोगे|करोगी}?"
 
 #~ msgid "A superman swims on."
 #~ msgstr "सुपरमैन यानी आगे तैरते रहो।"

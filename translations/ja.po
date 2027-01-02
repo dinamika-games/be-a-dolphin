@@ -6058,28 +6058,23 @@ msgstr "ぼく、もう赤ちゃんじゃないよ！ まあ、ちょっとだ�
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_ride_with_the_sailors.tres
-msgid "Ride the sailing boat's bow wave."
-msgstr "ヨットのへさきの波に乗ろう。"
+msgid "Swim to the sailing boat."
+msgstr "ヨットまで泳ごう。"
 
 #. Said by sailing_1 (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_ride_with_the_sailors.tres
-msgid "What a ride! The children on board will talk of nothing else."
-msgstr "すごかった！ 乗っている子どもたちは、この話ばっかりするだろうね。"
+msgid "Look, a dolphin! Hooray!"
+msgstr "見て、イルカだ！ やったー！"
+
+#. Said by sailing_1 (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
+#: data/missions/errand_ride_with_the_sailors.tres
+msgid "Our children will talk of nothing else today!"
+msgstr "うちの子どもたち、今日はこの話ばっかりするだろうね！"
 
 #. The title of a mission.
 #: data/missions/errand_ride_with_the_sailors.tres
-msgid "Ride with the sailors"
-msgstr "船乗りといっしょに"
-
-#. Said by sailing_1 (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
-#: data/missions/errand_ride_with_the_sailors.tres
-msgid "Our children want to see a dolphin ride our bow wave, just in front of the boat!"
-msgstr "うちの子どもたちが、イルカが船のすぐ前で、へさきの波に乗るのを見たいんだって！"
-
-#. Said by sailing_1 (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
-#: data/missions/errand_ride_with_the_sailors.tres
-msgid "Will you ride with us for a while?"
-msgstr "しばらく、いっしょに走ってくれるかい？"
+msgid "Show yourself to the sailors"
+msgstr "船乗りたちに会いに行こう"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_round_the_islets_with_maestral.tres
@@ -9349,6 +9344,21 @@ msgstr "ヴィスとビシェヴォ"
 #: data/regions/vis/region.tres
 msgid "The pod of the far islands"
 msgstr "遠くの島々のむれ"
+
+#~ msgid "Ride the sailing boat's bow wave."
+#~ msgstr "ヨットのへさきの波に乗ろう。"
+
+#~ msgid "What a ride! The children on board will talk of nothing else."
+#~ msgstr "すごかった！ 乗っている子どもたちは、この話ばっかりするだろうね。"
+
+#~ msgid "Ride with the sailors"
+#~ msgstr "船乗りといっしょに"
+
+#~ msgid "Our children want to see a dolphin ride our bow wave, just in front of the boat!"
+#~ msgstr "うちの子どもたちが、イルカが船のすぐ前で、へさきの波に乗るのを見たいんだって！"
+
+#~ msgid "Will you ride with us for a while?"
+#~ msgstr "しばらく、いっしょに走ってくれるかい？"
 
 #~ msgid "A superman swims on."
 #~ msgstr "スーパーマンで泳ぎつづける。"

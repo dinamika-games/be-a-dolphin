@@ -6058,28 +6058,23 @@ msgstr "이제 아기 아니에요! 음, 조금은요. 술래잡기해요. 이�
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_ride_with_the_sailors.tres
-msgid "Ride the sailing boat's bow wave."
-msgstr "돛단배의 뱃머리 파도를 타요."
+msgid "Swim to the sailing boat."
+msgstr "돛단배까지 헤엄쳐 가요."
 
 #. Said by sailing_1 (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_ride_with_the_sailors.tres
-msgid "What a ride! The children on board will talk of nothing else."
-msgstr "정말 멋졌어요! 배에 탄 아이들이 그 얘기만 할 거예요."
+msgid "Look, a dolphin! Hooray!"
+msgstr "저기 봐요, 돌고래예요! 만세!"
+
+#. Said by sailing_1 (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
+#: data/missions/errand_ride_with_the_sailors.tres
+msgid "Our children will talk of nothing else today!"
+msgstr "우리 아이들이 오늘은 이 얘기만 할 거예요!"
 
 #. The title of a mission.
 #: data/missions/errand_ride_with_the_sailors.tres
-msgid "Ride with the sailors"
-msgstr "돛단배와 함께"
-
-#. Said by sailing_1 (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
-#: data/missions/errand_ride_with_the_sailors.tres
-msgid "Our children want to see a dolphin ride our bow wave, just in front of the boat!"
-msgstr "우리 아이들이 돌고래가 배 바로 앞에서 뱃머리 파도를 타는 걸 보고 싶대요!"
-
-#. Said by sailing_1 (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
-#: data/missions/errand_ride_with_the_sailors.tres
-msgid "Will you ride with us for a while?"
-msgstr "잠깐 우리랑 같이 파도를 타 줄래요?"
+msgid "Show yourself to the sailors"
+msgstr "선원들에게 모습을 보여 주기"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_round_the_islets_with_maestral.tres
@@ -9349,6 +9344,21 @@ msgstr "비스와 비셰보"
 #: data/regions/vis/region.tres
 msgid "The pod of the far islands"
 msgstr "먼 섬 무리"
+
+#~ msgid "Ride the sailing boat's bow wave."
+#~ msgstr "돛단배의 뱃머리 파도를 타요."
+
+#~ msgid "What a ride! The children on board will talk of nothing else."
+#~ msgstr "정말 멋졌어요! 배에 탄 아이들이 그 얘기만 할 거예요."
+
+#~ msgid "Ride with the sailors"
+#~ msgstr "돛단배와 함께"
+
+#~ msgid "Our children want to see a dolphin ride our bow wave, just in front of the boat!"
+#~ msgstr "우리 아이들이 돌고래가 배 바로 앞에서 뱃머리 파도를 타는 걸 보고 싶대요!"
+
+#~ msgid "Will you ride with us for a while?"
+#~ msgstr "잠깐 우리랑 같이 파도를 타 줄래요?"
 
 #~ msgid "A superman swims on."
 #~ msgstr "슈퍼맨 자세를 하면 계속 헤엄쳐요."

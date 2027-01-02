@@ -6066,28 +6066,23 @@ msgstr "Nisam više mladunče! Pa, malo jesam. Lovice, a ovaj put ja tebe lovim!
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_ride_with_the_sailors.tres
-msgid "Ride the sailing boat's bow wave."
-msgstr "{you|Jaši|Jaši|Jašite} na pramčanom valu jedrilice."
+msgid "Swim to the sailing boat."
+msgstr "{you|Plivaj|Plivaj|Plivajte} do jedrilice."
 
 #. Said by sailing_1 (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_ride_with_the_sailors.tres
-msgid "What a ride! The children on board will talk of nothing else."
-msgstr "Kakva vožnja! Djeca na brodu neće pričati ni o čemu drugom."
+msgid "Look, a dolphin! Hooray!"
+msgstr "Gledajte, delfin! Hura!"
+
+#. Said by sailing_1 (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
+#: data/missions/errand_ride_with_the_sailors.tres
+msgid "Our children will talk of nothing else today!"
+msgstr "Naša djeca danas neće pričati ni o čemu drugom!"
 
 #. The title of a mission.
 #: data/missions/errand_ride_with_the_sailors.tres
-msgid "Ride with the sailors"
-msgstr "{you|Plovi|Plovi|Plovite} s jedriličarima"
-
-#. Said by sailing_1 (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
-#: data/missions/errand_ride_with_the_sailors.tres
-msgid "Our children want to see a dolphin ride our bow wave, just in front of the boat!"
-msgstr "Naša djeca žele vidjeti delfina kako jaše na pramčanom valu, odmah ispred broda!"
-
-#. Said by sailing_1 (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
-#: data/missions/errand_ride_with_the_sailors.tres
-msgid "Will you ride with us for a while?"
-msgstr "Hoćeš li malo plivati s nama?"
+msgid "Show yourself to the sailors"
+msgstr "{you|Pokaži|Pokaži|Pokažite} se jedriličarima"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_round_the_islets_with_maestral.tres
@@ -9357,6 +9352,21 @@ msgstr "Vis i Biševo"
 #: data/regions/vis/region.tres
 msgid "The pod of the far islands"
 msgstr "Jato dalekih otoka"
+
+#~ msgid "Ride the sailing boat's bow wave."
+#~ msgstr "{you|Jaši|Jaši|Jašite} na pramčanom valu jedrilice."
+
+#~ msgid "What a ride! The children on board will talk of nothing else."
+#~ msgstr "Kakva vožnja! Djeca na brodu neće pričati ni o čemu drugom."
+
+#~ msgid "Ride with the sailors"
+#~ msgstr "{you|Plovi|Plovi|Plovite} s jedriličarima"
+
+#~ msgid "Our children want to see a dolphin ride our bow wave, just in front of the boat!"
+#~ msgstr "Naša djeca žele vidjeti delfina kako jaše na pramčanom valu, odmah ispred broda!"
+
+#~ msgid "Will you ride with us for a while?"
+#~ msgstr "Hoćeš li malo plivati s nama?"
 
 #~ msgid "A superman swims on."
 #~ msgstr "Superman: plivaj dalje."

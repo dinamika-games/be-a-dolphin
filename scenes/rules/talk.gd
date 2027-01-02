@@ -146,7 +146,7 @@ func maybe_talk(world: World) -> void:
         or world.tag.running
     ):
         return
-    if world.swimmer.since_kick < TALK_AFTER:
+    if _take_on_sight(world) or world.swimmer.since_kick < TALK_AFTER:
         return
     for id: String in world.characters:
         var creature: Creature = world.characters[id]
@@ -158,7 +158,7 @@ func maybe_talk(world: World) -> void:
         if creature.hiding > 0.0:
             continue
         var mission := world.runner.offer_from(id, world.reputation.step())
-        if mission != null:
+        if mission != null and mission.taken_within <= 0.0:
             offer(world, mission)
             return
         # A greeting, once in a while, by what its pod thinks of Mira.
@@ -171,6 +171,23 @@ func maybe_talk(world: World) -> void:
             if greeting != "":
                 world.remark(id, Grammar.format(tr(greeting), names()))
             return
+
+
+## Take a mission that asks nothing (Mission.taken_within) as soon as Mira is
+## near enough to its giver; returns whether one was taken.
+func _take_on_sight(world: World) -> bool:
+    for id: String in world.characters:
+        var creature: Creature = world.characters[id]
+        if not creature.present or creature.shell == "":
+            continue
+        var mission := world.runner.offer_from(id, world.reputation.step())
+        if (
+            mission != null
+            and creature.position.distance_to(world.swimmer.position) < mission.taken_within
+        ):
+            world.runner.accept(mission, world)
+            return true
+    return false
 
 
 func character_data(world: World, id: String) -> CharacterData:

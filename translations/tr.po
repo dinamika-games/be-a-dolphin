@@ -6062,28 +6062,23 @@ msgstr "Artık yavru değilim! Yani, biraz öyleyim. Ebelemece, bu sefer seni be
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_ride_with_the_sailors.tres
-msgid "Ride the sailing boat's bow wave."
-msgstr "Yelkenlinin pruva dalgasında sörf {you|yap|yap|yapın}."
+msgid "Swim to the sailing boat."
+msgstr "Yelkenliye kadar {you|yüz|yüz|yüzün}."
 
 #. Said by sailing_1 (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_ride_with_the_sailors.tres
-msgid "What a ride! The children on board will talk of nothing else."
-msgstr "Ne sörf ama! Teknedeki çocuklar bundan başka bir şey konuşmayacak."
+msgid "Look, a dolphin! Hooray!"
+msgstr "Bakın, bir yunus! Yaşasın!"
+
+#. Said by sailing_1 (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
+#: data/missions/errand_ride_with_the_sailors.tres
+msgid "Our children will talk of nothing else today!"
+msgstr "Çocuklarımız bugün bundan başka bir şey konuşmayacak!"
 
 #. The title of a mission.
 #: data/missions/errand_ride_with_the_sailors.tres
-msgid "Ride with the sailors"
-msgstr "Denizcilerle sörf"
-
-#. Said by sailing_1 (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
-#: data/missions/errand_ride_with_the_sailors.tres
-msgid "Our children want to see a dolphin ride our bow wave, just in front of the boat!"
-msgstr "Çocuklarımız bir yunusun pruva dalgamızda, teknenin hemen önünde sörf yapmasını görmek istiyor!"
-
-#. Said by sailing_1 (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
-#: data/missions/errand_ride_with_the_sailors.tres
-msgid "Will you ride with us for a while?"
-msgstr "Bir süre bizimle sörf yapar mısın?"
+msgid "Show yourself to the sailors"
+msgstr "Denizcilere {you|görün|görün|görünün}"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_round_the_islets_with_maestral.tres
@@ -9353,6 +9348,21 @@ msgstr "Vis ve Biševo"
 #: data/regions/vis/region.tres
 msgid "The pod of the far islands"
 msgstr "Uzak adalar sürüsü"
+
+#~ msgid "Ride the sailing boat's bow wave."
+#~ msgstr "Yelkenlinin pruva dalgasında sörf {you|yap|yap|yapın}."
+
+#~ msgid "What a ride! The children on board will talk of nothing else."
+#~ msgstr "Ne sörf ama! Teknedeki çocuklar bundan başka bir şey konuşmayacak."
+
+#~ msgid "Ride with the sailors"
+#~ msgstr "Denizcilerle sörf"
+
+#~ msgid "Our children want to see a dolphin ride our bow wave, just in front of the boat!"
+#~ msgstr "Çocuklarımız bir yunusun pruva dalgamızda, teknenin hemen önünde sörf yapmasını görmek istiyor!"
+
+#~ msgid "Will you ride with us for a while?"
+#~ msgstr "Bir süre bizimle sörf yapar mısın?"
 
 #~ msgid "A superman swims on."
 #~ msgstr "Süpermen yap: devam."

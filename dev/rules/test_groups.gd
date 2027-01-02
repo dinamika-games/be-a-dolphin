@@ -18,6 +18,7 @@ func _initialize() -> void:
     _check_gates(data)
     _check_rivals(data)
     _check_board(data)
+    _check_sailors_cheer(data)
     if failures == 0:
         print("PASS test_groups")
     finish()
@@ -103,6 +104,39 @@ func _check_board(data: RegionData) -> void:
             ),
             "the board is not the story first, then the nearest"
         )
+
+
+## The sailors cheer as soon as they see her, though she swims on: no question,
+## and the errand is done and paid at once (Mission.taken_within). Farther off
+## nothing happens, and the boat rests before it asks again.
+func _check_sailors_cheer(data: RegionData) -> void:
+    var world := _world(data)
+    var id := "ride_with_the_sailors"
+    world.harbour.fondness[Harbour.SAILORS] = Harbour.FOND
+    var mission := world.runner.by_id(id)
+    var boat := world.character(mission.giver)
+    var near := mission.taken_within
+    _check(near > 0.0, "the sailors ask a question")
+    for off: float in [near + 5.0, near - 2.0]:
+        world.swimmer.position = boat.position + Vector2(off, 0.0)
+        world.swimmer.since_kick = 0.0
+        world.talk.update_shells(world)
+        world.talk.maybe_talk(world)
+        world.runner.step(world, 0.05)
+        _check(
+            world.runner.is_done(id) == (off < near),
+            (
+                "%.0f m from the sailors the errand is wrongly %s"
+                % [off, "open" if off < near else "done"]
+            )
+        )
+    _check(world.runner.errands.is_empty(), "the sailors' errand goes on after the cheer")
+    _check(world.talk.queue.size() == 1, "the sailors do not cheer")
+    _check(
+        world.talk.queue.all(func(t: Conversation) -> bool: return t.answers.is_empty()),
+        "the sailors' cheer asks for an answer"
+    )
+    _check(world.runner.offer_from(mission.giver, STEP) != mission, "the cheer comes at once again")
 
 
 func _points(world: World, group: String) -> int:

@@ -6066,28 +6066,23 @@ msgstr "Już nie jestem maluchem! No, trochę. Berek, i tym razem to ja cię zł
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_ride_with_the_sailors.tres
-msgid "Ride the sailing boat's bow wave."
-msgstr "{you|Jedź|Jedź|Jedźcie} na fali przed dziobem żaglówki."
+msgid "Swim to the sailing boat."
+msgstr "{you|Płyń|Płyń|Płyńcie} do żaglówki."
 
 #. Said by sailing_1 (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_ride_with_the_sailors.tres
-msgid "What a ride! The children on board will talk of nothing else."
-msgstr "Co za jazda! Dzieci na pokładzie nie będą mówić o niczym innym."
+msgid "Look, a dolphin! Hooray!"
+msgstr "Patrzcie, delfin! Hurra!"
+
+#. Said by sailing_1 (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
+#: data/missions/errand_ride_with_the_sailors.tres
+msgid "Our children will talk of nothing else today!"
+msgstr "Nasze dzieci nie będą dziś mówić o niczym innym!"
 
 #. The title of a mission.
 #: data/missions/errand_ride_with_the_sailors.tres
-msgid "Ride with the sailors"
-msgstr "Jazda z żeglarzami"
-
-#. Said by sailing_1 (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
-#: data/missions/errand_ride_with_the_sailors.tres
-msgid "Our children want to see a dolphin ride our bow wave, just in front of the boat!"
-msgstr "Nasze dzieci chcą zobaczyć, jak delfin jedzie na fali tuż przed dziobem łodzi!"
-
-#. Said by sailing_1 (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
-#: data/missions/errand_ride_with_the_sailors.tres
-msgid "Will you ride with us for a while?"
-msgstr "Popłyniesz z nami przez chwilę?"
+msgid "Show yourself to the sailors"
+msgstr "{you|Pokaż|Pokaż|Pokażcie} się żeglarzom"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_round_the_islets_with_maestral.tres
@@ -9357,6 +9352,21 @@ msgstr "Vis i Biševo"
 #: data/regions/vis/region.tres
 msgid "The pod of the far islands"
 msgstr "Stado z dalekich wysp"
+
+#~ msgid "Ride the sailing boat's bow wave."
+#~ msgstr "{you|Jedź|Jedź|Jedźcie} na fali przed dziobem żaglówki."
+
+#~ msgid "What a ride! The children on board will talk of nothing else."
+#~ msgstr "Co za jazda! Dzieci na pokładzie nie będą mówić o niczym innym."
+
+#~ msgid "Ride with the sailors"
+#~ msgstr "Jazda z żeglarzami"
+
+#~ msgid "Our children want to see a dolphin ride our bow wave, just in front of the boat!"
+#~ msgstr "Nasze dzieci chcą zobaczyć, jak delfin jedzie na fali tuż przed dziobem łodzi!"
+
+#~ msgid "Will you ride with us for a while?"
+#~ msgstr "Popłyniesz z nami przez chwilę?"
 
 #~ msgid "A superman swims on."
 #~ msgstr "Łódka – płyniesz dalej."

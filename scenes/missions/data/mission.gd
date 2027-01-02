@@ -62,3 +62,7 @@ extends Resource
 @export var again_after := 0.0
 ## Starts by itself, without a conversation (the first mission).
 @export var starts_by_itself := false
+## Above 0: no offer and no question, the mission is taken as soon as Mira is
+## this near its giver (in metres), stopped or not (Talk.maybe_talk). For a
+## meeting that is the whole mission: the sailors see her and cheer.
+@export var taken_within := 0.0

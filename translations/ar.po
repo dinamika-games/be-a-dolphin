@@ -6078,28 +6078,23 @@ msgstr "أنا لست صغيرًا بعد الآن! حسنًا، قليلًا. �
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_ride_with_the_sailors.tres
-msgid "Ride the sailing boat's bow wave."
-msgstr "{you|اركب|اركبي|اركبا} موجة مقدمة المركب الشراعي."
+msgid "Swim to the sailing boat."
+msgstr "{you|اسبح|اسبحي|اسبحا} إلى المركب الشراعي."
 
 #. Said by sailing_1 (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
 #: data/missions/errand_ride_with_the_sailors.tres
-msgid "What a ride! The children on board will talk of nothing else."
-msgstr "يا لها من رحلة! الأطفال على المركب لن يتحدثوا عن شيء آخر."
+msgid "Look, a dolphin! Hooray!"
+msgstr "انظروا، دلفين! مرحى!"
+
+#. Said by sailing_1 (people on a boat; gender not given: avoid gendered forms, else masculine) when this part of the mission is done.
+#: data/missions/errand_ride_with_the_sailors.tres
+msgid "Our children will talk of nothing else today!"
+msgstr "أطفالنا لن يتحدثوا اليوم عن شيء آخر!"
 
 #. The title of a mission.
 #: data/missions/errand_ride_with_the_sailors.tres
-msgid "Ride with the sailors"
-msgstr "{you|اركب|اركبي|اركبا} الموج مع البحّارة"
-
-#. Said by sailing_1 (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
-#: data/missions/errand_ride_with_the_sailors.tres
-msgid "Our children want to see a dolphin ride our bow wave, just in front of the boat!"
-msgstr "أطفالنا يريدون أن يروا دلفينًا يركب موجة مقدمة مركبنا، أمام المركب تمامًا!"
-
-#. Said by sailing_1 (people on a boat; gender not given: avoid gendered forms, else masculine), offering the mission.
-#: data/missions/errand_ride_with_the_sailors.tres
-msgid "Will you ride with us for a while?"
-msgstr "هل {you|تركب|تركبين} الموج معنا قليلًا؟"
+msgid "Show yourself to the sailors"
+msgstr "{you|اظهر|اظهري|اظهرا} للبحّارة"
 
 #. What to do now (shown on the screen during the mission).
 #: data/missions/errand_round_the_islets_with_maestral.tres
@@ -9369,6 +9364,21 @@ msgstr "فيس وبيشيفو"
 #: data/regions/vis/region.tres
 msgid "The pod of the far islands"
 msgstr "سرب الجزر البعيدة"
+
+#~ msgid "Ride the sailing boat's bow wave."
+#~ msgstr "{you|اركب|اركبي|اركبا} موجة مقدمة المركب الشراعي."
+
+#~ msgid "What a ride! The children on board will talk of nothing else."
+#~ msgstr "يا لها من رحلة! الأطفال على المركب لن يتحدثوا عن شيء آخر."
+
+#~ msgid "Ride with the sailors"
+#~ msgstr "{you|اركب|اركبي|اركبا} الموج مع البحّارة"
+
+#~ msgid "Our children want to see a dolphin ride our bow wave, just in front of the boat!"
+#~ msgstr "أطفالنا يريدون أن يروا دلفينًا يركب موجة مقدمة مركبنا، أمام المركب تمامًا!"
+
+#~ msgid "Will you ride with us for a while?"
+#~ msgstr "هل {you|تركب|تركبين} الموج معنا قليلًا؟"
 
 #~ msgid "A superman swims on."
 #~ msgstr "سوبرمان لتتابع السباحة."
